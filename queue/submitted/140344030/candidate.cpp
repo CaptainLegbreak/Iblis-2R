@@ -81,8 +81,28 @@ struct D2UnitStrc;
 typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
 void sub_0000000140320080(void* unused,Unit* player,Unit* unit,unsigned short message);   // 0x0000000140320080
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
-int sub_0000000140343F70(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x0000000140343F70
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
+int sub_0000000140343F70(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140343F70
 int sub_0000000140341EB0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140341EB0
 
 // 0x0000000140344030
@@ -108,7 +128,7 @@ int OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* pOp, int nOperat
     {
         if (pQuestData->nInitNo < 2)
         {
-            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
+            QUESTS_SetState_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
         }
 
         if (pQuestData->nState != 3)
