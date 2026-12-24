@@ -9,5 +9,16 @@
   "distance": 1038,
   "last_problem": "sub_000000014032E600: ours is 660 bytes, the original is 622",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:19:55Z",
+  "released": "2026-12-24 03:20:36Z",
+  "reason": "the sibling drops' coordinate pattern does not fit here; see NOTES",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_000000014032E600: ours is 660 bytes, the original is 622",
+  "best": true
  }
 ]
