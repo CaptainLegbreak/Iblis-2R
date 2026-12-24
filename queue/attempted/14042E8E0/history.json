@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 03:23:13Z",
+  "released": "2026-12-24 03:31:45Z",
+  "reason": "CompleteMinionParty1031 source/caller/5asserts, all7Tentacleargs inclmode1 retained; three bodies1028DWORDflags/1040trueBYTE/1047preferredliteralINT counters normalized. BroadNV/flag/RNG/allocator phases plusunreviewedmode1setup; noEQUAL/equiv, noemptyloop/carrier/omission.",
+  "compiles": 3,
+  "distance": 1032,
+  "last_problem": "sub_000000014042E8E0: ours is 1082 bytes, the original is 1031",
+  "best": true
+ }
+]
