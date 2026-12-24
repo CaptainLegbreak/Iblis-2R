@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413345C0",
+ "target": "Items_1413345C0::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, GetAllocator, Vector_1413345C0::Allocate, Vector_1413345C0::MoveRange, Vector_1413345C0::Reallocate, Vector_1413345C0::Reserve, Vector_1413345C0::PushBack, Counts_1413345C0::Counts_1413345C0, Counts_1413345C0::Release, Take, Item_1413345C0::Item_1413345C0, Item_1413345C0::~Item_1413345C0, CountedItem_1413345C0::CountedItem_1413345C0, MakeItem, UItem_1413345C0::?$SharedRef::?$SharedRef, UItem_1413345C0::?$SharedRef::?$SharedRef, UItem_1413345C0::?$SharedRef::~?$SharedRef, UItem_1413345C0::?$SharedRef::operator=, Pair_1413345C0::Pair_1413345C0, CompareText, FindLink, ItemMap_1413345C0::Insert, ItemMap_1413345C0::operator[], Scratch::Scratch, Scratch::~Scratch"
+ ],
+ "functions_verified": [
+  "0x00000001413345C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3133ba1fef4666e33f1fbef7c7dedc46cb995b4e5941dbecf4db783ae2a9d0a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:44:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
