@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C57D30",
+ "target": "Vector_140C57D30::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1407B9370::String_1407B9370, String_1407B9370::~String_1407B9370, Text_140C57D30::Clear, Tail_140C57D30::Tail_140C57D30, Tail_140C57D30::Tail_140C57D30, Tail_140C57D30::~Tail_140C57D30, Item_140C57D30::Item_140C57D30, Item_140C57D30::~Item_140C57D30, Item_140C57D30::Item_140C57D30, ??_GItem_140C57D30@@QEAAPEAXI@Z, Vector_140C57D30::Allocate, Vector_140C57D30::MoveRange, Vector_140C57D30::DestroyRange, Vector_140C57D30::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140C57D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "22dd61cbd31e27857dd06a575c419eadb271bcf1a338798bbfcd4b9dc268d4fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:34:19",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
