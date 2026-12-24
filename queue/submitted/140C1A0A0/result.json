@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1A0A0",
+ "target": "Settings_140C1A0A0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::operator=, DroppedBuffer_140C1A0A0, _K::?$Optional_140C1A0A0::?$Optional_140C1A0A0, _K::?$Optional_140C1A0A0::Swap, _K::?$Optional_140C1A0A0::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C1A0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8b9a97250e9af4f63ae23c86a770c29b93451098106069b241978ea4078d1bd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:29:02",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
