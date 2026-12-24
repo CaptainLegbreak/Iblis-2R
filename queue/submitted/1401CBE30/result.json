@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401CBE30",
+ "target": "sub_00000001401CBE30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetVersion_1401CBE30"
+ ],
+ "functions_verified": [
+  "0x00000001401CBE30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x88",
+   "callee": "0x00000001400E28D0",
+   "name": "",
+   "argument": 2,
+   "removed": "movsx edx, word ptr [rdi + 0x18]",
+   "bytes": "0fbf5718"
+  },
+  {
+   "at": "+0xb3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "491c127105810da6e1092fb2a1bf74873dbaf52dd4315424803683f4c6497209",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:00:55",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:54:02",
+   "released": "2026-12-20 00:00:19",
+   "reason": "6 bytes: loop scheduling around the dropped-argument setup; see NOTES.md",
+   "compiles": 13,
+   "distance": 1009,
+   "last_problem": "sub_00000001401CBE30: ours is 207 bytes, the original is 198",
+   "best": true
+  },
+  {
+   "chat": "2r-l22d",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 17:52:51",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: pRecord->nValue for argument 1 of 0x1400E28D0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: pRecord->nValue for argument 1 of 0x1400E28D0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}
