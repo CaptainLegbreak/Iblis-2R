@@ -4784,6 +4784,71 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never reads rcx. The only calls, 0x1402FA06E, 0x1402FA62C and 0x1402FEF71, leave in it what their own code had there. Passed by the verifier (2r-c104, Dec 24 00:00)."
+  },
+  "0x00000001413B2D80": {
+   "name": "sub_00000001413B2D80",
+   "dropped": [
+    2,
+    3,
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "DNSServiceAddRecord (mDNSResponder's client stub). The link put the values into the body: it writes flags 0, record type 0x42 and time to live 0 itself, overwrites r8 and r9 before it reads them and never reads [rsp+30h] of the caller. Its only call, 0x14138F290, sets none of the three. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x00000001403B6DF0": {
+   "name": "sub_00000001403B6DF0",
+   "dropped": [
+    3
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body writes r9 on every path before it reads it (+0x34, +0xD8, +0x112). None of the four calls (0x1403170CA, 0x140452D76, 0x14045C9EE, 0x14045CB54) sets r9. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x0000000140466400": {
+   "name": "sub_0000000140466400",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes r8 at +0x133 and +0x18C before any read. Neither call (0x14048D5CA, 0x14048EC2F) sets r8. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x000000014081BDD0": {
+   "name": "sub_000000014081BDD0",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rdx, and the import it calls takes one argument. Neither call sets rdx. The value isn't known: pass 0 and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x000000014048A0C0": {
+   "name": "sub_000000014048A0C0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx. Neither call (0x14048A4EA, 0x14048A501) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x0000000140489D80": {
+   "name": "sub_0000000140489D80",
+   "dropped": [
+    5
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads the slot at [rsp+28h] of the caller. Neither call (0x14048A69F, 0x14048A6DA) stores it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x0000000140B760A0": {
+   "name": "sub_0000000140B760A0",
+   "dropped": [
+    0
+   ],
+   "sites": 11,
+   "manual": true,
+   "evidence": "libcurl's global_init(long flags, bool memoryfuncs). The body never reads ecx and none of the 11 calls sets it. libcurl's own curl_easy_init passes CURL_GLOBAL_DEFAULT (3). Passed by the verifier (2r-c104, Dec 24 00:55)."
   }
  }
 }
