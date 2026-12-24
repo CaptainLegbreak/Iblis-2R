@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403D3A30",
+ "target": "sub_00000001403D3A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1403D3A30::Hash, Map_1403D3A30::Find, GetTables, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, UNITS_GetSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140377340",
+  "0x00000001403D3A30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b4195f0422d2f3a33ebe3c34cb927e69e36b8aaea2e907049228380669792730",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:24:57",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": []
+}
