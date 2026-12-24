@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:33:29Z",
+  "released": "2026-12-24 00:47:31Z",
+  "reason": "Only stack slot sharing: the original keeps two separate slots for the two Address temporaries (frame 0x140), ours share one (0x110). A named local with a declared copy constructor gives the frame but another handler path. Best source: d2r/lane25/near-misses/141384DA0.cpp.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000141384DA0: ours is 468 bytes, the original is 460",
+  "best": true
+ }
+]

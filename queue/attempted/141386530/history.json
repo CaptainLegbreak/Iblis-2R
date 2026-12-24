@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:33:29Z",
+  "released": "2026-12-24 00:47:31Z",
+  "reason": "One instruction: the load of 0x141EBD620 must come after the four register spills, ours comes before them. About 200 forms tried and a permuter run. Best source: d2r/lane25/near-misses/141386530.cpp.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Session_141386530::Close+0x62: g_0000000141EBD620 is marked 0x141ebd620 but the original uses 0xca80a5ba. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:33:29Z",
+  "released": "2026-12-24 00:47:31Z",
+  "reason": "Only the frame: everything is shifted by 0x10, an extra dead 16-byte local is missing at the lowest slot. Tried real stream class with virtual base, wrapper constructor, permuter 300 s. Best source: d2r/lane25/near-misses/141342840.cpp (project files).",
+  "compiles": 2,
+  "distance": 34,
+  "last_problem": "sub_0000000141342840: 34 byte(s) differ, first at +0x7: ours 60 01 00 00 48 8b 05 00 / original 70 01 00 00 48 8b 05 26",
+  "best": true
+ }
+]
