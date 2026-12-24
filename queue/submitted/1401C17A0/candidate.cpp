@@ -129,9 +129,20 @@ static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 }
 
 // When a hit lands: sends the skill's missile from the unit at the hit unit's owner, and applies the skill's state to the unit.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001401C17A0
 int sub_00000001401C17A0(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUnused, int nSkill, int nLevel, int nCastId)
 {
+    ParamHold<int> tSkill(nSkill);
     if (nMode || !pUnit || !pHit)
     {
         return 0;
@@ -149,7 +160,7 @@ int sub_00000001401C17A0(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUn
         return 0;
     }
 
-    Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(nVersion, nSkill);
+    Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(nVersion, tSkill.v);
     if (!pSkillsTxtRecord)
     {
         return 0;
@@ -160,8 +171,7 @@ int sub_00000001401C17A0(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUn
     {
         return 0;
     }
-    D2DataTablesSlotStrc* pSlot = DATATBLS_GetSlot(nVersion);
-    if (nMissile >= pSlot->pDataTables->nMissiles)
+   if (nMissile >= DATATBLS_GetSlot(nVersion)->pDataTables->nMissiles)
     {
         return 0;
     }
@@ -171,15 +181,15 @@ int sub_00000001401C17A0(int nMode, D2UnitStrc* pUnit, D2UnitStrc* pHit, int nUn
     tParams.nSkillLevel = nLevel;
     tParams.pOwner = pUnit;
     tParams.pOrigin = pUnit;
-    tParams.nSkill = nSkill;
+    tParams.nSkill = tSkill.v;
     tParams.nCastId = nCastId;
     tParams.nMissile = nMissile;
     tParams.nTargetX = UNITS_GetXPosition(pOwner);
     tParams.nTargetY = UNITS_GetYPosition(pOwner);
     sub_00000001401316E0(&tParams, 0);
 
-    const int nState = pSkillsTxtRecord->wState;
-    if (nState >= 0 && nState < pSlot->pDataTables->nStates)
+    const short nState = pSkillsTxtRecord->wState;
+    if (nState >= 0 && nState < DATATBLS_GetSlot(nVersion)->pDataTables->nStates)
     {
         sub_00000001400E2380(pUnit, nState, 2, 0, 0, 0, 0);
     }
