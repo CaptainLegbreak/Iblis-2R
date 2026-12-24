@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001400E6C60: ours is 254 bytes, the original is 260",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:25:40Z",
+  "released": "2026-12-24 01:28:08Z",
+  "reason": "Fresh-owner complete Object884 plus actualUINT32 RNG633 source hierarchy, onebody257/native260 thennormal log. Nativeextra seedcopy/publication phase remains; equiv refuses2/3instructions. No optimizationflags/RAgrammar/EQUAL.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001400E6C60: ours is 257 bytes, the original is 260"
  }
 ]
