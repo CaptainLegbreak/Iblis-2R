@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:40:28Z",
+  "released": "2026-12-24 08:50:21Z",
+  "reason": "two adds swapped in the third loop with argument 3 of 0x14056E8F0 dropped (needs a table entry); see notes",
+  "compiles": 32,
+  "distance": 40,
+  "last_problem": "each: ours is 812 bytes, the original is 791",
+  "best": true
+ }
+]
