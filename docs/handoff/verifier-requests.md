@@ -68,6 +68,9 @@ How it works:
 - 2026-12-24 07:57, 2r-l38k, `argument`: 0x140B372B0 arguments 7 and 8 (stack, [rsp+38h] a bool and [rsp+40h] a pointer), for 0x140B2DA50 (421 bytes, byte-equal with it; source in queue/attempted). The body
   (541 bytes) reads its stack arguments at [rsp+0C0h], [rsp+0C8h] and [rsp+0D0h] (arguments 4 to 6) and never touches [rsp+0D8h] or [rsp+0E0h]. It has three calls: 0x140B369E0 and 0x140B33450 store 0
   in both slots, 0x140B2DA50 stores neither and keeps the room (its first local is at [rsp+50h]).
+- 2026-12-24 09:10, 2r-l32k, `tool`, no code from me, only the case: 0x1407CD140 (605 bytes, source in queue/attempted). All its code bytes are equal and only the unwind entries differ: three on our side, one in the original, whose
+  prologue holds the early `return false` too. pgo.py `_merge_unwind` leaves the initialisers' entry alone because it begins exactly where the entry around it ended (`b == e2`), and `_one_prologue` joins root and saves
+  only when an initialiser stood between them. NOTES.md there has both places. A change to the judge needs the owner's yes, which I don't have.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
