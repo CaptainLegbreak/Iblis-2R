@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CD0A0",
+ "target": "Message_00000001413CD0A0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, ProtoString_Typed::Append, RepeatedField_1413CD0A0_88::Get, RepeatedField_1413CD0A0_88::MergeFrom, ?6$0CA, ?6$0CL, ?6$0CD, RepeatedField_1413CD0A0_A0::Get, RepeatedField_1413CD0A0_A0::MergeFrom, Message_00000001413CD0A0::has_50, Message_00000001413CD0A0::has_68, Message_00000001413CD0A0::has_58, Message_00000001413CD0A0::has_60, Message_00000001413CD0A0::has_70, Message_00000001413CD0A0::has_6C, Message_00000001413CD0A0::has_78, Message_00000001413CD0A0::has_80, Message_00000001413CD0A0::has_84, Message_00000001413CD0A0::has_B8, Message_00000001413CD0A0::has_C0, Message_00000001413CD0A0::set_50, Message_00000001413CD0A0::set_68, Message_00000001413CD0A0::set_58, Message_00000001413CD0A0::set_60, Message_00000001413CD0A0::get_70, Message_00000001413CD0A0::mutable_70, Message_00000001413CD0A0::set_6C, Message_00000001413CD0A0::set_78, Message_00000001413CD0A0::set_80, Message_00000001413CD0A0::set_84, Message_00000001413CD0A0::set_B8, Message_00000001413CD0A0::set_C0, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001413CD0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f475634c48850ddc127cbf31c33a13008a7fcc8544c69d45da4d26d418f45464",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:31:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
