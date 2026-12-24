@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:02:25Z",
+  "released": "2026-12-24 02:39:49Z",
+  "reason": "11 bytes from equal: rdx kept across 0x140377340 (callee register facts) and the monlvl clamp's register pair; details in work/1403D5590/NOTES.md",
+  "compiles": 11,
+  "distance": 1010,
+  "last_problem": "sub_00000001403D5590: ours is 721 bytes, the original is 707",
+  "best": true
+ }
+]
