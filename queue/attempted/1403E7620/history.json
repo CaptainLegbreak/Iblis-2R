@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 03:47:40Z",
+  "released": "2026-12-24 03:51:49Z",
+  "reason": "First complete primary OpenTower927: stock final combined path927length/14bytes firstframe50/native40; raw1050/17setups935. All7Drop+8Event inputs/9asserts preserved; no helper/tool/stack-padding workaround. NOT EQUAL; fullsource/notes archived.",
+  "compiles": 1,
+  "distance": 1123,
+  "last_problem": "OBJMODE_OpenTowerChest: ours is 1050 bytes, the original is 927",
+  "best": true
+ }
+]
