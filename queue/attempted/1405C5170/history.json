@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "View_1405C5170::sub_00000001405C5170: ours is 301 bytes, the original is 319",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:04:06Z",
+  "released": "2026-12-24 08:05:52Z",
+  "reason": "One register pair off: the loop offset is in r11 and the entity's copy in ebx, the original has rbx and r11d; every other instruction is right. EnTT view as in 0x1401B1130, the same functor as 0x1405C52B0 (equal), walking the first pool. Tried 550 forms of the call, the iterators and the functor.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "View_1405C5170::Traverse: ours is 317 bytes, the original is 319"
  }
 ]
