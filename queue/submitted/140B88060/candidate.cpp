@@ -89,14 +89,14 @@ struct Service_140B88060
     Store_140BCAB60 tStore;                 // 0x0000F0
     char unk0x0000F1[0x50819C - 0xF1];
     // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5).
-    std::atomic<int> nState;                // 0x50819C
+    std::atomic<bool> bReady;                // 0x50819C
 };
 struct Manager_140B88060
 {
-    char unk0x000000[0x50B4A8];
+    char unk0x000000[0x50B1F8];
     Service_140B88060* pSession;            // 0x50B4A8
 
-    bool IsReady() const { return pSession && pSession->nState.load() == 1; }
+    bool IsReady() const { return pSession && pSession->bReady.load(); }
 };
 struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

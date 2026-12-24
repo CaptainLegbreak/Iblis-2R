@@ -128,14 +128,14 @@ struct Session_140B93150
     Store_140B93150 tStore;                 // 0x0000F0
     char unk0x0000F1[0x50819C - 0xF1];
     // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5).
-    std::atomic<int> nState;                // 0x50819C
+    std::atomic<bool> bReady;                // 0x50819C
 };
 struct AccountStorage_140B93150
 {
-    char unk0x0000[0x2AF8];
-    Session_140B93150* pSession;            // 0x2AF8
+    char unk0x0000[0x2878];
+    Session_140B93150* pSession;            // 0x2878
 
-    bool IsReady() const { return pSession && pSession->nState.load() == 1; }
+    bool IsReady() const { return pSession && pSession->bReady.load(); }
 };
 
 // Finds the number that belongs to an account's number. Says whether there was one.

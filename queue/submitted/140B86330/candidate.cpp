@@ -52,13 +52,13 @@ struct Session_140B86330
     char pad48[0xF0 - 0x48];
     char aRequests[0x50819C - 0xF0];        // 0xF0
     // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5).
-    std::atomic<int> nState;                // 0x50819C
+    std::atomic<bool> bReady;                // 0x50819C
 };
 struct Manager_140B86330
 {
-    char pad000000[0x50B4A8];
+    char pad000000[0x50B1F8];
     Session_140B86330* pSession;            // 0x50B4A8
-    char pad50B4B0[0x50B4D0 - 0x50B4B0];
+    char pad50B4B0[0x50B220 - 0x50B200];
     void* pTarget;                          // 0x50B4D0
 };
 
@@ -74,7 +74,7 @@ inline void* GetTarget(const Manager_140B86330* pManager)
 void sub_0000000140B86330(void* pArg)
 {
     Manager_140B86330* pManager = (Manager_140B86330*)sub_0000000140B8B7B0();
-    if (pManager->pSession && pManager->pSession->nState.load() == 1)
+    if (pManager->pSession && pManager->pSession->bReady.load())
     {
         void* pService = sub_0000000140B95100(&pManager->pSession->tServices);
         void* pTarget = GetTarget(pManager);

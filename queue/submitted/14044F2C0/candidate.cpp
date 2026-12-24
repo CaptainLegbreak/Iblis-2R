@@ -17,11 +17,11 @@ struct D2MonsterDataStrc
 {
     char unk0x00[0x1A];
     unsigned short nTypeFlags;              // 0x1A
-    char unk0x1C[0x38 - 0x1C];
-    D2AiControlStrc* pAiControl;            // 0x38
-    struct D2PathInfoStrc* pPathInfo;         // 0x40
-    char unk0x48[0x70 - 0x48];
-    int nState;                             // 0x70
+    char unk0x1C[0x30 - 0x1C];
+    D2AiControlStrc* pAiControl;            // 0x30
+    struct D2PathInfoStrc* pPathInfo;         // 0x38
+    char unk0x48[0x68 - 0x40];
+    int nState;                             // 0x68
 };
 struct D2PathStrc
 {
@@ -29,7 +29,7 @@ struct D2PathStrc
     unsigned short nXPos;                   // 0x02
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char unk0x14[0x70 - 0x14];
@@ -80,7 +80,7 @@ struct D2MonStatsTxt
 struct D2AiControlStrc
 {
     int nState;                             // 0x00
-    char unk0x04[0x44 - 0x04];
+    char unk0x04[0x44 - 0x4];
     int dwAiParam[3];                       // 0x44
     struct AiCommand* pCommands;            // 0x50
     char unk0x58[0x60 - 0x58];
@@ -96,15 +96,14 @@ struct D2MonStats2Txt
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     D2UnitStrc* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
-    char unk0x38[0x3C - 0x38];
-    unsigned char nDifficulty;              // 0x3C
+    unsigned char nDifficulty;              // 0x38
 };
 struct ModeChange
 {
@@ -120,13 +119,13 @@ struct ModeChange
 };
 struct SlotState_14038CB80;
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
 __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
 int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
 // iblis: differs the third argument is the unit to walk to, passed whole in r8
@@ -143,7 +142,7 @@ void sub_00000001403D48B0(Game* game, Unit* unit, int delay);   // 0x00000001403
 struct D2StaticPathStrc
 {
     void* pRoom;                            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     int nXPos;                              // 0x10
     int nYPos;                              // 0x14
 };
@@ -192,9 +191,9 @@ void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000
 struct UnitEvent
 {
     unsigned char type;                     // 0x00
-    char unk0x01[0x04 - 0x01];
+    char unk0x01[0x4 - 0x1];
     int nFrame;                             // 0x04
-    char unk0x08[0x38 - 0x08];
+    char unk0x08[0x38 - 0x8];
     UnitEvent* pNext;                       // 0x38
 };
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0

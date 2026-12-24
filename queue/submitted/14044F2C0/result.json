@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014044F2C0",
+ "target": "sub_000000014044F2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AI_RollPercentage, AITACTICS_WalkToTargetWithRandomPathType, SEED_RollLimitedRandomNumber, UNITS_GetUnitSizeX, COLLISION_GetFreeCoordinates, SEED_RollMasked, AIGENERAL_GetMinionOwner, D2GAME_EVENTS_Delete, AITACTICS_Idle"
+ ],
+ "functions_verified": [
+  "0x000000014044F2C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb9f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3228c7e62bafa11fc22e7c698b0490d2c2d9472aa0636c3adcd6e762894f0ddb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:46:00",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014044F2C0: ours is 3005 bytes, the original is 2998 with 5 LTCG dropped-argument setup(s) removed: sub_000000014044F2C0: ours is 2964 bytes, the orig",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014044F2C0: ours is 3005 bytes, the original is 2998 with 5 LTCG dropped-argument setup(s) removed: sub_000000014044F2C0: ours is 2964 bytes, the orig"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B927D0",
+ "target": "sub_0000000140B927D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140B927D0::String_140B927D0, String_140B927D0::SetSize, String_140B927D0::~String_140B927D0, ??_GString_140B927D0@@QEAAPEAXI@Z, Presence_140B927D0::~Presence_140B927D0, ??_GPresence_140B927D0@@QEAAPEAXI@Z, UString_140B927D0::?$Optional_140B927D0::?$Optional_140B927D0, UString_140B927D0::?$Optional_140B927D0::~?$Optional_140B927D0, _K::?$Optional_140B927D0::?$Optional_140B927D0, _K::?$Optional_140B927D0::~?$Optional_140B927D0, UPresence_140B927D0::?$Optional_140B927D0::?$Optional_140B927D0, UPresence_140B927D0::?$Optional_140B927D0::~?$Optional_140B927D0, I::?$Optional_140B927D0::?$Optional_140B927D0, I::?$Optional_140B927D0::~?$Optional_140B927D0, Info_140B927D0::Info_140B927D0, Info_140B927D0::~Info_140B927D0, Holder_140B927D0::Get, std::_N$00::?$_Atomic_storage::load, AccountStorage_140B927D0::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140B927D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "26fe27d6dd53920ccc2042f3cc1975ff7e3b75fa88479f74df7bee62c9ca48ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:46:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140B927D0: 10 byte(s) differ, first at +0x38: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not compared (no marker and not ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B927D0: 10 byte(s) differ, first at +0x38: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not compared (no marker and not "
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B93340",
+ "target": "sub_0000000140B93340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140BC8ED0::UnlockReader, Lock_140BC8ED0::UnlockWriter, ReadHold_140BC8ED0::ReadHold_140BC8ED0, ReadHold_140BC8ED0::~ReadHold_140BC8ED0, WriteHold_140BC8ED0::WriteHold_140BC8ED0, WriteHold_140BC8ED0::~WriteHold_140BC8ED0, Guard_140BC8ED0::Guard_140BC8ED0, Guard_140BC8ED0::Unlock, Guard_140BC8ED0::~Guard_140BC8ED0, String_140B93340::String_140B93340, String_140B93340::~String_140B93340, Infos_140B93340::Infos_140B93340, Infos_140B93340::~Infos_140B93340, std::_N$00::?$_Atomic_storage::load, AccountStorage_140B93340::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140B93340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ed349e648603d9b1307a458c34e5710f5c5996c96bd39afc300a2783b68f0d14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:46:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140B93340: 10 byte(s) differ, first at +0x39: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not compared (no marker and not ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B93340: 10 byte(s) differ, first at +0x39: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not compared (no marker and not "
+  }
+ ]
+}

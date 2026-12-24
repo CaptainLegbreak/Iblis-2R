@@ -33,7 +33,7 @@ struct Object_140481200;
 void sub_0000000140481200(Object_140481200* pObject);   // 0x0000000140481200
 struct Presence_140B927D0
 {
-    unsigned long long unk0x000[0x120 / 8];
+    unsigned long long unk0x000[0x100 / 8];
 
     ~Presence_140B927D0() { sub_0000000140481200((Object_140481200*)this); }
 };
@@ -87,15 +87,15 @@ struct Session_140B927D0
     Store_140B927D0 tStore;                 // 0x0000F0
     char unk0x0000F1[0x50819C - 0xF1];
     // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5).
-    std::atomic<int> nState;                // 0x50819C
+    std::atomic<bool> bReady;                // 0x50819C
 };
 struct AccountStorage_140B927D0
 {
-    char unk0x0000[0x2AF8];
-    Session_140B927D0* pSession;            // 0x2AF8
-    Holder_140B927D0 tHolder;               // 0x2B00
+    char unk0x0000[0x2878];
+    Session_140B927D0* pSession;            // 0x2878
+    Holder_140B927D0 tHolder;               // 0x2880
 
-    bool IsReady() const { return pSession && pSession->nState.load() == 1; }
+    bool IsReady() const { return pSession && pSession->bReady.load(); }
 };
 
 // The number of the account that is signed in, or 0.
