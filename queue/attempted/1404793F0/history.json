@@ -1,0 +1,44 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:00:23Z",
+  "released": "2026-12-22 07:04:23Z",
+  "reason": "LTCG inter-procedural regalloc: q kept in r11 across leaf callee 140B4F5E0; needs callee clobber info",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001404793F0: ours is 237 bytes, the original is 238",
+  "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:47:31Z",
+  "released": "2026-12-22 09:53:17Z",
+  "reason": "every instruction right, callee-saved registers dealt out differently, see NOTES",
+  "compiles": 34,
+  "distance": 1001,
+  "last_problem": "sub_00000001404793F0: ours is 240 bytes, the original is 238"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:08:40Z",
+  "released": "2026-12-22 10:09:23Z",
+  "reason": "all 74 instructions right, rbp and r14 swapped; see NOTES.md",
+  "compiles": 109,
+  "distance": 1001,
+  "last_problem": "sub_00000001404793F0: ours is 240 bytes, the original is 238"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:47:30Z",
+  "released": "2026-12-22 10:50:15Z",
+  "reason": "rbp and r14 swapped, everything else right; lambda copies and an int flag don't help; see NOTES.md",
+  "compiles": 150,
+  "distance": 166,
+  "last_problem": "sub_00000001404793F0: ours is 241 bytes, the original is 238",
+  "best": true
+ }
+]

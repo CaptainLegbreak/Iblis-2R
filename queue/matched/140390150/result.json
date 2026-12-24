@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140390150",
+ "target": "D2GAME_SHRINES_Refill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value, AddUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140390150"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x198",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1be",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e4f77c1ca136ae9787e921a397810b23681504938395cf7b519acfc97b89b4c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:55:26",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

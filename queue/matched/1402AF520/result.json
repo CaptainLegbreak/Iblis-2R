@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402AF520",
+ "target": "sub_00000001402AF520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, Overlap"
+ ],
+ "functions_verified": [
+  "0x00000001402AF520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "49de6d2ae04bb7615d8eeeae596209a04ecabdb699a27da631e8f88b4bc6ec2d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:58:16",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

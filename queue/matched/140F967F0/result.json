@@ -2,45 +2,31 @@
  "status": "MATCHED",
  "va": "0x0000000140F967F0",
  "target": "sub_0000000140F967F0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindId_140F967F0, UValue_140F967F0::?$Span_140F967F0::GetSize, UValue_140F967F0::?$Span_140F967F0::End, Advance_140F967F0, Advance_140F967F0"
+ ],
  "functions_verified": [
   "0x0000000140F967F0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
+ "standin": [],
  "imports": {},
- "source_sha256": "b8f0fa04781a4aa6bfaa2cd54784dc4642558b81c5b085bdb510272069231ac6",
+ "source_sha256": "f000ef1a4b8e4e721f95461461ececa534de995e55ade2356c21d5690bed8924",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 13:37:41",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
- "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:05:56",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:01:27",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:42:55",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:48Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-23 20:26:29"
 }

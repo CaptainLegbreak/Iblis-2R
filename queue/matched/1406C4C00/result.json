@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C4C00",
+ "target": "Message_1406C5160::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteInt32ToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteBoolToArray, google::protobuf::internal::?A0x1ddcd597::Inline_WriteStringToArray, google::protobuf::internal::?A0x1ddcd597::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x1ddcd597::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x1ddcd597::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x1ddcd597::WireFormatLite_WriteFixed32ToArray, Message_1406C5160::has_field_18, Message_1406C5160::field_18, Message_1406C5160::has_field_1c, Message_1406C5160::field_1c, Message_1406C5160::field_20_size, Message_1406C5160::field_20, Message_1406C5160::has_field_30, Message_1406C5160::field_30, Message_1406C5160::has_field_34, Message_1406C5160::field_34, Message_1406C5160::has_field_38, Message_1406C5160::field_38, Message_1406C5160::has_field_40, Message_1406C5160::field_40, Message_1406C5160::has_field_44, Message_1406C5160::field_44, Message_1406C5160::has_field_68, Message_1406C5160::field_68, Message_1406C5160::field_48_size, Message_1406C5160::field_48, Message_1406C5160::field_58_size, Message_1406C5160::field_58, Message_1406C5160::has_field_6c, Message_1406C5160::field_6c, Message_1406C5160::has_field_6d, Message_1406C5160::field_6d, Message_1406C5160::has_field_6e, Message_1406C5160::field_6e, Message_1406C5160::has_field_6f, Message_1406C5160::field_6f, Message_1406C5160::has_field_74, Message_1406C5160::field_74, Message_1406C5160::has_field_70, Message_1406C5160::field_70, Message_1406C5160::has_field_75, Message_1406C5160::field_75, Message_1406C5160::has_field_76, Message_1406C5160::field_76, Message_1406C5160::has_field_77, Message_1406C5160::field_77, Message_1406C5160::has_field_78, Message_1406C5160::field_78, Message_1406C5160::has_field_7c, Message_1406C5160::field_7c, Message_1406C5160::has_field_80, Message_1406C5160::field_80, Message_1406C5160::has_field_84, Message_1406C5160::field_84, Message_1406C5160::has_field_88, Message_1406C5160::field_88, Message_1406C5160::has_field_8c, Message_1406C5160::field_8c, Message_1406C5160::has_field_90, Message_1406C5160::field_90, Message_1406C5160::unknown_fields, google::protobuf::H::?$RepeatedField::size, google::protobuf::H::?$RepeatedField::Get, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406C4C00",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "3567a1d0b91fc45772f6bfce94aa9092c730271b0b8f4a9632aa7b2240e041eb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:20:32",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

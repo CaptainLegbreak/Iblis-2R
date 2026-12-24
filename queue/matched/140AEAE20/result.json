@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AEAE20",
+ "target": "sub_0000000140AEAE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorText_140AEAE20, CopyLiteral_140AEAE20, CopyLiteral_140AEAE20, CopyLiteral_140AEAE20, FileFinder_140AEAE20::FileFinder_140AEAE20, FileFinder_140AEAE20::~FileFinder_140AEAE20, FileFinder_140AEAE20::Next, IsDigit_140AEAE20, IsDataFileName_140AEAE20"
+ ],
+ "functions_verified": [
+  "0x0000000140AEAE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10cada57a4b7e413fb1b11e3ba2a47ac4fed91e7890b97f58a7f45697c137eaa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:20:44",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:32:16Z",
+   "released": "2026-12-22 12:32:25Z",
+   "reason": "One byte: the overflow flag passed to 0x140B54150 is at [rsp+40h] in the image and [rsp+41h] in ours, behind the found entry's directory flag. See NOTES",
+   "compiles": 13,
+   "distance": 1,
+   "last_problem": "sub_0000000140AEAE20: 1 byte(s) differ, first at +0x29d: ours 41 4c 8d 44 24 44 48 8d / original 40 4c 8d 44 24 44 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

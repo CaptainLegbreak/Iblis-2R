@@ -62,8 +62,8 @@ typedef struct compile_data {
 #define SET_BIT(c) start_bits[c/8] |= (1 << (c&7))
 
 #define _pcre_utf8_table1_size 6   // a const of pcre_tables.c, which the link folded
-extern const int _pcre_utf8_table1[6];   // 0x00000001416D4F28
-extern const int _pcre_utf8_table2[6];   // 0x00000001416D5028
+extern const int _pcre_utf8_table1[6];   // 0x00000001415ECF38
+extern const int _pcre_utf8_table2[6];   // 0x00000001415ED458
 
 static unsigned int _pcre_ord2utf(pcre_uint32 cvalue, pcre_uchar *buffer)
 {
@@ -84,11 +84,11 @@ return i + 1;
 }
 
 // The link knew that `cd` and what it points to never overlap `start_bits`; `__restrict` says so here. Proof: the function's
-// address is never taken and all its calls (0x00000001412E661A, 0x00000001412E698D, 0x00000001412E69C5 and 0x00000001412E6A03) are in set_start_bits (0x00000001412E6340), which hands
+// address is never taken and all its calls (0x00000001412E661A, 0x00000001412E698D, 0x00000001412E69C5 and 0x00000001412E6A03) are in set_start_bits (0x00000001412617F0), which hands
 // on its own `start_bits` and `cd` unchanged. set_start_bits is called by itself (0x00000001412E63F1, 0x00000001412E646F),
 // again unchanged, and by pcre_study (0x00000001412E6D11) with its own locals `pcre_uint8 start_bits[32]` and
 // `compile_data compile_block`, two separate objects whose addresses go nowhere else.
-// 0x00000001412E5FC0
+// 0x0000000141261470
 void set_type_bits(pcre_uint8 *start_bits, int cbit_type, unsigned int table_limit, compile_data * __restrict cd)
 {
 register pcre_uint32 c;

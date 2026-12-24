@@ -2,9 +2,9 @@
 """Checks that a variable the unit defines sits at one address (Comparer.place and torn in tools/match.py). Run after any
 change to them.
 
-1. 0x140079D20 and 0x1407CCEB0 with the right sources are EQUAL.
-2. Must fail, each with bytes that are equal everywhere: in 0x140079D20 the member only the destructor touches at other
-   offsets (as it was recorded, 0x10 too low, and 8 too high), in 0x1407CCEB0 the last use of the settings one byte off.
+1. 0x14006EFD0 and 0x14075BF80 with the right sources are EQUAL.
+2. Must fail, each with bytes that are equal everywhere: in 0x14006EFD0 the member only the destructor touches at other
+   offsets (as it was recorded, 0x10 too low, and 8 too high), in 0x14075BF80 the last use of the settings one byte off.
    The message names the variable and both addresses.
 3. The same wrong sources are EQUAL without the check, so nothing else notices them.
 4. By hand: what is one variable and what isn't. Two references that agree, two variables, one function at two addresses
@@ -17,7 +17,7 @@ from common import *
 import match
 
 tmp, fails, img = tempfile.mkdtemp(prefix='iblis-oneaddress-test-'), [], Image(settings()['image'])
-text = {va: open(os.path.join(HERE, 'match_tests', 'oneaddress_%s.cpp' % va)).read() for va in ('140079D20', '1407CCEB0')}
+text = {va: open(os.path.join(HERE, 'match_tests', 'oneaddress_%s.cpp' % va)).read() for va in ('14006EFD0', '14075BF80')}
 GAP, LAST = '    char _unk0xE40[0x10];                   // 0xE40\n', '+ 0x10'
 
 
@@ -37,11 +37,11 @@ try:
         r = run(va, source)
         if r['status'] != 'EQUAL':
             fails.append('1: 0x%s: %s %s' % (va, r['status'], r['problems'][:1]))
-    assert GAP in text['140079D20']
+    assert GAP in text['14006EFD0']
     WRONG = {
-        'the member as recorded': ('140079D20', text['140079D20'].replace(GAP, ''), 0x10, '0x141f892a0'),
-        'the member after a longer gap': ('140079D20', text['140079D20'].replace('_unk0xE40[0x10]', '_unk0xE40[0x20]'), 0x10, '0x141f892a0'),
-        'the settings a byte off': ('1407CCEB0', last(text['1407CCEB0'], '+ 0x11'), 1, '0x1420684b0'),
+        'the member as recorded': ('14006EFD0', text['14006EFD0'].replace(GAP, ''), 0x10, '0x141e99e90'),
+        'the member after a longer gap': ('14006EFD0', text['14006EFD0'].replace('_unk0xE40[0x10]', '_unk0xE40[0x20]'), 0x10, '0x141e99e90'),
+        'the settings a byte off': ('14075BF80', last(text['14075BF80'], '+ 0x11'), 1, '0x141f78ec0'),
     }
     torn = match.Comparer.torn
     for what, (va, source, off, right) in WRONG.items():

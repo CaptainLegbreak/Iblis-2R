@@ -1,20 +1,42 @@
-// bgs::protocol::leaderboard::v1::client::GetRanksByEntityIdsResponse::MergeFrom, as protoc wrote it in leaderboard_service.pb.cc
+// bgs::protocol::channel::ChannelRole::SerializeWithCachedSizesToArray, as protoc wrote it in channel_role_set.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt32
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/channel_role_set.pb.h"
 #include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/channel_role_set.ltcg.h"
 
 // 0x00000001411B3DC0
-#line 3217 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\leaderboard_service.pb.cc"
-void bgs::protocol::leaderboard::v1::client::GetRanksByEntityIdsResponse::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const GetRanksByEntityIdsResponse* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const GetRanksByEntityIdsResponse*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+::google::protobuf::uint8* bgs::protocol::channel::ChannelRole::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.ChannelRole)
+  // optional uint32 id = 1;
+  if (has_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(1, this->id(), target);
   }
+
+  // optional .bgs.protocol.RoleState state = 2;
+  if (has_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->state(), target);
+  }
+
+  // optional .bgs.protocol.channel.ChannelPrivilegeSet privilege = 3;
+  if (has_privilege()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->privilege(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.ChannelRole)
+  return target;
 }

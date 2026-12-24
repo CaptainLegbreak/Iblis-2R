@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141318A20",
+ "target": "sub_0000000141318A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Holder_14130A520::Holder_14130A520, Text_141318A20::Text_141318A20, Callback_141318A20::Callback_141318A20, Record_13A7D40::Record_13A7D40, RecordPtr_141318A20::~RecordPtr_141318A20, Insert_141318A20"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141318A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4925f1029c0f1285f21e50afc8114fb783537c007f49536e35495b47858963b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:07:00",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

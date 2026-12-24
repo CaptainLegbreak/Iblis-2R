@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:21:45",
+  "released": "2026-12-14 09:25:07",
+  "reason": "owner member reloaded right after the addref instead of at the priority check; register assignment follows (195 vs 200 B)",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_0000000140F50150: ours is 195 bytes, the original is 200",
+  "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:54:28Z",
+  "released": "2026-12-23 05:10:57Z",
+  "reason": "owner is reloaded after the last store in the original; ours keeps it in a register or loads it early (768 forms)",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "p is not defined in the object (inlined away? make it non-static)"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB9D80",
+ "target": "sub_0000000140BB9D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, Value::Value, Value::~Value"
+ ],
+ "functions_verified": [
+  "0x0000000140BB9D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5cce7d13efbd30978f3afa8bb4b83829658f4e9c8d1a9014e8b5ee1200b534fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 05:13:15",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

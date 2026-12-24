@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:14:58Z",
+  "released": "2026-12-21 05:19:35Z",
+  "reason": "D3D12-style device setup through g_141C1C470 vtable calls; the original pushes rbx and never uses it, an LTCG saved-but-unused register",
+  "compiles": 1,
+  "distance": 1384,
+  "last_problem": "sub_00000001404B1310: ours is 3 bytes, the original is 387",
+  "best": true
+ }
+]

@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A4B30",
+ "target": "Message_1406A4B30::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_14132B2C0::Clear, Message_1406A4B30::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A4B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e216973957abb2456153a70f9faf1342115e43d8b134edfbba764c88a515077d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:17:21",
+ "contributor": "claude",
+ "chat": "2r-c12q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q7",
+   "contributor": "claude-cloud-c9",
+   "claimed": "2026-12-15 03:22:18",
+   "released": "2026-12-15 03:26:11",
+   "reason": "protobuf Clear family: byte-equal except shrink-wrapped rdi save slot [rsp+0x38] orig vs [rsp+0x30] ours; tried flat, UnknownSet*& helper, forceinline, lambda, const& alias of this (see NOTES)",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001406A4B30: 2 byte(s) differ, first at +0x4d: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:20:34Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

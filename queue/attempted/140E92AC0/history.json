@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-19 22:30:11",
+  "released": "2026-12-19 22:42:13",
+  "reason": "constants kept in registers in the original; ours folds them; notes in NOTES.md",
+  "compiles": 5,
+  "distance": 1029,
+  "last_problem": "sub_0000000140E92AC0: ours is 265 bytes, the original is 294",
+  "best": true
+ }
+]

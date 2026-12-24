@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BF7DB0",
+ "target": "sub_0000000140BF7DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Record_140BF7DB0::Record_140BF7DB0, Record_140BF7DB0::Record_140BF7DB0, RecordVector_140BF7DB0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140BF7DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4061a7afc3e1be0ad7d3de714a1b79c5c641bfaedd35c118aa45c97b185cd138",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:32:03",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

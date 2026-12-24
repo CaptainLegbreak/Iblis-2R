@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014018B8D0",
+ "target": "sub_000000014018B8D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014018B8D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x43",
+   "callee": "0x00000001400CB260",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x73",
+   "callee": "0x00000001400CB260",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2ebedb858af5a61a203a9b7d63cc6c54ab35daa27d8e8b8e0a73cc38f162f6c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:16:03",
+ "contributor": "claude",
+ "chat": "2r-l8q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

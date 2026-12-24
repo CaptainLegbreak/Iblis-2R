@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD14E0",
+ "target": "sub_0000000140CD14E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CD14E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f7c55ec6ccdc0f63c212c46991bca616baf161171ac5f508c0fa1e455a7923fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:24:34",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:27:48Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

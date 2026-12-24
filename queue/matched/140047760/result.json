@@ -7,10 +7,10 @@
   "0x0000000140047760"
  ],
  "restored": [],
- "source_sha256": "a853af3e8c17bb325da93ebaf154062a71c5aecdb38876534c58d9ddd4477885",
+ "source_sha256": "909f142d7e9383e0f353fe5d1d5507bbdddf83579a2ba818dcc6f659d70f8365",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:51:49",
+ "time": "2026-12-11 14:51:51",
  "contributor": "claude",
  "attempts": 1,
  "history": [],
@@ -36,6 +36,16 @@
     "string literals"
    ],
    "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

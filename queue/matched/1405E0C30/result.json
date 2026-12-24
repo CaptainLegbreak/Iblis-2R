@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E0C30",
+ "target": "sub_00000001405E0C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mix_1405E0C30"
+ ],
+ "functions_verified": [
+  "0x00000001405E0C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "020bde83a3883e4a6742b9e567a18e2350a630f232c8584cff6c3e5dd9ef771a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:11:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42"
+}

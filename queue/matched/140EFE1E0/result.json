@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EFE1E0",
+ "target": "Allocator_140EFE1E0::sub_0000000140EFE1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Alloc_140EFE1E0, Lock_140EFE1E0::Lock_140EFE1E0, Lock_140EFE1E0::~Lock_140EFE1E0, FreeSlots_140EFE1E0::Pop, Pool_140EC1DA0::Pop, Ref_140EFE1E0::Ref_140EFE1E0"
+ ],
+ "functions_verified": [
+  "0x0000000140EFE1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "330e4d18fa089e864d72046ead1d2027f25db2134bcd9b8f855ae7021adf1816",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:46:56",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:40:08Z",
+   "released": "2026-12-21 05:45:04Z",
+   "reason": "pool acquire: shape right, registers differ (original saves an unused rbx; see 140E5AD70)",
+   "compiles": 1,
+   "distance": 1008,
+   "last_problem": "Allocator_140EFE1E0::Allocate: ours is 290 bytes, the original is 282",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

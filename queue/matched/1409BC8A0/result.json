@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409BC8A0",
+ "target": "CmdList_1409BC8A0::SetResources",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409BC8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "26baee328b638054de7c758d7e882bf10a071ece24217afb679d14dae3d508e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:46:28",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:49:04"
+}

@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110AD10",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x001f2a59::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110AD10::has_bit0, Message_14110AD10::has_bit1, Message_14110AD10::unknown_fields, Message_14110AD10::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110AD10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69dd3f26bb022cc79c3eb8a81a087c6f9d4409a759453b5ae9a02fc0fd04b49f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:13:39",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-17 01:45:37",
+   "released": "2026-12-17 01:46:41",
+   "reason": "175 vs 160: logic matches, but the original keeps nTotal in r8 and this in r9 across the call to middleware 1409F32A0 (Size), so no frame. Needs LTCG register knowledge of that middleware callee; a declaration makes us save to rbx/rdi.",
+   "compiles": 2,
+   "distance": 1015,
+   "last_problem": "sub_000000014110AD10: ours is 175 bytes, the original is 160",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:34:07Z",
+   "released": "2026-12-21 03:39:06Z",
+   "reason": "protobuf ByteSize family (LTCG keeps r8 across 0x1409F32A0)",
+   "compiles": 1,
+   "distance": 1015,
+   "last_problem": "sub_000000014110AD10: ours is 175 bytes, the original is 160"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

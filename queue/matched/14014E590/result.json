@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014014E590",
+ "target": "sub_000000014014E590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner::Current"
+ ],
+ "functions_verified": [
+  "0x000000014014E590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "31bf34145dee3a1573d28079124fd2c622590881788de832344d98f07e0acf55",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:04:46",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

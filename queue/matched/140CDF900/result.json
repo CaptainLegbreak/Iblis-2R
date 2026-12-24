@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CDF900",
+ "target": "sub_0000000140CDF900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Control_140CDF900::Control_140CDF900, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140CDF900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d05756fec2131e78d0e2b330fc3d02589a4461fb5d85f2c353c3c96d1b30ca28",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:27:56",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "new",
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "va": "0x00000001411BDA00",
  "target": "sub_00000001411BDA00",
  "problems": [
-  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1411BDA00, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1411BDA00::~Base_1411BDA00"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
   "0x00000001411BDA00"
@@ -11,40 +11,58 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "e48e202c0ef2f03dbdb348c712c80274809e99e9a1633d11b9dea97ad6233c46",
+ "source_sha256": "f7dd65724da84f9be3aedfbe53fa9cf2cdcd8a4d462b9ee65d49e89a25285488",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 20:47:24",
+ "time": "2026-12-13 23:55:22",
  "contributor": "claude",
- "chat": "2r-9zy1",
+ "chat": "2r-bulk1",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-uct3",
+   "chat": null,
    "contributor": "claude",
-   "claimed": "2026-12-19 21:42:07",
-   "released": "2026-12-19 21:45:53",
-   "reason": "register swap (this in rsi, string in rdi); see NOTES.md",
-   "compiles": 12,
+   "claimed": "",
+   "released": "2026-12-13 00:44:10",
+   "compiles": 1,
    "distance": null,
-   "last_problem": "Owner_1411BDA00::~Owner_1411BDA00+0x91: g_000000014176C5F0 is marked 0x14176c5f0 but the original uses 0xcc63e11e"
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 05:53:26",
+ "verified": "2026-12-15 23:33:46",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
+   "verified": "2026-12-19T22:42:40Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:06:10Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

@@ -28,21 +28,21 @@ struct D2UnitStrc
     char unk0x90[0x12D];
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
-struct Record_14025BCE0
+struct Record_140214DE0
 {
     char unk0x000[0x142];
     unsigned char nThrowable;               // 0x142
 };
 
-int IsA(void* pItem, int nType);   // 0x0000000140273980
-Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-void sub_00000001403AFC50(void* pContext, void* pObject, bool bMatched);   // 0x00000001403AFC50
-int sub_0000000140272840(D2UnitStrc* pItem);   // 0x0000000140272840
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
-void sub_000000014035D530(D2ClientStrc* pClient, D2UnitStrc* pItem, unsigned int nOwnerId, int nStat, int nValue, unsigned short nLayer);   // 0x000000014035D530
-void sub_000000014031E090(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem);   // 0x000000014031E090
+int IsA(void* pItem, int nType);   // 0x000000014022CD00
+Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
+void sub_0000000140363F40(void* pContext, void* pObject, bool bMatched);   // 0x0000000140363F40
+int sub_000000014022BB30(D2UnitStrc* pItem);   // 0x000000014022BB30
+void sub_000000014020E5D0(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
+void sub_00000001403122E0(D2ClientStrc* pClient, D2UnitStrc* pItem, unsigned int nOwnerId, int nStat, int nValue, unsigned short nLayer);   // 0x00000001403122E0
+void sub_00000001402D45A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem);   // 0x00000001402D45A0
 
 inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
 {
@@ -65,17 +65,17 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned shor
     StatList* pStatList = pUnit->pStatListEx;
     if (!pStatList)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nItemsTxtVersion, nStat);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nItemsTxtVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStatList, nStat << 16 | nLayer, pRecord);
+    return sub_000000014020BB70(pStatList, nStat << 16 | nLayer, pRecord);
 }
 
 inline bool ITEMS_CheckIfThrowable(D2UnitStrc* pItem)
 {
     if (!pItem || pItem->dwUnitType != 4)
         return false;
-    Record_14025BCE0* pItemsTxt = sub_000000014025BCE0(pItem->nItemsTxtVersion, pItem->dwClassId);
+    Record_140214DE0* pItemsTxt = sub_0000000140214DE0(pItem->nItemsTxtVersion, pItem->dwClassId);
     D2_ASSERT(pItemsTxt);
     return pItemsTxt->nThrowable != 0;
 }
@@ -85,19 +85,19 @@ inline void ITEMS_SetDurability(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nDurab
     if (pUnit->dwUnitType == 0)
     {
         D2ClientStrc* pClient = pUnit->pPlayerData->pClient;
-        sub_0000000140254410(pItem, 72, nDurability, 0);
+        sub_000000014020E5D0(pItem, 72, nDurability, 0);
         if (pClient)
-            sub_000000014035D530(pClient, pItem, 0, 72, nDurability, 0);   // the third one is not read; the original does not show what it was
+            sub_00000001403122E0(pClient, pItem, 0, 72, nDurability, 0);   // the third one is not read; the original does not show what it was
     }
     else
     {
-        sub_0000000140254410(pItem, 72, nDurability, 0);
+        sub_000000014020E5D0(pItem, 72, nDurability, 0);
     }
 }
 
 // Wears a weapon by a chance: a throwing one loses one of its stack, any other nLoss of its durability, and breaks at 0.
-// 0x000000014046B580
-void sub_000000014046B580(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nChance, int nLoss)
+// 0x000000014041FE20
+void sub_000000014041FE20(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nChance, int nLoss)
 {
     if (!IsA(pItem, 45))
         return;
@@ -107,10 +107,10 @@ void sub_000000014046B580(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pIte
         {
             const int nRoll = SEED_RollRandomNumber(UNITS_GetSeed(pUnit)) % 100;
             if (nRoll < nChance)
-                sub_00000001403AFC50(pGame, pUnit, false);
+                sub_0000000140363F40(pGame, pUnit, false);
         }
     }
-    else if (sub_0000000140272840(pItem))
+    else if (sub_000000014022BB30(pItem))
     {
         const int nRoll = SEED_RollRandomNumber(UNITS_GetSeed(pUnit)) % 100;
         if (nRoll < nChance)
@@ -121,7 +121,7 @@ void sub_000000014046B580(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pIte
             if (nDurability)
                 ITEMS_SetDurability(pUnit, pItem, nDurability);
             else
-                sub_000000014031E090(pGame, pUnit, pItem);
+                sub_00000001402D45A0(pGame, pUnit, pItem);
         }
     }
 }

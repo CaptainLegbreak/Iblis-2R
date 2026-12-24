@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FFE190",
+ "target": "Allocator_140FFE190::sub_0000000140FFE190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Alloc_140FFE190, Lock_140FFE190::Lock_140FFE190, Lock_140FFE190::~Lock_140FFE190, FreeSlots_140FFE190::Pop, Pool_140EC26B0::Pop, Ref_140FFE190::Ref_140FFE190"
+ ],
+ "functions_verified": [
+  "0x0000000140FFE190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1810456f054e453a4fc33b3eba3ce9ace4e645b754536f87b18e41927a4c932",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:47:23",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:07:30Z",
+   "released": "2026-12-21 05:08:43Z",
+   "reason": "pool slot Acquire family: rbx saved/restored but never used (LTCG); with a do-while over the blocks our prologue matches except one register fewer (out r14/first r15/block rsi/index edi in the original). Draft in work/140FFE190",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "Allocator_140FFE190::Acquire: ours is 255 bytes, the original is 262",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

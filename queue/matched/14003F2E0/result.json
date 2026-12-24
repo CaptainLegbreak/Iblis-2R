@@ -8,29 +8,15 @@
  ],
  "restored": [],
  "ltcg": [],
- "imports": {
-  "InitializeSRWLock": "0x00000001415DC548"
- },
- "source_sha256": "a4d6fc67d89a13abdec15e0b9ac0838de8a84d36d5b23e65981aae2517098a23",
+ "imports": {},
+ "source_sha256": "1889b05cf89d2830542d48ca2963646520e1925418ca5b48e4c8c8fcb2a12af1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:59:19",
+ "time": "2026-12-12 05:56:12",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 2,
+ "chat": "2r-fla4",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:11:42",
- "reworks": [
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-12 07:14:39"
 }

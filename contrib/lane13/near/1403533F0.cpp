@@ -14,7 +14,7 @@ struct D2QuestStatePacketStrc
     uint16_t nQuest;                        // 0x01
 };
 #pragma pack(pop)
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
@@ -33,22 +33,22 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 
 __forceinline int QUESTS_GetPlayerQuestState(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nQuest, int nState)
 {
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
     return QUESTRECORD_GetQuestState(pQuestFlags, nQuest, nState);
 }
 
 __forceinline void QUESTS_SetPlayerQuestState(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nQuest, int nState)
 {
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pGame, pPlayer);
     D2_ASSERT(pQuestFlags);
     QUESTRECORD_SetQuestState(pQuestFlags, nQuest, nState);
 }
 
 // Client quest packet (3 bytes): for a quest below 42 that the player has finished and not yet marked, sets its
 // state 12 and returns 0; returns 1 otherwise.
-// 0x00000001403533F0
-int sub_00000001403533F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t* pData, int nSize)
+// 0x00000001403081C0
+int sub_00000001403081C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t* pData, int nSize)
 {
     D2_ASSERT(nSize == 3);
     D2QuestStatePacketStrc tPacket = *(D2QuestStatePacketStrc*)pData;

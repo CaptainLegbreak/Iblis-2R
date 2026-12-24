@@ -2,45 +2,22 @@
  "status": "MATCHED",
  "va": "0x000000014038C3A0",
  "target": "sub_000000014038C3A0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_GetQuestData"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014038C3A0"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x90",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
+ "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "631708af7550bcadae075d7375a494723770d6ba2d42318008809d8e9d3b2930",
+ "source_sha256": "7b22fa5519f6f774afaf3c9c5cffb482de5584e38231b2ea4cd137b0c6526198",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:13:29",
- "contributor": "claude-lane6",
- "chat": "2r-zsni",
- "attempts": 1,
+ "time": "2026-12-14 10:05:33",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 10:32:44",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:09:59Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 21:57:11"
 }

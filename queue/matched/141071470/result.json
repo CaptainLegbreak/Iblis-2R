@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141071470",
+ "target": "sub_0000000141071470",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141071470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b65b4fefa0187cdcb3176efdd12d450900f24c631adae1f394e9fec8b230b63a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:16:38",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb29",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:05:56",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 23:10:17",
+   "released": "2026-12-13 23:10:29",
+   "reason": "twin of 0x000000014007F140 re-addressed, not equal: candidate.cpp:34: function sub_000000014106F6A0 is declared void(void*) here but void(Object_14106F6A0*) by its definition in 0x000000014106F6A0; use that prototype, or say why it must differ with `//",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

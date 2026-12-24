@@ -14,7 +14,7 @@ namespace io {
 namespace {
 
 // CodedOutputStream::WriteVarint32FallbackToArray.
-// 0x0000000140A6B9B0
+// 0x00000001409F1CA0
 __declspec(noinline) uint8* CodedOutputStream_WriteVarint32FallbackToArray(uint32 value, uint8* target) {
   target[0] = static_cast<uint8>(value | 0x80);
   if (value >= (1 << 7)) {
@@ -45,7 +45,7 @@ __declspec(noinline) uint8* CodedOutputStream_WriteVarint32FallbackToArray(uint3
 }
 
 // CodedOutputStream::WriteVarint64ToArray.
-// 0x0000000140A6BAE0
+// 0x00000001409F1DD0
 __declspec(noinline) uint8* CodedOutputStream_WriteVarint64ToArray(uint64 value, uint8* target) {
   // Splitting into 32-bit pieces gives better performance on 32-bit
   // processors.
@@ -171,43 +171,43 @@ __forceinline uint8* Inline_WriteStringToArray(int field_number, const string& v
 }
 
 // WireFormatLite::WriteUInt64ToArray (and WriteInt64ToArray: the linker folded them).
-// 0x0000000140711FE0
+// 0x00000001406A22E0
 __declspec(noinline) uint8* WireFormatLite_WriteUInt64ToArray(int field_number, uint64 value, uint8* target) {
   return Inline_WriteUInt64ToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteUInt32ToArray.
-// 0x0000000140719C70
+// 0x00000001406A9F70
 __declspec(noinline) uint8* WireFormatLite_WriteUInt32ToArray(int field_number, uint32 value, uint8* target) {
   return Inline_WriteUInt32ToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteBoolToArray.
-// 0x000000014071CC80
+// 0x00000001406ACF80
 __declspec(noinline) uint8* WireFormatLite_WriteBoolToArray(int field_number, bool value, uint8* target) {
   return Inline_WriteBoolToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteStringToArray (and WriteBytesToArray: the linker folded them).
-// 0x0000000140713C40
+// 0x00000001406A3F40
 __declspec(noinline) uint8* WireFormatLite_WriteStringToArray(int field_number, const string& value, uint8* target) {
   return Inline_WriteStringToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteFixed32ToArray.
-// 0x0000000140A6C720
+// 0x00000001409F2A10
 __declspec(noinline) uint8* WireFormatLite_WriteFixed32ToArray(int field_number, uint32 value, uint8* target) {
   return Inline_WriteFixed32ToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteFixed64ToArray.
-// 0x0000000140A6C790
+// 0x00000001409F2A80
 __declspec(noinline) uint8* WireFormatLite_WriteFixed64ToArray(int field_number, uint64 value, uint8* target) {
   return Inline_WriteFixed64ToArray(field_number, value, target);
 }
 
 // WireFormatLite::WriteDoubleToArray.
-// 0x0000000140A93C50
+// 0x0000000140A19F20
 __declspec(noinline) uint8* WireFormatLite_WriteDoubleToArray(int field_number, double value, uint8* target) {
   return Inline_WriteDoubleToArray(field_number, value, target);
 }

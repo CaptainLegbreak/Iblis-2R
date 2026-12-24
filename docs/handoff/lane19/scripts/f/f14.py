@@ -63,11 +63,11 @@ MIN='''inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     D2AiControlStrc* pAiControl = pUnit->pMonsterData->pAiControl;
     if (!pAiControl || !pAiControl->pGame)
         return nullptr;
-    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
+    return sub_000000014032BC80(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
 }
 '''
 F('1404A7310','AITHINK_Fn070_FingerMage: hits or drains its target, backs off when it is hurt, and stalls once its curse holds.',['DCTAMKN','DCTANKM','DCTANMK','DCTAMNK'],'''
-    const int nLifePercentage = sub_0000000140281450(pUnit);
+    const int nLifePercentage = sub_000000014023A4B0(pUnit);
     @VV@
 @ST2@
     if (AIUTIL_IsGettingHit(pUnit))

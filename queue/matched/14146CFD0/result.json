@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146CFD0",
+ "target": "Owner_14146CFD0::AreAllReady",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_14146CFD0::CheckEntries"
+ ],
+ "functions_verified": [
+  "0x000000014146CFD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fe8be562075bc636d3525038cd7594085813a7554c754f564a4f5eb82b79848d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:16:29",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-16 00:11:02"
+}

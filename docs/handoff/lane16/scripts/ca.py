@@ -15,4 +15,4 @@ for t in map(lambda s:int(s,16),sys.argv[1:]):
             a=x[2]; f=next(l[0] for l in reversed(X.L) if l[0]<=a); pre=list(md.disasm_lite(X.D[X.off(f-X.B):X.off(a-X.B)],f))[-14:]
             print(' from %X in %X: '%(a,f)+' ; '.join(q[2]+' '+q[3] for q in pre if 'rsp' in q[3] or any(r in q[3].split(',')[0] for r in('rcx','rdx','r8','r9','ecx','edx','xmm'))))
     print('   stack:', [hex(q[0])+' '+q[2]+' '+q[3] for q in ins if 'rsp' in q[3] and q[2] in('mov','lea','movzx','cmp') and '0x' in q[3]][:14], [q[3] for q in ins if 'rbp + 0x' in q[3]][:10])
-print(len(R), type(R[0][0]), R[0]); print([x for x in R if x[1]=='call' and x[0]==0x140806d20][:3])
+print(len(R), type(R[0][0]), R[0]); print([x for x in R if x[1]=='call' and x[0]==0x140795c00][:3])

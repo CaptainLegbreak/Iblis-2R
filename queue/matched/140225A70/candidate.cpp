@@ -1,65 +1,141 @@
-// The AdvancedStashSlotWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+// Iblis-Codex: PATH_SetUnitAliveCollision (Source/D2Common/PATH/Path.cpp). D2R dropped the "skip" argument.
+// The helpers defined inline have no call here: the link inlined them.
+
+#include "D2Assert.h"
+
+struct D2UnitStrc;
+struct D2DynamicPathStrc
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
-    const void* pVtbl;
+    char aPad000[0x5C];
+    int nMode;                  // 0x5C
+    int nFootprintMask;                     // 0x60
 };
-
-// Finds a type by its name.
-void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern char g_0000000141722798[];   // 0x0000000141722798
-
-struct AdvancedStashSlotWidget_0000000140225A70 : EnumType_000000014014D5A0
+struct Unit
 {
-    AdvancedStashSlotWidget_0000000140225A70(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    int nType;                              // 0x000
+    int nId;                                // 0x004
+    char aPad008[0x30];
+    D2DynamicPathStrc* pPath_38;               // 0x038
+    char aPad040[0x138];
+    int nSizeType;                          // 0x178
+    int nSizeId;                            // 0x17C
+    int nSizeX;                             // 0x180
+    int nSizeY;                             // 0x184
+    char aPad188[0x35];
+    unsigned char nVersion;                 // 0x1BD
+};
+struct Record_1400670E0
+{
+    char aPad000[0x32];
+    short nBaseId;                          // 0x032
+    char aPad034[0x1C8];
+};
+struct D2DataTablesStrc
+{
+    char aPad000[0xF60];
+    int nMonStats;                          // 0xF98
+};
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+struct D2ActiveRoomStrc;
+
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+int sub_0000000140237600(D2UnitStrc* pUnit);   // 0x0000000140237600
+int sub_00000001402376B0(D2UnitStrc* pUnit);   // 0x00000001402376B0
+int sub_0000000140224A70(Unit* pUnit, int nSize);   // 0x0000000140224A70
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_0000000140223CB0(D2UnitStrc* pUnit, int nMode);   // 0x0000000140223CB0
+// iblis: differs the same object under the type this unit uses
+void sub_0000000140225D80(D2DynamicPathStrc* pPath, int nMask);   // 0x0000000140225D80
+void sub_0000000140223A00(D2UnitStrc* pUnit);   // 0x0000000140223A00
+
+inline D2UnitStrc* Cast(Unit* pUnit) { return reinterpret_cast<D2UnitStrc*>(pUnit); }
+
+// The unit's size is kept until its type or class changes.
+inline int UNITS_GetCachedSizeX(Unit* pUnit)
+{
+    if (pUnit->nSizeType != pUnit->nType || pUnit->nSizeId != pUnit->nId)
     {
-        pVtbl = g_0000000141722798;
+        pUnit->nSizeType = pUnit->nType;
+        pUnit->nSizeId = pUnit->nId;
+        pUnit->nSizeX = sub_0000000140237600(Cast(pUnit));
+        pUnit->nSizeY = sub_00000001402376B0(Cast(pUnit));
     }
-    ~AdvancedStashSlotWidget_0000000140225A70()
+    return pUnit->nSizeX;
+}
+inline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+inline int MONSTERS_GetBaseId(Unit* pUnit)
+{
+    int nId = pUnit->nId;
+    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->nVersion, nId);
+    if (pRecord)
+        nId = pRecord->nBaseId;
+    return nId;
+}
+inline bool DATATBLS_IsMonStatsId(unsigned char nVersion, int nId)
+{
+    return nId >= 0 && nId < GetDataTables(nVersion)->nMonStats;
+}
+inline unsigned char UNITS_GetVersion(Unit* pUnit) { return pUnit ? pUnit->nVersion : 0; }
+inline short MONSTERS_GetClass(Unit* pUnit)
+{
+    if (pUnit->nType != 1)
+        return -1;
+    const int nId = MONSTERS_GetBaseId(pUnit);
+    if (!DATATBLS_IsMonStatsId(UNITS_GetVersion(pUnit), nId))
+        return -1;
+    return static_cast<short>(nId);
+}
+inline int UNITS_GetType(Unit* pUnit) { return pUnit ? pUnit->nType : 6; }
+inline int PATH_GetCollisionPattern(Unit* pUnit)
+{
+    int nPattern = sub_0000000140224A70(pUnit, UNITS_GetCachedSizeX(pUnit));
+    switch (MONSTERS_GetClass(pUnit))
     {
-        pVtbl = g_0000000141722798;
+    case 38:
+    case 157:
+    case 158:
+    case 319:
+        nPattern = 5;
+        break;
     }
-};
-
-// A property a layout file can set: where it is in the object and its type.
-struct PropertySize_1401F0850
+    return nPattern;
+}
+__forceinline D2DynamicPathStrc* UNITS_GetDynamicPath(Unit* pUnit)
 {
-    int nSize;                              // 0x00
-    int nCountSize;                         // 0x04
-    long long nCountOffset;                 // 0x08
-};
-struct Property_1401F0850
-{
-    const char* szName;                     // 0x00
-    int nKind;                              // 0x08
-    unsigned long long nOffset;             // 0x10
-    const void* pType;                      // 0x18
-    PropertySize_1401F0850 tSize;           // 0x20
-};
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-
-// A property's kind (int 0, bool 1, float 2, string 3). In the original this is a per-type function of another file that
-// the link inlined, after the compiler had moved the constant part of the table to static data: everything from here on
-// is stored at run time. non-original: the test on the next name's address stands for that call and leaves no code.
-__forceinline int RuntimeKind(int nKind, const char* szNext)
-{
-    if ((unsigned long long)szNext & 3)
-        _ReadWriteBarrier();
-    return nKind;
+    D2_ASSERT(pUnit->nType != 5);
+    return pUnit->pPath_38;
 }
 
-// The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
+// Gives a living monster's path its collision footprint back.
 // 0x0000000140225A70
-EnumType_000000014014D5A0* sub_0000000140225A70()
+void sub_0000000140225A70(Unit* pUnit)
 {
-    static Property_1401F0850 s_aProperties[] = {
-        { nullptr, RuntimeKind(3, "textBox"), 0x5D8, nullptr, { 0x28, -1, -1 } },
-        { "textBox", 4, 0x620, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
-        { "emptyOpacity", 2, 0x618, nullptr, { 4, -1, -1 } },
-        { nullptr, 0, 0, nullptr, {} },
-    };
-    static AdvancedStashSlotWidget_0000000140225A70 s_tType("AdvancedStashSlotWidget", ((long long)sub_0000000140665A70((const char*)("InventoryItemWidget"))), s_aProperties);
-    return &s_tType;
+    const int nType = UNITS_GetType(pUnit);
+    D2_ASSERT(nType == 1);
+    D2DynamicPathStrc* pPath = pUnit->pPath_38;
+    if (pPath && pPath->nFootprintMask == 0x8000)
+    {
+        const int nPattern = PATH_GetCollisionPattern(pUnit);
+        if (UNITS_GetRoom(Cast(pUnit)))
+        {
+            sub_0000000140223CB0(Cast(pUnit), 1);
+            UNITS_GetDynamicPath(pUnit)->nMode = nPattern;
+            sub_0000000140225D80(pPath, 0x100);
+            sub_0000000140223A00(Cast(pUnit));
+        }
+        else
+        {
+            UNITS_GetDynamicPath(pUnit)->nMode = nPattern;
+            sub_0000000140225D80(pPath, 0x100);
+        }
+    }
 }

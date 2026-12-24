@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l32k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:22:11Z",
-  "reason": "settings map lookup (Map::Find shape of 0x14014E2A0 with key 0x825996A80BE4B12E) feeding two open callees (0x14021BF50, 0x14021C250) and a list walk."
- }
-]

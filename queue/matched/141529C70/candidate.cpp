@@ -1,0 +1,11 @@
+// Written by port/autogen.py from the disassembly.
+
+struct Map_14063C460;
+void sub_000000014063C460(Map_14063C460* pMap);   // 0x000000014063C460
+extern Map_14063C460 g_0000000141F73650;   // 0x0000000141F73650
+
+// 0x0000000141529C70
+void sub_0000000141529C70()
+{
+    sub_000000014063C460(&g_0000000141F73650);
+}

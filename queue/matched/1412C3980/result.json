@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001412C3980",
- "target": "Message_1412C3980::MergePartialFromCodedStream",
+ "target": "IdObjectMap_1412C3980::Emplace",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Advance, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, DecodeFloat, ReadFloat"
+  "bodies not compared (no marker and not used by the target): Hash, FindLink, Iterator_1412C3980::Iterator_1412C3980, InsertResult_1412C3980::InsertResult_1412C3980"
  ],
  "functions_verified": [
   "0x00000001412C3980"
@@ -13,26 +13,16 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "462a695c9755eaf8056a2b4ceab090b923ee3d9946c597ea7ce789af3c2831aa",
+ "source_sha256": "317d8d5069dda867fe06c2dab2fe88afc6be96d2f7c029809a72fd8309e2fa1c",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-20 11:20:39",
+ "opt": null,
+ "time": "2026-12-22 00:17:40",
  "contributor": "claude",
- "chat": "2r-c104",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 12:22:16",
- "reworks": [
-  {
-   "contributor": "protogen",
-   "chat": null,
-   "verified": "2026-12-22T13:16:26Z",
-   "verifier": "claude",
-   "what": [
-    "Blizzard's own generated source (Source/Proto)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
 }

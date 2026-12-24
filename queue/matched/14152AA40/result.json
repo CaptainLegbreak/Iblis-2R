@@ -7,33 +7,48 @@
   "0x000000014152AA40"
  ],
  "restored": [],
- "source_sha256": "54fd1d4eecfc5e8c77e23ec8164e5aeda8daaa8e26c760b7de0c323c70a0472b",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "12f014af6aaafb1286d924705c34d6815e943bc1ff3c991e801fb6c806bb6aab",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:06:38",
- "contributor": "claude",
+ "time": "2026-12-19 01:14:56",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb18",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-11 19:32:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-11 19:17:09",
+ "verified": "2026-12-19 02:05:09",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "globals",
    "chat": null,
-   "verified": "2026-12-23T01:25:03Z",
+   "verified": "2026-12-23T04:25:52Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "variables declared as the objects they are"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "literals",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T04:14:44Z",
+   "verified": "2026-12-23T06:14:25Z",
    "verifier": "claude",
    "what": [
-    "string literals"
+    "one declaration per variable"
    ],
    "replaced": "previous2.cpp"
   }

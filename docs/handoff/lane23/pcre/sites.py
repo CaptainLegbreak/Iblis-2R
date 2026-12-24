@@ -7,7 +7,7 @@ if not os.path.exists(P):
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64); C={}
     for k,v in functions().items():
         a=int(k,16)
-        if 0x1412C4000<=a<0x14130AB70+0x400:
+        if 0x1412C4000<=a<0x141285D40+0x400:
             for i in md.disasm(idx.rd(a,v['size']),a):
                 if i.mnemonic in('call','jmp') and i.op_str.startswith('0x'): t=int(i.op_str,16)
                 elif i.mnemonic=='lea' and 'rip' in i.op_str:

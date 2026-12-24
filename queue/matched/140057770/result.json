@@ -7,16 +7,13 @@
   "0x0000000140057770"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {},
- "source_sha256": "4fc22027b80d37877c9d02f5350d6b053e37fbd706eaad632f4f1285338aa6ab",
+ "source_sha256": "552a7fc94f0da68d3ed67e80b4713d7e289dc5f3617d11ebd572aa3546eaeba5",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:26:41",
+ "time": "2026-12-11 14:40:33",
  "contributor": "claude",
- "chat": "2r-whbo",
- "attempts": 1,
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 07:14:39"
+ "verified": "2026-12-11 18:30:20"
 }

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090BAB0",
+ "target": "sub_000000014090BAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_14090BAB0"
+ ],
+ "functions_verified": [
+  "0x000000014090BAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "46992fbb0c49f7c345f0b4007dd14d7ab3c831b0312095131c47300bd35ae600",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:37:32",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:26Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

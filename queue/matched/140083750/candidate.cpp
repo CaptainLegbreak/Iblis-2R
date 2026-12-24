@@ -1,28 +1,22 @@
-struct Entry_083750
+// Runs one request through a stack object: construct, run, close it if it opened, destroy.
+struct Request_140083750
 {
-    int nId;
-    int nPad;
-    void* pData;
-};
+    char _unk0x00[0x18];
+    bool bOpen;                     // +0x18
+    char _unk0x19[0x7];
 
-struct Settings_077F30
-{
-    char pad0[0x80];
-    Entry_083750* pEntries;
-    unsigned long long nCount;
+    Request_140083750();            // 0x0000000140082910
+    ~Request_140083750();           // 0x0000000140085030
+    bool Run(void* pArg);           // 0x0000000140082A00
+    void Close();                   // 0x0000000140080350
 };
-
-extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 
 // 0x0000000140083750
-bool sub_0000000140083750(void* pUnused1, void* pUnused2, int nId)
+bool sub_0000000140083750(void* pArg)
 {
-    Settings_077F30* pRegistry = g_0000000141E11688;
-    Entry_083750* pEnd = pRegistry->pEntries + pRegistry->nCount;
-    for (Entry_083750* pEntry = pRegistry->pEntries; pEntry != pEnd; ++pEntry)
-    {
-        if (pEntry->nId == nId)
-            return true;
-    }
-    return false;
+    Request_140083750 request;
+    bool bResult = request.Run(pArg);
+    if (request.bOpen)
+        request.Close();
+    return bResult;
 }

@@ -2,27 +2,28 @@
  "status": "MATCHED",
  "va": "0x0000000140057300",
  "target": "sub_0000000140057300",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VectorConstructorIterator"
+ ],
  "functions_verified": [
   "0x0000000140057300"
  ],
  "restored": [],
  "ltcg": [],
  "imports": {},
- "source_sha256": "71fc55c1db40d011f44fbd99eb820571f36673494291a999c0568e68de29f0e0",
+ "source_sha256": "62075f7f7c2e0bf319a694dd5207d331371d17aa7e834a88d389a6fc7bfb13dd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 00:00:28",
+ "time": "2026-12-12 23:57:49",
  "contributor": "claude",
- "chat": "2r-pty9",
- "attempts": 9,
+ "attempts": 2,
  "history": [
   {
-   "chat": "2r-pty9",
+   "chat": "2r-y25v",
    "contributor": "claude",
    "claimed": "",
    "released": "2026-12-12 23:25:57",
-   "compiles": 3,
+   "compiles": 1,
    "distance": null,
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "reason": "verifier (claude) could not reproduce the submission"

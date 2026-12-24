@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:35:52",
+  "released": "2026-12-13 09:38:47",
+  "reason": "value-init of 0x60 object: store at +0x20 dropped and one zero register; 96 vs 102 B; see NOTES.md",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_000000014029E6A0: ours is 96 bytes, the original is 102",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-20 00:18:04",
+  "released": "2026-12-20 00:19:34",
+  "reason": "Fresh actual Info96/two Grid40 value-init103/native102; firstGrid count18 extra and pointer/count zero-register phase. Faithful source preserved.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014029E6A0: ours is 103 bytes, the original is 102"
+ }
+]

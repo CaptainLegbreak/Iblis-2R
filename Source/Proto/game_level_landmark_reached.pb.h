@@ -51,7 +51,7 @@ class LevelLandmarkReached;
 class LevelLandmarkReached : public ::google::protobuf::Message {
  public:
   LevelLandmarkReached();
-  virtual ~LevelLandmarkReached();   // 0x0000000140D74B80
+  virtual ~LevelLandmarkReached();   // 0x0000000140CF08B0
 
   LevelLandmarkReached(const LevelLandmarkReached& from);
 
@@ -75,27 +75,27 @@ class LevelLandmarkReached : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LevelLandmarkReached* New() const;   // 0x0000000140D74C20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D75390
+  LevelLandmarkReached* New() const;   // 0x0000000140CF0950
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CF10C0
   void CopyFrom(const LevelLandmarkReached& from);
   void MergeFrom(const LevelLandmarkReached& from);
-  void Clear();   // 0x00000001407285D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406B88D0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D751A0
+  int ByteSize() const;   // 0x0000000140CF0ED0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407286C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406B89C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D74CB0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D75020
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CF09E0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CF0D50
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D75720
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CF1450
 
   // nested types ----------------------------------------------------
 
@@ -186,7 +186,7 @@ class LevelLandmarkReached : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5flevel_5flandmark_5freached_2eproto();
 
   void InitAsDefaultInstance();
-  static LevelLandmarkReached* default_instance_;   // 0x0000000141DEB8D8
+  static LevelLandmarkReached* default_instance_;   // 0x0000000141CFC6A8
 };
 // ===================================================================
 

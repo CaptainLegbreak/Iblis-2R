@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "2 sub_0000000140C87C90: ours is 727 bytes, the original is 663 bodies not compared (no marker and not used by the target): HashName_140C87C90, Event_140C87C90::Ev",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_0000000140C87C90: ours is 727 bytes, the original is 663 bodies not compared (no marker and not used by the target): HashName_140C87C90, Event_140C87C90::Ev"
+ }
+]

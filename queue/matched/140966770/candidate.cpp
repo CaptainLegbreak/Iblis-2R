@@ -1,53 +1,38 @@
-// iblis: std:c++17
-// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<...>, Component...>::traverse: visits the entities of one component's pool
-// that have every other component and none of the excluded ones, and calls the functor with the entity and its components.
-#include <intrin.h>
-#include <cstdint>
-#include <tuple>
+// FreeType (src/base/ftoutln.c): FT_Vector_Transform, with FT_MulFix (ftcalc.c, 64-bit path) inlined.
+typedef long FT_Long;
+typedef long FT_Fixed;
+typedef long FT_Pos;
+typedef long long FT_Int64;
 
-namespace entt { enum class entity : std::uint32_t; }
-struct C0_140966770;
-struct C1_140966770;
-struct C2_140966770;
-struct C3_140966770;
-
-struct Visit_140966770
+struct FT_Vector_140966770
 {
-    void* aCaptures[8];
-
-    void operator()(entt::entity entity, const C0_140966770& t0, const C1_140966770& t1, const C2_140966770& t2, const C3_140966770& t3) const;
+    FT_Pos x;
+    FT_Pos y;
 };
 
-
-// std::apply for the visit, which the original keeps out of line.
-// noalias (non-original): link-time code generation knew that it keeps no pointer to the pack.
-__declspec(noalias) void sub_0000000140966B10(Visit_140966770& tVisit, std::tuple<entt::entity, const C0_140966770&, const C1_140966770&, const C2_140966770&, const C3_140966770&>&& tPack);   // 0x0000000140966B10
-
-namespace std
+struct FT_Matrix_140966770
 {
-inline void apply(Visit_140966770& tVisit, std::tuple<entt::entity, const C0_140966770&, const C1_140966770&, const C2_140966770&, const C3_140966770&>&& tPack)
+    FT_Fixed xx, xy;
+    FT_Fixed yx, yy;
+};
+
+static inline FT_Long FT_MulFix(FT_Long a_, FT_Long b_)
 {
-    sub_0000000140966B10(tVisit, std::move(tPack));
-    // The visit may still write to the pools, so nothing read from them survives the call.
-    _ReadWriteBarrier();
-}
+    FT_Int64 ab = (FT_Int64)a_ * (FT_Int64)b_;
+    return (FT_Long)((ab + 0x8000L - (ab < 0)) >> 16);
 }
 
-#define ENTT_PAGE_SIZE 1024
-#include "entt/entt.hpp"
+// 0x140966770
+void sub_0000000140966770(FT_Vector_140966770* vector, const FT_Matrix_140966770* matrix)
+{
+    FT_Pos xz, yz;
 
-struct C0_140966770 { int aData[52]; };
-struct C1_140966770 { int aData[34]; };
-struct C2_140966770 { int aData[11]; };
-struct C3_140966770 { int aData[24]; };
-struct X0_140966770 { int nUnused; };
-struct X1_140966770 { int nUnused; };
-struct X2_140966770 { int nUnused; };
-struct X3_140966770 { int nUnused; };
-struct X4_140966770 { int nUnused; };
-struct X5_140966770 { int nUnused; };
-struct X6_140966770 { int nUnused; };
-struct X7_140966770 { int nUnused; };
+    if (!vector || !matrix)
+        return;
 
-// 0x0000000140966770
-template void entt::basic_view<entt::entity, entt::exclude_t<X0_140966770, X1_140966770, X2_140966770, X3_140966770, X4_140966770, X5_140966770, X6_140966770, X7_140966770>, const C0_140966770, const C1_140966770, const C2_140966770, const C3_140966770>::traverse<const C0_140966770, Visit_140966770>(Visit_140966770) const;
+    xz = FT_MulFix(vector->x, matrix->xx) + FT_MulFix(vector->y, matrix->xy);
+    yz = FT_MulFix(vector->x, matrix->yx) + FT_MulFix(vector->y, matrix->yy);
+
+    vector->x = xz;
+    vector->y = yz;
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DC360",
+ "target": "sub_00000001403DC360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mon, GetX, GetY, Level"
+ ],
+ "functions_verified": [
+  "0x00000001403DC360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1f3108038c58a721bbcce6ba282a3b2cfa759bf10e0c694c95a6b4e0a683d279",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 13:32:56",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:51:48"
+}

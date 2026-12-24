@@ -45,17 +45,17 @@ struct D2UnitStrc
     char p40[0x118];
     D2UnitStrc* pListNext;                  // 0x158
 };
-void* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
-int sub_00000001403B6880(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);   // 0x00000001403B6880
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_0000000140430EA0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* pUnit, int nMonster, short nFlags);   // 0x0000000140430EA0
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+void* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
+int sub_000000014036AB50(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);   // 0x000000014036AB50
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_00000001403E4E60(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, D2UnitStrc* pUnit, int nMonster, short nFlags);   // 0x00000001403E4E60
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -76,7 +76,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -87,7 +87,7 @@ inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnit
 
 inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
@@ -122,13 +122,13 @@ inline bool IsTown(int nLevelId)
     return false;
 }
 
-// 0x000000014047ABD0
-int sub_000000014047ABD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
+// 0x000000014042F530
+int sub_000000014042F530(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
 {
-    if (!sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill))
+    if (!sub_0000000140067390(pGame->nItemsTxtVersion, nSkill))
         return 0;
     int nUnused;
-    const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, nullptr, &nUnused, nullptr, nullptr);
+    const int nMonster = sub_000000014036AB50(pUnit, 0, nSkill, nullptr, &nUnused, nullptr, nullptr);
     if (nMonster < 0)
         return 0;
     D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
@@ -138,6 +138,6 @@ int sub_000000014047ABD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
     if (!pRoom |\
 | IsTown(GetLevelId(pRoom)))
         return 0;
-    sub_0000000140430EA0(pGame, UNITS_GetRoom(pTarget), 0, 0, pTarget, static_cast<short>(nMonster), 0);
+    sub_00000001403E4E60(pGame, UNITS_GetRoom(pTarget), 0, 0, pTarget, static_cast<short>(nMonster), 0);
     return 1;
 }

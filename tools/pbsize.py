@@ -54,13 +54,13 @@ def vtable(va):
             if i % 8 == 0 and i >= 8 * SLOT_BYTESIZE:
                 vt = i - 8 * SLOT_BYTESIZE
                 slots = [struct.unpack_from('<Q', data, vt + 8 * k)[0] - pbgen.DUMP_BASE for k in range(12)]
-                if slots[11] == 0x140711E80 or all(BASE <= s < BASE + 0x10000000 for s in slots):
+                if slots[11] == 0x1406A2180 or all(BASE <= s < BASE + 0x10000000 for s in slots):
                     return slots
             i = data.find(needle, i + 1)
     raise ValueError('0x%X is not slot %d of a message vtable' % (va, SLOT_BYTESIZE))
 
 
-LIBRARY_CALLS = {0x140A6BCC0, 0x140A6CFB0, 0x140A6C3E0}
+LIBRARY_CALLS = {0x1409F1FB0, 0x1409F32A0, 0x1409F26D0}
 
 
 def image_refs(va):
@@ -72,7 +72,7 @@ def image_refs(va):
             t = int(ops, 16)
             if t not in LIBRARY_CALLS:
                 # MessageSizeNoVirtual: the varint size of the length follows; without it the callee is not a
-                # ByteSize (an out-of-line MessageSizeNoVirtual, 0x140D71DE0)
+                # ByteSize (an out-of-line MessageSizeNoVirtual, 0x140CEDB10)
                 if not any(m2 == 'cmp' and o2.endswith(', 0x80') for _, m2, o2 in code[k + 1:k + 4]):
                     t = -t
                 calls.append(t)
@@ -153,7 +153,7 @@ def draft(va, hoist=None):
             if not re.search(r'inline int %s_size\(\) const' % f['name'], block):
                 raise ValueError('repeated field %s has no %s_size() in the class' % (f['name'], f['name']))
         elif re.match(r'\w+$', f['type']) and f['kind'] not in SIZEFN and f['kind'] not in FIXED \
-                and re.search(r'RepeatedPtrField_14015C740 %s_;' % f['name'], block):
+                and re.search(r'RepeatedPtrField_140131720 %s_;' % f['name'], block):
             f['kind'] = 'message'
         else:
             raise ValueError('repeated field %s: type %s not covered' % (f['name'], f['type']))
@@ -183,11 +183,11 @@ def draft(va, hoist=None):
                 raise ValueError('message type %s is sized by two functions' % f['type'])
         if any(c < 0 for c in calls) and any(re.search(r'\br(9|10|11)d?\b', o) for _, _, o in pbgen.disasm(va)):
             # the image keeps a value in r9-r11 across the out-of-line MessageSizeNoVirtual: LTCG knew its
-            # registers, which a declaration does not give (0x141217770)
+            # registers, which a declaration does not give (0x141192F30)
             raise ValueError('an out-of-line MessageSizeNoVirtual, and the image keeps values in r9-r11 (LTCG)')
         for t, c in subs.items():
             if c < 0:
-                # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x14075AC60): declare
+                # an out-of-line MessageSizeNoVirtual<t> (its ByteSize inlined into it, 0x1406EAF60): declare
                 # that specialization, so the call stays a call
                 fwd = re.search(r'^class %s;\n' % t, head, re.M)
                 if not fwd:
@@ -223,7 +223,7 @@ def draft(va, hoist=None):
 
     # what only the parser uses (its readers, the repeated fields' Add, add_x()) stays in its unit: ByteSize needs
     # none of it, and a declaration that has drifted from its callee's verified one would fail the consistency check
-    head = re.sub(r'^[^\n]*\((?:::google::protobuf::io::CodedInputStream\* input|RepeatedPtrField_14015C740\* pField)'
+    head = re.sub(r'^[^\n]*\((?:::google::protobuf::io::CodedInputStream\* input|RepeatedPtrField_140131720\* pField)'
                   r'[^\n]*\);[^\n]*\n(?://\s*iblis: differs[^\n]*\n)?', '', head, flags=re.M)
     block = re.sub(r'^    inline [^\n]*\badd_\w+\(\) \{[^\n]*\}\n', '', block, flags=re.M)
 

@@ -59,4 +59,4 @@ def gen():
         t=S[:i]+x+'    '+r+'\n'+S[j:]
         t=t.replace(SH[0],h).replace('>> (int)nShift) << (int)nShift',u).replace(PB[0],q)
         if 'First_X' in x: t=t.replace('// The number of characters',F+'// The number of characters')
-        yield '%d|%d|%d%d%d'%(a,b,c,d,e),t.replace('First_X','First_1407E3510')
+        yield '%d|%d|%d%d%d'%(a,b,c,d,e),t.replace('First_X','First_1407723F0')

@@ -5,8 +5,8 @@
 
 #include <string>
 // The two parts of std::string that the game calls through shared copies.
-template<> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x00000001407C3660
-template<> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x00000001407C3A90
+template<> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x0000000140752A90
+template<> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x0000000140752EC0
 
 class Reader
 {
@@ -15,12 +15,12 @@ public:
     typedef const Char* Location;
     class Token;
 
-    bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001415352B0
-    bool decodeUnicodeEscapeSequence(Token& token, Location& current, Location end, unsigned int& unicode);   // 0x0000000141535150
+    bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001414A6C70
+    bool decodeUnicodeEscapeSequence(Token& token, Location& current, Location end, unsigned int& unicode);   // 0x00000001414A6B10
     bool decodeUnicodeCodePoint(Token& token, Location& current, Location end, unsigned int& unicode);
 };
 
-// 0x0000000141534FC0
+// 0x00000001414A6980
 bool Reader::decodeUnicodeCodePoint(Token &token, Location &current, Location end, unsigned int &unicode)
 {
 

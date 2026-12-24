@@ -50,7 +50,7 @@ class PerformanceDecreaseUpdate;
 class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
  public:
   PerformanceDecreaseUpdate();
-  virtual ~PerformanceDecreaseUpdate();   // 0x0000000140D7B3B0
+  virtual ~PerformanceDecreaseUpdate();   // 0x0000000140CF70E0
 
   PerformanceDecreaseUpdate(const PerformanceDecreaseUpdate& from);
 
@@ -74,27 +74,27 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PerformanceDecreaseUpdate* New() const;   // 0x0000000140D7B450
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D7D020
+  PerformanceDecreaseUpdate* New() const;   // 0x0000000140CF7180
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CF8D50
   void CopyFrom(const PerformanceDecreaseUpdate& from);
   void MergeFrom(const PerformanceDecreaseUpdate& from);
-  void Clear();   // 0x0000000140D7B510
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CF7240
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D7CC10
+  int ByteSize() const;   // 0x0000000140CF8940
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D7B660
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CF7390
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D7C150
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D7C720
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CF7E80
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CF8450
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D7D620
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CF9350
 
   // nested types ----------------------------------------------------
 
@@ -105,7 +105,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x000000014072B3E0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406BB6E0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -114,7 +114,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x000000014072B450
+  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x00000001406BB750
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
 
@@ -123,7 +123,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x000000014072B500
+  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x00000001406BB800
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
 
@@ -132,7 +132,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_memory_details();
   static const int kMemoryDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& memory_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x000000014072B5C0
+  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x00000001406BB8C0
   inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* release_memory_details();
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 
@@ -141,7 +141,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   inline void clear_graphics_settings();
   static const int kGraphicsSettingsFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000140C82D80
+  ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000140C07450
   inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* release_graphics_settings();
   inline void set_allocated_graphics_settings(::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* graphics_settings);
 
@@ -382,7 +382,7 @@ class PerformanceDecreaseUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_performance_5fdecrease_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static PerformanceDecreaseUpdate* default_instance_;   // 0x0000000141DEB8F8
+  static PerformanceDecreaseUpdate* default_instance_;   // 0x0000000141CFC6C8
 };
 // ===================================================================
 
@@ -409,7 +409,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& PerformanceDecr
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_game_context   // retail also has this accessor at 0x000000014072B3E0
+#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_game_context   // retail also has this accessor at 0x00000001406BB6E0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* PerformanceDecreaseUpdate::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -452,7 +452,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& PerformanceDecre
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate.cpu_details)
   return cpu_details_ != NULL ? *cpu_details_ : *default_instance_->cpu_details_;
 }
-#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_cpu_details   // retail also has this accessor at 0x000000014072B450
+#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_cpu_details   // retail also has this accessor at 0x00000001406BB750
 inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* PerformanceDecreaseUpdate::mutable_cpu_details() {
   set_has_cpu_details();
   if (cpu_details_ == NULL) cpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::CpuDetails;
@@ -495,7 +495,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& PerformanceDecre
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate.gpu_details)
   return gpu_details_ != NULL ? *gpu_details_ : *default_instance_->gpu_details_;
 }
-#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_gpu_details   // retail also has this accessor at 0x000000014072B500
+#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_gpu_details   // retail also has this accessor at 0x00000001406BB800
 inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* PerformanceDecreaseUpdate::mutable_gpu_details() {
   set_has_gpu_details();
   if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
@@ -538,7 +538,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& PerformanceDe
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate.memory_details)
   return memory_details_ != NULL ? *memory_details_ : *default_instance_->memory_details_;
 }
-#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_memory_details   // retail also has this accessor at 0x000000014072B5C0
+#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_memory_details   // retail also has this accessor at 0x00000001406BB8C0
 inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* PerformanceDecreaseUpdate::mutable_memory_details() {
   set_has_memory_details();
   if (memory_details_ == NULL) memory_details_ = new ::Blizzard::Telemetry::Fenway::Client::MemoryDetails;
@@ -581,7 +581,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& Performanc
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate.graphics_settings)
   return graphics_settings_ != NULL ? *graphics_settings_ : *default_instance_->graphics_settings_;
 }
-#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_graphics_settings   // retail also has this accessor at 0x0000000140C82D80
+#ifndef IBLIS_KEPT_PerformanceDecreaseUpdate_graphics_settings   // retail also has this accessor at 0x0000000140C07450
 inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* PerformanceDecreaseUpdate::mutable_graphics_settings() {
   set_has_graphics_settings();
   if (graphics_settings_ == NULL) graphics_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings;

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110AF80",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xab26dcb4::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110AF80::has_bit0, Message_14110AF80::has_bit1, Message_14110AF80::has_bit2, Message_14110AF80::has_bit3, Message_14110AF80::unknown_fields, Message_14110AF80::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110AF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa01abd06c476787708d63fe39a1623a727c40e8b559d7d337c01588d0479f14",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:16:06",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 07:09:56",
+   "released": "2026-12-17 07:18:08",
+   "reason": "protobuf ByteSize + VarintSize32 prefix (four optional fixed32 fields, 5 bytes each). Retail keeps the size in r8d and this in r9 across the call to 0x1409F32A0 (LTCG register allocation), so it needs the IPRA stub support proposed in docs/notes/claude.md (2026-12-16); bit tests are the (nBits >> n) & 1 form.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_000000014110AF80: ours is 191 bytes, the original is 193",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

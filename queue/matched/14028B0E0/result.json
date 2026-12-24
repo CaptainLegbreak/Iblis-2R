@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028B0E0",
+ "target": "sub_000000014028B0E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link, Mask"
+ ],
+ "functions_verified": [
+  "0x000000014028B0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "26aa7b18beba5a13fb68e8e5e6aa699690e6e30061774cf856b65ab887fa76f5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:51:04",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

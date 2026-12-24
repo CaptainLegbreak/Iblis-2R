@@ -1,165 +1,135 @@
-// Refreshes a choice widget: its "TextBox" child (when it is one) gets the colour for the current state and either
-// keeps its own text or is cleared into this widget's text; the focus widget gets the state's value; visible
-// children are refreshed.
-// Known code of a callee: like the image's link step, the compiler then knows which registers it leaves alone.
-namespace Known_14067E930
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-struct Choice;
-struct FocusState {
-    unsigned char pad[376];
-    Choice* current;
+    const char* szData;
+    unsigned long long nLength;
 };
-struct UI {
-    unsigned char pad[208];
-    FocusState* group;
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
-struct List {
-    unsigned char pad[328];
-    int selected;
-};
-struct OptionalSelection {
-    unsigned char pad[280];
-    int value;
-    bool valid;
-};
-struct Choice {
-    unsigned char pad[1372];
-    int index;
-    unsigned char gap[56];
-    List* list;
-    OptionalSelection* selection;
-};
-extern UI* g_0000000141EF6910; // 0x141EF6910
 
-// 0x14067E930
-static __declspec(noinline) bool sub_000000014067E930(Choice* choice)
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    bool selected = false;
-    if (choice->list)
-        selected = choice->list->selected == choice->index;
-    else if (choice->selection)
-        selected = (choice->selection->valid ? choice->selection->value : -1) == choice->index;
-    return selected || g_0000000141EF6910->group->current == choice;
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001405589B0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001405589B0
+// iblis: differs the any operation table, seen here only through the any's table pointer
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_14050A990;
+Object_14050A990* sub_000000014050A990();   // 0x000000014050A990
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
 }
 
-}
-
-struct IAllocator_415AEB00
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_14067E7B0
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
 
-struct String_140035890
-{
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];               // 0x18
-};
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
-
-struct LocalString_14067E7B0 : String_140035890
-{
-    LocalString_14067E7B0(const char* pText, unsigned long long nLength) { sub_000000014005CDA0(this, pText, nLength); }
-    ~LocalString_14067E7B0()
+    struct MoveTag {};
+    __forceinline explicit BasicAny_14067E7B0(MoveTag)
     {
-        if (!(nCapacity & 0x8000000000000000ull))
-        {
-            char* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_14067E7B0()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_14067E7B0(const int& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001405589B0;
+        _ReadWriteBarrier();
+        new (&pStorage08) int(tValue);
     }
 };
 
-struct WidgetType
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_14067E7B0
 {
-    unsigned char reserved[16];
-    WidgetType* parent;
-};
-WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
 
-struct Color_14067E7B0
-{
-    float a[4];
-};
-
-struct Widget;
-struct Choice;
-Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
-Widget* sub_000000014067E300(Widget* root);   // 0x000000014067E300
-
-struct Panel_14067E7B0
-{
-    virtual void V00(); virtual void V01(); virtual void Refresh(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10();
-    virtual WidgetType* GetType();          // +0x58
-
-    char unk0x08[0x48];
-    bool bVisible;                          // 0x50
-    Panel_14067E7B0** ppChildren;           // 0x58
-    unsigned long long nChildren;           // 0x60
-    char unk0x68[0x20];
-    String_140035890 tText;                 // 0x88
-    char unk0xB0[0xC];
-    Color_14067E7B0 tColor;                 // 0xBC
-    char unk0xCC[0x12B];
-    bool bKeepText;                         // 0x1F7
-    char unk0x1F8[0x570 - 0x1F8];
-    String_140035890 tLabel;                // 0x570
-    char unk0x598[0x830 - 0x598];
-    Color_14067E7B0 aColors[2];             // 0x830
-    int aValues[2];                         // 0x850
-
-    void sub_000000014067E7B0();
-};
-
-struct Focus_14067E7B0
-{
-    char unk0x00[0x90];
-    int nValue;                             // 0x90
-};
-
-inline bool IsA_14067E7B0(Panel_14067E7B0* pBox, WidgetType* pWanted)
-{
-    for (WidgetType* pType = pBox->GetType(); pType; pType = pType->parent)
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_14067E7B0(), pVtable(nullptr), pNode(nullptr)
     {
-        if (pType == pWanted)
-            return true;
     }
-    return false;
-}
+    __forceinline explicit MetaAny_1404D9D30(const int& tValue)
+        : BasicAny_14067E7B0(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_000000014050A990())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_14067E7B0(BasicAny_14067E7B0::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_14067E7B0
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_1406877E0;
+const void* sub_00000001406877E0(const Any_1406877E0* pAny);   // 0x00000001406877E0
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_14067E7B0
+{
+    char aUnknown00[0x34];
+    int tMember;
+};
 
 // 0x000000014067E7B0
-void Panel_14067E7B0::sub_000000014067E7B0()
+MetaAny_1404D9D30 sub_000000014067E7B0(MetaHandle_14067E7B0 tInstance)
 {
-    Panel_14067E7B0* pBox = (Panel_14067E7B0*)UI_FindDescendantByName((Widget*)this, "TextBox");
-    if (pBox && IsA_14067E7B0(pBox, sub_0000000140675C90()))
-    {
-        pBox->tColor = aColors[Known_14067E930::sub_000000014067E930((Known_14067E930::Choice*)this)];
-        if (pBox->bKeepText)
-            sub_0000000140069E00(&tLabel, pBox->tText.pData, Param2_140069E00{ pBox->tText.nSize });
-        else
-        {
-            LocalString_14067E7B0 tEmpty("", 0);
-            sub_0000000140069E00(&tLabel, tEmpty.pData, Param2_140069E00{ tEmpty.nSize });
-        }
-    }
-    if (Focus_14067E7B0* pFocus = (Focus_14067E7B0*)sub_000000014067E300((Widget*)this))
-        pFocus->nValue = Known_14067E930::sub_000000014067E930((Known_14067E930::Choice*)this) ? aValues[1] : aValues[0];
-    if (bVisible)
-    {
-        for (Panel_14067E7B0** pp = ppChildren, **ppEnd = ppChildren + nChildren; pp != ppEnd; ++pp)
-        {
-            if ((*pp)->bVisible)
-                (*pp)->Refresh();
-        }
-    }
+    const Class_14067E7B0* pClass = (const Class_14067E7B0*)sub_00000001406877E0(reinterpret_cast<const Any_1406877E0*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

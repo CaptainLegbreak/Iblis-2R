@@ -1,62 +1,81 @@
-#include <atomic>
-// Locks the weak pointer at +0x8/+0x10 and, when the object is still alive, calls its slot 1 (+0x8); then drops
-// the temporary strong reference (destroying the object and the control block when they were the last).
-
-struct RefCount_1413A3470
+#include "D2R/Allocator.h"
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Destroy();                     // 0x10
-    virtual void DeleteThis();                  // 0x18
-    std::atomic<int> nUses;                        // 0x08
-    std::atomic<int> nWeaks;                       // 0x0C
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-    bool IncrefNz()
+// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
+struct ProtoString_14132B2C0
+{
+    char* pData;   // 0x00
+    long long nSize;   // 0x08
+    long long nCapacity;   // 0x10
+
+    ~ProtoString_14132B2C0()
     {
-        int nCount;
-        do
+        if (nCapacity >= 0)
         {
-            nCount = nUses.load();
-            if (nCount == 0)
-                return false;
-        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
-        return true;
-    }
-    void Decwref()
-    {
-        int nWeaksLeft = nWeaks.fetch_sub(1);
-        if (nWeaksLeft - 1 == 0)
-            DeleteThis();
-    }
-    void Decref()
-    {
-        if (nUses.fetch_sub(1) == 1)
-        {
-            Destroy();
-            Decwref();
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
         }
     }
+
+    static void operator delete(void* pMemory)
+    {
+        GetAllocator()->Free(pMemory);
+    }
 };
-struct Target_1413A3470
+
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+extern const char g_0000000141724B68[];   // 0x0000000141724B68
+extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
+
+// Deletes an owned string field unless it is the shared empty string.
+inline void DestroyString_1413A3470(ProtoString_14132B2C0* text)
 {
-    virtual void Slot0();
-    virtual void Notify();                      // 0x8
-};
-struct Owner_1413A3470
+    if (text != g_0000000141CFBD30 && text)
+    {
+        if (text->nCapacity >= 0)
+        {
+            auto data = text->pData;
+            sub_0000000140B3AC60()->Free(data);
+        }
+        GetAllocator()->Free(text);
+    }
+}
+
+struct Object_1413A3410
 {
-    char aUnk00[0x8];
-    Target_1413A3470* pTarget;                     // 0x08
-    RefCount_1413A3470* pRep;                      // 0x10
+    const void* vptr;                 // 0x00
+    char* pData;                      // 0x08
+    unsigned long long nSize;         // 0x10
+    long long nCapacity;              // 0x18
+    char _unk0x20[0x18];
+    ProtoString_14132B2C0* p38;       // 0x38
+    ProtoString_14132B2C0* p40;       // 0x40
+    ProtoString_14132B2C0* p48;       // 0x48
+    ProtoString_14132B2C0* p50;       // 0x50
+    ~Object_1413A3410();
 };
 
 // 0x00000001413A3470
-void sub_00000001413A3470(Owner_1413A3470* pOwner)
+Object_1413A3410::~Object_1413A3410()
 {
-    RefCount_1413A3470* pRep = pOwner->pRep;
-    if (!pRep || !pRep->IncrefNz())
-        return;
-    Target_1413A3470* pTarget = pOwner->pTarget;
-    if (pTarget)
-        pTarget->Notify();
-    pRep->Decref();
+    vptr = g_0000000141724B68;
+    DestroyString_1413A3470(p38);
+    DestroyString_1413A3470(p40);
+    DestroyString_1413A3470(p48);
+    DestroyString_1413A3470(p50);
+    if (nCapacity >= 0)
+    {
+        auto data = pData;
+        sub_0000000140B3AC60()->Free(data);
+    }
+    vptr = g_000000014167F0C8;
 }

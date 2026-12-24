@@ -1,0 +1,75 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA5160",
+ "target": "sub_0000000140FA5160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ?A0x916e0819::Vec3_140FA5FB0::Vec3_140FA5FB0, ?A0x916e0819::Target_140FA5FB0::Clear, operator new, Nearest_140FA5160::Nearest_140FA5160, Nearest_140FA5160::Reset, FindId_140FA5160, UValue_140FA5160::?$Span_140FA5160::End, <lambda_31dbd66b8902b3e2d405ed21539223df>::operator(), <lambda_31dbd66b8902b3e2d405ed21539223df>::<lambda_31dbd66b8902b3e2d405ed21539223df>, Advance_140FA5160, Advance_140FA5160"
+ ],
+ "functions_verified": [
+  "0x0000000140FA5160",
+  "0x0000000140FA5FB0",
+  "0x0000000140FA6000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd95165046dcb86df4605b62b9714d3057e9ddcf89a7504cec8bec17f9400afa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:56:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 12:29:11Z",
+   "released": "2026-12-22 12:39:52Z",
+   "reason": "one register choice: stream index in ebx, original edi; 7 bytes (see notes)",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_0000000140FA5160: ours is 533 bytes, the original is 526",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:12:34",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ADEF30",
+ "target": "sub_0000000140ADEF30",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140ADEF30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a88e46c622bd3042f190024611d195e0ac2bc8500774c77002b269b48c944594",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:24:24",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:25:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:32Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

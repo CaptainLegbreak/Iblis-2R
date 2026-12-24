@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120F3D0",
+ "target": "sub_000000014120F3D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14120F3D0::Object_14120F3D0, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014120F3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "22cda62d6e0fc27980f0f8212c0e18bf5d89e60da254c3ecb41ed4bb0419777f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:33:18",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb34",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:40:49",
+   "released": "2026-12-13 11:41:45",
+   "reason": "alloc-and-construct family; passed over while that choice is open",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_000000014120F3D0: ours is 100 bytes, the original is 104",
+   "best": true
+  },
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:35:45",
+   "released": "2026-12-13 16:40:12",
+   "reason": "alloc_null family form a: MSVC schedules the +0x08 qword store above the vtable store and uses immediates instead of the shared zero in ecx; byte-array variant tried too",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_000000014120F3D0: ours is 111 bytes, the original is 104"
+  },
+  {
+   "chat": "2r-fb30",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:16:24",
+   "released": "2026-12-19 05:17:55",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120F3D0: ours is 111 bytes, the original is 104",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_000000014120F3D0: ours is 111 bytes, the original is 104"
+  },
+  {
+   "chat": "2r-fx02",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:19:43",
+   "released": "2026-12-19 05:20:20",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120F3D0: ours is 111 bytes, the original is 104",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "sub_000000014120F3D0: ours is 111 bytes, the original is 104"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:33:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:16Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

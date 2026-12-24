@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140876A00",
+ "target": "sub_0000000140876A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140876A00::~SharedPtr_140876A00, String_140876A00::~String_140876A00, Entry_140876A00::~Entry_140876A00, ??_GEntry_140876A00@@QEAAPEAXI@Z, Minimum_140876A00, Maximum_140876A00"
+ ],
+ "functions_verified": [
+  "0x0000000140876A00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a9",
+   "callee": "0x0000000140876CA0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e791c4b0027bd0e118c34f4d19a3eb6885bb49edb4bfe83ce844e839bf3e3a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:13:48",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-qssz",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:57:45Z",
+   "released": "2026-12-22 18:58:13Z",
+   "reason": "Byte equal, but submitted: 0x0000000140876CA0 matches only with dropped arguments nobody has reviewed: argument 0 of 0x0000000140876E90, argument 0 of 0x0000000140876EF0. The equal source is in this folder; submit it once that is reviewed.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_140876A00::~SharedPtr_140876A00, String_140876A00::~String_140876A00, Entry_140876A00::~Entry_140876A00, ??_GEntry_140876A00@@QEAAPEAXI@Z, Minimum_140876A00, Maximum_140876A00",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:43:48Z",
+   "released": "2026-12-22 19:45:51Z",
+   "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x140876CA0. best.cpp is byte-equal.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_140876A00::~SharedPtr_140876A00, String_140876A00::~String_140876A00, Entry_140876A00::~Entry_140876A00, ??_GEntry_140876A00@@QEAAPEAXI@Z, Minimum_140876A00, Maximum_140876A00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

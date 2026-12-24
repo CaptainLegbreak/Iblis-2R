@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014092D1E0",
+ "target": "sub_000000014092D1E0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014092D1E0",
+  "0x000000014092D360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0ff6bda2d90f4c3e9f3e901b224475824778cc5f720853f0034b138d8f6b855",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:13:00",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f8",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:18:10",
+   "released": "2026-12-16 15:39:56",
+   "reason": "exact 149B structure, only 10 bytes differ (+0x49..+0x88: original uses r11 vs our rcx for g_141D63248); likely LTCG this-specialization artifact",
+   "compiles": 9,
+   "distance": 10,
+   "last_problem": "sub_000000014092D1E0: 10 byte(s) differ, first at +0x49: ours 48 8b 0d 00 00 00 00 48 / original 4c 8b 1d 48 29 4b 01 4d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

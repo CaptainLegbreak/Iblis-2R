@@ -2,34 +2,31 @@
  "status": "MATCHED",
  "va": "0x00000001408C5D50",
  "target": "sub_00000001408C5D50",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Snapshot::~Snapshot"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001408C5D50"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "8ff516cb493cc147ef79a3d07d28930886acfb8679a6dd1306f7e85fee498242",
+ "source_sha256": "1e9153770175a231a48f7876d23cb5eb5a082d8b54f7dff38fbbd01e9cd3f9ae",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 04:47:40",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-12 07:12:32",
+ "contributor": "claude",
+ "chat": "2r-cl07",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T00:27:27Z",
+   "verified": "2026-12-19T22:34:00Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "protos"
    ],
    "replaced": "previous1.cpp"
   }

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135F780",
+ "target": "sub_000000014135F780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14135F780::String_14135F780, String_14135F780::~String_14135F780, String_14135F780::Compare, operator==, Message_14135F780::Message_14135F780, Message_14135F780::~Message_14135F780, Message_14135F780::Base, Status_14135F780::Status_14135F780, Callback_14135F780::Get, Callback_14135F780::operator(), Callback_14135F780::GetSigned, Callback_14135F780::Fail, Callback_14135F780::IsSet, SameType"
+ ],
+ "functions_verified": [
+  "0x000000014135F780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6fcaefa7a1b5986ce566a0277e9df7f7a6ac8ca4c0172bbed35d6dd8af5f3d99",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:39:36",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

@@ -1,45 +1,46 @@
-// bgs::protocol::ContentHandle::ByteSize, as protoc wrote it in content_handle_types.pb.cc
+// bgs::protocol::account::v2::Identity::New, as protoc wrote it in account_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/content_handle_types.pb.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Identity* Identity_default_instance_;   // 0x0000000141D21298
+}  // namespace v2
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v2::Identity::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = GOOGLE_ULONGLONG(0);
+  game_account_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::account::v2::Identity::Identity()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v2.Identity)
+}
+
+IBLIS_SHDTOR void bgs::protocol::account::v2::Identity::SharedDtor() {
+  if (this != Identity_default_instance_) {
+    delete game_account_;
+  }
+}
+
+IBLIS_DTOR bgs::protocol::account::v2::Identity::~Identity() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v2.Identity)
+  SharedDtor();
+}
+
 // 0x00000001412274F0
-int bgs::protocol::ContentHandle::ByteSize() const {
-  int total_size = 0;
-
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // required fixed32 region = 1;
-    if (has_region()) {
-      total_size += 1 + 4;
-    }
-
-    // required fixed32 usage = 2;
-    if (has_usage()) {
-      total_size += 1 + 4;
-    }
-
-    // required bytes hash = 3;
-    if (has_hash()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::BytesSize(
-          this->hash());
-    }
-
-    // optional string proto_url = 4;
-    if (has_proto_url()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->proto_url());
-    }
-
-  }
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
-  }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
+bgs::protocol::account::v2::Identity* bgs::protocol::account::v2::Identity::New() const {
+  return new Identity;
 }

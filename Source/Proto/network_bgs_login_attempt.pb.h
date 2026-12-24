@@ -70,27 +70,27 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSLoginAttempt* New() const;   // 0x0000000140712770
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140712D50
+  BGSLoginAttempt* New() const;   // 0x00000001406A2A70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3050
   void CopyFrom(const BGSLoginAttempt& from);
   void MergeFrom(const BGSLoginAttempt& from);
-  void Clear();   // 0x00000001407127F0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406A2AF0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140712C70
+  int ByteSize() const;   // 0x00000001406A2F70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140712880
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406A2B80
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140712A70
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140712BB0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406A2D70
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406A2EB0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140713090
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406A3390
 
   // nested types ----------------------------------------------------
 
@@ -122,7 +122,7 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140711E90
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A2190
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -150,7 +150,7 @@ class BGSLoginAttempt : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5flogin_5fattempt_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSLoginAttempt* default_instance_;   // 0x0000000141DDCD10
+  static BGSLoginAttempt* default_instance_;   // 0x0000000141CEDB00
 };
 // ===================================================================
 
@@ -249,7 +249,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& BGSLoginAttempt::u
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BGSLoginAttempt_user_data)   // retail keeps this accessor at 0x0000000140711E90
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BGSLoginAttempt_user_data)   // retail keeps this accessor at 0x00000001406A2190
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BGSLoginAttempt::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

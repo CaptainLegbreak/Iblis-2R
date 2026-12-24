@@ -1,25 +1,21 @@
-// iblis: eh:sc
-// Gives the memory back when it came from the allocator.
-struct IAllocator
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Reset(void* pMemory);
+    virtual void Slot1();
+    virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator** sub_0000000141536450();   // 0x0000000141536450
-// iblis: differs this unit's own view of the types; same registers and sizes
-
-struct Owner_1415365D0
-{
-    void* pMemory;                          // 0x00
-    int nKind;                              // 0x08
-};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D66520;   // 0x0000000141D66520
+extern char g_0000000141D66510[];   // 0x0000000141D66510
 
 // 0x00000001415365D0
-void sub_00000001415365D0(Owner_1415365D0* pOwner) noexcept
+void sub_00000001415365D0()
 {
-    if (pOwner->pMemory && pOwner->nKind == 1)
-        (*sub_0000000141536450())->Reset(pOwner->pMemory);
+    if (g_0000000141D66520 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D66510);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

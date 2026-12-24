@@ -86,7 +86,7 @@ def emit(v,r,form):
     base=r['base']; e=fgen.R.get('0x%016X'%base); bt='void* sub_%016X(void* pMemory, void* pFirst, void* pSecond);   // 0x%016X'%(base,base)
     if e and re.sub(r'\w+(?=[,)])','',e['text'])!=re.sub(r'\w+(?=[,)])','',bt.split('   //')[0]): bt+='\n// iblis: differs the caller passes the constructor its two arguments, which its body may never read'
     vol='volatile ' if style.startswith('v') else ''
-    h='struct Allocator_%s\n{\n    virtual void Slot0();\n    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);\n};\nextern char g_0000000141A87F18[];   // 0x0000000141A87F18\n'%v
+    h='struct Allocator_%s\n{\n    virtual void Slot0();\n    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);\n};\nextern char g_0000000141998D18[];   // 0x0000000141998D18\n'%v
     for g in [vt]+[x for x in dict.fromkeys(G) if x!=vt]: h+='extern const char g_%016X[];   // 0x%016X\n'%(g,g)
     if any(m[2] in('zero','mz') for m in M): h+='extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);\n#pragma intrinsic(memset)\n'
     h+=bt+'\n\n'
@@ -123,7 +123,7 @@ struct String_%s
     call='sub_%016X(pThis, pFirst, pSecond);'%base
     c='inline %s* Construct_%s(%s* pThis, void* pFirst, void* pSecond)\n{\n    %s\n%s\n    return pThis;\n}\n\n'%(T,v,T,call,'\n'.join(lines))
     d='// Allocates the 0x%X-byte object from the shared allocator, runs the base constructor with the two arguments, then sets\n// the derived class\'s vtable and members. Null when the allocation fails.\n// 0x%016X\n%s* sub_%016X(void* pUnused, void* pFirst, void* pSecond)\n{\n'%(r['size'],a,T,a)
-    A='reinterpret_cast<Allocator_%s*>(g_0000000141A87F18)->Alloc(0x%X, %d)'%(v,r['size'],r['align'])
+    A='reinterpret_cast<Allocator_%s*>(g_0000000141998D18)->Alloc(0x%X, %d)'%(v,r['size'],r['align'])
     if tail=='tern': d+='    void* pMemory = %s;\n    return pMemory ? Construct_%s((%s*)pMemory, pFirst, pSecond) : 0;\n}\n'%(A,v,T); return h+st+c+d
     if tail=='if': d+='    %s* pThis = (%s*)%s;\n    if (pThis)\n    {\n        %s\n%s\n        return pThis;\n    }\n    return 0;\n}\n'%(T,T,A,call,'\n'.join('    '+l for l in lines)); return h+st+d
     if tail=='new':

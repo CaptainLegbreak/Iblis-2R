@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140845F10",
+ "target": "sub_0000000140845F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140845F10::~Buffer_140845F10, Object_140845F10::~Object_140845F10, ??_GObject_140845F10@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140845F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94c6290e9db8c9c0826cfc9f4e707da81e3c6fd69365f6b9df87f87f6a87f97d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 03:25:09",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07"
+}

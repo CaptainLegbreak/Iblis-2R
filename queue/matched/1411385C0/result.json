@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411385C0",
+ "target": "sub_00000001411385C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_1411385C0::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_1411385C0"
+ ],
+ "functions_verified": [
+  "0x00000001411385C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8fd31dadc05c6c032bfea2adde1deae7fd339f4f9186890b196d55f4852a733",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:00:07",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:27:38Z",
+   "released": "2026-12-21 04:31:29Z",
+   "reason": "reserved home slots: body right, original saves rsi/rbp in a 0x30 frame; see NOTES.md",
+   "compiles": 6,
+   "distance": 9,
+   "last_problem": "sub_00000001411385C0: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:24Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

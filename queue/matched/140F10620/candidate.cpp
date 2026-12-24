@@ -1,0 +1,9 @@
+// Written by port/autogen.py from the disassembly.
+
+extern long long g_0000000141D1FD28;   // 0x0000000141D1FD28
+
+// 0x0000000140F10620
+long long sub_0000000140F10620()
+{
+    return g_0000000141D1FD28;
+}

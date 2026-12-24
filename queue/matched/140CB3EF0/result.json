@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB3EF0",
+ "target": "Owner_140CB4170::sub_0000000140CB3EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetList_14047D030, GetSelection_14047D030, GetCount_14047D030, GetData_14047D030, IsValid_14047D030, GetEntry_14047D030, Find_14047D030, MakeRef_14047D030, FindSelected_14047D030, OptionalInt_140CB3EF0::Assign, Reached_140CB3EF0, Limit_140CB3EF0"
+ ],
+ "functions_verified": [
+  "0x000000014047D030",
+  "0x00000001405F7CC0",
+  "0x0000000140CB3EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "176cd24a48095a17770f1e54c7ebfef3f6c15bbd13aa0bc8022801e8e754e2a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:26:33",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:28:18Z",
+   "released": "2026-12-22 09:33:14Z",
+   "reason": "threshold branch vs cmov and register choice; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1009,
+   "last_problem": "Owner_140CB4170::sub_0000000140CB3EF0: ours is 279 bytes, the original is 270",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

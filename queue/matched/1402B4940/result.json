@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402B4940",
+ "target": "PATH_AStar_ComputePath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_AStar_PushToVisitedCache, PATH_AStar_MakeCandidate, PATH_AStar_PopBestScoreForVisit, PATH_AStar_FlushNodeToDynamicPath, PATH_AStar_TargetLocationHasEnoughRoom, PATH_AStar_GetNewNode, PATH_AStar_HeuristicInline"
+ ],
+ "functions_verified": [
+  "0x00000001402B4940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a0ab58d46b01edefc7ed8090ec61152d6edf43cef640d39a6d399421f842991e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:45:12",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

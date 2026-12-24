@@ -1,0 +1,34 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-13 09:11:36",
+  "released": "2026-12-13 09:18:09",
+  "reason": "size not folded: original computes (n+4)<<4 as add 4 then shl, ours shl then lea +0x40 (91 vs 98 B); row address right with a 16-byte element index. Tried shift, *sizeof, named local.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140FB1160: ours is 91 bytes, the original is 98",
+  "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:55:28Z",
+  "released": "2026-12-22 05:00:00Z",
+  "reason": "size shift still shared with the row shift; six more spellings tried",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140FB1160: ours is 96 bytes, the original is 98",
+  "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:16Z",
+  "released": "2026-12-22 07:48:23Z",
+  "reason": "92 vs 98 bytes: original saves rcx/rdx in r10/r11 and uses rcx as the index temp; 25 more spellings incl. matched sibling 140FB4360's by-value row, offsetof size, inline wrappers, static noinline callee; see NOTES",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "sub_0000000140FB1160: ours is 92 bytes, the original is 98"
+ }
+]

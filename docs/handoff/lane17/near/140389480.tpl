@@ -57,19 +57,19 @@ struct D2GameStrc
     D2UnitStrc* pItemList[128];            // 0x2E30
     D2UnitStrc* pMissileList[128];         // 0x3230
 };
-D2UnitStrc* sub_000000014036BC40(D2GameStrc* pGame, int nX, int nY, D2ActiveRoomStrc* pRoom, int bQuest, short nMonster);   // 0x000000014036BC40
-struct State_1403893F0;
-bool sub_00000001403893F0(State_1403893F0* pState);   // 0x00000001403893F0
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
-void* sub_00000001403767C0(int nUnitType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nFlags, int nArg8, int nArg9, void* pArg10);   // 0x00000001403767C0
+D2UnitStrc* sub_0000000140320850(D2GameStrc* pGame, int nX, int nY, D2ActiveRoomStrc* pRoom, int bQuest, short nMonster);   // 0x0000000140320850
+struct State_14033DD50;
+bool sub_000000014033DD50(State_14033DD50* pState);   // 0x000000014033DD50
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+void* sub_000000014032B170(int nUnitType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nFlags, int nArg8, int nArg9, void* pArg10);   // 0x000000014032B170
 
-struct QuestInfo_140389480
+struct QuestInfo_14033DDE0
 {
     int nQuestId;                           // 0x00
     D2GameStrc* pGame;                      // 0x08
 };
-struct Quest_140389480
+struct Quest_14033DDE0
 {
     char p000[0x91];
     bool bSpawned;                          // 0x091
@@ -89,12 +89,12 @@ struct Quest_140389480
     bool bMapAiMoved;                       // 0x118
 };
 
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -115,7 +115,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -205,8 +205,8 @@ inline void GetPosition(D2UnitStrc* pUnit, D2CoordStrc* pPos)
 
 // Act 5 quest: puts the quest's monster at the object that marks its place in town and hands it its route, then opens
 // a portal (object 189) where it stands.
-// 0x0000000140389480
-void sub_0000000140389480(QuestInfo_140389480* pInfo, Quest_140389480* pQuest)
+// 0x000000014033DDE0
+void sub_000000014033DDE0(QuestInfo_14033DDE0* pInfo, Quest_14033DDE0* pQuest)
 {
     if ({{pQuest->bObject != 1||!pQuest->bObject}})
         return;
@@ -218,7 +218,7 @@ void sub_0000000140389480(QuestInfo_140389480* pInfo, Quest_140389480* pQuest)
     const int nY = GetY(pObject);
     if (pQuest->bSpawned)
         return;
-    D2UnitStrc* pMonster = sub_000000014036BC40(pInfo->pGame, nX, nY, pRoom, {{1||nX||2||pQuest->bSpawned||nY||0}}, 0x200);
+    D2UnitStrc* pMonster = sub_0000000140320850(pInfo->pGame, nX, nY, pRoom, {{1||nX||2||pQuest->bSpawned||nY||0}}, 0x200);
     if (!pMonster)
         return;
     pQuest->nMonsterId = pMonster->id;
@@ -232,15 +232,15 @@ void sub_0000000140389480(QuestInfo_140389480* pInfo, Quest_140389480* pQuest)
     }
     D2CoordStrc tPos;
     GetPosition(pMonster, &tPos);
-    D2ActiveRoomStrc* pPortalRoom = sub_000000014029DA80(UNITS_GetRoom(pMonster), tPos.nX, tPos.nY);
+    D2ActiveRoomStrc* pPortalRoom = sub_0000000140255D60(UNITS_GetRoom(pMonster), tPos.nX, tPos.nY);
     if (pPortalRoom)
     {
-        D2UnitStrc* pPortal = static_cast<D2UnitStrc*>(sub_00000001403767C0(2, 189, tPos.nX, tPos.nY, pInfo->pGame, pPortalRoom, 1, 1, 0, nullptr));
+        D2UnitStrc* pPortal = static_cast<D2UnitStrc*>(sub_000000014032B170(2, 189, tPos.nX, tPos.nY, pInfo->pGame, pPortalRoom, 1, 1, 0, nullptr));
         if (pPortal)
         {
             pQuest->bPortal = true;
             pQuest->nPortalId = pPortal->id;
         }
     }
-    sub_00000001403893F0(reinterpret_cast<State_1403893F0*>(pInfo));
+    sub_000000014033DD50(reinterpret_cast<State_14033DD50*>(pInfo));
 }

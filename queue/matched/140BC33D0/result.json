@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC33D0",
+ "target": "CommandGroup_140BC1320::sub_0000000140BC33D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Path_140BC1320::~Path_140BC1320, CommandEntry_140BC1320::CommandEntry_140BC1320, CommandEntry_140BC1320::~CommandEntry_140BC1320, ?0$0CH"
+ ],
+ "functions_verified": [
+  "0x0000000140BC33D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5dfac70c01e458493b0a3e382ec68170bc02a1d86f3cf6bf8a9c3e75783467d8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:35:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

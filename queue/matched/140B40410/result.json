@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B40410",
+ "target": "sub_0000000140B40410",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B40410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CloseClipboard": "0x000000014154ECC0",
+  "GetClipboardData": "0x000000014154EEB0",
+  "GlobalLock": "0x000000014154E4F8",
+  "GlobalUnlock": "0x000000014154E500",
+  "OpenClipboard": "0x000000014154EE70"
+ },
+ "source_sha256": "3cc742998316d58b73b58a2a3d4d40c53ba93f049a95d5847928789fc37237ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:19:56",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

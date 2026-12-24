@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057E300",
+ "target": "sub_000000014057E300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_14057E300::~MetaHandle_14057E300, StringCopy_14057E300::StringCopy_14057E300, StringCopy_14057E300::~StringCopy_14057E300"
+ ],
+ "functions_verified": [
+  "0x000000014057E300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7cf4f06620ab0225fb1e9c7595264c6d9f14806f4d8a93c92e8652c5bcfc6e1d",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:49:36",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 23:44:02",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:02:53"
+}

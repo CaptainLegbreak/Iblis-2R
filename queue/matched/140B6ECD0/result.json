@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6ECD0",
+ "target": "sub_0000000140B6ECD0_InitializeSymbols",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetProcess"
+ ],
+ "functions_verified": [
+  "0x0000000140B6ECD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "GetProcessId": "0x000000014154E530"
+ },
+ "source_sha256": "c386b9b31285e6bf5920619589722abab6dd5d6bac574871a513ffd52c901152",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:56:34",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:58:48",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

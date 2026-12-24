@@ -1,0 +1,14 @@
+typedef char* va_list;
+extern "C" void __cdecl __va_start(va_list* pArgs, ...);
+#pragma intrinsic(__va_start)
+
+int sub_0000000140776E40(char* pBuffer, unsigned long long nBufferCount, unsigned long long nMaxCount, const char* pFormat, void* pUnused, va_list args);   // 0x0000000140776E40
+
+// Formats at most nMaxCount characters into a 16-character buffer.
+// 0x0000000140B70EA0
+int sub_0000000140B70EA0(char (&aBuffer)[0x10], unsigned long long nMaxCount, const char* pFormat, ...)
+{
+    va_list args;
+    __va_start(&args, pFormat);
+    return sub_0000000140776E40(aBuffer, sizeof(aBuffer), nMaxCount, pFormat, nullptr, args);
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:13:22Z",
+  "released": "2026-12-24 02:18:19Z",
+  "reason": "Complete current6input AI override1117normalized/native1088; actual full64 maskedsource correction inert. Private fullHash112 independently EQUAL, alreadymatched/no newcount. Broad context/getter/stack phase, no further grammar.",
+  "compiles": 2,
+  "distance": 1050,
+  "last_problem": "sub_00000001403BB480: ours is 1138 bytes, the original is 1088",
+  "best": true
+ }
+]

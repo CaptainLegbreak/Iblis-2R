@@ -3,7 +3,7 @@
  "va": "0x000000014063F490",
  "target": "sub_000000014063F490",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::~Ref_000000014063F490, StartOnce_000000014063F490"
+  "bodies not compared (no marker and not used by the target): Array_14063F490::~Array_14063F490, ??_GArray_14063F490@@QEAAPEAXI@Z, Member_14063F490::~Member_14063F490, Optional_14063F490::~Optional_14063F490, Element_14063F490::~Element_14063F490, ??_GElement_14063F490@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
   "0x000000014063F490"
@@ -11,37 +11,27 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "bc160012925e90e19cd32845ae1804cc08c950ad875ca2aac0032c842a8eaf8e",
+ "source_sha256": "ac4075701f7b063e88fcf98a0cce7fa20c9caef4bf31c723ab469a9b1303d621",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:35:41",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
+ "time": "2026-12-20 18:00:49",
+ "contributor": "claude",
+ "chat": "2r-lf04",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-13 13:42:55",
- "reworks": [
+ "history": [
   {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:13:51Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 22:32:42",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
 }

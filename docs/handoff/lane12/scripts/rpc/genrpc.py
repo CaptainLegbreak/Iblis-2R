@@ -11,7 +11,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // A blz string: the buffer is owned when nCapacity is not negative.
 struct String_V
@@ -33,7 +33,7 @@ struct String_V
         if (nCapacity >= 0)
         {
             void* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            sub_0000000140B3AC60()->Free(pOld);
         }
     }
     int Compare(const String_V& tOther) const
@@ -64,12 +64,12 @@ struct IPayload_V
     virtual void Invoke(const RpcResult_V& tResult);
 };
 // A callable: a function object stored in place, or a pointer to one on the heap when bit 0 is set.
-struct Payload_1413832F0
+struct Payload_1412F4B00
 {
     unsigned long long nValue;              // 0x00
     char aStorage[0x20];                    // 0x08
 
-    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
+    Payload_1412F4B00(const Payload_1412F4B00& other);   // 0x000000014007E0E0
 
     IPayload_V* Get() const { return (*(const unsigned char*)&nValue & 1) ? (IPayload_V*)(nValue & ~1ull) : (IPayload_V*)this; }
     void operator()(const RpcResult_V& tResult) const { Get()->Invoke(tResult); }
@@ -81,14 +81,14 @@ extern void* g_HANDLER[];   // 0xHANDLER
 struct ResponseHandler_V
 {
     void** pVtbl;                           // 0x00
-    Payload_1413832F0 tCallback;            // 0x08
+    Payload_1412F4B00 tCallback;            // 0x08
 
-    __forceinline ResponseHandler_V(const Payload_1413832F0& tOther) : pVtbl(g_HANDLER), tCallback(tOther) {}
+    __forceinline ResponseHandler_V(const Payload_1412F4B00& tOther) : pVtbl(g_HANDLER), tCallback(tOther) {}
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
 
 struct ResponseQueue_V;
-unsigned int sub_000000014114D710(ResponseQueue_V* pThis, ResponseHandler_V* pHandler);   // 0x000000014114D710
+unsigned int sub_00000001410C90D0(ResponseQueue_V* pThis, ResponseHandler_V* pHandler);   // 0x00000001410C90D0
 
 struct IConnection_V
 {
@@ -97,10 +97,10 @@ struct IConnection_V
 };
 struct IMessage_V;
 
-extern void* g_00000001417EA208[];   // 0x00000001417EA208
+extern void* g_00000001416FCA28[];   // 0x00000001416FCA28
 // iblis: differs it is a virtual function table, an array of function pointers
-struct Message_14126D680;
-void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
+struct Message_1411E8CE0;
+void sub_00000001411E8CE0(Message_1411E8CE0* pThis);   // 0x00000001411E8CE0
 struct RepeatedField_V
 {
     void** ppElements;                      // 0x00
@@ -111,7 +111,7 @@ struct RepeatedField_V
     __forceinline RepeatedField_V() : ppElements(nullptr), nCurrent(0), nAllocated(0), nTotal(0) {}
 };
 // The header sent ahead of a request (a generated protobuf message).
-struct Message_14126D680
+struct Message_1411E8CE0
 {
     void** pVtbl;                           // 0x00
     void* pMetadata;                        // 0x08
@@ -128,28 +128,28 @@ struct Message_14126D680
     RepeatedField_V tField90;               // 0x90
     char unk0xA8[0x28];
 
-    __forceinline Message_14126D680() : pVtbl(g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
-    ~Message_14126D680();   // 0x000000014126D6F0
+    __forceinline Message_1411E8CE0() : pVtbl(g_00000001416FCA28), pMetadata(nullptr) { sub_00000001411E8CE0(this); }
+    ~Message_1411E8CE0();   // 0x00000001411E8D50
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
-void sub_0000000141164D00(Message_14126D680* pThis, const String_V& sValue);   // 0x0000000141164D00
+void sub_00000001410E0850(Message_1411E8CE0* pThis, const String_V& sValue);   // 0x00000001410E0850
 
 struct IRpcClient_V
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual IConnection_V* GetConnection(unsigned int nConnection);
-    virtual void Send(unsigned int nService, unsigned int nMethod, unsigned int nConnection, Message_14126D680* pHeader, const IMessage_V* pRequest);
+    virtual void Send(unsigned int nService, unsigned int nMethod, unsigned int nConnection, Message_1411E8CE0* pHeader, const IMessage_V* pRequest);
 };
 struct EventSinkHolder
 {
     IRpcClient_V* pSink;
 };
-extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
+extern EventSinkHolder g_0000000141DCD1E8;   // 0x0000000141DCD1E8
 '''
-STR='''extern String_V g_0000000141EBC938;   // 0x0000000141EBC938
+STR='''extern String_V g_0000000141DCD568;   // 0x0000000141DCD568
 // iblis: differs the static-object constructors see it as bytes
-extern String_V g_0000000141EBC6B0;   // 0x0000000141EBC6B0
+extern String_V g_0000000141DCD2E0;   // 0x0000000141DCD2E0
 // iblis: differs the static-object constructors see it as bytes
 '''
 VIEW='''// A string's characters without its buffer.
@@ -182,7 +182,7 @@ def info(v):
     d['refs']=ad; d['L']=L
     k=[i for i,(a,t) in enumerate(L) if t=='mov edx, 0x30'][0]
     d['handler']=[ad[a] for a,t in L[k:k+12] if t.startswith('lea rax, [rip')][0]
-    k=[i for i,(a,t) in enumerate(L) if t=='call 0x141164d00'][0]
+    k=[i for i,(a,t) in enumerate(L) if t=='call 0x1410e0850'][0]
     d['target']=[ad.get(a) for a,t in L[k-3:k] if 'rdx' in t.split(',')[0]][0]
     k=[i for i,(a,t) in enumerate(L) if t=='call qword ptr [rax + 0x18]'][-1]
     for a,t in L[k-10:k]:
@@ -194,15 +194,15 @@ def info(v):
 def make(v,kind=None):
     d=info(v); size=F[va_key(v)]['size']
     kind=kind or {792:'default',788:'param'}[size]
-    if kind=='default': arg=''; s='g_0000000141EBC938'
+    if kind=='default': arg=''; s='g_0000000141DCD568'
     else: arg='const String_V& sTarget, '; s='sTarget'
     src=CORE+STR+'''
 // Calls method %d of the service: sends the request to nConnection and keeps the callback for the response. Without a
 // ready connection the callback gets the error at once.
 // 0x0000000V
-void sub_0000000V(unsigned int nConnection, %sconst IMessage_V* pRequest, const Payload_1413832F0& tCallback)
+void sub_0000000V(unsigned int nConnection, %sconst IMessage_V* pRequest, const Payload_1412F4B00& tCallback)
 {
-    IConnection_V* pConnection = g_0000000141EBC5B8.pSink->GetConnection(nConnection);
+    IConnection_V* pConnection = g_0000000141DCD1E8.pSink->GetConnection(nConnection);
     if (!pConnection)
     {
         tCallback(RpcResult_V(0xBD3));
@@ -219,19 +219,19 @@ void sub_0000000V(unsigned int nConnection, %sconst IMessage_V* pRequest, const 
         tCallback(RpcResult_V(0xBCD));
         return;
     }
-    unsigned int nToken = sub_000000014114D710(pResponses, new ResponseHandler_V(tCallback));
-    Message_14126D680 tHeader;
+    unsigned int nToken = sub_00000001410C90D0(pResponses, new ResponseHandler_V(tCallback));
+    Message_1411E8CE0 tHeader;
     tHeader.SetToken(nToken);
-    if (%s.Compare(g_0000000141EBC6B0) != 0)
-        sub_0000000141164D00(&tHeader, %s);
-    g_0000000141EBC5B8.pSink->Send(0x%X, %d, nConnection, &tHeader, pRequest);
+    if (%s.Compare(g_0000000141DCD2E0) != 0)
+        sub_00000001410E0850(&tHeader, %s);
+    g_0000000141DCD1E8.pSink->Send(0x%X, %d, nConnection, &tHeader, pRequest);
 }
 '''%(d['method'],arg,s,s,d['service'],d['method'])
     if kind=='param':
-        src=src.replace(STR,STR[STR.index('extern String_V g_0000000141EBC6B0'):])
+        src=src.replace(STR,STR[STR.index('extern String_V g_0000000141DCD2E0'):])
         a=src.index('    int Compare(const String_V& tOther) const'); b=src.index('};\n',a); src=src[:a]+src[b:]
-        src=src.replace('// What a call ended with',VIEW+'// What a call ended with').replace('sTarget.Compare(g_0000000141EBC6B0)','Compare_V(sTarget, g_0000000141EBC6B0)')
-    if d['target']: src=src.replace('0000000141EBC938','%016X'%d['target'])
+        src=src.replace('// What a call ended with',VIEW+'// What a call ended with').replace('sTarget.Compare(g_0000000141DCD2E0)','Compare_V(sTarget, g_0000000141DCD2E0)')
+    if d['target']: src=src.replace('0000000141DCD568','%016X'%d['target'])
     return src.replace('HANDLER','%016X'%d['handler']).replace('_V','_'+v).replace('0000000V','0000000'+v)
 if __name__=='__main__':
     for v in sys.argv[1:]:

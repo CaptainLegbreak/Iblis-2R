@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140970020",
+ "target": "sub_0000000140970020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Get_Module_140970020"
+ ],
+ "functions_verified": [
+  "0x0000000140970020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f57fba44bee15762d82207a55ab39f11f50c4c0968707bf0c6d4ba36c5f90cab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:05:59",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:26Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

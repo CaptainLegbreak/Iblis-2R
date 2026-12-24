@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F60B0",
+ "target": "sub_00000001412F60B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, Value_1412F60B0::Value_1412F60B0, Pair_1412F60B0::CopyFrom, Map_1412F60B0::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001412F60B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "810fc787117ffb5d13fbed38230bb8df1813afc5425dd42e0c3082fda51da549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:28:41",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:59:09Z",
+   "released": "2026-12-22 08:09:04Z",
+   "reason": "register naming only: bucket array and node share a register in ours, two in the original; see NOTES.md",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001412F60B0: ours is 325 bytes, the original is 319",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

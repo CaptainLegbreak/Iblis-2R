@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E5A4E0",
+ "target": "Object_140E5A4E0::~Object_140E5A4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BaseA_140E5A4E0::~BaseA_140E5A4E0, BaseB_140E5A4E0::~BaseB_140E5A4E0, Middle_140E5A4E0::~Middle_140E5A4E0"
+ ],
+ "functions_verified": [
+  "0x0000000140E5A4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1574eb3dc5ddec6253af460e128d97dc8b45a5c1746285b0b09aa4db90f6104e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:55:30",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:42:55",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:09:02Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

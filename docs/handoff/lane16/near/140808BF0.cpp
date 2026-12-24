@@ -1,14 +1,14 @@
 // iblis: std:c++17
 #include <atomic>
 #include <stdlib.h>
-typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -31,93 +31,93 @@ struct Shared_0000000140614050
         if ((*(std::atomic<int>*)&nRefs)-- == 1)
         {
             Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(this, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(this, 0);
             else
-                sub_00000001407E3030(this, 0);
+                sub_0000000140771F10(this, 0);
         }
     }
 };
 struct Ref;
-__declspec(noalias) void sub_00000001407E4FE0(Ref* pString);   // 0x00000001407E4FE0
-struct SharedRef_0000000140614050
+__declspec(noalias) void sub_0000000140773EC0(Ref* pString);   // 0x0000000140773EC0
+struct SharedRef_00000001405A5060
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 };
-__declspec(noalias) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
-struct Text_140808BF0;
+__declspec(noalias) void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared);   // 0x00000001405AD780
+struct Text_140797AD0;
 
 // Holds a counted object.
-struct Ref_140808BF0
+struct Ref_140797AD0
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 
-    __forceinline Ref_140808BF0() : pShared(nullptr) {}
-    __forceinline Ref_140808BF0(const Ref_140808BF0& t) : pShared(t.pShared)
+    __forceinline Ref_140797AD0() : pShared(nullptr) {}
+    __forceinline Ref_140797AD0(const Ref_140797AD0& t) : pShared(t.pShared)
     {
         if (pShared)
             pShared->AddRef();
     }
-    __forceinline ~Ref_140808BF0()
+    __forceinline ~Ref_140797AD0()
     {
-        Shared_0000000140614050* pOld = pShared;
+        Shared_00000001405A5060* pOld = pShared;
         if (pOld)
             pOld->Release();
     }
-    __forceinline Shared_0000000140614050* operator->() const { return pShared; }
+    __forceinline Shared_00000001405A5060* operator->() const { return pShared; }
 };
 
 // A shared text.
-struct Text_140808BF0
+struct Text_140797AD0
 {
-    Ref_140808BF0 tRef;                     // 0x00
+    Ref_140797AD0 tRef;                     // 0x00
 
-    __forceinline Text_140808BF0() {}
-    Text_140808BF0(const char* pText, int nLength);   // 0x00000001407E4980
+    __forceinline Text_140797AD0() {}
+    Text_140797AD0(const char* pText, int nLength);   // 0x0000000140773860
     // The characters to write to, once no other text shares them.
     __forceinline char* Writable()
     {
         if (tRef.pShared == nullptr)
             return nullptr;
-        sub_00000001407E4FE0((Ref*)this);
+        sub_0000000140773EC0((Ref*)this);
         return (char*)tRef->Data();
     }
-    __forceinline Text_140808BF0& operator=(const Text_140808BF0& t)
+    __forceinline Text_140797AD0& operator=(const Text_140797AD0& t)
     {
-        Text_140808BF0 tNew(t);
-        Shared_0000000140614050* pOld = tRef.pShared;
+        Text_140797AD0 tNew(t);
+        Shared_00000001405A5060* pOld = tRef.pShared;
         tRef.pShared = tNew.tRef.pShared;
         tNew.tRef.pShared = pOld;
-        sub_000000014061D0E0((SharedRef_0000000140614050*)&tNew, nullptr);
+        sub_00000001405AD780((SharedRef_00000001405A5060*)&tNew, nullptr);
         return *this;
     }
     __forceinline void Clear()
     {
-        Text_140808BF0 tNew;
-        Shared_0000000140614050* pOld = tRef.pShared;
+        Text_140797AD0 tNew;
+        Shared_00000001405A5060* pOld = tRef.pShared;
         tRef.pShared = tNew.tRef.pShared;
         tNew.tRef.pShared = pOld;
-        sub_000000014061D0E0((SharedRef_0000000140614050*)&tNew, nullptr);
+        sub_00000001405AD780((SharedRef_00000001405A5060*)&tNew, nullptr);
     }
 };
 
-struct Stream_140808BF0
+struct Stream_140797AD0
 {
     virtual void Slot00();
     virtual unsigned long long Read(void* pTo, unsigned long long nBytes);   // 0x08
 };
 
 // How many bytes follow the first one of a packed number, by its top three bits.
-extern const unsigned char g_000000014165B860[8];   // 0x000000014165B860
+extern const unsigned char g_0000000141579AC0[8];   // 0x0000000141579AC0
 
 // Reads a number of up to 29 bits, the high byte first: the top bits of the first byte say how many more follow.
-__forceinline bool ReadPacked(Stream_140808BF0* pStream, unsigned int& nValue)
+__forceinline bool ReadPacked(Stream_140797AD0* pStream, unsigned int& nValue)
 {
     unsigned int nRaw = 0;
     unsigned char* const pRaw = (unsigned char*)&nRaw;
     if (pStream->Read(pRaw, 1) != 1)
         return false;
-    const unsigned int nMore = g_000000014165B860[pRaw[0] >> 5];
+    const unsigned int nMore = g_0000000141579AC0[pRaw[0] >> 5];
     if (nMore && pStream->Read(pRaw + 1, nMore) != nMore)
         return false;
     pRaw[0] &= 0xFF >> nMore;
@@ -126,8 +126,8 @@ __forceinline bool ReadPacked(Stream_140808BF0* pStream, unsigned int& nValue)
 }
 
 // Reads a text: its length, then its characters.
-// 0x0000000140808BF0
-bool sub_0000000140808BF0(Stream_140808BF0* pStream, Text_140808BF0& tText)
+// 0x0000000140797AD0
+bool sub_0000000140797AD0(Stream_140797AD0* pStream, Text_140797AD0& tText)
 {
     tText.Clear();
     unsigned int nLength;
@@ -135,7 +135,7 @@ bool sub_0000000140808BF0(Stream_140808BF0* pStream, Text_140808BF0& tText)
         return false;
     if (nLength != 0)
     {
-        tText = Text_140808BF0(nullptr, nLength);
+        tText = Text_140797AD0(nullptr, nLength);
         char* const sz = tText.Writable();
         if (!sz)
             return false;

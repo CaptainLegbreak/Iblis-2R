@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014029D500",
+ "target": "sub_000000014029D500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014029D500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3c4631bd66433dac6d8f4573b39c6ed9d9fe522049b9e52b828c3312be6ed8a2",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-17 02:01:58",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

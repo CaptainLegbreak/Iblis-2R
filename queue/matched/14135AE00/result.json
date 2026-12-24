@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135AE00",
+ "target": "sub_000000014135AE00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::String_1400357E0, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, CodedOutput_141344420::CodedOutput_141344420, CodedOutput_141344420::~CodedOutput_141344420, CodedOutput_141344420::Refresh, Message_14135AE00::set_has_field1, Message_14135AE00::set_has_field2, Message_14135AE00::set_has_field4, Message_14135AE00::mutable_field1, Message_14135AE00::mutable_field2, Message_14135AE00::add_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014135AE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d8d89fd3e692552723e365dcad8c7f07d4cb6afff6a81f5977fa0943ea13203",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:16:41",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

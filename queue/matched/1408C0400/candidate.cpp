@@ -1,10 +1,13 @@
-struct Config_1409A0670;
-extern Config_1409A0670* g_00000001419ADDE0;   // 0x00000001419ADDE0
-struct Owner_14092F130;
-void sub_000000014092F130(Owner_14092F130* pThis);   // 0x000000014092F130
+struct D2UnknownStrc
+{
+    char unk0x000[0x278];
+    int n278;                              // 0x278
+    char unk0x27C[0x31C - 0x27C];
+    int n31C;                              // 0x31C
+};
 
 // 0x00000001408C0400
-void sub_00000001408C0400()
+bool sub_00000001408C0400(D2UnknownStrc* pThis)
 {
-    sub_000000014092F130((Owner_14092F130*)((void*)g_00000001419ADDE0));
+    return !pThis->n31C || !pThis->n278;
 }

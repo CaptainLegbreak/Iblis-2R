@@ -1,38 +1,40 @@
-// bgs::protocol::channel::v2::KickRequest::mutable_target_id, as protoc wrote it in channel_service.pb.h
+// bgs::protocol::account::v1::AccountStateTagged::ByteSize, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_KEPT_KickRequest_target_id
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
 #include "bgs/low/pb/client/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
-
-IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountHandle::SharedCtor() {
-  _cached_size_ = 0;
-  id_ = 0u;
-  program_ = 0u;
-  region_ = 0u;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::account::v1::GameAccountHandle::GameAccountHandle()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountHandle)
-}
-
-IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountHandle::SharedDtor() {
-  if (this != default_instance_) {
-  }
-}
-
-IBLIS_DTOR bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountHandle)
-  SharedDtor();
-}
+#include "bgs/low/pb/client/account_types.ltcg.h"
 
 // 0x0000000141103660
-::bgs::protocol::account::v1::GameAccountHandle* bgs::protocol::channel::v2::KickRequest::mutable_target_id() {
-  set_has_target_id();
-  if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
-  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.KickRequest.target_id)
-  return target_id_;
+int bgs::protocol::account::v1::AccountStateTagged::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .bgs.protocol.account.v1.AccountState account_state = 1;
+    if (has_account_state()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->account_state());
+    }
+
+    // optional .bgs.protocol.account.v1.AccountFieldTags account_tags = 2;
+    if (has_account_tags()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->account_tags());
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

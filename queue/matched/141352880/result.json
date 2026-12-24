@@ -2,21 +2,37 @@
  "status": "MATCHED",
  "va": "0x0000000141352880",
  "target": "sub_0000000141352880",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14007FF80::Get, AllocPayload_14007FF80, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Get, Payload_1412F4B00::Clear, Payload_1412F4B00::Assign, Handler_141326F00::Handler_141326F00, Handler_141326F00::~Handler_141326F00, Handler_141326F00::Handler_141326F00, CallableBase_141326F00::CallableBase_141326F00, HandlerCallable_141326F00::HandlerCallable_141326F00, NewPayload_141326F00::NewPayload_141326F00, NewPayload_141326F00::~NewPayload_141326F00, SwapIn_141326F00"
+ ],
  "functions_verified": [
   "0x0000000141352880"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "fab83dcc78a3f0b9afa1e461187b43ba6a4b5827bfcd85c1a8303aad62b235e1",
+ "source_sha256": "2bdb8792897be96171f0973ba0d408129721a7540dbdf0685144121137e6ef51",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:52:51",
+ "time": "2026-12-21 15:16:58",
  "contributor": "claude",
- "chat": "2r-fla4",
- "attempts": 1,
+ "chat": "2r-cx7a",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

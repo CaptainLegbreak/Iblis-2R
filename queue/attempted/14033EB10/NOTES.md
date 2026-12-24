@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 10:46:18
-
-Three scratchcompiles raw186/norm172 ->177/163 ->183/169 versusnative170. Lastsource is EXACT mainflow/registers/asserts aftermessage removal except force1 stackargencoding: source one8B MOVDWORD[RSP28],1, native5B MOVEAX,1 then4B MOVDWORD[RSP28],EAX (1Bmore). NativecontextR10, skillRCX, primarySETE AL default andalternateLEAEAX[RCX+1] allrecovered byprimary-localresultassignment +separatealternateearlyreturn; originalcommonresultscope heldretR10/contextR11. Queuebest scoringranksraw177closerthan183, so normalized169 source preservedprivately at D:\D2Matching\Iblis-2R\codex-campaign-20261216\lanes0709\14033EB10-normalized169.cpp (reviewandfreshcompilebeforeusing). No extraformal/constantemitter/dummycondition added toforce twoinstructionconstantsetup. Need originalcallargument/helperphase instead.

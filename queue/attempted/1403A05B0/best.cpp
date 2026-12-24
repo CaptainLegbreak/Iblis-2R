@@ -1,0 +1,11 @@
+#include "D2Assert.h"
+struct Stats{char pad[0x1c];int marker;char tail[0xb10];unsigned flags;};
+struct D2UnitStrc{int type;char pad[0x84];Stats* stats;char pad2[0x58];int ownerType,ownerId;char pad3[0x38];unsigned flags;char tail[0x91];unsigned char version;};
+struct D2GameStrc;
+D2UnitStrc* sub_000000014032BC80(D2GameStrc*,int,int); // 0x14032BC80
+// iblis: differs Actual independently EQUAL submitted3772D0 returns D2UnitStrc* with game/type/id; older void(void*,int,int) caller declarations discarded the result.
+struct Tables{char pad[0x2d0];int count;};
+struct D2DataTablesSlotStrc{Tables* tables;void* other;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141D259C0
+// 0x1403A05B0
+int sub_00000001403A05B0(D2GameStrc* game,D2UnitStrc* unit,D2UnitStrc* target){int result=2;if(target&&unit&&(unit->flags&0x400)){auto owner=sub_000000014032BC80(game,unit->ownerType,unit->ownerId);if(owner&&target==owner){switch(owner->type){case 0:case 1:case 3:{unsigned char version=owner->version;D2_ASSERT(version>=1&&version<=3);if(g_aDataTables[version].tables->count>13&&owner->stats&&owner->stats->marker<0&&(owner->stats->flags&0x2000))result=0;}break;}}}return result;}

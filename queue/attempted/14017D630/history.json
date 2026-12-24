@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:49:49",
+  "released": "2026-12-19 16:59:15",
+  "reason": "Full source modernPair9allinputs; 2headererrors then4validbodies576/587/602/612 vs590. Direction source-owned parameter scratch port doesnotrecover y-home/NVslots; baseline576 retained. No arbitrarycaller alias/sourceinput omission.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "SKILLS_CltDoMissilePair: ours is 633 bytes, the original is 590",
+  "best": true
+ },
+ {
+  "chat": "2r-vt24",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:18:24Z",
+  "released": "2026-12-24 05:18:45Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

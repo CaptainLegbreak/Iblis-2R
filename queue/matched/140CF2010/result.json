@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CF2010",
+ "target": "Message_140CF2010::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, UnknownFieldSet_140CF2010::ClearFallback, UnknownFieldSet_140CF2010::Clear, Message_140CF2010::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000140CF2010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "982191662343e8bd5d661f231ee5f9b9c31e73e079a021bf7f5a2e97d12de77d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:59:26",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2c0",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 22:59:59",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:33:51Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

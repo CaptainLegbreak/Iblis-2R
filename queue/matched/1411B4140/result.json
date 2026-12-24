@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B4140",
+ "target": "Message_00000001411B4140::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, Message_00000001411B4140::has_28, Message_00000001411B4140::set_28, Message_00000001411B4140::has_18, Message_00000001411B4140::has_20, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001411B4140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c1a7dbe2ab09242c0a52a1fd12287f6fd6c846b38e5605e06ab3be2329275cb",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 03:52:34",
+ "contributor": "claude",
+ "chat": "2r-bf09",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

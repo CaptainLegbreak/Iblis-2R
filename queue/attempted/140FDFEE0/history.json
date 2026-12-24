@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:22:47Z",
+  "released": "2026-12-22 03:26:34Z",
+  "reason": "triangle-list surface area (sum of half cross-product lengths; sqrt via _mm_sqrt_ss, length sums from 0.0f): logic right, 338 vs 321 bytes, one extra xmm register live; source in work/",
+  "compiles": 5,
+  "distance": 1017,
+  "last_problem": "sub_0000000140FDFEE0: ours is 340 bytes, the original is 321",
+  "best": true
+ }
+]

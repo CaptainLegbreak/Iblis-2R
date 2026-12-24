@@ -1,39 +1,50 @@
-// bgs::protocol::ContentHandle::Clear, as protoc wrote it in content_handle_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "bgs/low/pb/client/content_handle_types.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+// 0x0000000141227050  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
+// callable that wraps sub_0000000140CE3080; a thread that finds it running sleeps until it finishes.
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
+#pragma intrinsic(_InterlockedCompareExchange64)
+
+struct sub_00000001406A25B0_Callable;
+typedef void (*sub_00000001406A25B0_InvokeFn)(sub_00000001406A25B0_Callable* pThis);
+struct sub_00000001406A25B0_CallableVtbl
+{
+    void* pfnSlot0;
+    sub_00000001406A25B0_InvokeFn pfnInvoke;   // 0x08
+};
+struct sub_00000001406A25B0_Callable
+{
+    const sub_00000001406A25B0_CallableVtbl* pVtbl;   // 0x00
+    void (*pfnTarget)();                              // 0x08
+    bool bDone;                                       // 0x10
+};
+
+void sub_0000000140CE3080();   // 0x0000000141226DF0
+extern const sub_00000001406A25B0_CallableVtbl g_000000014167D870;   // 0x000000014167D870
+extern volatile long long g_0000000141E78AF0;   // 0x0000000141E78AF0
 
 // 0x0000000141227050
-void bgs::protocol::ContentHandle::Clear() {
-#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
-  &reinterpret_cast<ContentHandle*>(16)->f) - \
-   reinterpret_cast<char*>(16))
-
-#define ZR_(first, last) do {                              \
-    size_t f = OFFSET_OF_FIELD_(first);                    \
-    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
-    ::memset(&first, 0, n);                                \
-  } while (0)
-
-  if (_has_bits_[0 / 32] & 15) {
-    ZR_(region_, usage_);
-    if (has_hash()) {
-      if (hash_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        hash_->clear();
-      }
+void sub_0000000141227050(void* p1, void* p2)   // callers pass two arguments that it does not use
+{
+    if (g_0000000141E78AF0 == 2)
+        return;
+    sub_00000001406A25B0_Callable tCallable;
+    tCallable.pVtbl = &g_000000014167D870;
+    tCallable.pfnTarget = sub_0000000140CE3080;
+    tCallable.bDone = false;
+    if (g_0000000141E78AF0 == 2)
+        return;
+    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141E78AF0, 1, 0);
+    if (nPrevious == 0)
+    {
+        tCallable.pVtbl->pfnInvoke(&tCallable);
+        g_0000000141E78AF0 = 2;
+        return;
     }
-    if (has_proto_url()) {
-      if (proto_url_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        proto_url_->clear();
-      }
-    }
-  }
-
-#undef OFFSET_OF_FIELD_
-#undef ZR_
-
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-  mutable_unknown_fields()->Clear();
+    if (nPrevious != 1)
+        return;
+    do
+    {
+        Sleep(0);
+    } while (g_0000000141E78AF0 == 1);
 }

@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-19 22:16:21",
+  "released": "2026-12-19 22:19:07",
+  "reason": "same size; 64-bit handle copy and slot-offset register differ; notes list tries",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_0000000140CFD640+0x2e: g_00000001418A95B8 is marked 0x1418A95B8 but the original uses 0x102452e47",
+  "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:29:28Z",
+  "released": "2026-12-22 19:29:42Z",
+  "reason": "Down to 16 bytes, all instructions right but one register: with the entry pointer kept in a one-member struct inside the handle lookup (`struct { Entry* p; }`), the slot offset lands in rax and the slot's handle in ecx as in the original. Left: the user data goes through rcx with `mov eax,r8d` before the epilogue, the original loads it into rax and sets eax last. Handle order index, type, serial also matters (that order made its sibling 140CFD440 equal).",
+  "compiles": 49,
+  "distance": 16,
+  "last_problem": "sub_0000000140CFD640: 16 byte(s) differ, first at +0xf4: ours 4c 08 70 41 8b c0 48 8b / original 44 08 70 48 8b 5c 24 08",
+  "best": true
+ }
+]

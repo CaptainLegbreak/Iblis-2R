@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Owner_1412FC470::sub_00000001412FC470+0xcd: sub_000000014131D080 is marked 0x14131d080 but the original uses 0x14131cb90 bodies not compared (no marker and not ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Owner_1412FC470::sub_00000001412FC470+0xcd: sub_000000014131D080 is marked 0x14131d080 but the original uses 0x14131cb90 bodies not compared (no marker and not "
+ }
+]

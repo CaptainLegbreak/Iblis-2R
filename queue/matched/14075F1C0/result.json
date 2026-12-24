@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014075F1C0",
+ "target": "sub_000000014075F1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HeapInit_14075F1C0::HeapInit_14075F1C0"
+ ],
+ "functions_verified": [
+  "0x000000014075F1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (107 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "1226c5785ae68d01c498607f471699e774a5a7dd671a9aba4fcfca4d851e33cc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:10:09",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:26:15Z",
+   "verifier": "claude",
+   "what": [
+    "type sub_000000014002CC70_Allocator -> IAllocator_415AEB00"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

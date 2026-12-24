@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027D390",
+ "target": "sub_000000014027D390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindValue"
+ ],
+ "functions_verified": [
+  "0x000000014027D390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "38026fed153b93362fdfe977e5484a59ab476a79bea46e1b17e9d43879a53e35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:02:00",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

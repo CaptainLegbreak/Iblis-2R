@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107E370",
+ "target": "Callback_14107E370::sub_000000014107E370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, Function_14007FF80::Get, Function_14007FF80::Function_14007FF80, Function_14007FF80::~Function_14007FF80, String_000000014005CDB0::String_000000014005CDB0, String_000000014005CDB0::String_000000014005CDB0, Values_14107E370::Values_14107E370, TupleName_14107E370::TupleName_14107E370, TupleValues_14107E370::TupleValues_14107E370, Record_14107A850::Record_14107A850, Bound_14107E370::Bound_14107E370, Bound_14107E370::~Bound_14107E370, ?0UFunctionImpl_14107E370"
+ ],
+ "functions_verified": [
+  "0x000000014107E370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21449fd22bb91c58be29c15ad9e0416fcd929a1ea982605a1b239d05a617f0da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:15:16",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

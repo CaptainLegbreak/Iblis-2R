@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014095C6F0",
+ "target": "sub_000000014095C6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Retained::Retained, Snapshot::~Snapshot, Snapshot::Snapshot"
+ ],
+ "functions_verified": [
+  "0x000000014095C6F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f8b741ee7597866522e00c488583db18eaf4d19f10113236d8e9a8b834261c08",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 05:07:08",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

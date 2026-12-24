@@ -1,15 +1,14 @@
-struct Layout_1404D55E0 { unsigned long long nSize; unsigned long long nAlign; bool bValid; };
-struct Type_1404D55E0
+// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
+// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
+
+struct Object_1404D55E0
 {
-    Layout_1404D55E0 sub_00000001404D55E0() const;
+    Object_1404D55E0();
+    virtual ~Object_1404D55E0();   // 0x00000001404D5640
 };
 
-// 0x00000001404D55E0
-Layout_1404D55E0 Type_1404D55E0::sub_00000001404D55E0() const
-{
-    Layout_1404D55E0 layout;
-    layout.nSize = 0x38;
-    layout.nAlign = 8;
-    layout.bValid = true;
-    return layout;
-}
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_1404D55E0::Object_1404D55E0() {}
+
+// 0x00000001404D55E0 thunk vdtor:Object_1404D55E0

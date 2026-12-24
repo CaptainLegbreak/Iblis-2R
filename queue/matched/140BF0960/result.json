@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BF0960",
+ "target": "sub_0000000140BF0960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140BF0960::String_140BF0960, OptionalString_140BF0960::OptionalString_140BF0960, Base_140BF0960::Base_140BF0960, Derived_140BF0960::Derived_140BF0960"
+ ],
+ "functions_verified": [
+  "0x0000000140BF0960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c08797a8d92a0625734c8c3fc0dd56249317b63ccc346a87c6a5dd5c88be797c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:30:33",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

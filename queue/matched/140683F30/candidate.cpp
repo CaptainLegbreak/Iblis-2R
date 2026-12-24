@@ -1,40 +1,81 @@
-
-#include <cstring>
-
-struct Panel_140683F30
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    unsigned char aUnknown[0x558];
-    const char* pText;                      // 0x558
-    unsigned char aPad[0xF43 - 0x560];
-    char szText[0xFF];                      // 0xF43
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-bool sub_0000000140683D40(Panel_140683F30* pThis, const char* pText);   // 0x0000000140683D40
-void sub_0000000140683FB0(Panel_140683F30* pThis);   // 0x0000000140683FB0
-// iblis: differs the tree types this as Panel* or char*; here it is the panel this function updates
+struct MetaAny_1404D9D30;
 
-// Copies at most nSize - 1 characters of pSource and terminates the copy.
-inline void CopyText_140683F30(char* pDest, const char* pSource, unsigned long long nSize)
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    const char* pEnd = pSource + nSize;
-    const char* p = pSource;
-    while (p < pEnd && *p)
-        ++p;
-    unsigned long long nLength = p - pSource;
-    unsigned long long nCount = nLength < nSize - 1 ? nLength : nSize - 1;
-    memcpy(pDest, pSource, nCount);
-    pDest[nCount] = 0;
-}
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
 
-// Refreshes the panel when 0x140683D40 accepts its text; otherwise copies at most 254 characters of the text into
-// the panel's own buffer.
-// 0x0000000140683F30
-void sub_0000000140683F30(Panel_140683F30* pThis)
+enum AnyOperation_1404D9D30
 {
-    if (sub_0000000140683D40(pThis, pThis->pText))
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
     {
-        sub_0000000140683FB0(pThis);
-        return;
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
     }
-    CopyText_140683F30(pThis->szText, pThis->pText, sizeof(pThis->szText));
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140683F30
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_140688B20;
+const void* sub_0000000140688B20(const Any_140688B20* pAny);   // 0x0000000140688B20
+bool sub_00000001404D9D30(MetaAny_1404D9D30* pAny);   // 0x00000001404D9D30
+struct Any_1404DA490;
+const void* sub_00000001404DA490(const Any_1404DA490* pAny);   // 0x00000001404DA490
+
+// The class as this setter sees it: the member at 0x4.
+struct Class_140683F30
+{
+    char aUnknown00[0x4];
+    int tMember;
+};
+
+// 0x0000000140683F30
+bool sub_0000000140683F30(MetaHandle_140683F30 tInstance, MetaAny_1404D9D30 tValue)
+{
+    Class_140683F30* pClass = (Class_140683F30*)sub_0000000140688B20(reinterpret_cast<const Any_140688B20*>(&tInstance.tAny));
+    if (pClass && sub_00000001404D9D30(&tValue))
+    {
+        pClass->tMember = *static_cast<const int*>(sub_00000001404DA490(reinterpret_cast<const Any_1404DA490*>(&tValue)));
+        return true;
+    }
+    return false;
 }

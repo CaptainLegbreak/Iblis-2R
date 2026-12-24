@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-si60",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:33:00",
+  "released": "2026-12-14 17:34:52",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": "2r-c2b4",
+  "contributor": "claude-cloud-c2",
+  "claimed": "2026-12-15 08:34:08",
+  "released": "2026-12-15 08:40:28",
+  "reason": "full body written; blocked by an LTCG-dropped 6th argument of 0x1402F3490 (under 20 call sites, not in the dropped-args table, so our store cannot be stripped); also a setne-vs-shr bool form; see NOTES.md",
+  "compiles": 16,
+  "distance": 1014,
+  "last_problem": "sub_00000001403398C0: ours is 801 bytes, the original is 787",
+  "best": true
+ }
+]

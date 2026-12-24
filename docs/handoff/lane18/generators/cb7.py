@@ -7,7 +7,7 @@ GV=[G,
     IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
         g_pAllocator = pAllocator;
     }
@@ -31,19 +31,19 @@ for g in GV:
         for c in ([None] if f is None else C):
             t=s
             g2=g
-            if 'DefaultAllocator);\n' in g and '::new' in g: t=t.replace("    const void* pVtbl;\n};\nextern const char g_0000000141788AB8[];   // 0x0000000141788AB8\n","    const void* pVtbl;\n\n    DefaultAllocator() : pVtbl(g_0000000141788AB8) {}\n};\n").replace("struct DefaultAllocator\n","extern const char g_0000000141788AB8[];   // 0x0000000141788AB8\nstruct DefaultAllocator\n")
+            if 'DefaultAllocator);\n' in g and '::new' in g: t=t.replace("    const void* pVtbl;\n};\nextern const char g_000000014169B820[];   // 0x000000014169B820\n","    const void* pVtbl;\n\n    DefaultAllocator() : pVtbl(g_000000014169B820) {}\n};\n").replace("struct DefaultAllocator\n","extern const char g_000000014169B820[];   // 0x000000014169B820\nstruct DefaultAllocator\n")
             t=t.replace(G,g2+("" if f is None else P%f)+"\n")
             if c: t=rep(t,al,c)
             w(v,f'd{n:02d}',t); n+=1
             # no operator new: explicit
             if f is not None:
                 t2=rep(t,"static void* operator new(unsigned long long nSize) noexcept { "+c+" }","")
-                t2=rep(t2,B,f'''        if (Target_1410F8740* pTarget = pChannel->GetTarget())
+                t2=rep(t2,B,f'''        if (Target_1410743A0* pTarget = pChannel->GetTarget())
         {{
             Handler_{v}* pHandler = (Handler_{v}*)AllocFrom(GetAllocator(), sizeof(Handler_{v}), 0x10);
             if (pHandler)
                 ::new (pHandler) Handler_{v}(pVtbl, nService, nMethod, tCallback);
-            sub_000000014114D8B0(pTarget, ((unsigned long long)nService << 32) | 0x80000000u | nMethod, pTarget, pHandler);
+            sub_00000001410C9270(pTarget, ((unsigned long long)nService << 32) | 0x80000000u | nMethod, pTarget, pHandler);
         }}
 ''')
                 w(v,f'd{n:02d}',t2); n+=1

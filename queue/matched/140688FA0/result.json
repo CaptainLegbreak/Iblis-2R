@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140688FA0",
+ "target": "Sink_140688FA0::Disconnect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Iterator_base0::_Adopt, Delegate_140688FA0::Delegate_140688FA0, Delegate_140688FA0::operator==, VDelegate_140688FA0::?$vector::erase, VDelegate_140688FA0::?$vector::begin, VDelegate_140688FA0::?$vector::end, VDelegate_140688FA0::?$vector::_Destroy, VDelegate_140688FA0::?$vector::_Orphan_range, VDelegate_140688FA0::?$vector::_Getal, VDelegate_140688FA0::V?$allocator::?$_Compressed_pair::_Get_first, VDelegate_140688FA0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::?$_Vector_const_iterator, VDelegate_140688FA0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::_Seek_to, VDelegate_140688FA0::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::_Unwrapped, VDelegate_140688FA0::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::?$_Vector_iterator, move, remove, addressof, _Move_unchecked, _Destroy_range, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Find_unchecked, _Seek_wrapped, _Copy_memmove, _Unfancy, _Find_unchecked1, forward, _Refancy"
+ ],
+ "functions_verified": [
+  "0x0000000140688FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ee918f41bf0ece75541f1da80c4fe17f9f4b8e4d613f56aae4b5896691f8b98a",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:42:31",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:03:11",
+   "released": "2026-12-16 10:08:02",
+   "reason": "Twin of 0x1406867E0 (callback 0x140689040): same 1-byte jump-threading difference at +0x43 (empty second loop jumps to the redundant first!=last recheck in the original). See NOTES.md",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_0000000140688FA0: 1 byte(s) differ, first at +0x43: ours 24 48 39 08 75 07 48 83 / original 1f 48 39 08 75 07 48 83",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38"
+}

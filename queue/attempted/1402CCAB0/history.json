@@ -1,0 +1,34 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:17:23",
+  "released": "2026-12-11 18:20:10",
+  "reason": "1173 B; Codex shape right but heavy cross-file inlining; codex_convert draft does not compile yet (undeclared ITEMMODE_RecalcEquipped...); see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1402CCAB0\\candidate.cpp(702): error C3861: 'ITEMMODE_RecalcEquippedItemStates': identifier not found"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:29:08",
+  "released": "2026-12-14 16:30:07",
+  "reason": "large data-table loader: needs the D2R x64 sgtDataTables layout first (no DATATBLS loader matched yet); draft does not compile",
+  "compiles": 1,
+  "distance": 2170,
+  "last_problem": "PLRSAVE_ReadLegacyMerc: ours is 3 bytes, the original is 1173",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-20 02:17:23",
+  "released": "2026-12-20 02:19:29",
+  "reason": "First complete modern-layout legacy merc source1265raw/1244norm vs1173; all actual3asserts, known APIs opaque/full source slots retained. Broad homes and unused opaque specialization setup gates; no carrier/omission.",
+  "compiles": 1,
+  "distance": 1092,
+  "last_problem": "PLRSAVE_ReadLegacyMerc: ours is 1265 bytes, the original is 1173",
+  "best": true
+ }
+]

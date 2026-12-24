@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C50470",
+ "target": "LootFilterCopyRuleModal::OnOpen",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Localize, TextBoxWidget::SetText, Uninitialized::~Uninitialized, Lines_140C4DD00::Lines_140C4DD00, Lines_140C4DD00::~Lines_140C4DD00"
+ ],
+ "functions_verified": [
+  "0x0000000140C50470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9898b8f22f8b4b4cde6278be3a42aee58c69ae0fbcb186e1e5c7ec56a08c4be2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:34:40",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

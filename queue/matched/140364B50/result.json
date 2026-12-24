@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140364B50",
+ "target": "SKILLS_SrvSt01_Attack_LeftHandSwing",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_SetCurrentSequenceFrame"
+ ],
+ "functions_verified": [
+  "0x0000000140364B50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "154f8927e5b8d7a87e3c17cd103c7650ea211a153575a6c14ebea5491fbbbbdf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 15:24:25",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

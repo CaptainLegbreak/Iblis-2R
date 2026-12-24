@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110D5D0",
+ "target": "sub_000000014110D5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14110D5D0::UnknownFieldSet_14110D5D0, Repeated_14110D5D0_28::Repeated_14110D5D0_28, Message_14110D5D0::Message_14110D5D0, Message_14110D5D0::SharedCtor, Message_14110D5D0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014110D5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "90c6e96e61d8247961c0fe9fdb54a461c64287431f2e507107cf0d90c3cd80fa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:05:20",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,93 +1,43 @@
-// Chained hash table rehash for a map with an out-of-line byte key; copied from verified rehash 0x140D647B0.
-using Size = unsigned long long;
+// Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::SerializeWithCachedSizesToArray, as protoc wrote it in network_d2rservices_login_attempt.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "network_d2rservices_login_attempt.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "network_d2rservices_login_attempt.ltcg.h"
 
-struct DamageAllocator;
+// 0x00000001406A9A00
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::D2RServicesLoginAttempt::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.D2RServicesLoginAttempt)
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  if (has_user_data()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->user_data(), target);
+  }
 
-struct DamageAllocatorVTable
-{
-    void (*pfUnk00)();
-    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
-    void (*pfUnk10)();
-    void (*pfUnk18)();
-    void (*pfFree)(DamageAllocator* pAllocator, void* pMemory);
-};
+  // optional uint64 attempt_duration_ms = 2;
+  if (has_attempt_duration_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(2, this->attempt_duration_ms(), target);
+  }
 
-struct DamageAllocator
-{
-    const DamageAllocatorVTable* pVTable;
-};
+  // optional uint64 time_since_last_attempt_ms = 3;
+  if (has_time_since_last_attempt_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(3, this->time_since_last_attempt_ms(), target);
+  }
 
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+  // optional uint64 error = 4;
+  if (has_error()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(4, this->error(), target);
+  }
 
-struct BlzHashNode
-{
-    BlzHashNode* pNext;                              // +0x00
-    const void* pKey;                                // +0x08
-    unsigned long long nKeyLength;                   // +0x10
-};
-
-struct BlzHashTable
-{
-    unsigned long long nBucketCount;                 // +0x00
-    BlzHashNode** ppBuckets;                         // +0x08
-    unsigned long long nSize;                        // +0x10
-    float fMaxLoadFactor;                            // +0x18
-};
-
-unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
-
-extern char g_0000000142061368[];   // 0x142061368
-
-// Rehashes the global map at 0x142061368.
-// 0x1406A9A00
-void sub_1406A9A00(BlzHashTable* pUnused, unsigned long long nRequested)
-{
-    BlzHashTable* pMap = reinterpret_cast<BlzHashTable*>(g_0000000142061368);
-    const float fSize = (float)pMap->nSize;
-    unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
-    if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
-        ++nMinimum;
-    if (nMinimum < nRequested)
-        nMinimum = nRequested;
-
-    unsigned long long nBuckets = 8;
-    while (nBuckets < nMinimum)
-        nBuckets += nBuckets;
-
-    if (nBuckets == pMap->nBucketCount && pMap->ppBuckets)
-        return;
-
-    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
-    BlzHashNode** ppNewBuckets = static_cast<BlzHashNode**>(pfAlloc(pAllocator, nBuckets * sizeof(BlzHashNode*), 16));
-    for (unsigned long long i = 0; i < nBuckets; ++i)
-        ppNewBuckets[i] = nullptr;
-
-    if (pMap->ppBuckets)
-    {
-        for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
-        {
-            BlzHashNode* pNode = pMap->ppBuckets[i];
-            if (pNode)
-            {
-                const unsigned long long nMask = nBuckets - 1;
-                while (pNode)
-                {
-                    const unsigned long long nHash = sub_0000000140064860(pNode->pKey, pNode->nKeyLength);
-                    BlzHashNode* pNext = pNode->pNext;
-                    const unsigned long long nIndex = nHash & nMask;
-                    pNode->pNext = ppNewBuckets[nIndex];
-                    ppNewBuckets[nIndex] = pNode;
-                    pNode = pNext;
-                }
-            }
-        }
-    }
-
-    BlzHashNode** ppOldBuckets = pMap->ppBuckets;
-    DamageAllocator* pFreeAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    pFreeAllocator->pVTable->pfFree(pFreeAllocator, ppOldBuckets);
-    pMap->ppBuckets = ppNewBuckets;
-    pMap->nBucketCount = nBuckets;
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.D2RServicesLoginAttempt)
+  return target;
 }

@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EE2170",
+ "target": "Object_140EE2170::Object_140EE2170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140EE2170::Registered_140EE2170"
+ ],
+ "functions_verified": [
+  "0x0000000140EE2170"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014077DE40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "289db66d438ddc5ce8d6b324f02b483d36e6bd63cce8f24141c3d63b7727e0b3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:00:07",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:09:39",
+   "released": "2026-12-14 12:16:01",
+   "reason": "LTCG custom register use: the call to 14077DE40 passes rcx left over from 140EE1C40 (first argument never set), which plain C++ cannot express",
+   "compiles": 1,
+   "distance": 1138,
+   "last_problem": "sub_0000000140EE2170: ours is 3 bytes, the original is 141",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 00:28:10Z",
+   "released": "2026-12-22 00:28:20Z",
+   "reason": "retried after the 0x14077DE40/0x140750DD0 dropped-args entries: DIFF   sub_0000000140EE2170: ours is 3 bytes, the original is 141",
+   "compiles": 1,
+   "distance": 1138,
+   "last_problem": "sub_0000000140EE2170: ours is 3 bytes, the original is 141"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:01:54",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

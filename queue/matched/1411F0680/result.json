@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411F0680",
+ "target": "Message_1411F0680::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411F0680::HasFields, RepeatedPtrFieldBase::size, USub_1411F0680::?$RepeatedPtrField::Get, Message_1411F0680::unknown_fields, Message_1411F0680::items_size, Message_1411F0680::items, Get"
+ ],
+ "functions_verified": [
+  "0x00000001411F0680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad99dbd32bb57c6ec2a0f68272e144d0edeece350e9495b07dd9ffd69fc727b4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:16:11",
+ "contributor": "claude",
+ "chat": "2r-s55b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:59:04",
+   "released": "2026-12-14 02:01:20",
+   "reason": "protobuf serialize family: target register and shrink-wrap layout",
+   "compiles": 6,
+   "distance": 1012,
+   "last_problem": "sub_00000001411F0680: ours is 132 bytes, the original is 120",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:06Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

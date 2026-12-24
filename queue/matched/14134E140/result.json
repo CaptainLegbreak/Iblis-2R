@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014134E140",
+ "target": "Message_000000014134E140::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, ProtoString_Typed::Append, RepeatedField_14134E140_60::Get, RepeatedField_14134E140_60::MergeFrom, ?6$0CD, Message_000000014134E140::has_78, Message_000000014134E140::has_5C, Message_000000014134E140::has_58, Message_000000014134E140::has_50, Message_000000014134E140::has_4C, Message_000000014134E140::has_48, Message_000000014134E140::has_40, Message_000000014134E140::has_38, Message_000000014134E140::set_38, Message_000000014134E140::set_40, Message_000000014134E140::set_48, Message_000000014134E140::set_4C, Message_000000014134E140::set_50, Message_000000014134E140::set_58, Message_000000014134E140::set_5C, Message_000000014134E140::set_78, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x000000014134E140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a2e168a634004653f137680f8bb9242eb88fbd85dcd99593ca762965d630c650",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:47:11",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

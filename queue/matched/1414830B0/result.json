@@ -1,0 +1,82 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414830B0",
+ "target": "sub_00000001414830B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, sub_0000000141488190_Msg::sub_0000000141488190_Msg, sub_0000000141488190_Msg::operator new, Object_141483770::operator new, Object_141485F60::operator new, Object_141484C20::operator new, Object_1414856B0::operator new, Object_141486DB0::operator new, Object_141487340::operator new, Object2_1414830B0::Object2_1414830B0, Object2_1414830B0::operator new, Object_141489ED0::operator new, Object3_1414830B0::Object3_1414830B0, Object3_1414830B0::operator new, Object_14148B240::operator new, Links1_1414830B0::InitAsDefaultInstance, Links2_1414830B0::InitAsDefaultInstance, Links3_1414830B0::InitAsDefaultInstance, ?6$0FA, ?6$0FC, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001414830B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d864eed0bf7a7d1d556f009f934f66073df6af83c579b8296cf231ff6527d2cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:19:57",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:54:38Z",
+   "released": "2026-12-22 06:56:44Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_1414830B0: ours is 1734 bytes, the original is 1717",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "protobuf_AddDesc_1414830B0: ours is 1734 bytes, the original is 1717",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:29:27",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:53:15Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:25:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:44:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
+}

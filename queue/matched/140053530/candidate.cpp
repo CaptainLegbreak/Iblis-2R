@@ -1,14 +1,18 @@
-// Written by port/gen2.py from the disassembly.
+union _LARGE_INTEGER { long long QuadPart; };
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* pCount);
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415D42D0();   // 0x00000001415D42D0
-extern char g_0000000141E5AC60[];   // 0x0000000141E5AC60
+typedef long long (*FrequencyGetter)();
+extern FrequencyGetter g_0000000141C2D860;   // 0x0000000141C2D860
 
+extern unsigned long long g_0000000141D6B9A8;   // 0x0000000141D6B9A8
+
+// Stands for the compiler's dynamic initializer (??__E): the start time in nanoseconds.
 // 0x0000000140053530
 void sub_0000000140053530()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E5AC60, "party", 5);
-    atexit(sub_00000001415D42D0);
+    _LARGE_INTEGER count;
+    QueryPerformanceCounter(&count);
+    unsigned long long nCount = count.QuadPart;
+    unsigned long long nFrequency = static_cast<unsigned long long>(g_0000000141C2D860());
+    g_0000000141D6B9A8 = nCount / nFrequency * 1000000000 + nCount % nFrequency * 1000000000 / nFrequency;
 }

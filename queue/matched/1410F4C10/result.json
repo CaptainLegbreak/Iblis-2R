@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F4C10",
+ "target": "Message_1410F4C10::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xc1c43a7f::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110A2F0::has_bit0, Message_14110A2F0::has_bit1, Message_14110A2F0::unknown_fields, Message_14110A2F0::ByteSize, Message_1410F4C10_58::has_bit0, Message_1410F4C10_58::has_bit1, Message_1410F4C10_58::unknown_fields, Message_1410F4C10_58::ByteSize, Message_1410F4C10::has_bit0, Message_1410F4C10::has_bit1, Message_1410F4C10::has_bit2, Message_1410F4C10::has_bit6, Message_1410F4C10::field_20_size, Message_1410F4C10::field_20, Message_1410F4C10::field_38_size, Message_1410F4C10::field_38, Message_1410F4C10::field_58_size, Message_1410F4C10::field_58, Message_1410F4C10::unknown_fields, VMessage_14110A2F0::?$RepeatedPtrField::size, VMessage_14110A2F0::?$RepeatedPtrField::Get, VMessage_1410F4C10_58::?$RepeatedPtrField::size, VMessage_1410F4C10_58::?$RepeatedPtrField::Get, Get, Get, cast, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001410F4C10",
+  "0x000000014110A2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e60816b1b9ac0b084f3e7de6f71fce785c16599954049f67f7802855a862b8de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:10:12",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

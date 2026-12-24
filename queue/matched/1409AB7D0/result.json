@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409AB7D0",
+ "target": "sub_00000001409AB7D0_Rehash",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey"
+ ],
+ "functions_verified": [
+  "0x00000001409AB7D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8cd7fab6afe8b3ad58d31c188d49a5c5544a89d7259a69cec204a59513379190",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:59:26",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

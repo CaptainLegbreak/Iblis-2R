@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E1A80",
+ "target": "Message_1411E1A80::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xff7ebfb0::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1411E1A80::has_field1, Message_1411E1A80::field1, Message_1411E1A80::has_field2, Message_1411E1A80::field2, Message_1411E1A80::field3_size, Message_1411E1A80::field3, Message_1411E1A80::unknown_fields, VMessage_1411739A0::?$RepeatedPtrField::size, VMessage_1411739A0::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001411E1A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1a4767c907f439c62489e2bab5626ba7314c49958bc646047a563fe79c549d7f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:28:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 22:38:16Z",
+   "released": "2026-12-21 22:49:25Z",
+   "reason": "frame shape: original pushes rbx and saves r14 in its frame; body matches",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001411E1A80: ours is 207 bytes, the original is 203",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

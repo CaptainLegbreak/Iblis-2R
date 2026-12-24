@@ -7,13 +7,18 @@
   "0x000000014002FFE0"
  ],
  "restored": [],
- "source_sha256": "2ca4ed937cab9a93550b9fa186a2621440388e0af6524e08068230fc1ab9afa9",
+ "ltcg": [],
+ "imports": {
+  "InitializeSRWLock": "0x000000014154E540"
+ },
+ "source_sha256": "18ddf5dc1da3ef212273d835c071fb6ee5404fd9969c4212543a1b85f7798566",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:34:49",
+ "time": "2026-12-12 06:58:41",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-whbo",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 17:55:10"
+ "verified": "2026-12-12 23:11:42"
 }

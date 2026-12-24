@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 10:09:18
-
-Four scratchcompiles. Primary physicalframe/scratch outputhome observed andmodelled: discarded incomingRCX storedentry+8 reusedFindMemberout slot, not an asserted original contexttype. Ordinaryinteger flag bool accessor emits directTESTmemory32; native MOVZXbyte/SHRCL5/TESTCL1. Unsignedaccessor/genericHasBit and labelled1-bitflag bitfield view were inert in first reportedlocation. Separating Findreturnediterator pointer fromendcalculation also didnotfix. Mainbodydatareferencealignment thusfails atsecondkey(boost), displayedoutsideimage target isordinarycandidateinstructionlayout mismatch, notnormalizerdefect. Behavior clamp also specialized absent/default0 intoextraepilogue, whereasnativekeepscommonunsignedmin2. No fabricatedJSONvalues; actualkeysunique_mod/boost/behavior gamewrapper retained.

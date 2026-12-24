@@ -1,138 +1,109 @@
-extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
-extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
-
-struct IAllocator_415AEB00
+struct IAllocator
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);       // 0x20
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-union Tagged14005F1C0
+struct DefaultAllocator
 {
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
+    const void* pVtbl;
 };
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-struct Argument_1410F3CD0;
-struct Event_1410F3CD0
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
 {
-    void Broadcast(Argument_1410F3CD0& tA, Argument_1410F3CD0& tB);   // 0x00000001410F3CD0
-};
-
-extern void* g_00000001417BF860[];   // 0x00000001417BF860
-
-// One queued item: a polymorphic record of 0x58 bytes.
-struct Item_14111B080
-{
-    virtual void Destroy(int nFlags);
-    char pad08[0x50];
-};
-
-struct Items_14111B080
-{
-    Item_14111B080* pData;                  // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-
-    Items_14111B080() : pData(nullptr), nSize(0), nCapacity(0) {}
-    ~Items_14111B080()
+    if (!g_pAllocator)
     {
-        Item_14111B080* pEnd = pData + nSize;
-        for (Item_14111B080* p = pData; p != pEnd; ++p)
-            p->Destroy(0);
-        Item_14111B080* pBegin = pData;
-        if (!(nCapacity & 0x8000000000000000ull))
-            sub_0000000140BB4BD0()->Free(pBegin);
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001416E1330[];   // 0x00000001416E1330
+struct ProtoString_14132B2C0;
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+// GetEmptyString(): makes sure the shared empty string exists.
+struct String_1400357E0;
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+struct UnknownFieldSet_14111B080
+{
+    void* pFields;
+    UnknownFieldSet_14111B080() : pFields(nullptr) {}
+};
+
+// A repeated field: its constructor zeroes it.
+struct Repeated_14111B080_30
+{
+    void* pElements;
+    int n08;
+    int n0C;
+    Repeated_14111B080_30()
+        : pElements(0), n08(0), n0C(0)
+    {
     }
 };
 
-struct Owner_14111B080;
-struct Self_14111B080;
-
-class Callable_14111B080
+// A repeated field: its constructor zeroes it.
+struct Repeated_14111B080_48
 {
-public:
-    virtual void Destroy(int nFlags);
-    virtual void Call(void* pArgument);
-};
-
-// The lambda that takes the queued items over.
-struct Take_14111B080
-{
-    Owner_14111B080* pOwner;
-    void* pMember;
-    Items_14111B080* pItems;
-};
-
-// A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
-struct Function_14111B080
-{
-    unsigned long long aWords[5];
-
-    Function_14111B080(Take_14111B080&& tTake)
+    void* pElements;
+    int n08;
+    int n0C;
+    int n10;
+    Repeated_14111B080_48()
+        : pElements(0), n08(0), n0C(0), n10(0)
     {
-        struct Impl { void** pVtbl; Take_14111B080 tTake; };
-        Impl* pImpl = reinterpret_cast<Impl*>(aWords);
-        pImpl->tTake = tTake;
-        pImpl->pVtbl = g_00000001417BF860;
-    }
-    Callable_14111B080* GetObject()
-    {
-        return (*(const unsigned char*)this & 1) ? (Callable_14111B080*)(aWords[0] & ~1ull) : (Callable_14111B080*)this;
-    }
-    void operator()(void* pArgument)
-    {
-        GetObject()->Call(pArgument);
-    }
-    ~Function_14111B080()
-    {
-        if (Callable_14111B080* pObject = GetObject())
-        {
-            pObject->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
-        }
     }
 };
 
-struct Owner_14111B080
+// A generated protobuf (2.x) message, 0x68 bytes.
+struct Message_14111B080
 {
-    char pad000[0x78];
-    Event_1410F3CD0 tEvent;                 // 0x078
-    char pad079[0x2A8 - 0x79];
-    char tSource[8];                        // 0x2A8
-    char pad2B0[0x390 - 0x2B0];
-    void* pQueue;                           // 0x390
-    void* tLock;                            // 0x398
+    const void* pVtbl;                         // 0x00
+    UnknownFieldSet_14111B080 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x10
+    int nCachedSize;                           // 0x14
+    void* n18;
+    ProtoString_14132B2C0* p20;
+    ProtoString_14132B2C0* p28;
+    Repeated_14111B080_30 tRepeated30;   // 0x30
+    unsigned char pad40[0x8];
+    Repeated_14111B080_48 tRepeated48;   // 0x48
+    void* n60;
 
-    void WithQueue(Function_14111B080&& fn)
+    Message_14111B080()
+        : pVtbl(g_00000001416E1330)
     {
-        AcquireSRWLockExclusive(&tLock);
-        fn(pQueue);
-        ReleaseSRWLockExclusive(&tLock);
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        ::google::protobuf::internal::GetEmptyString();
+        ProtoString_14132B2C0* pEmpty = g_0000000141CFBD30;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p20 = pEmpty;
+        p28 = pEmpty;
+        n18 = 0;
+        n60 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
     }
 };
 
-struct Self_14111B080
-{
-    void* pVtbl;                            // 0x00
-    Owner_14111B080* pOwner;                // 0x08
-    char tMember[8];                        // 0x10
-
-    void Flush();
-};
-
+// New(): a fresh default message.
 // 0x000000014111B080
-void Self_14111B080::Flush()
+Message_14111B080* sub_000000014111B080()
 {
-    Items_14111B080 tItems;
-    alignas(16) Take_14111B080 tTake{ pOwner, tMember, &tItems };
-    pOwner->WithQueue(static_cast<Take_14111B080&&>(tTake));
-    Item_14111B080* pEnd = tItems.pData + tItems.nSize;
-    for (Item_14111B080* p = tItems.pData; p != pEnd; ++p)
-        pOwner->tEvent.Broadcast(*(Argument_1410F3CD0*)pOwner->tSource, *(Argument_1410F3CD0*)p);
+    return new Message_14111B080;
 }

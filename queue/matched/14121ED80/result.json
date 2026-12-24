@@ -1,56 +1,36 @@
 {
  "status": "MATCHED",
  "va": "0x000000014121ED80",
- "target": "sub_000000014121ED80",
- "problems": [],
+ "target": "Settings_14121ED80::IsAllowed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Settings_14121ED80::GetCheck, Settings_14121ED80::HasFlag"
+ ],
  "functions_verified": [
   "0x000000014121ED80"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "8ac4bc25d94c49f988bb93e1eb6e077ea3a5c5f5226f34f2ad041882dbee1799",
+ "source_sha256": "8dac355552e23fa9c408371d4731728ae9ddf1bc7ee9a5396403b5bb203d7c51",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 16:16:36",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "time": "2026-12-12 22:28:04",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:44:10",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 16:40:46",
+ "verified": "2026-12-13 00:44:10",
  "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:57Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  },
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:02:07Z",
+   "verified": "2026-12-22T13:16:26Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous1.cpp"
   }
  ]
 }

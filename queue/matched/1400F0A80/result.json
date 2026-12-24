@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400F0A80",
+ "target": "sub_00000001400F0A80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_1400F0A80"
+ ],
+ "functions_verified": [
+  "0x00000001400F0A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5349fcce78b1696628da002760c906df9f5134d791c68485dcb96daaee95e28",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:18:17",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:19:54",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

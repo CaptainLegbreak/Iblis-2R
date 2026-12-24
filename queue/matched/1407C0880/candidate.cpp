@@ -1,17 +1,89 @@
-// Formats into a 20-character buffer.
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
+{
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
+};
 
-typedef unsigned __int64 size_t;
-typedef char* va_list;
-extern "C" void __cdecl __va_start(va_list* pArgs, ...);
-#define va_start(ap, x) ((void)(__va_start(&ap, x)))
+struct MetaAny_1404D9D30;
 
-typedef char* sub_0000000140BD2030_Args;
-long long sub_0000000140BD2030(char* pBuffer, unsigned long long nCount, const char* pFormat, sub_0000000140BD2030_Args args);   // 0x0000000140BD2030
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1407C0880
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_1407C5190;
+const void* sub_00000001407C5190(const Any_1407C5190* pAny);   // 0x00000001407C5190
+struct MetaAny_140535B80;
+bool sub_0000000140535B80(MetaAny_140535B80* pAny);   // 0x0000000140535B80
+struct Any_14054E3E0;
+const void* sub_000000014054E3E0(const Any_14054E3E0* pAny);   // 0x000000014054E3E0
+
+// A 12-byte value copied whole.
+struct Value12
+{
+    float x, y, z;
+};
+
+// The class as this setter sees it: the member at 0x110.
+struct Class_1407C0880
+{
+    char aUnknown00[0x110];
+    Value12 tMember;
+};
 
 // 0x00000001407C0880
-void sub_00000001407C0880(char* szBuffer, const char* szFormat, ...)
+bool sub_00000001407C0880(MetaHandle_1407C0880 tInstance, MetaAny_1404D9D30 tValue)
 {
-    va_list args;
-    va_start(args, szFormat);
-    sub_0000000140BD2030(szBuffer, 0x14, szFormat, args);
+    Class_1407C0880* pClass = (Class_1407C0880*)sub_00000001407C5190(reinterpret_cast<const Any_1407C5190*>(&tInstance.tAny));
+    if (pClass && sub_0000000140535B80(reinterpret_cast<MetaAny_140535B80*>(&tValue)))
+    {
+        const Value12 tCast = *static_cast<const Value12*>(sub_000000014054E3E0(reinterpret_cast<const Any_14054E3E0*>(&tValue)));
+        pClass->tMember = tCast;
+        return true;
+    }
+    return false;
 }

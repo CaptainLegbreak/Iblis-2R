@@ -43,15 +43,15 @@ struct D2UnitStrc
     char p0C[0x14C];
     D2UnitStrc* pListNext;                  // 0x158
 };
-void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
-D2ObjectsTxt* sub_000000014029C050(unsigned char nVersion, unsigned int nIndex);   // 0x000000014029C050
-void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pfn, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
+D2ObjectsTxt* sub_0000000140254330(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140254330
+void sub_00000001402EC000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pfn, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -72,7 +72,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -81,8 +81,8 @@ inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnit
     return nullptr;
 }
 
-// 0x000000014038D150
-bool sub_000000014038D150(D2GameStrc* pGame, QuestData* pQuest)
+// 0x0000000140341D30
+bool sub_0000000140341D30(D2GameStrc* pGame, QuestData* pQuest)
 {
     bool bMissing = false; if (!pQuest->nUnk2C && pQuest->bUnk31)
     {
@@ -94,8 +94,8 @@ bool sub_000000014038D150(D2GameStrc* pGame, QuestData* pQuest)
         if (pObject)
         {
             UNITS_ChangeAnimMode(pObject, 1);
-            D2ObjectsTxt* pRecord = sub_000000014029C050(pGame->nItemsTxtVersion, pObject->dwClassId);
-            sub_0000000140336310(pGame, pObject, 1, pGame->nFrame + (pRecord->nFrameCount >> 8), nullptr, 0, 0, 0);
+            D2ObjectsTxt* pRecord = sub_0000000140254330(pGame->nItemsTxtVersion, pObject->dwClassId);
+            sub_00000001402EC000(pGame, pObject, 1, pGame->nFrame + (pRecord->nFrameCount >> 8), nullptr, 0, 0, 0);
             pQuest->bObject[i] = 0;
             pQuest->nObjectMode[i] = 2;
         }

@@ -80,60 +80,60 @@ struct D2GameStrc
     char p10C[0x64];
     int frame;                              // 0x170
 };
-struct Record_14006CAE0
+struct Record_1400670E0
 {
     char p00[0x3C];
     unsigned char nFlags3C;                 // 0x3C
     char p3D[0x17D];
     char aColdEffect[3];                    // 0x1BA
 };
-Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140253420
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
 // iblis: differs the list hands its callback four values, and the callers here give it functions that take them
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, int nArg1, int nArg2, int nArg3);   // 0x0000000140336780
+void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC310
 // iblis: differs the same record under the type names this unit uses
-struct Record_1402B5C00
+struct Record_14026DE80
 {
     char p00[0x0C];
     int nFlag0C;                            // 0x0C
 };
-Record_1402B5C00* sub_00000001402B5C00(unsigned char nVersion, int nType, int nId);   // 0x00000001402B5C00
-void sub_0000000140335020(D2GameStrc* pGame, D2UnitEventStrc* pEvent);   // 0x0000000140335020
+Record_14026DE80* sub_000000014026DE80(unsigned char nVersion, int nType, int nId);   // 0x000000014026DE80
+void sub_00000001402EB5B0(D2GameStrc* pGame, D2UnitEventStrc* pEvent);   // 0x00000001402EB5B0
 // iblis: differs the same record under the type names this unit uses
-void sub_0000000140394230(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength);   // 0x0000000140394230
-void sub_0000000140394790(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140394790
+void sub_0000000140348CB0(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength);   // 0x0000000140348CB0
+void sub_0000000140349210(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140349210
 
-struct Difficulty_1403949C0
+struct Difficulty_140349420
 {
     char p00[0x10];
     int nFreezeDivisor;                     // 0x10
     char p14[0x70];
 };
-struct Tables_1403949C0
+struct Tables_140349420
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
     char p2D4[0x1244];
-    Difficulty_1403949C0* pDifficulties;     // 0x1518
+    Difficulty_140349420* pDifficulties;     // 0x1518
     int nDifficulties;                      // 0x1520
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_1403949C0* pDataTables;
+    Tables_140349420* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-struct Record_1401B75D0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+struct Record_140180910
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
-__forceinline Tables_1403949C0* GetTables(unsigned char nVersion)
+__forceinline Tables_140349420* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -189,12 +189,12 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->tableIndex;
                 const unsigned long long nOffset = (GetTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
+                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_00000001402AA2B0(pUnit);
+        sub_0000000140262540(pUnit);
     }
 }
 
@@ -211,9 +211,9 @@ __forceinline D2GameStrc* GetGame(D2UnitStrc* pUnit)
     return pUnit->pGame;
 }
 
-__forceinline Difficulty_1403949C0* GetDifficulty(unsigned char nVersion, int nDifficulty)
+__forceinline Difficulty_140349420* GetDifficulty(unsigned char nVersion, int nDifficulty)
 {
-    Tables_1403949C0* pTables = GetTables(nVersion);
+    Tables_140349420* pTables = GetTables(nVersion);
     int nIndex = nDifficulty > 0 ? nDifficulty : 0;
     const int nLast = pTables->nDifficulties - 1;
     nIndex = nIndex < nLast ? nIndex : nLast;
@@ -250,24 +250,24 @@ __forceinline int GetColdEffect(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return -50;
     if (pUnit->dwUnitType != 1)
         return -50;
-    Record_14006CAE0* pRecord = sub_000000014006CAE0(pGame->nItemsTxtVersion, pUnit->dwClassId);
+    Record_1400670E0* pRecord = sub_00000001400670E0(pGame->nItemsTxtVersion, pUnit->dwClassId);
     if (!pRecord)
         return -50;
     return pRecord->aColdEffect[pGame->nDifficulty];
 }
 
-__forceinline Record_14006CAE0* GetRecord(D2UnitStrc* pSource, D2UnitStrc* pUnit)
+__forceinline Record_1400670E0* GetRecord(D2UnitStrc* pSource, D2UnitStrc* pUnit)
 {
     const int nClassId = static_cast<short>(pUnit->dwClassId);
-    return sub_000000014006CAE0(GetVersion(pSource), nClassId);
+    return sub_00000001400670E0(GetVersion(pSource), nClassId);
 }
 
-__forceinline int IsBoss(Record_14006CAE0* pRecord, D2UnitStrc* pUnit)
+__forceinline int IsBoss(Record_1400670E0* pRecord, D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;
     if (!pRecord)
-        pRecord = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId);
+        pRecord = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
     if (!pRecord)
         return 0;
     return pRecord->nFlags3C & 0x40;
@@ -320,7 +320,7 @@ __forceinline int IsHireling(D2UnitStrc* pUnit)
         return 0;
     if (pUnit->dwUnitType != 1)
         return 0;
-    Record_1402B5C00* pRecord = sub_00000001402B5C00(pUnit->tableIndex, pUnit->tableIndex != 1, pUnit->dwClassId);
+    Record_14026DE80* pRecord = sub_000000014026DE80(pUnit->tableIndex, pUnit->tableIndex != 1, pUnit->dwClassId);
     if (!pRecord)
         return 0;
     return pRecord->nFlag0C != 0;
@@ -354,14 +354,14 @@ __forceinline void RemoveEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
     {
         pNext = pEvent->pNext;
         if (pEvent->nType == 2)
-            sub_0000000140335020(pGame, pEvent);
+            sub_00000001402EB5B0(pGame, pEvent);
     }
 }
 
 // Freezes a unit: gives it state 1 for nLength frames, which the difficulty shortens for monsters. Players, bosses,
 // unique monsters and hirelings are only slowed down. A frozen monster's think events wait until it thaws.
-// 0x00000001403949C0
-void sub_00000001403949C0(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength)
+// 0x0000000140349420
+void sub_0000000140349420(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength)
 {
     if (nLength <= 0)
         return;
@@ -369,7 +369,7 @@ void sub_00000001403949C0(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength)
     switch (pUnit->dwUnitType)
     {
     case 0:
-        sub_0000000140394230(pSource, pUnit, nLength);
+        sub_0000000140348CB0(pSource, pUnit, nLength);
         return;
     case 1:
     {
@@ -378,12 +378,12 @@ void sub_00000001403949C0(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength)
         if (IsBoss(GetRecord(pSource, pUnit), pUnit) |\
 | IsUnique(pUnit))
         {
-            sub_0000000140394230(pSource, pUnit, nLength);
+            sub_0000000140348CB0(pSource, pUnit, nLength);
             return;
         }
         if (IsHireling(pUnit))
         {
-            sub_0000000140394230(pSource, pUnit, nLength);
+            sub_0000000140348CB0(pSource, pUnit, nLength);
             return;
         }
         break;
@@ -407,7 +407,7 @@ void sub_00000001403949C0(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nLength)
         pList = AllocState(2, nExpiry, pSource->dwUnitType, pSource->id);
         if (pList)
             pList->nStateId = 1;
-        sub_0000000140255AD0(pList, sub_0000000140394790);
+        sub_0000000140255AD0(pList, sub_0000000140349210);
         Merge(pUnit, pList, 1);
     }
     else

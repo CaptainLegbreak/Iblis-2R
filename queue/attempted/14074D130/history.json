@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:40:55Z",
+  "released": "2026-12-22 10:45:10Z",
+  "reason": "Near miss: one byte, ours starts with 'rex push rdi' (40 57) where orig has 'push rdi'; everything else is equal. Copies a callback (inline copy ctor: GetInfo vtbl+0x10, fits if inline && size<=0x28 && align<=8 else Allocate(size,16) tagged |1, CopyTo vtbl+0x20) into a temporary optional (bHasValue set first; callable in a union so no double destroy), swaps it with g_141D3ACC0[slot] (0x30 per slot) via 0x140750110, then destroys both. Size must be copied by value (const size_t nSize = info.nSize) to sit in rbp. Tried noexcept on all callees, explicit param destruction, int storage: the REX push stays. Candidate in work/14074D130.",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_000000014074D130: ours is 341 bytes, the original is 340",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:18:28Z",
+  "reason": "As C++17 every instruction is right but the two locals sit the other way round on the stack: PayloadInfo at rsp+20h and the temporary at rsp+38h in the original. Tried 260 forms (storage types, padding, the copy in a member, a helper or the constructor, the swap through helpers); walk 160 s.",
+  "compiles": 4,
+  "distance": 15,
+  "last_problem": "sub_000000014074D130: 15 byte(s) differ, first at +0x2e: ours 48 01 48 8d 34 40 48 c7 / original 60 01 48 8d 34 40 48 c7",
+  "best": true
+ }
+]

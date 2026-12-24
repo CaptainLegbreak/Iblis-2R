@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411D26E0",
+ "target": "Message_1411D26E0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411D26E0::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteInt32NoTagToArray, WriteInt32ToArray, Message_1411D26E0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x00000001411D26E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ca7a32b08d0b7d8dadb8d70c4ee0da70be3c931e3cd611fc137d4c7266795c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:31:43",
+ "contributor": "claude",
+ "chat": "2r-m3s3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_1411D26E0::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

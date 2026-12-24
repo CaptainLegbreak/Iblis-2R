@@ -78,7 +78,7 @@ if 'D2_VERIFY' in body:
     warn.append('D2_VERIFY: no retail form is verified yet in this build; check the disassembly at that site.')
 if re.search(r'D2DetailedAssertSite|D2_Report\w+\(', body):
     warn.append('a hand-written assert record (D2DetailedAssertSite / D2_Report*, a BC_ASSERT): the retail build '
-                'compiles BC_ASSERT out entirely, so delete the whole check (0x140097090 matched that way).')
+                'compiles BC_ASSERT out entirely, so delete the whole check (0x140086A40 matched that way).')
 head = ['// Ported from D2R 93847 %s by tools/port93847.py (pair: %s, %s). The 93847 comments below are kept.'
         % (mine['va93847'], mine['method'], mine['confidence'])]
 bodies = db.get('inline_bodies', {})

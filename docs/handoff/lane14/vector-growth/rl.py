@@ -1,7 +1,7 @@
 # rl.py: units on Microsoft's std::vector with the game's allocator (after lane 15's gen_ad.py)
 import sys; sys.path.insert(0,'/home/claude/s'); from vt2 import put
 ALLOC='''// The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_14053D7B0
+struct IAllocator_1404CEF10
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -9,7 +9,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
 
 '''
 VEC='''// The standard allocator with the game's memory behind it.
@@ -19,8 +19,8 @@ class std::allocator<{E}>
 public:
     typedef {E} value_type;
     allocator() {}
-    {E}* allocate(size_t n) { return static_cast<{E}*>(sub_00000001406DC3E0()->Allocate(n * sizeof({E}), alignof({E}))); }
-    void deallocate({E}* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
+    {E}* allocate(size_t n) { return static_cast<{E}*>(sub_000000014066C7B0()->Allocate(n * sizeof({E}), alignof({E}))); }
+    void deallocate({E}* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
@@ -79,7 +79,7 @@ template<> __forceinline void std::vector<{E}>::_Umove_if_noexcept({E}* pFirst, 
 '''
     elif change: t+='template<> void std::vector<{E}>::_Change_array({E}* const pNew, const size_t nSize, const size_t nCapacity);   // '+a16(change)+'\n'+D
     if destroy: t+='template<> void std::vector<{E}>::_Destroy({E}* pFirst, {E}* pLast);   // '+a16(destroy)+'\n'+D
-    t+='template<> [[noreturn]] void std::vector<{E}>::_Xlength();   // 0x00000001401B4B70\n'+D
+    t+='template<> [[noreturn]] void std::vector<{E}>::_Xlength();   // 0x0000000140177220\n'+D
     return t.replace('{E}',E)
 def unit(v,E,src,inst,desc,inc='',**k):
     return f'''// {desc}

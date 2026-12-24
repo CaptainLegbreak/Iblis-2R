@@ -1,26 +1,24 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140BFDA30",
- "target": "stbi__hdr_test_core",
+ "target": "sub_0000000140BFDA30",
  "problems": [
-  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__rewind"
+  "bodies not compared (no marker and not used by the target): Slot::Get"
  ],
  "functions_verified": [
   "0x0000000140BFDA30"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "16649cc383c9ed8921a33df9098a9872797d32a74e3912fd9efd4ae5ce1d32e7",
+ "source_sha256": "7d81d9fe6cc599389dc563853dedb8f9eb2d57857e42977abfbed78e7c5b92f5",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 05:04:48",
+ "time": "2026-12-13 07:02:55",
  "contributor": "claude",
- "chat": "2r-cl07",
+ "chat": "2r-6yyw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:23:34"
+ "verified": "2026-12-13 08:31:39"
 }

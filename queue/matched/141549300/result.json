@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141549300",
+ "target": "sub_0000000141549300",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141549300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f8926edfd66549cbb73ce17903a3586ecd9dd7761571e73d12da20d884e917d0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:20:08",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fx03",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 01:37:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-fb15",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 00:47:17",
+   "released": "2026-12-19 00:48:46",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 01:57:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:44:16Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:16:49Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

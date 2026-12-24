@@ -1,20 +1,34 @@
-// bgs::protocol::presence::v1::ChannelState::MergeFrom, as protoc wrote it in presence_types.pb.cc
+// bgs::protocol::account::v1::GameAccountSessionNotification::~GameAccountSessionNotification, as protoc wrote it in account_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/presence_types.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-// 0x0000000141195DB0
-#line 2030 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_types.pb.cc"
-void bgs::protocol::presence::v1::ChannelState::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const ChannelState* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const ChannelState*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GameAccountSessionNotification* GameAccountSessionNotification_default_instance_;   // 0x0000000141D20D08
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountSessionNotification::SharedDtor() {
+  if (this != GameAccountSessionNotification_default_instance_) {
+    delete game_account_;
+    delete session_info_;
   }
 }
+
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountSessionNotification::~GameAccountSessionNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountSessionNotification)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::account::v1::GameAccountSessionNotification::GameAccountSessionNotification() {}
+
+// 0x0000000141195DB0 thunk vdtor:bgs::protocol::account::v1::GameAccountSessionNotification

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A8BE0",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x66301598::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406A8BE0::has_field_18, Message_1406A8BE0::field_18, Message_1406A8BE0::unknown_fields, Message_1406A8BE0::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001406A8BE0",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "57bba5b99a67f98cb797cf1ba5c5d1b85fdc6c3887013bd7579a84e06eff8ace",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 13:59:13",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 00:09:58",
+   "released": "2026-12-20 00:20:23",
+   "reason": "LTCG IPRA family: r8/r10 live across the runtime call",
+   "compiles": 1,
+   "distance": 1199,
+   "last_problem": "sub_00000001406A8BE0: ours is 3 bytes, the original is 202",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

@@ -1,3 +1,0 @@
-Compatibility: documented original image through guarded runner;105 recovered pages excluded.
-
-EQUAL155 bytes,3 unwind entries, first candidate. Verified ChangeArray sibling1408B7F50 specialized for216-byte entries and real destructor14057CA60. Reads begin/end, destroys existing elements, rereads begin for freeing through6DC3E0, then adopts supplied allocation/count/capacity. Canonical destructor parameter layout copied from its verified source. The592-byte entry contains the known392-byte destructor prefix plus the remaining200-byte tail proved by caller stride; no opaque type was substituted for a verified name.

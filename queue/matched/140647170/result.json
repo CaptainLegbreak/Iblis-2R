@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140647170",
+ "target": "sub_0000000140647170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140647170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "1e84ce9c4b1d0d33df3ad30e1f6892ca51a0cc39e8c8280cf0ef70dde7ad5179",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 20:21:43",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:37:31Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

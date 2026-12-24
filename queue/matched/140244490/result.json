@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140244490",
+ "target": "sub_0000000140244490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Registry_140244490::Registry_140244490"
+ ],
+ "functions_verified": [
+  "0x0000000140244490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "189ee34c79b789f7aaf26a898eca3701ae1b5bfb961e8fdf1b11270198b00c56",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:36:03",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:24:34",
+   "released": "2026-12-13 07:28:01",
+   "reason": "SECREL thread-safe static (match.py cannot compare) and LTCG ctor call; see NOTES.md",
+   "compiles": 2,
+   "distance": 1029,
+   "last_problem": "sub_0000000140244490: ours is 123 bytes, the original is 94",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:40:20",
+   "released": "2026-12-19 23:40:35",
+   "reason": "known limit (SECREL static guard or LTCG callee register knowledge); recompiled once to confirm, see earlier notes",
+   "compiles": 1,
+   "distance": 1022,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (68 bytes)): sub_0000000140244490: ours is 116 bytes, the original is 94",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

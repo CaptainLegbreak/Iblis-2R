@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140513B60",
+ "target": "sub_0000000140513B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_1404D7F00::BasicAny_1404D7F00, BasicAny_1404D7F00::BasicAny_1404D7F00, BasicAny_1404D7F00::BasicAny_1404D7F00, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_1404D7F00::~MetaHandle_1404D7F00"
+ ],
+ "functions_verified": [
+  "0x0000000140513B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10d88a5a3d82a2e595bda4a53dfb76eec99d994c0ed8f9cd250c78720ccb306c",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 01:26:29",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:31:35",
+   "released": "2026-12-20 13:34:21",
+   "reason": "meta_getter family (178x429B): 428/431 vs 429; empty any's +0x18/+0x20 zeroing merged into movdqu in ours, and store/load scheduling of the value any. See NOTES",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_0000000140513B60: ours is 431 bytes, the original is 429",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:47:53Z",
+   "released": "2026-12-21 03:50:44Z",
+   "reason": "meta_getter family (143 open): 12 bytes off at equal size; vtable member as a function pointer stops the movdqu merge, barriers fix the value any order; only the result's swap-argument scheduling is left (NOTES.md)",
+   "compiles": 14,
+   "distance": 12,
+   "last_problem": "sub_0000000140513B60: 18 byte(s) differ, first at +0x7a: ours 48 89 5c 24 50 48 8d 6c / original 4c 89 64 24 48 48 8d 6c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38"
+}

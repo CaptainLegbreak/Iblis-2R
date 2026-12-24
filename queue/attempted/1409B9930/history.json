@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-m2f8",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:18:10",
+  "released": "2026-12-16 15:26:02",
+  "reason": "135B vs 149B: original pushes r14/r15, hoists 5th arg into rbx before call and keeps signature in r15; tried BufHandle, C++17, vtable/fnptr, if/else, inline helper",
+  "compiles": 13,
+  "distance": 1010,
+  "last_problem": "sub_00000001409B9930: ours is 133 bytes, the original is 149",
+  "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:13:22Z",
+  "released": "2026-12-22 13:18:32Z",
+  "reason": "lambda-capture idiom (as in matched 1409B99D0) inlines and drops the 5th-arg hoist: 128B; original keeps all params in nonvolatile regs incl r14/r15",
+  "compiles": 1,
+  "distance": 1021,
+  "last_problem": "sub_00000001409B9930: ours is 128 bytes, the original is 149"
+ }
+]

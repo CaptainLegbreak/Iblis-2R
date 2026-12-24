@@ -1,9 +1,9 @@
 #include <emmintrin.h>
 
-extern float g_0000000142068548;   // 0x0000000142068548
-extern const __m128 g_00000001416CEA90;   // 0x00000001416CEA90
+extern float g_0000000141F78F58;   // 0x0000000141F78F58
+extern const __m128 g_00000001415E6C70;   // 0x00000001415E6C70
 
-extern const __m128 g_00000001416CEA60;   // 0x00000001416CEA60
+extern const __m128 g_00000001415E6BF0;   // 0x00000001415E6BF0
 
 static __forceinline __m128 Set(float f)
 {
@@ -14,7 +14,7 @@ static __forceinline __m128 Set(float f)
 // direct evidence.
 static __forceinline __m128 IsInf(__m128 v)
 {
-    const __m128 vInf = Set(g_0000000142068548);
+    const __m128 vInf = Set(g_0000000141F78F58);
     return _mm_cmpeq_ss(_mm_and_ps(_mm_shuffle_ps(v, v, 0xE4), vInf), vInf);
 }
 
@@ -46,13 +46,13 @@ struct FastCbrt
         __m128 r = _mm_mul_ss(_mm_rcp_ss(_mm_mul_ss(y, y)), x);
         const __m128 mSpecial = _mm_xor_ps(_mm_or_ps(IsZero(x, vZero), mInf), vOnes);
         r = _mm_mul_ss(_mm_add_ss(r, _mm_add_ss(y, y)), vThird);
-        return _mm_or_ps(_mm_and_ps(r, mSpecial), _mm_and_ps(mInf, g_00000001416CEA90));
+        return _mm_or_ps(_mm_and_ps(r, mSpecial), _mm_and_ps(mInf, g_00000001415E6C70));
     }
 };
 
 static __forceinline __m128 IsInfPacked(__m128 v)
 {
-    const __m128 vInf = g_00000001416CEA90;
+    const __m128 vInf = g_00000001415E6C70;
     return _mm_cmpeq_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0xE4), vInf), vInf);
 }
 
@@ -75,18 +75,18 @@ struct FastCbrtPacked
 
     __forceinline __m128 operator()(__m128 v) const
     {
-        const __m128 x = _mm_and_ps(v, g_00000001416CEA60);
+        const __m128 x = _mm_and_ps(v, g_00000001415E6BF0);
         const __m128 y = _mm_castsi128_ps(_mm_add_epi32(_mm_srli_epi32(_mm_mulhi_epu16(vMul, _mm_castps_si128(x)), 1), vMagic));
         const __m128 mInf = IsInfPacked(x);
         const __m128 mSpecial = _mm_or_ps(IsZeroPacked(x, vZero), mInf);
         const __m128 r = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_rcp_ps(_mm_mul_ps(y, y)), x), _mm_add_ps(y, y)), vThird);
-        return _mm_or_ps(_mm_andnot_ps(mSpecial, r), _mm_and_ps(g_00000001416CEA90, mInf));
+        return _mm_or_ps(_mm_andnot_ps(mSpecial, r), _mm_and_ps(g_00000001415E6C70, mInf));
     }
 };
 
 // The quick cube root of nCount values.
-// 0x0000000140ED2B70
-void sub_0000000140ED2B70(float* pDst, const float* pSrc, unsigned int nCount)
+// 0x0000000140E4E8A0
+void sub_0000000140E4E8A0(float* pDst, const float* pSrc, unsigned int nCount)
 {
     const float* pEnd16 = pDst + nCount;
     const float* pEnd = pEnd16;

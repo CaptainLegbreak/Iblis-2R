@@ -1,101 +1,115 @@
-#include "D2R/Allocator.h"
-#include <intrin.h>
-
-struct IAllocator_415AEB00 : IAllocator {};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct Vector_14136F120
+struct IAllocator
 {
-    void* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    long long nCapacity;                    // 0x10
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-    __forceinline ~Vector_14136F120()
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
     {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-            pData = nullptr;
-        }
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_0000000141719780[];   // 0x0000000141719780
+struct ProtoString_14132B2C0;
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+// GetEmptyString(): makes sure the shared empty string exists.
+struct String_1400357E0;
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+// The unknown fields, kept as a string with a 16-byte inline buffer.
+struct LiteString_14136F120
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    LiteString_14136F120()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
     }
 };
 
-struct Registry_141361150;
-void sub_0000000141361150(Registry_141361150* pThis, unsigned long long nKey);   // 0x0000000141361150
-struct D2BucketTable;
-void Member_140079D20(D2BucketTable* pTable);   // 0x0000000140085E30
-struct Map_140545710;
-void sub_0000000140545710(Map_140545710* pMap);   // 0x0000000140545710
-
-struct MemberA_14136F120
+// A generated protobuf (2.x) message, 0x40 bytes.
+struct Message_14136F120
 {
-    char data[0x20];
+    const void* pVtbl;                         // 0x00
+    LiteString_14136F120 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x30
+    int nCachedSize;                           // 0x34
+    void* n38;
 
-    __forceinline ~MemberA_14136F120() { Member_140079D20((D2BucketTable*)this); }
-};
-struct MemberB_14136F120
-{
-    char data[0x20];
-
-    __forceinline ~MemberB_14136F120() { sub_0000000140545710((Map_140545710*)this); }
-};
-
-struct Host_14136F120
-{
-    virtual void Vf0();
-    virtual void Vf1();
-    virtual void Vf2();
-    virtual void Vf3();
-    virtual void Vf4();
-    virtual void Vf5();
-    virtual void Vf6();
-    virtual void Vf7();
-    virtual void Remove(int nId);           // slot 8
-};
-// Registered with its host under an id until it is destroyed.
-struct SecondBase_14136F120
-{
-    int nId;                                // 0x08
-    Host_14136F120* pHost;                  // 0x10
-
-    __forceinline void Unregister() { pHost->Remove(nId); }
-    virtual ~SecondBase_14136F120() { (*(Host_14136F120* volatile*)&pHost)->Remove(*(int volatile*)&nId); }
-};
-struct __declspec(novtable) ThirdBase_14136F120
-{
-    virtual ~ThirdBase_14136F120() {}
-};
-extern const char g_000000014178C008[];   // 0x000000014178C008
-struct Member30_14136F120
-{
-    // non-original: written and read as volatile so that the next base's member loads stay below this store
-    const void* volatile pVtbl;
-    void* p;
-
-    __forceinline ~Member30_14136F120() { pVtbl = g_000000014178C008; }
+    Message_14136F120()
+        : pVtbl(g_0000000141719780)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        n38 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
 };
 
-struct Base_14136F120
+extern const char g_0000000141645AF8[];   // 0x0000000141645AF8
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+// The make_shared control block: counts, then the message in place.
+struct RefCountObj_14136F120
 {
-    virtual ~Base_14136F120() {}
+    const void* pVtbl;            // 0x00
+    volatile long nUses;          // 0x08
+    volatile long nWeaks;         // 0x0C
+    union { Message_14136F120 tObject; };   // 0x10
+
+    RefCountObj_14136F120()
+    {
+        nUses = 1;
+        nWeaks = 1;
+        pVtbl = g_0000000141645AF8;
+        tObject.Message_14136F120::Message_14136F120();
+    }
 };
-struct Object_14136F120 : Base_14136F120, SecondBase_14136F120, ThirdBase_14136F120
+struct SharedPtr_14136F120
 {
-    char unk0x028[8];
-    Member30_14136F120 t030;                // 0x30
-    MemberA_14136F120 t040;                 // 0x40
-    Registry_141361150* pRegistry;          // 0x60
-    char unk0x068[8];
-    Vector_14136F120 t070;                  // 0x70
-    MemberB_14136F120 t088;                 // 0x88
-    MemberA_14136F120 t0A8;                 // 0xA8
-
-    Object_14136F120();
-    ~Object_14136F120() override { sub_0000000141361150(pRegistry, (unsigned long long)static_cast<ThirdBase_14136F120*>(this)); }
+    void* pObject;
+    RefCountObj_14136F120* pRep;
 };
 
-// the constructor makes the compiler emit the vtable and the deleting destructor (a helper: not compared)
-Object_14136F120::Object_14136F120() {}
-
-// 0x000000014136F120 thunk vdtor:Object_14136F120
+// make_shared: allocates the control block with the message inside it and returns the shared pointer.
+// 0x000000014136F120
+SharedPtr_14136F120 sub_000000014136F120()
+{
+    void* pMemory = GetAllocator()->Allocate(0x50, 0x10);
+    RefCountObj_14136F120* pRep = new (pMemory) RefCountObj_14136F120;
+    SharedPtr_14136F120 tResult;
+    tResult.pRep = pRep;
+    tResult.pObject = &pRep->tObject;
+    return tResult;
+}

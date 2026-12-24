@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C39420",
+ "target": "sub_0000000140C39420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_140C39420"
+ ],
+ "functions_verified": [
+  "0x0000000140C39420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ace1810d016b4c15742be7d78f045e8840a94c468179e16955930e26c9ee3da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:18:39",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 22:49:45",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

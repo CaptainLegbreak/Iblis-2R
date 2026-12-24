@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140822790",
+ "target": "sub_0000000140822790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Inner_14025D300::Inner_14025D300, Inner_14025D300::~Inner_14025D300, Text_140822790::Text_140822790, Text_140822790::~Text_140822790, Component_140822790_::~Component_140822790_, Pool_140848160::Emplace, BasicAny_140822790::BasicAny_140822790, BasicAny_140822790::BasicAny_140822790, MetaAny_140822790::MetaAny_140822790, MetaAny_140822790::MetaAny_140822790, MetaAny_140822790::operator=, MetaAny_140822790::~MetaAny_140822790, Swap_140822790, Swap_140822790, MetaHandle_14067F590::MetaHandle_14067F590, MetaHandle_14067F590::~MetaHandle_14067F590, Reader_14067F590::~Reader_14067F590, Registry_140822790::Emplace"
+ ],
+ "functions_verified": [
+  "0x0000000140822790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16f85916b20e574b8446d91a6618b2bb7aa1eaffe2d84663a1932a7a3437cfcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:44:30",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

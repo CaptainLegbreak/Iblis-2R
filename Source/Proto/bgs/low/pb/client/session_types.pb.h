@@ -126,27 +126,27 @@ class SessionOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SessionOptions* New() const;   // 0x00000001412A0B00
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A0BE0
+  SessionOptions* New() const;   // 0x000000014121BFB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121C090
   void CopyFrom(const SessionOptions& from);
   void MergeFrom(const SessionOptions& from);
-  void Clear();   // 0x00000001412A0B70
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014121C020
+  bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x000000014127D220
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A8550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123E90
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A86D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A8780
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141124010
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411240C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A0E90
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121C340
 
   // nested types ----------------------------------------------------
 
@@ -184,7 +184,7 @@ class SessionOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionOptions* default_instance_;   // 0x0000000141E10470
+  static SessionOptions* default_instance_;   // 0x0000000141D21250
 };
 // -------------------------------------------------------------------
 
@@ -215,27 +215,27 @@ class SessionState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SessionState* New() const;   // 0x00000001412A1050
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A2010
+  SessionState* New() const;   // 0x000000014121C500
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121D4C0
   void CopyFrom(const SessionState& from);
   void MergeFrom(const SessionState& from);
-  void Clear();   // 0x00000001412A1100
-  bool IsInitialized() const;   // 0x00000001412A2150
+  void Clear();   // 0x000000014121C5B0
+  bool IsInitialized() const;   // 0x000000014121D600
 
-  int ByteSize() const;   // 0x00000001412A1E00
+  int ByteSize() const;   // 0x000000014121D2B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412A1230
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121C6E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A18B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A1C20
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121CD60
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121D0D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A21C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121D670
 
   // nested types ----------------------------------------------------
 
@@ -246,7 +246,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140BE5690
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -288,7 +288,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 6;
   inline const ::bgs::protocol::account::v1::GameSessionLocation& location() const;
-  ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x000000014129F7C0
+  ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x000000014121AC70
   inline ::bgs::protocol::account::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::account::v1::GameSessionLocation* location);
 
@@ -311,7 +311,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x000000014129F880
+  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x000000014121AD30
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -399,7 +399,7 @@ class SessionState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionState* default_instance_;   // 0x0000000141E10460
+  static SessionState* default_instance_;   // 0x0000000141D21248
 };
 // -------------------------------------------------------------------
 
@@ -430,27 +430,27 @@ class SessionIdentifier : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SessionIdentifier* New() const;   // 0x00000001412A2300
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A2610
+  SessionIdentifier* New() const;   // 0x000000014121D7B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121DAC0
   void CopyFrom(const SessionIdentifier& from);
   void MergeFrom(const SessionIdentifier& from);
-  void Clear();   // 0x00000001411A9720
-  bool IsInitialized() const;   // 0x00000001412A2750
+  void Clear();   // 0x0000000141125060
+  bool IsInitialized() const;   // 0x000000014121DC00
 
-  int ByteSize() const;   // 0x00000001412A2540
+  int ByteSize() const;   // 0x000000014121D9F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A97D0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141125110
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A2390
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A24A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121D840
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121D950
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A2790
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121DC40
 
   // nested types ----------------------------------------------------
 
@@ -505,7 +505,7 @@ class SessionIdentifier : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SessionIdentifier* default_instance_;   // 0x0000000141E10468
+  static SessionIdentifier* default_instance_;   // 0x0000000141D21240
 };
 // -------------------------------------------------------------------
 
@@ -536,27 +536,27 @@ class GameSessionInfo : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameSessionInfo* New() const;   // 0x00000001412A2860
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A3790
+  GameSessionInfo* New() const;   // 0x000000014121DD10
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121EC40
   void CopyFrom(const GameSessionInfo& from);
   void MergeFrom(const GameSessionInfo& from);
-  void Clear();   // 0x00000001412A28E0
-  bool IsInitialized() const;   // 0x00000001412A38D0
+  void Clear();   // 0x000000014121DD90
+  bool IsInitialized() const;   // 0x000000014121ED80
 
-  int ByteSize() const;   // 0x00000001412A3540
+  int ByteSize() const;   // 0x000000014121E9F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412A2A80
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121DF30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A3050
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A32D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121E500
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121E780
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A3910
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121EDC0
 
   // nested types ----------------------------------------------------
 
@@ -574,7 +574,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 4;
   inline const ::bgs::protocol::session::v1::GameSessionLocation& location() const;
-  ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();   // 0x000000014129F930
+  ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();   // 0x000000014121ADE0
   inline ::bgs::protocol::session::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::session::v1::GameSessionLocation* location);
 
@@ -611,7 +611,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::session::v1::IgrId& igr_id() const;
-  ::bgs::protocol::session::v1::IgrId* mutable_igr_id();   // 0x000000014129F9F0
+  ::bgs::protocol::session::v1::IgrId* mutable_igr_id();   // 0x000000014121AEA0
   inline ::bgs::protocol::session::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::session::v1::IgrId* igr_id);
 
@@ -668,7 +668,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameSessionInfo* default_instance_;   // 0x0000000141E10450
+  static GameSessionInfo* default_instance_;   // 0x0000000141D21230
 };
 // -------------------------------------------------------------------
 
@@ -699,27 +699,27 @@ class GameSessionLocation : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameSessionLocation* New() const;   // 0x00000001412A3A90
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A3B20
+  GameSessionLocation* New() const;   // 0x000000014121EF40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121EFD0
   void CopyFrom(const GameSessionLocation& from);
   void MergeFrom(const GameSessionLocation& from);
-  void Clear();   // 0x00000001411845B0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141100090
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141184A00
+  int ByteSize() const;   // 0x00000001411004E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141184660
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141100140
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411848D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141184970
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411003B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141100450
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A3C60
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121F110
 
   // nested types ----------------------------------------------------
 
@@ -777,7 +777,7 @@ class GameSessionLocation : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GameSessionLocation* default_instance_;   // 0x0000000141E10458
+  static GameSessionLocation* default_instance_;   // 0x0000000141D21238
 };
 // -------------------------------------------------------------------
 
@@ -815,27 +815,27 @@ class IgrId : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  IgrId* New() const;   // 0x00000001412A3D10
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A3D90
+  IgrId* New() const;   // 0x000000014121F1C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121F240
   void CopyFrom(const IgrId& from);
   void MergeFrom(const IgrId& from);
-  void Clear();   // 0x0000000141189E70
-  bool IsInitialized() const;   // 0x000000014118A480
+  void Clear();   // 0x0000000141105950
+  bool IsInitialized() const;   // 0x0000000141105F60
 
-  int ByteSize() const;   // 0x000000014118A280
+  int ByteSize() const;   // 0x0000000141105D60
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141189EE0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411059C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014118A110
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014118A200
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141105BF0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141105CE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A3ED0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121F380
 
   // nested types ----------------------------------------------------
 
@@ -877,7 +877,7 @@ class IgrId : public ::google::protobuf::Message {
   inline void set_has_uuid();
 
   inline bool has_type();
-  void clear_type();   // 0x0000000141189DB0
+  void clear_type();   // 0x0000000141105890
   inline void clear_has_type();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -896,7 +896,7 @@ class IgrId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fsession_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static IgrId* default_instance_;   // 0x0000000141E10478
+  static IgrId* default_instance_;   // 0x0000000141D21228
 };
 // ===================================================================
 
@@ -975,7 +975,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SessionState::hand
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
-#ifndef IBLIS_KEPT_SessionState_handle   // retail also has this accessor at 0x0000000140C60AA0
+#ifndef IBLIS_KEPT_SessionState_handle   // retail also has this accessor at 0x0000000140BE5690
 inline ::bgs::protocol::account::v1::GameAccountHandle* SessionState::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -1166,7 +1166,7 @@ inline const ::bgs::protocol::account::v1::GameSessionLocation& SessionState::lo
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.location)
   return location_ != NULL ? *location_ : *default_instance_->location_;
 }
-#ifndef IBLIS_KEPT_SessionState_location   // retail also has this accessor at 0x000000014129F7C0
+#ifndef IBLIS_KEPT_SessionState_location   // retail also has this accessor at 0x000000014121AC70
 inline ::bgs::protocol::account::v1::GameSessionLocation* SessionState::mutable_location() {
   set_has_location();
   if (location_ == NULL) location_ = new ::bgs::protocol::account::v1::GameSessionLocation;
@@ -1257,7 +1257,7 @@ inline const ::bgs::protocol::account::v1::IgrId& SessionState::igr_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.igr_id)
   return igr_id_ != NULL ? *igr_id_ : *default_instance_->igr_id_;
 }
-#ifndef IBLIS_KEPT_SessionState_igr_id   // retail also has this accessor at 0x000000014129F880
+#ifndef IBLIS_KEPT_SessionState_igr_id   // retail also has this accessor at 0x000000014121AD30
 inline ::bgs::protocol::account::v1::IgrId* SessionState::mutable_igr_id() {
   set_has_igr_id();
   if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::account::v1::IgrId;
@@ -1621,7 +1621,7 @@ inline const ::bgs::protocol::session::v1::GameSessionLocation& GameSessionInfo:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GameSessionInfo.location)
   return location_ != NULL ? *location_ : *default_instance_->location_;
 }
-#ifndef IBLIS_KEPT_GameSessionInfo_location   // retail also has this accessor at 0x000000014129F930
+#ifndef IBLIS_KEPT_GameSessionInfo_location   // retail also has this accessor at 0x000000014121ADE0
 inline ::bgs::protocol::session::v1::GameSessionLocation* GameSessionInfo::mutable_location() {
   set_has_location();
   if (location_ == NULL) location_ = new ::bgs::protocol::session::v1::GameSessionLocation;
@@ -1760,7 +1760,7 @@ inline const ::bgs::protocol::session::v1::IgrId& GameSessionInfo::igr_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GameSessionInfo.igr_id)
   return igr_id_ != NULL ? *igr_id_ : *default_instance_->igr_id_;
 }
-#ifndef IBLIS_KEPT_GameSessionInfo_igr_id   // retail also has this accessor at 0x000000014129F9F0
+#ifndef IBLIS_KEPT_GameSessionInfo_igr_id   // retail also has this accessor at 0x000000014121AEA0
 inline ::bgs::protocol::session::v1::IgrId* GameSessionInfo::mutable_igr_id() {
   set_has_igr_id();
   if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::session::v1::IgrId;

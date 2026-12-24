@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415495F0",
+ "target": "sub_00000001415495F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_00000001415495F0::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001415495F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "05aa391c90dc0ad90766b4c93924a201454382f7c48cc8df3a7ee0dff51d35de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:31:19",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:21:17",
+   "released": "2026-12-12 23:27:46",
+   "reason": "Same open shape as the cmp-dtor family (docs/MATCHING_LESSONS.md), in a 67-byte variant: a global string's free path tests bit 63 of the capacity word (g_142531A50), then tail-calls allocator()->Free(g_142531A40) through vtable slot 0x20. Forms tried: if-not-set block (72 bytes, keeps an unreachable rbx restore), early return (72), signed >=0 test (63, the test becomes js). Probably belongs on tools/skip_list.txt with the others.",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_00000001415495F0: ours is 72 bytes, the original is 67",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 01:57:16"
+}

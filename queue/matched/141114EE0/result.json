@@ -1,33 +1,37 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141114EE0",
- "target": "sub_0000000141114EE0",
- "problems": [],
+ "target": "Message_141114EE0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141114EE0::HasFields, WriteVarint32ToArray, WriteInt32NoTagToArray, WriteInt32ToArray, RepeatedPtrFieldBase::size, UItem_141114EE0::?$RepeatedPtrField::Get, Message_141114EE0::items_size, Message_141114EE0::items, Get"
+ ],
  "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
   "0x0000000141114EE0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "933ad3fd5bce562983a319ed44e1a51cf5eb4e3024216f65c4959b799c4bd2ad",
+ "source_sha256": "1c695198e8f0f03a4254b247bb7f9af75e80823822702c6bf30ab93fc8eab00d",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 03:52:00",
+ "time": "2026-12-16 15:26:21",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 5,
+ "chat": "2r-m3s2",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:10:41",
+ "verified": "2026-12-15 23:21:45",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T06:10:24Z",
+   "verified": "2026-12-22T13:09:01Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

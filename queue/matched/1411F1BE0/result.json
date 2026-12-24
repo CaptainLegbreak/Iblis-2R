@@ -2,57 +2,31 @@
  "status": "MATCHED",
  "va": "0x00000001411F1BE0",
  "target": "sub_00000001411F1BE0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Member08_1411F1BE0::~Member08_1411F1BE0, ??_GMember08_1411F1BE0@@QEAAPEAXI@Z, Member30_1411F1BE0::~Member30_1411F1BE0, ??_GMember30_1411F1BE0@@QEAAPEAXI@Z, Base_1411F1BE0::~Base_1411F1BE0"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001411F1BE0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "643ed4586e89aa336123c2fcb69dd44085bad57f12ce6b576042d0704dd21631",
+ "source_sha256": "e865b328585a3df7ebacfaac13eb7aa61c33c00c5bc629c9974e5f5130437040",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 14:54:07",
- "contributor": "claude-cloud-c3",
- "chat": "2r-c3m5",
+ "time": "2026-12-11 15:40:26",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-15 23:21:45",
-   "compiles": 3,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:37:17",
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 19:04:16",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
+   "verified": "2026-12-22T13:16:06Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:39:52Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

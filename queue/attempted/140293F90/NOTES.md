@@ -1,8 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 23:54:38
-
-# ConvertMode full ordinary source callee-first
-Positive complete Codex Skills.cpp2126, helpers2060/2067, States getter2105 and shift predicate2115. Actual whole target transform-state span, version validation, state44-byte record/type/class, two ordinary MonStats2 mode-validating fallback loops corroborated. Prior otherchat expired0compiles/no source. No unknown/protected/network bodies inspected.
-Canonical modern4formals same existing submitted callers; obsolete UNUSED classic file/line parameters absent current stock canonical ABI. Real output pointers all retained, no invented homes. Full primary fallback enums confirmed by D2Monsters.h: Neutral1,Run15->Walk2,Skills9/10/11->8,Attack5/Cast7->4,Block6->3,default1. Four-byte ModeFlags field real primary extent (D2Monsters table F0), complete opaque linked record getter6CB50 unchanged.
-Three honest source families all752raw/745normalized/native768, one distinct target body: full source with modern monster-to-monster validation; original UnitType snapshot/class-before-type publication; lossless signedwide state-index snapshot. All inert. Final restored int state copy and explicit current output order, actual ModeFlags4 extent. No padding/reference aliases/common-image-base constructs to force native addressing.
-Remaining23normalized bytes broad register/common image-base/jump-table arrangement; no isolated difference or helper parity claim. Current source has all ordinary logic and actual globals141E14C40/141728D20/141728BB0/14165ABB0. Potential useful genuine future mechanism is actual version-aware table/span getter and mode-specific source boundary, not grammar repeats.

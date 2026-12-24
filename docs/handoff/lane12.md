@@ -11,39 +11,39 @@ out there; every released draft is also in `queue/attempted/<VA>/best.cpp`.
    In the last batch five of seven went in within half an hour. UI panels (widget cast, named children) and packet handlers
    (0x14034xxxx to 0x14035xxxx, `D2_ASSERT(nPacketSize == sizeof(Packet))`) are the cheapest.
 2. **Look-alikes of solved functions:** `contrib/lookalike.py list` and `pair`.
-3. **When the structure is right:** first `// iblis: std:c++17` (it finished 0x1404F0C70 and 0x141339270), then a 45-second
+3. **When the structure is right:** first `// iblis: std:c++17` (it finished 0x1404A3C70 and 0x1412B27C0), then a 45-second
    `contrib/permute/walk.py`, then `scripts/lp.py VA NAME FILE` (an empty loop at each statement, ten seconds), then give it back. Longer searches almost never paid.
 
 ## Near misses and their exact difference
 From the last two batches:
-- 0x1410839C0 (one instruction): `mov r8d, edi`, the size argument of the call to 0x140FBD460, stands at the top of the second search loop; ours has it
+- 0x140FFF6F0 (one instruction): `mov r8d, edi`, the size argument of the call to 0x140F39190, stands at the top of the second search loop; ours has it
   right before the call.
-- 0x1402BCC00 (right size and blocks): element count and capacity are in each other's register, rax and rcx.
-- 0x1401AFEF0 (swap of two 0x80-byte entries): in the last assignment the two floats are copied one by one, ours copies 8 bytes at once. The first
+- 0x140274BF0 (right size and blocks): element count and capacity are in each other's register, rax and rcx.
+- 0x1401725A0 (swap of two 0x80-byte entries): in the last assignment the two floats are copied one by one, ours copies 8 bytes at once. The first
   assignment does copy 8 bytes, so both come from one operator.
-- 0x140D0A4B0 (right size): the original picks the colour table's index twice, once for red and once for green and blue.
-- 0x140352E50: rdx holds the class key and rcx the quest bit, ours r8 and rax, which costs rsi. Logic complete.
+- 0x140C87FC0 (right size): the original picks the colour table's index twice, once for red and once for green and blue.
+- 0x140307C20: rdx holds the class key and rcx the quest bit, ours r8 and rax, which costs rsi. Logic complete.
 
 Older ones:
-- 0x141313170, 0x1413118B0, 0x14130F410, 0x14130F130 (service creators): only rdi and r14 swapped, the source argument against the zero.
-  0x141318F70 (64) and 0x141310600 (43) got closer with the holder in a local; 0x141311580, 0x1413170A0, 0x1413143F0, 0x14130F6F0, 0x141315AF0,
-  0x1413147B0 did not. `scripts/bodyv.py` writes about 1,100 forms of that body.
-- 0x140A36900 (register form), then 0x140A4B720 and 0x140A4CAB0 follow.
-- 0x1404D5600: two instructions a slot late. 0x140FDFE20: one store's place. 0x1408C3C40: one lea's operand order. 0x140890690 (EnTT),
-  0x140FD4420, 0x1401218E0, 0x140912E60: registers.
-- FreeType 2.9.1: 0x1409DE6A0 (rsi and rdi), 0x1409F6750 (two stores earlier), 0x1409EFED0 (1), 0x1409F8D00 (2, index order), 0x1409D6990 (22). 0x1409F8310,
-  0x1409F84C0, 0x1409F7CF0, 0x140A0FD40 and 0x140A00FF0 are equal but need 0x1409F8080, 0x1409F7A50, 0x140A0FB00 and 0x140A00280 first. 0x1409E52B0
-  needs 0x1409D96F0. 0x140A033F0 needs the library's 56 KB glyph table.
-- LibTomMath 1.1.0: 0x1414D3E10 (3, index order), 0x1414DCD40, 0x1414D16E0 and the big ones. jsoncpp 0.5.0: list in `scripts/jsoncpp/README.md`.
-- stb_image 2.19: 0x140BF73B0 (10). 0x140BEF180 needs 0x140BEE840 arguments 4 and 6 (counted from 0) in the dropped-argument table, and is then still 18 bytes off.
-- mDNSResponder client stub: 0x1413B1610 (would need a volatile read), 0x1413B2D80 (close).
+- 0x14128CBE0, 0x14128B320, 0x141288E20, 0x141288B40 (service creators): only rdi and r14 swapped, the source argument against the zero.
+  0x141292A20 (64) and 0x14128A010 (43) got closer with the holder in a local; 0x14128AFF0, 0x141290B40, 0x14128DE60, 0x141289100, 0x14128F580,
+  0x14128E230 did not. `scripts/bodyv.py` writes about 1,100 forms of that body.
+- 0x1409C3C10 (register form), then 0x1409D8A30 and 0x1409D9DC0 follow.
+- 0x140488EE0: two instructions a slot late. 0x140F5BB50: one store's place. 0x140852740: one lea's operand order. 0x14081F290 (EnTT),
+  0x140F50150, 0x140100B40, 0x1408A1840: registers.
+- FreeType 2.9.1: 0x14096BA90 (rsi and rdi), 0x140983B40 (two stores earlier), 0x14097D2C0 (1), 0x1409860F0 (2, index order), 0x140963D80 (22). 0x140985700,
+  0x1409858B0, 0x1409850E0, 0x14099D130 and 0x14098E3E0 are equal but need 0x140985470, 0x140984E40, 0x14099CEF0 and 0x14098D670 first. 0x1409726A0
+  needs 0x140966AE0. 0x1409907E0 needs the library's 56 KB glyph table.
+- LibTomMath 1.1.0: 0x1414457E0 (3, index order), 0x14144E710, 0x1414430B0 and the big ones. jsoncpp 0.5.0: list in `scripts/jsoncpp/README.md`.
+- stb_image 2.19: 0x140B7C7C0 (10). 0x140B74590 needs 0x140B73C50 arguments 4 and 6 (counted from 0) in the dropped-argument table, and is then still 18 bytes off.
+- mDNSResponder client stub: 0x1413232A0 (would need a volatile read), 0x141324A10 (close).
 
 ## Rulings and open points
-- 0x1405F7240 stays out. It is equal only with the count declared volatile, and a count may be volatile only where the image shows repeated loads of it, or
+- 0x1405883E0 stays out. It is equal only with the count declared volatile, and a count may be volatile only where the image shows repeated loads of it, or
   std::atomic where a locked write to it is proven; std::atomic is not equal here.
-- 0x140936AA0: its argument is in the table, but the tool leaves the instruction that feeds the removed store (57 bytes, not 52). Lane 15 left it open.
-- 0x140842A40 and 0x1400AD5E0 are equal; lane 14 submits them.
-- 0x1413B2960 (recorded): its header says Apache 2.0. The file is thought to carry Apple's three-clause BSD text; Apple's site was out of reach, so this is
+- 0x1408C5230: its argument is in the table, but the tool leaves the instruction that feeds the removed store (57 bytes, not 52). Lane 15 left it open.
+- 0x1407D18D0 and 0x14009C860 are equal; lane 14 submits them.
+- 0x1413245F0 (recorded): its header says Apache 2.0. The file is thought to carry Apple's three-clause BSD text; Apple's site was out of reach, so this is
   unconfirmed. It needs a comment line from whoever owns the recorded sources.
 - No `p = p;` and no unused copy of an unused parameter in a target.
 

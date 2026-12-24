@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AA720",
+ "target": "sub_00000001412AA720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Function_1412AA720::Reset, Function_1412AA720::~Function_1412AA720, String_1412A96E0::~String_1412A96E0, Base_1412A96E0::~Base_1412A96E0, Object_1412A96E0::~Object_1412A96E0, EntryList_1412AA720::~EntryList_1412AA720, Cursor_1412AA720::~Cursor_1412AA720, Base_1412AA720::~Base_1412AA720, Object_1412AA720::~Object_1412AA720, ??_GObject_1412AA720@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001412AA720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b820f5f538f1322771377a5861f999f6a3c8ef60b658c39b4183ad0ca02cc41",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:42:42",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:43:29",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

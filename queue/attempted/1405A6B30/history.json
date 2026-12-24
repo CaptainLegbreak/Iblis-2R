@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:03:07",
+  "released": "2026-12-12 23:09:46",
+  "reason": "Lazy allocator: original sign-extends both args and sets rdx/r8 before testing the global, and builds the vtable store in rcx. Tried function-pointer vtable, virtual class, inline getter and helper forms; same schedule each time.",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_00000001405A6B30+0x19: g_000000014169B820 is marked 0x14169b820 but the original uses 0x1887dd106"
+ }
+]

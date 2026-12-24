@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C24020",
+ "target": "Object_140C24020::Release",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140C24020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df48429c5569b3ff6a428982995ffc840ce25f51d725367dcf7899628d819bbc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:56:16",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:02:52Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)",
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:27:48Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

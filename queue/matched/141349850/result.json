@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141349850",
+ "target": "sub_0000000141349850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::String_1400357E0, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, ReadPrimitive, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Add, google::protobuf::I::?$RepeatedField::AddAlreadyReserved, google::protobuf::I::?$RepeatedField::Capacity, ReadRepeatedPrimitive, CodedOutput_141344420::CodedOutput_141344420, CodedOutput_141344420::~CodedOutput_141344420, CodedOutput_141344420::Refresh, Message_141349850::mutable_field3, Message_141349850::mutable_field6, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141349850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49af78de3ed70c02e2cb2720fa95d0d5cfa664f9645422b3f3e993cef106238a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:18:47",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

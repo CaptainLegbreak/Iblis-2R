@@ -2,21 +2,24 @@
  "status": "MATCHED",
  "va": "0x00000001402817F0",
  "target": "sub_00000001402817F0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, GetCachedSizeX"
+ ],
  "functions_verified": [
   "0x00000001402817F0"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "7725f6a44e934eeab53f08330612002010fa88e847643e551caf3593c0451fa0",
+ "source_sha256": "2638914646ea15fa8c4945c5018903596c03865df07af1c675f12586b88db578",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:13:10",
- "contributor": "claude",
- "chat": "2r-7a4c",
+ "time": "2026-12-16 19:36:57",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-12 23:25:57"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
 }

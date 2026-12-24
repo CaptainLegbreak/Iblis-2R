@@ -1,10 +1,8 @@
-// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
-
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415AF930();   // 0x00000001415AF930
+extern int g_000000014189D3E0;   // 0x000000014189D3E0
+extern int g_0000000141D2223C;   // 0x0000000141D2223C
 
 // 0x000000014002F710
 void sub_000000014002F710()
 {
-    atexit(sub_00000001415AF930);
+    g_0000000141D2223C = (g_000000014189D3E0 - 325) / 2;
 }

@@ -1,26 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140BB4FB0",
- "target": "sub_0000000140BB4FB0",
+ "target": "Message_140BB4FB0::SetText",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Reserve_140BB4FB0, Erase_140BB4FB0, Construct_140BB4FB0"
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::operator new, String_1400357E0::operator delete, String_1400357E0::operator=, ??_GString_1400357E0@@QEAAPEAXI@Z, Message_140BB4FB0::ClearValue"
  ],
  "functions_verified": [
   "0x0000000140BB4FB0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "0b305e1c7fc25b719d98de19159cd5237d9fcb8ddbfa8e19f4b75d889d159fe6",
+ "source_sha256": "a614ed8dd2abf1bd626177ada1a1a39dceb65861c1600f1f582926865cfbb50f",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-21 04:03:34",
+ "opt": null,
+ "time": "2026-12-22 08:41:34",
  "contributor": "claude",
- "chat": "2r-7a4c",
+ "chat": "2r-cl12",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:23:34"
+ "verified": "2026-12-22 10:20:54",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

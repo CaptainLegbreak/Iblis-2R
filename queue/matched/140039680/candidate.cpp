@@ -1,10 +1,15 @@
-// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
+// A dynamic initializer: initializes a global slim reader/writer lock and registers its (empty) destructor.
 
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B8DA0();   // 0x00000001415B8DA0
+struct _RTL_SRWLOCK_STUB { void* Ptr; };
+extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK_STUB* SRWLock);
+
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+extern _RTL_SRWLOCK_STUB g_0000000141D39DD8;   // 0x0000000141D39DD8
+void sub_000000014152FB60();   // 0x000000014152A7C0
 
 // 0x0000000140039680
 void sub_0000000140039680()
 {
-    atexit(sub_00000001415B8DA0);
+    InitializeSRWLock(&g_0000000141D39DD8);
+    atexit(sub_000000014152FB60);
 }

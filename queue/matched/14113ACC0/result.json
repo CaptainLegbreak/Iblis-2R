@@ -2,24 +2,32 @@
  "status": "MATCHED",
  "va": "0x000000014113ACC0",
  "target": "sub_000000014113ACC0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): String_14113ACC0::~String_14113ACC0, Node_14113ACC0::~Node_14113ACC0, ??_GNode_14113ACC0@@QEAAPEAXI@Z"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014113ACC0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "64b4970768a82bf3d201c0115d4c90ffb98f6ee940a6a40a0c43f0a532438ec4",
+ "source_sha256": "a69022c5f535dcb908280829f6616e2745b675f46e0c3820458c063a62c4799c",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 20:31:56",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-11 20:17:32",
+ "contributor": "claude",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:56",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:24Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

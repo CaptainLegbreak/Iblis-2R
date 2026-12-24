@@ -1,0 +1,88 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+// The unknown fields, kept as a string with a 16-byte inline buffer.
+struct LiteString_1412D59C0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    LiteString_1412D59C0()
+        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000full)
+    {
+        *pData = 0;
+    }
+};
+
+extern const char g_0000000141718938[];   // 0x0000000141718938
+
+// A generated protobuf (2.x) message, 0x40 bytes.
+struct Message_141330060
+{
+    const void* pVtbl;                         // 0x00
+    LiteString_1412D59C0 tUnknownFields;       // 0x08
+    unsigned int aHasBits[1];                  // 0x30
+    int nCachedSize;                           // 0x34
+    bool b38;
+    bool b39;
+    unsigned char pad3A[0x6];
+    Message_141330060()
+        : pVtbl(g_0000000141718938)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        nCachedSize = 0;
+        b38 = false;
+        b39 = false;
+        memset(aHasBits, 0, sizeof(aHasBits));
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+struct Owner_141330060
+{
+    unsigned char pad00[0x30];
+    unsigned int nHasBits;   // 0x30
+    unsigned char pad34[0x48 - 0x34];
+    Message_141330060* pSub;   // 0x48
+};
+
+// mutable_ getter: marks the field present and builds the sub-message on first use.
+// 0x0000000141330060
+Message_141330060* sub_0000000141330060(Owner_141330060* pThis)
+{
+    pThis->nHasBits |= 0x4;
+    if (pThis->pSub == 0)
+        pThis->pSub = new Message_141330060;
+    return pThis->pSub;
+}

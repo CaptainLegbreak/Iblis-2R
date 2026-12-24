@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414C2BC0",
+ "target": "sub_00000001414C2BC0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414C2BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ef9636184d493da3bd985b7e9acfa98da6bd6aa1bb7e4e6f6baabdf8d0bb8d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:44:23",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:28:29",
+   "released": "2026-12-13 07:30:09",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+   "compiles": 1,
+   "distance": 1091,
+   "last_problem": "sub_00000001414C2BC0: ours is 3 bytes, the original is 94",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 14:46:57",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

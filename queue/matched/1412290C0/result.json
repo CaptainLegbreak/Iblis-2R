@@ -2,43 +2,77 @@
  "status": "MATCHED",
  "va": "0x00000001412290C0",
  "target": "sub_00000001412290C0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, FileDescriptor_1406A2350::message_type, ProtoName_1406A2350::~ProtoName_1406A2350, DescriptorPool_1406A2350::generated_pool, GeneratedMessageReflection_1406A2350::GeneratedMessageReflection_1406A2350, GeneratedMessageReflection_1406A2350::operator new, ?0$0CK, ?6$0BN"
+ ],
  "functions_verified": [
   "0x00000001412290C0"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "1ca65a92502f0c73ddccf9bcfe57f5d4072af5f88e98f680dcad4585477f8914",
+ "source_sha256": "617d3c57b54852e6a5e5ab4ee3ca030c0fd2175e156d5acc223cc9a5acc76519",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-12 23:09:30",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:33:41",
  "contributor": "claude",
- "chat": "2r-y25v",
- "attempts": 3,
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10",
+ "verified": "2026-12-22 00:48:38",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "rename",
    "chat": null,
-   "verified": "2026-12-23T06:12:54Z",
+   "verified": "2026-12-22T20:44:01Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "names"
    ],
    "replaced": "previous1.cpp"
   },
   {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T06:33:56Z",
+   "verified": "2026-12-23T06:35:58Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous5.cpp"
   }
  ]
 }

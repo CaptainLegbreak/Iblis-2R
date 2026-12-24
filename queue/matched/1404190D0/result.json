@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404190D0",
+ "target": "sub_00000001404190D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetAi, GetSummon"
+ ],
+ "functions_verified": [
+  "0x00000001404190D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x112",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x138",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x15e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "600732c2540950a09d8710183d954320a5c9a5438799b2d8ef74af57593022fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 21:11:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FED50",
+ "target": "sub_00000001410FED50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14121DD10::Object_14121DD10, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001410FED50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e0268af13960cfa43d7a215dc3b37a198af39b23b00a218d5d071c1989ef13b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:33:36",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

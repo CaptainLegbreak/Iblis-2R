@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:50:15",
+  "released": "2026-12-17 09:08:34",
+  "reason": "Clean444/native442: loop word/flag register roles and initial/post-recursion state scheduling; six grounded shared-scratch/typed-state probes, canonical type cleanup retained.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001400C5940: ours is 444 bytes, the original is 442",
+  "best": true
+ }
+]

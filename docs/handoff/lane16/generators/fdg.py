@@ -9,10 +9,10 @@ def gen():
        for w in ('unsigned int','int'):
         s=B.replace('for (unsigned int nCurve','for (%s nCurve'%scope).replace('for (unsigned int nWay','for (%s nWay'%w)
         if d=='bind': 
-            s=s.replace('Definition_141083170 tDefinition;','Binding_141083170 tBinding;').replace('tDefinition.tBinding','tBinding')
+            s=s.replace('Definition_140FFEEA0 tDefinition;','Binding_140FFEEA0 tBinding;').replace('tDefinition.tBinding','tBinding')
         if arr=='one':
-            s=s.replace('extern void* const g_00000001416D18A0[4];   // 0x00000001416D18A0\nextern void* const g_00000001416D1800[4];   // 0x00000001416D1800\n','extern void* const g_00000001416D1800[6][4];   // 0x00000001416D1800\n').replace('g_00000001416D18A0[nCurve]','g_00000001416D1800[5][nCurve]').replace('g_00000001416D1800[nCurve]','g_00000001416D1800[0][nCurve]')
+            s=s.replace('extern void* const g_00000001415E96D0[4];   // 0x00000001415E96D0\nextern void* const g_00000001415E9770[4];   // 0x00000001415E9770\n','extern void* const g_00000001415E9770[6][4];   // 0x00000001415E9770\n').replace('g_00000001415E96D0[nCurve]','g_00000001415E9770[5][nCurve]').replace('g_00000001415E9770[nCurve]','g_00000001415E9770[0][nCurve]')
         if arr=='rows':
-            s=s.replace('extern void* const g_00000001416D18A0[4];   // 0x00000001416D18A0\nextern void* const g_00000001416D1800[4];   // 0x00000001416D1800\n','extern void* const g_00000001416D1800[24];   // 0x00000001416D1800\n').replace('g_00000001416D18A0[nCurve]','g_00000001416D1800[nCurve + 20]')
+            s=s.replace('extern void* const g_00000001415E96D0[4];   // 0x00000001415E96D0\nextern void* const g_00000001415E9770[4];   // 0x00000001415E9770\n','extern void* const g_00000001415E9770[24];   // 0x00000001415E9770\n').replace('g_00000001415E96D0[nCurve]','g_00000001415E9770[nCurve + 20]')
         if arr=='static': s=s.replace('extern void* const','extern void*')
         yield ' '.join((d,arr,scope,w)),s

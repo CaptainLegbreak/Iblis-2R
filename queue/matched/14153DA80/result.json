@@ -9,27 +9,48 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "46ca2f9eadd2d425697a81389839de9e96e36dae45a20ffaef876841ef0ceffe",
+ "source_sha256": "0d58544a1ea6f0e0c0255b14351fbe469ca4465a0be2b1fdda4b373425e1b183",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 06:38:45",
- "contributor": "claude",
+ "time": "2026-12-13 12:21:35",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
  "attempts": 2,
  "history": [
   {
-   "chat": "2r-ri6x",
+   "chat": null,
    "contributor": "claude",
-   "claimed": "2026-12-12 22:51:42",
-   "released": "2026-12-12 22:54:36",
-   "reason": "Bytes match only with '#pragma function(memset)' added after the memset declaration (the original calls memset for a constant 0x78 clear; /O2 inlines it). Looks like this library at 0x1415xxxxx was built without /Oi (see also 0x14154E954's 'or eax,-1' size idioms). Not submitted because the pragma acts like a flag change; the owner can decide whether it is acceptable.",
-   "compiles": 5,
-   "distance": 0,
-   "last_problem": "sub_000000014153DA80: ours is 84 bytes, the original is 59",
-   "best": true
+   "claimed": "",
+   "released": "2026-12-13 01:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-21 06:47:32"
+ "verified": "2026-12-16 00:21:11",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:43:01Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:16:10Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

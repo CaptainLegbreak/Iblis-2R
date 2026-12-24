@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140778A40",
+ "target": "sub_0000000140778A40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140778A40",
+  "0x000000014077DC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9985803508a471c50f12134f9a3fbe212e35d19afb439a06c03209f7108a2c26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:36:40",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:18:17",
+   "released": "2026-12-12 05:19:34",
+   "reason": "LTCG interprocedural regalloc: original keeps pThis in volatile r8 across the call; not reproducible per unit (see MATCHING_LESSONS r10/r11)",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_0000000140778A40: ours is 27 bytes, the original is 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}

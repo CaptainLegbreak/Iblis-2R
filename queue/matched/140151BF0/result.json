@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140151BF0",
+ "target": "sub_0000000140151BF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Stack_140151BF0::Stack_140151BF0, Stack_140151BF0::~Stack_140151BF0, Stack_140151BF0::PushChar, StringBuffer_140151BF0::StringBuffer_140151BF0, StringBuffer_140151BF0::GetString, StringBuffer_140151BF0::~StringBuffer_140151BF0, Writer_140151BF0::Writer_140151BF0, Writer_140151BF0::~Writer_140151BF0, PrettyWriter_140085640::PrettyWriter_140085640, PrettyWriter_140085640::~PrettyWriter_140085640, OptionalDocument_140151BF0::Get, OptionalDocument_140151BF0::~OptionalDocument_140151BF0, String_140151BF0::String_140151BF0, Length"
+ ],
+ "functions_verified": [
+  "0x0000000140151BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2fc9bb461301673ef2718e74bace032ca7df7ff9ad9229db1dd3701e91ced149",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:48:55",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

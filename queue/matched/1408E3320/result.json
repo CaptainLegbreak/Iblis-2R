@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E3320",
+ "target": "sub_00000001408E3320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1408E3320::ConstructFrom"
+ ],
+ "functions_verified": [
+  "0x00000001408E3320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6cd37e67ecc4bb388bf6131e013fb00c4aaf1af464955dab32eaa843f824dc04",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:30:10",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

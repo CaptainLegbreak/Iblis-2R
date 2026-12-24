@@ -2,45 +2,41 @@
  "status": "MATCHED",
  "va": "0x0000000140F69540",
  "target": "sub_0000000140F69540",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
  "functions_verified": [
   "0x0000000140F69540"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "25404ac9d12ed4df7b6530506cb84007c64581190bcda4d7ed701512a03ef9f9",
+ "source_sha256": "f54d836108d8e24f936e854986a861ef090cb1a4967b04279aa5e56b66cd86bc",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 13:32:46",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "opt": null,
+ "time": "2026-12-22 08:26:23",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
  "attempts": 1,
  "history": [
   {
-   "chat": null,
+   "chat": "2r-8hy5",
    "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:05:55",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "claimed": "2026-12-21 05:51:39Z",
+   "released": "2026-12-21 05:55:11Z",
+   "reason": "same as 140F4FA20: home slot 2 skipped in the original; notes in NOTES.md",
+   "compiles": 2,
+   "distance": 1198,
+   "last_problem": "sub_0000000140F69540: ours is 3 bytes, the original is 201",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-13 13:42:55",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:48Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 08:43:24"
 }

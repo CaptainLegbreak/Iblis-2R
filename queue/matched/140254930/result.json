@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140254930",
+ "target": "DATATBLS_LoadShrinesTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x0000000140254930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2e3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ffc68e98ecfe15e2259f465c4aa31e455af4486e5f5f1d95ed1511a47bac9d38",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:41:58",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 18:06:35",
+   "released": "2026-12-11 18:14:34",
+   "reason": "same DATATBLS loader frame as 0x14021A860 (functor+engine vector); blocked on the D2BinFieldStrc table zero-store merging solved there first; see queue/attempted/14021A860/NOTES.md",
+   "compiles": 1,
+   "distance": 1759,
+   "last_problem": "DATATBLS_LoadShrinesTxt: ours is 3 bytes, the original is 762",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:06:38",
+   "released": "2026-12-13 08:08:52",
+   "reason": "Same frame as DATATBLS_LoadLowQualityItemsTxt (0x14021A860): still blocked on its D2BinFieldStrc table init (our adjacent zero qwords merge into movdqa; the original stores each from a zero register). Seen in 0x140259E00: the original stores every field name pointer first, then the other fields, with type and length merged into one qword constant (mov qword [rbp-0x58], 2), so its store merging stops at 8 bytes. Solve 0x14021A860 first.",
+   "compiles": 1,
+   "distance": 1759,
+   "last_problem": "DATATBLS_LoadShrinesTxt: ours is 3 bytes, the original is 762"
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 13:04:22",
+   "released": "2026-12-17 13:06:55",
+   "reason": "Complete gameplay source replaces empty starter;3compiles normalized732/762. Selected scalar and rowconstructor boundary inert. No callback padding. NOTES/source saved.",
+   "compiles": 3,
+   "distance": 1023,
+   "last_problem": "DATATBLS_LoadShrinesTxt: ours is 739 bytes, the original is 762",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

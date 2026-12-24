@@ -1,34 +1,38 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C2E500",
- "target": "sub_0000000140C2E500",
- "problems": [],
+ "target": "Map_140C2E500::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140C2E500::Entry_140C2E500, Iterator_140C2E500::Iterator_140C2E500, InsertResult_140C2E500::InsertResult_140C2E500"
+ ],
  "functions_verified": [
   "0x0000000140C2E500"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x55",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "944154a1787937c8ad340494f26d2c7669a1c56fb25b166e2c6823a7f980209f",
+ "source_sha256": "bebde648404a2e1312cfdc6d22d67d3898ad16273c79a094bd401c2a33f1040a",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 07:31:45",
+ "opt": null,
+ "time": "2026-12-22 13:29:59",
  "contributor": "claude",
- "chat": "2r-cl07",
- "attempts": 2,
+ "chat": "2r-qssz",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:39",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:43:57Z",
-   "verifier": "claude",
-   "what": [
-    "intrin.h"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 13:32:21"
 }

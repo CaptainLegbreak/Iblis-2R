@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014077DCF0",
+ "target": "sub_000000014077DCF0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014077DCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "acfea972eadab6e4f682c0d2c20fc17151c013585dd438a85781959acae3183e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:11:37",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:33:01",
+   "released": "2026-12-12 22:37:01",
+   "reason": "EQUAL with LeaveCriticalSection, but slot 0x14154E860 is unnamed and the usage here conflicts with its use as the unlock in 0x14145E640; not submitted (see NOTES)",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:54:15"
+}

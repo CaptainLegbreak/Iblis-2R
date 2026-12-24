@@ -1,38 +1,22 @@
 {
  "status": "MATCHED",
  "va": "0x00000001404CA4A0",
- "target": "Owner_1404CA4A0::SetText",
- "problems": [
-  "bodies not compared (no marker and not used by the target): LongText_1404CA4A0::~LongText_1404CA4A0, OptionalString_14008DFC0::OptionalString_14008DFC0, OptionalString_14008DFC0::~OptionalString_14008DFC0"
- ],
+ "target": "Unk1404CA4A0::Clear",
+ "problems": [],
  "functions_verified": [
   "0x00000001404CA4A0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "ad60004708a0d14014431350c27bb5289b2851e37945bf61be80be8d34a80e78",
+ "source_sha256": "ee0f59ef8887acaf4d3cf02d750086dac709bdf3883ffc89f72a04a9943bc3d1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 05:55:41",
+ "time": "2026-12-12 07:15:01",
  "contributor": "claude",
  "chat": "2r-cl07",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 22:28:13",
- "reworks": [
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:04:52Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-12 23:25:57"
 }

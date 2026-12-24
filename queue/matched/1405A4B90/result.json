@@ -3,7 +3,7 @@
  "va": "0x00000001405A4B90",
  "target": "sub_00000001405A4B90",
  "problems": [
-  "bodies not compared (no marker and not used by the target): TypeInfo_140578D40::TypeInfo_140578D40, TypeInfo_140578D40::TypeInfo_140578D40, TypeInfo_140578D40::operator==, GetTypeInfo_140578D40, Any_1405A4B90::Type, Any_1405A4B90::Data, FindBase_1405A4B90"
+  "bodies not compared (no marker and not used by the target): RefCount_1405A4B90::IncrefNz, SharedPtr_1405A4B90::~SharedPtr_1405A4B90, WeakPtr_1405A4B90::Lock"
  ],
  "functions_verified": [
   "0x00000001405A4B90"
@@ -11,16 +11,27 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "316427e5a411959f8a53b6a8aaf312565e068672e84c4976d42f0608219d8068",
+ "source_sha256": "7191332d6b68db2e57581699b4e05ba12d8f93f7c6d2e814e648aeec91bf04e1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 01:53:19",
- "contributor": "claude-cloud",
- "chat": "2r-lqct",
- "attempts": 1,
+ "time": "2026-12-17 07:09:10",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-20 01:54:09"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:14:39Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

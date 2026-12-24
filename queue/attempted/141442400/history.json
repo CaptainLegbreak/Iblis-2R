@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:33:48Z",
+  "released": "2026-12-21 22:41:00Z",
+  "reason": "one-call SHA-1: same length, impl index folded to neg/sbb instead of setne+movsxd",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_0000000141442400+0x4d: g_000000014162AA28 is marked 0x14162AA28 but the original uses 0x16eda52e8",
+  "best": true
+ }
+]

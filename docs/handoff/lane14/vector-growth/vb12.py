@@ -1,4 +1,4 @@
-exec(open('/home/claude/s/vb11.py').read().split("if __name__=='__main__':\n    e('140838900'")[0])
+exec(open('/home/claude/s/vb11.py').read().split("if __name__=='__main__':\n    e('1407C7740'")[0])
 STR=STR.replace('// A string','// A string',1)
 WEAK='''struct WeakRef
 {
@@ -15,54 +15,54 @@ WEAK='''struct WeakRef
 '''
 IAF='struct IAllocator_415AEB00\n{\n    virtual void Slot0();\n    virtual void Slot1();\n    virtual void Slot2();\n    virtual void Slot3();\n    virtual void Free(void* pMemory);\n};\n'
 if __name__=='__main__':
-    e('14083A250','Object_1405B6F60',SA+REFS.replace('    ~CountedRef();\n','')+'''struct Object_1405B6F60
+    e('1407C9090','Object_140548490',SA+REFS.replace('    ~CountedRef();\n','')+'''struct Object_140548490
 {
-    String_1402A5050 tPath;    // 0x00
+    String_14025D300 tPath;    // 0x00
     int nValue;                // 0xB8
     bool bValue;               // 0xBC
     CountedRef tOwner;         // 0xC0
 };
-''',[['']],Ps=['nnn','nnt'],arg='m',eb=1,umove='14083B200',copyr='140835860',change='1408357D0')
-    e('14083A980','Record_14083B110',REFS+'''struct Record_14083B110
+''',[['']],Ps=['nnn','nnt'],arg='m',eb=1,umove='1407CA040',copyr='1407C46A0',change='1407C4610')
+    e('1407C97C0','Record_1407C9F50',REFS+'''struct Record_1407C9F50
 {
     SharedRef tObject;    // 0x00
     int nValue;           // 0x10
     bool bFirst;          // 0x14
     bool bSecond;         // 0x15
 };
-''',[['']],Ps=PA,arg='m',umove='14083B110',copyr='loop',change='inline',drange='1405B7050')
-    M=Fn('14059E590')
-    e('14083ABA0','Object_14059E590_',M.decl()+arr('','')+'''struct Block { float a[20]; };
-struct alignas(16) Object_14059E590_
+''',[['']],Ps=PA,arg='m',umove='1407C9F50',copyr='loop',change='inline',drange='140548580')
+    M=Fn('14052FC60')
+    e('1407C99E0','Object_14052FC60_',M.decl()+arr('','')+'''struct Block { float a[20]; };
+struct alignas(16) Object_14052FC60_
 {
     Block tBlock;                     // 0x00
     InPlaceArray<void*, 1> tItems;    // 0x50
     void* pValue;                     // 0x70
     bool bFirst;                      // 0x78
     bool bSecond;                     // 0x79
-    Object_14059E590_(const Object_14059E590_&) = default;
-    Object_14059E590_(Object_14059E590_&& tOther);
-    ~Object_14059E590_();
+    Object_14052FC60_(const Object_14052FC60_&) = default;
+    Object_14052FC60_(Object_14052FC60_&& tOther);
+    ~Object_14052FC60_();
 };
-''',[NO]*7+[BEST]+D3,Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline',drange='1405B6E30',construct=('14059E590','m',2))
-    e('14083AEB0','Record_14083B190',REFS.replace('    ~CountedRef();\n','')+'''struct Resource_14091C340 { void Release(); };   // 0x000000014091C340
+''',[NO]*7+[BEST]+D3,Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline',drange='140548360',construct=('14052FC60','m',2))
+    e('1407C9CF0','Record_1407C9FD0',REFS.replace('    ~CountedRef();\n','')+'''struct Resource_1408AAD30 { void Release(); };   // 0x00000001408AAD30
 struct Vector3 { float x, y, z; };
-struct Record_14083B190
+struct Record_1407C9FD0
 {
     CountedRef tOwner;    // 0x00
     Vector3 tValue;       // 0x08
     int nFirst;           // 0x14
     int nSecond;          // 0x18
-%s    ~Record_14083B190() { if (tOwner.p) reinterpret_cast<Resource_14091C340*>(tOwner.p)->Release(); }
+%s    ~Record_1407C9FD0() { if (tOwner.p) reinterpret_cast<Resource_1408AAD30*>(tOwner.p)->Release(); }
 };
-'''%cm('Record_14083B190'),[['']],Ps=PA,arg='m',umove='14083B190',copyr='loop',change='inline')
-    e('1408BF190','Object_1405B6FD0',REFS.replace('    ~CountedRef();\n','')+WEAK+IAF+STR.split('    ~Inner')[0]+'''};
-struct Object_1405B6FD0
+'''%cm('Record_1407C9FD0'),[['']],Ps=PA,arg='m',umove='1407C9FD0',copyr='loop',change='inline')
+    e('14084DC90','Object_140548500',REFS.replace('    ~CountedRef();\n','')+WEAK+IAF+STR.split('    ~Inner')[0]+'''};
+struct Object_140548500
 {
     int nValue;               // 0x00
-    Inner_14051EDB0 tName;    // 0x08
+    Inner_1404B0A80 tName;    // 0x08
     WeakRef tOwner;           // 0x60
-%s    ~Object_1405B6FD0();
+%s    ~Object_140548500();
 };
-'''%cm('Object_1405B6FD0'),[['']],Ps=['nnn'],arg='m',umove='1408C19A0',copyr='loop',change='inline',drange='1405B6FD0')
-    e('1408BF550','Inner_14051EDB0',IAF+STR,[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline')
+'''%cm('Object_140548500'),[['']],Ps=['nnn'],arg='m',umove='1408504A0',copyr='loop',change='inline',drange='140548500')
+    e('14084E050','Inner_1404B0A80',IAF+STR,[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline')

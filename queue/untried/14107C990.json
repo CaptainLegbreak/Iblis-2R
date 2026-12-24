@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:50:32Z",
+  "reason": "builds a small-buffer function object (vtable 0x14162B7F8 then 0x1416D0F08) on an allocator, GS frame; needs the callable type worked out"
+ },
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:30:26Z",
+  "reason": "moving to a PopcornFX family first"
+ }
+]

@@ -1,0 +1,59 @@
+// Allocates and builds the 0x118-byte object: the base built by sub_1405E7FE0, then its own vtable and defaults
+// (-0.5 and -23.0, a set flag, everything else zero). Null when the allocation fails.
+struct sub_0000000140642780_Heap
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+};
+
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+
+struct Object_1405E7FE0;
+Object_1405E7FE0* sub_00000001405E7FE0(Object_1405E7FE0* pThis, void* pFirst, void* pSecond);   // 0x00000001405E7FE0
+
+extern const char g_00000001416AC3C0[];   // 0x00000001416AC3C0
+
+struct Object_140C76680
+{
+    const void* pVtbl;                      // 0x000
+    char aBase[0xC8];                       // 0x008
+    float f0D0;                             // 0x0D0
+    float f0D4;                             // 0x0D4
+    unsigned long long n0D8;                // 0x0D8
+    unsigned long long n0E0;                // 0x0E0
+    unsigned long long n0E8;                // 0x0E8
+    bool b0F0;                              // 0x0F0
+    char aPad0F1[7];
+    unsigned long long n0F8;                // 0x0F8
+    unsigned long long n100;                // 0x100
+    int n108;                               // 0x108
+    bool b10C;                              // 0x10C
+    char aPad10D[3];
+    unsigned long long n110;                // 0x110
+};
+
+// 0x0000000140C76680
+Object_140C76680* sub_0000000140C76680(void* pUnused, void* pFirst, void* pSecond)
+{
+    void* pMemory = reinterpret_cast<sub_0000000140642780_Heap*>((char*)&g_0000000141998D18)->Alloc(0x118, 4);
+    if (pMemory)
+    {
+        Object_140C76680* pObject = (Object_140C76680*)pMemory;
+        sub_00000001405E7FE0((Object_1405E7FE0*)pMemory, pFirst, pSecond);
+        pObject->pVtbl = g_00000001416AC3C0;
+        pObject->f0D0 = -0.5f;
+        pObject->f0D4 = -23.0f;
+        pObject->n0D8 = 0;
+        pObject->n0E0 = 0;
+        pObject->n0E8 = 0;
+        pObject->b0F0 = true;
+        pObject->n0F8 = 0;
+        pObject->n100 = 0;
+        pObject->n108 = 0;
+        pObject->b10C = false;
+        pObject->n110 = 0;
+        return pObject;
+    }
+    return nullptr;
+}

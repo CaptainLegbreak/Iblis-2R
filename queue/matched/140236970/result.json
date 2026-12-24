@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140236970",
+ "target": "sub_0000000140236970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, IncrementIfNonZero_140236970, Release_140236970, Ref_140236970::~Ref_140236970, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140236970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8dcaf5f3f142998519bec9a15f73f4d102a21e3f8b9e275c1485e3ad14c0423d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:17:57",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:28:33",
+   "released": "2026-12-16 20:32:35",
+   "reason": "2 bytes at +0x72: original keeps the decremented weak count in edx (lea edx,[rsi-1]), ours ecx; rest matches with a local strong-ref struct with destructor (see NOTES)",
+   "compiles": 21,
+   "distance": 2,
+   "last_problem": "sub_0000000140236970: 2 byte(s) differ, first at +0x72: ours 4e ff 85 c9 75 09 48 8b / original 56 ff 85 d2 75 09 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\140236970\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'atomic': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

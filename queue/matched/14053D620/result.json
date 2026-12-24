@@ -1,38 +1,53 @@
 {
  "status": "MATCHED",
  "va": "0x000000014053D620",
- "target": "sub_000000014053D620",
- "problems": [],
+ "target": "Registry_14053D620::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_14053D620::ZeroV, Vector_14053D620::Zero, SparseSet_14053D620::SparseSet_14053D620, Pool_14053D620::Pool_14053D620, Allocate_14053D620, StorageVtable_14053D620::StorageVtable_14053D620, PolyStorage_14053D620::GetVtable, PolyStorage_14053D620::PolyStorage_14053D620, PolyStorage_14053D620::~PolyStorage_14053D620, PolyStorage_14053D620::operator=, PoolData_14053D620::Reset, PoolVector_140173C70::size"
+ ],
  "functions_verified": [
   "0x000000014053D620"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [
-  "folded _tls_index to 0 at +0xd",
-  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+  "folded _tls_index to 0 at +0x12d",
+  "moved the static guard's initialiser inline at +0x153 (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x128): the index load LTCG folded held them"
  ],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "9f2585686cdc885180d22517b2e32e106f7dca048d4cb1f3b1cfa8198dc9e42d",
+ "source_sha256": "0fbcdd9c38f4f8a65dc4106b4984eae8d5d6e83622033375777b0127257095ea",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 09:05:14",
- "contributor": "claude-cloud",
- "chat": "2r-t1d5",
+ "opt": null,
+ "time": "2026-12-21 17:27:14",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-cl07",
-   "contributor": "claude",
-   "claimed": "2026-12-13 07:37:43",
-   "released": "2026-12-13 07:43:20",
-   "reason": "type-id magic static: original's TLS slot (_tls_index) resolved to 0 by LTCG and epoch read via SECREL; ours loads _tls_index (105 vs 96 B), same as 1401B2130",
-   "compiles": 1,
-   "distance": 1009,
-   "last_problem": "sub_000000014053D620: ours is 105 bytes, the original is 96",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 10:32:44"
+ "verified": "2026-12-22 02:39:35",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

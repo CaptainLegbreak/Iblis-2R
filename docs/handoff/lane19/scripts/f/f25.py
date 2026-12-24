@@ -9,9 +9,9 @@ PANT='''struct D2AiFindArgsStrc
     int nDistance;                          // 0x18
     char unk0x1C[0x68 - 0x1C];
 };
-int sub_0000000140441280(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs);   // 0x0000000140441280
+int sub_00000001403F5C00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs);   // 0x00000001403F5C00
 '''
-F('140499280','AITHINK_Fn018_PantherWoman: attacks beside its target; away from it runs up to it, back to its javelin thrower, or strolls, each at its chance.',['TAMN','TANM','ATMN','TMAN','TMNA'],'''
+F('14044D9A0','AITHINK_Fn018_PantherWoman: attacks beside its target; away from it runs up to it, back to its javelin thrower, or strolls, each at its chance.',['TAMN','TANM','ATMN','TMAN','TMNA'],'''
     if (pAiTickParam->bCombat)
     {
         if (CH(1))
@@ -30,7 +30,7 @@ F('140499280','AITHINK_Fn018_PantherWoman: attacks beside its target; away from 
     D2AiFindArgsStrc tArgs;
     tArgs.pResult = nullptr;
     tArgs.nDistance = 0x7FFFFFFF;
-    sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_0000000140441280, 1);
+    sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001403F5C00, 1);
     D2UnitStrc* pPanther = tArgs.pResult;
     if (pPanther && tArgs.nDistance > PARAM(2) * PARAM(2))
     {
@@ -45,7 +45,7 @@ F('140499280','AITHINK_Fn018_PantherWoman: attacks beside its target; away from 
     }
     IDLE(PARAM(3));
 ''',extra=PANT,needs='walkf attack findcb',limit=1500)
-F('14049B780','AITHINK_Fn024_Mosquito: bites or drains its target; after a while flies off, circles for some time and comes back.',['TAKMN','TAMKN','TAKNM'],'''
+F('14044FE80','AITHINK_Fn024_Mosquito: bites or drains its target; after a while flies off, circles for some time and comes back.',['TAKMN','TAMKN','TAKNM'],'''
     if (pAiTickParam->bCombat)
     {
         if (CH(2) || !pAiControl->dwAiParam[1])
@@ -108,7 +108,7 @@ MIN2='''inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
 }
 inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     return GetPathTarget(pUnit);
 }
 '''
@@ -117,7 +117,7 @@ GO=['''    if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
     D2AiControlStrc* pAiControl = pUnit->pMonsterData->pAiControl;
     if (!pAiControl || !pAiControl->pGame)
         return nullptr;
-    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);''']
+    return sub_000000014032BC80(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);''']
 F('1404A5090','AITHINK_Fn056_Tentacle: like the head, but it follows its owner: it dies with it, and goes under or comes up at a chance while the owner is on its way.',['DCTAMNK','DCTANMK','DCTAMKN','DCTANKM'],'''
     D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(pUnit);
     if (!pOwner)
@@ -151,7 +151,7 @@ F('1404A5090','AITHINK_Fn056_Tentacle: like the head, but it follows its owner: 
     }
     if (pAiControl->dwAiParam[2] == 1)
     {
-        sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(4));
+        sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(4));
         return;
     }
     if (bCombat && CH(0))

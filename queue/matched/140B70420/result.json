@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B70420",
+ "target": "ERRORMANAGER_DumpRegisters",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B70420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "GetCurrentThreadId": "0x000000014154E7B8",
+  "GetThreadContext": "0x000000014154E5C0",
+  "OpenThread": "0x000000014154E5C8",
+  "ResumeThread": "0x000000014154E700",
+  "RtlCaptureContext": "0x000000014154E5A0",
+  "SuspendThread": "0x000000014154E5B8"
+ },
+ "source_sha256": "24425a75a7d3aa895c0b7cd2b1a5315dda45be66d1b3f6735d2c2c69155d749e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 18:52:57",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 19:04:16"
+}

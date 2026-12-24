@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB2B90",
+ "target": "sub_0000000140BB2B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_140BB2B90::Text_140BB2B90, Capture_140BB2B90::Capture_140BB2B90"
+ ],
+ "functions_verified": [
+  "0x0000000140BB2B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "5c29b35c85a3a8a60057d5d2c3a3acbb4becd1ce0ba8371699af10406f3bd87d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:17:44",
+ "contributor": "claude",
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:02:27",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

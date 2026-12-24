@@ -1,145 +1,163 @@
-// iblis: std:c++17
-// A string with its own storage.
-struct String_140035890
+struct IAllocator_415AEB00
 {
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    long long nCapacity;                    // 0x10
-    char aBuffer[0x10];                     // 0x18
-
-    static void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct StringView
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+__declspec(noreturn) void sub_000000014130A780(const char* pszExpression, const char* pszFile, int nLine);   // 0x000000014130A780
+// iblis: differs the callee ignores its arguments, but the original passes them
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" void* memset(void*, int, unsigned long long);
+extern "C" int memcmp(const void*, const void*, unsigned long long);
+#pragma intrinsic(memcmp, memset)
+
+inline const unsigned long long& Min_141352AB0(const unsigned long long& a, const unsigned long long& b) { return b < a ? b : a; }
+struct NoInit_141352AB0 {};
+// blz::string: 24 bytes of header, then a 16-byte inline buffer.
+struct String_141352AB0
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-};
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10, top bit set: inline storage
+    char aBuffer[16];               // 0x18
 
-inline void* __cdecl operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
-struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-// Text with its own storage; the top bit of the capacity says that it is not owned.
-struct Text_141352AB0
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
-    char aBuffer[0x10];                     // 0x18
-
-    __forceinline Text_141352AB0() : pData(aBuffer), nCapacity(15), bNotOwned(1) { nSize = 0; pData[0] = 0; }
-    __forceinline Text_141352AB0(const char* pText, unsigned long long nLength) { String_140035890::sub_000000014005CDA0((String_140035890*)this, pText, nLength); }
-    __forceinline Text_141352AB0(const Text_141352AB0& other) { String_140035890::sub_000000014005CDA0((String_140035890*)this, other.pData, other.nSize); }
-    ~Text_141352AB0()
+    String_141352AB0()
     {
-        if (!bNotOwned)
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000Full;
+        aBuffer[0] = 0;
+    }
+    String_141352AB0(const String_141352AB0& tOther);
+    explicit String_141352AB0(NoInit_141352AB0) {}
+    ~String_141352AB0()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
         {
-            char* pBuffer = pData;
-            sub_0000000140BB4BD0()->Free(pBuffer);
+            void* p = pData;
+            sub_0000000140B3AC60()->Free(p);
         }
     }
-    __forceinline Text_141352AB0& Append(const char* pText, unsigned long long nLength) { return *(Text_141352AB0*)sub_000000014005F130((String_140035890*)this, pText, nLength); }
-    static String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
-};
-
-// The value that a setting starts with.
-struct Value_141352AB0
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    long long nCapacity;                    // 0x10  negative: the text is not owned
-    char aBuffer[0x10];                     // 0x18
-
-    __forceinline Value_141352AB0() : pData(aBuffer), nCapacity(0x800000000000000FLL) { nSize = 0; pData[0] = 0; }
-    __forceinline Value_141352AB0(const char* pText, unsigned long long nLength) { String_140035890::sub_000000014005CDA0((String_140035890*)this, pText, nLength); }
-    __forceinline Value_141352AB0(const Value_141352AB0& other) { String_140035890::sub_000000014005CDA0((String_140035890*)this, other.pData, other.nSize); }
-    ~Value_141352AB0()
+    int Compare(const String_141352AB0& tOther) const
     {
-        if (nCapacity >= 0)
+        const unsigned long long nRight = tOther.nSize;
+        const unsigned long long nLeft = nSize;
+        const unsigned long long nCount = nRight >= nLeft ? nLeft : nRight;
+        if (nCount)
         {
-            char* pBuffer = pData;
-            sub_0000000140BB4BD0()->Free(pBuffer);
+            const int nResult = memcmp(pData, tOther.pData, nCount);
+            if (nResult)
+                return nResult;
         }
+        return (int)nLeft - (int)nRight;
     }
 };
-struct ConfigVar_141352AB0;
-struct Registry_141352AB0
+
+// google::protobuf::MessageLite
+class MessageLite_141352AB0
 {
-    void sub_0000000141321270(const Text_141352AB0& tName, const Text_141352AB0& tDescription, Value_141352AB0 tDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x0000000141321270
-    void sub_0000000141320630(const Text_141352AB0& tName, const Text_141352AB0& tDescription, unsigned int nDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x0000000141320630
-    void sub_0000000141320DA0(const Text_141352AB0& tName, const Text_141352AB0& tDescription, double fDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x0000000141320DA0
-    void sub_0000000141321040(const Text_141352AB0& tName, const Text_141352AB0& tDescription, bool bDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x0000000141321040
-    void sub_000000014131FBD0(const Text_141352AB0& tName, const Text_141352AB0& tDescription, unsigned long long nDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x000000014131FBD0
-    void sub_00000001413214B0(const Text_141352AB0& tName, const Text_141352AB0& tDescription, unsigned long long nDefault, int nFlags, ConfigVar_141352AB0* pVar);   // 0x00000001413214B0
+public:
+    MessageLite_141352AB0() {}
+    ~MessageLite_141352AB0() {}
+    virtual void* Destroy(unsigned int nFlags) = 0;
+    virtual String_141352AB0 GetTypeName() const = 0;
 };
-void* sub_000000014131BF80();   // 0x000000014131BF80
-// iblis: differs the others pass a pointer that it does not read
-struct State_141352AB0;
-// A setting that is looked up by name.
-struct ConfigVar_141352AB0
+struct ProtoString_14132B2C0;
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+struct String_1400357E0;
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+
+// The generated response message.
+class Message_141352AB0 : public MessageLite_141352AB0   // vtable 0x000000014171A508
 {
-    State_141352AB0* pState;               // 0x00
-    void* pCounts;                          // 0x08
+public:
+    Message_141352AB0() { SharedCtor(); }
+    void SharedCtor()
+    {
+        ::google::protobuf::internal::GetEmptyString();
+        nCachedSize = 0;
+        nField38 = 0;
+        nField3C = 0;
+        pString40 = g_0000000141CFBD30;
+        memset(aHasBits, 0, sizeof(aHasBits));
+    }
+    ~Message_141352AB0();   // 0x0000000141346A80
+    void* Destroy(unsigned int nFlags) override;   // 0x0000000141346A20
+    String_141352AB0 GetTypeName() const override;   // 0x0000000141347230
 
-    __forceinline ConfigVar_141352AB0(const Text_141352AB0& tName, Value_141352AB0 tDefault, const Text_141352AB0& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
-    {
-        ((Registry_141352AB0*)sub_000000014131BF80())->sub_0000000141321270(tName, tDescription, tDefault, nFlags, this);
-    }
-    __forceinline ConfigVar_141352AB0(const Text_141352AB0& tName, const unsigned int& nDefault, const Text_141352AB0& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
-    {
-        ((Registry_141352AB0*)sub_000000014131BF80())->sub_0000000141320630(tName, tDescription, nDefault, nFlags, this);
-    }
-    __forceinline ConfigVar_141352AB0(const Text_141352AB0& tName, const double& fDefault, const Text_141352AB0& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
-    {
-        ((Registry_141352AB0*)sub_000000014131BF80())->sub_0000000141320DA0(tName, tDescription, fDefault, nFlags, this);
-    }
-    __forceinline ConfigVar_141352AB0(const Text_141352AB0& tName, const bool& bDefault, const Text_141352AB0& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
-    {
-        ((Registry_141352AB0*)sub_000000014131BF80())->sub_0000000141321040(tName, tDescription, bDefault, nFlags, this);
-    }
-    __forceinline ConfigVar_141352AB0(const Text_141352AB0& tName, const unsigned long long& nDefault, const Text_141352AB0& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
-    {
-        ((Registry_141352AB0*)sub_000000014131BF80())->sub_000000014131FBD0(tName, tDescription, nDefault, nFlags, this);
-    }
+    String_141352AB0 tUnknownFields;       // 0x08
+    unsigned int aHasBits[1];              // 0x30
+    int nCachedSize;                       // 0x34
+    int nField38;                           // 0x38
+    int nField3C;                           // 0x3C
+    ProtoString_14132B2C0* pString40;       // 0x40
 };
-
-// An open hash table that starts empty.
-struct Table_141352AB0
+struct MessageVtbl_141352AB0
 {
-    unsigned long long nMinimum;            // 0x00
-    void* pBuckets;                         // 0x08
-    void* pEnd;                             // 0x10
-    float fMaxLoad;                         // 0x18
-
-    __forceinline Table_141352AB0() : nMinimum(8) { pBuckets = pEnd = nullptr; fMaxLoad = 1.0f; }
+    void* pfnDestroy;
+    String_141352AB0* (*pfnGetTypeName)(const MessageLite_141352AB0* pThis, String_141352AB0* pResult);
 };
-
-struct Rpc_141352AB0
+// GetTypeName() with the slot loaded into a register first, as the original does.
+inline const String_141352AB0& NameOf_141352AB0(const MessageLite_141352AB0& tMessage, String_141352AB0&& tResult)
 {
-    virtual void Slot0();   // 0x0000000141356FD0
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    bool b20;                               // 0x20
-    unsigned int nHash;                     // 0x24
-    ConfigVar_141352AB0 tUseCheckValue;    // 0x28
-    ConfigVar_141352AB0 tStrict;           // 0x38
-    int n48;                                // 0x48
-    Table_141352AB0 t50;                   // 0x50
-    Table_141352AB0 t70;                   // 0x70
-    Table_141352AB0 t90;                   // 0x90
-    Table_141352AB0 tB0;                   // 0xB0
-    Table_141352AB0 tD0;                   // 0xD0
-    Table_141352AB0 tF0;                   // 0xF0
-    Table_141352AB0 t110;                   // 0x110
+    const MessageVtbl_141352AB0* const pVtbl = *reinterpret_cast<const MessageVtbl_141352AB0* const*>(&tMessage);
+    String_141352AB0* (*const pfnGetTypeName)(const MessageLite_141352AB0*, String_141352AB0*) = pVtbl->pfnGetTypeName;
+    return *pfnGetTypeName(&tMessage, &tResult);
+}
+inline const String_141352AB0& NameDirect_141352AB0(const MessageLite_141352AB0& tMessage, String_141352AB0&& tResult)
+{
+    return *(*reinterpret_cast<const MessageVtbl_141352AB0* const*>(&tMessage))->pfnGetTypeName(&tMessage, &tResult);
+}
+inline int Compare_141352AB0(const String_141352AB0& tLeft, const String_141352AB0& tRight) { return tLeft.Compare(tRight); }
+inline bool IsSameType_141352AB0(const MessageLite_141352AB0& tLeft, const MessageLite_141352AB0& tRight)
+{
+    return Compare_141352AB0(NameOf_141352AB0(tLeft, String_141352AB0(NoInit_141352AB0())), NameDirect_141352AB0(tRight, String_141352AB0(NoInit_141352AB0()))) == 0;
+}
 
-    Rpc_141352AB0(void* pA, void* pB, void* pC);
+struct Status_141352AB0
+{
+    int nSystem;
+    int nCode;
+    Status_141352AB0() {}
+    Status_141352AB0(int nS, int nC) : nSystem(nS), nCode(nC) {}
 };
-// Sets up an RPC connection over a web socket.
+
+struct Functor_141352AB0
+{
+    virtual void Slot0();
+    virtual void Invoke(const Status_141352AB0& tStatus, const MessageLite_141352AB0& tResponse);
+};
+// A function object: held in place, or a tagged pointer to one on the heap.
+struct Callback_141352AB0
+{
+    union
+    {
+        unsigned long long nTagged;        // 0x00, bit 0: the function object is on the heap
+        unsigned char bOnHeap : 1;
+    };
+
+    Functor_141352AB0* Get() { return bOnHeap ? (Functor_141352AB0*)(nTagged & ~1ull) : (Functor_141352AB0*)this; }
+    bool IsEmpty() { return Get() == nullptr; }
+    void operator()(const Status_141352AB0& tStatus, const MessageLite_141352AB0& tResponse) { Get()->Invoke(tStatus, tResponse); }
+};
+
+// Hands a response to the caller's callback; a response of the wrong type becomes an error with an empty message.
 // 0x0000000141352AB0
-Rpc_141352AB0::Rpc_141352AB0(void* pA, void* pB, void* pC)
-    : p08(pA), p10(pB), p18(pC), b20(false), nHash(0x968224F1), tUseCheckValue(Text_141352AB0("Rpc.WebSocket.UseCheckValue", 27), true, Text_141352AB0("", 0), 0x11),
-      tStrict(Text_141352AB0("Rpc.WebSocket.RateLimitStrict", 29), false, Text_141352AB0("", 0), 0x11), n48(0)
+void sub_0000000141352AB0(Callback_141352AB0* pCallback, Status_141352AB0 tStatus, const MessageLite_141352AB0* pResponse)
 {
+    if (pCallback->IsEmpty())
+        sub_000000014130A780("ASSERT(callback)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x114);
+    if (IsSameType_141352AB0(*pResponse, Message_141352AB0()))
+        (*pCallback)(tStatus, *pResponse);
+    else
+    {
+        _ReadWriteBarrier();   // keeps the heap-bit test in this branch, where the original has it
+        (*pCallback)(Status_141352AB0(0, 2), Message_141352AB0());
+    }
 }

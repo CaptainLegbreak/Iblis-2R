@@ -1,3 +1,0 @@
-Compatibility provenance: compared through the guarded runner against the documented original dump; the105 recovered code pages remain excluded.
-
-EQUAL155B. A template parameter for enabled versus disabled preserves two distinct inlined traversals and the original common lookup tail after both loops. Direct duplicated loops put the common tail between loops and157B; explicit shared goto moved the iterator into RAX, reused its null value for return and153B. The meaningful find helper returns the lookup result and has its own null return per specialization, matching exactly. It is labelled non-original because the original helper name is unknown. Existing player/UI/lookup prototypes and global names retained.

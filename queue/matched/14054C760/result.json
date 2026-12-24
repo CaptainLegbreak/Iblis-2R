@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014054C760",
+ "target": "Vector_000000014054C760::Tidy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_000000014054C760::~String_000000014054C760, Element_000000014054C760::~Element_000000014054C760, ??_GElement_000000014054C760@@QEAAPEAXI@Z, DestroyRange_000000014054C760"
+ ],
+ "functions_verified": [
+  "0x000000014054C760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "170a02f2c79464a8603ef5f53eaf1861790b3ee07763e1a1ce8c450ea636a21a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:08:25",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

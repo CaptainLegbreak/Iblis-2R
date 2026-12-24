@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141333BB0",
+ "target": "Object_141333BB0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::Clear, UString::?$PtrArray::Clear, UMessage::?$PtrArray::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141333BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a7f5eb84569a4bb30baa928b187636c996a97e15df8e4f419ce037690c04b726",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:10:18",
+ "contributor": "claude",
+ "chat": "2r-f10o",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:46:38"
+}

@@ -2,7 +2,7 @@
 
 Every unit has the same 317-byte body: GOOGLE_CHECK_NE(&from, this) inlined
 from stubs/common.h (constructing a LogMessage, appending the CHECK string
-through sub_14005F130, then LogFinisher::operator= / LogMessage::Finish,
+through sub_14005EEE0, then LogFinisher::operator= / LogMessage::Finish,
 which are inlined from common.cc), followed by ReflectionOps::Merge.
 
   python contrib/families/protobuf_mergefrom.py scan
@@ -14,9 +14,9 @@ from familylib import image, functions, taken, short, full, BASE
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-COND_STR = 0x1417487E8
+COND_STR = 0x14165BDF8
 SIZE = 0x13D
-CALLS = (0x14005F130, 0x140A6BF50, 0x140A70290)
+CALLS = (0x14005EEE0, 0x1409F2240, 0x1409F6580)
 
 
 def rip_target(i):
@@ -85,18 +85,18 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_000000014005EEE0(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005EEE0
+void sub_00000001409F2240();   // 0x00000001409F2240
 
 struct ProtobufMessage_ProtoMerge
 {
 };
 
-void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x0000000140A70290
+void sub_00000001409F6580(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x00000001409F6580
 
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
 
 struct ProtobufMutex_ProtoMerge
 {
@@ -149,7 +149,7 @@ struct ProtoString_ProtoMerge
         if ((long long)nCapacity >= 0)
         {
             char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            sub_0000000140B3AC60()->Free(pDataCopy);
         }
     }
 };
@@ -173,7 +173,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005EEE0((void*)&message_, (void*)szText, (__int64)(N - 1));
         return *this;
     }
 
@@ -190,7 +190,7 @@ struct LogFinisher_ProtoMerge
 
 typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
                                            const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
 
 inline void LogMessage_ProtoMerge::Finish()
 {
@@ -198,14 +198,14 @@ inline void LogMessage_ProtoMerge::Finish()
 
     if (level_ != 3)
     {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
     }
 
     if (!suppress)
     {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
     }
 
     if (level_ == 3)
@@ -228,7 +228,7 @@ void %s::MergeFrom(const ProtobufMessage_ProtoMerge& from)
 {
 #line %d %s
     GOOGLE_CHECK_NE(&from, this);
-    sub_0000000140A70290(from, this);
+    sub_00000001409F6580(from, this);
 }
 ''' % (M, V, M, line, json.dumps(file_str))
 

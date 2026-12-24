@@ -1,42 +1,90 @@
-struct Registry_1406DC3E0
+// Returns a function-local static type descriptor, built on first use: its type info and then its fields, two of
+// which point back at this accessor. Written by contrib/families/typedesc.py.
+struct StringView_1405BAB90
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-struct Element_1405A0C50
-{
-    char a[0x418];
-};
-void sub_00000001405A3480(Element_1405A0C50* pElement);   // 0x00000001405A3480
-struct Vector_1405BAB90
-{
-    Element_1405A0C50* pBegin;   // 0x00
-    Element_1405A0C50* pEnd;   // 0x08
-    Element_1405A0C50* pCapacity;   // 0x10
-};
-inline void DestroyRange_1405BAB90(Element_1405A0C50* pFirst, Element_1405A0C50* pLast)
-{
-    for (; pFirst != pLast; ++pFirst)
-        sub_00000001405A3480(pFirst);
-}
+    const char* szData;
+    unsigned long long nLength;
 
-// Releases a vector of 0x418-byte elements: destroys each one, frees the storage through the allocator and leaves
-// the vector empty.
-// 0x00000001405BAB90
-void sub_00000001405BAB90(Vector_1405BAB90* pVector)
+    StringView_1405BAB90() : szData(nullptr), nLength(0) {}
+};
+
+struct TypeInfo_1405BAB90
 {
-    if (pVector->pBegin)
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1405BAB90 tName;     // 0x08
+
+    TypeInfo_1405BAB90(unsigned int nIndexIn, unsigned int nIdIn, StringView_1405BAB90 tNameIn)
+        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
+};
+
+int sub_00000001405C8880();   // 0x00000001405C8880
+
+// The type's info: its index and id (both from the shared counter, taken once) and an empty name.
+__forceinline TypeInfo_1405BAB90 GetTypeInfo_1405BAB90()
+{
+    const unsigned int nIndex = sub_00000001405C8880();
+    const unsigned int nId = sub_00000001405C8880();
+    return TypeInfo_1405BAB90(nIndex, nId, StringView_1405BAB90());
+}
+int sub_0000000140078600();   // 0x0000000140078600
+
+struct Object_1405BAB90;
+Object_1405BAB90* sub_00000001405BAB90();
+
+typedef int (*Callback_1405BAB90)();
+typedef Object_1405BAB90* (*Accessor_1405BAB90)();
+
+struct Object_1405BAB90
+{
+    TypeInfo_1405BAB90 typeInfo;            // 0x00
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    unsigned long long n30;                 // 0x30
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    short n44;                              // 0x44
+    unsigned long long n48;                 // 0x48
+    Callback_1405BAB90 pfn50;               // 0x50
+    Accessor_1405BAB90 pfn58;               // 0x58
+    Accessor_1405BAB90 pfn60;               // 0x60
+    unsigned long long n68;                 // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    unsigned long long n90;                 // 0x90
+
+    __forceinline Object_1405BAB90()
+        : typeInfo(GetTypeInfo_1405BAB90())
     {
-        DestroyRange_1405BAB90(pVector->pBegin, pVector->pEnd);
-        Element_1405A0C50* pStorage = pVector->pBegin;
-        if (pStorage)
-            sub_00000001406DC3E0()->Free(pStorage);
-        pVector->pBegin = 0;
-        pVector->pEnd = 0;
-        pVector->pCapacity = 0;
+        n18 = 0;
+        p20 = nullptr;
+        p28 = nullptr;
+        n30 = 0x30;
+        n38 = 0;
+        n3C = 0x10000;
+        n40 = 0x0;
+        n44 = 0;
+        n48 = 0;
+        pfn50 = sub_0000000140078600;
+        pfn58 = sub_00000001405BAB90;
+        pfn60 = sub_00000001405BAB90;
+        n68 = 0;
+        p70 = nullptr;
+        p78 = nullptr;
+        p80 = nullptr;
+        p88 = nullptr;
+        n90 = 0;
     }
+};
+
+// 0x00000001405BAB90
+Object_1405BAB90* sub_00000001405BAB90()
+{
+    static Object_1405BAB90 s_object;
+    return &s_object;
 }

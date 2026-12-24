@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001401642A0",
+ "target": "MonsterHealth_1401642A0::Refresh",
+ "bytes": 466,
+ "instructions": 126,
+ "states": 32,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

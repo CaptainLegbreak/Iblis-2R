@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""EnTT meta_any::allow_cast<Type>, one instance per type (0x1405A40F0 and its 22 kin, all 249 bytes).
+"""EnTT meta_any::allow_cast<Type>, one instance per type (0x1405357C0 and its 22 kin, all 249 bytes).
 
   python -I contrib/families/allowcast.py scan          list the open members (VA)
   python -I contrib/families/allowcast.py gen 0xVA      print the candidate for one member
   contrib/families/run.sh allowcast <chat id>
 
 Each member calls the type's try_cast (contrib/families/anycast.py), the type's node accessor, one of two
-conversion finders, and the any swap 0x1401AE050, then destroys the swapped-out temporary. Needs C++17 (the
+conversion finders, and the any swap 0x140170700, then destroys the swapped-out temporary. Needs C++17 (the
 conversion's returned meta_any is built in place). The rules from anycast.py hold here too; the node is read into
 a local before the accessor call.
 """
@@ -39,8 +39,8 @@ struct TypeInfo_@VA@
 
 @FDECL@
 
-struct Callable_1401AE050;
-void sub_00000001401AE050(Callable_1401AE050* pFirst, Callable_1401AE050* pSecond);   // 0x00000001401AE050
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
 
 struct MetaAny_@VA@;
 
@@ -106,7 +106,7 @@ inline void Swap_@VA@(T& a, T& b)
 
 inline void SwapAny_@VA@(MetaAny_@VA@& lhs, MetaAny_@VA@& rhs)
 {
-    sub_00000001401AE050((Callable_1401AE050*)&lhs, (Callable_1401AE050*)&rhs);
+    sub_0000000140170700((Callable_140170700*)&lhs, (Callable_140170700*)&rhs);
     Swap_@VA@(lhs.pVtable, rhs.pVtable);
     Swap_@VA@(lhs.pNode, rhs.pNode);
 }
@@ -144,7 +144,7 @@ bool sub_@VA16@(MetaAny_@VA@* pAny)
 '''
 
 SIZE = 249
-TEMPLATE_VA = 0x1405A40F0
+TEMPLATE_VA = 0x1405357C0
 
 
 def proto(v, default):

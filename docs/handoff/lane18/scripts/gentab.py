@@ -6,7 +6,7 @@ def off(v):
     r=v-0x140000000
     for vs,va,rs,rp in secs:
         if va<=r<va+vs: return rp+r-va
-F=struct.unpack_from('<87Q',d,off(0x141719010)); E=struct.unpack_from('<87h',d,off(0x141718E60))
+F=struct.unpack_from('<87Q',d,off(0x14162D0D0)); E=struct.unpack_from('<87h',d,off(0x14162CF20))
 print(E[0],E[-1],hex(F[0]),hex(F[-1]))
 fs=',\n        '.join(', '.join('0x%016xULL'%x for x in F[i:i+3]) for i in range(0,87,3))
 es=',\n        '.join(', '.join('%d'%x for x in E[i:i+12]) for i in range(0,87,12))

@@ -2,12 +2,8 @@
  "status": "MATCHED",
  "va": "0x000000014104E340",
  "target": "sub_000000014104E340",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Vector4::Vector4, MinFloat, MaxFloat, Block::Block, View_14104E340::Set"
- ],
+ "problems": [],
  "functions_verified": [
-  "0x0000000140F5CB70",
-  "0x0000000140F5CBC0",
   "0x000000014104E340"
  ],
  "restored": [],
@@ -16,15 +12,15 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "a7fb31eca13c4b75d6a20ea3dae1ab2e1fd1c24297cc70375b0016f479b555e9",
+ "source_sha256": "aede758bfe0ceef17e7bd4ce950cee4612384c2e664e761192f2e59e1f6398ec",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++17",
+ "std": "c++14",
  "opt": null,
- "time": "2026-12-22 22:20:45",
- "contributor": "claude-lane10",
- "chat": "2r-l10m",
- "attempts": 2,
+ "time": "2026-12-22 13:04:46",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
  "verified": "2026-12-22 23:19:44"

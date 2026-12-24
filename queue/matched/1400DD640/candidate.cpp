@@ -1,63 +1,42 @@
-struct Object_1400DD640
+struct ByteArray_00000001400E81B0
 {
-    unsigned int nKind;                  // 0x00
-    int nIndex;                          // 0x04
-    unsigned char pad08[0x0C - 0x08];
-    int nDefaultValue;                   // 0x0C
-    unsigned char pad10[0x40 - 0x10];
-    void* pOverride;                     // 0x40
-    unsigned char pad48[0x58 - 0x48];
-    int nOverrideValue;                  // 0x58
-    unsigned char pad5C[0x128 - 0x5C];
-    unsigned char nFlags;                // 0x128
+    unsigned char* pData;
+    unsigned long long nCount;
+    long long nCapacity;   // negative: storage not owned
+};
+void sub_00000001400E81B0(ByteArray_00000001400E81B0* pArray, unsigned char* pDest);   // 0x00000001400E81B0
 
-    int GetValue() const
+// A byte array with N bytes of inline storage; the top bit of the capacity marks the inline buffer.
+template <unsigned long long N>
+struct InlineBytes_1400DD640
+{
+    unsigned char* pData;
+    unsigned long long nCount;
+    unsigned long long nCapacity : 63;
+    unsigned long long bInline : 1;
+    unsigned char aInline[N];
+
+    // Empties the array and moves heap storage back to the inline buffer.
+    void Reset()
     {
-        if (nKind <= 1 && pOverride)
-            return nOverrideValue;
-        return nDefaultValue;
+        nCount = 0;
+        if (nCapacity > 0 && !bInline)
+        {
+            sub_00000001400E81B0((ByteArray_00000001400E81B0*)this, aInline);
+            pData = aInline;
+            nCapacity = N;
+            bInline = 1;
+        }
     }
 };
 
-struct Coords_1400DD640
-{
-    int aValues[3];
+extern InlineBytes_1400DD640<0x4000> g_00000001418E7530;   // 0x00000001418E7530
+extern InlineBytes_1400DD640<0xC000> g_00000001418EB550;   // 0x00000001418EB550
 
-    int Get(int nField) const { return aValues[nField]; }
-};
-
-void sub_0000000140293F90(Object_1400DD640* pObject, unsigned int* pKind, int* pIndex, int* pValue);   // 0x0000000140293F90
-// iblis: differs this unit's own view of the types; same registers and sizes
-
-inline int GetHookedValue(Object_1400DD640* pObject)
-{
-    // non-original: volatile keeps this read apart from the caller's, as in the original.
-    const unsigned int nRead = *(const volatile unsigned int*)&pObject->nKind;
-    const int nReadIndex = *(const volatile int*)&pObject->nIndex;
-    unsigned int nKind = nRead;
-    int nIndex = nReadIndex;
-    int nValue;
-    if (nRead <= 1 && pObject->pOverride)
-        nValue = pObject->nOverrideValue;
-    else
-    {
-        // non-original: read through a copy, which leaves its 16 bytes in the frame; the original's frame holds a fifth argument
-        // that 0x140293F90 never reads and that link-time code generation dropped.
-        Coords_1400DD640 tCoords = *reinterpret_cast<Coords_1400DD640*>(&pObject->nIndex);
-        nValue = tCoords.Get(2);
-    }
-    sub_0000000140293F90(pObject, &nKind, &nIndex, &nValue);
-    return nValue;
-}
-
+// Empties both scratch byte arrays.
 // 0x00000001400DD640
-int sub_00000001400DD640(Object_1400DD640* pObject)
+void sub_00000001400DD640()
 {
-    if (pObject)
-    {
-        if (!(pObject->nFlags & 8))
-            return pObject->GetValue();
-        return GetHookedValue(pObject);
-    }
-    return 0;
+    g_00000001418E7530.Reset();
+    g_00000001418EB550.Reset();
 }

@@ -1,129 +1,81 @@
-struct IAllocator_415AEB00
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    const char* szData;
+    unsigned long long nLength;
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct RBNode_140820CD0
+struct TypeInfo_1404D9D30
 {
-    RBNode_140820CD0* pParent;      // 0x00
-    RBNode_140820CD0* pLeft;        // 0x08
-    RBNode_140820CD0* pRight;       // 0x10
-    char nColor;                    // 0x18 (0 red, 1 black)
-};
-void sub_0000000140820CD0(RBNode_140820CD0** ppRoot, RBNode_140820CD0* pNode, RBNode_140820CD0* pParent);   // 0x0000000140820CD0
-
-struct RBTree_140820740
-{
-    RBNode_140820CD0* pRoot;                // 0x00
-    RBNode_140820CD0* pLeftmost;            // 0x08
-    RBNode_140820CD0* pRightmost;           // 0x10
-    void* unk18;                            // 0x18
-    unsigned long long nCount;              // 0x20
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-static inline RBNode_140820CD0* Minimum_140820740(RBNode_140820CD0* pNode)
-{
-    while (pNode->pLeft)
-        pNode = pNode->pLeft;
-    return pNode;
-}
+struct MetaAny_1404D9D30;
 
-static inline RBNode_140820CD0* Maximum_140820740(RBNode_140820CD0* pNode)
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    while (pNode->pRight)
-        pNode = pNode->pRight;
-    return pNode;
-}
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
 
-// Unlinks pNode from the red-black tree (rebalancing when a black node leaves), frees it and returns the node that
-// followed it in order.
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140820740
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_140847FA0;
+const void* sub_0000000140847FA0(const Any_140847FA0* pAny);   // 0x0000000140847FA0
+bool sub_00000001404D9D30(MetaAny_1404D9D30* pAny);   // 0x00000001404D9D30
+struct Any_1404DA490;
+const void* sub_00000001404DA490(const Any_1404DA490* pAny);   // 0x00000001404DA490
+
+// The class as this setter sees it: the member at 0x230.
+struct Class_140820740
+{
+    char aUnknown00[0x230];
+    int tMember;
+};
+
 // 0x0000000140820740
-RBNode_140820CD0* sub_0000000140820740(RBTree_140820740* pTree, RBNode_140820CD0* pZ)
+bool sub_0000000140820740(MetaHandle_140820740 tInstance, MetaAny_1404D9D30 tValue)
 {
-    RBNode_140820CD0* pNext = pZ;
-    if (pNext->pRight)
+    Class_140820740* pClass = (Class_140820740*)sub_0000000140847FA0(reinterpret_cast<const Any_140847FA0*>(&tInstance.tAny));
+    if (pClass && sub_00000001404D9D30(&tValue))
     {
-        pNext = Minimum_140820740(pNext->pRight);
+        pClass->tMember = *static_cast<const int*>(sub_00000001404DA490(reinterpret_cast<const Any_1404DA490*>(&tValue)));
+        return true;
     }
-    else
-    {
-        RBNode_140820CD0* pUp = pNext->pParent;
-        while (pNext == pUp->pRight)
-        {
-            pNext = pUp;
-            pUp = pUp->pParent;
-        }
-        if (pNext->pRight != pUp)
-            pNext = pUp;
-    }
-
-    RBNode_140820CD0* pX;
-    RBNode_140820CD0* pXParent;
-    if (pZ->pLeft && pZ->pRight)
-    {
-        RBNode_140820CD0* pY = pNext;
-        pX = pY->pRight;
-        pZ->pLeft->pParent = pY;
-        pY->pLeft = pZ->pLeft;
-        if (pZ->pRight != pY)
-        {
-            pXParent = pY->pParent;
-            if (pX)
-                pX->pParent = pY->pParent;
-            pY->pParent->pLeft = pX;
-            pY->pRight = pZ->pRight;
-            pZ->pRight->pParent = pY;
-        }
-        else
-        {
-            pXParent = pY;
-        }
-        if (pTree->pRoot == pZ)
-            pTree->pRoot = pY;
-        else if (pZ->pParent->pLeft == pZ)
-            pZ->pParent->pLeft = pY;
-        else
-            pZ->pParent->pRight = pY;
-        pY->pParent = pZ->pParent;
-        char nColor = pY->nColor;
-        pY->nColor = pZ->nColor;
-        pZ->nColor = nColor;
-    }
-    else
-    {
-        pX = pZ->pLeft ? pZ->pLeft : pZ->pRight;
-        pXParent = pZ->pParent;
-        if (pX)
-            pX->pParent = pXParent;
-        if (pTree->pRoot == pZ)
-            pTree->pRoot = pX;
-        else if (pZ->pParent->pLeft == pZ)
-            pZ->pParent->pLeft = pX;
-        else
-            pZ->pParent->pRight = pX;
-        if (pTree->pLeftmost == pZ)
-        {
-            if (!pZ->pRight)
-                pTree->pLeftmost = pZ->pParent;
-            else
-                pTree->pLeftmost = Minimum_140820740(pX);
-        }
-        if (pTree->pRightmost == pZ)
-        {
-            if (!pZ->pLeft)
-                pTree->pRightmost = pZ->pParent;
-            else
-                pTree->pRightmost = Maximum_140820740(pX);
-        }
-    }
-    if (pZ->nColor == 1)
-        sub_0000000140820CD0(&pTree->pRoot, pX, pXParent);
-    sub_0000000140BB4BD0()->Free(pZ);
-    --pTree->nCount;
-    return pNext;
+    return false;
 }

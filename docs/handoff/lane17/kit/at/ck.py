@@ -10,7 +10,7 @@ pre=pre.replace('    char pB4[0xDC];','    char pB4[6];\n    short wPassiveStat[
 assert '    unsigned int dwCalc[4];                 // 0x190\n' in pre
 pre=pre.replace('    unsigned int dwCalc[4];                 // 0x190\n','    unsigned int dwCalc[4];                 // 0x190\n    char p1A0[0x18];\n    short w1B8;                             // 0x1B8\n')
 pre+='''typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
-int sub_00000001403ADA40(D2GameStrc* pGame, int nTargetType, D2UnitStrc* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);   // 0x00000001403ADA40
+int sub_0000000140361D30(D2GameStrc* pGame, int nTargetType, D2UnitStrc* pUnit, int nRange, CURSECALLBACK pfCallback, void* pArg);   // 0x0000000140361D30
 inline unsigned int GetOwnerGuidB(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->dwOwnerGUID; }
 inline int GetOwnerGuid(D2UnitStrc* pUnit)
 {

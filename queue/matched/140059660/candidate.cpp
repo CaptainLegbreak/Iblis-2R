@@ -1,21 +1,14 @@
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
+// Written by port/gen2.py from the disassembly.
 
-struct InitNode
-{
-    void (*pfnInit)();
-    InitNode* pNext;
-};
-void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();   // 0x000000014127C6E0
-extern InitNode g_0000000141EBCE68;   // 0x0000000141EBCE68
-extern InitNode* g_0000000141DEAF88;   // 0x0000000141DEAF88
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014154BA00();   // 0x000000014154BA00
+extern char g_0000000141DCDB08[];   // 0x0000000141DCDB08
 
-// Dynamic initializer of a static list node: sets its callback and appends it to the global list.
 // 0x0000000140059660
 void sub_0000000140059660()
 {
-    g_0000000141EBCE68.pfnInit = protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto;
-    InitNode** ppLink = &g_0000000141DEAF88;
-    while (*ppLink)
-        ppLink = &(*ppLink)->pNext;
-    *ppLink = &g_0000000141EBCE68;
+    sub_000000014005CDB0((String_1400357E0*)g_0000000141DCDB08, "", 0);
+    atexit(sub_000000014154BA00);
 }

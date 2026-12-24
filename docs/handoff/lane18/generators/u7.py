@@ -3,7 +3,7 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-s=open(W+'1402C1170/d1.cpp').read()
+s=open(W+'14028CDA0/d1.cpp').read()
 i=s.index("            const int* pMax ="); j=s.index("        }\n    }\n    return",i)
 O=s[i:j]
 G="DATATBLS_GetDataTables(pUnit->nVersion)"
@@ -24,7 +24,7 @@ inline int ClampLevel(int n, const int* pMax)
     return *pMax;
 }
 '''
-H2='''inline int MaxLevel(Game_140291B00* pUnit, int nLevel)
+H2='''inline int MaxLevel(Game_14024AAB0* pUnit, int nLevel)
 {
     const int* pMax = DATATBLS_GetDataTables(pUnit->nVersion)->pMaxLevel;
     int nResult = nLevel > 0 ? nLevel : 0;
@@ -34,4 +34,4 @@ H2='''inline int MaxLevel(Game_140291B00* pUnit, int nLevel)
 }
 '''
 for n,x in enumerate(V):
-    w('1402C1170',f'e{n}',s.replace(O,x).replace("// A skill formula's",H+H2+"\n// A skill formula's"))
+    w('14028CDA0',f'e{n}',s.replace(O,x).replace("// A skill formula's",H+H2+"\n// A skill formula's"))

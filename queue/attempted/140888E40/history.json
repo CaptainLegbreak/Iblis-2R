@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:07:18Z",
+  "released": "2026-12-22 09:10:53Z",
+  "reason": "Near miss in work/140888E40/candidate.cpp: lock the owner reference into a by-value shared arg (MSVC _Incref_nz loop form matches), pass it to 1408E3010 with the session pointer read once, then reset the owner (+0x10) and the session (+0x20) with Decref. Left: our build copies the arg temporary onto itself (movaps/movdqa) and does not reload the owner's rep after the call; the original reloads [rdi+0x18] and keeps rbx/rbp/rsi roles differently.",
+  "compiles": 3,
+  "distance": 1049,
+  "last_problem": "sub_0000000140888E40: ours is 303 bytes, the original is 254",
+  "best": true
+ }
+]

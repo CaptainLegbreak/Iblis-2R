@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014076CF80",
+ "target": "Desc_14076CF80::sub_000000014076CF80",
+ "bytes": 335,
+ "instructions": 88,
+ "states": 18,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

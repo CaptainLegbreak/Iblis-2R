@@ -1,10 +1,10 @@
-float sub_00000001407E3050();   // 0x00000001407E3050
-// iblis: differs this caller stores the xmm0 result to a float global right after the call, so it returns float
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-extern float g_0000000142068548;   // 0x0000000142068548
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014152BA20();   // 0x000000014152BA20
 
 // 0x000000014003F390
 void sub_000000014003F390()
 {
-    g_0000000142068548 = sub_00000001407E3050();
+    atexit(sub_000000014152BA20);
 }

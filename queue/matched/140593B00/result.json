@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140593B00",
+ "target": "Owner_140593B00::sub_0000000140593B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140593B00::IncrefNz, SharedPtr_140593B00::~SharedPtr_140593B00, WeakPtr_140593B00::Lock, Owner_140593B00::FindRecord"
+ ],
+ "functions_verified": [
+  "0x0000000140593B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "bdb1d4ab7eb0882150939ddaa83f167323b46bfacaf5109b1a831f190da5e6a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:31:39",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}

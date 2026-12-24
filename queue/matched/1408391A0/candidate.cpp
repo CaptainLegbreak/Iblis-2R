@@ -1,47 +1,134 @@
-struct IAllocator_1408391A0
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    const char* szData;
+    unsigned long long nLength;
 };
-IAllocator_1408391A0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-// iblis: differs the allocator type is named for this unit; layout and call are the same
-
-struct Element_1408391A0
+struct TypeInfo_1404D9D30
 {
-    char aData[0x88];
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-struct Allocator_1408391A0
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    void deallocate(Element_1408391A0* pMemory, unsigned long long nCount)
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA7E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA7E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6A90;
+Object_1404D6A90* sub_00000001404D6A90();   // 0x00000001404D6A90
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_1408391A0
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_1408391A0(MoveTag)
     {
-        sub_00000001406DC3E0()->Free(pMemory);
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_1408391A0()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_1408391A0(const float& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA7E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) float(tValue);
     }
 };
 
-struct Vector_1408391A0
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_1408391A0
 {
-    Element_1408391A0* pBegin;                // 0x00
-    Element_1408391A0* pEnd;                  // 0x08
-    Element_1408391A0* pCapacity;             // 0x10
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
 
-    void ChangeArray(Element_1408391A0* pNew, unsigned long long nSize, unsigned long long nCapacity);
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_1408391A0(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const float& tValue)
+        : BasicAny_1408391A0(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6A90())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_1408391A0(BasicAny_1408391A0::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
 };
 
-// Replaces a vector's storage of 0x4C-byte elements: frees the old block and takes the new one with its size and
-// capacity (the standard vector's _Change_array, with trivially destructible elements).
-// 0x00000001408391A0
-void Vector_1408391A0::ChangeArray(Element_1408391A0* pNew, unsigned long long nSize, unsigned long long nCapacity)
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1408391A0
 {
-    Element_1408391A0*& pFirst = pBegin;
-    Element_1408391A0*& pLast = pEnd;
-    Element_1408391A0*& pLimit = pCapacity;
-    if (pFirst)
-        Allocator_1408391A0().deallocate(pFirst, static_cast<unsigned long long>(pLimit - pFirst));
-    pFirst = pNew;
-    pLast = pNew + nSize;
-    pLimit = pNew + nCapacity;
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_14084A9A0;
+const void* sub_000000014084A9A0(const Any_14084A9A0* pAny);   // 0x000000014084A9A0
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_1408391A0
+{
+    char aUnknown00[0x1C];
+    float tMember;
+};
+
+// 0x00000001408391A0
+MetaAny_1404D9D30 sub_00000001408391A0(MetaHandle_1408391A0 tInstance)
+{
+    const Class_1408391A0* pClass = (const Class_1408391A0*)sub_000000014084A9A0(reinterpret_cast<const Any_14084A9A0*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DD010",
+ "target": "sub_00000001411DD010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411A9FB0::HasFields, RepeatedPtrFieldBase::size, WriteVarint32ToArray, USub_1411A9FB0::?$RepeatedPtrField::Get, Message_1411A9FB0::unknown_fields, Message_1411A9FB0::GetCachedSize, Message_1411A9FB0::items_size, Message_1411A9FB0::items, Message_1411A9FB0::Serialize, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001411DD010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "60c3e27b9ba25410c1c70cb28a250f6d244f74e48404769b360696bf8607c1a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:06:02",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s04k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12"
+}

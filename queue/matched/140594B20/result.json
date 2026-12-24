@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140594B20",
+ "target": "sub_0000000140594B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, SmallVector_140594B20::SmallVector_140594B20, Tree_140594B20::Tree_140594B20, Tree_140594B20::Reset, Settings_140594B20::Settings_140594B20, Component_140594B20::Component_140594B20, UComponent_140594B20::?$vector::operator[], UComponent_140594B20::?$vector::back, UComponent_140594B20::?$vector::_Orphan_range, UComponent_140594B20::?$vector::_Getal, UComponent_140594B20::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonObject_140675930::JsonObject_140675930, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_140594B20, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, emplace_back, _Emplace_back_with_unused_capacity, construct, UComponent_140594B20::?$reference_wrapper::get, ?0AEAUComponent_140594B20, ?0UComponent_140594B20, addressof, ?0AEAUComponent_140594B20, forward, ?0AEAUComponent_140594B20, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140170700",
+  "0x0000000140594B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "81eabee7832358ffd371be5c140e172b5bae5d458ef96597c59814e2f88d8804",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:34:19",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "2026-12-22 22:41:58Z",
+   "released": "2026-12-22 22:47:55Z",
+   "reason": "one zero store of the small vector sits two stores later in ours; see NOTES",
+   "compiles": 1,
+   "distance": 18,
+   "last_problem": "sub_0000000140594B20: 18 byte(s) differ, first at +0x9f: ours c7 42 04 00 00 80 3e c7 / original 48 89 4a 40 c7 42 04 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

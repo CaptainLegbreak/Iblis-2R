@@ -58,42 +58,42 @@ struct Message_8E
     int nUnitId;                            // 0x06
 };
 #pragma pack(pop)
-void* AllocUnit(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, Room* pRoom, unsigned short nArg7, int nMode, int nArg9, void* pArg10);   // 0x00000001403767C0
+void* AllocUnit(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, Room* pRoom, unsigned short nArg7, int nMode, int nArg9, void* pArg10);   // 0x000000014032B170
 // iblis: differs the same record under the type names this unit uses
-void sub_00000001402819F0(D2UnitStrc* pUnit, const char* szName);   // 0x00000001402819F0
+void sub_000000014023AA50(D2UnitStrc* pUnit, const char* szName);   // 0x000000014023AA50
 // iblis: differs the same record under the type names this unit uses
-void sub_0000000140376600(D2UnitStrc* pUnit, void* pList);   // 0x0000000140376600
-int sub_0000000140314400(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x0000000140314400
-int sub_0000000140314860(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x0000000140314860
-void sub_0000000140288B90(void* pPlayerData, int nUnitId);   // 0x0000000140288B90
+void sub_000000014032B0D0(D2UnitStrc* pUnit, void* pList);   // 0x000000014032B0D0
+int sub_00000001402CB420(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB420
+int sub_00000001402CB880(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB880
+void sub_0000000140241C60(void* pPlayerData, int nUnitId);   // 0x0000000140241C60
 // iblis: differs the same record under the type names this unit uses
-void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
-void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
+void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
+void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 // iblis: differs the same record under the type names this unit uses
-void sub_000000014035ED40(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x000000014035ED40
+void sub_0000000140313AF0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x0000000140313AF0
 // iblis: differs the message goes through the callback's third argument, whose pointer type the sender does not know
-void sub_0000000140378EF0(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);   // 0x0000000140378EF0
+void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);   // 0x000000014032D800
 
-struct Tables_140315500
+struct Tables_1402CC510
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_140315500* pDataTables;
+    Tables_1402CC510* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-struct Record_1401B75D0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+struct Record_140180910
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
-__forceinline Tables_140315500* GetTables(unsigned char nVersion)
+__forceinline Tables_1402CC510* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -130,12 +130,12 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->tableIndex;
                 const unsigned long long nOffset = (GetTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
+                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_00000001402AA2B0(pUnit);
+        sub_0000000140262540(pUnit);
     }
 }
 
@@ -171,8 +171,8 @@ inline unsigned int GetUnitId(D2UnitStrc* pUnit)
 inline void AddCorpse(D2UnitStrc* pOwner, D2UnitStrc* pUnit)
 {
     const unsigned int nUnitId = GetUnitId(pUnit);
-    void* pData = sub_000000014027D6D0(pOwner);
-    sub_0000000140288B90(pData, nUnitId);
+    void* pData = sub_0000000140236970(pOwner);
+    sub_0000000140241C60(pData, nUnitId);
 }
 
 inline void SendCorpse(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit)
@@ -184,30 +184,30 @@ inline void SendCorpse(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit)
     tMessage.nSubId = 1;
     tMessage.nKillerId = nKillerId;
     tMessage.nUnitId = nUnitId;
-    sub_0000000140378EF0(pGame, sub_000000014035ED40, &tMessage);
+    sub_000000014032D800(pGame, sub_0000000140313AF0, &tMessage);
 }
 
 inline int LoadItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
 {
     if (nSaveVersion == 71)
-        return sub_0000000140314400(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
+        return sub_00000001402CB420(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
     if (nSaveVersion >= 72 && nSaveVersion <= 105)
-        return sub_0000000140314860(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
-    sub_0000000140BD1C10("SaveError", 4, "<>", 0, "Unsupported save version in inventory stream: %d (current=%d)", nSaveVersion, 105);
+        return sub_00000001402CB880(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
+    sub_0000000140B57020("SaveError", 4, "<>", 0, "Unsupported save version in inventory stream: %d (current=%d)", nSaveVersion, 105);
     return 1;
 }
 
 inline void SetKillerId(D2UnitStrc* pUnit, int nKillerId)
 {
-    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_000000014027D6D0(pUnit));
+    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_0000000140236970(pUnit));
     if (pData && pData->nMagic == 0x1020304)
         pData->nKillerId = nKillerId;
 }
 
 // Reads a corpse of pOwner's from a save: makes the dead player, gives it the owner's name and the items that follow
 // in the stream, and tells every player whose it is. Returns 0, or what went wrong.
-// 0x0000000140315500
-int sub_0000000140315500(D2GameStrc* pGame, D2UnitStrc* pOwner, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
+// 0x00000001402CC510
+int sub_00000001402CC510(D2GameStrc* pGame, D2UnitStrc* pOwner, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
 {
     
     pData += 12;
@@ -221,20 +221,20 @@ int sub_0000000140315500(D2GameStrc* pGame, D2UnitStrc* pOwner, unsigned char* p
     D2InventoryNodeStrc* pNode = GetNode(pOwner);
     SetNode(pUnit, pNode);
     D2_ASSERT(pNode);
-    sub_00000001402819F0(pUnit, pNode->szName);
-    sub_0000000140376600(pUnit, &pGame->pItemList);
+    sub_000000014023AA50(pUnit, pNode->szName);
+    sub_000000014032B0D0(pUnit, &pGame->pItemList);
     EnableState(pUnit, 7);
     pUnit->dwFlagEx &= ~0x10u;
     SetKillerId(pUnit, GetUnitId(pOwner));
     int nUsed = 0;
         int nResult;
     if (nSaveVersion == 71)
-        nResult = sub_0000000140314400(pGame, pUnit, pData, nSaveVersion, nBytes, 1, &nUsed);
+        nResult = sub_00000001402CB420(pGame, pUnit, pData, nSaveVersion, nBytes, 1, &nUsed);
     else if (nSaveVersion >= 72 && nSaveVersion <= 105)
-        nResult = sub_0000000140314860(pGame, pUnit, pData, nSaveVersion, nBytes, 1, &nUsed);
+        nResult = sub_00000001402CB880(pGame, pUnit, pData, nSaveVersion, nBytes, 1, &nUsed);
     else
     {
-        sub_0000000140BD1C10("SaveError", 4, "<>", 0, "Unsupported save version in inventory stream: %d (current=%d)", nSaveVersion, 105);
+        sub_0000000140B57020("SaveError", 4, "<>", 0, "Unsupported save version in inventory stream: %d (current=%d)", nSaveVersion, 105);
         nResult = 1;
     }
 

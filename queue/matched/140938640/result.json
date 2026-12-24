@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140938640",
+ "target": "sub_0000000140938640",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140938640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "293262e809db1fcc5503a9f29793c33da703afbe314a846675a99e375e0fee09",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:51:26",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:26Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

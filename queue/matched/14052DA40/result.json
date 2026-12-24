@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014052DA40",
+ "target": "sub_000000014052DA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dense_14052DA40::PopBack, SparseSlot_14052DA40"
+ ],
+ "functions_verified": [
+  "0x000000014052DA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ce6d9847989ac3536d09cad8b890cae88a73a2382ce3b80c93cfdd502f5cc14a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:15:50",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

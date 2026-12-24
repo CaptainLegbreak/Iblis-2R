@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA0900",
+ "target": "sub_0000000140FA0900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Place_140FADA00::GetElement, Place_140FADA00::GetStorage, Handles_140FADA00::Find, Decode, GetStream, UV1::?$View_140FADA00::?$View_140FADA00, UV1::?$View_140FADA00::?$View_140FADA00, UV1::?$View_140FADA00::operator[], Array_140775090::Array_140775090, Array_140775090::Release, Array_140775090::Reserve, Free, Search_140FA6800::Search_140FA6800, Search_140FA6800::Start, Cache_140FA1390::GetKeys, Cache_140FA1390::GetSize, Result_140F394A0::Clear, <lambda_28464cab71af9d70ec22b742d4a94ed1>::operator(), <lambda_28464cab71af9d70ec22b742d4a94ed1>::<lambda_28464cab71af9d70ec22b742d4a94ed1>, GetCache, FindId, Fill, UV1::?$Span_140FA3460::GetSize, UV1::?$Span_140FA3460::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140F394A0",
+  "0x0000000140FA0900",
+  "0x0000000140FA6250",
+  "0x0000000140FADDD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f1e70ef58af6e5d03300074ac2d3800a41e04d0b6dca1b5471cbb1df8dde04d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:20:19",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:21:43",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

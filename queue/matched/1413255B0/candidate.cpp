@@ -1,121 +1,113 @@
-struct String_140035890
-{
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];               // 0x18
-};
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct IAllocator_415AEB00
+struct IAllocator
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-struct Stats_141320FD0
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
 {
-    double dAverage;                    // 0x00
-    double dMin;                        // 0x08
-    double dMax;                        // 0x10
-    double dTotal;                      // 0x18
-};
-void sub_0000000141320FD0(const double* pSample, Stats_141320FD0* pStats, int nMode);   // 0x0000000141320FD0
-union Tagged14005F1C0
-{
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
-};
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-struct PayloadSlot_14111A250;
-void sub_000000014111A250(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOther);   // 0x000000014111A250
-extern void* g_00000001417F7198[];   // 0x00000001417F7198
-extern void* g_00000001417F7668[];   // 0x00000001417F7668
-extern void* g_00000001417F78B8[];   // 0x00000001417F78B8
-extern void* g_00000001417F7608[];   // 0x00000001417F7608
-
-struct ICallable_1413255B0
-{
-    virtual void Destroy(int nFlags);
-};
-// A function object made from a method bound to its variable.  Bit 0 set means a heap pointer, clear means the object lives here.
-struct Bound_1413255B0
-{
-    union { unsigned long long nValue; const void* pVtbl; unsigned char bOnHeap : 1; };
-    void* pOwner;
-    char aRest[0x18];
-    Bound_1413255B0(const void* pTable, void* p) { pVtbl = pTable; pOwner = p; }
-    ICallable_1413255B0* Get() { return bOnHeap ? (ICallable_1413255B0*)(nValue & ~1ull) : (ICallable_1413255B0*)this; }
-    ~Bound_1413255B0()
+    if (!g_pAllocator)
     {
-        ICallable_1413255B0* p = Get();
-        if (p)
-        {
-            p->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
-        }
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_000000014171AF28[];   // 0x000000014171AF28
+struct ProtoString_14132B2C0;
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+// GetEmptyString(): makes sure the shared empty string exists.
+struct String_1400357E0;
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+// The unknown fields, kept as a string with a 16-byte inline buffer.
+struct LiteString_1413255B0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    LiteString_1413255B0()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
     }
 };
-struct Function_1413255B0 { unsigned long long nValue; char aStorage[0x20]; };
-struct Key_1413255B0 { const char* data; unsigned long long size; };
 
-struct VarBase_1413255B0
+// A generated protobuf (2.x) message, 0x38 bytes.
+struct Message_1413255B0
 {
-    const void* pVtbl;                      // 0x00
-    char _unk0x08[0xB8 - 0x08];
-    Stats_141320FD0 tStats;                 // 0xB8
-    char _unk0xD8[0x120 - 0xD8];
-    int nMode;                              // 0x120
-    char _unk0x124[4];
-    Function_1413255B0 tPrint;              // 0x128
-    Function_1413255B0 tParse;              // 0x150
-    VarBase_1413255B0(const Key_1413255B0& tName, const Key_1413255B0& tHelp, const String_140035890& tType, const String_140035890& tKind, int nFlags);   // 0x000000014131EE40
-};
-struct Text_1413255B0 : String_140035890
-{
-    Text_1413255B0(const char* p, unsigned long long n) { sub_000000014005CDA0(this, p, n); }
-    ~Text_1413255B0() { if (!(nCapacity & 0x8000000000000000)) { char* pOld = pData; sub_0000000140BB4BD0()->Free(pOld); } }
-};
+    const void* pVtbl;                         // 0x00
+    LiteString_1413255B0 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x30
+    int nCachedSize;                           // 0x34
 
-// The variable's flags, and its value where that has a class of its own: both are copied into the constructor's arguments.
-struct Flags_1413255B0
-{
-    int n;
-    Flags_1413255B0(const Flags_1413255B0& tOther) : n(tOther.n) {}
-};
-
-// A console variable: its value and its default.
-struct Var_1413255B0 : VarBase_1413255B0
-{
-    double nValue;                          // 0x178
-    double nDefault;
-    __forceinline Var_1413255B0(const Key_1413255B0& tName, const Key_1413255B0& tHelp, double n, Flags_1413255B0 tFlags)
-        : VarBase_1413255B0(tName, tHelp, Text_1413255B0("f64", 3), Text_1413255B0("f64", 3), tFlags.n)
+    Message_1413255B0()
+        : pVtbl(g_000000014171AF28)
     {
-        nDefault = n;
-        pVtbl = g_00000001417F7668;
-        nValue = n;
-        sub_0000000141320FD0(&nDefault, &tStats, nMode);
-        { Bound_1413255B0 t(g_00000001417F78B8, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
-        { Bound_1413255B0 t(g_00000001417F7608, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
     }
 };
-// The reference counts with the variable behind them, as a shared pointer allocates them together.
-struct Block_1413255B0
-{
-    const void* pVtbl;                      // 0x00
-    long nUses;                             // 0x08
-    long nWeaks;                            // 0x0C
-    Var_1413255B0 tVar;                     // 0x10
 
-    Block_1413255B0(const Key_1413255B0& tName, const Key_1413255B0& tHelp, const double& n, const Flags_1413255B0& nFlags);
+extern const char g_0000000141645AF8[];   // 0x0000000141645AF8
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+// The make_shared control block: counts, then the message in place.
+struct RefCountObj_1413255B0
+{
+    const void* pVtbl;            // 0x00
+    volatile long nUses;          // 0x08
+    volatile long nWeaks;         // 0x0C
+    union { Message_1413255B0 tObject; };   // 0x10
+
+    RefCountObj_1413255B0()
+    {
+        nUses = 1;
+        nWeaks = 1;
+        pVtbl = g_0000000141645AF8;
+        tObject.Message_1413255B0::Message_1413255B0();
+    }
+};
+struct SharedPtr_1413255B0
+{
+    void* pObject;
+    RefCountObj_1413255B0* pRep;
 };
 
+// make_shared: allocates the control block with the message inside it and returns the shared pointer.
 // 0x00000001413255B0
-Block_1413255B0::Block_1413255B0(const Key_1413255B0& tName, const Key_1413255B0& tHelp, const double& n, const Flags_1413255B0& nFlags)
-    : pVtbl(g_00000001417F7198), nUses(1), nWeaks(1), tVar(tName, tHelp, n, nFlags)
+SharedPtr_1413255B0 sub_00000001413255B0()
 {
+    void* pMemory = GetAllocator()->Allocate(0x48, 0x10);
+    RefCountObj_1413255B0* pRep = new (pMemory) RefCountObj_1413255B0;
+    SharedPtr_1413255B0 tResult;
+    tResult.pRep = pRep;
+    tResult.pObject = &pRep->tObject;
+    return tResult;
 }

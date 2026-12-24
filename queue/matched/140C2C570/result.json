@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C2C570",
+ "target": "Deque_140C2C570::Free",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, RefCount_140C2C570::Release, Entry_140C2C570::~Entry_140C2C570, ??_GEntry_140C2C570@@QEAAPEAXI@Z, Iterator_140C2C570::operator*, Iterator_140C2C570::operator++, Iterator_140C2C570::operator!=, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C2C570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eb8615686c792f25e6a9de7a478389292df030ade95c089b8a9d991b3c5291ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:51:24",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 02:51:21",
+   "released": "2026-12-20 02:56:11",
+   "reason": "loop index copy placement differs, see NOTES.md",
+   "compiles": 8,
+   "distance": 81,
+   "last_problem": "sub_0000000140C2C570: 81 byte(s) differ, first at +0x27: ours 66 0f 1f 84 00 00 00 00 / original 48 8b df 66 0f 1f 44 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

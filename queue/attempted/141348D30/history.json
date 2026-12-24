@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud7",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 Object_141348D30::ByteSize: ours ends after 855 bytes, but the original continues (next byte 55) bodies not compared (no marker and not used by the target): ope",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Object_141348D30::ByteSize: ours ends after 855 bytes, but the original continues (next byte 55) bodies not compared (no marker and not used by the target): ope"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:56:01",
+  "released": "2026-12-18 20:01:55",
+  "reason": "5 source probes701raw694norm/native701; actualprivateRoomLookup193independentlyEQUAL butmain unchanged. Mask/room/skillNVroles/prologue phase; cookieoffsetdiagnostic isDIFF noimage/toolbypass. Full primary/source/notes preserved.",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_00000001403FE650+0x12: __security_cookie is marked 0x14189c178 but the original uses 0x194599d7b"
+ }
+]

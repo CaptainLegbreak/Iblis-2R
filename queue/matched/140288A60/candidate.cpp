@@ -1,11 +1,14 @@
-struct Inventory{unsigned signature;char pad[0x34];int nItemId;char pad2[4];void* cursor;};
-struct ItemData{char pad[0x18];unsigned flags;char pad2[0x38];unsigned char body;};
-struct Unit{int type;int kind;int id;char pad[4];ItemData* data;};
-struct Grid{char pad[0x18];Unit** slots;};struct GridInfo;
-extern GridInfo g_GridInfo; // 0x141995918
-struct Info;
-Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
-inline Unit* Candidate(Inventory* inventory,int slot){if(inventory->signature!=0x1020304)return nullptr;auto grid=INVENTORY_GetGrid(inventory, 0, (const Info*)&g_GridInfo);if(!grid)return nullptr;return grid->slots[slot];}
-int sub_0000000140273FC0(Unit*,Unit*,unsigned char); // 0x140273FC0
-// 0x140288A60
-int sub_0000000140288A60(Unit* player,Inventory* inventory,unsigned char mode){if(!inventory)return 0;auto left=Candidate(inventory,5);auto right=Candidate(inventory,4);if(left&&right){int a=sub_0000000140273FC0(player,left,mode);int b=sub_0000000140273FC0(player,right,mode);if(a==3||b==3)goto One;if(a==2||b==2)return 2;goto One;}if(!left&&!right)return 0;int result=sub_0000000140273FC0(player,left?left:right,mode);if(result==2||result==3)return 2;One:return 1;}
+#include "D2Assert.h"
+struct Unit;struct Property{int id,layer,min,max;};
+int sub_0000000140287710(void*,int,int); // 0x0000000140287710
+int ITEMMODS_AddPropertyToItemStatList(unsigned char,void*,Unit*,Unit*,const Property*,int,unsigned short,unsigned short,int,int,int); // 0x0000000140287860
+// iblis: differs source-proven property/unit views, same complete eleven-slot helper. Complete existing source/current-body audit proves incoming secondslot unconsumed, semantic identity not asserted.
+struct Tables{char gap[0x11B8];int count;};struct D2DataTablesSlotStrc{Tables*t;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
+__forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->count;}
+// Full primary ItemMods.cpp2147, source-anchored actual ordinal9. Non-original physical ignored-slot carrier passes actual observed RDX low32 rolled-value bits; no original pointer meaning, no memory access, no omitted formal. Full2D1180 source and current incoming audit prove this slot unused.
+
+using PhysicalAdd=int(*)(unsigned char,unsigned,Unit*,Unit*,const Property*,int,unsigned short,unsigned short,int,int,int);
+// Non-original explicit Win64 physical-call view: the second unused slot is zeroextended32 in this current caller, all other slots and canonical declaration unchanged.
+// 0x0000000140288A60
+int ITEMMODS_PropertyFunc09(unsigned char version,int type,Unit*unit,Unit*item,const Property*property,int set,unsigned short stat,int layer,int value,int state,int flags,Unit*target){if(!property)return 0;int result=value;if(!value){result=sub_0000000140287710(item,property->min,property->max);if(!result)return 0;}int skill=property->layer;if(skill>=0&&skill<Count(version))return reinterpret_cast<PhysicalAdd>(ITEMMODS_AddPropertyToItemStatList)(version,static_cast<unsigned>(result),unit,item,property,set,stat,skill,result,state,flags);return 0;}

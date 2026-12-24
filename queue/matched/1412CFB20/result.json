@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CFB20",
+ "target": "sub_00000001412CFB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412CFB20::Get, Callback_1412CFB20::Reset, Callback_1412CFB20::~Callback_1412CFB20, Context_1412CFB20::IsBound, ContextPtr_1412CFB20::operator->, ImplBase_1412CFB20::ImplBase_1412CFB20, Impl_1412CFB20::Impl_1412CFB20, Callback2_1412CFB20::Callback2_1412CFB20, Callback2_1412CFB20::~Callback2_1412CFB20"
+ ],
+ "functions_verified": [
+  "0x00000001412CFB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1487f7543b683c0ae77edd344dbf5525445ca2fb8ddd4e8cdbddbea295c139a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:31",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

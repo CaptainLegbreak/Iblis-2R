@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:33:26Z",
+  "released": "2026-12-22 03:42:12Z",
+  "reason": "table fill from index/value arrays (two Resize inlines around sub_140E88170/sub_141062690, two memcpy, publish fields): logic right; call-site sharing between the two resizes and register choice differ, best 318 vs 329; rows byte re-read reproduced with a volatile byte load",
+  "compiles": 6,
+  "distance": 1011,
+  "last_problem": "Table_141062020::sub_0000000141062020: ours is 318 bytes, the original is 329",
+  "best": true
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411AA130",
+ "target": "sub_00000001411AA130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_141186170::String_141186170, String_141186170::~String_141186170, StringView_1411AA130::StringView_1411AA130, Compare_1411AA130, RpcResult_1411AA130::RpcResult_1411AA130, RpcResult_1411AA130::~RpcResult_1411AA130, Metadata_1411AA130::Metadata_1411AA130, Metadata_1411AA130::~Metadata_1411AA130, Response_1411AA130::Response_1411AA130, Response_1411AA130::~Response_1411AA130, ParseArguments_1411AA130::ParseArguments_1411AA130, Parse_1411AA130::Parse_1411AA130, Parse_1411AA130::Parse_1411AA130, ParseCallable_1411AA130::ParseCallable_1411AA130, AllocPayload_1411AA130, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Reserve, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Get, Payload_1412F4B00::operator(), Wrap_1411AA130, ResponseHandler_1411AA130::ResponseHandler_1411AA130, ResponseHandler_1411AA130::operator new, RepeatedField_1411AA130::RepeatedField_1411AA130, Message_1411E8CE0::Message_1411E8CE0, Message_1411E8CE0::SetToken"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001411AA130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bd547857174ffbc1081093bdd1ce476f3165e69e70647820c5476d7ba0cc790",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:27:36",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:28:14",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

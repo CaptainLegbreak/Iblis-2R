@@ -6,14 +6,14 @@ extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(LARGE_INT
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency);
 
 // PopcornFX's timer.
-struct Timer_14092AE90
+struct Timer_1408B98C0
 {
     double fSecondsPerTick;                 // 0x00
     unsigned long long nStart;              // 0x08
     double fPassed;                         // 0x10
 
-    Timer_14092AE90();   // 0x00000001407FFCE0
-    void Start();   // 0x00000001407FFCB0
+    Timer_1408B98C0();   // 0x000000014078EBC0
+    void Start();   // 0x000000014078EB90
 
     double Read() const
     {
@@ -27,8 +27,8 @@ struct Timer_14092AE90
     double ReadMilliseconds() const { return Read() * 1000.0; }
 };
 
-// 0x00000001407FFCE0
-__declspec(noinline) Timer_14092AE90::Timer_14092AE90()
+// 0x000000014078EBC0
+__declspec(noinline) Timer_1408B98C0::Timer_1408B98C0()
 {
     LARGE_INTEGER tFrequency;
     QueryPerformanceFrequency(&tFrequency);
@@ -40,8 +40,8 @@ __declspec(noinline) Timer_14092AE90::Timer_14092AE90()
     fPassed = 0;
 }
 
-// 0x00000001407FFCB0
-__declspec(noinline) void Timer_14092AE90::Start()
+// 0x000000014078EB90
+__declspec(noinline) void Timer_1408B98C0::Start()
 {
     fPassed = 0;
     LARGE_INTEGER tNow;
@@ -49,16 +49,16 @@ __declspec(noinline) void Timer_14092AE90::Start()
     nStart = tNow.QuadPart;
 }
 
-struct Task_14092AE90
+struct Task_1408B98C0
 {
     virtual void Slot0();
     virtual bool IsDone();
 };
 
-struct Shared_0000000140614050;
-void sub_000000014092ABE0(Shared_0000000140614050* pContext);   // 0x000000014092ABE0
+struct Shared_00000001405A5060;
+void sub_00000001408B9610(Shared_00000001405A5060* pContext);   // 0x00000001408B9610
 
-struct Pool_14092AE90
+struct Pool_1408B98C0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -66,27 +66,27 @@ struct Pool_14092AE90
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual void WaitFor(Task_14092AE90* pTask);
+    virtual void WaitFor(Task_1408B98C0* pTask);
 
-    bool sub_000000014092AE90(Task_14092AE90* pTask, unsigned int nMilliseconds);
+    bool sub_00000001408B98C0(Task_1408B98C0* pTask, unsigned int nMilliseconds);
 };
 
 // Works on other tasks until this one is done or the time is up.
-// 0x000000014092AE90
-bool Pool_14092AE90::sub_000000014092AE90(Task_14092AE90* pTask, unsigned int nMilliseconds)
+// 0x00000001408B98C0
+bool Pool_1408B98C0::sub_00000001408B98C0(Task_1408B98C0* pTask, unsigned int nMilliseconds)
 {
     if (nMilliseconds == 0xFFFFFFFF)
     {
         WaitFor(pTask);
         return true;
     }
-    Timer_14092AE90 tTimer;
+    Timer_1408B98C0 tTimer;
     tTimer.Start();
     while (!pTask->IsDone())
     {
         if (tTimer.ReadMilliseconds() > static_cast<double>(nMilliseconds))
             return false;
-        sub_000000014092ABE0(reinterpret_cast<Shared_0000000140614050*>(this));
+        sub_00000001408B9610(reinterpret_cast<Shared_00000001405A5060*>(this));
     }
     return true;
 }

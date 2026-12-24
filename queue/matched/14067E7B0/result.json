@@ -1,42 +1,26 @@
 {
  "status": "MATCHED",
  "va": "0x000000014067E7B0",
- "target": "Panel_14067E7B0::sub_000000014067E7B0",
+ "target": "sub_000000014067E7B0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): LocalString_14067E7B0::LocalString_14067E7B0, LocalString_14067E7B0::~LocalString_14067E7B0, IsA_14067E7B0"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_14067E7B0::BasicAny_14067E7B0, BasicAny_14067E7B0::BasicAny_14067E7B0, BasicAny_14067E7B0::BasicAny_14067E7B0, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_14067E7B0::~MetaHandle_14067E7B0"
  ],
  "functions_verified": [
-  "0x000000014067E7B0",
-  "0x000000014067E930"
+  "0x000000014067E7B0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "c5b3eb39c42828cb3185122e97b5726545f840e78cb6a9e5ad66e2dac3eb4539",
+ "source_sha256": "4f7c4cca3623d28fd0928ddbcc522eed124a510b7fa26937a972efa1cff34d75",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "time": "2026-12-22 18:17:39",
+ "std": "c++17",
+ "time": "2026-12-21 05:10:33",
  "contributor": "claude",
- "chat": "2r-cl07",
- "attempts": 2,
+ "chat": "2r-6yyw",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 18:19:46",
- "reworks": [
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:12:22Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-20 21:39:01"
 }

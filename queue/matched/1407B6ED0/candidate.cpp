@@ -1,7 +1,0 @@
-void sub_00000001407B7190(void* pThis);   // 0x00000001407B7190
-
-// 0x00000001407B6ED0
-void sub_00000001407B6ED0(char* pThis)
-{
-    sub_00000001407B7190(pThis - 0xE60);
-}

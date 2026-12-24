@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046C060",
+ "target": "sub_000000014046C060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMonsterData_14046C060, HasFlag_14046C060"
+ ],
+ "functions_verified": [
+  "0x000000014046C060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42434b5576ac4a58185d8887c3d5bbf89bd8c5c74745173dcc817e9f695b5681",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:39:49",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37"
+}

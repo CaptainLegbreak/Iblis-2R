@@ -1,11 +1,11 @@
 import sys,re,subprocess,os
-v='1405B6090'; g={}; exec(open('/home/claude/s/en_%s.py'%v).read(),g); T=dict(zip(g['LAB'],g['TEXTS'])); b=T['0 0 0 0 0 0 0 1 0 1 nnn']
+v='1405475C0'; g={}; exec(open('/home/claude/s/en_%s.py'%v).read(),g); T=dict(zip(g['LAB'],g['TEXTS'])); b=T['0 0 0 0 0 0 0 1 0 1 nnn']
 R=lambda *p: __import__('functools').reduce(lambda t,x: t.replace(*x) if x[0] in t else print('MISSING',x[0][:60]) or t,p,b)
-dc='    Record_1405BB4A0(const Record_1405BB4A0&) = default;\n'
+dc='    Record_14054C9D0(const Record_14054C9D0&) = default;\n'
 V={'base':b,
-'explicit ctor':R((dc,'    Record_1405BB4A0(const Record_1405BB4A0& t) : tHandle(t.tHandle), tItems(t.tItems) {}\n')),
-'plain handle':R((dc,'    Record_1405BB4A0(const Record_1405BB4A0& t) : tItems(t.tItems) { tHandle.nId = t.tHandle.nId; }\n'),('    Handle(const Handle& t)','    Handle() {}\n    Handle(const Handle& t)')),
-'no handle':R((dc,'    Record_1405BB4A0(const Record_1405BB4A0& t) : tItems(t.tItems) {}\n'),('    Handle(const Handle& t)','    Handle() {}\n    Handle(const Handle& t)')),
+'explicit ctor':R((dc,'    Record_14054C9D0(const Record_14054C9D0& t) : tHandle(t.tHandle), tItems(t.tItems) {}\n')),
+'plain handle':R((dc,'    Record_14054C9D0(const Record_14054C9D0& t) : tItems(t.tItems) { tHandle.nId = t.tHandle.nId; }\n'),('    Handle(const Handle& t)','    Handle() {}\n    Handle(const Handle& t)')),
+'no handle':R((dc,'    Record_14054C9D0(const Record_14054C9D0& t) : tItems(t.tItems) {}\n'),('    Handle(const Handle& t)','    Handle() {}\n    Handle(const Handle& t)')),
 'param ref const&':R(('InPlaceArray(const InPlaceArray& tOther)\n','InPlaceArray(const InPlaceArray& tOther_)\n'),('        nSize = 0; pData','        const InPlaceArray* const& pO = &tOther_; const InPlaceArray& tOther = *pO;\n        nSize = 0; pData')),
 'size first':R(('        const T* pLast = tOther.pData + tOther.nSize;','        const unsigned long long nN = tOther.nSize;\n        const T* pLast = tOther.pData + nN;')),
 'int bits':R(('unsigned long long nSize;   ','long long nSize;   ')),

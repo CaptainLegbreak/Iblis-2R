@@ -192,12 +192,12 @@ def _block(text, start):
 def alloc(text):
     """The default allocator as Blizzard's classes (Source/Include/D2R/Allocator.h) instead of a unit's own stubs:
     IAllocator's numbered slots take their names, and the hand-written vtable store becomes placement new."""
-    if 'D2R/Allocator.h' in text or not re.search(r'=\s*g_0000000141788AB8\s*;', text) \
-            or '0x0000000141F2E780' not in text:
+    if 'D2R/Allocator.h' in text or not re.search(r'=\s*g_000000014169B820\s*;', text) \
+            or '0x0000000141E3F510' not in text:
         return text, []
     text, pre = stl(text)     # a unit's own placement new would collide with <new>
-    m = re.search(r'^.*\b(\w+)\s*\*\s*g_0000000141F2E780\s*;.*$', text, re.M)
-    d = re.search(r'^.*\b(\w+)\s+g_0000000141F2E6B8\s*;.*$', text, re.M)
+    m = re.search(r'^.*\b(\w+)\s*\*\s*g_0000000141E3F510\s*;.*$', text, re.M)
+    d = re.search(r'^.*\b(\w+)\s+g_0000000141E3F448\s*;.*$', text, re.M)
     if not m or not d:
         return text, []
     itype, dtype = m.group(1), d.group(1)
@@ -218,7 +218,7 @@ def alloc(text):
     if sd:
         cut.append((sd.start(), _block(text, sd.start())))
     # the install helper: the inline function whose body stores the vtable
-    st = re.search(r'=\s*g_0000000141788AB8\s*;', text)
+    st = re.search(r'=\s*g_000000014169B820\s*;', text)
     helper = None
     for f in re.finditer(r'^(?:static\s+)?(?:__forceinline|inline)\s+[\w:]+\s*\*\s*(\w+)\s*\(\s*(?:void)?\s*\)\s*\{',
                          text, re.M):
@@ -237,7 +237,7 @@ def alloc(text):
             cut.append((b, e))
     if not helper:
         return text, []
-    for g in ('g_0000000141788AB8', 'g_0000000141F2E6B8', 'g_0000000141F2E780'):
+    for g in ('g_000000014169B820', 'g_0000000141E3F448', 'g_0000000141E3F510'):
         for x in re.finditer(r'^.*\b' + g + r'\b[^\n]*;\s*//\s*0x[0-9A-Fa-f]{16}[^\n]*\n', text, re.M):
             cut.append((x.start(), x.end()))
     out, last = [], 0

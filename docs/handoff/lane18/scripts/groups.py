@@ -1,7 +1,7 @@
 import sys,re,os,json; sys.path.insert(0,'tools'); import common
 from workqueue import *
 F=common.functions(); st=queue_state()
-off=lambda a:0x1407E2E00<=a<0x140820000 or 0x140EB0000<=a<0x1410F0000 or a>=0x141540000
+off=lambda a:0x140771CE0<=a<0x140820000 or 0x140EB0000<=a<0x1410F0000 or a>=0x141540000
 for l in open('/mnt/project-files/d2r/lane14/clusters.txt'):
     m=re.match(r'(\d+) (\d+) (\d+) : (.*)',l)
     if not m or int(m[1])%9!=8 or int(m[1]) in (8,12,24,27,31,45,54): continue

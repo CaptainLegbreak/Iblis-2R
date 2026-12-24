@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014077AC30",
+ "target": "sub_000000014077AC30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Section_14077AC30::Section_14077AC30, Registry_140EF5680::Registry_140EF5680, operator new, Alloc_14077AC30"
+ ],
+ "functions_verified": [
+  "0x000000014077AC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eca5bea16c333bc9796756e630ba5438cb2d50025d848304cebe71ef8856f6e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:59:28",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:52:13",
+   "released": "2026-12-14 05:54:02",
+   "reason": "original saves an unused rbx around the import call; register choice",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_000000014077AC30: ours is 116 bytes, the original is 126",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

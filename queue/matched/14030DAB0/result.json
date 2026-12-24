@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014030DAB0",
+ "target": "sub_000000014030DAB0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014030DAB0",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2834757b2246a45676972504764d1b2f1ffafc2cbe91028b38aba4473f3eaf13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:21:01",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:55:50",
+   "released": "2026-12-14 09:59:50",
+   "reason": "LTCG register knowledge: values kept in r9-r11 across sub_14032BC10",
+   "compiles": 4,
+   "distance": 1031,
+   "last_problem": "sub_000000014030DAB0: ours is 162 bytes, the original is 131",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37"
+}

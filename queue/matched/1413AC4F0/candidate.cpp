@@ -1,18 +1,42 @@
-// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141803260[];   // 0x0000000141803260
+extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short nValue);
+#pragma intrinsic(_byteswap_ushort)
 
-struct Callable
+class Channel_1413AC4F0
 {
-    void** pVtbl;
-    void* pCapture;
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual bool IsClosed();    // 0x58
+
+    unsigned long long Check(const unsigned char* pData, unsigned long long nSize, unsigned long long nResult);
 };
 
-// 0x00000001413AC4F0
-Callable* sub_00000001413AC4F0(const Callable* pThis, Callable* pWhere)
+// Length of the complete record at pData (5-byte header, big-endian body length at +3), or 0 when it is not all there.
+inline unsigned long long RecordLength_1413AC4F0(const unsigned char* pData, unsigned long long nSize)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pCapture = pThis->pCapture;
-    pWhere->pVtbl = g_0000000141803260;
-    return pWhere;
+    if (nSize < 5)
+        return 0;
+    unsigned short nBody = _byteswap_ushort(*(const unsigned short*)(pData + 3));
+    unsigned long long nTotal = nBody + 5ull;
+    return nTotal <= nSize ? nTotal : 0;
+}
+
+// Returns nResult while the channel is open and no complete record is waiting in the buffer, else 0.
+// 0x00000001413AC4F0
+unsigned long long Channel_1413AC4F0::Check(const unsigned char* pData, unsigned long long nSize, unsigned long long nResult)
+{
+    if (IsClosed())
+        return 0;
+    if (RecordLength_1413AC4F0(pData, nSize))
+        return 0;
+    return nResult;
 }

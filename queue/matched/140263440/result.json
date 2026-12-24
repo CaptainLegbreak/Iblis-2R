@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140263440",
+ "target": "sub_0000000140263440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetGrid"
+ ],
+ "functions_verified": [
+  "0x0000000140263440"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ec0c24bc12298a77cc8397ab3d1ef6b0af85991e5c59b801766dc38cdbf4ebbb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 02:10:14",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:48:15",
+   "released": "2026-12-16 22:50:50",
+   "reason": "capture fields restores savedRBX/RDI but normalized256vs252: top/bounds/limit register roles differ; reusable split helper inert",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140263440: ours is 263 bytes, the original is 252",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

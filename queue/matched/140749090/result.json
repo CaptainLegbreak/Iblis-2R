@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140749090",
+ "target": "sub_0000000140749090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Buffer_1405E8800::~Buffer_1405E8800, Entry_1405E8800::~Entry_1405E8800, ??_GEntry_1405E8800@@QEAAPEAXI@Z, $0BAI::U?$Inline_1405E8800::?$Optional_1405E8800::~?$Optional_1405E8800, UEntry_1405E8800::?$Optional_1405E8800::~?$Optional_1405E8800, $0BA::U?$Inline_1405E8800::?$Optional_1405E8800::~?$Optional_1405E8800, Members_1405E8800::~Members_1405E8800, ??_GMembers_1405E8800@@QEAAPEAXI@Z, Record_1407492D0::~Record_1407492D0, Record_1407492D0::operator=, Held::Held, Held::~Held, MakeHeap, SortHeap"
+ ],
+ "functions_verified": [
+  "0x0000000140749090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "095a8bfc23141b5f5f936bfe5719167127cb22f2d53443895ef280d68af8ee40",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 14:23:13",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

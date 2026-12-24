@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141132F80",
+ "target": "sub_0000000141132F80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000141132F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df59879cfb397700c2e6eaee16cf125ae9d20a1b2bf6d355dcb8f305b6394327",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:49:52",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-13 16:21:06",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T12:59:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

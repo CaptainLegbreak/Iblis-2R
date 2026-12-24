@@ -1,0 +1,14 @@
+extern char g_0000000141F78EC0[];   // 0x0000000141F78EC0
+struct Object_140064AF0;
+extern Object_140064AF0 g_0000000141F78EE0;   // 0x0000000141F78EE0
+void Clear(void* pObject);   // 0x0000000140064970
+struct Object_140064AF0;
+void sub_0000000140064AF0(Object_140064AF0* pObject);   // 0x0000000140064AF0
+
+// Destroys two static objects at exit.
+// 0x000000014152B610
+void sub_000000014152B610()
+{
+    Clear(g_0000000141F78EC0);
+    sub_0000000140064AF0(&g_0000000141F78EE0);
+}

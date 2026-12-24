@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141207030",
+ "target": "Message_1412070B0::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0xf9da61b3::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteBoolToArray, google::protobuf::internal::?A0xf9da61b3::Inline_WriteStringToArray, google::protobuf::internal::?A0xf9da61b3::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xf9da61b3::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xf9da61b3::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xf9da61b3::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xf9da61b3::WireFormatLite_WriteDoubleToArray, Message_1412070B0::has_field_20, Message_1412070B0::field_20, Message_1412070B0::has_field_18, Message_1412070B0::field_18, Message_1412070B0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x0000000141207030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3f",
+   "callee": "0x00000001412084E0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f395c879910ebbb513b08fda21a0df6c0470ffaa02cbb15703c94a63826b7d91",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:51:25",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:18:31",
+   "released": "2026-12-13 23:23:57",
+   "reason": "LTCG dropped the sub-message writer's first argument (rcx unset), so the target stays in r8; 118 vs 113 bytes",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "Message_0000000141207030::Serialize: ours is 118 bytes, the original is 113",
+   "best": true
+  },
+  {
+   "chat": "2r-m2s6",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:44:07",
+   "released": "2026-12-16 14:54:05",
+   "reason": "owner: needs dropped [0] for 0x1412084E0 (1 site) and 0x1411FDC10 (6 sites), rcx unset at all 7, AND match.py stripping dropped setups in helpers (the second call is inside in-unit helper 0x1412084E0). Only those two field-number setups differ; 0x1412084E0 is byte-equal as target with the entry. Source in NOTES.md",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "Message_141207030::Serialize: ours is 118 bytes, the original is 113"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:54:04",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

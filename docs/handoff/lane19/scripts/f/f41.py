@@ -18,7 +18,7 @@ ARGS='''struct D2AiFindArgsStrc
 };
 '''
 F('1404A19D0','AITHINK_Fn049_ZakarumPriest: when hurt jumps past its target; heals its own kind, strikes in combat, and casts blizzard or lightning.',['CTAMKN','CTANMK','CTAMNK','CTAKMN'],'''
-    const int nLife = sub_0000000140281450(pUnit);
+    const int nLife = sub_000000014023A4B0(pUnit);
     if (bCombat || AIUTIL_IsGettingHit(pUnit))
     {
         if (pMonStatsTxt->nSkill[2] >= 0 && nLife < 33 && pGame->frame > pAiControl->dwAiParam[0])
@@ -31,7 +31,7 @@ F('1404A19D0','AITHINK_Fn049_ZakarumPriest: when hurt jumps past its target; hea
             const int nShift = bCombat ? 2 : 0;
             nTargetX += (nTargetX - nX) << nShift;
             nTargetY += (nTargetY - nY) << nShift;
-            if (sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[2], nullptr, nTargetX, nTargetY))
+            if (sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[2], nullptr, nTargetX, nTargetY))
             {
                 AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[2], pMonStatsTxt->nSkill[2], nullptr, nTargetX, nTargetY);
                 return;
@@ -48,13 +48,13 @@ F('1404A19D0','AITHINK_Fn049_ZakarumPriest: when hurt jumps past its target; hea
     tArgs.nCount = 0;
     tArgs.nLife = 0x7FFFFFFF;
     tArgs.nMaxDistance = PARAM(5) * PARAM(5);
-    sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404A1820, 1);
+    sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001404A1820, 1);
     if (pMonStatsTxt->nSkill[0] >= 0 && tArgs.pResult && @CHF@ < 25)
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], tArgs.pResult, 0, 0);
         return;
     }
-    if (!sub_0000000140282EB0((Unit*)pUnit, (Unit*)pTarget, 4))
+    if (!sub_000000014023BF10((Unit*)pUnit, (Unit*)pTarget, 4))
     {
         if (CH(3))
         {
@@ -84,12 +84,12 @@ F('1404A19D0','AITHINK_Fn049_ZakarumPriest: when hurt jumps past its target; hea
         IDLE(20);
 ''',extra=ARGS+'''int sub_00000001404A1820(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs);   // 0x00000001404A1820
 struct Unit;
-int sub_0000000140282EB0(Unit*, Unit*, int);   // 0x0000000140282EB0
+int sub_000000014023BF10(Unit*, Unit*, int);   // 0x000000014023BF10
 ''',needs='life hit place attack findcb unitxy game',limit=800)
 STAT='''struct StatList;
 struct StatRecord;
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
-int GetTotal(StatList*, int, StatRecord*);   // 0x0000000140250F10
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
+int GetTotal(StatList*, int, StatRecord*);   // 0x000000014020BB70
 @SI@ int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
 {
     if (!pUnit)
@@ -97,20 +97,20 @@ int GetTotal(StatList*, int, StatRecord*);   // 0x0000000140250F10
     StatList* pStats = (StatList*)pUnit->stats;
     if (!pStats)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, nStat);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStat);
     if (!pRecord)
         return 0;
     return GetTotal(pStats, (nStat << 16) + nLayer, pRecord);
 }
 '''
-QH2='''typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
-int sub_000000014040F770(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x000000014040F770
+QH2='''typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
+int sub_00000001403B7170(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x00000001403B7170
 // iblis: differs the iterator hands every callback a third argument, which this one leaves unused
-int sub_000000014040F7F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x000000014040F7F0
+int sub_00000001403B71F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x00000001403B71F0
 // iblis: differs the iterator hands every callback a third argument, which this one leaves unused
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
     if (!pGame->pQuestControl)
@@ -129,7 +129,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     D2AiControlStrc* pAiControl = pUnit->pMonsterData->pAiControl;
     if (!pAiControl || !pAiControl->pGame)
         return nullptr;
-    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
+    return sub_000000014032BC80(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
 }
 inline D2UnitStrc* SUNIT_GetPlayerFor(D2UnitStrc* pUnit)
 {
@@ -153,14 +153,14 @@ inline void ACT2Q5_OnSummonerActivated(D2GameStrc* pGame, D2UnitStrc* pTarget)
         QUESTS_StateDebug(pQuestData, 1);
     if (pQuestData->nState >= 2)
         return;
-@QO@    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040F770);
-    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040F7F0);
+@QO@    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403B7170);
+    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403B71F0);
     D2UnitStrc* pPlayer = SUNIT_GetPlayerFor(pTarget);
     if (pPlayer && pPlayer->dwClassId == 7)
     {
         pPlayer->nSoundId = 0x41;
         pPlayer->pSoundSync = pPlayer;
-        sub_00000001402AA2B0(pPlayer);
+        sub_0000000140262540(pPlayer);
         pPlayer->dwFlags |= 0x400;
     }
 }
@@ -212,7 +212,7 @@ F('1404A41A0','AITHINK_Fn053_Summoner: starts its quest, backs off from a near t
             return;
         }
         int nSeenDistance;
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nSeenDistance, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nSeenDistance, nullptr);
         if (@CHF@ > PARAM(2))
             bUseCold = !bUseCold;
         if (bUseCold)
@@ -262,10 +262,10 @@ F('1404A3B80','AITHINK_Fn052_FrogDemon: sinks when its target is far, comes up w
             '''+US(0,0,'pTarget',0)+'''
             AITACTICS_Idle(pGame, pUnit, 8);
             pAiControl->dwAiParam[2] = 1;
-            sub_000000014049A5E0(pGame, pUnit);
+            sub_000000014044ECE0(pGame, pUnit);
             return;
         }
-        if (pMonStatsTxt->nSkill[1] >= 0 && sub_000000014049A820(pGame, pUnit))
+        if (pMonStatsTxt->nSkill[1] >= 0 && sub_000000014044EF20(pGame, pUnit))
         {
             '''+US(0,1,'pUnit',0)+'''
             pAiControl->dwAiParam[2] = 2;
@@ -274,26 +274,26 @@ F('1404A3B80','AITHINK_Fn052_FrogDemon: sinks when its target is far, comes up w
         const int nY = CLIENTS_GetUnitY(pUnit);
         const int nX = CLIENTS_GetUnitX(pUnit);
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-        if (!sub_00000001402AB0A0(pRoom, nX, nY, 0xC01))
+        if (!sub_0000000140263330(pRoom, nX, nY, 0xC01))
             pAiControl->dwAiParam[2] = 2;
         IDLE(12);
         return;
     }
     if (pAiControl->dwAiParam[2] == 1)
     {
-        if (pMonStatsTxt->nSkill[1] >= 0 && nDistance < PARAM(7) && sub_000000014049A820(pGame, pUnit))
+        if (pMonStatsTxt->nSkill[1] >= 0 && nDistance < PARAM(7) && sub_000000014044EF20(pGame, pUnit))
         {
             '''+US(0,1,'pUnit',0)+'''
             pAiControl->dwAiParam[2] = 2;
             return;
         }
-        if (pMonStatsTxt->nSkill[1] >= 0 && nDistance < 20 && pAiControl->dwAiParam[1] > 64 && sub_000000014049A820(pGame, pUnit))
+        if (pMonStatsTxt->nSkill[1] >= 0 && nDistance < 20 && pAiControl->dwAiParam[1] > 64 && sub_000000014044EF20(pGame, pUnit))
         {
             '''+US(0,1,'pUnit',0)+'''
             pAiControl->dwAiParam[2] = 2;
             return;
         }
-        sub_000000014049A5E0(pGame, pUnit);
+        sub_000000014044ECE0(pGame, pUnit);
         AITACTICS_Idle(pGame, pUnit, 24);
         ++pAiControl->dwAiParam[1];
         pAiControl->dwAiParam[2] = 1;
@@ -313,7 +313,7 @@ F('1404A3B80','AITHINK_Fn052_FrogDemon: sinks when its target is far, comes up w
         else if (CH(2))
             AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 3, 0);
         else
-            sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(6));
+            sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(6));
         return;
     }
     if (nDistance < PARAM(5))
@@ -323,7 +323,7 @@ F('1404A3B80','AITHINK_Fn052_FrogDemon: sinks when its target is far, comes up w
         else if (CH(3))
             AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0);
         else
-            sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(6));
+            sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(6));
         return;
     }
     if (CH(3))
@@ -332,24 +332,24 @@ F('1404A3B80','AITHINK_Fn052_FrogDemon: sinks when its target is far, comes up w
         return;
     }
     AITACTICS_WalkToTargetUnitWithSteps(pGame, pUnit, pTarget, 4);
-''',extra=FREE+'''void sub_000000014049A5E0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014049A5E0
-int sub_000000014049A820(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014049A820
-unsigned short sub_00000001402AB0A0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);   // 0x00000001402AB0A0
+''',extra=FREE+'''void sub_000000014044ECE0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014044ECE0
+int sub_000000014044EF20(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014044EF20
+unsigned short sub_0000000140263330(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);   // 0x0000000140263330
 ''',axes=dict(IF=['__forceinline']),needs='event game room attack wait2 walkfn unitxy useskill',limit=800)
 SKR='''struct Record_1401B7560
 {
     char unk0x00[0xA2];
     short nAuraState;                 // 0xA2
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-unsigned int sub_000000014029D380(D2UnitStrc* pUnit, int nState);   // 0x000000014029D380
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+unsigned int sub_0000000140255660(D2UnitStrc* pUnit, int nState);   // 0x0000000140255660
 int sub_00000001404A8760(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs);   // 0x00000001404A8760
-int sub_0000000140413030(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413030
+int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAC50
 @SI@ int AITHINK_GetSquaredDistance(D2UnitStrc* pUnit, D2UnitStrc* pOther)
 {
     const int nY = CLIENTS_GetUnitY(pOther);
     const int nX = CLIENTS_GetUnitX(pOther);
-    return sub_0000000140413030(pUnit, nX, nY);
+    return sub_00000001403BAC50(pUnit, nX, nY);
 }
 inline int MONSTERS_GetComponent(D2UnitStrc* pUnit)
 {
@@ -362,21 +362,21 @@ if W and W[0]=='1404A8910':
     Q['unit']=Q['unit'].replace('    char unk0x00[0x1A];\n','    char unk0x00[0x12];\n    unsigned char nComponent10;             // 0x12\n    char unk0x13[0x1A - 0x13];\n')
 F('1404A8910','AITHINK_Fn074_OblivionKnight: curses a near target or hides behind its knights; from afar curses and casts its bolts and spirits.',['DTANMK','DTAMNK','DTANKM'],'''
     D2AiFindArgsStrc tArgs;
-@AO@    sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404A8760, 1);
+@AO@    sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001404A8760, 1);
     D2UnitStrc* pKnight = tArgs.pResult;
     if (nDistance < PARAM(0))
     {
         if (pMonStatsTxt->nSkill[3] > 0)
         {
-            Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, pMonStatsTxt->nSkill[3]);
-            if (pRecord && pRecord->nAuraState > 0 && !sub_000000014029D380(pTarget, pRecord->nAuraState))
+            Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, pMonStatsTxt->nSkill[3]);
+            if (pRecord && pRecord->nAuraState > 0 && !sub_0000000140255660(pTarget, pRecord->nAuraState))
             {
                 '''+US(0,3,'pTarget',0)+'''
                 pAiControl->dwAiParam[0] = pGame->frame + PARAM(2);
                 return;
             }
         }
-        if (pKnight && AITHINK_GetSquaredDistance(pKnight, pTarget) > nDistance * nDistance && sub_000000014042C800(pGame, pUnit, pKnight, 2, 0, 0, 1, 4))
+        if (pKnight && AITHINK_GetSquaredDistance(pKnight, pTarget) > nDistance * nDistance && sub_00000001403D4A30(pGame, pUnit, pKnight, 2, 0, 0, 1, 4))
             return;
         AITACTICS_SetAiParam(pUnit, 2, 50, 0);
         if (AITACTICS_WalkAwayFromTarget(pGame, pUnit, pTarget, 10, 1))
@@ -388,7 +388,7 @@ F('1404A8910','AITHINK_Fn074_OblivionKnight: curses a near target or hides behin
         }
     }
     int nSeenDistance;
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nSeenDistance, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nSeenDistance, nullptr);
     if (pSeen && nSeenDistance < PARAM(1))
     {
         if (pMonStatsTxt->nSkill[5] > 0 && pGame->frame > pAiControl->dwAiParam[0] && CH(3))
@@ -413,7 +413,7 @@ F('1404A8910','AITHINK_Fn074_OblivionKnight: curses a near target or hides behin
     }
     if (nDistance > PARAM(7) && CH(6))
     {
-        sub_000000014042D400(pGame, pUnit, pTarget, 6, 0);
+        sub_00000001403D5630(pGame, pUnit, pTarget, 6, 0);
         return;
     }
     if (@CHF@ < 70)

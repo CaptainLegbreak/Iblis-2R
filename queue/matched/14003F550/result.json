@@ -7,13 +7,18 @@
   "0x000000014003F550"
  ],
  "restored": [],
- "source_sha256": "d4eaa6900b211e5e1d0963ea3a3706ef0745704caf5a4adfa5ecc0a0fcfc1457",
+ "ltcg": [],
+ "imports": {
+  "InitializeCriticalSectionAndSpinCount": "0x000000014154E7A0"
+ },
+ "source_sha256": "5789e7aa1d2af561241b170a218ee538957836b3f1f92997d0556bc9572c88f6",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:36:44",
+ "time": "2026-12-12 21:58:19",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-y25v",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:19:37"
+ "verified": "2026-12-12 23:11:42"
 }

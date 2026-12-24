@@ -1,29 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x00000001406C8C80",
- "target": "sub_00000001406C8C80",
+ "target": "Object_1406C85B0::ByteSize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): FindWidget, FindTyped_1406C8C80, FindTyped_1406C8C80, FindTyped_1406C8C80"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x1b058a6e::ReadVarint32FromArray, Object_1406C85B0::has_field1, Object_1406C85B0::has_field2, Object_1406C85B0::has_field3, Object_1406C85B0::field3, Object_1406C85B0::has_field4, Object_1406C85B0::field4, Object_1406C85B0::unknown_fields, Object_1406C85B0::field1, Object_1406C85B0::field2"
  ],
  "functions_verified": [
-  "0x00000001406C8C80"
+  "0x00000001406C8C80",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "c826d2322b00a4cb662e61a106aebdfd5e3babe9174dfe25bfcee40c5cfdc2df",
+ "source_sha256": "6b8cda0c4cef191f23da49dab3b0d1401d93bb073643c22818b070f5125a87a2",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 13:32:28",
+ "time": "2026-12-20 14:09:01",
  "contributor": "claude",
- "chat": "2r-5fe7",
+ "chat": "2r-9zy1",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 13:34:02"
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

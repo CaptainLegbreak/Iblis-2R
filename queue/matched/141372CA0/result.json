@@ -1,35 +1,39 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141372CA0",
- "target": "thunk:vcall:C_141372CA0",
- "problems": [],
+ "target": "Client_141326950::sub_0000000141372CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmptyPayload_141326950::EmptyPayload_141326950, String_1400357E0::String_1400357E0, Shared_141326950::Shared_141326950, Request_141326950::Request_141326950"
+ ],
  "functions_verified": [
   "0x0000000141372CA0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "1ebb061efac4f9fcfca86799f31958161ace510c74bf6882859ff0f799647fc1",
+ "source_sha256": "92826207ee27fe250e93ad331cb91cb16ad509139ff01bc93bb9f89a5caea86e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 04:14:23",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb25",
+ "opt": null,
+ "time": "2026-12-21 15:22:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-cl1",
-   "contributor": "claude",
-   "claimed": "2026-12-11 19:43:40",
-   "released": "2026-12-11 19:44:50",
-   "reason": "compiler-generated vcall thunk (??_9); markers cannot name it; see NOTES.md",
-   "compiles": 1,
-   "distance": 4,
-   "last_problem": "sub_0000000141372CA0: 4 byte(s) differ, first at +0x3: ours 48 ff 60 78 / original ff 60 78 cc",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 02:31:21"
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:20:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

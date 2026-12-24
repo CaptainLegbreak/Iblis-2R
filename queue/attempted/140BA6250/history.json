@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:53:36Z",
+  "released": "2026-12-21 06:00:21Z",
+  "reason": "twin of 140B8AD10 (optional<string 0x3C> = view through 140488540 move ctor and C205C0 swap); same stack-slot order problem: original string at rsp+0x20 and optional at +0x80, named locals put them the other way round",
+  "compiles": 1,
+  "distance": 1307,
+  "last_problem": "sub_0000000140BA6250: ours is 3 bytes, the original is 310",
+  "best": true
+ }
+]

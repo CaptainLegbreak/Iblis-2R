@@ -1,0 +1,34 @@
+[
+ {
+  "chat": "2r-cl16",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:38Z",
+  "released": "2026-12-22 08:01:04Z",
+  "reason": "whole logic written, 970 vs 980 bytes; register and stack-slot choice differs throughout (original spills the id pointer and keeps the sampler index in esi); see NOTES.md",
+  "compiles": 9,
+  "distance": 1010,
+  "last_problem": "sub_0000000140F61DA0: ours is 953 bytes, the original is 980",
+  "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:24:02Z",
+  "released": "2026-12-22 09:42:31Z",
+  "reason": "logic complete, register choice and spills differ (id iterator/count vs nIndex/last id)",
+  "compiles": 28,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F61DA0: ours is 957 bytes, the original is 980",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:47:18Z",
+  "released": "2026-12-22 11:06:00Z",
+  "reason": "register choice and spills as in the notes. New here: barriers (no single place or pair helps by distance); contrib/asmclimb.py lowers the instruction difference from 203 to 161 with barriers in the output slice code and named count and shape locals, but the length moves away (1033), so the best source is unchanged.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F61DA0: ours is 978 bytes, the original is 980"
+ }
+]

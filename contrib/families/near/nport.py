@@ -31,7 +31,7 @@ def port(v,t):
         for k in range(16):
             try: x,y=q(a+8*k)-R,q(b+8*k)-R
             except Exception: break
-            if not(0x140001000<=x<0x1415dc000 and 0x140001000<=y<0x1415dc000): break
+            if not(0x140001000<=x<0x14154e000 and 0x140001000<=y<0x14154e000): break
             if x!=y: mv.setdefault(x,y)
     mv[t]=v; ren={}
     for a,b in mv.items():

@@ -1,38 +1,38 @@
-struct Target_1410F8740;
+struct Target_1410743A0;
 
-struct Channel_1410F8740
+struct Channel_1410743A0
 {
-    virtual Target_1410F8740* GetTarget();
+    virtual Target_1410743A0* GetTarget();
 };
 
-struct Reply_14123A930;
-struct Service_14123A930
+struct Reply_1411B60C0;
+struct Service_1411B60C0
 {
     virtual void Slot0(); virtual void Slot1();
-    virtual Channel_1410F8740* GetChannel(int nChannel);              // slot 2
+    virtual Channel_1410743A0* GetChannel(int nChannel);              // slot 2
     virtual void Slot3(); virtual void Slot4();
-    virtual void Request(int nFirst, int nSecond, int nKind, void* pData, Reply_14123A930* pReply);   // slot 5
+    virtual void Request(int nFirst, int nSecond, int nKind, void* pData, Reply_1411B60C0* pReply);   // slot 5
 };
 struct EventSinkHolder
 {
-    Service_14123A930* pSink;
+    Service_1411B60C0* pSink;
 };
-extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
+extern EventSinkHolder g_0000000141DCD1E8;   // 0x0000000141DCD1E8
 
-struct Key_1410F8740
+struct Key_1410743A0
 {
     unsigned long long nValue;
 };
-void sub_000000014114DC20(Target_1410F8740* pTarget, const Key_1410F8740* pKey);   // 0x000000014114DC20
+void sub_00000001410C95E0(Target_1410743A0* pTarget, const Key_1410743A0* pKey);   // 0x00000001410C95E0
 
-inline void Remove_14111F640(int nChannel, unsigned long long nId)
+inline void Remove_14109AF10(int nChannel, unsigned long long nId)
 {
-    if (Channel_1410F8740* pChannel = g_0000000141EBC5B8.pSink->GetChannel(nChannel))
+    if (Channel_1410743A0* pChannel = g_0000000141DCD1E8.pSink->GetChannel(nChannel))
     {
-        if (Target_1410F8740* pTarget = pChannel->GetTarget())
+        if (Target_1410743A0* pTarget = pChannel->GetTarget())
         {
-            Key_1410F8740 tKey = { nId };
-            sub_000000014114DC20(pTarget, &tKey);
+            Key_1410743A0 tKey = { nId };
+            sub_00000001410C95E0(pTarget, &tKey);
         }
     }
 }
@@ -45,7 +45,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct CRITICAL_SECTION
 {
@@ -63,10 +63,10 @@ union Tagged14005F1C0
     unsigned char bHeap : 1;
     unsigned long long nValue;
 };
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 // blz::function: bit 0 set means the slot holds a heap pointer (1 alone is empty); clear means the object lives in the slot.
-struct Function_14111F640
+struct Function_14109AF10
 {
     unsigned long long nValue;              // 0x00
     unsigned long long aInline[4];          // 0x08
@@ -78,21 +78,21 @@ struct Function_14111F640
         if (pObject)
         {
             pObject->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
         }
     }
-    __forceinline ~Function_14111F640() { Reset(); }
+    __forceinline ~Function_14109AF10() { Reset(); }
 };
 
-struct CallbackNode_14111F640
+struct CallbackNode_14109AF10
 {
-    CallbackNode_14111F640* pNext;          // 0x00
+    CallbackNode_14109AF10* pNext;          // 0x00
     unsigned long long nKey;                // 0x08
-    Function_14111F640 tCallback;           // 0x10
+    Function_14109AF10 tCallback;           // 0x10
 };
 
 template <class Node>
-struct Map_14111F640
+struct Map_14109AF10
 {
     unsigned long long nBucketCount;        // 0x00
     Node** ppBuckets;                       // 0x08
@@ -109,7 +109,7 @@ struct Map_14111F640
                 {
                     Node* pNext = pNode->pNext;
                     pNode->~Node();
-                    sub_0000000140BB4BD0()->Free(pNode);
+                    sub_0000000140B3AC60()->Free(pNode);
                     pNode = pNext;
                 }
                 ppBuckets[i] = nullptr;
@@ -119,29 +119,29 @@ struct Map_14111F640
     }
 };
 
-struct Guard_14111F640
+struct Guard_14109AF10
 {
     CRITICAL_SECTION& tSection;
 
-    __forceinline Guard_14111F640(CRITICAL_SECTION& t) : tSection(t) { EnterCriticalSection(&tSection); }
-    __forceinline ~Guard_14111F640() { LeaveCriticalSection(&tSection); }
+    __forceinline Guard_14109AF10(CRITICAL_SECTION& t) : tSection(t) { EnterCriticalSection(&tSection); }
+    __forceinline ~Guard_14109AF10() { LeaveCriticalSection(&tSection); }
 };
 
-struct Owner_14111F640
+struct Owner_14109AF10
 {
     char aUnknown00[0x30];
-    Map_14111F640<CallbackNode_14111F640> tCallbacks;   // 0x30
+    Map_14109AF10<CallbackNode_14109AF10> tCallbacks;   // 0x30
     char aUnknown48[0x50 - 0x48];
     CRITICAL_SECTION tLock;                 // 0x50
 
-    void sub_000000014111F640(int nChannel);
+    void sub_000000014109AF10(int nChannel);
 };
 
 // Takes back the notification callback from the channel with this id and drops every callback kept here.
-// 0x000000014111F640
-void Owner_14111F640::sub_000000014111F640(int nChannel)
+// 0x000000014109AF10
+void Owner_14109AF10::sub_000000014109AF10(int nChannel)
 {
-    Remove_14111F640(nChannel, 0x2362BECDC0000001ull);
-    Guard_14111F640 tGuard(tLock);
+    Remove_14109AF10(nChannel, 0x2362BECDC0000001ull);
+    Guard_14109AF10 tGuard(tLock);
     tCallbacks.Clear();
 }

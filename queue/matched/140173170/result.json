@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140173170",
+ "target": "sub_0000000140173170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_000000014009C390::push_back, InlineArray_140173170::InlineArray_140173170, InlineArray_140173170::~InlineArray_140173170, Sort, Registry_140173170::ViewFirst, Registry_140173170::ViewSecond, entt::W4entity::?$basic_view::candidate, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$vector::size, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_view::candidate, entt::W4entity::?$basic_view::?$basic_view, GetRecord_14009B960, back_inserter, UArray_000000014009C390::?$back_insert_iterator::?$back_insert_iterator, UArray_000000014009C390::?$back_insert_iterator::operator=, UArray_000000014009C390::?$back_insert_iterator::operator*, UArray_000000014009C390::?$back_insert_iterator::operator++, UniqueCopy, ?0PEAU?$sigh_storage_mixin, ?0PEAU?$sigh_storage_mixin, get, get, min, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::?$initializer_list, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::begin, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::end, get, get, min, forward, forward, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, _Pass_fn, _Min_element_unchecked, _Pass_fn, _Min_element_unchecked, addressof, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0U_Exact_args_t, ?RV?$basic_sparse_set, ?RV?$basic_sparse_set, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0PEAU?$sigh_storage_mixin"
+ ],
+ "functions_verified": [
+  "0x000000014009B960",
+  "0x0000000140173170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "07e46965359c9f4ac01693c2424a23547f3a3fea1786c923e62cc536df20e36f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:18:59",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

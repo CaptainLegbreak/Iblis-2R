@@ -1,41 +1,87 @@
-// bgs::protocol::session::v1::SessionState::mutable_igr_id, as protoc wrote it in session_types.pb.h
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_KEPT_EMPTY_STRING
-#define IBLIS_KEPT_SessionState_igr_id
-#include "bgs/low/pb/client/session_types.pb.h"
-#include "bgs/low/pb/client/account_types.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+#include <atomic>
+#include <intrin.h>
 
-IBLIS_SHCTOR void bgs::protocol::account::v1::IgrId::SharedCtor() {
-  ::google::protobuf::internal::GetEmptyString();
-  _cached_size_ = 0;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-  clear_has_type();
-}
+// The game's shared_ptr control block.
+struct RefCount_14129F880
+{
+    virtual ~RefCount_14129F880();
+    virtual void Vf1();
+    virtual void Destroy();                 // slot 2: destroys the object
+    virtual void Delete();                  // slot 3: deletes this block
+    std::atomic<int> nUses;                 // 0x08
+    std::atomic<int> nWeaks;                // 0x0C
 
-IBLIS_CTOR bgs::protocol::account::v1::IgrId::IgrId()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.IgrId)
-}
+    __forceinline int GetUses() const { return nUses.load(std::memory_order_seq_cst); }
+    __forceinline bool AddRefLock()
+    {
+        _ReadWriteBarrier();
+        int nCount = nUses.load(std::memory_order_relaxed);
+        while (nCount != 0)
+            if (nUses.compare_exchange_strong(nCount, nCount + 1))
+                return true;
+        return false;
+    }
+    __forceinline void ReleaseWeak()
+    {
+        if (nWeaks.fetch_sub(1) - 1 == 0)
+            Delete();
+    }
+    __forceinline void Release()
+    {
+        if (nUses.fetch_sub(1) == 1)
+        {
+            Destroy();
+            ReleaseWeak();
+        }
+    }
+};
 
-IBLIS_SHDTOR void bgs::protocol::account::v1::IgrId::SharedDtor() {
-  if (has_type()) {
-    clear_type();
-  }
-  if (this != default_instance_) {
-  }
-}
+struct WeakPtr_14129F880
+{
+    void* pObject;                          // 0x00
+    RefCount_14129F880* pCount;             // 0x08
+};
+struct SharedPtr_14129F880
+{
+    void* pObject;                          // 0x00
+    RefCount_14129F880* pCount;             // 0x08
 
-IBLIS_DTOR bgs::protocol::account::v1::IgrId::~IgrId() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.IgrId)
-  SharedDtor();
-}
+    __forceinline SharedPtr_14129F880(void* pTheObject, RefCount_14129F880* pTheCount) : pObject(pTheObject), pCount(pTheCount)
+    {
+        if (pCount && !pCount->AddRefLock())
+            pObject = nullptr;
+    }
+    __forceinline ~SharedPtr_14129F880()
+    {
+        if (pCount)
+            pCount->Release();
+    }
+};
+void sub_00000001412977F0(void* pObject, void* p2, void* p3, SharedPtr_14129F880* pShared);   // 0x00000001412977F0
 
+struct Functor_14129F880
+{
+    void* unk0x00;                          // 0x00
+    void* pObject;                          // 0x08
+
+    void Call(void** pp2, void** pp3, WeakPtr_14129F880&& p);
+};
+
+// Calls the bound function with the two arguments and the shared pointer it takes over.
 // 0x000000014129F880
-::bgs::protocol::account::v1::IgrId* bgs::protocol::session::v1::SessionState::mutable_igr_id() {
-  set_has_igr_id();
-  if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::account::v1::IgrId;
-  // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.igr_id)
-  return igr_id_;
+void Functor_14129F880::Call(void** pp2, void** pp3, WeakPtr_14129F880&& p)
+{
+    void* pTaken = p.pObject;
+    RefCount_14129F880* pCount = p.pCount;
+    p.pObject = nullptr;
+    p.pCount = nullptr;
+    void* p3 = *pp3;
+    void* p2 = *pp2;
+    void* pTarget = pObject;
+    WeakPtr_14129F880 tShared = { pTaken, pCount };
+    if (pCount && !pCount->AddRefLock())
+        tShared.pObject = nullptr;
+    sub_00000001412977F0(pTarget, p2, p3, (SharedPtr_14129F880*)&tShared);
+    if (pCount)
+        pCount->Release();
 }

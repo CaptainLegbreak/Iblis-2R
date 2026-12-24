@@ -1,0 +1,32 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 04:59:05Z",
+  "reason": "SSE shuffle chain (movss/shufps 0xe1/0xc6/0x27/0x39 building two float4s from half sums and half differences of 2D points, 4 per loop) after an 8x loop of 1402DCFB0 inits, with GS frame and xmm6 spill; this is the SSE-intrinsics family that has not reproduced for me. Open callee 1410496A0 too."
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 05:16:58Z",
+  "reason": "SSE matrix/quaternion build (8 ctor calls, shufps lane packing) with /GS and xmm6 save; callee 1410496A0 open"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:56:14Z",
+  "reason": "Not tried in this pass."
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:06:08Z",
+  "reason": "not started this session (SIMD, entt views, any-cast)"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 06:31:20Z",
+  "reason": "SSE quad-corner build (shufps chains) and a loop over 4 corner sets; set aside for a longer session"
+ }
+]

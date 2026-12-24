@@ -72,27 +72,27 @@ class BlockedPlayerAddedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BlockedPlayerAddedNotification* New() const;   // 0x00000001412B00F0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412B03E0
+  BlockedPlayerAddedNotification* New() const;   // 0x000000014122B5A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014122B890
   void CopyFrom(const BlockedPlayerAddedNotification& from);
   void MergeFrom(const BlockedPlayerAddedNotification& from);
-  void Clear();   // 0x00000001411B2570
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014112DEB0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412B0350
+  int ByteSize() const;   // 0x000000014122B800
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412B0170
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014122B620
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411B2730
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412B02B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014112E070
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014122B760
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412B0520
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014122B9D0
 
   // nested types ----------------------------------------------------
 
@@ -133,7 +133,7 @@ class BlockedPlayerAddedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockedPlayerAddedNotification* default_instance_;   // 0x0000000141E104D8
+  static BlockedPlayerAddedNotification* default_instance_;   // 0x0000000141D212B0
 };
 // -------------------------------------------------------------------
 
@@ -164,27 +164,27 @@ class BlockedPlayerRemovedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BlockedPlayerRemovedNotification* New() const;   // 0x00000001412B05D0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412B0790
+  BlockedPlayerRemovedNotification* New() const;   // 0x000000014122BA80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014122BC40
   void CopyFrom(const BlockedPlayerRemovedNotification& from);
   void MergeFrom(const BlockedPlayerRemovedNotification& from);
-  void Clear();   // 0x0000000141245FC0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001411C1620
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141246290
+  int ByteSize() const;   // 0x00000001411C18F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412B0650
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014122BB00
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411B2730
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412461B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014112E070
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411C1810
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412B08D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014122BD80
 
   // nested types ----------------------------------------------------
 
@@ -225,7 +225,7 @@ class BlockedPlayerRemovedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_5flist_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static BlockedPlayerRemovedNotification* default_instance_;   // 0x0000000141E104E0
+  static BlockedPlayerRemovedNotification* default_instance_;   // 0x0000000141D212B8
 };
 // ===================================================================
 

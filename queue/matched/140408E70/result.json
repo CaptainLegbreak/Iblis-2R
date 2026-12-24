@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140408E70",
+ "target": "sub_0000000140408E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x0000000140408E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "beec2bc92119e802421dcc949881181b634a27c2eaf80d2417b45e5b8232d027",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 14:22:51",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

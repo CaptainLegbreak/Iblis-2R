@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BBF10",
+ "target": "Vector_1413BBF10::push_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1413BBF10::EmplaceReallocate, Vector_1413BBF10::ChangeArray, Allocate_1413BBF10"
+ ],
+ "functions_verified": [
+  "0x00000001413BBF10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a982c7a941f7839dde6c62d9408e8a20ae9a748d29f8151400aa770755a3e05c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:57:09",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:57:52"
+}

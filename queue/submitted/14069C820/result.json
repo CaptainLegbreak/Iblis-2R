@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014069C820",
+ "target": "sub_000000014069C820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, String_14025D300::String_14025D300, Item_14069E080::Item_14069E080, Vector_14069E080::Add, Emplace, ReadFloat, IsUint, ReadUint, ReadByte, ReadFlag"
+ ],
+ "functions_verified": [
+  "0x00000001400C4D20",
+  "0x000000014069C820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c43463b555d209d25b26be86157f9a5239ba5b0be63787f8f127a17a8ed1d7c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:04:12",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}

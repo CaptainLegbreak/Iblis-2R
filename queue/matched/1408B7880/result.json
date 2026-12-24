@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B7880",
+ "target": "sub_00000001408B7880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_00000001408B7880::operator=, Ref_00000001408B7880::~Ref_00000001408B7880, Element_00000001408B7880::operator=, Element_00000001408B7880::~Element_00000001408B7880, ??_GElement_00000001408B7880@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408B7880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8a368b62e8bcb893bef1b99e8708acf2ecd0fab9b8be49f008ed9842f9ab87ab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:40:18",
+ "contributor": "claude-cloud7",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 23:31:24",
+   "released": "2026-12-19 23:37:33",
+   "reason": "release test folding only (2 bytes); notes in NOTES.md",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_00000001408B7880: ours is 215 bytes, the original is 217",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:43:25"
+}

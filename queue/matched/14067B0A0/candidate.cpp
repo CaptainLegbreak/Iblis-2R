@@ -1,102 +1,81 @@
-// blz chained_hash_table::rehash for a map keyed by a signed int (node: next, int key, int value), hashed with
-// the inlined murmur3 fmix64 of the sign-extended key. Same template instance as the verified 0x14049B8A0.
-
-using Size = unsigned long long;
-
-struct DamageAllocator;
-
-struct DamageAllocatorVTable
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    void (*pfUnk00)();
-    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
-    void (*pfUnk10)();
-    void (*pfUnk18)();
-    void (*pfFree)(DamageAllocator* pAllocator, void* pMemory);
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-struct DamageAllocator
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    const DamageAllocatorVTable* pVTable;
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct BlzIntHashNode
+enum AnyOperation_1404D9D30
 {
-    BlzIntHashNode* pNext;                          // +0x00
-    int nKey;                                        // +0x08
-    int nValue;                                        // +0x0C
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
 };
 
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
 
-struct BlzIntHashTable
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
 {
-    unsigned long long nBucketCount;                   // +0x00
-    BlzIntHashNode** ppBuckets;                     // +0x08
-    unsigned long long nSize;                          // +0x10
-    float fMaxLoadFactor;                              // +0x18
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
 
-    static constexpr Size max_bucket_count() { return 0x8000000000000000ull; }
-};
-
-static __forceinline unsigned long long HashKey(long long nKey)
-{
-    unsigned long long h = nKey;
-    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
-    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
-    return h ^ (h >> 33);
-}
-
-extern char g_0000000141A888A0[];   // 0x0000000141A888A0
-
-// Rehashes the global int map at 0x141A888A0; the map argument is unused.
-// 0x000000014067B0A0
-void sub_000000014067B0A0(BlzIntHashTable* pUnused, unsigned long long nRequested)
-{
-    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>(g_0000000141A888A0);
-    // BC_ASSERT(requested <= max_bucket_count()): compiled out of the retail build
-
-    const float fSize = (float)pMap->nSize;
-    unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
-    if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
-        ++nMinimum;
-    if (nMinimum < nRequested)
-        nMinimum = nRequested;
-
-    unsigned long long nBuckets = 8;
-    while (nBuckets < nMinimum)
-        nBuckets += nBuckets;
-
-    if (nBuckets == pMap->nBucketCount && pMap->ppBuckets)
-        return;
-
-    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
-    BlzIntHashNode** ppNewBuckets = static_cast<BlzIntHashNode**>(pfAlloc(pAllocator, nBuckets * sizeof(BlzIntHashNode*), 16));
-    for (unsigned long long i = 0; i < nBuckets; ++i)
-        ppNewBuckets[i] = nullptr;
-
-    if (pMap->ppBuckets)
+    __forceinline ~MetaAny_1404D9D30()
     {
-        for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
-        {
-            BlzIntHashNode* pNode = pMap->ppBuckets[i];
-            while (pNode)
-            {
-                const unsigned long long nHash = HashKey(pNode->nKey);
-                BlzIntHashNode** ppBucket = &ppNewBuckets[nHash & (nBuckets - 1)];
-                BlzIntHashNode* pNext = pNode->pNext;
-                pNode->pNext = *ppBucket;
-                *ppBucket = pNode;
-                pNode = pNext;
-            }
-        }
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
     }
+};
 
-    BlzIntHashNode** ppOldBuckets = pMap->ppBuckets;
-    DamageAllocator* pFreeAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    pFreeAllocator->pVTable->pfFree(pFreeAllocator, ppOldBuckets);
-    pMap->ppBuckets = ppNewBuckets;
-    pMap->nBucketCount = nBuckets;
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_14067B0A0
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_140686EB0;
+const void* sub_0000000140686EB0(const Any_140686EB0* pAny);   // 0x0000000140686EB0
+bool sub_00000001404D9D30(MetaAny_1404D9D30* pAny);   // 0x00000001404D9D30
+struct Any_1404DA490;
+const void* sub_00000001404DA490(const Any_1404DA490* pAny);   // 0x00000001404DA490
+
+// The class as this setter sees it: the member at 0x8.
+struct Class_14067B0A0
+{
+    char aUnknown00[0x8];
+    int tMember;
+};
+
+// 0x000000014067B0A0
+bool sub_000000014067B0A0(MetaHandle_14067B0A0 tInstance, MetaAny_1404D9D30 tValue)
+{
+    Class_14067B0A0* pClass = (Class_14067B0A0*)sub_0000000140686EB0(reinterpret_cast<const Any_140686EB0*>(&tInstance.tAny));
+    if (pClass && sub_00000001404D9D30(&tValue))
+    {
+        pClass->tMember = *static_cast<const int*>(sub_00000001404DA490(reinterpret_cast<const Any_1404DA490*>(&tValue)));
+        return true;
+    }
+    return false;
 }

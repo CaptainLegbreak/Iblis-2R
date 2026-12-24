@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014060A0D0",
+ "target": "Panel_14060A0D0::OnMessage",
+ "bytes": 232,
+ "instructions": 52,
+ "states": 12,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

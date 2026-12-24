@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014078DD70",
+ "target": "sub_000000014078DD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_14078DD70::Ref_14078DD70, Ref_14078DD70::Ref_14078DD70, Ref_14078DD70::~Ref_14078DD70, Add_14078DD70"
+ ],
+ "functions_verified": [
+  "0x000000014078DD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "36d09e8decbedc9df39ba9f2f89e76256e6654efe49a735310574c792a08e595",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:16:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

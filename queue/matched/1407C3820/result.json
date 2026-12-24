@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C3820",
+ "target": "Manager_1407C3820::Open",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, Resource_1407C3820::State, ResourceRef_1407C3820::ResourceRef_1407C3820, ResourceRef_1407C3820::ResourceRef_1407C3820, ResourceRef_1407C3820::ResourceRef_1407C3820, ResourceRef_1407C3820::~ResourceRef_1407C3820, Lookup_1407C3820::~Lookup_1407C3820, Lambda_1407C3820::Lambda_1407C3820, Lambda_1407C3820::Lambda_1407C3820, Lambda_1407C3820::Lambda_1407C3820, Lambda_1407C3820::~Lambda_1407C3820, move, Holder_1407C3820::Holder_1407C3820, move, Storage_1407C3820::Storage_1407C3820, Storage_1407C3820::Set, Job_1407C3820::Job_1407C3820, Job_1407C3820::Set, JobPointer_1407C3820::JobPointer_1407C3820, JobPointer_1407C3820::~JobPointer_1407C3820, Submit"
+ ],
+ "functions_verified": [
+  "0x00000001407C3820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1756e44d19fe0acd96162493eba01dfaaca5ff90fff2e0c5ef1f0130b258770e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:14:37",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:47:26Z",
+   "released": "2026-12-22 09:55:41Z",
+   "reason": "Near miss (398 vs 396). Getter 0x1407C6D90 returns {Ref, bool waiting}; if the object's state at +0xC8 isn't 4 and not waiting, posts a job (0x48 bytes, vtbl 0x14162BDD0, holder vtbl 0x14166BA78 holding a Ref) at priority 0 via 0x140750900, then returns a copy. Ours keeps the object pointer in rbx and the return pointer in rsi; orig reloads the pointer from the return slot [rsp+0x20], keeps 1 in esi and the return pointer in rdi. Same template as 1407D4400, 1405D5670, 140877230, 14090C180 (only getter and holder vtable differ), so a fix here ports to all four. Idioms from matched 1405057E0/14053E500. Candidate in work/1407C3820.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "Owner_1407C3820::sub_00000001407C3820: ours is 398 bytes, the original is 396",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Value::operator=: ours is 270 bytes, the original is 252 bodies not compared (no marker and not used by the target): Array_1402201C0::operator=, Array_14027EEE0",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Value::operator=: ours is 270 bytes, the original is 252 bodies not compared (no marker and not used by the target): Array_1402201C0::operator=, Array_14027EEE0"
+ }
+]

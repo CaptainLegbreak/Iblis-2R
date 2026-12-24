@@ -72,27 +72,27 @@ class CharacterConverted : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CharacterConverted* New() const;   // 0x0000000140742D90
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140743420
+  CharacterConverted* New() const;   // 0x00000001406D3090
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D3720
   void CopyFrom(const CharacterConverted& from);
   void MergeFrom(const CharacterConverted& from);
-  void Clear();   // 0x0000000140742E00
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D3100
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407432B0
+  int ByteSize() const;   // 0x00000001406D35B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140742EB0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D31B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140743010
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407431E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D3310
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D34E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140743740
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D3A40
 
   // nested types ----------------------------------------------------
 
@@ -103,7 +103,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -112,7 +112,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001404E56B0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140498F70
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -121,7 +121,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001404E5770
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140499030
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -146,7 +146,7 @@ class CharacterConverted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fconverted_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterConverted* default_instance_;   // 0x0000000141DDCE28
+  static CharacterConverted* default_instance_;   // 0x0000000141CEDC18
 };
 // ===================================================================
 
@@ -173,7 +173,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& CharacterConverted
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* CharacterConverted::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -216,7 +216,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& CharacterC
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_character_details)   // retail keeps this accessor at 0x00000001404E56B0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_character_details)   // retail keeps this accessor at 0x0000000140498F70
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* CharacterConverted::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -259,7 +259,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& CharacterConver
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_game_context)   // retail keeps this accessor at 0x00000001404E5770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_game_context)   // retail keeps this accessor at 0x0000000140499030
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* CharacterConverted::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

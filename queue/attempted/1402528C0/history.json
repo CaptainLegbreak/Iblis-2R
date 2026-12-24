@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "DATATBLS_LoadObjectsTxt: ours is 6770 bytes, the original is 6763 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadObjectsTxt: 1 byte(s) differ, firs",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadObjectsTxt: ours is 6770 bytes, the original is 6763 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadObjectsTxt: 1 byte(s) differ, firs"
+ }
+]

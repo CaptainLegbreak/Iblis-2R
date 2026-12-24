@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110ADB0",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x51f48cbd::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110ADB0::has_bit0, Message_14110ADB0::has_bit1, Message_14110ADB0::has_bit2, Message_14110ADB0::has_bit3, Message_14110ADB0::has_bit4, Message_14110ADB0::has_bit5, Message_14110ADB0::has_bit6, Message_14110ADB0::has_bit7, Message_14110ADB0::unknown_fields, Message_14110ADB0::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110ADB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a709ddd097088f80fe26deb8bbd201af22b56a543d5508c6df8fb0dfcfecca9d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:13:52",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:20:33",
+   "released": "2026-12-20 01:34:12",
+   "reason": "blocked on IPRA: original keeps the size in r8 across the call to Size 0x1409F32A0 (LTCG knows it preserves r8-r11), so no callee-saved regs; ours saves rbx/rdi. Otherwise same instructions. Needs match.py support for an uncompared noinline register stub (see 0x1406D0BA0 note).",
+   "compiles": 1,
+   "distance": 1013,
+   "last_problem": "Message_14110ADB0::ByteSize: ours is 232 bytes, the original is 245",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

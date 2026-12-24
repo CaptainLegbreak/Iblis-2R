@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:53:08Z",
+  "released": "2026-12-24 03:02:40Z",
+  "reason": "(can the player use this class item: equip-group check then the class's two item types) the best source matches the first half, with the -1 and 8 constants in the image's registers: early returns with ITEMS_CheckItemFlag (int, null test inside) and the rest in a forceinline helper for shrink-wrapping, the equip test as one `!pType || pType->nEquiv >= 8 || SameEquiv(...)` expression, and the class-flag test as one `||` chain. Left: the clamp of the item's group (`mov r14d,eax; cmp al,dil; jb; mov r14d,edi`, ours a cmovae), `movzx eax,[rax+3Fh]; and eax,20h` (ours test byte), and the result returned in al where ours goes through dil.",
+  "compiles": 27,
+  "distance": 1004,
+  "last_problem": "sub_000000014013B3D0: ours is 644 bytes, the original is 631",
+  "best": true
+ }
+]

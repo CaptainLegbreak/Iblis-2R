@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 05:34:59Z",
+  "reason": "same pool-destructor template as 140EC2C20 (backoff spin + slot array + lock); blocked on the timed backoff loop, see work/140EC2C20/NOTES.md and its best source"
+ }
+]

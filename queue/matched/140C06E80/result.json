@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C06E80",
+ "target": "sub_0000000140C06E80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_140C06E80::UnknownFieldSet_140C06E80, Message_140C06E80::Message_140C06E80, Message_140C06E80::SharedCtor, Message_140C06E80::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C06E80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a189d467d39692c94d085ef8a3b76d45e33eda7dc1b507eee1cdefc57c64b4be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:52:06",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:02:52Z",
+   "verifier": "claude",
+   "what": [
+    "cstring",
+    "allocator classes (D2R/Allocator.h)",
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -8,15 +8,17 @@
  ],
  "restored": [],
  "ltcg": [],
- "imports": {},
- "source_sha256": "1e360e81ab1c6e46a7cb08d1a82bec1c54c8a7dba396584e574a2992f4755b57",
+ "imports": {
+  "InitializeCriticalSection": "0x000000014154E880"
+ },
+ "source_sha256": "517695a3ce167fab743fcb7436ba8f2853259ec3ecf3ef64495041c9eb485df3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:10:56",
+ "time": "2026-12-12 07:25:27",
  "contributor": "claude",
- "chat": "2r-7a4c",
- "attempts": 1,
+ "chat": "2r-8hy5",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 07:14:39"
+ "verified": "2026-12-12 23:11:42"
 }

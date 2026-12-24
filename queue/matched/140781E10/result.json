@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140781E10",
+ "target": "SmallArray_140781E10::sub_0000000140781E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140781E10, AllocMemory_140781E10, ReallocMemory_140781E10, SmallArray_140781E10::Inline, SmallArray_140781E10::Count, SmallArray_140781E10::Elements"
+ ],
+ "functions_verified": [
+  "0x0000000140781E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6f07e7d11d2c4743405f4e6c7efd5f5448c305eff6ae308b0022d54f3baedd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:31:43",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:33:09"
+}

@@ -48,7 +48,7 @@ class ItemTransmogrified;
 class ItemTransmogrified : public ::google::protobuf::Message {
  public:
   ItemTransmogrified();
-  virtual ~ItemTransmogrified();   // 0x0000000140736B70
+  virtual ~ItemTransmogrified();   // 0x00000001406C6E70
 
   ItemTransmogrified(const ItemTransmogrified& from);
 
@@ -72,27 +72,27 @@ class ItemTransmogrified : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ItemTransmogrified* New() const;   // 0x0000000140736BF0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407374D0
+  ItemTransmogrified* New() const;   // 0x00000001406C6EF0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406C77D0
   void CopyFrom(const ItemTransmogrified& from);
   void MergeFrom(const ItemTransmogrified& from);
-  void Clear();   // 0x0000000140736C70
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406C6F70
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407372F0
+  int ByteSize() const;   // 0x00000001406C75F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140736D60
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406C7060
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140736F30
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407371A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406C7230
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406C74A0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140737930
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406C7C30
 
   // nested types ----------------------------------------------------
 
@@ -103,7 +103,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -112,7 +112,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001407363E0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406C66E0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -133,7 +133,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_output_item();
   static const int kOutputItemFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& output_item() const;
-  ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_output_item();   // 0x0000000140140D30
+  ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_output_item();   // 0x000000014011B910
   inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* release_output_item();
   inline void set_allocated_output_item(::Blizzard::Telemetry::Fenway::Client::ItemDetails* output_item);
 
@@ -159,7 +159,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5ftransmogrified_2eproto();
 
   void InitAsDefaultInstance();
-  static ItemTransmogrified* default_instance_;   // 0x0000000141DDCDD8
+  static ItemTransmogrified* default_instance_;   // 0x0000000141CEDBC8
 };
 // ===================================================================
 
@@ -186,7 +186,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ItemTransmogrified
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemTransmogrified::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -229,7 +229,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ItemTransmogrif
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_game_context)   // retail keeps this accessor at 0x00000001407363E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_game_context)   // retail keeps this accessor at 0x00000001406C66E0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemTransmogrified::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -302,7 +302,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& ItemTransmogrif
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.output_item)
   return output_item_ != NULL ? *output_item_ : *default_instance_->output_item_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_output_item)   // retail keeps this accessor at 0x0000000140140D30
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_output_item)   // retail keeps this accessor at 0x000000014011B910
 inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* ItemTransmogrified::mutable_output_item() {
   set_has_output_item();
   if (output_item_ == NULL) output_item_ = new ::Blizzard::Telemetry::Fenway::Client::ItemDetails;

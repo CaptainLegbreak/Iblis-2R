@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:46:21",
+  "released": "2026-12-18 16:47:48",
+  "reason": "True PropertyFunc11, complete source342raw/335normalized vs330native. Prefix throughknown2D2620 exact. Canonicalushort layer induces16bit arithmetic vsnative32 thenwordstore, plus reservedsecondnullptr XOR gate. No ABI widening/omission or arbitrary value; newhelper evidence needed.",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "sub_0000000140288E80: ours is 342 bytes, the original is 330",
+  "best": true
+ }
+]

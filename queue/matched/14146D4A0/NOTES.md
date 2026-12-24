@@ -1,0 +1,1 @@
+Locks the SRW-style lock at this+0xD8 through unnamed import 0x14154E9F8, tests this+0x28 == 0, unlocks through unnamed import 0x14154EA00, returns the bool. Trivial once the two import names are known (AcquireSRWLock*/ReleaseSRWLock*, Exclusive vs Shared not confirmed). Not submitted because verify binds the declared names to the slots for good.

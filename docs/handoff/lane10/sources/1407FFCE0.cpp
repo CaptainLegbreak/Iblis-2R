@@ -4,7 +4,7 @@ union LARGE_INTEGER
 };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(LARGE_INTEGER* lpFrequency);
 
-struct Timer_1407FFCE0
+struct Timer_14078EBC0
 {
     double dSecondsPerTick;                 // 0x00
     long long nStart;                       // 0x08
@@ -12,8 +12,8 @@ struct Timer_1407FFCE0
 };
 
 // Timer constructor: seconds per performance-counter tick (one microsecond when no counter), with both counts cleared.
-// 0x00000001407FFCE0
-Timer_1407FFCE0* sub_00000001407FFCE0(Timer_1407FFCE0* pTimer)
+// 0x000000014078EBC0
+Timer_14078EBC0* sub_000000014078EBC0(Timer_14078EBC0* pTimer)
 {
     LARGE_INTEGER tFrequency;
     QueryPerformanceFrequency(&tFrequency);

@@ -1,0 +1,11 @@
+// Written by port/gen2.py from the disassembly.
+
+struct Record;
+Record* sub_0000000140685890(Record* pRecord);   // 0x0000000140685890
+
+// 0x000000014068E690
+void* sub_000000014068E690(void* pThis)
+{
+    sub_0000000140685890((Record*)pThis);
+    return pThis;
+}

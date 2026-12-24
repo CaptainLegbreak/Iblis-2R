@@ -1,59 +1,47 @@
-#include <string.h>
+struct IAllocator_140855270
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+extern void** g_0000000141C1DCD0;   // 0x0000000141C1DCD0
 
-// A 24-byte plain element.
 struct Element_140855270
 {
-    void* a;
-    void* b;
-    void* c;
+    char aData[0x98];
 };
 
-struct Span_140855270
+void sub_000000014085AB20(const Element_140855270* pFirst, const Element_140855270* pLast, Element_140855270* pDest);   // 0x000000014085AB20
+
+struct Array_140855270
 {
-    Element_140855270* pBegin;
-    Element_140855270* pEnd;
+    Element_140855270* pData;                   // 0x00
+    unsigned long long nSize;                   // 0x08
+    unsigned long long nCapacity;               // 0x10, top bit: the storage is not owned
+
+    Array_140855270(const Array_140855270& tOther);
+    void InitRange(const Element_140855270* pFirst, const Element_140855270* pLast);
 };
 
-// Storage that hands out room for n elements as one range.
-struct Storage_140855270
+inline void Array_140855270::InitRange(const Element_140855270* pFirst, const Element_140855270* pLast)
 {
-    Element_140855270* pData;               // 0x00
-    unsigned long long nSize;               // 0x08
-};
-Span_140855270* sub_00000001408C1CD0(Storage_140855270* pStorage, Span_140855270* pResult, Element_140855270* pOld, long long nCount);   // 0x00000001408C1CD0
-
-// std::copy of trivially copyable elements.
-inline Element_140855270* Copy_140855270(const Element_140855270* pFirst, const Element_140855270* pLast, Element_140855270* pDest)
-{
-    long long nCount = ((const char*)pLast - (const char*)pFirst) / (long long)sizeof(Element_140855270);
-    memcpy(pDest, pFirst, nCount * sizeof(Element_140855270));
-    return pDest + nCount;
+    Array_140855270* pThis = this;
+    long long nCount = pLast - pFirst;
+    if (nCount * sizeof(Element_140855270))
+    {
+        Element_140855270* pNew = static_cast<Element_140855270*>(reinterpret_cast<IAllocator_140855270*>(&g_0000000141C1DCD0)->Alloc(nCount * sizeof(Element_140855270), 8));
+        pThis->pData = pNew;
+        pThis->nCapacity = nCount & 0x7FFFFFFFFFFFFFFF;
+        sub_000000014085AB20(pFirst, pLast, pNew);
+    }
+    pThis->nSize = nCount;
 }
 
-struct Owner_140855270
-{
-    void* pOwner;                           // 0x00
-    Storage_140855270 tStorage;             // 0x08
-
-    Owner_140855270(void* p, Span_140855270 tSource);
-};
-
-// Keeps the owner and copies the source elements into fresh storage.
+// Copy constructor for an array of 0x98-byte elements: allocates exactly the source's count and copy-constructs them.
 // 0x0000000140855270
-Owner_140855270::Owner_140855270(void* p, Span_140855270 tSource)
+Array_140855270::Array_140855270(const Array_140855270& tOther) : pData(nullptr), nSize(0), nCapacity(0)
 {
-    Span_140855270 tRange = tSource;
-    pOwner = p;
-    tStorage.nSize = 0;
-    Element_140855270* pFirst = tRange.pBegin;
-    Element_140855270* pLast = tRange.pEnd;
-    Span_140855270 tRoom;
-    sub_00000001408C1CD0(&tStorage, &tRoom, tStorage.pData, ((char*)pLast - (char*)pFirst) / (long long)sizeof(Element_140855270));
-    long long nFirst = ((char*)tRoom.pEnd - (char*)tRoom.pBegin) / (long long)sizeof(Element_140855270);
-    if (nFirst)
-    {
-        Copy_140855270(pFirst, pFirst + nFirst, tRoom.pBegin);
-        pFirst += nFirst;
-    }
-    Copy_140855270(pFirst, pLast, tRoom.pEnd);
+    InitRange(tOther.pData, tOther.pData + tOther.nSize);
 }

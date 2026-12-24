@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135A650",
+ "target": "sub_000000014135A650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, sub_000000014135A650_String::sub_000000014135A650_String, sub_000000014135A650_Object::sub_000000014135A650_Object, sub_000000014135A650_Object::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014135A650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "204a449b1bf8aad71d480a5540fc7abe4c925f7b4122840181554cfbfe901dc1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:20:08",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

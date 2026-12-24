@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6EA60",
+ "target": "ERRORMANAGER_LoadDbgHelp",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6EA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "CloseHandle": "0x000000014154EAA8",
+  "GetProcAddress": "0x000000014154EA80",
+  "LoadLibraryW": "0x000000014154E840"
+ },
+ "source_sha256": "a41c1ec0b9ec1b771c1ac80ef35e42dca0e3a60ab368bbed70b1237156a96fa4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 18:07:38",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:41:26"
+}

@@ -1,0 +1,27 @@
+// Deletes owned global objects through their virtual destructors, in order (an atexit teardown).
+struct Deletable_00000001413838D0
+{
+    virtual ~Deletable_00000001413838D0();
+};
+
+extern Deletable_00000001413838D0* g_0000000141D21788;   // 0x0000000141D21788
+extern Deletable_00000001413838D0* g_0000000141D21778;   // 0x0000000141D21778
+extern Deletable_00000001413838D0* g_0000000141D21770;   // 0x0000000141D21770
+extern Deletable_00000001413838D0* UDPPacket_default_instance_;   // 0x0000000141D21790
+extern Deletable_00000001413838D0* g_0000000141D21760;   // 0x0000000141D21760
+extern Deletable_00000001413838D0* g_0000000141D21768;   // 0x0000000141D21768
+extern Deletable_00000001413838D0* g_0000000141D21780;   // 0x0000000141D21780
+extern Deletable_00000001413838D0* g_0000000141D21758;   // 0x0000000141D21758
+
+// 0x00000001413838D0
+void sub_00000001413838D0()
+{
+    delete g_0000000141D21788;
+    delete g_0000000141D21778;
+    delete g_0000000141D21770;
+    delete UDPPacket_default_instance_;
+    delete g_0000000141D21760;
+    delete g_0000000141D21768;
+    delete g_0000000141D21780;
+    delete g_0000000141D21758;
+}

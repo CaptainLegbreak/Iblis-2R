@@ -2,7 +2,9 @@
  "status": "MATCHED",
  "va": "0x0000000141108AB0",
  "target": "sub_0000000141108AB0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
  "functions_verified": [
   "0x0000000141108AB0"
  ],
@@ -10,36 +12,46 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "922a3018c4ab03895778eecccf1308da8d87fb8ff824b204623e275348e56c0f",
+ "source_sha256": "511b2414841f2bcaa5571d7817ddffee87c00f0315dddddc1e609c11b9ba4400",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 22:38:47",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-13 23:30:59",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 14:52:06",
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T21:31:46Z",
+   "verified": "2026-12-19T22:42:37Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "onetype",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T06:10:24Z",
+   "verified": "2026-12-20T00:06:10Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T12:59:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

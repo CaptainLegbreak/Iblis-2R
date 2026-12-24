@@ -2,35 +2,18 @@
  "status": "MATCHED",
  "va": "0x0000000141360960",
  "target": "sub_0000000141360960",
- "problems": [
-  "bodies not compared (no marker and not used by the target): FreeBuffer"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000141360960"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "6cf5531e58f5648204798a5ceb09f37632dee638c9581d25db00dd3c952397ca",
+ "source_sha256": "5f9fd1724dee9cf2ba61661d7b93d7ae9f8bf430a3930165a1c4a4624656c3e6",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 15:02:25",
- "contributor": "claude-cloud-c2",
- "chat": "2r-c2b4",
+ "time": "2026-12-11 15:05:02",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-s48u",
-   "contributor": "claude-cloud-l2",
-   "claimed": "",
-   "released": "2026-12-15 23:46:38",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 02:32:06"
+ "verified": "2026-12-11 19:17:09"
 }

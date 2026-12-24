@@ -1,6 +1,6 @@
 import json,sys,os; sys.path.insert(0,'/home/claude/iblis-2r/tools'); os.chdir('/home/claude/iblis-2r'); import common
 from workqueue import *
-F=common.functions(); st=queue_state(); l16=set(open('/mnt/project-files/d2r/lane16/reads-141D38140.txt').read().split())
+F=common.functions(); st=queue_state(); l16=set(open('/mnt/project-files/d2r/lane16/reads-141C48F60.txt').read().split())
 b={}
 for f in('out','twin'):
     for l in open(f'/root/s/perm/{f}.jsonl'):

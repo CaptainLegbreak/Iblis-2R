@@ -68,27 +68,27 @@ class AccessibilitySettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AccessibilitySettings* New() const;   // 0x0000000140755350
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407559A0
+  AccessibilitySettings* New() const;   // 0x00000001406E5650
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406E5CA0
   void CopyFrom(const AccessibilitySettings& from);
   void MergeFrom(const AccessibilitySettings& from);
-  void Clear();   // 0x00000001407553C0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406E56C0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407558A0
+  int ByteSize() const;   // 0x00000001406E5BA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140755440
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406E5740
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407556B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407557D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406E59B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406E5AD0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140755CA0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406E5FA0
 
   // nested types ----------------------------------------------------
 
@@ -156,7 +156,7 @@ class AccessibilitySettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5faccessibility_2eproto();
 
   void InitAsDefaultInstance();
-  static AccessibilitySettings* default_instance_;   // 0x0000000141DDCE98
+  static AccessibilitySettings* default_instance_;   // 0x0000000141CEDC88
 };
 // ===================================================================
 

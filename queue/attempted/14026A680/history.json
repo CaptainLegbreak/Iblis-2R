@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:59:09",
+  "released": "2026-12-19 14:00:21",
+  "reason": "Full primary NewTreasureClassEx plus modern24B grow/80B default record:340normalized/native343; typed scalar member-init363 worse. Modern constructor scalar zero/publication phase lacks exact source boundary; two bounded bodies, no arbitrary padding/width grammar.",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_000000014026A680: ours is 370 bytes, the original is 343",
+  "best": true
+ }
+]

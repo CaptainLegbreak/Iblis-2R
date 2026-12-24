@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141319D50",
+ "target": "sub_0000000141319D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, String_1400357E0::String_1400357E0, RefCount_141319D50::RefCount_141319D50, RefCount_141319D50::DeleteThis, WeakRef_141319D50::WeakRef_141319D50, WeakRef_141319D50::~WeakRef_141319D50, SharedRef_141319D50::SharedRef_141319D50, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, Address_13463A0::~Address_13463A0, RefCount_1404E9F00::IncrefNz, RefCount_1404E9F00::Release, WeakRef_141318E90::WeakRef_141318E90, Ref_141318E90::Ref_141318E90, Ref_141318E90::~Ref_141318E90, Callable_141319D50::Callable_141319D50, Callable_141319D50::Target, Callable_141319D50::operator(), Session_141319D50::Session_141319D50, Make_141319D50, Make_141319D50, ?0AEBUWeakRef_141318E90, ?0AEAPEAUServer_141318780"
+ ],
+ "functions_verified": [
+  "0x0000000141318E90",
+  "0x0000000141319D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0b18ded9f1edba9731a5c96ceb1bf62775974525de61ecd63fc6bc7636c5c54e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:03:24",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

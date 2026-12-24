@@ -28,14 +28,14 @@ struct D2UIWidgetStrc
     D2UIRectStrc tRect;                                // +0x70
     char _unk0x80[0x10];
     D2UIWidgetStrc* pContent;                          // +0x90
-    D2UIRectStrc GetChildrenRect() const;   // 0x0000000140667990
+    D2UIRectStrc GetChildrenRect() const;   // 0x00000001405F8050
 
     D2UIRectStrc GetRect() const;
 };
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x0000000140667940
+// 0x00000001405F8000
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -49,7 +49,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 
 // GetRect, as LTCG inlined it into its callers one level deep.
-inline D2UIRectStrc GetRectInlined_1406B23F0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_140642C30(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -61,7 +61,7 @@ inline D2UIRectStrc GetRectInlined_1406B23F0(const D2UIWidgetStrc* pWidget)
 }
 
 // GetRect where only the position is wanted: a widget that fits its parent is at the origin.
-inline D2UIRectStrc GetPlace_1406B23F0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetPlace_140642C30(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
         return D2UIRectStrc(0, 0, 0, 0);
@@ -69,7 +69,7 @@ inline D2UIRectStrc GetPlace_1406B23F0(const D2UIWidgetStrc* pWidget)
 }
 
 // GetRect where only the size is wanted: a widget that fits its parent has the parent's.
-inline D2UIRectStrc GetSizeRect_1406B23F0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetSizeRect_140642C30(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
         return pWidget->pParent->GetRect();
@@ -77,18 +77,18 @@ inline D2UIRectStrc GetSizeRect_1406B23F0(const D2UIWidgetStrc* pWidget)
 }
 
 // How far the content is scrolled along one side, from 0 to 1.
-// 0x00000001406B23F0
-float sub_00000001406B23F0(const D2UIWidgetStrc* pView, bool bAcross)
+// 0x0000000140642C30
+float sub_0000000140642C30(const D2UIWidgetStrc* pView, bool bAcross)
 {
     const D2UIRectStrc tContent = pView->pContent->GetChildrenRect();
-    const D2UIRectStrc tViewRect = GetSizeRect_1406B23F0(pView);
+    const D2UIRectStrc tViewRect = GetSizeRect_140642C30(pView);
     const int nWidth = tViewRect.tSize.nX;
     const int nHeight = tViewRect.tSize.nY;
     if (bAcross)
     {
         if (tContent.tSize.nX > nWidth)
         {
-            const int nOffset = -GetPlace_1406B23F0(pView->pContent).tPosition.nX;
+            const int nOffset = -GetPlace_140642C30(pView->pContent).tPosition.nX;
             return static_cast<float>(nOffset) / static_cast<float>(tContent.tSize.nX - nWidth);
         }
     }
@@ -96,7 +96,7 @@ float sub_00000001406B23F0(const D2UIWidgetStrc* pView, bool bAcross)
     {
         if (tContent.tSize.nY > nHeight)
         {
-            const int nOffset = -GetPlace_1406B23F0(pView->pContent).tPosition.nY;
+            const int nOffset = -GetPlace_140642C30(pView->pContent).tPosition.nY;
             return static_cast<float>(nOffset) / static_cast<float>(tContent.tSize.nY - nHeight);
         }
     }

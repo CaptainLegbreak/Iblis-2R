@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:11:46",
+  "released": "2026-12-18 16:18:24",
+  "reason": "TrueProp06 fullsource2probes809normalized/native811 butversion/itemRSI-RDI swap+argumentphase, NOT2operandhit. ActualAddPropertyfullbody inline, shiftedvaluecaptureinert. Baseline restored,actual12slotABI retained.",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_0000000140288070: ours is 830 bytes, the original is 811",
+  "best": true
+ }
+]

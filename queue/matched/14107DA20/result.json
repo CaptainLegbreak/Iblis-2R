@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107DA20",
+ "target": "Handler_14107DA20::sub_000000014107DA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::~Function_14007FF80, KeptImpl_14107DA20::KeptImpl_14107DA20, Owner_14107B820::SetState, ?0UKeptImpl_14107DA20"
+ ],
+ "functions_verified": [
+  "0x000000014107DA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19b66b7faf7b29a8fb583a42076a51b52cfe2e05b81803502788ead9f69aaf01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:08:05",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:09:04"
+}

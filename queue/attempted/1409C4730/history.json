@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:15:36Z",
+  "released": "2026-12-22 14:31:54Z",
+  "reason": "structure complete; original keeps this in r14 and the 8-element loop in rbx/rdi, ours gives this rbx as soon as the loop is present; see NOTES.md for what was tried",
+  "compiles": 104,
+  "distance": 1002,
+  "last_problem": "CmdListImpl_1409C4730::CmdListImpl_1409C4730: ours is 877 bytes, the original is 887",
+  "best": true
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "best recompiled: 885 vs 887 B; equiv.py refuses (source uses a barrier or volatile); no new idea tried",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "CmdListImpl_1409C4730::CmdListImpl_1409C4730: ours is 885 bytes, the original is 887"
+ }
+]

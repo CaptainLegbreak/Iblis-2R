@@ -1,0 +1,33 @@
+#include "D2Assert.h"
+
+typedef unsigned char uint8_t;
+
+struct Vec_140297BA0 { long long a; long long b; };
+struct Record_140297BA0 { char unk0x00[0x108]; Vec_140297BA0 tValue; char unk0x118[0x8]; };
+
+struct D2DataTablesStrc
+{
+    char unk0x00[0x1558];
+    Record_140297BA0* pRecords1578;         // 0x1578
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
+
+inline Record_140297BA0* GetRecord_140297BA0(uint8_t nVersion, int nIndex)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return &g_aDataTables[nVersion].pDataTables->pRecords1578[nIndex];
+}
+
+// 0x0000000140297BA0
+void sub_0000000140297BA0(uint8_t nVersion, int nIndex, Vec_140297BA0* pOut)
+{
+    auto value = GetRecord_140297BA0(nVersion, nIndex)->tValue;
+    *pOut = value;
+}

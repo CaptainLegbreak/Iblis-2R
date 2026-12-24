@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:00:11Z",
+  "released": "2026-12-24 02:42:12Z",
+  "reason": "DIFF (1340 vs 1380): unit condition text parser; -1 kept in a register across kinds, see NOTES",
+  "compiles": 8,
+  "distance": 1040,
+  "last_problem": "sub_0000000140278A70: ours is 1340 bytes, the original is 1380",
+  "best": true
+ }
+]

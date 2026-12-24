@@ -13,9 +13,9 @@
   claim.py --chat 2r-3f2a --area skills only one part of the game (its Iblis-Codex folder, D2Game/SKILLS and the like):
                                         functions of one area share helpers, so one chat stays in one; --areas lists them
   claim.py --chat 2r-3f2a --order size  the old order (smallest first), for this claim only
-  claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function; several (up to 7) go in one commit and one push,
+  claim.py --chat 2r-3f2a --va 0x140237CA0         one specific function; several (up to 7) go in one commit and one push,
                                                    and one that isn't open is named and left out
-  claim.py --chat 2r-3f2a --rework 0x14027EBF0     a verified function, to rewrite its source closer to the original
+  claim.py --chat 2r-3f2a --rework 0x140237CA0     a verified function, to rewrite its source closer to the original
   claim.py --mine [--chat 2r-3f2a]      what you hold
 
 Hand-out order: copies of an already solved function first, then unsolved families (functions with the same code,

@@ -1,0 +1,76 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141227810",
+ "target": "Object_141227460::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteBoolToArray, google::protobuf::internal::?A0x39e26523::Inline_WriteStringToArray, google::protobuf::internal::?A0x39e26523::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x39e26523::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x39e26523::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x39e26523::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x39e26523::WireFormatLite_WriteDoubleToArray, Object_141227460::has_field_18, Object_141227460::field_18, Object_141227460::has_field_20, Object_141227460::field_20, Object_141227460::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141227810"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x43",
+   "callee": "0x00000001411FDC10",
+   "name": "sub_00000001411FDC10",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9177d5f43e3e783cd480e760da9fff90c76e7de6a30835f110f4365b91bbf8de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:18:15",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:37:02",
+   "released": "2026-12-14 00:44:25",
+   "reason": "LTCG dropped argument the compiler keeps; see NOTES.md",
+   "compiles": 4,
+   "distance": 1114,
+   "last_problem": "sub_0000000141227810: ours is 3 bytes, the original is 117",
+   "best": true
+  },
+  {
+   "chat": "2r-m2s7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:45:31",
+   "released": "2026-12-16 14:50:45",
+   "reason": "Source complete; only diff is setup of field-number arg 2 for writer 0x1411FDC10, whose param 0 LTCG dropped (6/6 call sites leave rcx unset, callee hard-codes the tag). Needs manual ltcg_dropped_args entry {0x1411FDC10: dropped [0]}; verified in memory that this candidate is then EQUAL unchanged",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "Message_141227810::Serialize: ours is 122 bytes, the original is 117",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

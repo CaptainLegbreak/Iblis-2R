@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C6780",
+ "target": "sub_00000001403C6780",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403C6780"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "389e7d646a73032cab9e2fc56d5065b32e1b775165f00ff9db233e0e222aac3d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 16:22:31",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:40:19",
+   "released": "2026-12-14 00:42:10",
+   "reason": "LTCG register preservation across 0x14032BC10 (r8-r10, rdx kept), 38 bytes",
+   "compiles": 2,
+   "distance": 1045,
+   "last_problem": "sub_00000001403C6780: ours is 163 bytes, the original is 118",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

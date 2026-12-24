@@ -1,13 +1,21 @@
-struct JsonValue_14136C180;
-extern JsonValue_14136C180 g_0000000141EBE588;   // 0x0000000141EBE588
-void* sub_00000001415374F0(void* pObject, const char* szKey, void* pArg);   // 0x00000001415374F0
-void sub_0000000141536730(void* pResult, void* pValue);   // 0x0000000141536730
-// 0x00000001415375E0
-void* sub_00000001415375E0(void* pObject, void* pResult, void* pArg, void* pDefault)
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    void* pValue = sub_00000001415374F0(pObject, "region", pArg);
-    if (pValue == &g_0000000141EBE588)
-        pValue = pDefault;
-    sub_0000000141536730(pResult, pValue);
-    return pResult;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D66CC8;   // 0x0000000141D66CC8
+extern char g_0000000141D66CB8[];   // 0x0000000141D66CB8
+
+// 0x00000001415375E0
+void sub_00000001415375E0()
+{
+    if (g_0000000141D66CC8 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D66CB8);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

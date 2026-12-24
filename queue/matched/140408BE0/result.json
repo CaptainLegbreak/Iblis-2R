@@ -2,30 +2,49 @@
  "status": "MATCHED",
  "va": "0x0000000140408BE0",
  "target": "sub_0000000140408BE0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetXPosition, UNITS_GetYPosition, UNITS_SetUnitFlag40, MISSILE_SetWaveArgs"
+ ],
  "functions_verified": [
   "0x0000000140408BE0"
  ],
  "restored": [],
  "ltcg": [
   {
-   "at": "+0x32",
-   "callee": "0x00000001407C0350",
+   "at": "+0x271",
+   "callee": "0x000000014074FB60",
    "name": "FOG_DisplayHalt",
    "argument": 2,
    "removed": "lea rdx, [rip]",
    "bytes": "488d1500000000"
   }
  ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "56bb2a4a689d46a64848e627c00c8bc1dc2fa69ab37072db7e77d3c121b7a938",
+ "source_sha256": "c1d90ad1cfd7ba9ee11dbad8fcbbc4ff1a3c72de86b462f85688d891f95fd2b9",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-12 23:48:07",
- "contributor": "claude",
- "chat": "2r-8hpw",
+ "opt": null,
+ "time": "2026-12-22 22:21:52",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:05:05Z",
+   "released": "2026-12-22 21:14:19Z",
+   "reason": "one instruction: the store of the capped count (+0x21B) comes after the missile type compare in the original and before it in ours",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_0000000140408BE0: ours is 655 bytes, the original is 648",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-13 00:02:27"
+ "verified": "2026-12-22 22:55:33"
 }

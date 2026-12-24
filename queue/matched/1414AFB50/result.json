@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414AFB50",
+ "target": "sub_1414AFB50_SetValues",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414AFB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4ac302282a2804ecc0640eb13e5c0b4e3697dcd667a95f0a8d052291587a6309",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:16:00",
+ "contributor": "claude",
+ "chat": "2r-g4q8",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-16 00:11:02",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C0B650",
+ "target": "sub_0000000140C0B650",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C0B650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "da99533c1a573f18b22f81c0ca4f81de18f88a3e32d4c24bc13ccdb295922bdf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:03:03",
+ "contributor": "claude",
+ "chat": "2r-l10k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l10k",
+   "contributor": "claude",
+   "claimed": "2026-12-14 20:13:59",
+   "released": "2026-12-15 06:28:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

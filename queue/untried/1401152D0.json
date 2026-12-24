@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 19:18:53Z",
+  "reason": "Six callees still open (0x1400609B0, 0x1401149F0, 0x140114C80, 0x140114DC0, 0x1401150B0, 0x14065F0E0). Shape: if the global g_141DEAB54 > arg2->n4, sub_14075F1C0() and g_141C1BEE0->Free(arg2), then arg1+0xF8 = 0; save = sub_14065F0E0(0xD); box = sub_1401149F0(arg3, 3); arg4->y -= box->n8*15 + 0x35; "
+ }
+]

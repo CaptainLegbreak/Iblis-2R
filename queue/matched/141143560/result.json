@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141143560",
+ "target": "sub_0000000141143560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_0000000141143560, ProtoString_14132B2C0::~ProtoString_14132B2C0, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_0000000141143560::~Base_0000000141143560, Metadata_0000000141143560::~Metadata_0000000141143560, Message::~Message, ??_GMessage@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141143560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "93de90ac3a0fe5866e08f3f9405c681b8d681a7d0f70d269a5183ee2a1ed8072",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:49:09",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:50:41",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

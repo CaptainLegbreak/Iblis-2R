@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB4ED0",
+ "target": "sub_0000000140BB4ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, move"
+ ],
+ "functions_verified": [
+  "0x0000000140BB4ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7dd30a627427c97236997fb4d0e9db6ac1a03d82eb719a61113c6233725a5a73",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:13:43",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "type String_000000014005D040 -> Payload_140BB2AB0"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

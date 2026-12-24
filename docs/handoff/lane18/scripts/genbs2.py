@@ -1,13 +1,13 @@
 import sys
 # genbs2.py VA field... ; field = kind:off[:tagsize]; position = has-bit index = field number
-# kinds: u64 u32 i32 bytes str bool dbl f32 | rbytes rstr (repeated string) | r6e80 (repeated Child_14140D320 via 0x1413F6E80)
+# kinds: u64 u32 i32 bytes str bool dbl f32 | rbytes rstr (repeated string) | r6e80 (repeated Child_14137E500 via 0x1413680A0)
 # | msg@ADDR@GLOBAL (optional message, out-of-line child ByteSize at ADDR, default instance GLOBAL)
 va=sys.argv[1]; F=[]
 for a in sys.argv[2:]:
     p=a.split(':'); F.append((p[0],int(p[1],16),p[2] if len(p)>2 else '1'))
 base='/home/claude/iblis-2r/work/'
-s=open(base+'141409C30/candidate.cpp').read()
-head=s[:s.index('class Object_141409C30')]
+s=open(base+'14137AE10/candidate.cpp').read()
+head=s[:s.index('class Object_14137AE10')]
 NS0='namespace google {\nnamespace protobuf {\nnamespace internal {\n'; NS1='}  // namespace internal\n}  // namespace protobuf\n}  // namespace google\n'
 SC={'u64':('::google::protobuf::uint64','UInt64Size','uint64'),'u32':('::google::protobuf::uint32','UInt32Size','uint32'),
     'i32':('::google::protobuf::int32','Int32Size','int32'),'bytes':(None,'BytesSize','bytes'),'str':(None,'StringSize','string'),
@@ -77,11 +77,11 @@ for i,(k,off,tg) in enumerate(F):
         mem.append((off,f"    ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field{n}_;   // 0x{off:x}"))
         reps.append(f"  // repeated uint32 field{n} = {n};\n  {{\n    int data_size = 0;\n    for (int i = 0; i < this->field{n}_size(); i++) {{\n      data_size += ::google::protobuf::internal::WireFormatLite::\n        UInt32Size(this->field{n}(i));\n    }}\n    total_size += {tg} * this->field{n}_size() + data_size;\n  }}\n\n")
     elif k=='r6e80':
-        if 'Child_14140D320' not in pre:
-            pre+="class Child_14140D320 : public ::google::protobuf::MessageLite\n{\n};\n\n"+NS0+"template <>\nint WireFormatLite::MessageSizeNoVirtual<Child_14140D320>(const Child_14140D320& value);   // 0x00000001413F6E80\n"+NS1+"\n"
-        acc.append(f"    inline int field{n}_size() const {{ return field{n}_.size(); }}\n    inline const Child_14140D320& field{n}(int index) const {{ return field{n}_.Get(index); }}")
-        mem.append((off,f"    ::google::protobuf::RepeatedPtrField< Child_14140D320 > field{n}_;   // 0x{off:x}"))
-        reps.append(f"  // repeated .Child_14140D320 field{n} = {n};\n  total_size += {tg} * this->field{n}_size();\n  for (int i = 0; i < this->field{n}_size(); i++) {{\n    total_size +=\n      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(\n        this->field{n}(i));\n  }}\n\n")
+        if 'Child_14137E500' not in pre:
+            pre+="class Child_14137E500 : public ::google::protobuf::MessageLite\n{\n};\n\n"+NS0+"template <>\nint WireFormatLite::MessageSizeNoVirtual<Child_14137E500>(const Child_14137E500& value);   // 0x00000001413680A0\n"+NS1+"\n"
+        acc.append(f"    inline int field{n}_size() const {{ return field{n}_.size(); }}\n    inline const Child_14137E500& field{n}(int index) const {{ return field{n}_.Get(index); }}")
+        mem.append((off,f"    ::google::protobuf::RepeatedPtrField< Child_14137E500 > field{n}_;   // 0x{off:x}"))
+        reps.append(f"  // repeated .Child_14137E500 field{n} = {n};\n  total_size += {tg} * this->field{n}_size();\n  for (int i = 0; i < this->field{n}_size(); i++) {{\n    total_size +=\n      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(\n        this->field{n}(i));\n  }}\n\n")
     else: raise SystemExit('kind '+k)
 mem.sort()
 body=''

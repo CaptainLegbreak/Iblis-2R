@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014050A990",
+ "target": "sub_000000014050A990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_14050A990::StringView_14050A990, TypeInfo_14050A990::TypeInfo_14050A990, GetTypeInfo_14050A990, Object_14050A990::Object_14050A990"
+ ],
+ "functions_verified": [
+  "0x000000014050A990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "94755b63a86475a8ba3b9fc1db8160faf951e1ed49d56bb8a87ae57100d70dbd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:56:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:20:34",
+   "released": "2026-12-17 03:25:35",
+   "reason": "5793A0/62A0C0 PGO-normalized270 code bytes equal but1vs3 unwind entries (known owner tooling packet, no bypass);51A070 normalized270/20 XMM0/XMM1 zero-role bytes after4 bounded probes. Source-only evidence and precise NOTES retained.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_000000014050A990: 1 unwind entries on our side, 3 on the original"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

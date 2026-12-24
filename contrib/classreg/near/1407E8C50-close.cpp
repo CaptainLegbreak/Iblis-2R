@@ -1,13 +1,13 @@
 #include <emmintrin.h>
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 inline void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 
@@ -28,8 +28,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -38,22 +38,22 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
-struct Pair_1407EED70
+struct Pair_14077DC50
 {
     void* p0;   // 0x00
     void* p8;   // 0x08
 };
 
-struct Settings_1407EED70
+struct Settings_14077DC50
 {
     unsigned int nFlags;        // 0x00
     char pad04[0x4];
-    Pair_1407EED70 tPair08;     // 0x08
-    Pair_1407EED70 tPair18;     // 0x18
-    Pair_1407EED70 tPair28;     // 0x28
-    Pair_1407EED70 tPair38;     // 0x38
+    Pair_14077DC50 tPair08;     // 0x08
+    Pair_14077DC50 tPair18;     // 0x18
+    Pair_14077DC50 tPair28;     // 0x28
+    Pair_14077DC50 tPair38;     // 0x38
     char pad48[0x8];
     int n50;                    // 0x50
     char pad54[0x4];
@@ -61,8 +61,8 @@ struct Settings_1407EED70
 };
 
 // Copies every field the source sets over this one and merges its flags.
-// 0x00000001407EED70
-static __declspec(noinline) void sub_00000001407EED70(Settings_1407EED70* pThis, const Settings_1407EED70* pOther)
+// 0x000000014077DC50
+static __declspec(noinline) void sub_000000014077DC50(Settings_14077DC50* pThis, const Settings_14077DC50* pOther)
 {
     if (pOther->p58)
         pThis->p58 = pOther->p58;
@@ -118,9 +118,9 @@ struct MemberInfo
         pValue = pValueIn;
         szName = szNameIn;
         pClass = pClassIn;
-        pVtbl = g_00000001417320E0;
+        pVtbl = g_0000000141645A60;
     }
-    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_00000001417320E0), pValue(pValueIn)
+    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_0000000141645A60), pValue(pValueIn)
     {
         tKind.Set(nKindIn, bList);
         pTraits = pTraitsIn;
@@ -133,11 +133,11 @@ struct MemberInfo
     // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
     {
-        sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);
+        sub_000000014077DC50((Settings_14077DC50*)((char*)this + 0x40), (const Settings_14077DC50*)&tSettings);
         return this;
     }
 
-    MemberInfo* sub_00000001407E9C00(const char* szName, void* pValue);   // 0x00000001407E9C00
+    MemberInfo* sub_0000000140778AE0(const char* szName, void* pValue);   // 0x0000000140778AE0
     template <class T>
     __forceinline MemberInfo* Add(const char* szName, void* pValue)
     {
@@ -152,21 +152,21 @@ struct StringMember : MemberInfo
 {
     char aUnk40[0x90];                  // 0x40
 
-    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA4E0
+    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407793C0
 };
 
 struct IntMember : MemberInfo
 {
     char aUnk40[0x88];                  // 0x40
 
-    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA550
+    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140779430
 };
 
-struct Member_1407EA6A0 : MemberInfo
+struct Member_140779580 : MemberInfo
 {
     char aUnk40[0x98];                  // 0x40
 
-    Member_1407EA6A0(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA6A0
+    Member_140779580(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140779580
 };
 
 // Adds a class's first member.
@@ -204,7 +204,7 @@ struct Storage
 struct Slot
 {
     long long nValue;                   // 0x00
-    Slot();   // 0x00000001407E3970
+    Slot();   // 0x0000000140772850
 };
 
 // A member's settings when it holds a list.
@@ -226,15 +226,15 @@ struct Traits88
     __forceinline Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
-extern long long g_0000000141DE8040;   // 0x0000000141DE8040
+extern const char g_0000000141668D70[];   // 0x0000000141668D70
+extern long long g_0000000141CF8E30;   // 0x0000000141CF8E30
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141668D70;
     }
 };
 
@@ -245,12 +245,12 @@ struct Member1 : Member1Base
     __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
         : Member1Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141DE8040;
+        tTraits.p48 = &g_0000000141CF8E30;
     }
 };
 
-void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-bool sub_00000001407E9260();   // 0x00000001407E9260
+void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
+bool sub_0000000140778140();   // 0x0000000140778140
 struct Handler
 {
     void* pObject;                      // 0x00
@@ -282,32 +282,32 @@ struct Settings
         const __m128i tNone38 = {};
         _mm_storeu_si128((__m128i*)&tHandler38, tNone38);
         _mm_storeu_si128((__m128i*)&szCaption, tNone38);
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
+        tHandler08.Set(sub_00000001402DCFB0(0), pfnCall);
     }
 
 };
 
 // Registers the class with its reflected members.
-// 0x00000001407E8C50
-ClassInfo* sub_00000001407E8C50(char* pObject)
+// 0x0000000140777B30
+ClassInfo* sub_0000000140777B30(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CCompilerBlobCache";
     pClass->nSize = 0xC0;
     MemberInfo* pLast = AddFirst<StringMember>(pClass, "ClassName", pObject + 0x50);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
     pLast = pLast->Add<IntMember>("Identifier", pObject + 0x58);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
-    pLast = pLast->sub_00000001407E9C00("Blob", pObject + 0x60);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
+    pLast = pLast->sub_0000000140778AE0("Blob", pObject + 0x60);
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
     pLast = pLast->Add<Member1>("GPUBindingPoints", pObject + 0x70);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
-    pLast = pLast->sub_00000001407E9C00("RuntimeExternalsBlob", pObject + 0x80);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
-    pLast = pLast->Add<Member_1407EA6A0>("RuntimeExternalNames", pObject + 0x90);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
-    pLast = pLast->Add<Member_1407EA6A0>("RuntimeExternalMangledCalls", pObject + 0xA0);
-    pLast = pLast->Apply(Settings((void*)sub_00000001407E9260));
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
+    pLast = pLast->sub_0000000140778AE0("RuntimeExternalsBlob", pObject + 0x80);
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
+    pLast = pLast->Add<Member_140779580>("RuntimeExternalNames", pObject + 0x90);
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
+    pLast = pLast->Add<Member_140779580>("RuntimeExternalMangledCalls", pObject + 0xA0);
+    pLast = pLast->Apply(Settings((void*)sub_0000000140778140));
     pClass->Finish(pObject);
     return pClass;
 }

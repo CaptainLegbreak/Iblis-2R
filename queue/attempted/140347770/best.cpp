@@ -1,0 +1,7 @@
+struct ItemData{char pad[0x14];unsigned flags2,flags;char pad1c[0x38];unsigned char page,mode;};struct D2UnitStrc{int type;char pad4[8];int mode;ItemData*data;};struct Backup{D2UnitStrc*unit;unsigned flags,flags2;int mode;unsigned char itemMode;char pad15[3];unsigned char page;char pad19[3];unsigned short x,y;};
+void sub_0000000140237520(D2UnitStrc*,int); // 0x0000000140237520
+void sub_0000000140237590(D2UnitStrc*,int); // 0x0000000140237590
+inline ItemData* Data(D2UnitStrc*u){return(u&&u->type==4&&u->data)?u->data:nullptr;}
+inline void ClearFlags(D2UnitStrc*u,unsigned zero){if(u&&u->type==4&&u->data)u->data->flags=zero;}inline void ClearFlags2(D2UnitStrc*u,unsigned zero){if(u&&u->type==4&&u->data)u->data->flags2=zero;}inline void SetFlags(D2UnitStrc*u,unsigned flags){if(u&&u->type==4&&u->data)u->data->flags|=flags;}inline void SetFlags2(D2UnitStrc*u,unsigned flags){if(u&&u->type==4&&u->data)u->data->flags2|=flags;}inline void SetMode(D2UnitStrc*u,unsigned char mode){if(u&&u->type==4&&u->data)u->data->mode=mode;}inline void SetPage(D2UnitStrc*u,unsigned char page){if(u&&u->type==4&&u->data)u->data->page=page;}
+// 0x0000000140347770
+void sub_0000000140347770(Backup*b){ClearFlags(b->unit,0);ClearFlags2(b->unit,0);SetFlags(b->unit,b->flags);SetFlags2(b->unit,b->flags2);b->unit->mode=b->mode;SetMode(b->unit,b->itemMode);SetPage(b->unit,b->page);sub_0000000140237520(b->unit,b->x);sub_0000000140237590(b->unit,b->y);}

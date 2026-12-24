@@ -1,4 +1,4 @@
-// 0x000000014044F2A0  Source/D2Game/Skills/SkillAss.cpp
+// 0x0000000140403C80  Source/D2Game/Skills/SkillAss.cpp
 // Adapted from Iblis-Codex SKILLS_SrvDo050_DragonTail (1.14d 0x005D7180, Source/D2Game/SKILLS/SkillAss.cpp) and
 // D2MOO (MIT): the kick releases the progressive charges and hits, then explodes for dwCalc[0] (+ stat 329) percent
 // of the kick's physical damage as fire damage around the target. D2R copies the damage through its out-of-line copy.
@@ -53,7 +53,7 @@ struct IAllocator_415AEB00
     const IAllocator_415AEB00VTable* pVTable;
 };
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
+IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140B3AC60
 
 struct DamageCallbackObject
 {
@@ -93,8 +93,8 @@ struct DamageCallbackStorage
 };
 
 struct Tagged14005F1C0;
-__declspec(noalias) void sub_000000014005F1C0(Tagged14005F1C0*); // 0x000000014005F1C0
-inline void DamageCallbackStorage::Reset(){sub_000000014005F1C0((Tagged14005F1C0*)this);}
+__declspec(noalias) void sub_000000014005EF70(Tagged14005F1C0*); // 0x000000014005EF70
+inline void DamageCallbackStorage::Reset(){sub_000000014005EF70((Tagged14005F1C0*)this);}
 struct DamageListEntry { int words[3]; };
 
 struct DamageList
@@ -154,29 +154,29 @@ struct D2DamageStrc
     DamageCallbackStorage callback;                  // +0x158
 
     D2DamageStrc() = default;
-    __declspec(noalias) D2DamageStrc(const D2DamageStrc& tOther);   // 0x00000001403991D0
+    __declspec(noalias) D2DamageStrc(const D2DamageStrc& tOther);   // 0x000000014034DCB0
     __forceinline ~D2DamageStrc() {}
 };
 
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
-__declspec(noalias) void* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
-inline const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char v,int id){return (const D2SkillsTxt*)sub_000000014006CD90(v,id);}
-__declspec(noalias) void ValidateTarget(D2GameStrc*,D2UnitStrc*); // 0x0000000140378760
+__declspec(noalias) void* sub_0000000140067390(unsigned char,int); // 0x0000000140067390
+inline const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char v,int id){return (const D2SkillsTxt*)sub_0000000140067390(v,id);}
+__declspec(noalias) void ValidateTarget(D2GameStrc*,D2UnitStrc*); // 0x000000014032D070
 inline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc* game,D2UnitStrc* unit){ValidateTarget(game,unit);D2_ASSERT(unit);D2_ASSERT(unit->dwUnitType!=5);auto path=unit->pDynamicPath;if(!path)return nullptr;auto target=path->target;return target==unit?nullptr:target;}
 struct Combat{char gap[8];int sourceType,sourceId,targetType,targetId;D2DamageStrc damage;Combat* next;};
 inline D2DamageStrc* GetCombatDamage(D2UnitStrc* unit,D2UnitStrc* target){for(auto c=unit->combat;c;c=c->next)if(c->sourceType==(int)unit->dwUnitType&&c->sourceId==unit->id&&c->targetType==(int)target->dwUnitType&&c->targetId==target->id)return (D2DamageStrc*)((unsigned long long)c+0x18);return nullptr;}
-__declspec(noalias) void ReleaseCharges(D2GameStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x000000014044AC50
-__declspec(noalias) void sub_000000014039B150(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,bool); // 0x000000014039B150
+__declspec(noalias) void ReleaseCharges(D2GameStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x00000001403FF640
+__declspec(noalias) void sub_000000014034FC30(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,bool); // 0x000000014034FC30
 inline void UNITS_SetUnitFlag40(D2UnitStrc* u,int){u->flags|=0x40;}
 inline int Dead(D2UnitStrc* u){if(u->flags&0x10000)return 1;switch(u->dwUnitType){case 0:return u->mode==0||u->mode==17;case 1:return u->mode==0||u->mode==12;default:return (u->flagsEx&0x4000000)!=0;}}
-__declspec(noalias) int Formula(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1610
+__declspec(noalias) int Formula(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x000000014028D240
 // iblis: differs typed unit prefix and unsigned expression offset view; actual canonical five call slots including leading dataset are retained.
 struct StatList;struct StatRecord;
-__declspec(noalias) StatRecord* sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
-__declspec(noalias) int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x0000000140250F10
-inline int Stat(D2UnitStrc* u,int id,int){if(!u->stats)return 0;auto r=sub_00000001400F94C0(u->version,id);if(!r)return 0;return sub_0000000140250F10((StatList*)u->stats,id<<16,r);}
-__declspec(noalias) void AreaDamage(D2GameStrc*,D2UnitStrc*,int,int,int,D2DamageStrc*,int,const D2OptionalAreaStrc&); // 0x00000001403AD930
+__declspec(noalias) StatRecord* sub_00000001400DD5D0(unsigned char,int); // 0x00000001400DD5D0
+__declspec(noalias) int sub_000000014020BB70(StatList*,int,StatRecord*); // 0x000000014020BB70
+inline int Stat(D2UnitStrc* u,int id,int){if(!u->stats)return 0;auto r=sub_00000001400DD5D0(u->version,id);if(!r)return 0;return sub_000000014020BB70((StatList*)u->stats,id<<16,r);}
+__declspec(noalias) void AreaDamage(D2GameStrc*,D2UnitStrc*,int,int,int,D2DamageStrc*,int,const D2OptionalAreaStrc&); // 0x0000000140361C20
 inline int PATH_GetXPosition(D2DynamicPathStrc* p){D2_ASSERT(p);return p->x;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* p){D2_ASSERT(p);return p->y;}
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
@@ -224,8 +224,8 @@ inline int UNITS_GetClientY(const D2UnitStrc* pUnit)
     }
 }
 
-// 0x000000014044F2A0
-int sub_000000014044F2A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+// 0x0000000140403C80
+int sub_0000000140403C80(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     const D2SkillsTxt* pSkillsTxtRecord = SKILLS_GetSkillsTxtRecord(pGame->nDataSet, nSkillId);
     if (!pSkillsTxtRecord)
@@ -247,7 +247,7 @@ int sub_000000014044F2A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
 
     D2DamageStrc physDamage(*pDamage);
     ReleaseCharges(pGame, pUnit, nSkillId, pDamage);
-    sub_000000014039B150(pGame, pUnit, pTarget, 0, true);
+    sub_000000014034FC30(pGame, pUnit, pTarget, 0, true);
     UNITS_SetUnitFlag40(pUnit, 1);
 
     if (Dead(pUnit))

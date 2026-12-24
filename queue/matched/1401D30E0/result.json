@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401D30E0",
+ "target": "sub_00000001401D30E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound, min"
+ ],
+ "functions_verified": [
+  "0x00000001401D30E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c5b28a0feaaeadb6d5a6a6beba8aba2b32dac142df2aea72bf6db7a8cad89b46",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:10:50",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1401D30E0\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

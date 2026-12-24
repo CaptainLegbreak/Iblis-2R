@@ -1,50 +1,66 @@
-// 0x00000001411926F0  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
-// callable that wraps sub_00000001411920B0; a thread that finds it running sleeps until it finishes.
+// bgs::protocol::account::v1::GetAuthorizedDataResponse::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace account { namespace v1 { class AuthorizedData; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::account::v1::AuthorizedData* RepeatedPtrField< ::bgs::protocol::account::v1::AuthorizedData>::Add();   // 0x0000000141196CD0
+}  // namespace protobuf
+}  // namespace google
 
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
-
-struct sub_00000001407122B0_Callable;
-typedef void (*sub_00000001407122B0_InvokeFn)(sub_00000001407122B0_Callable* pThis);
-struct sub_00000001407122B0_CallableVtbl
-{
-    void* pfnSlot0;
-    sub_00000001407122B0_InvokeFn pfnInvoke;   // 0x08
-};
-struct sub_00000001407122B0_Callable
-{
-    const sub_00000001407122B0_CallableVtbl* pVtbl;   // 0x00
-    void (*pfnTarget)();                              // 0x08
-    bool bDone;                                       // 0x10
-};
-
-void sub_00000001411920B0();   // 0x00000001411920B0
-extern const sub_00000001407122B0_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
-extern volatile long long g_0000000141F664F0;   // 0x0000000141F664F0
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
 // 0x00000001411926F0
-void sub_00000001411926F0(void* p1, void* p2)   // callers pass two arguments that it does not use
-{
-    if (g_0000000141F664F0 == 2)
-        return;
-    sub_00000001407122B0_Callable tCallable;
-    tCallable.pVtbl = &g_000000014176AF18;
-    tCallable.pfnTarget = sub_00000001411920B0;
-    tCallable.bDone = false;
-    if (g_0000000141F664F0 == 2)
-        return;
-    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141F664F0, 1, 0);
-    if (nPrevious == 0)
-    {
-        tCallable.pVtbl->pfnInvoke(&tCallable);
-        g_0000000141F664F0 = 2;
-        return;
+bool bgs::protocol::account::v1::GetAuthorizedDataResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.GetAuthorizedDataResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated .bgs.protocol.account.v1.AuthorizedData data = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_data:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_data()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(10)) goto parse_data;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
     }
-    if (nPrevious != 1)
-        return;
-    do
-    {
-        Sleep(0);
-    } while (g_0000000141F664F0 == 1);
+  }
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.GetAuthorizedDataResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.GetAuthorizedDataResponse)
+  return false;
+#undef DO_
 }

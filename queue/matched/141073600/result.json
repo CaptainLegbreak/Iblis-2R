@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141073600",
+ "target": "RequestImpl_141073600::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_141073600, FunctionImplBase::FunctionImplBase, Function_141073600::Get, Function_141073600::Function_141073600, Function_141073600::Function_141073600, Function_141073600::~Function_141073600, Callable_141073600::Callable_141073600, Callable_141073600::Callable_141073600, Callable_141073600::~Callable_141073600, FunctionImpl_141073600::FunctionImpl_141073600, Send_141073600, ?0UFunctionImpl_141073600"
+ ],
+ "functions_verified": [
+  "0x0000000141073600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "75a7cc07546e877d384ac603eaf516e60800ad3a13d643d4dfc4d364dd39f226",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:27:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:49:41Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -46,9 +46,9 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void sub_000000014031AB20(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x000000014031AB20
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
@@ -81,15 +81,15 @@ static const int gnTextIndices[] = { -1, 0, 1, 2, 3, 4 };
 
 // NPC text for the quest: index 3 once the player has state 1, index 4 for a player on the quest's GUID list, and
 // otherwise, without state 0, the index for the quest's init step (-1, 0, 1, 2, 3, 4).
-// 0x0000000140421980
-void sub_0000000140421980(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+// 0x00000001403C9510
+void sub_00000001403C9510(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     unsigned int nNpcId;
     unsigned int nGUID;
     nGUID = nNpcId = -1;
     if (pQuestArg->pTarget)
         nNpcId = pQuestArg->pTarget->dwClassId;
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
     const int nQuest = pQuestData->nQuest;
     D2_ASSERT(pQuestFlags);
     const int bState0 = QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0);
@@ -105,7 +105,7 @@ void sub_0000000140421980(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             nGUID = pQuestArg->pPlayer->dwUnitId;
         if (QUESTS_CheckPlayerGUID(&pQuestData->tPlayerGUIDs, nGUID))
         {
-            sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, 4);
+            sub_000000014031AB20(pQuestData, pQuestArg->pTextControl, nNpcId, 4);
             return;
         }
         if (!pQuestData->nInitNo || bState0 || pQuestData->nInitNo >= 4)
@@ -114,5 +114,5 @@ void sub_0000000140421980(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (nIndex == -1 || (unsigned int)nIndex >= 6)
             return;
     }
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
+    sub_000000014031AB20(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
 }

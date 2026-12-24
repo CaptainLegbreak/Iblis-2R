@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408A6F20",
+ "target": "Vector_1408A6F20::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Inner_1408A6F20::Inner_1408A6F20, Inner_1408A6F20::operator=, Inner_1408A6F20::Destroy, Inner_1408A6F20::~Inner_1408A6F20, Entry_1408A6F20::Entry_1408A6F20, Entry_1408A6F20::operator=, Entry_1408A6F20::~Entry_1408A6F20, ??_GEntry_1408A6F20@@QEAAPEAXI@Z, Vector_1408A6F20::Allocate, Vector_1408A6F20::CopyRange, Vector_1408A6F20::CopyTail, Vector_1408A6F20::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x00000001408A6F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4353e0505a05e19cd39e9a22b380927cb43663597c00558c436758f339eb3690",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:24:32",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:35:03Z",
+   "released": "2026-12-22 06:37:34Z",
+   "reason": "near miss 882 vs 868: MakeGap(pos) for one slot of the 32-byte Entry vector (reserve recipe 1408A7290 + Entry move-assign via Inner Destroy+MoveFrom 1408A7A80; in-place paths share one return). Original spills r9 to its home at entry (dead; LTCG-specialized count?) and keeps separate dest pointers in the forward move loops; ours uses relative indexing. Same issue as 14090F4C0",
+   "compiles": 3,
+   "distance": 1014,
+   "last_problem": "Vector_1408A6F20::MakeGap: ours is 882 bytes, the original is 868",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40"
+}

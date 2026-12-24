@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405AF9B0",
+ "target": "sub_00000001405AF9B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405AF9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8323d05f9620eb7b777203496579f3142b7a6e5c69be80c92e634161311c0052",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:24:20",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:22:53",
+   "released": "2026-12-12 07:24:08",
+   "reason": "LTCG-kept base vtable store and store order in an inlined copy constructor; same as 0x14052CC20; candidate and NOTES kept",
+   "compiles": 2,
+   "distance": 11,
+   "last_problem": "sub_00000001405AF9B0: 11 byte(s) differ, first at +0x1e: ours 48 89 02 48 8b c2 f2 0f / original f2 0f 11 4a 18 48 89 02",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:06:46",
+   "released": "2026-12-19 03:06:58",
+   "reason": "clone_port from twin 0x0000000140346530: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:3: global g_000000014162BCF0 is declared void*[] here but char[] by its declarations in 51 unit(s); use that",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

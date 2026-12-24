@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140772180",
+ "target": "Text_140772180::sub_0000000140772180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Drop, Shared_00000001405A5060::Delete, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Data_140772180, HasText_140772180, Ref_140772180::Ref_140772180, Ref_140772180::operator=, Ref_140772180::Set, Ref_140772180::~Ref_140772180, Raw_140772180::~Raw_140772180, Make_140772180, Text_140772180::Text_140772180, Text_140772180::~Text_140772180, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140772180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x10 -> +0x8, +0x18 -> +0x20; 7 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "fc7c0b2e142642ee7a0bc0c23fc55548703f624903e538ea9b342bb5d202a141",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 09:08:01",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:20:41"
+}

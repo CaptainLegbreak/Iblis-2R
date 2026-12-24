@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C99B0",
+ "target": "Object_1408CB190::~Object_1408CB190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_1408C5EA0"
+ ],
+ "functions_verified": [
+  "0x00000001408C99B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "cad5fa0a1f4838c947af08fd7f376f3ada870f00654549e6002c80e2ffcc8ee2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:52:11",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:40:59Z",
+   "released": "2026-12-21 22:42:13Z",
+   "reason": "object destructor: port of 0x1408C5EA0 did not match: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\1408C99B0\\candidate.cpp(51): error C2588: '::~Object_1408CB190': illegal global destructor",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1408C99B0\\candidate.cpp(51): error C2588: '::~Object_1408CB190': illegal global destructor"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

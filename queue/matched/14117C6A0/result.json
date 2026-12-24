@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014117C6A0",
+ "target": "sub_000000014117C6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deletable_000000014117A5F0::HasBit"
+ ],
+ "functions_verified": [
+  "0x000000014117C6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "63b41940c6d58074694d67d0eedcc73a73dd4acb752377e4d8750dec6f9441be",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:15:28",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:17Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

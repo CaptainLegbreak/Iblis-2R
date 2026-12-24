@@ -72,27 +72,27 @@ class CharacterDeleted : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CharacterDeleted* New() const;   // 0x0000000140741A60
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140742290
+  CharacterDeleted* New() const;   // 0x00000001406D1D60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D2590
   void CopyFrom(const CharacterDeleted& from);
   void MergeFrom(const CharacterDeleted& from);
-  void Clear();   // 0x0000000140741AE0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D1DE0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407420A0
+  int ByteSize() const;   // 0x00000001406D23A0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140741BA0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D1EA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140741D90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140741FB0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D2090
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D22B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407425E0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D28E0
 
   // nested types ----------------------------------------------------
 
@@ -166,7 +166,7 @@ class CharacterDeleted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5fcharacter_5fdeleted_2eproto();
 
   void InitAsDefaultInstance();
-  static CharacterDeleted* default_instance_;   // 0x0000000141DDCE20
+  static CharacterDeleted* default_instance_;   // 0x0000000141CEDC10
 };
 // ===================================================================
 

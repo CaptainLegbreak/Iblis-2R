@@ -1,8 +1,8 @@
 [
  {
-  "chat": "2r-7a4c",
+  "chat": "2r-6yyw",
   "contributor": "claude",
-  "time": "2026-12-22 12:26:33Z",
-  "reason": "SSE bounding box; not attempted this pass"
+  "time": "2026-12-22 11:11:24Z",
+  "reason": "posts a type-erased callable (small-buffer functor with destroy slot) to a task queue; no verified functor type to build on"
  }
 ]

@@ -3,7 +3,7 @@ os.environ.pop('TMPDIR',None); os.chdir('/home/claude/iblis-2r'); sys.path[:0]=[
 import perm,score
 from score import *
 ns={};exec(open(sys.argv[1]).read(),ns); X=ns['TEXTS'];L=ns['LAB']
-T=perm.Target('0x140183680'); d='/root/s/perm/w/r27'; os.makedirs(d,exist_ok=True); b=d+'/base.cpp'; open(b,'w').write(X[0]); defs,refs=perm.markers(b)
+T=perm.Target('0x14014ED20'); d='/root/s/perm/w/r27'; os.makedirs(d,exist_ok=True); b=d+'/base.cpp'; open(b,'w').write(X[0]); defs,refs=perm.markers(b)
 C=collections.defaultdict(list)
 for i in range(0,len(X),32):
     ps=[]

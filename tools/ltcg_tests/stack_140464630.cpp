@@ -4,9 +4,9 @@
 
 struct D2DamageStrc;
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 union Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 struct DamageCallbackObject
 {
@@ -38,7 +38,7 @@ struct DamageCallbackStorage
         if (DamageCallbackObject* pObject = getObject())
         {
             pObject->~DamageCallbackObject();
-            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
+            sub_000000014005EF70(reinterpret_cast<Tagged14005F1C0*>(this));
         }
     }
 };
@@ -71,7 +71,7 @@ struct DamageList
         if (nCapacity >= 0)
         {
             void* const pAllocation = pData;
-            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
+            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
             pAllocator->pVTable->pfFree(pAllocator, pAllocation);
         }
     }
@@ -137,17 +137,17 @@ struct D2AreaDamageStrc
 struct D2AuraCallbackStrc;
 typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
 
-const D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+const D2SkillsTxt* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 // iblis: differs the same object under the type this unit uses
-struct Object_1402019A0;
-int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001403B5D90(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5D90
+struct Object_1401B5340;
+int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_000000014036A060(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x000000014036A060
 struct Unit;
-struct Damage_1403B5C20;
-int sub_00000001403B5C20(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
-int sub_00000001403AD540(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x00000001403AD540
-void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* szFile, int nLine);   // 0x00000001403ACFE0
+struct Damage_140369EF0;
+int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);   // 0x0000000140369EF0
+int sub_0000000140361830(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140361830
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* szFile, int nLine);   // 0x00000001403612D0
 
 inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit)
 {
@@ -175,14 +175,14 @@ inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int 
     D2CoordStrc tCoord;
     tCoord.nX = nX;
     tCoord.nY = nY;
-    SKILLS_FindTargetsAtPosition(pGame, pUnit, tCoord, nRange, 0x8583, sub_00000001403AD540, &tArgs, nFlags);
+    SKILLS_FindTargetsAtPosition(pGame, pUnit, tCoord, nRange, 0x8583, sub_0000000140361830, &tArgs, nFlags);
 }
 
 // Siege beast stomp: damages everything around the unit.
-// 0x0000000140464630
+// 0x0000000140418E90
 int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    const D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    const D2SkillsTxt* pSkillsTxtRecord = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxtRecord)
         return 0;
     UNITS_SetUnitFlag40(pUnit);
@@ -192,9 +192,9 @@ int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
     damage.dwHitFlags |= pSkillsTxtRecord->dwHitFlags;
     if (pSkillsTxtRecord->nEffectParam)
         damage.aOtherFields[11] = pSkillsTxtRecord->nEffectParam;
-    sub_00000001403B5D90(pUnit, &damage, nSkillId, nSkillLevel);
-    sub_00000001403B5C20(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Damage_1403B5C20*>(&damage), nSkillId, nSkillLevel);
-    const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
+    sub_000000014036A060(pUnit, &damage, nSkillId, nSkillLevel);
+    sub_0000000140369EF0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Damage_140369EF0*>(&damage), nSkillId, nSkillLevel);
+    const int nRange = sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
     SKILLS_DamageArea(pGame, pUnit, 0, 0, nRange, &damage, 0, D2OptionalAreaStrc());
     return 1;
 }

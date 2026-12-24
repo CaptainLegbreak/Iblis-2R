@@ -6,5 +6,5 @@
 Hand-written assembly, not compiler output: an rbp frame that spills all four argument registers to their home
 slots, saves xmm6/xmm7 with movdqa below rsp and then pushes rsi/rdi (x264/libvpx yasm x86inc prologue style), then
 a 6-tap pmullw/paddsw filter over rows at stride arg4 with coefficients from the 7th argument. It sits in the
-unaligned run of hand-written SIMD routines at 0x140001000-0x140030000 (most roots there start at odd addresses).
+unaligned run of hand-written SIMD routines at 0x140001000-0x14002FE20 (most roots there start at odd addresses).
 Almost certainly third-party codec assembly (libvpx); it should be marked middleware, which is the survey owner's call.

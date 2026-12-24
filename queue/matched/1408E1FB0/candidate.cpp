@@ -1,0 +1,63 @@
+#include "D2R/Allocator.h"
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Buffer_1408E1FB0
+{
+    void* pData;                  // 0x00
+    long long nCount;             // 0x08
+    long long nCapacity;          // 0x10 (negative when the storage is not owned)
+
+    ~Buffer_1408E1FB0()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
+    }
+};
+
+void Release(void* pMember);   // 0x000000014089C0D0
+// iblis: differs takes the member it releases in rcx; the starter stubs elsewhere declare it with no parameters
+
+struct Member_1408E1FB0
+{
+    void* pValue;
+    ~Member_1408E1FB0()
+    {
+        if (pValue)
+            Release(pValue);
+    }
+};
+
+struct Object_1408E1FB0
+{
+    char unk0x00[0x08];
+    Buffer_1408E1FB0 tBuffer;     // 0x08
+    char unk0x20[0xC0 - 0x20];
+    Member_1408E1FB0 tMember;     // 0xC0
+};
+
+// Scalar deleting destructor (compiler-made in the original): releases the member at +0xC0 and the buffer, then
+// frees the object when asked to.
+// 0x00000001408E1FB0
+Object_1408E1FB0* sub_00000001408E1FB0(Object_1408E1FB0* pThis, unsigned int nFlags)
+{
+    pThis->tMember.~Member_1408E1FB0();
+    pThis->tBuffer.~Buffer_1408E1FB0();
+    if (nFlags & 1)
+    {
+        IAllocator* pAllocator = GetAllocator();
+        if (pThis)
+            pAllocator->Free(pThis);
+    }
+    return pThis;
+}

@@ -1,20 +1,31 @@
-// bgs::protocol::account::v1::AccountPrivacySetting::MergeFrom, as protoc wrote it in account_types.pb.cc
+// bgs::protocol::account::v1::GameAccountFlagUpdateRequest::SerializeWithCachedSizes, as protoc wrote it in account_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_types.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+#include "bgs/low/pb/client/account_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014118B1C0
-#line 14638 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\account_types.pb.cc"
-void bgs::protocol::account::v1::AccountPrivacySetting::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const AccountPrivacySetting* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const AccountPrivacySetting*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+void bgs::protocol::account::v1::GameAccountFlagUpdateRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GameAccountFlagUpdateRequest)
+  // optional .bgs.protocol.account.v1.GameAccountHandle game_account = 1;
+  if (has_game_account()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->game_account(), output);
   }
+
+  // optional uint64 flag = 2;
+  if (has_flag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(2, this->flag(), output);
+  }
+
+  // optional bool active = 3;
+  if (has_active()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->active(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GameAccountFlagUpdateRequest)
 }

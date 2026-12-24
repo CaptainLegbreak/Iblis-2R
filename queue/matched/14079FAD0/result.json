@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014079FAD0",
+ "target": "sub_000000014079FAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_14079FAD0::Data, Release, Value_14079FAD0::operator==, Enum_14079FAD0::FindName, Enum_14079FAD0::FindValue, ReadNumbers, ReadValue"
+ ],
+ "functions_verified": [
+  "0x000000014079FAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ebec49c10d19a3134499cac0fd08c030c28709da7ef2a677ce97238899b931d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:23:21",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

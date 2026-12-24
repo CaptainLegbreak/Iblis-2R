@@ -3,7 +3,7 @@
  "va": "0x0000000140820740",
  "target": "sub_0000000140820740",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Minimum_140820740, Maximum_140820740"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_140820740::~MetaHandle_140820740"
  ],
  "functions_verified": [
   "0x0000000140820740"
@@ -11,15 +11,16 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "d61c7aaf488247b61e4fd54398cf23be7c842b52a8e2a828f48d38c3c5b0698f",
+ "source_sha256": "7dcdc90cfe5a5520a617010bec8c1f0380cd10d3b0fe98e962f49d40187babdb",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-19 21:16:22",
- "contributor": "claude-cloud7",
- "chat": "2r-l7c7",
+ "std": "c++17",
+ "time": "2026-12-20 13:17:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-19 22:09:39"
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
 }

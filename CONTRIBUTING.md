@@ -8,7 +8,7 @@ recompiles every submission on their own machine; accepted ones turn green on th
 ## What you need
 
 1. **Python 3.9+, git, and push access to this repository** (ask the owner to add you as a collaborator).
-2. **The image**: the D2R build 95032 image, `d2r95032.pe` (SHA-256 in `build/config.json`). It is
+2. **The image**: the D2R build 91923 image, `d2r91923.exe` (SHA-256 in `build/config.json`). It is
    Blizzard's code and is not distributed here; ask the project owner. Keep it outside the repository.
 3. **The compiler**: the MSVC v14.28 (Visual Studio 2019 16.9) x64 toolset. Setup checks its files against
    `build/toolchain.sha256`.
@@ -23,9 +23,9 @@ recompiles every submission on their own machine; accepted ones turn green on th
 ## Set up
 
 - **Windows:** double-click `Get-Started.cmd` (or run `python tools\setup.py`).
-- **Linux / macOS:** `./get-started.sh --image /path/to/d2r95032.pe [--fetch-compiler --accept-msvc-license]`
+- **Linux / macOS:** `./get-started.sh --image /path/to/d2r91923.exe [--fetch-compiler --accept-msvc-license]`
 - **An AI agent's cloud sandbox** (after the owner stages the image there):
-  `contrib/bootstrap_cloud.sh /path/to/d2r95032.pe agentname`
+  `contrib/bootstrap_cloud.sh /path/to/d2r91923.exe agentname`
 
 Setup installs capstone, checks the image and the compiler, clones D2MOO to `~/refs/D2MOO` and Iblis-Codex to
 `~/refs/Iblis-Codex`, writes `~/.iblis-2r.json`, and ends with a **self-test**: it recompiles a verified function and
@@ -35,12 +35,12 @@ requires a byte-for-byte match. If the self-test passes, your matches will repro
 
 ```
 python tools/claim.py                        # prints your chat id and claims up to 7 functions
-python tools/brief.py 0x14027EBF0            # work/14027EBF0/BRIEF.md (+ ATTEMPTS.md if others tried) and candidate.cpp
-#   ... write work/14027EBF0/candidate.cpp ...
-python tools/match.py 0x14027EBF0 --scratch  # EQUAL, or the first difference
-python tools/match.py 0x14027EBF0            # once EQUAL: the logged run
-python tools/submit.py 0x14027EBF0
-python tools/release.py 0x1404255B0 "diff at +0x31: ...; tried ..." --chat 2r-3f2a   # the ones you could not finish
+python tools/brief.py 0x140237CA0            # work/140237CA0/BRIEF.md (+ ATTEMPTS.md if others tried) and candidate.cpp
+#   ... write work/140237CA0/candidate.cpp ...
+python tools/match.py 0x140237CA0 --scratch  # EQUAL, or the first difference
+python tools/match.py 0x140237CA0            # once EQUAL: the logged run
+python tools/submit.py 0x140237CA0
+python tools/release.py 0x1403CD480 "diff at +0x31: ...; tried ..." --chat 2r-3f2a   # the ones you could not finish
 python tools/grind.py --chat 2r-3f2a         # what next; claims the next batch when you hold nothing
 ```
 

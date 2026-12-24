@@ -3,7 +3,7 @@
  "va": "0x0000000140839D60",
  "target": "sub_0000000140839D60",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Prefix_14083A120::Prefix_14083A120, Handle_140839D60::Handle_140839D60, Record_140839D60::Record_140839D60, move, uninitialized_move, _Adl_verify_range, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, _Uninitialized_move_unchecked, _Seek_wrapped, PEAURecord_140839D60::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAURecord_140839D60::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAURecord_140839D60::?$_Uninitialized_backout::_Release, move, _Emplace_back, forward, _Destroy_range, forward, _Construct_in_place, addressof, _Voidify_iter"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_140839D60::BasicAny_140839D60, BasicAny_140839D60::BasicAny_140839D60, BasicAny_140839D60::BasicAny_140839D60, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_140839D60::~MetaHandle_140839D60"
  ],
  "functions_verified": [
   "0x0000000140839D60"
@@ -11,27 +11,16 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "ea4529e08723343319cf0102acb5d110f60ccdaf3b483061d235027833224de3",
+ "source_sha256": "cd806eb50fdff7fca74b7d731ea1e2f806d7095fc914300ed4c64847abf32e34",
  "cl": "19.28.29924",
  "std": "c++17",
- "time": "2026-12-16 21:09:10",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-21 04:36:35",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:17:38Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:35"
 }

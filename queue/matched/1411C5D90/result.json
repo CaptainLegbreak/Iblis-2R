@@ -1,59 +1,51 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411C5D90",
- "target": "Message_141251750::sub_00000001411C5D90",
+ "target": "sub_00000001411C5D90",
  "problems": [
-  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::sub_00000001411C5D90"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1411C5D90::String_1411C5D90, String_1411C5D90::~String_1411C5D90, StringView_1411C5D90::StringView_1411C5D90, Compare_1411C5D90, RpcResult_1411C5D90::RpcResult_1411C5D90, RpcResult_1411C5D90::~RpcResult_1411C5D90, Payload_1412F4B00::Get, Payload_1412F4B00::operator(), ResponseHandler_1411C5D90::ResponseHandler_1411C5D90, ResponseHandler_1411C5D90::operator new, RepeatedField_1411C5D90::RepeatedField_1411C5D90, Message_1411E8CE0::Message_1411E8CE0, Message_1411E8CE0::SetToken"
  ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x00000001411C5D90"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "b284a0a6877a2d1707246159ce404c95c2c83bf4e80bda6f6fd4fc960d792394",
+ "source_sha256": "953a4ef70bc642da38f885cf05996afc5877f9368f60ba5c663f9f22dc710bcb",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-19 03:51:45",
- "contributor": "claude",
- "chat": "2r-7iaq",
- "attempts": 2,
- "history": [
-  {
-   "chat": "2r-c1a7",
-   "contributor": "claude-cloud-c1",
-   "claimed": "2026-12-15 13:32:13",
-   "released": "2026-12-15 13:34:54",
-   "reason": "Protobuf Clear family of 0x1411775B0: only the rdi save slot differs ([rsp+0x38] vs ours [rsp+0x30]); the original keeps rcx's home slot reserved (see NOTES, likely /GL codegen).",
-   "compiles": 7,
-   "distance": 2,
-   "last_problem": "sub_00000001411C5D90: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
-   "best": true
-  },
-  {
-   "chat": "2r-c15q",
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-15 23:21:45",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "opt": null,
+ "time": "2026-12-22 08:30:25",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 03:57:28",
+ "verified": "2026-12-22 10:12:52",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T13:09:24Z",
+   "verified": "2026-12-23T01:08:04Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

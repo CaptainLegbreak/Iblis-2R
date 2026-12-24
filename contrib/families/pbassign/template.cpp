@@ -13,9 +13,9 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_000000014005EEE0(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005EEE0
+void sub_00000001409F2240();   // 0x00000001409F2240
 
 struct IAllocator
 {
@@ -26,23 +26,23 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
+extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_0000000141E3F510)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_0000000141E3F448.pVtbl = g_000000014169B820;
+        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
     }
-    return g_0000000141F2E780;
+    return g_0000000141E3F510;
 }
 
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
 
 struct ProtobufMutex_ProtoMerge
 {
@@ -95,7 +95,7 @@ struct ProtoString_ProtoMerge
         if ((long long)nCapacity >= 0)
         {
             char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            sub_0000000140B3AC60()->Free(pDataCopy);
         }
     }
 };
@@ -119,7 +119,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005EEE0((void*)&message_, (void*)szText, (__int64)(N - 1));
         return *this;
     }
 
@@ -136,7 +136,7 @@ struct LogFinisher_ProtoMerge
 
 typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
                                            const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
 
 inline void LogMessage_ProtoMerge::Finish()
 {
@@ -144,14 +144,14 @@ inline void LogMessage_ProtoMerge::Finish()
 
     if (level_ != 3)
     {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
     }
 
     if (!suppress)
     {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
     }
 
     if (level_ == 3)
@@ -165,21 +165,21 @@ inline void LogMessage_ProtoMerge::Finish()
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 // google::protobuf (2.6): descriptors and the generated messages' reflection.
-struct Descriptor_140712050
+struct Descriptor_1406A2350
 {
     char unk0x00[0x38];
 };
-struct FileDescriptor_140712050
+struct FileDescriptor_1406A2350
 {
     char unk0x00[0x50];
-    const Descriptor_140712050* message_types_;     // 0x50
+    const Descriptor_1406A2350* message_types_;     // 0x50
 
-    const Descriptor_140712050* message_type(int nIndex) const { return message_types_ + nIndex; }
+    const Descriptor_1406A2350* message_type(int nIndex) const { return message_types_ + nIndex; }
 };
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 
-struct ProtoName_140712050
+struct ProtoName_1406A2350
 {
     char* pData;
     unsigned long long nSize;
@@ -187,43 +187,43 @@ struct ProtoName_140712050
     char aBuffer[16];
 
     template <unsigned int N>
-    __forceinline ProtoName_140712050(const char (&szText)[N])
+    __forceinline ProtoName_1406A2350(const char (&szText)[N])
     {
-        sub_000000014005CDA0((String_140035890*)this, szText, N - 1);
+        sub_000000014005CDB0((String_1400357E0*)this, szText, N - 1);
     }
-    __forceinline ~ProtoName_140712050()
+    __forceinline ~ProtoName_1406A2350()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
             char* pText = pData;
-            sub_0000000140BB4BD0()->Free(pText);
+            sub_0000000140B3AC60()->Free(pText);
         }
     }
 };
 
-struct DescriptorPool_140712050
+struct DescriptorPool_1406A2350
 {
-    static const DescriptorPool_140712050* const& generated_pool();
-    const FileDescriptor_140712050* FindFileByName(const ProtoName_140712050& tName) const;   // 0x0000000140A80A00
+    static const DescriptorPool_1406A2350* const& generated_pool();
+    const FileDescriptor_1406A2350* FindFileByName(const ProtoName_1406A2350& tName) const;   // 0x0000000140A06C70
 };
-void sub_0000000140A80830();   // 0x0000000140A80830
-extern const DescriptorPool_140712050* g_0000000141F25BB0;   // 0x0000000141F25BB0
-__forceinline const DescriptorPool_140712050* const& DescriptorPool_140712050::generated_pool()
+void sub_0000000140A06AA0();   // 0x0000000140A06AA0
+extern const DescriptorPool_1406A2350* g_0000000141E36940;   // 0x0000000141E36940
+__forceinline const DescriptorPool_1406A2350* const& DescriptorPool_1406A2350::generated_pool()
 {
-    sub_0000000140A80830();
-    return g_0000000141F25BB0;
+    sub_0000000140A06AA0();
+    return g_0000000141E36940;
 }
 // MessageFactory::generated_factory()
-void* sub_0000000140A69D80();   // 0x0000000140A69D80
+void* sub_00000001409F0070();   // 0x00000001409F0070
 
-struct Message_140712050;
-extern void* g_000000014176BFB8[];   // 0x000000014176BFB8
+struct Message_1406A2350;
+extern void* g_000000014167EDC8[];   // 0x000000014167EDC8
 
-struct GeneratedMessageReflection_140712050
+struct GeneratedMessageReflection_1406A2350
 {
     void** pVtbl;                                   // 0x00
-    const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
+    const Descriptor_1406A2350* descriptor_;        // 0x08
+    const Message_1406A2350* default_instance_;     // 0x10
     const void* default_oneof_instance_;            // 0x18
     const int* offsets_;                            // 0x20
     int has_bits_offset_;                           // 0x28
@@ -231,23 +231,23 @@ struct GeneratedMessageReflection_140712050
     int unknown_fields_offset_;                     // 0x30
     int extensions_offset_;                         // 0x34
     int object_size_;                               // 0x38
-    const DescriptorPool_140712050* descriptor_pool_;   // 0x40
+    const DescriptorPool_1406A2350* descriptor_pool_;   // 0x40
     void* message_factory_;                         // 0x48
 
-    __forceinline GeneratedMessageReflection_140712050(const Descriptor_140712050* const& descriptor, Message_140712050* const& default_instance,
+    __forceinline GeneratedMessageReflection_1406A2350(const Descriptor_1406A2350* const& descriptor, Message_1406A2350* const& default_instance,
                                          const int offsets[], int has_bits_offset, int unknown_fields_offset, int extensions_offset,
-                                         const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
+                                         const DescriptorPool_1406A2350* const& descriptor_pool, void* factory, int object_size)
     {
         descriptor_ = descriptor;
         default_instance_ = default_instance;
-        const DescriptorPool_140712050* p = descriptor_pool;
-        pVtbl = g_000000014176BFB8;
+        const DescriptorPool_1406A2350* p = descriptor_pool;
+        pVtbl = g_000000014167EDC8;
         offsets_ = offsets;
         has_bits_offset_ = has_bits_offset;
         unknown_fields_offset_ = unknown_fields_offset;
         extensions_offset_ = extensions_offset;
         object_size_ = object_size;
-        descriptor_pool_ = p == nullptr ? DescriptorPool_140712050::generated_pool() : p;
+        descriptor_pool_ = p == nullptr ? DescriptorPool_1406A2350::generated_pool() : p;
         message_factory_ = factory;
     }
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }

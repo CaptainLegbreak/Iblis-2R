@@ -1,18 +1,13 @@
-// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417933A8[];   // 0x00000001417933A8
+// Toggles the flag at +0x40.
 
-struct Callable
+struct sub_0000000140C9A5F0_Object
 {
-    void** pVtbl;
-    void* pCapture;
+    char unk0x00[0x40];
+    bool bFlag;                     // +0x40
 };
 
 // 0x0000000140C9A5F0
-Callable* sub_0000000140C9A5F0(const Callable* pThis, Callable* pWhere)
+void sub_0000000140C9A5F0(sub_0000000140C9A5F0_Object* pObject)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pCapture = pThis->pCapture;
-    pWhere->pVtbl = g_00000001417933A8;
-    return pWhere;
+    pObject->bFlag = !pObject->bFlag;
 }

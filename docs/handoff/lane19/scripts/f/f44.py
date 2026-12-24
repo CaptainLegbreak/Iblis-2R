@@ -18,12 +18,12 @@ SHAM2='''struct D2FetishShamanArgsStrc
     char unk0x38[0x68 - 0x38];
 };
 int sub_00000001404A6140(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2FetishShamanArgsStrc* pArgs);   // 0x00000001404A6140
-bool sub_0000000140280D90(D2UnitStrc* pUnit);   // 0x0000000140280D90
-void sub_0000000140494AD0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, void* pContext, void* pfnCallback);   // 0x0000000140494AD0
-int sub_000000014042C2B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);   // 0x000000014042C2B0
+bool sub_0000000140239DF0(D2UnitStrc* pUnit);   // 0x0000000140239DF0
+void sub_00000001404491F0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, void* pContext, void* pfnCallback);   // 0x00000001404491F0
+int sub_00000001403D44E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);   // 0x00000001403D44E0
 inline void AIUTIL_FindBossTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback)
 {
-    sub_0000000140494AD0(pGame, pUnit, nullptr, pContext, pfnCallback);
+    sub_00000001404491F0(pGame, pUnit, nullptr, pContext, pfnCallback);
 }
 inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
@@ -45,33 +45,33 @@ F('1404A6390','AITHINK_Fn065_FetishShaman: burns a target within its skill level
         tCommand.nCommand = 1;
         tCommand.y = UNITS_GetUnitId(pTarget);
         tCommand.nTargetType = UNITS_GetUnitType(pTarget);
-        sub_00000001403399D0(pGame, pUnit, &tCommand);
+        sub_00000001402EEF70(pGame, pUnit, &tCommand);
         '''+US(0,0,'pTarget',0)+'''
         return;
     }
     if (STATES_CheckState(pUnit, 12))
-        sub_000000014029D1C0(pUnit, 12, 0);
+        sub_00000001402554A0(pUnit, 12, 0);
     D2FetishShamanArgsStrc tArgs;
 @FA@
-    if (sub_0000000140280D90(pUnit))
+    if (sub_0000000140239DF0(pUnit))
     {
         tArgs.nHealCapability = tArgs.nHealCapability ? tArgs.nHealCapability : 1;
         AIUTIL_FindBossTarget(pGame, pUnit, &tArgs, (void*)sub_00000001404A6140);
     }
     else
-        sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404A6140, 1);
+        sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001404A6140, 1);
     D2UnitStrc* pDeadTarget = tArgs.pClosestDeadTarget;
-    if (pDeadTarget && CH(0) && sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[2], pDeadTarget, 0, 0))
+    if (pDeadTarget && CH(0) && sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[2], pDeadTarget, 0, 0))
     {
         AiCommand tCommand;
         tCommand.nCommand = 10;
         tCommand.y = pDeadTarget->dwUnitId;
         tCommand.nTargetType = 1;
-        sub_00000001403399D0(pGame, pUnit, &tCommand);
+        sub_00000001402EEF70(pGame, pUnit, &tCommand);
         if (tArgs.nDeadDistance > PARAM(2))
-            sub_000000014042D400(pGame, pUnit, pDeadTarget, 10, 0);
+            sub_00000001403D5630(pGame, pUnit, pDeadTarget, 10, 0);
         else
-            sub_000000014042C2B0(pGame, pUnit, pMonStatsTxt->nSkill[2], (unsigned long long)pDeadTarget);
+            sub_00000001403D44E0(pGame, pUnit, pMonStatsTxt->nSkill[2], (unsigned long long)pDeadTarget);
         return;
     }
     if (CH(3))
@@ -80,14 +80,14 @@ F('1404A6390','AITHINK_Fn065_FetishShaman: burns a target within its skill level
         return;
     }
     IDLE(10);
-''',extra=SHAM2+'void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0\n',PRE=(H_STATE,MEGA),axes=dict(FA=[''.join('    tArgs.%s;\n'%x for x in o) for o in (
+''',extra=SHAM2+'void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0\n',PRE=(H_STATE,MEGA),axes=dict(FA=[''.join('    tArgs.%s;\n'%x for x in o) for o in (
  ('pClosestDeadTarget = nullptr','nDeadDistance = 0x7FFFFFFF','nMaxDistance = PARAM(4) * PARAM(4)','pClosestAliveTarget = nullptr','nAliveDistance = 0x7FFFFFFF','nAliveTargets = 0','nHealCapability = PARAM(1)'),
  ('pClosestDeadTarget = nullptr','pClosestAliveTarget = nullptr','nDeadDistance = 0x7FFFFFFF','nAliveDistance = 0x7FFFFFFF','nMaxDistance = PARAM(4) * PARAM(4)','nHealCapability = PARAM(1)','nAliveTargets = 0'),
  ('nDeadDistance = 0x7FFFFFFF','pClosestDeadTarget = nullptr','pClosestAliveTarget = nullptr','nAliveDistance = 0x7FFFFFFF','nMaxDistance = PARAM(4) * PARAM(4)','nHealCapability = PARAM(1)','nAliveTargets = 0'))]),needs='useskill skillrec states tables command cmdset findcb place game',limit=800)
 MEPH='''struct Unit;
-int sub_0000000140282EB0(Unit*, Unit*, int);   // 0x0000000140282EB0
-int sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x000000014042D400
-D2UnitStrc* sub_00000001404A2210(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MonStatsTxt* pMonStatsTxt, D2UnitStrc* pTarget, unsigned char nDifficulty);   // 0x00000001404A2210
+int sub_000000014023BF10(Unit*, Unit*, int);   // 0x000000014023BF10
+int sub_00000001403D5630(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x00000001403D5630
+D2UnitStrc* sub_0000000140456910(D2GameStrc* pGame, D2UnitStrc* pUnit, D2MonStatsTxt* pMonStatsTxt, D2UnitStrc* pTarget, unsigned char nDifficulty);   // 0x0000000140456910
 inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
 {
     UnitEvent* pEvent = pUnit->pLinkedUnits;
@@ -95,13 +95,13 @@ inline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType
     {
         UnitEvent* pNext = pEvent->pNext;
         if (pEvent->type == nType)
-            sub_0000000140335020(pGame, pEvent);
+            sub_00000001402EB5B0(pGame, pEvent);
         pEvent = pNext;
     }
 }
 '''
 MBODY='''
-    const int nLife = sub_0000000140281450(pUnit);
+    const int nLife = sub_000000014023A4B0(pUnit);
     int nInjury = (100 - nLife) / 5;
     if (nInjury < 0)
         nInjury = 0;
@@ -123,7 +123,7 @@ MBODY='''
         if (pAiControl->dwAiParam[1])
         {
             ++pAiControl->dwAiParam[1];
-            pTarget = sub_00000001404A2210(pGame, pUnit, pMonStatsTxt, pTarget, nDifficulty);
+            pTarget = sub_0000000140456910(pGame, pUnit, pMonStatsTxt, pTarget, nDifficulty);
             int nCount = 0;
             for (int i = 0; i < 8; ++i)
             {
@@ -136,7 +136,7 @@ MBODY='''
                 const int nPercent = 100 / nCount;
                 const int nRoll = @CHF@;
                 int bBlocked = 0;
-                if (nDifficulty > 0 && pTarget && sub_0000000140282EB0((Unit*)pUnit, (Unit*)pTarget, 4))
+                if (nDifficulty > 0 && pTarget && sub_000000014023BF10((Unit*)pUnit, (Unit*)pTarget, 4))
                     bBlocked = 1;
                 if (nDifficulty > 0 && (bBlocked || nDistance > 30))
                     '''+US(0,5,'pTarget',0)+'''
@@ -180,10 +180,10 @@ MBODY='''
     case 4:
         nState = 0;
         AITACTICS_SetAiParam(pUnit, 0, 50, 0);
-        if (!sub_000000014042D400(pGame, pUnit, pTarget, 6, 0))
+        if (!sub_00000001403D5630(pGame, pUnit, pTarget, 6, 0))
         {
             D2GAME_EVENTS_Delete(pGame, pUnit, 2);
-            if (!sub_000000014042D620(pGame, pUnit, pTarget, 2, 12, 6))
+            if (!sub_00000001403D5850(pGame, pUnit, pTarget, 2, 12, 6))
                 AITACTICS_WalkCloseToUnit(pGame, pUnit, 12);
         }
         break;
@@ -220,7 +220,7 @@ inline int SEED_RollRange2(D2SeedStrc* pSeed, int nMin, int nMax)
 }
 """
 MAX_['R33']=['SEED_RollRange(pSeed, 3, 6)','SEED_RollRange2(pSeed, 3, 6)','SEED_RollRange(&pUnit->pSeed, 3, 6)','SEED_RollRange2(&pUnit->pSeed, 3, 6)']
-F('1404A2390','AITHINK_Fn050_Mephisto: goes by a state that it keeps: rests, backs off, casts for a while by how many skills it has, strikes, or chases.',['DCTANKM','DCTAKMN','DCTKMAN','DCTAMNK'],MBODY,extra=R33H+MEPH,okx=lambda c:c['PS']==1 or c['R33'] in(2,3),axes=dict(MAX_,C1=C1X[:1]),needs='life walkclose walkaway attack walkf game useskill escape event',limit=800)
+F('140456A90','AITHINK_Fn050_Mephisto: goes by a state that it keeps: rests, backs off, casts for a while by how many skills it has, strikes, or chases.',['DCTANKM','DCTAKMN','DCTKMAN','DCTAMNK'],MBODY,extra=R33H+MEPH,okx=lambda c:c['PS']==1 or c['R33'] in(2,3),axes=dict(MAX_,C1=C1X[:1]),needs='life walkclose walkaway attack walkf game useskill escape event',limit=800)
 
 UBER="""struct D2UbersArgsStrc
 {
@@ -234,12 +234,12 @@ UBER="""struct D2UbersArgsStrc
     int nDistance;                          // 0x14
     char unk0x18[0x68 - 0x18];
 };
-int sub_00000001404155A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UbersArgsStrc* pArgs);   // 0x00000001404155A0
-D2UnitStrc* sub_00000001404A2E60(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404A2E60
+int sub_00000001403BD0C0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UbersArgsStrc* pArgs);   // 0x00000001403BD0C0
+D2UnitStrc* sub_0000000140457560(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140457560
 // iblis: differs the game under the type name this unit uses
-void sub_00000001404A2CA0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pSource);   // 0x00000001404A2CA0
+void sub_00000001404573A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pSource);   // 0x00000001404573A0
 """
-PREU="""    const int nLife = sub_0000000140281450(pUnit);
+PREU="""    const int nLife = sub_000000014023A4B0(pUnit);
     int nInjury = (100 - nLife) / 5;
     if (nInjury < 0)
         nInjury = 0;
@@ -253,7 +253,7 @@ PREU="""    const int nLife = sub_0000000140281450(pUnit);
     tArgs.nDiabloSpawners = 0;
     tArgs.nOthers = 0;
     tArgs.nDistance = 0x7FFFFFFF;
-    sub_0000000140414A50(pGame, pTarget ? pTarget : pUnit, &tArgs, (void*)sub_00000001404155A0, 1);
+    sub_00000001403BC5D0(pGame, pTarget ? pTarget : pUnit, &tArgs, (void*)sub_00000001403BD0C0, 1);
     int bOthers = tArgs.bUberDiablo || tArgs.bUberBaal;
     if (!bOthers && pTarget)
     {
@@ -265,21 +265,21 @@ PREU="""    const int nLife = sub_0000000140281450(pUnit);
         tOwnArgs.nBaalMinions = 0;
         tOwnArgs.nDiabloSpawners = 0;
         tOwnArgs.nOthers = 0;
-        sub_0000000140414A50(pGame, pUnit, &tOwnArgs, (void*)sub_00000001404155A0, 1);
+        sub_00000001403BC5D0(pGame, pUnit, &tOwnArgs, (void*)sub_00000001403BD0C0, 1);
         bOthers = tOwnArgs.bUberDiablo || tOwnArgs.bUberBaal;
     }
     if (!bOthers && tArgs.nBaalMinions < 30 || tArgs.nBaalMinions < 15)
-        sub_00000001404A2CA0(pGame, pUnit, sub_00000001404A2E60(pGame, pUnit));
+        sub_00000001404573A0(pGame, pUnit, sub_0000000140457560(pGame, pUnit));
 """
 _c=MBODY[:MBODY.index('@XO@')]
-F('1404A30D0','AITHINK_Fn148_UberMephisto: as Mephisto, and calls up minions while its brothers are away or few are about.',['DCTANMK','DTCANMK','DCTANKM','DTANMKC','DTANKMC','CDTANMK','TDCANMK','DTACNMK','DZTANMK','DTANMKZ','KDCTANM','DKCTANM','DCKTANM','DTKANMC'],PREU+MBODY[len(_c):],extra=R33H+MEPH+UBER,okx=lambda c:c['PS']==1 or c['R33'] in(2,3),axes=dict(MAX_,C1=C1X[:1]),needs='findcb life walkclose walkaway attack walkf game useskill escape event',limit=800)
-HP="""struct Record_1400DD730
+F('1404577D0','AITHINK_Fn148_UberMephisto: as Mephisto, and calls up minions while its brothers are away or few are about.',['DCTANMK','DTCANMK','DCTANKM','DTANMKC','DTANKMC','CDTANMK','TDCANMK','DTACNMK','DZTANMK','DTANMKZ','KDCTANM','DKCTANM','DCKTANM','DTKANMC'],PREU+MBODY[len(_c):],extra=R33H+MEPH+UBER,okx=lambda c:c['PS']==1 or c['R33'] in(2,3),axes=dict(MAX_,C1=C1X[:1]),needs='findcb life walkclose walkaway attack walkf game useskill escape event',limit=800)
+HP="""struct Record_1400C5F30
 {
     char unk0x00[0xBC];
     int nRangeCalc;                         // 0xBC
 };
-Record_1400DD730* sub_00000001400DD730(unsigned char nVersion, int nId);   // 0x00000001400DD730
-int MISSILE_EvaluateMissileFormula(unsigned char nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, unsigned int nCalc, int nMissileId, int nLevel);   // 0x00000001402C1B20
+Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);   // 0x00000001400C5F30
+int MISSILE_EvaluateMissileFormula(unsigned char nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, unsigned int nCalc, int nMissileId, int nLevel);   // 0x000000014028D750
 inline D2DifficultyLevelsTxt* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char nVersion, unsigned char nDifficulty)
 {
     D2DataTablesStrc* pDataTables = DATATBLS_GetDataTables(nVersion);
@@ -288,7 +288,7 @@ inline D2DifficultyLevelsTxt* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned cha
         nIndex = pDataTables->nDifficultyLevelsTxtRecordCount - 1;
     return &pDataTables->pDifficultyLevelsTxt[nIndex];
 }
-inline int MISSILE_GetRangeForMonster(unsigned char nVersion, unsigned char nDifficulty, D2UnitStrc* pUnit, Record_1400DD730* pRecord, @MI@)
+inline int MISSILE_GetRangeForMonster(unsigned char nVersion, unsigned char nDifficulty, D2UnitStrc* pUnit, Record_1400C5F30* pRecord, @MI@)
 {
     D2DifficultyLevelsTxt* pLevels = DATATBLS_GetDifficultyLevelsTxtRecord(nVersion, nDifficulty);
 @LX@
@@ -300,7 +300,7 @@ struct D2CoordStrc
 };
 extern const D2CoordStrc g_aHighPriestSkillOffsets[4];   // 0x0000000141734150
 struct D2AiFindArgsStrc;
-void sub_00000001404AA440();   // 0x00000001404AA440
+void sub_000000014045EB60();   // 0x000000014045EB60
 // iblis: differs only its address is taken here
 """
 if W and W[0]=='1404AA540':
@@ -331,7 +331,7 @@ F('1404AA540','AITHINK_Fn085_HighPriest: in turns strikes, heals its own, rains 
         {
             D2AiFindArgsStrc tArgs;
             tArgs.pResult = nullptr;
-@HA@            sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404AA440, 1);
+@HA@            sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_000000014045EB60, 1);
             if (tArgs.pResult)
             {
                 pAiControl->dwAiParam[1] = PARAM(2) + pGame->frame;
@@ -350,7 +350,7 @@ F('1404AA540','AITHINK_Fn085_HighPriest: in turns strikes, heals its own, rains 
         }
         if (PARAM(4) > 0 && pMonStatsTxt->wMissiles[2] > 0)
         {
-            Record_1400DD730* pMissilesTxtRecord = sub_00000001400DD730(pGame->nVersion, pMonStatsTxt->wMissiles[2]);
+            Record_1400C5F30* pMissilesTxtRecord = sub_00000001400C5F30(pGame->nVersion, pMonStatsTxt->wMissiles[2]);
             if (pMissilesTxtRecord && nDistance < MISSILE_GetRangeForMonster(pGame->nVersion, nDifficulty, pUnit, pMissilesTxtRecord, @MA@) - 2 && CH(4))
             {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 8, pTarget);

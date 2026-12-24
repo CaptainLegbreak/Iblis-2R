@@ -1,8 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 01:44:14
-
-Original-image compatibility: compiled solely through iblis_original_image.py against authorized original dump 88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. No game execution or compiler flag changes.
-
-Best 210/210 B,20 differing bytes. Labelled classic remove-if yields native loops, cursor returns and MOVUPS compaction. Ordinary remove_if plus ptrdiff erase collapsed zero-size memcpy to154 B; pragma function(memcpy) retained call187 B. Explicit modulo-address affine size200 B; subborrow/addcarry carry-discarded boundaries restore native SUB/ADD/AND and memcpy. Inline returned arithmetic helpers eliminated RSI home hole (entry18/current40 now exact), reducing22 to20 diffs. One compiler barrier after count guard preserves native CMP-memory/read-count sequence. Second barrier moved into first-search loop or removed: inert20, removed from final source.
-
-Remaining: RBX deferred save occurs immediately after count guard, native after data/count/end construction; LEA end SIB base/index swapped. All actual search/compaction/postcopy arithmetic matches otherwise. No fabricated unused argument or padding homes. Original count-positive precondition, valid16-byte array and normal remove-if semantics maintained; modulo-address intrinsic view explicitly non-original. Suggested next: real container erase/remove source boundary or different genuine range model that schedules deferred RBX save after range construction. Copies under campaign89CE0-near20.cpp/near22.cpp. Canonical getter Map_1400893F0* retained.

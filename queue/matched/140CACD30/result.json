@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CACD30",
+ "target": "sub_0000000140CACD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_140CACD30::At"
+ ],
+ "functions_verified": [
+  "0x0000000140CACD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d4a214e8a286748c8d066d2388bff2684844ec5302f577ac6bde66f7c6e34b9e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:58:00",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

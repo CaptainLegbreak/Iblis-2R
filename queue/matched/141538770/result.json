@@ -2,35 +2,24 @@
  "status": "MATCHED",
  "va": "0x0000000141538770",
  "target": "sub_0000000141538770",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141538770::Guard::~Guard"
+ ],
  "functions_verified": [
   "0x0000000141538770"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "d8fa94707c054e0749f8b17ba06c7bff069396680e075e7bbf11494c08cbb8a7",
+ "source_sha256": "3b2406381196c0fd3c18dbbd5e509feb58b768c61427dbeef8c5ddb2b29b9d18",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 17:59:43",
- "contributor": "claude",
- "chat": "2r-rb01",
+ "time": "2026-12-18 19:04:43",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb06",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-ri6x",
-   "contributor": "claude",
-   "claimed": "2026-12-13 00:33:17",
-   "released": "2026-12-13 00:34:23",
-   "reason": "Control Flow Guard: the virtual tail call goes through __guard_check_icall (0x1415DD258), which needs /guard:cf, a flag change",
-   "compiles": 1,
-   "distance": 1079,
-   "last_problem": "sub_0000000141538770: ours is 3 bytes, the original is 82",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 10:41:16"
+ "verified": "2026-12-19 02:01:32"
 }

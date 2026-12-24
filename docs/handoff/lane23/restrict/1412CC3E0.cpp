@@ -76,10 +76,10 @@ typedef struct compile_data {
 #define COMPILE_WORK_SIZE_MAX (100*COMPILE_WORK_SIZE)
 #define WORK_SIZE_SAFETY_MARGIN (100)
 
-#define malloc sub_0000000141585E48
-void* sub_0000000141585E48(size_t nSize);   // 0x0000000141585E48
+#define malloc sub_00000001414F7728
+void* sub_00000001414F7728(size_t nSize);   // 0x00000001414F7728
 // iblis: differs the runtime's malloc, declared with its real parameter
-void free(void* pMemory);   // 0x000000014157AA04
+void free(void* pMemory);   // 0x00000001414E8158
 // iblis: differs the runtime's free, declared with its real parameter
 // The library calls these through pointers that the game never changes; the link folded them into the runtime's functions.
 #define pcre_free free
@@ -89,7 +89,7 @@ void free(void* pMemory);   // 0x000000014157AA04
 // never taken and its three calls (0x00000001412D1F17, 0x00000001412D2113, 0x00000001412D3CFC) are in compile_branch, which passes on
 // its own `cd`. That is always &compile_block, a local of pcre_compile2, handed down unchanged; no copy of it is stored. The
 // other memory touched is the new block from malloc and the old workspace, neither of which holds `cd`.
-// 0x00000001412CC3E0
+// 0x0000000141247890
 int expand_workspace(compile_data * __restrict cd)
 {
 pcre_uchar *newspace;

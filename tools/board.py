@@ -7,7 +7,7 @@
 import argparse, collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, functions, queue_state, va_key, show_notes, SETTINGS
-from workqueue import open_functions, family_standing, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired, shared
+from workqueue import open_functions, family_standing, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--open', type=int, default=0)
@@ -38,9 +38,6 @@ for state, info in st.values():
 if per_day:
     print('  KB verified per day (UTC): ' + ', '.join('%s %s' % (d[5:], format(n // 1000, ',')) for d, n in sorted(per_day.items())[-7:])
           + '; %s KB left' % format((total_bytes - vbytes) // 1000, ','))
-_both = [v for v in shared() if v in targets]
-print('  also right for build 91923, whose code is the same there: %d verified, %d still open (docs/BUILD91923.md)'
-      % (sum(v in verified for v in _both), sum(v not in verified for v in _both)))
 eq = [va_key(f) for f in (os.listdir(os.path.join(ROOT, 'queue', 'equivalent')) if os.path.isdir(os.path.join(ROOT, 'queue', 'equivalent')) else [])
       if len(f) == 9]
 eq = [v for v in eq if v in targets and v not in verified]

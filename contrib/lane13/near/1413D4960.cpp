@@ -9,7 +9,7 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
-class Message_1413D4960_48 : public ::google::protobuf::MessageLite
+class Message_141346190_48 : public ::google::protobuf::MessageLite
 {
 public:
     inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -27,7 +27,7 @@ private:
 };
 
 // sized inline: LTCG inlined this message's ByteSize
-__forceinline int Message_1413D4960_48::ByteSize() const {
+__forceinline int Message_141346190_48::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
@@ -54,7 +54,7 @@ __forceinline int Message_1413D4960_48::ByteSize() const {
   return total_size;
 }
 
-class Message_1413DFCD0 : public ::google::protobuf::MessageLite
+class Message_141351350 : public ::google::protobuf::MessageLite
 {
 public:
     inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -71,7 +71,7 @@ private:
     ::google::protobuf::uint32 field_40_;   // 0x40
 };
 
-__forceinline int Message_1413DFCD0::ByteSize() const {
+__forceinline int Message_141351350::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
@@ -100,16 +100,16 @@ __forceinline int Message_1413DFCD0::ByteSize() const {
 
 namespace {
 
-// WireFormatLite::MessageSizeNoVirtual<Message_1413DFCD0>, out of line in the image; defined here so its registers are known, as LTCG knew them.
-// 0x00000001413DFCD0
-__declspec(noinline) int MessageSize_1413DFCD0(const Message_1413DFCD0& value)
+// WireFormatLite::MessageSizeNoVirtual<Message_141351350>, out of line in the image; defined here so its registers are known, as LTCG knew them.
+// 0x0000000141351350
+__declspec(noinline) int MessageSize_141351350(const Message_141351350& value)
 {
-    return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_1413DFCD0::ByteSize());
+    return ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(value.Message_141351350::ByteSize());
 }
 
 }  // namespace
 
-class Message_1413D4960 : public ::google::protobuf::MessageLite
+class Message_141346190 : public ::google::protobuf::MessageLite
 {
 public:
     inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -132,9 +132,9 @@ public:
     inline bool has_field_a0() const { return (_has_bits_[0] & 0x00000800u) != 0; }
     inline ::google::protobuf::uint32 field_a0() const { return field_a0_; }
     inline int field_48_size() const { return field_48_.size(); }
-    inline const Message_1413D4960_48& field_48(int index) const { return field_48_.Get(index); }
+    inline const Message_141346190_48& field_48(int index) const { return field_48_.Get(index); }
     inline int field_68_size() const { return field_68_.size(); }
-    inline const Message_1413DFCD0& field_68(int index) const { return field_68_.Get(index); }
+    inline const Message_141351350& field_68(int index) const { return field_68_.Get(index); }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
     int ByteSize() const;
 private:
@@ -143,9 +143,9 @@ private:
     mutable int _cached_size_;
     ::google::protobuf::string* field_38_;   // 0x38
     ::google::protobuf::string* field_40_;   // 0x40
-    ::google::protobuf::RepeatedPtrField< Message_1413D4960_48 > field_48_;   // 0x48
+    ::google::protobuf::RepeatedPtrField< Message_141346190_48 > field_48_;   // 0x48
     ::google::protobuf::string* field_60_;   // 0x60
-    ::google::protobuf::RepeatedPtrField< Message_1413DFCD0 > field_68_;   // 0x68
+    ::google::protobuf::RepeatedPtrField< Message_141351350 > field_68_;   // 0x68
     ::google::protobuf::uint32 field_80_;   // 0x80
     ::google::protobuf::uint32 field_84_;   // 0x84
     ::google::protobuf::string* field_88_;   // 0x88
@@ -154,8 +154,8 @@ private:
     ::google::protobuf::uint32 field_a0_;   // 0xA0
 };
 
-// 0x00000001413D4960
-int Message_1413D4960::ByteSize() const {
+// 0x0000000141346190
+int Message_141346190::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
@@ -230,17 +230,17 @@ int Message_1413D4960::ByteSize() const {
     }
 
   }
-  // repeated .Message_1413D4960_48
+  // repeated .Message_141346190_48
   total_size += 1 * this->field_48_size();
   for (int i = 0; i < this->field_48_size(); i++) {
     total_size += ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(
-          this->field_48(i).Message_1413D4960_48::ByteSize());
+          this->field_48(i).Message_141346190_48::ByteSize());
   }
 
-  // repeated .Message_1413DFCD0
+  // repeated .Message_141351350
   total_size += 1 * this->field_68_size();
   for (int i = 0; i < this->field_68_size(); i++) {
-    total_size += MessageSize_1413DFCD0(this->field_68(i));
+    total_size += MessageSize_141351350(this->field_68(i));
   }
 
   total_size += unknown_fields().size();

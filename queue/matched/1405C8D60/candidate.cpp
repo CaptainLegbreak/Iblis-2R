@@ -1,34 +1,17 @@
-int sub_00000001405BA5F0();   // 0x00000001405BA5F0
-
-struct Span
+// Clears a vector-like range: destroys the elements from begin to end, then sets end back to begin.
+struct Vec1406386D0
 {
-    void* pFirst;
-    unsigned long long nSecond;
+    char unk0x00[0x38];
+    void* pBegin;   // +0x38
+    void* pEnd;     // +0x40
 };
 
-struct Record
-{
-    int n0;
-    int n4;
-    Span tSpan;
-};
-
-inline Span EmptySpan()
-{
-    Span tSpan;
-    tSpan.pFirst = nullptr;
-    tSpan.nSecond = 0;
-    return tSpan;
-}
+struct Element_1405CCAD0;
+void sub_00000001405CCAD0(Element_1405CCAD0* pFirst, Element_1405CCAD0* pLast);   // 0x00000001405CCAD0
 
 // 0x00000001405C8D60
-Record* sub_00000001405C8D60(Record* pRecord)
+void sub_00000001405C8D60(Vec1406386D0* pVec)
 {
-    int n0 = sub_00000001405BA5F0();
-    int n4 = sub_00000001405BA5F0();
-    pRecord->n0 = n0;
-    Span tSpan = EmptySpan();
-    pRecord->n4 = n4;
-    pRecord->tSpan = tSpan;
-    return pRecord;
+    sub_00000001405CCAD0((Element_1405CCAD0*)pVec->pBegin, (Element_1405CCAD0*)pVec->pEnd);
+    pVec->pEnd = pVec->pBegin;
 }

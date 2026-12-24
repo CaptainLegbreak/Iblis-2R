@@ -2,8 +2,8 @@ import sys
 # usage: genbs.py VA kind:off ... (in field-number order); kinds u64,u32,i32,bytes,str
 va=sys.argv[1]; fields=[(a.split(':')+['1'])[:3] for a in sys.argv[2:]]
 base='/home/claude/iblis-2r/work/'
-s=open(base+'141409C30/candidate.cpp').read()
-head=s[:s.index('class Object_141409C30')]
+s=open(base+'14137AE10/candidate.cpp').read()
+head=s[:s.index('class Object_14137AE10')]
 T={'u64':('::google::protobuf::uint64','UInt64Size','uint64',False),
    'u32':('::google::protobuf::uint32','UInt32Size','uint32',False),
    'i32':('::google::protobuf::int32','Int32Size','int32',False),

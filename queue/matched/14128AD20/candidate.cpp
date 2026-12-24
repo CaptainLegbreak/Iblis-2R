@@ -1,25 +1,12 @@
 // iblis: std:c++17
-struct CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(noreturn) void __cdecl abort();
-
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-struct String_140035890
-{
-    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
-};
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+// Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
+// Returns the service.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
+#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct IAllocator
 {
@@ -30,284 +17,272 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
 }
 
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
-
-struct ProtobufMutex_ProtoMerge
+union Tagged14005F1C0
 {
-    CRITICAL_SECTION* pInternal;
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
+unsigned long long* sub_000000014007FF80(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014007FF80
 
-    void Lock()
-    {
-        EnterCriticalSection(pInternal);
-    }
+extern void* g_0000000141709860[];   // 0x0000000141709860
 
-    void Unlock()
-    {
-        LeaveCriticalSection(pInternal);
-    }
+// The object a tagged slot holds, inline or on the heap; slot 0 is its destructor.
+struct IPayload_14007FF80
+{
+    virtual void Destroy(int nFlags);
 };
 
-struct ProtobufMutexLock_ProtoMerge
+// A blz::function-style callback slot: bit 0 set means a heap pointer (1 alone is empty), clear means the object
+// lives in the slot.
+struct Slot_14128DA80
 {
-    ProtobufMutex_ProtoMerge* pMutex;
+    unsigned long long nValue;
+    int aStorage[8];
 
-    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
-        : pMutex(pMutex_)
+    Slot_14128DA80()
     {
-        pMutex->Lock();
+        nValue = 1;
+        for (int i = 0; i < 8; ++i)
+            aStorage[i] = 0;
     }
-
-    ~ProtobufMutexLock_ProtoMerge()
+    explicit Slot_14128DA80(void** pVtbl) { nValue = (unsigned long long)pVtbl; }
+    Slot_14128DA80(Slot_14128DA80&& tOther) { nValue = 1; sub_000000014007FF80(&nValue, &tOther.nValue); }
+    ~Slot_14128DA80()
     {
-        pMutex->Unlock();
-    }
-};
-
-struct ProtoString_ProtoMerge
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    ProtoString_ProtoMerge()
-    {
-        nSize = 0;
-        pData = aBuffer;
-        nCapacity = 0x800000000000000full;
-        *pData = 0;
-    }
-
-    ~ProtoString_ProtoMerge()
-    {
-        if ((long long)nCapacity >= 0)
+        IPayload_14007FF80* pObject = Get();
+        if (pObject)
         {
-            char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
         }
     }
-};
-
-struct LogMessage_ProtoMerge
-{
-    int level_;
-    const char* filename_;
-    int line_;
-    ProtoString_ProtoMerge message_;
-
-    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
-        : level_(nLevel), filename_(szFile), line_(nLine)
+    Slot_14128DA80& operator=(Slot_14128DA80&& tOther)
     {
-    }
-
-    ~LogMessage_ProtoMerge()
-    {
-    }
-
-    template <unsigned int N>
-    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
-    {
-        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        IPayload_14007FF80* pObject = Get();
+        if (pObject)
+        {
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
+        }
+        sub_000000014007FF80(&nValue, &tOther.nValue);
         return *this;
     }
-
-    void Finish();
-};
-
-struct LogFinisher_ProtoMerge
-{
-    void operator=(LogMessage_ProtoMerge& tMessage)
+    IPayload_14007FF80* Get()
     {
-        tMessage.Finish();
+        return (*(unsigned char*)&nValue & 1) ? (IPayload_14007FF80*)(nValue & ~1ull) : (IPayload_14007FF80*)this;
     }
 };
 
-typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
-                                           const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
-
-inline void LogMessage_ProtoMerge::Finish()
+// Builds an empty callback and move-assigns a fresh one into it; returns it, or the default handler when it is empty.
+// (sub_000000014128DA80, inlined here)
+__forceinline Slot_14128DA80 MakeCallback()
 {
-    bool suppress = false;
-
-    if (level_ != 3)
-    {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
-    }
-
-    if (!suppress)
-    {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
-    }
-
-    if (level_ == 3)
-    {
-        abort();
-    }
+    Slot_14128DA80 tSlot;
+    tSlot = Slot_14128DA80();
+    if (!tSlot.Get())
+        return Slot_14128DA80(g_0000000141709860);
+    return static_cast<Slot_14128DA80&&>(tSlot);
 }
 
-#include <cstddef>
-#define GOOGLE_CHECK(EXPRESSION) \
-    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-// google::protobuf (2.6): descriptors and the generated messages' reflection.
-struct Descriptor_140712050
+class __declspec(novtable) RefCount_14128D6C0
 {
-    char unk0x00[0x50];
-    const Descriptor_140712050* nested_types_;      // 0x50
-    char unk0x58[0x30];
+public:
+    RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
+    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
 
-    const Descriptor_140712050* nested_type(int nIndex) const { return nested_types_ + nIndex; }
-};
-struct FileDescriptor_140712050
-{
-    char unk0x00[0x50];
-    const Descriptor_140712050* message_types_;     // 0x50
+    long volatile nUses;    // 0x08
+    long volatile nWeaks;   // 0x0C
 
-    const Descriptor_140712050* message_type(int nIndex) const { return message_types_ + nIndex; }
-};
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-
-struct ProtoName_140712050
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    template <unsigned int N>
-    __forceinline ProtoName_140712050(const char (&szText)[N])
+    bool IncrementIfNonZero()
     {
-        sub_000000014005CDA0((String_140035890*)this, szText, N - 1);
-    }
-    __forceinline ~ProtoName_140712050()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
+        long nCount = nUses;
+        while (nCount != 0)
         {
-            char* pText = pData;
-            sub_0000000140BB4BD0()->Free(pText);
+            long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            if (nOld == nCount)
+                return true;
+            nCount = nOld;
+        }
+        return false;
+    }
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            long nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+            if (nLeft - 1 == 0)
+                DeleteThis();
         }
     }
 };
 
-struct DescriptorPool_140712050
+// A shared reference: the object and its control block.
+template <class T> struct SharedRef
 {
-    static const DescriptorPool_140712050* const& generated_pool();
-    const FileDescriptor_140712050* FindFileByName(const ProtoName_140712050& tName) const;   // 0x0000000140A80A00
-};
-void sub_0000000140A80830();   // 0x0000000140A80830
-extern const DescriptorPool_140712050* g_0000000141F25BB0;   // 0x0000000141F25BB0
-__forceinline const DescriptorPool_140712050* const& DescriptorPool_140712050::generated_pool()
-{
-    sub_0000000140A80830();
-    return g_0000000141F25BB0;
-}
-// MessageFactory::generated_factory()
-void* sub_0000000140A69D80();   // 0x0000000140A69D80
+    T* pObject;                       // 0x00
+    RefCount_14128D6C0* pRefCount;    // 0x08
 
-struct Message_140712050;
-extern void* g_000000014176BFB8[];   // 0x000000014176BFB8
-
-struct GeneratedMessageReflection_140712050
-{
-    void** pVtbl;                                   // 0x00
-    const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
-    const void* default_oneof_instance_;            // 0x18
-    const int* offsets_;                            // 0x20
-    int has_bits_offset_;                           // 0x28
-    int oneof_case_offset_;                         // 0x2C
-    int unknown_fields_offset_;                     // 0x30
-    int extensions_offset_;                         // 0x34
-    int object_size_;                               // 0x38
-    const DescriptorPool_140712050* descriptor_pool_;   // 0x40
-    void* message_factory_;                         // 0x48
-
-    __forceinline GeneratedMessageReflection_140712050(const Descriptor_140712050* const& descriptor, Message_140712050* const& default_instance,
-                                         const int offsets[], int has_bits_offset, int unknown_fields_offset, int extensions_offset,
-                                         const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
+    SharedRef() : pObject(nullptr), pRefCount(nullptr) {}
+    SharedRef(T* p, RefCount_14128D6C0* c) : pObject(p), pRefCount(c) {}
+    SharedRef(SharedRef&& o) : pObject(o.pObject), pRefCount(o.pRefCount) { o.pObject = nullptr; o.pRefCount = nullptr; }
+    ~SharedRef()
     {
-        descriptor_ = descriptor;
-        default_instance_ = default_instance;
-        const DescriptorPool_140712050* p = descriptor_pool;
-        pVtbl = g_000000014176BFB8;
-        offsets_ = offsets;
-        has_bits_offset_ = has_bits_offset;
-        unknown_fields_offset_ = unknown_fields_offset;
-        extensions_offset_ = extensions_offset;
-        object_size_ = object_size;
-        descriptor_pool_ = p == nullptr ? DescriptorPool_140712050::generated_pool() : p;
-        message_factory_ = factory;
+        if (pRefCount)
+            pRefCount->Release();
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    void Swap(SharedRef& o)
+    {
+        T* p = pObject; pObject = o.pObject; o.pObject = p;
+        RefCount_14128D6C0* c = pRefCount; pRefCount = o.pRefCount; o.pRefCount = c;
+    }
+    SharedRef& operator=(SharedRef&& o)
+    {
+        SharedRef(static_cast<SharedRef&&>(o)).Swap(*this);
+        return *this;
+    }
 };
 
-// protobuf_AddDesc of the file.
-void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();   // 0x000000014128B310
-// the messages' descriptors, reflections, default instances and field offsets
-namespace google { namespace protobuf { class Descriptor; } }
-extern const ::google::protobuf::Descriptor* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
-struct Deletable_000000014128B270;
-struct Message_141E10380
+struct Service_14128AD20
 {
-    static Deletable_000000014128B270* default_instance_;   // 0x0000000141E10380
-};
-extern const int g_000000014174E950[];   // 0x000000014174E950
-namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
-extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonCompleteNotification_reflection_;   // 0x0000000141F67AE0
-extern const ::google::protobuf::Descriptor* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
-struct Message_141E10388
-{
-    static Deletable_000000014128B270* default_instance_;   // 0x0000000141E10388
-};
-extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueUpdateNotification_reflection_;   // 0x0000000141F67AD0
-extern const ::google::protobuf::Descriptor* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0
-extern void* ExternalChallengeNotification_reflection_;   // 0x0000000141F67AC8
-extern Deletable_000000014128B270* g_0000000141E10390;   // 0x0000000141E10390
-extern int g_0000000141749290[];   // 0x0000000141749290
+    const void* pVtbl;            // 0x00
+    char a08[0x28];
 
-// protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
+    Service_14128AD20();   // 0x00000001412FDAF0
+};
+// The service's control block; its Destroy calls the service's own.
+struct ServiceCount_14128AD20 : RefCount_14128D6C0
+{
+    union { Service_14128AD20 tObject; };         // 0x10
+
+    ServiceCount_14128AD20() : tObject() {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x0000000141293C90
+    void DeleteThis() override;   // 0x00000001400785D0
+};
+
+// The make_shared control block: counts, then the object in place.
+template <class T> struct RefCountObject : RefCount_14128D6C0
+{
+    union { T tObject; };         // 0x10
+
+    template <class... A> RefCountObject(A&... a) : tObject(a...) {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x00000001400785F0
+    void DeleteThis() override;   // 0x00000001400785D0
+    
+};
+template <class T, class R = RefCountObject<T>, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
+{
+    void* pMemory = GetAllocator()->Allocate(sizeof(R), 0x10);
+    R* pRep;
+    if (!pMemory)
+        pRep = nullptr;
+    else
+        pRep = new (pMemory) R(a...);
+    SharedRef<T> tResult;
+    tResult.pObject = &pRep->tObject;
+    tResult.pRefCount = reinterpret_cast<RefCount_14128D6C0*>(pRep);
+    return tResult;
+}
+
+extern const char g_0000000141709820[];   // 0x0000000141709820
+struct Holder_14128AD20
+{
+    const void* pVtbl;                        // 0x00
+    SharedRef<Service_14128AD20> tService;    // 0x08
+
+    Holder_14128AD20() : pVtbl(g_0000000141709820) {}
+};
+
+struct Text_14128D760
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aBuffer[16];                       // 0x18
+
+    Text_14128D760(const Text_14128D760&);
+    ~Text_14128D760() {}
+};
+Text_14128D760 sub_000000014128D760();   // 0x000000014128D760
+
+struct ObjectRef_14128AD20
+{
+    Holder_14128AD20* pObject;
+    RefCount_14128D6C0* pRefCount;
+
+    ObjectRef_14128AD20(const SharedRef<Holder_14128AD20>& o)
+    {
+        pObject = o.pObject;
+        pRefCount = o.pRefCount;
+        if (pRefCount && !pRefCount->IncrementIfNonZero())
+            pObject = nullptr;
+    }
+};
+struct Owner_14128D6C0
+{
+    Text_14128D760 tText;                     // 0x00
+    Slot_14128DA80 tCallback;                 // 0x28
+    ObjectRef_14128AD20 tHolder;               // 0x50
+    int nState;                               // 0x60
+
+    __forceinline Owner_14128D6C0(const SharedRef<Holder_14128AD20>& o)
+        : tText(sub_000000014128D760()), tCallback(MakeCallback()), tHolder(o), nState(0) {}
+    ~Owner_14128D6C0();   // 0x000000014128D6C0
+};
+
+struct Entry_14128D920;
+struct Vector_14128D920
+{
+    void* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+
+    Entry_14128D920& EmplaceBack(const Entry_14128D920& tValue);   // 0x000000014128D920
+};
+
+struct Registry_14128AD20
+{
+    char pad00[0x48];
+    Vector_14128D920 tList;         // 0x48
+
+    Service_14128AD20* sub_000000014128AD20();
+};
+
 // 0x000000014128AD20
-void sub_000000014128AD20()
+Service_14128AD20* Registry_14128AD20::sub_000000014128AD20()
 {
-    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();
-    const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_listener.proto"));
-#line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_listener.pb.cc"
-    GOOGLE_CHECK(file != NULL);
-    LogonCompleteNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
-    GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)LogonCompleteNotification_descriptor_, (Message_140712050* const&)Message_141E10380::default_instance_, (const int*)g_000000014174E950, 0x10, 0x8, -1,
-        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
-    void* pDescriptor1 = (void*)file->message_type(1);
-    LogonCompleteNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
-    LogonQueueUpdateNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
-    GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)LogonQueueUpdateNotification_descriptor_, (Message_140712050* const&)Message_141E10388::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
-        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
-    void* pDescriptor3 = (void*)file->message_type(2);
-    LogonQueueUpdateNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
-    ExternalChallengeNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
-    ExternalChallengeNotification_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)ExternalChallengeNotification_descriptor_, (Message_140712050* const&)g_0000000141E10390, (const int*)g_0000000141749290, 0x10, 0x8, -1,
-        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
+    SharedRef<Holder_14128AD20> tHolder = MakeShared<Holder_14128AD20>();
+    tHolder.pObject->tService = MakeShared<Service_14128AD20, ServiceCount_14128AD20>();
+    {
+        // Non-original, no code: one more use of the constant zero, which settles the register it gets.
+        bool bNone = false;
+        if (tHolder.pRefCount)
+            bNone = tHolder.pObject != nullptr;
+        if (bNone) { _ReadWriteBarrier(); }
+        // Non-original, no code: one more use of the holder, for the order the registers are given out in.
+        if (tHolder.pObject) { _ReadWriteBarrier(); }
+    }
+    tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tHolder))));
+    return tHolder.pObject->tService.pObject;
 }

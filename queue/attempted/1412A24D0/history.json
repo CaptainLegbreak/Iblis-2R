@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:36:56Z",
+  "released": "2026-12-22 09:48:20Z",
+  "reason": "13 bytes short: the original loads the byte at r8 into esi and never uses it (kept across all calls, so likely an argument LTCG dropped after register allocation; ltcg_dropped_args.json lists none of these callees). Passing it as a 4th argument to 0x1402DD770 keeps the load but adds the r9 setup and moves rbx's home slot to +0x20 (original +0x18). The string temp's destructor also tests bit 63 of +0x10 (bitfield), not a sign compare.",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "sub_00000001412A24D0: ours is 180 bytes, the original is 188",
+  "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:35:11Z",
+  "released": "2026-12-24 03:38:04Z",
+  "reason": "frame solved with ParamHold; registers and a possible dropped argument of 0x1402DD770 left, see NOTES.md",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_00000001412A24D0: ours is 192 bytes, the original is 188",
+  "best": true
+ }
+]

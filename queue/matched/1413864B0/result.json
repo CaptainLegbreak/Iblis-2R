@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413864B0",
+ "target": "Object_1413864B0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::BytesSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xa80e6d48::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xa80e6d48::UnknownFieldSet_field_count, google::protobuf::internal::?A0xa80e6d48::WireFormat_ComputeUnknownFieldsSize, MessageSizeNoVirtual, Object_1413864B0::has_field1, Object_1413864B0::field1, Object_1413864B0::has_field2, Object_1413864B0::field2, Object_1413864B0::has_field3, Object_1413864B0::field3, Object_1413864B0::has_field4, Object_1413864B0::field4, Object_1413864B0::has_field5, Object_1413864B0::field5, Object_1413864B0::has_field6, Object_1413864B0::field6, Object_1413864B0::has_field7, Object_1413864B0::field7, Object_1413864B0::has_field8, Object_1413864B0::field8, Object_1413864B0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001413864B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be40d994f17614f1e005947b515c08a52940b42c9d3b78909af8b5dea95009d7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:18:34",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12"
+}

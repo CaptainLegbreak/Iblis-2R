@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 02:56:13Z",
+  "reason": "tools/pbgen.py and contrib pbreader give no draft: rnmsg:1:1411B5300:1411B3910@18 pk:2:1406C61B0:1406C6580@30 istr:3:4@48"
+ }
+]

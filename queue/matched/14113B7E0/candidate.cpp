@@ -1,0 +1,39 @@
+// bgs::protocol::session::v1::SessionUpdatedNotification::New, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SessionUpdatedNotification* SessionUpdatedNotification_default_instance_;   // 0x0000000141D20888
+}  // namespace v1
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::session::v1::SessionUpdatedNotification::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  identity_ = NULL;
+  reason_ = 0u;
+  session_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::session::v1::SessionUpdatedNotification::SessionUpdatedNotification()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.SessionUpdatedNotification)
+}
+
+// 0x000000014113B7E0
+bgs::protocol::session::v1::SessionUpdatedNotification* bgs::protocol::session::v1::SessionUpdatedNotification::New() const {
+  return new SessionUpdatedNotification;
+}

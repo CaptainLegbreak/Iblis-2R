@@ -1,39 +1,45 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C90FB0",
- "target": "Ring_140C90FB0::sub_0000000140C90FB0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Repeated_140C90FB0::Repeated_140C90FB0, Msg_140C90FB0::SharedCtor, Msg_140C90FB0::sub_0000000140727810, Msg_140C90FB0::Msg_140C90FB0, Msg_140C90FB0::operator=, Element_140C90FB0::Element_140C90FB0, Element_140C90FB0::operator=, Element_140C90FB0::~Element_140C90FB0, Vector_140C90FB0::begin, Vector_140C90FB0::end, Vector_140C90FB0::resize, Swap, Rotate, Ring_140C90FB0::Next"
- ],
+ "target": "sub_0000000140C90FB0",
+ "problems": [],
  "functions_verified": [
   "0x0000000140C90FB0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "610caf566cbc8c3b46c2655caa85df9bf685dd484086dd637f17d0f670035eb2",
+ "source_sha256": "11decedb211d5a7f1e7a1c5840c25b8d373b469e1ff8d6f5e1073bf068ffbcb0",
  "cl": "19.28.29924",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-21 20:34:51",
- "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 1,
+ "std": "c++14",
+ "time": "2026-12-14 12:09:23",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 05:16:53",
+ "verified": "2026-12-15 22:59:59",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T21:27:48Z",
+   "verified": "2026-12-23T00:41:52Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

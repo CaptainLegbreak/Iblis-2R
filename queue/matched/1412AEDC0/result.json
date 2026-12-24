@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AEDC0",
+ "target": "sub_00000001412AEDC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407DA990"
+ ],
+ "functions_verified": [
+  "0x00000001412AEDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9757ac61b46eae7c98df5e4edacde67562e7fbfb46fddb79440b3fa76ca31ac0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:15:47",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 06:12:13",
+   "released": "2026-12-17 06:14:21",
+   "reason": "146 vs 168: original keeps the bucket array in rdi with an rax copy and reloads it only after a non-empty chain; while, do-while, member and reload-in-loop forms all differ",
+   "compiles": 12,
+   "distance": 1002,
+   "last_problem": "sub_00000001412AEDC0: ours is 146 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

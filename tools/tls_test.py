@@ -3,18 +3,18 @@
 tools/match.py, the check in tools/submit.py). Run after changing any of them, or tools/pgo.py.
 
 1. Without the line nothing changes: no switch is added, and the compiler is started with the same arguments as before.
-2. 0x140132DA0 is EQUAL with the line and a DIFF without it. The result carries the label, and the logged run says the
+2. 0x140111680 is EQUAL with the line and a DIFF without it. The result carries the label, and the logged run says the
    line is needed.
-3. The guard read isn't rewritten twice: with the line, a type-id function (0x1406F5680) is EQUAL with its initialiser
+3. The guard read isn't rewritten twice: with the line, a type-id function (0x140685A50) is EQUAL with its initialiser
    moved inline and nothing else, no folded index and no stores put in another order. It is EQUAL without the line too:
    the logged run says so.
-4. Must fail: 0x1406707C0 with the line. Its image has the order the link gave it, which only the folded index explains; the
+4. Must fail: 0x140600F10 with the line. Its image has the order the link gave it, which only the folded index explains; the
    line must not bring that tolerance along.
 5. Refused, one unit at a time and without ending the process: another value, two values, the line in a unit that reads
    nothing thread-local, and an object that still reads _tls_index.
 6. submit.py takes a result whose line is needed and refuses one whose line isn't, or wasn't checked.
-7. verify.py's own compare (check() there) asks again: it accepts 0x140132DA0 and rejects 0x1406F5680 with the line, and a unit
-   that can't be compared without it. It accepts 0x1406F5680 without the line, and asks nothing then.
+7. verify.py's own compare (check() there) asks again: it accepts 0x140111680 and rejects 0x140685A50 with the line, and a unit
+   that can't be compared without it. It accepts 0x140685A50 without the line, and asks nothing then.
 """
 import json, os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,9 +24,9 @@ import common, match
 
 LINE = '// iblis: tls:exe\n'
 tmp, fails, img = tempfile.mkdtemp(prefix='iblis-tls-test-'), [], Image(settings()['image'])
-needs = open(os.path.join(HERE, 'match_tests', 'tls_140132DA0.cpp')).read()
-type_id, order = (open(os.path.join(ROOT, 'queue', 'matched', v, 'candidate.cpp')).read() for v in ('1406F5680', '1406707C0'))
-PLAIN = 'int g_n;   // 0x0000000141D68288\n// 0x0000000140000000\nint f() { return 1; }\n'
+needs = open(os.path.join(HERE, 'match_tests', 'tls_140111680.cpp')).read()
+type_id, order = (open(os.path.join(ROOT, 'queue', 'matched', v, 'candidate.cpp')).read() for v in ('140685A50', '140600F10'))
+PLAIN = 'int g_n;   // 0x0000000141C79064\n// 0x0000000140000000\nint f() { return 1; }\n'
 
 
 def write(source, name='candidate.cpp'):
@@ -68,11 +68,11 @@ try:
             fails.append('1: %r gives %s, expected %s' % (head, got, want))
 
     # 2
-    r = run('140132DA0', needs, True)
+    r = run('140111680', needs, True)
     if r['status'] != 'EQUAL' or r['tls'] != 'exe' or r['tls_unneeded'] is not False or not any('/GA' in n for n in r['compared']):
         fails.append('2: with the line: %s %s %s %s' % (r['status'], r.get('tls'), r.get('tls_unneeded'), r['problems'][:1]))
     good = r
-    r = run('140132DA0', needs.replace(LINE, ''))
+    r = run('140111680', needs.replace(LINE, ''))
     if r['status'] != 'DIFF' or r['tls'] is not None or r['tls_unneeded'] is not None:
         fails.append('2: without the line: %s %s' % (r['status'], r.get('tls')))
     left = [f for f in os.listdir(tmp) if f.startswith('without_tls')]
@@ -80,7 +80,7 @@ try:
         fails.append('2: left behind: %s' % left)
 
     # 3
-    r = run('1406F5680', LINE + type_id, True)
+    r = run('140685A50', LINE + type_id, True)
     if r['status'] != 'EQUAL' or len(r['pgo']) != 1 or 'initialiser' not in r['pgo'][0]:
         fails.append('3: %s, layout changes %s, %s' % (r['status'], r.get('pgo'), r['problems'][:1]))
     if r.get('tls_unneeded') is not True:
@@ -88,10 +88,10 @@ try:
     spare = r
 
     # 4
-    r = run('1406707C0', order)
+    r = run('140600F10', order)
     if r['status'] != 'EQUAL':
-        fails.append('4: 0x1406707C0 is %s without the line: this case shows nothing' % r['status'])
-    r = run('1406707C0', LINE + order)
+        fails.append('4: 0x140600F10 is %s without the line: this case shows nothing' % r['status'])
+    r = run('140600F10', LINE + order)
     if r['status'] != 'DIFF' or any('_tls_index' in p or "image's order" in p for p in r['problems']):
         fails.append('4: %s %s' % (r['status'], r['problems'][:2]))
 
@@ -99,7 +99,7 @@ try:
     for what, source, want, said in (('another value', needs.replace('tls:exe', 'tls:dll'), 'COMPILE_ERROR', 'not one of the accepted models'),
                                      ('two values', '// iblis: tls:dll\n' + needs, 'COMPILE_ERROR', 'not one of the accepted models'),
                                      ('nothing thread-local', LINE + PLAIN, 'REJECTED', 'does nothing here')):
-        r = run('140000000' if 'thread' in what else '140132DA0', source)
+        r = run('140000000' if 'thread' in what else '140111680', source)
         if r['status'] != want or said not in r['problems'][0]:
             fails.append('5: %s: %s %s' % (what, r['status'], r['problems'][:1]))
     p = write(needs.replace(LINE, ''), 'reads.cpp')
@@ -143,16 +143,16 @@ try:
     asked, real = [], match.equal_without_tls
     match.equal_without_tls = lambda *x: asked.append(x[0]) or real(*x)
     try:
-        for what, va, source, want, said in (('needed', '0x0000000140132DA0', needs, 'EQUAL', ''),
-                                             ('not needed', '0x00000001406F5680', LINE + type_id, 'REJECTED', 'remove it'),
-                                             ('no line', '0x00000001406F5680', type_id, 'EQUAL', '')):
+        for what, va, source, want, said in (('needed', '0x0000000140111680', needs, 'EQUAL', ''),
+                                             ('not needed', '0x0000000140685A50', LINE + type_id, 'REJECTED', 'remove it'),
+                                             ('no line', '0x0000000140685A50', type_id, 'EQUAL', '')):
             r = verdict(va, source)
             if r['status'] != want or said not in (r['problems'] or [''])[0]:
                 fails.append('7: %s: %s %s' % (what, r['status'], r['problems'][:1]))
         if len(asked) != 2:
             fails.append('7: asked %d times, expected 2: %s' % (len(asked), asked))
         match.equal_without_tls = lambda *x: None
-        r = verdict('0x0000000140132DA0', needs)
+        r = verdict('0x0000000140111680', needs)
         if r['status'] != 'REJECTED' or 'could not tell' not in r['problems'][0]:
             fails.append('7: not comparable without the line: %s %s' % (r['status'], r['problems'][:1]))
     finally:

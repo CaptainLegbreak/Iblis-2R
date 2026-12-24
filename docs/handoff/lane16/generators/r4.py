@@ -31,8 +31,8 @@ TR=['''// Takes the line ends off the end of a text of n characters.
 ''']
 F='''
 // The system's words for the last error, without the line ends after them.
-// 0x0000000140808E10
-Text_X sub_0000000140808E10()
+// 0x0000000140797CF0
+Text_X sub_0000000140797CF0()
 {
     char* szMessage;
     @L@
@@ -50,7 +50,7 @@ def G():
     for (d,dt),(li,l),(ti,t),r,i in itertools.product(enumerate(r1.DT),enumerate(TR),enumerate(r3.T),(0,1),(0,1)):
         s=r1.head('X')+r3.IMP+r1.REF.replace('@MC@',r1.MC[2]).replace('@DT@',dt)+r3.MK2+l.replace('@I@',['static inline','__forceinline'][i])+F.replace('@L@',r3.L[r]).replace('@T@',t.replace('\n','\n    '))
         for c in (0,1):
-            yield '%d%d%d%d%d%d'%(d,li,ti,r,i,c),(s if c else s.replace('// iblis: std:c++17\n','')).replace('_X','_140808E10')
+            yield '%d%d%d%d%d%d'%(d,li,ti,r,i,c),(s if c else s.replace('// iblis: std:c++17\n','')).replace('_X','_140797CF0')
 def gen():
     for k,x in r2.gen(G=G()):
         if k.endswith('pq'): yield k,x

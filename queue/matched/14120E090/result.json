@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120E090",
+ "target": "sub_000000014120E090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_14120E090::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_14120E090"
+ ],
+ "functions_verified": [
+  "0x000000014120E090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "454f754c4927c913c50fda729ba6a9a80ef5e040de34e80d7e2f9c05f8880678",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:02:17",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 0,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 17:56:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:16Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

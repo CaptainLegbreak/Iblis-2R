@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:59:45Z",
+  "reason": "claimed by mistake without a size cap; not started"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "time": "2026-12-24 05:32:45Z",
+  "reason": "Fullprimary/current sourceABI HOLD: classic4(Game,Room,MonRegData,Monster) vs modern3used(Game,Monster,distinctInitContext56). No supportedmodernheader/signature/caller; onlyparent3AA350OPEN/noexisting source. Usedregs alone notformalproof; no invented3/4arrangement orcandidate/compile. SeeNOTES."
+ }
+]

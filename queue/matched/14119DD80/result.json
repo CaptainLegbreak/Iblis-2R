@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014119DD80",
+ "target": "Message_14119DD80::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x8eb634ac::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110AD10::has_bit0, Message_14110AD10::has_bit1, Message_14110AD10::unknown_fields, Message_14110AD10::ByteSize, MessageSizeNoVirtual, Message_14119DD80::has_field1, Message_14119DD80::field1, Message_14119DD80::field2_size, Message_14119DD80::field2, Message_14119DD80::has_field3, Message_14119DD80::field3, Message_14119DD80::unknown_fields, VMessage_14110AD10::?$RepeatedPtrField::size, VMessage_14110AD10::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110AD10",
+  "0x000000014119DD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "34344f7d9165b074a3ede1aeecdaf52f845ef816cf2acc2f0e5a483fd371ca06",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:20:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:43:17",
+   "released": "2026-12-20 14:43:24",
+   "reason": "pbsize draft (protoc 2.6.1 ByteSize) DIFF: Object_14119D7C0::ByteSize: ours is 191 bytes, the original is 190 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAl",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Object_14119D7C0::ByteSize: ours is 191 bytes, the original is 190",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12"
+}

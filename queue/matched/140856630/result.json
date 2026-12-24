@@ -2,18 +2,39 @@
  "status": "MATCHED",
  "va": "0x0000000140856630",
  "target": "sub_0000000140856630",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Name_140856630::Name_140856630, Info_140856630::Info_140856630, Value_140856630::Value_140856630"
+ ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x0000000140856630"
  ],
  "restored": [],
- "source_sha256": "89595abbb87c0a2a97d3b3020f89cfc428940693c9b6505dde80b7caaa9a0533",
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa856e79d9634d07cf95a6695fa7ca7cc05a174050b22944fc98122fddcd48ec",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:22:01",
- "contributor": "claude",
- "attempts": 1,
- "history": [],
+ "opt": null,
+ "time": "2026-12-22 04:56:32",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:08:49Z",
+   "released": "2026-12-22 03:11:28Z",
+   "reason": "heap manager; held type copy/destroy still to write",
+   "compiles": 1,
+   "distance": 1072,
+   "last_problem": "sub_0000000140856630: ours is 412 bytes, the original is 484",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-11 18:30:20"
+ "verified": "2026-12-22 05:46:31"
 }

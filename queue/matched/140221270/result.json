@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140221270",
+ "target": "sub_0000000140221270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer268150::Buffer268150, Buffer268150::~Buffer268150, Callable268150::Functor::Functor, Callable268150::Callable268150"
+ ],
+ "functions_verified": [
+  "0x0000000140221270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3b6896f3992e4935c64dfa67211ea46da6affeeb88178a06e3964db68e22d121",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 06:19:17",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:53:58",
+   "released": "2026-12-17 10:56:49",
+   "reason": "Three probes, closest177/183; callable/array stack layout differs frame70 vs80, only verified16B callable prefix available. Need real storage extent; no invented padding.",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_0000000140221270: ours is 177 bytes, the original is 183",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 05:25:54"
+}

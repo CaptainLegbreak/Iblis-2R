@@ -1,102 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// Throws a "Message recovery not supported" error.
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
+class String_00000001407529B0
 {
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
+public:
+    String_00000001407529B0(const char* szText);   // 0x00000001407529B0
 
-extern const char g_0000000141806440[];   // 0x0000000141806440
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-struct String_140035890;
-namespace google { namespace protobuf { namespace internal {
-const String_140035890& GetEmptyString();   // 0x0000000140713320
-} } }
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-
-// The unknown fields, kept as a string with a 16-byte inline buffer.
-struct LiteString_1413C5000
-{
-    char* pData;
+    char aBuffer[16];
     unsigned long long nSize;
     unsigned long long nCapacity;
-    char aBuffer[16];
-
-    LiteString_1413C5000()
-        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000full)
-    {
-        *pData = 0;
-    }
 };
 
-// A generated protobuf (2.x) message, 0x58 bytes.
-struct Message_1413C5000
+class InvalidArgument_1413B5840
 {
-    const void* pVtbl;                         // 0x00
-    LiteString_1413C5000 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x30
-    int nCachedSize;                           // 0x34
-    ProtoString_1413B9650* p38;
-    ProtoString_1413B9650* p40;
-    ProtoString_1413B9650* p48;
-    unsigned int n50;
-    unsigned char pad54[0x4];
+public:
+    InvalidArgument_1413B5840(const String_00000001407529B0& sMessage);   // 0x00000001413B5840
 
-    Message_1413C5000()
-        : pVtbl(g_0000000141806440)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        ::google::protobuf::internal::GetEmptyString();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p38 = pEmpty;
-        p40 = pEmpty;
-        p48 = pEmpty;
-        n50 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
+    void* pVtable;
+    int nErrorType;
+    String_00000001407529B0 sWhat;
 };
 
-struct Owner_1413C5000
-{
-    unsigned char pad00[0x30];
-    unsigned int nHasBits;   // 0x30
-    unsigned char pad34[0x4];
-    Message_1413C5000* pSub;   // 0x38
-};
+extern _ThrowInfo g_0000000141896C80;   // 0x0000000141896C80
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x00000001413C5000
-Message_1413C5000* sub_00000001413C5000(Owner_1413C5000* pThis)
+void sub_00000001413C5000()
 {
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_1413C5000;
-    return pThis->pSub;
+    String_00000001407529B0 sMessage("Message recovery not supported");
+    InvalidArgument_1413B5840 tError(sMessage);
+    _CxxThrowException(&tError, &g_0000000141896C80);
 }

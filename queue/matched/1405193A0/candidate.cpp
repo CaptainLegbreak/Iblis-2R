@@ -1,33 +1,30 @@
-#include <cstring>
+struct Registry_1405214D0;
 
-#pragma intrinsic(memcpy,memset)
-// Grows the block map of a deque of 8-byte elements (8 to a block): doubles the map until it has room for one more
-// block (8 entries to start with), unrolls the used blocks to the front of the new map and clears the rest.
-struct IAllocator_415AEB00;
-struct AllocatorVtbl_14009A6D0 { void* slot0; void* (*Allocate)(IAllocator_415AEB00*,unsigned long long,unsigned long long); void* slots10[2]; void (*Free)(IAllocator_415AEB00*,void*); };
-struct IAllocator_415AEB00 { AllocatorVtbl_14009A6D0* pVtbl; };
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-struct Element_140821800 { unsigned long long nValue; };
-struct Deque_140821800 { Element_140821800** ppMap; unsigned long long nMapSize,nOffset,nSize; };
-inline void* Allocate_1405193A0(unsigned long long nSize) {
-    IAllocator_415AEB00* pAllocator=sub_0000000140BB4BD0();
-    void* (*pfnAlloc)(IAllocator_415AEB00*,unsigned long long,unsigned long long)=pAllocator->pVtbl->Allocate;
-    return pfnAlloc(pAllocator,nSize,16);
-}
+struct Owner_1405193A0
+{
+    Registry_1405214D0* pTable;   // 0x00
+    char pad8[0x10 - 8];
+    void* pValue;        // 0x10
+};
+
+struct Capture_1405193A0
+{
+    Owner_1405193A0* pOwner;
+    void** ppValue;
+};
+
+struct Pool_1405214D0;
+struct Registry_1405214D0
+{
+    Pool_1405214D0& Assure();   // 0x00000001405214D0
+};
+void sub_000000014054F720(void** ppIterator, Capture_1405193A0 tCapture);   // 0x000000014054F720
+
 // 0x00000001405193A0
-void sub_00000001405193A0(Deque_140821800* pThis) {
-    unsigned long long nNewSize=pThis->nMapSize;
-    if(nNewSize) { const unsigned long long nRequired=nNewSize+1; while(nNewSize<nRequired) nNewSize*=2; }
-    else nNewSize=8;
-    Element_140821800** ppNew=(Element_140821800**)Allocate_1405193A0(nNewSize*8);
-    const unsigned long long nMapOffset=(pThis->nOffset>>3)&(pThis->nMapSize-1);
-    memcpy(ppNew,pThis->ppMap+nMapOffset,(pThis->nMapSize-nMapOffset)*8);
-    memcpy(ppNew+pThis->nMapSize-nMapOffset,pThis->ppMap,nMapOffset*8);
-    memset(ppNew+pThis->nMapSize,0,(nNewSize-pThis->nMapSize)*8);
-    Element_140821800** ppOld=pThis->ppMap;
-    IAllocator_415AEB00* pAllocator=sub_0000000140BB4BD0();
-    pAllocator->pVtbl->Free(pAllocator,ppOld);
-    pThis->nOffset&=7;
-    pThis->ppMap=ppNew;
-    pThis->nMapSize=nNewSize;
+void sub_00000001405193A0(Owner_1405193A0* pOwner)
+{
+    void* pValue = pOwner->pValue;
+    void* pIterator = (&(pOwner->pTable)->Assure());
+    Capture_1405193A0 tCapture = { pOwner, &pValue };
+    sub_000000014054F720(&pIterator, tCapture);
 }

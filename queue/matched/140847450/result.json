@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140847450",
+ "target": "Sink_140847450::Disconnect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Iterator_base0::_Adopt, Delegate_140847450::Delegate_140847450, Delegate_140847450::operator==, VDelegate_140847450::?$vector::erase, VDelegate_140847450::?$vector::begin, VDelegate_140847450::?$vector::end, VDelegate_140847450::?$vector::_Destroy, VDelegate_140847450::?$vector::_Orphan_range, VDelegate_140847450::?$vector::_Getal, VDelegate_140847450::V?$allocator::?$_Compressed_pair::_Get_first, VDelegate_140847450::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::?$_Vector_const_iterator, VDelegate_140847450::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::_Seek_to, VDelegate_140847450::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::_Unwrapped, VDelegate_140847450::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::?$_Vector_iterator, move, remove, addressof, _Move_unchecked, _Destroy_range, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Find_unchecked, _Seek_wrapped, _Copy_memmove, _Unfancy, _Find_unchecked1, forward, _Refancy"
+ ],
+ "functions_verified": [
+  "0x0000000140847450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1efda60d760548976c4692c19583aa18b4321229aba8e1c34b02dad7cdee3aba",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:44:44",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l8q4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:04:39",
+   "released": "2026-12-16 10:10:34",
+   "reason": "Same length, one register off: callback-list remove_if+erase of {fn,ctx} entries equal to {next function, null}. Ours keeps the fn address in r8, the original in rcx (rcx is dead after loading the list). STL-shaped helpers (find_if, remove_if with if(first!=last) while(++next!=last), erase with memcpy of the tail) fix the jump threading and size. Tried: key by ref/value/static, lambda predicates, operator==, member Erase, member function form, memmove, extra param, loop forms. All five siblings (0x140847190/87F0/88A0/8950/0x14084A7D0) are byte-identical and park on the same register.",
+   "compiles": 1,
+   "distance": 7,
+   "last_problem": "sub_0000000140847450: 7 byte(s) differ, first at +0xe: ours 4c 8d 05 00 00 00 00 48 / original 48 8d 0d 8b 00 00 00 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:53:54"
+}

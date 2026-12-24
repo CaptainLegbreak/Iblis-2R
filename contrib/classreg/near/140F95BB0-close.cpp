@@ -1,13 +1,13 @@
 // iblis: std:c++17
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 
 inline void* operator new(unsigned long long nSize, int) noexcept { return AllocateObject(nSize, 8); }
@@ -46,8 +46,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n1C(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -56,7 +56,7 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
 // An index that starts out as none.
 struct Guid
@@ -79,7 +79,7 @@ struct MemberInfo
     const char* szCategory;             // 0x38
 
     __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_0000000141645A60), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
@@ -87,7 +87,7 @@ struct MemberInfo
     // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
-        pVtbl = g_00000001417320E0;
+        pVtbl = g_0000000141645A60;
         pValue = pValueIn;
         SetKind(nKindIn, bList);
         szName = szNameIn;
@@ -157,7 +157,7 @@ struct Storage
 struct Slot
 {
     long long nValue;                   // 0x00
-    Slot();   // 0x00000001407E3970
+    Slot();   // 0x0000000140772850
 };
 
 // A member's settings when it keeps two strings.
@@ -179,15 +179,15 @@ struct Traits80
     __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage), p78(0) {}
 };
 
-extern const char g_00000001417AFC40[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF28;   // 0x0000000141E0EF28
+extern const char g_00000001416C2640[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD00;   // 0x0000000141D1FD00
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40;
+        pVtbl = g_00000001416C2640;
     }
 };
 
@@ -198,19 +198,19 @@ struct Member1 : Member1Base
     __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
         : Member1Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF28;
+        tTraits.p48 = &g_0000000141D1FD00;
     }
 };
 
-extern const char g_00000001417AFC40_Second[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF58;   // 0x0000000141E0EF58
+extern const char g_00000001416C2640_Second[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD58;   // 0x0000000141D1FD58
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member2Base : MemberInfo
 {
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Second;
+        pVtbl = g_00000001416C2640_Second;
     }
 };
 
@@ -221,19 +221,19 @@ struct Member2 : Member2Base
     __forceinline Member2(ClassInfo* pClass, const char* szName, void* pValue)
         : Member2Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF58;
+        tTraits.p48 = &g_0000000141D1FD58;
     }
 };
 
-extern const char g_00000001417AFC40_Third[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF70;   // 0x0000000141E0EF70
+extern const char g_00000001416C2640_Third[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD38;   // 0x0000000141D1FD38
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member3Base : MemberInfo
 {
     __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Third;
+        pVtbl = g_00000001416C2640_Third;
     }
 };
 
@@ -244,19 +244,19 @@ struct Member3 : Member3Base
     __forceinline Member3(ClassInfo* pClass, const char* szName, void* pValue)
         : Member3Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF70;
+        tTraits.p48 = &g_0000000141D1FD38;
     }
 };
 
-extern const char g_00000001417AFC40_Fourth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF68;   // 0x0000000141E0EF68
+extern const char g_00000001416C2640_Fourth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD40;   // 0x0000000141D1FD40
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member4Base : MemberInfo
 {
     __forceinline Member4Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Fourth;
+        pVtbl = g_00000001416C2640_Fourth;
     }
 };
 
@@ -267,19 +267,19 @@ struct Member4 : Member4Base
     __forceinline Member4(ClassInfo* pClass, const char* szName, void* pValue)
         : Member4Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF68;
+        tTraits.p48 = &g_0000000141D1FD40;
     }
 };
 
-extern const char g_00000001417AFC40_Fifth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF80;   // 0x0000000141E0EF80
+extern const char g_00000001416C2640_Fifth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FDA8;   // 0x0000000141D1FDA8
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member5Base : MemberInfo
 {
     __forceinline Member5Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Fifth;
+        pVtbl = g_00000001416C2640_Fifth;
     }
 };
 
@@ -290,19 +290,19 @@ struct Member5 : Member5Base
     __forceinline Member5(ClassInfo* pClass, const char* szName, void* pValue)
         : Member5Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF80;
+        tTraits.p48 = &g_0000000141D1FDA8;
     }
 };
 
-extern const char g_00000001417AFC40_Sixth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF60;   // 0x0000000141E0EF60
+extern const char g_00000001416C2640_Sixth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD30;   // 0x0000000141D1FD30
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member6Base : MemberInfo
 {
     __forceinline Member6Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Sixth;
+        pVtbl = g_00000001416C2640_Sixth;
     }
 };
 
@@ -313,19 +313,19 @@ struct Member6 : Member6Base
     __forceinline Member6(ClassInfo* pClass, const char* szName, void* pValue)
         : Member6Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF60;
+        tTraits.p48 = &g_0000000141D1FD30;
     }
 };
 
-extern const char g_00000001417AFC40_Seventh[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF98;   // 0x0000000141E0EF98
+extern const char g_00000001416C2640_Seventh[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD90;   // 0x0000000141D1FD90
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member7Base : MemberInfo
 {
     __forceinline Member7Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Seventh;
+        pVtbl = g_00000001416C2640_Seventh;
     }
 };
 
@@ -336,19 +336,19 @@ struct Member7 : Member7Base
     __forceinline Member7(ClassInfo* pClass, const char* szName, void* pValue)
         : Member7Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF98;
+        tTraits.p48 = &g_0000000141D1FD90;
     }
 };
 
-extern const char g_00000001417AFC40_Eighth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF50;   // 0x0000000141E0EF50
+extern const char g_00000001416C2640_Eighth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD50;   // 0x0000000141D1FD50
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member8Base : MemberInfo
 {
     __forceinline Member8Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Eighth;
+        pVtbl = g_00000001416C2640_Eighth;
     }
 };
 
@@ -359,19 +359,19 @@ struct Member8 : Member8Base
     __forceinline Member8(ClassInfo* pClass, const char* szName, void* pValue)
         : Member8Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF50;
+        tTraits.p48 = &g_0000000141D1FD50;
     }
 };
 
-extern const char g_00000001417AFC40_Ninth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EF18;   // 0x0000000141E0EF18
+extern const char g_00000001416C2640_Ninth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FD28;   // 0x0000000141D1FD28
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member9Base : MemberInfo
 {
     __forceinline Member9Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Ninth;
+        pVtbl = g_00000001416C2640_Ninth;
     }
 };
 
@@ -382,19 +382,19 @@ struct Member9 : Member9Base
     __forceinline Member9(ClassInfo* pClass, const char* szName, void* pValue)
         : Member9Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EF18;
+        tTraits.p48 = &g_0000000141D1FD28;
     }
 };
 
-extern const char g_00000001417AFC40_Tenth[];   // 0x00000001417AFC40
-extern long long g_0000000141E0EFA0;   // 0x0000000141E0EFA0
+extern const char g_00000001416C2640_Tenth[];   // 0x00000001416C2640
+extern long long g_0000000141D1FDA0;   // 0x0000000141D1FDA0
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member10Base : MemberInfo
 {
     __forceinline Member10Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Tenth;
+        pVtbl = g_00000001416C2640_Tenth;
     }
 };
 
@@ -405,13 +405,13 @@ struct Member10 : Member10Base
     __forceinline Member10(ClassInfo* pClass, const char* szName, void* pValue)
         : Member10Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EFA0;
+        tTraits.p48 = &g_0000000141D1FDA0;
     }
 };
 
 // Registers the class with its reflected members.
-// 0x0000000140F95BB0
-ClassInfo* sub_0000000140F95BB0(char* pObject)
+// 0x0000000140F11880
+ClassInfo* sub_0000000140F11880(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CProjectSettings";

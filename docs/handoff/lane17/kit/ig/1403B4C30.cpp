@@ -41,17 +41,17 @@ struct D2UnitStrc
     char p12C[0x2C];
     D2UnitStrc* pListNext;                  // 0x158
 };
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
+void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 // iblis: differs the game structure goes by one name in this unit
-void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x0000000140399A60
+void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x000000014034E540
 // iblis: differs the third argument is a unit here, its bits are not cut to an int
-void sub_0000000140363A00(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140363A00
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+void sub_0000000140318680(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140318680
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -72,7 +72,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -103,11 +103,11 @@ inline void Attach(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, in
     AttachExtra tExtra;
     tExtra.p00 = nullptr;
     tExtra.n08 = 0;
-    sub_0000000140363A00(pGame, pTarget, pUnit, nArg4, nArg5, &tExtra);
+    sub_0000000140318680(pGame, pTarget, pUnit, nArg4, nArg5, &tExtra);
 }
 
-// 0x00000001403B4C30
-void sub_00000001403B4C30(D2GameStrc* pGame, AttachArgs* pArgs, D2UnitStrc* pUnit)
+// 0x0000000140368F00
+void sub_0000000140368F00(D2GameStrc* pGame, AttachArgs* pArgs, D2UnitStrc* pUnit)
 {
     if (!(pArgs->dwFlags & 8) && pUnit)
         pUnit->dwFlagEx |= 0x80000000;

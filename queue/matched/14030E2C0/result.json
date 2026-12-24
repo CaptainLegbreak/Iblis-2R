@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014030E2C0",
+ "target": "sub_000000014030E2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator"
+ ],
+ "functions_verified": [
+  "0x000000014030E2C0",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e4d99ead3874abc09939c1620d9f11b22aca320f6a2f5393659329d3f0dcd74",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 08:50:07",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:00:57",
+   "released": "2026-12-17 02:04:16",
+   "reason": "159/161B exactsharedref lifecycle except weak decrementCMPESI1 vsnativeLEAEAX[ESI-1]/TESTEAX. Same known1B0260 atomic phase; no repeats of exhausted stdatomic/directhelper families.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014030E2C0: ours is 159 bytes, the original is 161",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 08:50:38"
+}

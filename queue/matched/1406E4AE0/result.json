@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406E4AE0",
+ "target": "Message_1406E4AE0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Advance, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, DecodeFloat, ReadFloat"
+ ],
+ "functions_verified": [
+  "0x00000001406E4AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29cbe972228fcfe27fd8a6c51b88ac26118e49371a93397e19ff4962997d5e90",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:18:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014126A970",
+ "target": "sub_000000014126A970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_set_label"
+ ],
+ "functions_verified": [
+  "0x000000014126A970"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x165",
+   "callee": "0x0000000141267ED0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "loads": [
+    "lea edx, [r8 + 0xd] -> ba0d000000"
+   ]
+  },
+  {
+   "at": "+0x29f",
+   "callee": "0x0000000141267ED0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "loads": [
+    "lea edx, [r8 + 1] -> ba01000000"
+   ]
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "709c79b48385b0e84cf6a170152dc8d51f08976924830fe97da3799a7d86f7a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:23:33",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:42:11"
+}

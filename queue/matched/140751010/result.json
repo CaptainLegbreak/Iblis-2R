@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140751010",
+ "target": "sub_0000000140751010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpinLockGuard_140751010::SpinLockGuard_140751010, SpinLockGuard_140751010::~SpinLockGuard_140751010, min"
+ ],
+ "functions_verified": [
+  "0x0000000140751010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd84f67f81c802f98c2247b7b2c882c740ee0b2a08e12180dbe0597a3a8fac4b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:42:30",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}

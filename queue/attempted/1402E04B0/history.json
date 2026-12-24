@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:42:41",
+  "released": "2026-12-17 10:48:07",
+  "reason": "Affix reset391raw/370normalized vs395; true D2MOO setter/getter bodies hoist null edges, native pointer-shadow phases remain.6 scratches.",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_00000001402E04B0: ours is 391 bytes, the original is 395",
+  "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:21:34Z",
+  "released": "2026-12-24 03:22:06Z",
+  "reason": "looked only; see NOTES",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001402E04B0: ours is 391 bytes, the original is 395"
+ }
+]

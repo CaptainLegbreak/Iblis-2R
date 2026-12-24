@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014005F960",
+ "target": "sub_000000014005F960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ROTL64, fmix64"
+ ],
+ "functions_verified": [
+  "0x000000014005F960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a18c7347ccb8ef21304de4fbed940782a8e07e57b3e9d74e6010dfeb43b6309",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:09:57",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:06:29Z",
+   "released": "2026-12-21 05:13:09Z",
+   "reason": "1 B off: MurmurHash3 x64 seed 0; only lea rax,[rcx+rdx] vs ours [rdx+rcx] for h2 += h1 in the finalizer; tried every commuted and temp form of h1 += h2; h2 += h1 and the xor order",
+   "compiles": 10,
+   "distance": 1,
+   "last_problem": "sub_000000014005F960: 1 byte(s) differ, first at +0x112: ours 0a 48 8b c8 48 c1 e9 21 / original 11 48 8b c8 48 c1 e9 21",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

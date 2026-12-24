@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406772A0",
+ "target": "sub_00000001406772A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1406772A0::StringView_1406772A0, TypeInfo_1406772A0::TypeInfo_1406772A0, GetTypeInfo_1406772A0, Object_1406772A0::Object_1406772A0"
+ ],
+ "functions_verified": [
+  "0x00000001406772A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "bea344c9fd62fc4ad008ca1d527e7d6f1df1db7c083f003788fd4a1f143b5847",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:00:59",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:33:26",
+   "released": "2026-12-19 21:34:41",
+   "reason": "bytes equal under the PGO layout; original has 3 chained unwind entries the matcher cannot reproduce, see NOTES.md",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_00000001406772A0: 1 unwind entries on our side, 3 on the original"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E72190",
+ "target": "Pool_140E72190::~Pool_140E72190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Elapsed_140E72190, Backoff_140E72190, Lock_140E72190::Get, Lock_140E72190::Enter, Lock_140E72190::Leave, Lock_140E72190::~Lock_140E72190, ScopedLock_140E72190::ScopedLock_140E72190, ScopedLock_140E72190::~ScopedLock_140E72190, Item_140E72190::~Item_140E72190, Pool_140E72190::GetFree, Pool_140E72190::WaitUntilFree"
+ ],
+ "functions_verified": [
+  "0x0000000140E72190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d6e9e57fc5b8bbff4e92677ec488eb3cd78890657448b4c885d8012c99579407",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:58:35",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:18:51Z",
+   "released": "2026-12-21 05:23:21Z",
+   "reason": "right size and body; register choice for the backoff counter differs (esi vs ebx)",
+   "compiles": 19,
+   "distance": 30,
+   "last_problem": "Pool_140E72190::~Pool_140E72190: 30 byte(s) differ, first at +0x18: ours db 48 83 c1 08 ff 15 00 / original f6 48 83 c1 08 ff 15 b5",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

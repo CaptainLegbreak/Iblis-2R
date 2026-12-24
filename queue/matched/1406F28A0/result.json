@@ -2,43 +2,39 @@
  "status": "MATCHED",
  "va": "0x00000001406F28A0",
  "target": "sub_00000001406F28A0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, UEntry_1406F28A0::?$ArrayView::operator[]"
+ ],
  "functions_verified": [
   "0x00000001406F28A0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "5ad3a79cbf2eb0d257069f2e72b9852a6cc4af55f8642b80182ab551f38c171b",
+ "source_sha256": "f0e7c2dc6523585ef9800adde74753bcf1e31b0a248bc31fee126594ad160880",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-12 23:20:14",
+ "opt": null,
+ "time": "2026-12-22 19:01:46",
  "contributor": "claude",
- "chat": "2r-lym7",
+ "chat": "2r-m15k",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-12 23:25:57",
- "reworks": [
+ "history": [
   {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:13:51Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:15:10Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 13:23:58",
+   "released": "2026-12-13 13:28:50",
+   "reason": "redundant -1 index test kept by LTCG, folded by our build",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_00000001406F28A0: ours ends after 98 bytes, but the original continues (next byte c2)"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16"
 }

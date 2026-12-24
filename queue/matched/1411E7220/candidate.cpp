@@ -1,25 +1,14 @@
-// bgs::protocol::channel::v2::SendMessageRequest::New, as protoc wrote it in channel_service.pb.cc
+// bgs::protocol::ObjectAddress::IsInitialized, as protoc wrote it in rpc_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_DTOR __declspec(noinline)
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/rpc_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-IBLIS_SHCTOR void bgs::protocol::channel::v2::SendMessageRequest::SharedCtor() {
-  _cached_size_ = 0;
-  agent_id_ = NULL;
-  channel_id_ = NULL;
-  options_ = NULL;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::channel::v2::SendMessageRequest::SendMessageRequest()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.SendMessageRequest)
-}
-
 // 0x00000001411E7220
-bgs::protocol::channel::v2::SendMessageRequest* bgs::protocol::channel::v2::SendMessageRequest::New() const {
-  return new SendMessageRequest;
+bool bgs::protocol::ObjectAddress::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000001) != 0x00000001) return false;
+
+  if (has_host()) {
+    if (!this->host().IsInitialized()) return false;
+  }
+  return true;
 }

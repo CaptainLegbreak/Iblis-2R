@@ -68,27 +68,27 @@ class UnsignedIntRange : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UnsignedIntRange* New() const;   // 0x00000001412C3300
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412C3370
+  UnsignedIntRange* New() const;   // 0x000000014123E7B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014123E820
   void CopyFrom(const UnsignedIntRange& from);
   void MergeFrom(const UnsignedIntRange& from);
-  void Clear();   // 0x0000000141179810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001410F52F0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014123FF50
+  int ByteSize() const;   // 0x00000001411BB5B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014123FD00
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411BB360
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014123FE50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014123FEE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411BB4B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411BB540
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412C34B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014123E960
 
   // nested types ----------------------------------------------------
 
@@ -126,7 +126,7 @@ class UnsignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsignedIntRange* default_instance_;   // 0x0000000141E10590
+  static UnsignedIntRange* default_instance_;   // 0x0000000141D21360
 };
 // -------------------------------------------------------------------
 
@@ -157,27 +157,27 @@ class SignedIntRange : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SignedIntRange* New() const;   // 0x00000001412C3550
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412C3730
+  SignedIntRange* New() const;   // 0x000000014123EA00
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014123EBE0
   void CopyFrom(const SignedIntRange& from);
   void MergeFrom(const SignedIntRange& from);
-  void Clear();   // 0x0000000141179810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001410F52F0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014123FF50
+  int ByteSize() const;   // 0x00000001411BB5B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412C35C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014123EA70
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014123FE50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014123FEE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411BB4B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411BB540
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412C3870
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014123ED20
 
   // nested types ----------------------------------------------------
 
@@ -215,7 +215,7 @@ class SignedIntRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static SignedIntRange* default_instance_;   // 0x0000000141E10580
+  static SignedIntRange* default_instance_;   // 0x0000000141D21358
 };
 // -------------------------------------------------------------------
 
@@ -246,27 +246,27 @@ class FloatRange : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FloatRange* New() const;   // 0x00000001412C3910
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412C3BD0
+  FloatRange* New() const;   // 0x000000014123EDC0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014123F080
   void CopyFrom(const FloatRange& from);
   void MergeFrom(const FloatRange& from);
   void Clear();   // 0x0000000141177E20
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141178080
+  int ByteSize() const;   // 0x00000001410F3B60
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412C3980
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014123EE30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412C3AC0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412C3B30
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014123EF70
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014123EFE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412C3D10
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014123F1C0
 
   // nested types ----------------------------------------------------
 
@@ -304,7 +304,7 @@ class FloatRange : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2frange_2eproto();
 
   void InitAsDefaultInstance();
-  static FloatRange* default_instance_;   // 0x0000000141E10588
+  static FloatRange* default_instance_;   // 0x0000000141D21368
 };
 // ===================================================================
 

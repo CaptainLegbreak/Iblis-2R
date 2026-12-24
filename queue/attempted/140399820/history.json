@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:13:44",
+  "released": "2026-12-18 18:16:19",
+  "reason": "Sourcephase275/native272; native omits real range0 R9 setup for poisonhelper3F1C10, no droppedarg entry. Full LevelInline+argument snapshots restore prefixBD; no ABI omission/bypass.3grounded probes; NOTES/source275 retained.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140399820: ours is 275 bytes, the original is 272",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:49:39Z",
+  "released": "2026-12-23 22:54:44Z",
+  "reason": "bytes equal but for xor r9d,r9d: 0x140399640's fourth argument is dropped at its one call site; requested an entry for build/ltcg_dropped_args.json in MATCHING_LESSONS",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_0000000140399820: ours is 275 bytes, the original is 272"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:22:18Z",
+  "reason": "7 bytes: the order of the stack store and rcx at the 0x140399640 call, moved by the dropped argument 3 whatever is passed; needs lane 24's left-out pass, see NOTES",
+  "compiles": 15,
+  "distance": 1003,
+  "last_problem": "sub_0000000140399820: ours is 303 bytes, the original is 272"
+ }
+]

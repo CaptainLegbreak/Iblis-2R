@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F2250",
+ "target": "Object_1412F2250::~Object_1412F2250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_1412F2250::~Callback_1412F2250, SharedRef_1412F2250::~SharedRef_1412F2250"
+ ],
+ "functions_verified": [
+  "0x00000001412F2250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fe03aa78a1468919672638389aab4f78df30590fe490667a855b32bca3b6c05b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:33:50",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:36:42"
+}

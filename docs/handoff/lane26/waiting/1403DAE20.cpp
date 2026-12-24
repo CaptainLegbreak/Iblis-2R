@@ -51,9 +51,9 @@ struct Style_140377340
     unsigned char nThird;                   // 0x06
 };
 
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* stats, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-D2MonStatsTxt* sub_000000014006CAE0(unsigned char nVersion, int nClassId);   // 0x000000014006CAE0
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* stats, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
+D2MonStatsTxt* sub_00000001400670E0(unsigned char nVersion, int nClassId);   // 0x00000001400670E0
 // iblis: differs the MonStats record with the fields that this function reads
 
 struct Block_140377340
@@ -123,7 +123,7 @@ struct IAllocator_415AEB00
     const IAllocator_415AEB00VTable* pVTable;
 };
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
+IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140B3AC60
 
 struct DamageCallbackObject
 {
@@ -163,10 +163,10 @@ struct DamageCallbackStorage
 };
 
 struct Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0*);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0*);   // 0x000000014005EF70
 inline void DamageCallbackStorage::Reset()
 {
-    sub_000000014005F1C0((Tagged14005F1C0*)this);
+    sub_000000014005EF70((Tagged14005F1C0*)this);
 }
 
 struct DamageListEntry { int words[3]; };
@@ -237,7 +237,7 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 // Its arguments 6 to 8 are never read there; the original's values aren't known, so 0 stands for them.
-void sub_000000014039C890(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x000000014039C890
+void sub_0000000140351370(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x0000000140351370
 
 union D2SeedValue
 {
@@ -288,10 +288,10 @@ inline int STATLIST_GetUnitStat(D2UnitStrc* pUnit, int nStat, unsigned short nLa
     StatList* pStats = pUnit->stats;
     if (!pStats)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, nStat);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStats, (nStat << 16) + nLayer, pRecord);
+    return sub_000000014020BB70(pStats, (nStat << 16) + nLayer, pRecord);
 }
 
 inline int UNITS_GetX(D2UnitStrc* pUnit)
@@ -329,7 +329,7 @@ void sub_00000001403DAE20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
 {
     const short nClassId = static_cast<short>(UNITS_GetClassId(pUnit));
     const Style_140377340 tStyle = sub_0000000140377340(pGame, pUnit);
-    const D2MonStatsTxt* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nClassId);
+    const D2MonStatsTxt* pMonStats = sub_00000001400670E0(pGame->nItemsTxtVersion, nClassId);
     const int nRange = pMonStats->nA1MaxD[0][0] - pMonStats->nA1MinD[0][0];
     const int nRoll = SEED_RollLimitedRandomNumber(UNITS_GetSeed(pUnit), nRange);
     const int nDamage = (pMonStats->nA1MinD[0][0] + nRoll) << 8;
@@ -338,6 +338,6 @@ void sub_00000001403DAE20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
     tDamage.dwFireDamage = nDamage;
     const int nX = UNITS_GetX(pUnit);
     const int nY = UNITS_GetY(pUnit);
-    // 0x14039C890 never reads its seventh to ninth arguments; the values the original passed are not known
-    sub_000000014039C890(pGame, pUnit, nX, nY, nRadius, &tDamage, 0, 0, 0, 0);
+    // 0x140351370 never reads its seventh to ninth arguments; the values the original passed are not known
+    sub_0000000140351370(pGame, pUnit, nX, nY, nRadius, &tDamage, 0, 0, 0, 0);
 }

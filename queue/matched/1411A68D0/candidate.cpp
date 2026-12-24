@@ -1,51 +1,63 @@
-#include <cstring>
+// WireFormatLite::WriteMessageNoVirtualToArray<bgs::protocol::block_list::v1::client::BlockedPlayer>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt64
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/block_list_types.ltcg.h"
 
-struct ProtoString_1413B9650;
-// file-local: the link knew that no pointer reaches it
-static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-struct String_140035890;
-namespace google { namespace protobuf { namespace internal {
-const String_140035890& GetEmptyString();   // 0x0000000140713320
-} } }
-struct Object_1411A68D0
-{
-    virtual void* sub_00000001411A6930(unsigned int nFlags);   // 0x00000001411A6930
-    void* p08;                                // 0x08
-    unsigned int nHasBits;                           // 0x10
-    int nCachedSize;                        // 0x14
-    void* p18;                                // 0x18
-    void* p20;                                // 0x20
-    void* p28;                                // 0x28
-    void* p30;                                // 0x30
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    int n40;                                // 0x40
-    char unk0x44[4];
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    char unk0x50[8];
-    unsigned int aOneofCase[1];                      // 0x58
-    char unk0x5c[4];
+__forceinline ::google::protobuf::uint8* bgs::protocol::block_list::v1::client::BlockedPlayer::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.block_list.v1.client.BlockedPlayer)
+  // optional uint64 id = 1;
+  if (has_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->id(), target);
+  }
 
-    Object_1411A68D0();
-};
+  // optional string battle_tag = 2;
+  if (has_battle_tag()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->battle_tag(), target);
+  }
 
-// A message's constructor: its members cleared, its strings at the shared empty string.
-// 0x00000001411A68D0
-Object_1411A68D0::Object_1411A68D0()
-{
-    p08 = 0;
-    p30 = 0;
-    n38 = 0;
-    n3C = 0;
-    n40 = 0;
-    ::google::protobuf::internal::GetEmptyString();
-    nCachedSize = 0;
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    p28 = g_0000000141DEAF58;
-    p18 = 0;
-    p20 = 0;
-    n48 = 1;
-    n4C = 0;
-    aOneofCase[0] = 0;
+  // optional uint64 creation_time_us = 4;
+  if (has_creation_time_us()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(4, this->creation_time_us(), target);
+  }
+
+  // optional uint64 modified_time_us = 5;
+  if (has_modified_time_us()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(5, this->modified_time_us(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.block_list.v1.client.BlockedPlayer)
+  return target;
 }
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+// 0x00000001411A68D0
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::block_list::v1::client::BlockedPlayer>(
+    int field_number, const ::bgs::protocol::block_list::v1::client::BlockedPlayer& value,
+    uint8* target) {
+  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::bgs::protocol::block_list::v1::client::BlockedPlayer::GetCachedSize(), target);
+  return value.::bgs::protocol::block_list::v1::client::BlockedPlayer
+      ::SerializeWithCachedSizesToArray(target);
+}
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014130B4F0",
+ "target": "sub_000000014130B4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextView_141295590::TextView_141295590, TextView_141295590::~TextView_141295590, String_14130BD50::String_14130BD50, String_14130BD50::String_14130BD50, String_14130BD50::~String_14130BD50, Address_1412BF430::~Address_1412BF430, Value_14130B4F0::IPv4, Value_14130B4F0::Print, Cards_14130B4F0::begin, Cards_14130B4F0::end, Cards_14130B4F0::~Cards_14130B4F0, Entry_14130BD50::~Entry_14130BD50, Vector_14130BD50::Vector_14130BD50, ToText_14130B4F0, ToAddress_14130B4F0"
+ ],
+ "functions_verified": [
+  "0x000000014130B4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7101252f73f2e78ad5a9c5fd5816bf7d2ddafea899ef89f11f4f5253ef654539",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:03:14",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

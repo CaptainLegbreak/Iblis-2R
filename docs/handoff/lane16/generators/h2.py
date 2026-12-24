@@ -20,5 +20,5 @@ def gen():
         if fi in (3,4): m=m.replace('    const int& UsesRef() const { return nUses; }\n','')
         if fi in (1,2): m=m.replace('const int& UsesRef','const %s& UsesRef'%f.split(' nU')[0])
         s=S.replace(F,m.replace('int nUses; ',f+'; ')).replace(U,u).replace(D,d)
-        if k: s=s.replace('        for (; !it.AtEnd(); it.Next())\n        {\n','        for (; !it.AtEnd(); it.Next())\n        {\n            Node_140F3D0C0* const pNode = it.pNode;\n').replace('--it.pNode->','--pNode->').replace('                it.pNode->','                pNode->')
+        if k: s=s.replace('        for (; !it.AtEnd(); it.Next())\n        {\n','        for (; !it.AtEnd(); it.Next())\n        {\n            Node_140EB8D90* const pNode = it.pNode;\n').replace('--it.pNode->','--pNode->').replace('                it.pNode->','                pNode->')
         yield '%d%d%d%d'%(di,ui,fi,k),s

@@ -2,18 +2,36 @@
  "status": "MATCHED",
  "va": "0x00000001404D5A00",
  "target": "sub_00000001404D5A00",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer::~Buffer, ??_GBuffer@@QEAAPEAXI@Z"
+ ],
  "functions_verified": [
   "0x00000001404D5A00"
  ],
  "restored": [],
- "source_sha256": "a0c6144ad71326d836e9dc27714cce748529a52a35eddb947cf38fa1d94e6ef5",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1a8946e69299bce7967e9446248208d450b6a086ab6a436504fafadbf048067d",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:00:54",
- "contributor": "claude",
+ "time": "2026-12-17 10:03:00",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:30:20"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

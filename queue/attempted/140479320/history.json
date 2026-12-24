@@ -1,0 +1,54 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 05:52:24Z",
+  "released": "2026-12-22 05:56:57Z",
+  "reason": "LTCG interprocedural register use (r11 kept across the call); see NOTES.md",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140479320: ours is 216 bytes, the original is 201",
+  "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:54:51Z",
+  "released": "2026-12-22 09:58:16Z",
+  "reason": "one byte: the switch default jumps to the loop's top instead of its test, see NOTES",
+  "compiles": 95,
+  "distance": 1,
+  "last_problem": "sub_0000000140479320: ours is 217 bytes, the original is 201",
+  "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:02:34Z",
+  "released": "2026-12-22 10:08:22Z",
+  "reason": "1 byte off (switch default jumps to the loop top, not the test); two other forms with right registers in NOTES.md",
+  "compiles": 55,
+  "distance": 1,
+  "last_problem": "sub_0000000140479320: 1 byte(s) differ, first at +0x76: ours da 49 ff c3 40 84 f6 4d / original 12 49 ff c3 40 84 f6 4d"
+ },
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 16:49:43Z",
+  "released": "2026-12-22 16:54:19Z",
+  "reason": "one jump target at +0x76 differs; tried struct wraps of every local on both loop forms and other entry tests, see NOTES.md",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "sub_0000000140479320: 1 byte(s) differ, first at +0x76: ours da 49 ff c3 40 84 f6 4d / original 12 49 ff c3 40 84 f6 4d"
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 23:02:30Z",
+  "released": "2026-12-22 23:03:37Z",
+  "reason": "one byte: the switch's default goes to the loop test in the original and straight to the loop top in ours; test moved into the cases, a const reference and a for loop tried",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "sub_0000000140479320: 1 byte(s) differ, first at +0x76: ours da 49 ff c3 40 84 f6 4d / original 12 49 ff c3 40 84 f6 4d"
+ }
+]

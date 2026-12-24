@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140943370",
+ "target": "Mounts_14078F130::sub_0000000140943370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_00000001405A5060::Data, Shared_00000001405A5060::Length, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, StringLength_14078F130, Ref_14078F130::Ref_14078F130, Ref_14078F130::Ref_14078F130, Ref_14078F130::Ref_14078F130, Ref_14078F130::~Ref_14078F130, Ref_14078F130::operator->, Text_14078F130::Data, Text_14078F130::Length, Text_14078F130::IsEmpty, Text_14078F130::Writable, Text_14078F130::EndsWith, Text_14078F130::Append, Text_14078F130::Text_14078F130, Text_14078F130::~Text_14078F130, Text_14078F130::Text_14078F130, Text_14078F130::Text_14078F130, Tidy, AsFolder, Data_14078F130, Len_14078F130, View_14078F130::View_14078F130, StartsWith, Raw_140943370::~Raw_140943370, New_140943370::~New_140943370, ??BNew_140943370@@QEBAAEBUText_14078F130@@XZ, New_140943370::New_140943370, New_140943370::Take, Copy_140943370, IsSlash_140943370, IsWhole_140943370, Chars_140943370, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014078F130",
+  "0x0000000140943370"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11b",
+   "callee": "0x0000000140B4CB40",
+   "name": "",
+   "argument": 2,
+   "removed": "mov edx, 0x30c",
+   "bytes": "ba0c030000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d635701e8010407e3f34da9aee672e203d7f608df1935683cd44c91eded44735",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:32:41",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

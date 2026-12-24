@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140727D00",
+ "target": "sub_0000000140727D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocWithHook_140727D00, FreeMemory_140727D00, AllocMemory_140727D00"
+ ],
+ "functions_verified": [
+  "0x0000000140727D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8b4a1ed26e45c0ccdcef1181352de32b4fb1dd0a63d38ed0f816698f457a9a2a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:28:59",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:31:12",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

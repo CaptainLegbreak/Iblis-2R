@@ -1,99 +1,81 @@
-// Microsoft's std::vector<T>::_Emplace_reallocate, with the game's allocator: grows the vector and puts the new element in place.
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
 // iblis: std:c++17
-#define _HAS_EXCEPTIONS 0
-#include <vector>
-
-// The game's allocator object: Allocate is its second function, Free its fifth.
-struct Registry_1406DC3E0
+struct StringView_1404D9D30
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    const char* szData;
+    unsigned long long nLength;
 };
-Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-
-struct IAllocator_415AEB00
+struct TypeInfo_1404D9D30
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct StringView_140237810;
-struct String_140237810;
-String_140237810* sub_0000000140237810(String_140237810* pString, const StringView_140237810* pSource);   // 0x0000000140237810
-template <class T> struct OneMember { T v; };
-// A string that owns its storage unless the capacity is negative.
-struct Inner_14051EDB0
-{
-    char* pData;                 // 0x00
-    unsigned long long nSize;    // 0x08
-    long long nCapacity;         // 0x10
-    char aBuffer[0x40];          // 0x18
 
-    Inner_14051EDB0(Inner_14051EDB0&& tOther);   // 0x000000014051EDB0
-    Inner_14051EDB0(const Inner_14051EDB0& tOther) { sub_0000000140237810(reinterpret_cast<String_140237810*>(this), reinterpret_cast<const StringView_140237810*>(&tOther)); }
-    static void Drop(void* p) { sub_0000000140BB4BD0()->Free(p); }
-    ~Inner_14051EDB0()
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
     {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData; sub_0000000140BB4BD0()->Free(pMemory);        }
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
     }
 };
-struct Vector3 { float x, y, z; };
-struct Element_1405C0FD0
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1405C0370
 {
-    Inner_14051EDB0 tName;   // 0x00
-    int nValue;              // 0x58
-    Vector3 tValue;          // 0x5C
-    
+    MetaAny_1404D9D30 tAny;
 };
 
-struct Element_1405C0FD0;
-Element_1405C0FD0* sub_00000001405C0FD0(void*, Element_1405C0FD0*, Element_1405C0FD0*, Element_1405C0FD0*);   // 0x00000001405C0FD0
-// The standard allocator with the game's memory behind it.
-template <>
-class std::allocator<Element_1405C0FD0>
+struct Any_1405CA1A0;
+const void* sub_00000001405CA1A0(const Any_1405CA1A0* pAny);   // 0x00000001405CA1A0
+bool sub_00000001404D9D30(MetaAny_1404D9D30* pAny);   // 0x00000001404D9D30
+struct Any_1404DA490;
+const void* sub_00000001404DA490(const Any_1404DA490* pAny);   // 0x00000001404DA490
+
+// The class as this setter sees it: the member at 0xa0.
+struct Class_1405C0370
 {
-public:
-    typedef Element_1405C0FD0 value_type;
-    allocator() {}
-    Element_1405C0FD0* allocate(size_t n) { return static_cast<Element_1405C0FD0*>(sub_00000001406DC3E0()->Allocate(n * sizeof(Element_1405C0FD0), alignof(Element_1405C0FD0))); }
-    void deallocate(Element_1405C0FD0* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
-    size_t max_size() const { return 0xFFFFFFFF; }
-    bool operator==(const allocator&) const { return true; }
-    bool operator!=(const allocator&) const { return false; }
+    char aUnknown00[0xa0];
+    int tMember;
 };
-template<> __forceinline Element_1405C0FD0* std::vector<Element_1405C0FD0>::_Umove(Element_1405C0FD0* pFirst, Element_1405C0FD0* pLast, Element_1405C0FD0* pTo) { return (Element_1405C0FD0*)sub_00000001405C0FD0(nullptr, (Element_1405C0FD0*)(pFirst), (Element_1405C0FD0*)(pLast), (Element_1405C0FD0*)(pTo)); }
-template<> __forceinline void std::vector<Element_1405C0FD0>::_Umove_if_noexcept(Element_1405C0FD0* pFirst, Element_1405C0FD0* pLast, Element_1405C0FD0* pTo) 
-{
-    std::_Uninitialized_backout_al<std::allocator<Element_1405C0FD0>> tBackout{pTo, _Getal()};
-    for (; pFirst != pLast; ++pFirst)
-        tBackout._Emplace_back(*pFirst);
-    tBackout._Release();
-}
-template<> __forceinline void std::vector<Element_1405C0FD0>::_Change_array(Element_1405C0FD0* const pNew, const size_t nSize, const size_t nCapacity)
-{
-    Element_1405C0FD0*& pFirst = _Mypair._Myval2._Myfirst;
-    Element_1405C0FD0*& pLast = _Mypair._Myval2._Mylast;
-    Element_1405C0FD0*& pEnd = _Mypair._Myval2._Myend;
-    if (pFirst)
-    {
-        _Destroy(pFirst, pLast);
-        _Getal().deallocate(pFirst, static_cast<size_type>(pEnd - pFirst));
-    }
-    pFirst = pNew;
-    pLast = pNew + nSize;
-    pEnd = pNew + nCapacity;
-}
-template<> [[noreturn]] void std::vector<Element_1405C0FD0>::_Xlength();   // 0x00000001401B4B70
-// iblis: differs the standard library's own name for it
 
 // 0x00000001405C0370
-template Element_1405C0FD0* std::vector<Element_1405C0FD0>::_Emplace_reallocate<Element_1405C0FD0>(Element_1405C0FD0* const pWhere, Element_1405C0FD0&& tValue);
+bool sub_00000001405C0370(MetaHandle_1405C0370 tInstance, MetaAny_1404D9D30 tValue)
+{
+    Class_1405C0370* pClass = (Class_1405C0370*)sub_00000001405CA1A0(reinterpret_cast<const Any_1405CA1A0*>(&tInstance.tAny));
+    if (pClass && sub_00000001404D9D30(&tValue))
+    {
+        pClass->tMember = *static_cast<const int*>(sub_00000001404DA490(reinterpret_cast<const Any_1404DA490*>(&tValue)));
+        return true;
+    }
+    return false;
+}

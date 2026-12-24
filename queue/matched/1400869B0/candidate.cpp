@@ -1,0 +1,59 @@
+// shared_ptr move assignment: takes the other pointer's object and count, empties it, then releases the old count.
+extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
+extern "C" long _InterlockedDecrement(long volatile* pTarget);
+#pragma intrinsic(_InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedDecrement)
+
+class RefCount_1400869B0
+{
+public:
+    virtual void Unused00();
+    virtual void Unused08();
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    long volatile nUses;                    // 0x08
+    long volatile nWeaks;                   // 0x0C
+
+    void DecrementWeaks()
+    {
+        long nCount = _InterlockedExchangeAdd(&nWeaks, -1);
+        if (nCount - 1 == 0)
+            DeleteThis();
+    }
+
+    void DecrementUses()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            DecrementWeaks();
+        }
+    }
+};
+
+struct SharedPtr_1400869B0
+{
+    void* pObject;                          // 0x00
+    RefCount_1400869B0* pRep;               // 0x08
+};
+
+// 0x00000001400869B0
+SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther)
+{
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pOther]() mutable -> SharedPtr_1400869B0*
+    {
+        auto& pOther2 = pOther;
+        void* pObject = pOther2->pObject;
+        RefCount_1400869B0* pRep = pOther2->pRep;
+        pOther2->pObject = nullptr;
+        pOther2->pRep = nullptr;
+        pThis->pObject = pObject;
+        RefCount_1400869B0* pOld = pThis->pRep;
+        pThis->pRep = pRep;
+        if (pOld)
+            pOld->DecrementUses();
+        return pThis;
+    }();
+}

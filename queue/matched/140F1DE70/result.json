@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F1DE70",
+ "target": "Object_140F1DE70::Object_140F1DE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): First_140F1DE70::First_140F1DE70, Second_140F1DE70::Second_140F1DE70, Middle_140F1DE70::Middle_140F1DE70"
+ ],
+ "functions_verified": [
+  "0x0000000140F1DE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eb7612395428ece06e48c4a85a66a0a0f8d230f7f52066732113e598ffa5c288",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:34:00",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

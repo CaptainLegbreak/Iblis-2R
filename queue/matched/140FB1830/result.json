@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FB1830",
+ "target": "sub_0000000140FB1830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Span_140FB1830::Span_140FB1830, Span_140FB1830::Span_140FB1830, Larger_140FB1830"
+ ],
+ "functions_verified": [
+  "0x0000000140FB1830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9901e23f2af363c88be7e0c9f43a61965c12ee350f3e25d5313a8390e392a842",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:11:29",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

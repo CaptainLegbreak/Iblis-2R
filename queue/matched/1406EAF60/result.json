@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EAF60",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xd8a04c25::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406EAF60::has_field_28, Message_1406EAF60::field_28, Message_1406EAF60::has_field_18, Message_1406EAF60::field_18, Message_1406EAF60::has_field_20, Message_1406EAF60::field_20, Message_1406EAF60::unknown_fields, Message_1406EAF60::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001406EAF60",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f560bbfbe35fec283ee417cc2f1dd6dcfe77ff51da04d348dd321ba434528d8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:04:02",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:48:15",
+   "released": "2026-12-19 22:51:22",
+   "reason": "Same logic in best.cpp; blocked by LTCG keeping the total and flags in volatile registers (r8/r10/r11/r9/edx) across calls to 1409F1FB0 and 1409F32A0",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_00000001406EAF60: ours is 318 bytes, the original is 305",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

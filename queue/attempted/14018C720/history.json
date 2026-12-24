@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:11:17Z",
+  "released": "2026-12-24 01:14:09Z",
+  "reason": "Full EndState626; stock equiv proves167instructions/626B equivalent but13R8/R9 operandbytes differ, NOT EQUAL. UnsignedCount inert; complete siblingRNG packet610 negative; restored faithful626 source, all APIs retained/expiryopaque.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_000000014018C720: ours is 628 bytes, the original is 626",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:25:06Z",
+  "released": "2026-12-24 01:26:49Z",
+  "reason": "Newlow-first+earlyguard composite inert626/13seed-divisor bytes; oneboundedsourceprobe, allAPIinputsretained",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_000000014018C720: ours is 628 bytes, the original is 626"
+ }
+]

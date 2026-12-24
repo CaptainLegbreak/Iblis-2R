@@ -1,20 +1,20 @@
 // iblis: std:c++17
 #include <intrin.h>
 #include <emmintrin.h>
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
-typedef void (*Free_141DE7278)(void* pMemory, int nFlags);
-extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_141CF8068)(void* pMemory, int nFlags);
+extern Free_141CF8068 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 
 inline void* operator new(unsigned long long nSize, int) noexcept { return AllocateObject(nSize, 8); }
@@ -53,8 +53,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n1C(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -63,22 +63,22 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
-struct Pair_1407EED70
+struct Pair_14077DC50
 {
     void* p0;   // 0x00
     void* p8;   // 0x08
 };
 
-struct Settings_1407EED70
+struct Settings_14077DC50
 {
     unsigned int nFlags;        // 0x00
     char pad04[0x4];
-    Pair_1407EED70 tPair08;     // 0x08
-    Pair_1407EED70 tPair18;     // 0x18
-    Pair_1407EED70 tPair28;     // 0x28
-    Pair_1407EED70 tPair38;     // 0x38
+    Pair_14077DC50 tPair08;     // 0x08
+    Pair_14077DC50 tPair18;     // 0x18
+    Pair_14077DC50 tPair28;     // 0x28
+    Pair_14077DC50 tPair38;     // 0x38
     char pad48[0x8];
     int n50;                    // 0x50
     char pad54[0x4];
@@ -86,8 +86,8 @@ struct Settings_1407EED70
 };
 
 // Copies every field the source sets over this one and merges its flags.
-// 0x00000001407EED70
-static __declspec(noinline) void sub_00000001407EED70(Settings_1407EED70* pThis, const Settings_1407EED70* pOther)
+// 0x000000014077DC50
+static __declspec(noinline) void sub_000000014077DC50(Settings_14077DC50* pThis, const Settings_14077DC50* pOther)
 {
     if (pOther->p58)
         pThis->p58 = pOther->p58;
@@ -124,8 +124,8 @@ struct Guid
     explicit Guid(int nValueIn) : nValue(nValueIn) {}
 };
 
-struct Settings_140F07AF0;
-void sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther);   // 0x0000000140F07AF0
+struct Settings_140E837C0;
+void sub_0000000140E837C0(Settings_140E837C0* pThis, Settings_140E837C0* pOther);   // 0x0000000140E837C0
 
 template <class T>
 __forceinline T* Create(struct ClassInfo* const& pClass, const char* const& szName, void* const& pValue)
@@ -147,7 +147,7 @@ struct MemberInfo
     const char* szCategory;             // 0x38
 
     __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_0000000141645A60), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
@@ -155,19 +155,19 @@ struct MemberInfo
     // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
     {
-        sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);
+        sub_000000014077DC50((Settings_14077DC50*)((char*)this + 0x40), (const Settings_14077DC50*)&tSettings);
         return this;
     }
 
     // Joins the settings of a whole number member with this one's.
-    MemberInfo* sub_0000000140F072E0(const struct IntSettings& tOther);   // 0x0000000140F072E0
+    MemberInfo* sub_0000000140E82FB0(const struct IntSettings& tOther);   // 0x0000000140E82FB0
     // The same where the compiler put it in place.
     __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);
 
     // Joins the settings of a number member with this one's.
     MemberInfo* Apply(const struct IntSettings& tSettings)
     {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
+        sub_0000000140E837C0((struct Settings_140E837C0*)((char*)this + 0x40), (struct Settings_140E837C0*)&tSettings);
         return this;
     }
 
@@ -186,14 +186,14 @@ struct StringMember : MemberInfo
 {
     char aUnk40[0x90];                  // 0x40
 
-    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA4E0
+    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407793C0
 };
 
 struct IntMember : MemberInfo
 {
     char aUnk40[0x88];                  // 0x40
 
-    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA550
+    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140779430
 };
 
 // Adds a class's first member.
@@ -206,9 +206,9 @@ __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* 
     return pMember;
 }
 
-void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-void sub_0000000140F9D2A0();   // 0x0000000140F9D2A0
-void sub_000000014094E698();   // 0x000000014094E698
+void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
+void sub_0000000140F18F70();   // 0x0000000140F18F70
+void sub_00000001408DCD68();   // 0x00000001408DCD68
 struct Handler
 {
     void* pObject;                      // 0x00
@@ -295,7 +295,7 @@ struct Settings
         n50 = 0;
         szCaption = 0;
         p60 = 0;
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
+        tHandler08.Set(sub_00000001402DCFB0(0), pfnCall);
     }
 
     Settings(const Settings& tOther)
@@ -309,7 +309,7 @@ struct Settings
     Settings With(const Settings& tOther) const
     {
         Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 };
@@ -323,8 +323,8 @@ struct Entry
 
     Entry(const char* szNameIn, int nValueIn) : szName(szNameIn), nValue(nValueIn) {}
 };
-struct Array_140816520;
-bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
+struct Array_1407A5400;
+bool sub_00000001407A5400(Array_1407A5400* pArray, unsigned int nCount);   // 0x00000001407A5400
 struct EntryArray
 {
     Entry* pData;                       // 0x00
@@ -348,7 +348,7 @@ struct EntryArray
             unsigned int nNew = Grown(nNeeded);
             if (nNew < nNeeded)
                 return -1;
-            if (!sub_0000000140816520((Array_140816520*)this, nNew))
+            if (!sub_00000001407A5400((Array_1407A5400*)this, nNew))
                 return -1;
         }
         nSize = nIndex + 1;
@@ -361,10 +361,10 @@ struct EntryArray
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pData, 0);
             else
-                sub_00000001407E3030(pData, 0);
+                sub_0000000140771F10(pData, 0);
             pData = 0;
         }
     }
@@ -382,7 +382,7 @@ struct IntSettings : Settings
         nFlags = 1 << nWhich;
     }
     IntSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    IntSettings(const IntSettings& tOther);   // 0x0000000140F075D0
+    IntSettings(const IntSettings& tOther);   // 0x0000000140E832A0
 
     // Joins other settings of the same kind with these.
     __forceinline void Join(const IntSettings& tOther)
@@ -393,7 +393,7 @@ struct IntSettings : Settings
             EntryArray& tMine = tEntries;
             unsigned int nTotal = tMine.nSize + nCount;
             if (nTotal > tMine.nCapacity)
-                sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+                sub_00000001407A5400((Array_1407A5400*)&tMine, nTotal);
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 const Entry& tFrom = tOther.tEntries.pData[i];
@@ -407,20 +407,20 @@ struct IntSettings : Settings
             aLimits[0] = tOther.aLimits[0];
         if (tOther.nFlags & 2)
             aLimits[1] = tOther.aLimits[1];
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 
     // These settings joined with others, as a new object.
     IntSettings With(const Settings& tOther) const
     {
         IntSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
     IntSettings With(const IntSettings& tOther) const
     {
         IntSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
+        sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tOther);
         return tResult;
     }
 
@@ -438,13 +438,13 @@ struct TextData
     virtual void Destroy(int nFlags);
     volatile long nRefs;                // 0x08
 };
-struct SharedRef_0000000140614050;
-struct Shared_0000000140614050;
-void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
+struct SharedRef_00000001405A5060;
+struct Shared_00000001405A5060;
+void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared);   // 0x00000001405AD780
 struct TextRef
 {
     TextData* pData;
-    void Assign(TextData* pOther) { sub_000000014061D0E0((SharedRef_0000000140614050*)this, (Shared_0000000140614050*)pOther); }
+    void Assign(TextData* pOther) { sub_00000001405AD780((SharedRef_00000001405A5060*)this, (Shared_00000001405A5060*)pOther); }
 };
 struct Text : TextRef
 {
@@ -466,27 +466,27 @@ struct Text : TextRef
         if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
         {
             pOld->Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pOld, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pOld, 0);
             else
-                sub_00000001407E3030(pOld, 0);
+                sub_0000000140771F10(pOld, 0);
         }
     }
 };
 
-Text sub_00000001407E4900(const char* szText);   // 0x00000001407E4900
+Text sub_00000001407737E0(const char* szText);   // 0x00000001407737E0
 inline Text::Text(const char* szText)
 {
     Text tNew;
     Text* p = &tNew;
     Text** pp = &p;
-    **pp = sub_00000001407E4900(szText);
+    **pp = sub_00000001407737E0(szText);
     pData = (**pp).pData;
     (**pp).pData = 0;
 }
 
 struct TextSettings;
-TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140F696D0
+TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140EE53A0
 
 // The settings of a text member: its limits, the text it starts with and named values.
 struct TextSettings : Settings
@@ -497,34 +497,34 @@ struct TextSettings : Settings
     unsigned int nCapacity;             // 0x8C
 
     explicit TextSettings(const char* szStart) : TextSettings(Text(szStart)) {}
-    TextSettings();   // 0x00000001407EA790
+    TextSettings();   // 0x0000000140779670
     explicit TextSettings(const Text& tStart) : TextSettings()
     {
         aLimits[2].Assign(tStart.pData);
         nFlags = 4;
     }
-    ~TextSettings();   // 0x00000001407E9E90
+    ~TextSettings();   // 0x0000000140778D70
 };
-struct Settings_140F69BA0;
-void sub_0000000140F69BA0(Settings_140F69BA0* pThis, Settings_140F69BA0* pOther);   // 0x0000000140F69BA0
+struct Settings_140EE5870;
+void sub_0000000140EE5870(Settings_140EE5870* pThis, Settings_140EE5870* pOther);   // 0x0000000140EE5870
 inline MemberInfo* MemberInfo::Apply(const TextSettings& tSettings)
 {
-    sub_0000000140F69BA0((Settings_140F69BA0*)((char*)this + 0x40), (Settings_140F69BA0*)&tSettings);
+    sub_0000000140EE5870((Settings_140EE5870*)((char*)this + 0x40), (Settings_140EE5870*)&tSettings);
     return this;
 }
 
 // Registers the class with its reflected members.
-// 0x0000000140F9C6A0
-ClassInfo* sub_0000000140F9C6A0(char* pObject)
+// 0x0000000140F18370
+ClassInfo* sub_0000000140F18370(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CParticleNodeSamplerData_Audio";
     pClass->nSize = 0x158;
     pClass->szCategory = "Audio";
     AddFirst<StringMember>(pClass, "ChannelGroup", pObject + 0x148)
-        ->Apply(TextSettings(("Master")) << Settings((void*)sub_0000000140F9D2A0) << Settings("Name of the channel group the spectrum analyzer should listen to. By default, set to the master channel (global)"))
+        ->Apply(TextSettings(("Master")) << Settings((void*)sub_0000000140F18F70) << Settings("Name of the channel group the spectrum analyzer should listen to. By default, set to the master channel (global)"))
         ->Add<IntMember>("Mode", pObject + 0x150)
-        ->ApplyHere(IntSettings(2, 1).With(IntSettings("Waveform", 0)).With(IntSettings("Spectrum", 1)).With(Settings((void*)sub_000000014094E698)).With(Settings("Tells the sampler what to sample<ul><li><c>Spectrum</c>: will sample the frequency spectrum of the audio channel</li><li><c>Waveform</c>: will sample the raw audio waveform</li></ul>")));
+        ->ApplyHere(IntSettings(2, 1).With(IntSettings("Waveform", 0)).With(IntSettings("Spectrum", 1)).With(Settings((void*)sub_00000001408DCD68)).With(Settings("Tells the sampler what to sample<ul><li><c>Spectrum</c>: will sample the frequency spectrum of the audio channel</li><li><c>Waveform</c>: will sample the raw audio waveform</li></ul>")));
     pClass->Finish(pObject);
     return pClass;
 }

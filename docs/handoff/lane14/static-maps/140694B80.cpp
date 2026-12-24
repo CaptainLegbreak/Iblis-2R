@@ -10,29 +10,29 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct String_140035890
+struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
     char aBuffer[0x10];                     // 0x18
 
-    __forceinline String_140035890(const char* szText);
-    __forceinline String_140035890(const String_140035890& tOther);
-    ~String_140035890();   // 0x0000000140064A00
+    __forceinline String_1400357E0(const char* szText);
+    __forceinline String_1400357E0(const String_1400357E0& tOther);
+    ~String_1400357E0();   // 0x000000014005FB00
 };
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+unsigned long long sub_000000014005F960(const void* pKey, unsigned long long nKeyLength);   // 0x000000014005F960
 
-__forceinline String_140035890::String_140035890(const char* szText)
+__forceinline String_1400357E0::String_1400357E0(const char* szText)
 {
-    sub_000000014005CDA0(this, szText, *szText ? strlen(szText) : 0);
+    sub_000000014005CDB0(this, szText, *szText ? strlen(szText) : 0);
 }
-__forceinline String_140035890::String_140035890(const String_140035890& tOther)
+__forceinline String_1400357E0::String_1400357E0(const String_1400357E0& tOther)
 {
-    sub_000000014005CDA0(this, tOther.pData, tOther.nSize);
+    sub_000000014005CDB0(this, tOther.pData, tOther.nSize);
 }
 
 // non-original: the constant references only steer which registers the compiler hands out.
@@ -49,27 +49,27 @@ inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* 
     return (int)(nLeft - nRight);
 }
 
-struct Entry_140694B80
+struct Entry_140624FF0
 {
-    String_140035890 tKey;                  // 0x00
+    String_1400357E0 tKey;                  // 0x00
     int nValue;                             // 0x28
 };
 
 struct BlzHashTable;
-void sub_1406AA4E0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001406AA4E0
-// non-original: the map's ppBuckets (+0x08 of g_0000000142061708) under a second name, read only. The original reads it twice:
+void sub_14063AD20(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x000000014063AD20
+// non-original: the map's ppBuckets (+0x08 of g_0000000141F72370) under a second name, read only. The original reads it twice:
 // it is compared with zero at 0x0000000140694DAE and loaded again at 0x0000000140694DCA; under one name our compiler reads it once.
-extern void* g_0000000142061710;   // 0x0000000142061710
+extern void* g_0000000141F72378;   // 0x0000000141F72378
 
 // A chained hash map from names to values.
-struct Map_140694B80
+struct Map_140624FF0
 {
     struct Node
     {
         Node* pNext;                        // 0x00
-        Entry_140694B80 tEntry;             // 0x08
+        Entry_140624FF0 tEntry;             // 0x08
 
-        __forceinline Node(const Entry_140694B80& t) : pNext(nullptr), tEntry(t) {}
+        __forceinline Node(const Entry_140624FF0& t) : pNext(nullptr), tEntry(t) {}
     };
 
     unsigned long long nBucketCount;        // 0x00
@@ -77,7 +77,7 @@ struct Map_140694B80
     unsigned long long nSize;               // 0x10
     float fMaxLoadFactor;                   // 0x18
 
-    static __forceinline Node** FindLink(Node** ppBucket, const String_140035890& tKey)
+    static __forceinline Node** FindLink(Node** ppBucket, const String_1400357E0& tKey)
     {
         Node* pNode = *ppBucket;
         if (pNode)
@@ -96,11 +96,11 @@ struct Map_140694B80
     }
     static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlign)
     {
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+        IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
         void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long)>(pAllocator))[1];
         return pfnAlloc(pAllocator, nBytes, nAlign);
     }
-    __forceinline Map_140694B80(std::initializer_list<Entry_140694B80> tEntries)
+    __forceinline Map_140624FF0(std::initializer_list<Entry_140624FF0> tEntries)
     {
         fMaxLoadFactor = 1.0f;
         nBucketCount = 8;
@@ -108,12 +108,12 @@ struct Map_140694B80
         ppBuckets = nullptr;
         unsigned long long nBuckets = nBucketCount;
 
-        for (const Entry_140694B80& tEntry : tEntries)
+        for (const Entry_140624FF0& tEntry : tEntries)
         {
-            const unsigned long long nHash = sub_0000000140064860(tEntry.tKey.pData, tEntry.tKey.nSize);
-            if (!g_0000000142061710)
+            const unsigned long long nHash = sub_000000014005F960(tEntry.tKey.pData, tEntry.tKey.nSize);
+            if (!g_0000000141F72378)
             {
-                sub_1406AA4E0(nullptr, nBuckets);
+                sub_14063AD20(nullptr, nBuckets);
                 nBuckets = nBucketCount;
             }
             Node** ppNode = FindLink(&ppBuckets[nHash & (nBuckets - 1)], tEntry.tKey);
@@ -123,7 +123,7 @@ struct Map_140694B80
             *ppNode = pNode;
             ++nSize;
             if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
-                sub_1406AA4E0(nullptr, nBucketCount + nBucketCount);
+                sub_14063AD20(nullptr, nBucketCount + nBucketCount);
             nBuckets = nBucketCount;
         }
     }
@@ -133,28 +133,28 @@ extern "C" __declspec(thread) int _Init_thread_epoch;
 // non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
 // isn't equal: the compiler takes the block behind a guard for one that hardly ever runs and lays it out at the end, in
 // pieces, where the retail build's profile kept it in place. It knows the block by the header's plain name, so the two helpers
-// stand in a namespace here. The object's destructor runs from the function handed to atexit, 0x00000001415B7680, which only
+// stand in a namespace here. The object's destructor runs from the function handed to atexit, 0x0000000141528F00, which only
 // stands here by its address and is matched as a function of its own.
 namespace crt
 {
-void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+void _Init_thread_header(int* pGuard);   // 0x00000001414DFC8C
+void _Init_thread_footer(int* pGuard);   // 0x00000001414DFC2C
 }
-extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
-void sub_00000001415B7680();   // 0x00000001415B7680
-extern int g_00000001420620F8;   // 0x00000001420620F8
-extern char g_0000000142061708[];   // 0x0000000142061708
+extern "C" int atexit(void (*pfn)());   // 0x00000001414DFAEC
+void sub_0000000141528F00();   // 0x0000000141528F00
+extern int g_0000000141F72D08;   // 0x0000000141F72D08
+extern char g_0000000141F72370[];   // 0x0000000141F72370
 
 // The values by name, built on first use: SkillButton1, SkillButton2, SkillButton3, SkillButton4and so on
-// 0x0000000140694B80
-Map_140694B80* sub_0000000140694B80()
+// 0x0000000140624FF0
+Map_140624FF0* sub_0000000140624FF0()
 {
-    if (g_00000001420620F8 > _Init_thread_epoch)
+    if (g_0000000141F72D08 > _Init_thread_epoch)
     {
-        crt::_Init_thread_header(&g_00000001420620F8);
-        if (g_00000001420620F8 == -1)
+        crt::_Init_thread_header(&g_0000000141F72D08);
+        if (g_0000000141F72D08 == -1)
         {
-            new (g_0000000142061708) Map_140694B80({
+            new (g_0000000141F72370) Map_140624FF0({
                 { "SkillButton1", 0 },
                 { "SkillButton2", 1 },
                 { "SkillButton3", 2 },
@@ -168,9 +168,9 @@ Map_140694B80* sub_0000000140694B80()
                 { "AltSkillButton5", 10 },
                 { "AltSkillButton6", 11 },
             });
-            atexit(sub_00000001415B7680);
-            crt::_Init_thread_footer(&g_00000001420620F8);
+            atexit(sub_0000000141528F00);
+            crt::_Init_thread_footer(&g_0000000141F72D08);
         }
     }
-    return (Map_140694B80*)g_0000000142061708;
+    return (Map_140624FF0*)g_0000000141F72370;
 }

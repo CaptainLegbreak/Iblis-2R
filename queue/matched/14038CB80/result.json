@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038CB80",
+ "target": "sub_000000014038CB80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasClassFlag_14038CB80"
+ ],
+ "functions_verified": [
+  "0x000000014038CB80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x105",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x151",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b8353bb741db3063298abf7dfc0535bfb766d24f895be03487d044bbbca77bfc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:42:30",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:12Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

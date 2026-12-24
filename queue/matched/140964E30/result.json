@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140964E30",
+ "target": "sub_0000000140964E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qalloc, ft_mem_alloc, FT_List_Add"
+ ],
+ "functions_verified": [
+  "0x0000000140964E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b3eac48bba15dc3de2fa4e400a4effd42815f5aab4069931806e14a7bfd24ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:47:51",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 21:23:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\_verify\\140964E30\\candidate.cpp(3): fatal error C1083: Cannot open include file: '/home/claude/scripts/ft/ftmem.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:50:14"
+}

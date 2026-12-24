@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B80C10",
+ "target": "stbi__readval",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__at_eof"
+ ],
+ "functions_verified": [
+  "0x0000000140B80C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09420946f680032c1df8efaf816440ae7664b82136c1b6378439f1fff9c0b6ef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:55:59",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

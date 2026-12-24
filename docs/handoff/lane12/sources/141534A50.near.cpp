@@ -5,15 +5,15 @@
 
 #include <string>
 // The two parts of std::string that the game calls through shared copies.
-template<> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x00000001407C3660
-template<> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x00000001407C3A90
+template<> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x0000000140752A90
+template<> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x0000000140752EC0
 
 #include <stack>
 #include <utility>
-template<> std::string& std::string::append(const char* pText, size_t nLength);   // 0x0000000140BC1380
-template<> std::string& std::string::insert(size_t nOffset, const char* pText, size_t nLength);   // 0x0000000141442930
-extern "C" void* memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001415714E0
-int sub_00000001400A3C50(const char* szBuffer, const char* szFormat, ...);   // 0x00000001400A3C50
+template<> std::string& std::string::append(const char* pText, size_t nLength);   // 0x0000000140B47040
+template<> std::string& std::string::insert(size_t nOffset, const char* pText, size_t nLength);   // 0x00000001413B42F0
+extern "C" void* memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001414E2EA0
+int sub_0000000140093350(const char* szBuffer, const char* szFormat, ...);   // 0x0000000140093350
 
 enum ValueType
 {
@@ -27,20 +27,20 @@ enum ValueType
     objectValue
 };
 
-class JsonValue_14136C180
+class JsonValue_1412DD920
 {
 public:
-    JsonValue_14136C180(double value) : type_(realValue), comments_(0) { value_.real_ = value; }
-    JsonValue_14136C180(const JsonValue_14136C180& other);   // 0x0000000141536730
-    ~JsonValue_14136C180();   // 0x00000001415369E0
+    JsonValue_1412DD920(double value) : type_(realValue), comments_(0) { value_.real_ = value; }
+    JsonValue_1412DD920(const JsonValue_1412DD920& other);   // 0x00000001414A80F0
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
 
-    JsonValue_14136C180& operator=(const JsonValue_14136C180& other)
+    JsonValue_1412DD920& operator=(const JsonValue_1412DD920& other)
     {
-        JsonValue_14136C180 temp(other);
+        JsonValue_1412DD920 temp(other);
         swap(temp);
         return *this;
     }
-    void swap(JsonValue_14136C180& other)
+    void swap(JsonValue_1412DD920& other)
     {
         ValueType temp = type_;
         type_ = other.type_;
@@ -78,14 +78,14 @@ public:
         Location start_;       // 0x08
         Location end_;         // 0x10
     };
-    bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001415352B0
+    bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001414A6C70
     bool decodeDouble(Token& token);
-    JsonValue_14136C180& currentValue() { return *(nodes_.top()); }
+    JsonValue_1412DD920& currentValue() { return *(nodes_.top()); }
 
-    std::stack<JsonValue_14136C180*> nodes_;   // 0x00
+    std::stack<JsonValue_1412DD920*> nodes_;   // 0x00
 };
 
-// 0x0000000141534A50
+// 0x00000001414A6410
 bool Reader::decodeDouble(Token &token)
 {
    double value = 0;
@@ -97,12 +97,12 @@ bool Reader::decodeDouble(Token &token)
       Char buffer[bufferSize];
       memcpy( buffer, token.start_, length );
       buffer[length] = 0;
-      count = sub_00000001400A3C50( buffer, "%lf", &value );
+      count = sub_0000000140093350( buffer, "%lf", &value );
    }
    else
    {
       std::string buffer( token.start_, token.end_ );
-      count = sub_00000001400A3C50( buffer.c_str(), "%lf", &value );
+      count = sub_0000000140093350( buffer.c_str(), "%lf", &value );
    }
 
    if ( count != 1 )

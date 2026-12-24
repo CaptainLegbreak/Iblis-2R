@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:36:28",
+  "released": "2026-12-17 01:38:56",
+  "reason": "Five probes; best195 vs209, incoming low-byte home and null/magic branch-merging residue; explicit output ABI model labelled, unsuccessful volatile input removed",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_00000001401DFA10: ours is 195 bytes, the original is 209",
+  "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:59:19Z",
+  "released": "2026-12-23 23:00:52Z",
+  "reason": "untried this session (earlier notes stand).",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_00000001401DFA10: ours is 195 bytes, the original is 209"
+ }
+]

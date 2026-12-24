@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-cl08",
-  "contributor": "claude",
-  "time": "2026-12-21 05:07:10Z",
-  "reason": "twin of 0x1408B0570: IPRA route blocked: the callees are the type-id getters 0x1405BA6B0/0x1405B9B10 (thread-safe static locals). Put in this unit as anonymous-namespace noinline bodies they no longer match (105 vs 96 B: the TLS index load is not folded to slot 0 and the init path is not laid out la"
- }
-]

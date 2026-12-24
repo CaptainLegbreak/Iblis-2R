@@ -1,47 +1,52 @@
-// bgs::protocol::channel::v2::membership::GetStateRequest::New, as protoc wrote it in channel_membership_service.pb.cc
+// bgs::protocol::session::v2::client::SessionState::New, as protoc wrote it in session_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
 #define IBLIS_LOCAL
-#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace channel {
+namespace session {
 namespace v2 {
-namespace membership {
+namespace client {
 // written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static GetStateRequest* GetStateRequest_default_instance_;   // 0x0000000141E0FDF0
-}  // namespace membership
+static SessionState* SessionState_default_instance_;   // 0x0000000141D21108
+}  // namespace client
 }  // namespace v2
-}  // namespace channel
+}  // namespace session
 }  // namespace protocol
 }  // namespace bgs
 
-IBLIS_SHCTOR void bgs::protocol::channel::v2::membership::GetStateRequest::SharedCtor() {
+IBLIS_SHCTOR void bgs::protocol::session::v2::client::SessionState::SharedCtor() {
   _cached_size_ = 0;
-  agent_id_ = NULL;
+  session_id_ = NULL;
+  create_time_ms_ = GOOGLE_ULONGLONG(0);
+  billing_ = NULL;
+  constraint_ = NULL;
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-IBLIS_CTOR bgs::protocol::channel::v2::membership::GetStateRequest::GetStateRequest()
+IBLIS_CTOR bgs::protocol::session::v2::client::SessionState::SessionState()
   : ::google::protobuf::Message() {
   SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.membership.GetStateRequest)
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v2.client.SessionState)
 }
 
-IBLIS_SHDTOR void bgs::protocol::channel::v2::membership::GetStateRequest::SharedDtor() {
-  if (this != GetStateRequest_default_instance_) {
-    delete agent_id_;
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::SessionState::SharedDtor() {
+  if (this != SessionState_default_instance_) {
+    delete session_id_;
+    delete billing_;
+    delete constraint_;
   }
 }
 
-IBLIS_DTOR bgs::protocol::channel::v2::membership::GetStateRequest::~GetStateRequest() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.membership.GetStateRequest)
+IBLIS_DTOR bgs::protocol::session::v2::client::SessionState::~SessionState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.SessionState)
   SharedDtor();
 }
 
 // 0x00000001411FB1C0
-bgs::protocol::channel::v2::membership::GetStateRequest* bgs::protocol::channel::v2::membership::GetStateRequest::New() const {
-  return new GetStateRequest;
+bgs::protocol::session::v2::client::SessionState* bgs::protocol::session::v2::client::SessionState::New() const {
+  return new SessionState;
 }

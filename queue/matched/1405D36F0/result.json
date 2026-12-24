@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D36F0",
+ "target": "sub_00000001405D36F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_14025D300::String_14025D300, String_14025D300::~String_14025D300, Lambda_1405D36F0::Lambda_1405D36F0, Lambda_1405D36F0::Lambda_1405D36F0, Lambda_1405D36F0::~Lambda_1405D36F0, move, Callable_1405D36F0::Callable_1405D36F0, move, Function_1405D36F0::Function_1405D36F0, Function_1405D36F0::Reset, Function_1405D36F0::~Function_1405D36F0, Function_1405D36F0::Set, Request_1405D36F0::Request_1405D36F0, Request_1405D36F0::~Request_1405D36F0, RefCount_00000001407D5F40::IncrefNz, Handle_1405D36F0::Handle_1405D36F0, Handle_1405D36F0::~Handle_1405D36F0, Loaded_14074A160::~Loaded_14074A160"
+ ],
+ "functions_verified": [
+  "0x00000001405D36F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d31054950884a7f1edfee9725ca463833611bf94bcff4c739f6a0310efa1515a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:07:19",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:10:58Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

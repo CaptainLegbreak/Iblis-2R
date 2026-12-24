@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:50:20Z",
+  "released": "2026-12-24 02:55:42Z",
+  "reason": "one shared zero register (edi) where the original writes separate xors; everything else matches; NOTES.md",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "sub_00000001403AD180: ours is 607 bytes, the original is 605",
+  "best": true
+ }
+]

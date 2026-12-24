@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141293DF0",
+ "target": "sub_0000000141293DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_141293DF0::Get, Iterator_141293DF0::Iterator_141293DF0, Iterator_141293DF0::SkipEmpty, Iterator_141293DF0::Next, Map_141293DF0::First, Map_141293DF0::End, Map_141293DF0::Begin, OptionMap_141293DF0::Find, Settings_141293DF0::Notify"
+ ],
+ "functions_verified": [
+  "0x0000000141293DF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xae",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "635daa1671c4ebae093dec1c70a315510cc63bb8bc0a51b738df7004c175f26e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:09:50",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

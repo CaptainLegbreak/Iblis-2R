@@ -2,9 +2,7 @@
  "status": "MATCHED",
  "va": "0x00000001405CCAD0",
  "target": "sub_00000001405CCAD0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1405CCAD0::Name_1405CCAD0, Info_1405CCAD0::Info_1405CCAD0"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001405CCAD0"
  ],
@@ -12,37 +10,14 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "a5b4f34da49696d3d28b2a29487fc71dd369264c386865921a193f36130e7be2",
+ "source_sha256": "8ab34bc6dab65fedcc040d87b16f06232c3d1b19ff6d43a417e2f69e55a3c771",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 07:34:28",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb58",
+ "time": "2026-12-13 10:06:23",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-fb38",
-   "contributor": "freebuff-cloud",
-   "claimed": "2026-12-19 07:08:12",
-   "released": "2026-12-19 07:09:00",
-   "reason": "cloud family run left it held after compile: not EQUAL",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\1405CCAD0\\candidate.cpp(33): error C2065: 'sub_00000001405D66D0': undeclared identifier"
-  }
- ],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:10:57Z",
-   "verifier": "claude",
-   "what": [
-    "protos"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:11:51"
 }

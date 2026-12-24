@@ -1,8 +1,14 @@
-extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-extern bool g_0000000141A88514;   // 0x0000000141A88514
+// Written by port/gen2.py from the disassembly.
+
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141528380();   // 0x0000000141528380
+extern String_1400357E0 g_0000000141999510;   // 0x0000000141999510
 
 // 0x0000000140038A20
 void sub_0000000140038A20()
 {
-    g_0000000141A88514 = g_0000000141EBE4B7 != 0;
+    sub_000000014005CDB0(&g_0000000141999510, "Lobby", 5);
+    atexit(sub_0000000141528380);
 }

@@ -1,0 +1,86 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140201610",
+ "target": "DATATBLS_LoadDifficultyLevelsTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2VectorStrc::D2VectorStrc, Callback::Functor::Functor, Callback::Callback, FreeVector"
+ ],
+ "functions_verified": [
+  "0x0000000140201610"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6fb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x721",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eb814ba1fc1cfe6b1d2b01ea18b6bff3dc5f12bbb77046673ecd7dad32d496a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:23:41",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 18:46:51",
+   "released": "2026-12-11 18:47:44",
+   "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init store merging (layouts, ctors, pack, flags, real LTCG all merge); see NOTES.md",
+   "compiles": 1,
+   "distance": 2838,
+   "last_problem": "DATATBLS_LoadDifficultyLevelsTxt: ours is 3 bytes, the original is 1841",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140401710+0x65: sub_000000014036AB50 is marked 0x14036ab50 but the original uses 0x150009d78. That is outside the image: not a real target, but other",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140401710+0x65: sub_000000014036AB50 is marked 0x14036ab50 but the original uses 0x150009d78. That is outside the image: not a real target, but other"
+ }
+]

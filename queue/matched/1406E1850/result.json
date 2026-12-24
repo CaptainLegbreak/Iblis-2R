@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406E1850",
+ "target": "Object_1406E13D0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtended, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteInt32, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteBool, Object_1406E13D0::has_field_18, Object_1406E13D0::field_18, Object_1406E13D0::has_field_1c, Object_1406E13D0::field_1c, Object_1406E13D0::has_field_20, Object_1406E13D0::field_20, Object_1406E13D0::has_field_24, Object_1406E13D0::field_24, Object_1406E13D0::has_field_28, Object_1406E13D0::field_28, Object_1406E13D0::has_field_29, Object_1406E13D0::field_29, Object_1406E13D0::has_field_2a, Object_1406E13D0::field_2a, Object_1406E13D0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406E1850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3671fa48006f843898f1a0aaa29426cb6b7027a8a2eed476767fc345a91c19c9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:08:05",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

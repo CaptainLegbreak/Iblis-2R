@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CFCF0",
+ "target": "sub_00000001409CFCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyBuffer_1409CFCF0, Delete_1409CFCF0"
+ ],
+ "functions_verified": [
+  "0x00000001409CFCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a78e584fbab869a48cae455a95cc3b40c1da9cf288700cc712d0ab8649944da",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:15:41",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

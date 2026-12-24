@@ -1,0 +1,92 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014011C0A0",
+ "target": "sub_000000014011C0A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xde09939e::sub_000000014009AA00, sub_00000001400F0B30"
+ ],
+ "functions_verified": [
+  "0x000000014009AA00",
+  "0x00000001400F0B30",
+  "0x000000014011C0A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "35624cad2917193de42b0c7241e1fc7ee31b4ad3bd130bd150690795cc749412",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:18:38",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:36:48",
+   "released": "2026-12-14 10:41:09",
+   "reason": "LTCG register knowledge: r11 kept across calls",
+   "compiles": 3,
+   "distance": 1013,
+   "last_problem": "sub_000000014011C0A0: ours is 145 bytes, the original is 132",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:15:48Z",
+   "released": "2026-12-21 03:24:53Z",
+   "reason": "agree with the earlier note: the original keeps a value in r11 across a call to a leaf callee (whole-program register knowledge), which a single unit can't reproduce",
+   "compiles": 1,
+   "distance": 1013,
+   "last_problem": "sub_000000014011C0A0: ours is 145 bytes, the original is 132"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:12Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

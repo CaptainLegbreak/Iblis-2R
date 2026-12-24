@@ -1,5 +1,5 @@
 // A protobuf 2.6 message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
-// and accessors the original sub_0000000141294720).
+// and accessors the original sub_000000014120FBD0).
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/unknown_field_set.h"
 #include "google/protobuf/message.h"
@@ -11,30 +11,30 @@
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
 
-struct Msg_141296020;
-bool sub_0000000141296020(::google::protobuf::io::CodedInputStream* input, Msg_141296020* value);   // 0x0000000141296020
-// iblis: differs declared with the types this parser sub_0000000141294720 (protobuf's own), as protoc calls it
-void* sub_000000014128DFF0(void* pMessage);   // 0x000000014128DFF0
-// iblis: differs declared with the types this parser sub_0000000141294720 (protobuf's own), as protoc calls it
-bool sub_0000000141294720(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint64>* values);   // 0x0000000141294720
-// iblis: differs declared with the types this parser sub_0000000141294720 (protobuf's own), as protoc calls it
-bool sub_00000001412949C0(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint64>* values);   // 0x00000001412949C0
-// iblis: differs declared with the types this parser sub_0000000141294720 (protobuf's own), as protoc calls it
+struct Msg_1412114D0;
+bool sub_00000001412114D0(::google::protobuf::io::CodedInputStream* input, Msg_1412114D0* value);   // 0x00000001412114D0
+// iblis: differs declared with the types this parser sub_000000014120FBD0 (protobuf's own), as protoc calls it
+void* sub_00000001412094A0(void* pMessage);   // 0x00000001412094A0
+// iblis: differs declared with the types this parser sub_000000014120FBD0 (protobuf's own), as protoc calls it
+bool sub_000000014120FBD0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint64>* values);   // 0x000000014120FBD0
+// iblis: differs declared with the types this parser sub_000000014120FBD0 (protobuf's own), as protoc calls it
+bool sub_000000014120FE70(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint64>* values);   // 0x000000014120FE70
+// iblis: differs declared with the types this parser sub_000000014120FBD0 (protobuf's own), as protoc calls it
 
-struct Message_1412931B0
+struct Message_14120E660
 {
     const void* pVtbl;   // 0x00
     ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
     ::google::protobuf::uint32 _has_bits_[1];   // 0x10
     int _cached_size_;
-    Msg_141296020* field1_;   // 0x18
+    Msg_1412114D0* field1_;   // 0x18
     ::google::protobuf::RepeatedField< ::google::protobuf::uint64> field2_;   // 0x20
 
-    inline Msg_141296020* mutable_field1() { return static_cast<Msg_141296020*>(sub_000000014128DFF0(this)); }
+    inline Msg_1412114D0* mutable_field1() { return static_cast<Msg_1412114D0*>(sub_00000001412094A0(this)); }
 };
 
-// 0x00000001412931B0
-bool sub_00000001412931B0(Message_1412931B0* pThis, ::google::protobuf::io::CodedInputStream* input)
+// 0x000000014120E660
+bool sub_000000014120E660(Message_14120E660* pThis, ::google::protobuf::io::CodedInputStream* input)
 {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
@@ -46,7 +46,7 @@ bool sub_00000001412931B0(Message_1412931B0* pThis, ::google::protobuf::io::Code
       // field 1 (msg)
       case 1: {
         if (tag == 10) {
-          DO_(sub_0000000141296020(input, pThis->mutable_field1()));
+          DO_(sub_00000001412114D0(input, pThis->mutable_field1()));
         } else {
           goto handle_unusual;
         }
@@ -58,9 +58,9 @@ bool sub_00000001412931B0(Message_1412931B0* pThis, ::google::protobuf::io::Code
       case 2: {
         if (tag == 0x15) {
          parse_field2:
-          DO_((sub_0000000141294720(0, 0, input, &pThis->field2_)));
+          DO_((sub_000000014120FBD0(0, 0, input, &pThis->field2_)));
         } else if (tag == 18) {
-          DO_((sub_00000001412949C0(input, &pThis->field2_)));
+          DO_((sub_000000014120FE70(input, &pThis->field2_)));
         } else {
           goto handle_unusual;
         }

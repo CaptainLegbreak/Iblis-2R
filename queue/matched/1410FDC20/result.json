@@ -1,63 +1,49 @@
 {
  "status": "MATCHED",
  "va": "0x00000001410FDC20",
- "target": "thunk:vdtor:Client_1410FDC20",
- "problems": [],
+ "target": "Message_1410FDC20::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1410FDC20::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1410FDC20::HasBit"
+ ],
  "functions_verified": [
-  "0x000000014064AC10",
-  "0x00000001410E86A0",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
   "0x00000001410FDC20"
  ],
  "restored": [],
- "ltcg": [
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "358d6820d1592c7deedfb649e691517eb3fad87ec782c9ef1648e6a145257166",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:10:08",
+ "contributor": "claude",
+ "chat": "2r-m2se",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
   {
-   "at": "+0x13f",
-   "callee": "0x0000000141101950",
-   "name": "sub_0000000141101950",
-   "argument": 1,
-   "removed": "xor ecx, ecx",
-   "bytes": "33c9"
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_1410FDC20::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
   },
   {
-   "at": "+0x14f",
-   "callee": "0x0000000141101A60",
-   "name": "sub_0000000141101A60",
-   "argument": 1,
-   "removed": "lea rcx, [rsp + 0x38]",
-   "bytes": "488d4c2438"
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
   }
- ],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [
-  "callee-saved register home slots moved to the original's (rbp home +0x18 -> +0x10, rsi home +0x20 -> +0x18; 4 instruction(s), 2 unwind code(s))"
- ],
- "standin": [],
- "imports": {},
- "source_sha256": "061d21fc3772fad6ce518d56ba9584f55287beee91e457b9ea07e844383f4606",
- "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-23 13:06:59",
- "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 4,
- "history": [
-  {
-   "chat": "2r-cx7a",
-   "contributor": "claude",
-   "claimed": "2026-12-23 19:20:18Z",
-   "released": "2026-12-23 20:30:59Z",
-   "reason": "EQUAL (438 of 438), waits only for two unused arguments to be reviewed: argument 0 of 0x141101950 and argument 0 of 0x141101A60, asked in docs/handoff/verifier-requests.md. When they are in build/ltcg_dropped_args.json, submit this source as it stands.",
-   "compiles": 14,
-   "distance": 0,
-   "last_problem": "EQUAL",
-   "best": true
-  }
- ],
- "verifier": "claude",
- "verified": "2026-12-23 22:48:00"
+ ]
 }

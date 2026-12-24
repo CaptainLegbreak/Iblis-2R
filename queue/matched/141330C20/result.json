@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141330C20",
+ "target": "Message_0000000141330C20::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_0000000141330C20::has_38, Message_0000000141330C20::has_39, Message_0000000141330C20::set_38, Message_0000000141330C20::set_39, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x0000000141330C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "11f4b3b570e2aec8c50850ca7e0761320a94d06ddebb2f50e76cd7fb3295870b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:36:24",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fs03",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fs02",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:04:35",
+   "released": "2026-12-19 10:05:59",
+   "reason": "cloud family run left it held after compile: DIFF: Message_0000000141330C20::MergeFrom: ours is 363 bytes, the original is 365",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Message_0000000141330C20::MergeFrom: ours is 363 bytes, the original is 365",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:37:57",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

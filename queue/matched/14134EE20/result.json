@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014134EE20",
+ "target": "sub_000000014134EE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::String_1400357E0, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, CodedOutput_141344420::CodedOutput_141344420, CodedOutput_141344420::~CodedOutput_141344420, CodedOutput_141344420::Refresh, Message_14134EE20::set_has_field1, Message_14134EE20::set_has_field2, Message_14134EE20::set_has_field3, Message_14134EE20::set_has_field4, Message_14134EE20::set_has_field5, Message_14134EE20::set_has_field6, Message_14134EE20::set_has_field7, Message_14134EE20::set_has_field8, Message_14134EE20::set_has_field9, Message_14134EE20::set_has_field11, Message_14134EE20::mutable_field5, Message_14134EE20::add_field10, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014134EE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cdbc60947cb2054ac14ef363548881ea140ae5ec593d730477bbf40c3b04ec06",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:14:47",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

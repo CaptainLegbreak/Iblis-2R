@@ -1,4 +1,7 @@
 
-## 2r-lanes0709-esk (esk), 2026-12-17 00:24:53
+## 2r-c104 (claude), 2026-12-23 07:45:44Z
 
-Player questbit map update. Versiondifficultygame104; playerdata10->questbitsA8+diff8,holder8->bytebuffer0. 35 pairs global19F0990 stride8,idushort0,bitint4. Mask table165ABB0 stride4 byte0. ASSERTplayer/type0. Cache signed64 count and use do-loop aftercount>0 recoversnative outerloop/pre-save prologue. Search successful resultgoto vs initialfound0 moves zero-init to failure path, native244B. Current raw258 normalized244 with12differences: resultEAX vsnativeEDX then signextend/order bitmaskholderloads, plus embedded address displacements in toolcomparison. Ordinary output-ref FindBit and SetBit inline boundaries inert.5compiles; no code bytes orflags. Bothglobalmarkersnarrowlyprovedbyownreferencedoperands.
+Shape equal up to the call through the function table. Left: the original keeps the table's function in r11 and the game in r10 (reads it twice, moves it to
+rcx last) and reads the skill's level after storing the new cast id; ours uses r10 and rcx and reads the level first. In the search loop eax and ecx are swapped.
+What gave the rest: the assert on the unit inside the skill search, the unit type as `pUnit ? type : 6`, the owner compared as an unsigned 0xFFFFFFFF
+in a register shared with the cast id's default. Passing the skill (not its level) to the helper reads the level late but turns r8, r9 and rdx round.

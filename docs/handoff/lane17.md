@@ -21,12 +21,12 @@ How an entry gets in:
 
 Say in the evidence when the callee isn't recorded yet: its own definition then has to declare the argument.
 
-Last added here: e687e79be7 (0x140905E20 arg 0 for 0x1409061D0, 0x140C2B320 arg 0 for 0x140C3D3B0; neither callee is recorded), 03de63ca90 (0x140BC6FB0
-arg 1, 0x1411223D0 arg 0), 837d7d3aae (0x140FA83E0 arg 3, 0x1410D8970 arg 4), a496057d09 (0x14045AA40 arg 0), f6d7f09f38 (0x140239310 arg 0).
+Last added here: e687e79be7 (0x140894810 arg 0 for 0x140894BC0, 0x140BB0430 arg 0 for 0x140BC1F80; neither callee is recorded), 03de63ca90 (0x140B4CB40
+arg 1, 0x14109DCA0 arg 0), 837d7d3aae (0x140F240B0 arg 3, 0x1410546A0 arg 4), a496057d09 (0x14040F240 arg 0), f6d7f09f38 (0x1401F4660 arg 0).
 
-Failed, stay out: 0x14032CE10 arg 6, 0x14101A300 arg 4 (stack), 0x14044CA20 arg 7. Never add: 0x1405C0740, 0x14016F3F0, 0x1406D3570 arg 3, 0x1400D4F90.
-In the table but failed, so build nothing on them: 0x14039C240 arg 0, 0x14041EFA0 arg 4 (0x14041CF60 waits on it).
-Still waiting for a check: 0x140BEE840 args 4 and 6 look unused, which waits on its caller 0x140BEF180.
+Failed, stay out: 0x1402E3B40 arg 6, 0x140F96030 arg 4 (stack), 0x140401410 arg 7. Never add: 0x140551CD0, 0x140140CC0, 0x1406637F0 arg 3, 0x1400BD800.
+In the table but failed, so build nothing on them: 0x140350D20 arg 0, 0x1403C69D0 arg 4 (0x1403C4970 waits on it).
+Still waiting for a check: 0x140B73C50 args 4 and 6 look unused, which waits on its caller 0x140B74590.
 Never copy entries over from build/ltcg_proved_args.json or its "partial" pass.
 
 ## Near misses
@@ -35,35 +35,35 @@ The number counts differing instructions with the dropped-argument setups in it 
 
 | Function | Count | What is left |
 |---|---|---|
-| 0x140456710 | 4 | the zero for the callback member is made two instructions too late; about 400 orders of the member writes and five constructors tried |
-| 0x140457490 | 7 | the record's calc is loaded before two other loads, the image has it after them; 400 orders tried |
-| 0x140453AD0 | 13 | the skill id (stack argument) is loaded at the top; the image loads it after the alive checks |
-| 0x14044DB60 Cloak of Shadows | 30 | order of the arguments in two calls to 0x1402C1610 and in the last call; depends on what is passed for the two unused stack arguments of 0x1403ACFE0 |
-| 0x14045EA70 Iron Golem | 38 | only the pet type clamp: the image branches, every source form gives a cmov (about 60 tried). Same clamp in 0x14045E5B0 and 0x14045F370 |
-| 0x14045B670 | 12 | where the stores of tArg.nUnitType and nUnitGUID land |
-| 0x140361CF0 | 45 | same code, other registers; the client list loop keeps the count in rax in the image |
-| 0x14046E600, 0x140446C30 | 19, 24 | not retried since 0x1404665B0 was solved. Try its two tricks first (next section) |
-| 0x14044CD20 | 3 | 4 bytes of padding before a join that is only reached forwards; same in 0x1403399D0, 0x1404849A0, 0x140499580 |
-| 0x1404732D0 leap | 12 | rax against rcx for the path in the last SetTargetPoint |
-| 0x1403949C0 freeze | 14 | eax/rcx against ecx/rax in the unique-monster test |
-| 0x140315500, 0x1403400B0, 0x140393EB0, 0x140394230, 0x140443020 | | registers rotated |
-| 0x1403B5EB0 stun | 16 | a null test and a reload after the state test. Its definition must declare argument 1 |
-| 0x140663270 (0x140663800, 0x140662CE0) | 15 | std::max picks the other cmov operand; the second read of nEnd comes one block early |
-| 0x140941E90 (0x140942700, 0x140943020) | 45 | nMode is loaded once and tested twice in the image |
-| 0x140950090, 0x14131EE40 | 4 | bucket pointer in r13; the epilogue's rbx restore comes too early |
-| 0x1403BE620 | | waits for the loop padding change in tools/ltcg.py (2552f8b42e) |
+| 0x14040AF10 | 4 | the zero for the callback member is made two instructions too late; about 400 orders of the member writes and five constructors tried |
+| 0x14040BC90 | 7 | the record's calc is loaded before two other loads, the image has it after them; 400 orders tried |
+| 0x1404082E0 | 13 | the skill id (stack argument) is loaded at the top; the image loads it after the alive checks |
+| 0x140402550 Cloak of Shadows | 30 | order of the arguments in two calls to 0x14028D240 and in the last call; depends on what is passed for the two unused stack arguments of 0x1403612D0 |
+| 0x140413330 Iron Golem | 38 | only the pet type clamp: the image branches, every source form gives a cmov (about 60 tried). Same clamp in 0x140412E70 and 0x140413C30 |
+| 0x14040FEA0 | 12 | where the stores of tArg.nUnitType and nUnitGUID land |
+| 0x1403168C0 | 45 | same code, other registers; the client list loop keeps the count in rax in the image |
+| 0x140422E80, 0x1403FB620 | 19, 24 | not retried since 0x14041AE50 was solved. Try its two tricks first (next section) |
+| 0x140401710 | 3 | 4 bytes of padding before a join that is only reached forwards; same in 0x1402EEF70, 0x140439300, 0x14044DCA0 |
+| 0x140427C00 leap | 12 | rax against rcx for the path in the last SetTargetPoint |
+| 0x140349420 freeze | 14 | eax/rcx against ecx/rax in the unique-monster test |
+| 0x1402CC510, 0x1403400B0, 0x140348930, 0x140348CB0, 0x1403F79D0 | | registers rotated |
+| 0x14036A180 stun | 16 | a null test and a reload after the state test. Its definition must declare argument 1 |
+| 0x1405F3930 (0x1405F3EC0, 0x1405F33A0) | 15 | std::max picks the other cmov operand; the second read of nEnd comes one block early |
+| 0x1408D0560 (0x1408D0DD0, 0x1408D16F0) | 45 | nMode is loaded once and tested twice in the image |
+| 0x1408DE760, 0x141298890 | 4 | bucket pointer in r13; the epilogue's rbx restore comes too early |
+| 0x140372930 | | waits for the loop padding change in tools/ltcg.py (2552f8b42e) |
 
-Counts of the others in `near/`: 0x14031E6F0 4, 0x140359070 6, 0x1403854F0 10, 0x14094FE10 10, 0x14041D9A0 11, 0x14038D150 47, 0x1403E5340 59. The `.tpl` ones weren't
+Counts of the others in `near/`: 0x1402D4C00 4, 0x14030DDD0 6, 0x140339C80 10, 0x1408DE4E0 10, 0x1403C53B0 11, 0x140341D30 47, 0x14038CDA0 59. The `.tpl` ones weren't
 counted. What I know about them is that registers or load order differ.
 
 ## What to do next
 
-1. 0x14046E600 and 0x140446C30, then the other open callers of 0x1403B6880 and 0x1403B4DD0: 0x14046E1E0, 0x14044EB20, 0x14045F7B0, 0x14045D220.
-2. Callers of ApplyState (0x1403AEF40): 0x140445FE0, 0x14039B7E0, 0x140456180, 0x1404520A0, 0x140454A90, 0x140471190, 0x14047E0D0.
+1. 0x140422E80 and 0x1403FB620, then the other open callers of 0x14036AB50 and 0x1403690A0: 0x140422A80, 0x140403510, 0x140414070, 0x140411AD0.
+2. Callers of ApplyState (0x140363230): 0x1403FA9D0, 0x1403502C0, 0x14040A980, 0x140406A90, 0x1404092A0, 0x140425A00, 0x140432A30.
    `kit/at/ck.py VA BODY.txt OUT.tpl` puts a body into a unit with the types and helpers of that family; `clean.py` then drops what the unit doesn't use and
    `notes.py` adds verified names and the `iblis: differs` notes.
-3. 0x14048F8D0, 0x1404639B0, 0x14039E390, 0x140490340, 0x140493780, 0x14044FA30, 0x1403B1AA0, 0x14031C3A0, 0x14035CBC0, 0x14045D1A0, 0x140458F80: not started.
+3. 0x14048F8D0, 0x140418220, 0x140352E70, 0x140444A80, 0x140447EB0, 0x140404410, 0x140365D70, 0x1402D2910, 0x140311970, 0x14045D1A0, 0x140458F80: not started.
 4. Look-alike groups with number N % 9 == 7 in lane 14's list: 124, 196, 214, 313, 268, 286 and the PopcornFX ones 7, 43, 52, 106. Group 16 belongs to 2r-iyeu.
 5. The lock loops still open are listed in the project's d2r/lane17/README.md, with the atomic form that solved eleven of them.
 
-`kit/ig/gk.py` does the same for summoned pets, with the bodies of the callees that get a local's address. `kit/ai/` is the unit of 0x140441530.
+`kit/ig/gk.py` does the same for summoned pets, with the bodies of the callees that get a local's address. `kit/ai/` is the unit of 0x1403F5EB0.

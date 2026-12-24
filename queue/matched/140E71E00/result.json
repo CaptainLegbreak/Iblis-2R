@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E71E00",
+ "target": "sub_0000000140E71E00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140E71E00, FreeChain_140E71E00, Buckets_140E71E00::begin, Buckets_140E71E00::end, Buckets_140E71E00::Free"
+ ],
+ "functions_verified": [
+  "0x0000000140E71E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be197cd5efa78c127088a02c39cb2a78183ab5f9f615804525ecf1b7b280396c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:33:20",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

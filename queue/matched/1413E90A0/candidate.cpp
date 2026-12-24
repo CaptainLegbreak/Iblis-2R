@@ -1,68 +1,34 @@
-struct IAllocator
+// Builds an object-identifier / algorithm-name pair of small-buffer strings.
+class String_00000001407529B0
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+public:
+    String_00000001407529B0(const char* szText);
+    String_00000001407529B0* Assign(const char* szText, unsigned long long nLength);   // 0x0000000140752A90
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
-
-extern const char g_0000000141808528[];   // 0x0000000141808528
-
-struct sub_00000001413E90A0_String
-{
-    char* pData;
+    char aBuffer[16];
     unsigned long long nSize;
     unsigned long long nCapacity;
-    char szBuffer[16];
-
-    sub_00000001413E90A0_String()
-    {
-        pData = szBuffer;
-        nSize = 0;
-        nCapacity = 0x800000000000000fULL;
-        pData[0] = 0;
-    }
 };
 
-struct sub_00000001413E90A0_Object
+struct sub_00000001413E90A0_Pair
 {
-    const void* pVtbl;                     // 0x00
-    sub_00000001413E90A0_String tName;     // 0x08
-    void* p30;                             // 0x30
-
-    sub_00000001413E90A0_Object()
-        : pVtbl((char*)g_0000000141808528), p30(0)
-    {
-    }
-    // The class's allocation through the default allocator; it returns null on failure.
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
+    String_00000001407529B0 tOid;     // 0x00
+    String_00000001407529B0 tName;    // 0x20
 };
 
-// Creates the object in memory from the default allocator (a factory's create).
+// std::string(const char*, size_t): empty, then assign.
+inline void String_Construct(String_00000001407529B0* pString, const char* szText, unsigned long long nLength)
+{
+    pString->nSize = 0;
+    pString->nCapacity = 15;
+    pString->aBuffer[0] = 0;
+    pString->Assign(szText, nLength);
+}
+
 // 0x00000001413E90A0
-sub_00000001413E90A0_Object* sub_00000001413E90A0()
+sub_00000001413E90A0_Pair* sub_00000001413E90A0(sub_00000001413E90A0_Pair* pThis)
 {
-    return new sub_00000001413E90A0_Object;
+    String_Construct(&pThis->tOid, "2.5.29.32.0", 11);
+    String_Construct(&pThis->tName, "X509v3.AnyPolicy", 16);
+    return pThis;
 }

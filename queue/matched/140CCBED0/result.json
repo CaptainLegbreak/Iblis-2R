@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CCBED0",
+ "target": "D2UIScrollStrc::sub_0000000140CCBED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xb444ea95::D2UIPointStrc::D2UIPointStrc, ?A0xb444ea95::D2UIRectStrc::D2UIRectStrc, ?A0xb444ea95::InlineRect_140CCBED0"
+ ],
+ "functions_verified": [
+  "0x00000001405F8000",
+  "0x0000000140CCBED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1185f3b9dc0f018f21fa426bd0c6bcd8683df359ebd87b99859a0002f60c2b0f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:41:09",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:43:25"
+}

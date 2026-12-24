@@ -1,0 +1,9 @@
+// 0x000000014151C740  (starter written by tools/brief.py)
+
+// Declare every callee and global with a trailing marker; fix the signatures.
+void sub_00000001405462D0();   // 0x00000001405462D0
+
+// 0x000000014151C740
+void sub_000000014151C740()
+{
+}

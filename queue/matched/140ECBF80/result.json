@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ECBF80",
+ "target": "sub_0000000140ECBF80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140771F30",
+  "0x0000000140ECBF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "379de6f3ec674c843db2e5d4dfd3b0c1e65cccd6e9c5ab67b2b149374045b6b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:34:52",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:49:19",
+   "released": "2026-12-12 06:51:40",
+   "reason": "LTCG: rcx kept live across the call to 0x140771F30 (callee known not to clobber it); a unit compiled alone must save it; see NOTES",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_0000000140ECBF80: ours is 37 bytes, the original is 31",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:06"
+}

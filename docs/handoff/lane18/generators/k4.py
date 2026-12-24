@@ -1,15 +1,15 @@
 from atom import *
 from j1 import GU,stor
 from k1 import INFOS,NOAL,STR
-v='140C0E460'
+v='140B937A0'
 CT=f"String_{v}() : pData(aBuffer), nSize(0), nCapacity(15), bLocal(1) {{ aBuffer[0] = 0; }}"
 def build(sett,na1,na2,loop,size,body):
-    m=(NOAL if na1 else "    ")+f"bool sub_0000000140C45CE0(const Request_140C45CE0* pRequest, Text_140C45CE0* pName, Guard_140C44300* pGuard);   // 0x0000000140C45CE0\n"
-    st=f'''struct Request_140C45CE0;
-struct Text_140C45CE0;
+    m=(NOAL if na1 else "    ")+f"bool sub_0000000140BCA8B0(const Request_140BCA8B0* pRequest, Text_140BCA8B0* pName, Guard_140BC8ED0* pGuard);   // 0x0000000140BCA8B0\n"
+    st=f'''struct Request_140BCA8B0;
+struct Text_140BCA8B0;
 struct Store_{v}
 {{
-    int sub_0000000140C490F0(const Text_{v}* pName, Infos_{v}* pInfos);   // 0x0000000140C490F0
+    int sub_0000000140BCDCC0(const Text_{v}* pName, Infos_{v}* pInfos);   // 0x0000000140BCDCC0
     // iblis: differs this caller tests the result, which the other caller leaves alone
 {m}}};
 '''
@@ -18,12 +18,12 @@ struct Store_{v}
     void* pFields;                          // 0x00
 
     UnknownFields_{v}() : pFields(nullptr) {{}}
-    ~UnknownFields_{v}();   // 0x0000000140A7CCF0
+    ~UnknownFields_{v}();   // 0x0000000140A02FE0
 }};
-extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-struct Message_00000001411765B0
+extern void* g_00000001416DE220[];   // 0x00000001416DE220
+struct Message_00000001410F2100
 {{
-{'' if not na2 else '    // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.'+chr(10)}    {'__declspec(noalias) ' if na2 else ''}void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
+{'' if not na2 else '    // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.'+chr(10)}    {'__declspec(noalias) ' if na2 else ''}void MergeFrom(const Message_00000001410F2100& from);   // 0x00000001410F2100
 }};
 // A generated protobuf message with three numbers.
 struct Id_{v}
@@ -34,19 +34,19 @@ struct Id_{v}
     int nCachedSize;                        // 0x14
     unsigned int aFields[3];                // 0x18  the id, the kind and the limit
 
-    __forceinline Id_{v}(const Id_{v}& from) : pVtbl(g_00000001417CBF80), nCachedSize(0)
+    __forceinline Id_{v}(const Id_{v}& from) : pVtbl(g_00000001416DE220), nCachedSize(0)
     {{
         {sett}
-        ((Message_00000001411765B0*)this)->MergeFrom((const Message_00000001411765B0&)from);
+        ((Message_00000001410F2100*)this)->MergeFrom((const Message_00000001410F2100&)from);
     }}
-    __forceinline ~Id_{v}() {{ pVtbl = g_00000001417CBF80; }}
+    __forceinline ~Id_{v}() {{ pVtbl = g_00000001416DE220; }}
 }};
 '''
-    names=f'''struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct Vector_140C10050
+    names=f'''struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct Vector_140B95390
 {{
-    void Reserve(unsigned long long nRequired);   // 0x0000000140C10050
+    void Reserve(unsigned long long nRequired);   // 0x0000000140B95390
 }};
 struct Text_{v}
 {{
@@ -64,8 +64,8 @@ struct Names_{v}
     void Add(const char* pText, unsigned long long nLength)
     {{
         if (nSize == nCapacity)
-            ((Vector_140C10050*)this)->Reserve(nCapacity + 1);
-        sub_000000014005CDA0((String_140035890*)&pData[nSize], pText, nLength);
+            ((Vector_140B95390*)this)->Reserve(nCapacity + 1);
+        sub_000000014005CDB0((String_1400357E0*)&pData[nSize], pText, nLength);
         ++nSize;
     }}
 }};
@@ -73,13 +73,13 @@ struct Names_{v}
     return '#include <atomic>\n#include <string.h>\n'+IMPORTS+GU+STR(v,CT)+msg+INFOS(v,f"Id_{v}").replace(f"struct Text_{v};\n","")+names+st+stor(v,0)+f'''
 // Lists the names of the characters that a BattleTag stands for, at most twenty. A full tag that nothing is known of
 // is listed itself.
-// 0x0000000140C0E460
-void sub_0000000140C0E460(AccountStorage_{v}* pThis, const Text_{v}* pBattleTag, Names_{v}* pNames)
+// 0x0000000140B937A0
+void sub_0000000140B937A0(AccountStorage_{v}* pThis, const Text_{v}* pBattleTag, Names_{v}* pNames)
 {{
     if (pThis->IsReady())
     {{
         Infos_{v} tInfos;
-        const int nResult = pThis->pSession->tStore.sub_0000000140C490F0(pBattleTag, &tInfos);
+        const int nResult = pThis->pSession->tStore.sub_0000000140BCDCC0(pBattleTag, &tInfos);
         {size}
         if (nResult == 2 && nCount == 0)
         {{
@@ -90,8 +90,8 @@ void sub_0000000140C0E460(AccountStorage_{v}* pThis, const Text_{v}* pBattleTag,
             {loop}
             {{
                 {body}
-                Guard_140C44300 tGuard(0);
-                if (pThis->pSession->tStore.sub_0000000140C45CE0((const Request_140C45CE0*)&tId, (Text_140C45CE0*)&tName, &tGuard))
+                Guard_140BC8ED0 tGuard(0);
+                if (pThis->pSession->tStore.sub_0000000140BCA8B0((const Request_140BCA8B0*)&tId, (Text_140BCA8B0*)&tName, &tGuard))
                 {{
                     tGuard.Unlock();
                     pNames->Add(tName.pData, tName.nSize);

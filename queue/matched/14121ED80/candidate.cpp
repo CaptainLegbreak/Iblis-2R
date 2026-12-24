@@ -1,11 +1,13 @@
-// bgs::protocol::presence::v1::UpdateRequest::~UpdateRequest, as protoc wrote it in presence_service.pb.cc
+// bgs::protocol::session::v1::GameSessionInfo::IsInitialized, as protoc wrote it in session_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_DTOR __declspec(noinline)
-#include "bgs/low/pb/client/presence_service.pb.h"
+#include "bgs/low/pb/client/session_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-bgs::protocol::presence::v1::UpdateRequest::UpdateRequest() {}
+// 0x000000014121ED80
+bool bgs::protocol::session::v1::GameSessionInfo::IsInitialized() const {
 
-// 0x000000014121ED80 thunk vdtor:bgs::protocol::presence::v1::UpdateRequest
+  if (has_igr_id()) {
+    if (!this->igr_id().IsInitialized()) return false;
+  }
+  return true;
+}

@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CCA430",
+ "target": "sub_0000000140CCA430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Known_1405FE710::Point_1405FE710::Point_1405FE710, Known_1405FE710::Point_1405FE710::operator=, Known_1405FE710::Point_1405FE710::operator+, Known_1405FE710::SetTextPosition, Known_1405FE7B0::Point_1405FE710::Point_1405FE710, Known_1405FE7B0::Point_1405FE710::operator=, Known_1405FE7B0::Point_1405FE710::operator+, Known_1405FE7B0::CopyOf, Known_1405FE7B0::SetFrame, Event_1401EF7C0::Event_1401EF7C0, Owner_140CCB600::AllowSecond, SendTo, Send, GetSeason"
+ ],
+ "functions_verified": [
+  "0x00000001405FE710",
+  "0x00000001405FE7B0",
+  "0x0000000140CCA430"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x299",
+   "callee": "0x0000000140CCAFE0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "26b8fed3aba885c24ecf59312ecfddcf332d81e7cc09f95d85698eca501cc4cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:35:17",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:21:58",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:36:25"
+}

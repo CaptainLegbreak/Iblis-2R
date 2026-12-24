@@ -111,46 +111,46 @@ struct D2GameStrc
     char p00[0x106];
     unsigned char tableIndex;               // 0x106
 };
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-int sub_000000014026CF30(D2UnitStrc* pUnit);   // 0x000000014026CF30
-D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkillId);   // 0x000000014006CD90
-int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
-void sub_000000014042DB70(D2UnitStrc* pUnit, int nMode);   // 0x000000014042DB70
-void sub_000000014042E440(D2UnitStrc* pUnit, D2GameStrc* pGame);   // 0x000000014042E440
-void sub_000000014039B150(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg4, bool bArg5);   // 0x000000014039B150
-void LOGMANAGER_WriteLogLine(const char* szFormat, ...);   // 0x00000001407D0360
-int sub_000000014027E550(D2UnitStrc* pUnit);   // 0x000000014027E550
-int sub_000000014027E600(D2UnitStrc* pUnit);   // 0x000000014027E600
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
-D2ActiveRoomStrc* sub_00000001402ACDB0(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nArg3, int nSize, int nMask, int nMask2, int nArg7, int nArg8, int nArg9);   // 0x00000001402ACDB0
-int sub_0000000140472E70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int* pX, int* pY);   // 0x0000000140472E70
-void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402AC4B0
-void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSet);   // 0x000000014037A2E0
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+int sub_0000000140226030(D2UnitStrc* pUnit);   // 0x0000000140226030
+D2SkillsTxt* sub_0000000140067390(unsigned char nVersion, int nSkillId);   // 0x0000000140067390
+int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x0000000140368A20
+void sub_00000001403D5DA0(D2UnitStrc* pUnit, int nMode);   // 0x00000001403D5DA0
+void sub_00000001403D66E0(D2UnitStrc* pUnit, D2GameStrc* pGame);   // 0x00000001403D66E0
+void sub_000000014034FC30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg4, bool bArg5);   // 0x000000014034FC30
+void LOGMANAGER_WriteLogLine(const char* szFormat, ...);   // 0x000000014075F420
+int sub_0000000140237600(D2UnitStrc* pUnit);   // 0x0000000140237600
+int sub_00000001402376B0(D2UnitStrc* pUnit);   // 0x00000001402376B0
+D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+D2ActiveRoomStrc* sub_0000000140265040(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nArg3, int nSize, int nMask, int nMask2, int nArg7, int nArg8, int nArg9);   // 0x0000000140265040
+int sub_00000001404277A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int* pX, int* pY);   // 0x00000001404277A0
+void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x0000000140264740
+void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSet);   // 0x000000014032EBF0
 
 // iblis: differs the same records under the type names this unit uses
-int sub_0000000140473240(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140473240
+int sub_0000000140427B70(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140427B70
 
-struct Tables_1404732D0
+struct Tables_140427C00
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_1404732D0* pDataTables;
+    Tables_140427C00* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-struct Record_1401B75D0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+struct Record_140180910
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
-__forceinline Tables_1404732D0* GetTables(unsigned char nVersion)
+__forceinline Tables_140427C00* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -187,12 +187,12 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->tableIndex;
                 const unsigned long long nOffset = (GetTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
+                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_00000001402AA2B0(pUnit);
+        sub_0000000140262540(pUnit);
     }
 }
 
@@ -204,7 +204,7 @@ __forceinline D2DynamicPathStrc* GetPath(D2UnitStrc* pUnit)
 
 __forceinline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     D2DynamicPathStrc* pPath = GetPath(pUnit);
     D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
     if (pTarget == pUnit)
@@ -291,8 +291,8 @@ __forceinline int GetSizeX(D2UnitStrc* pUnit)
     {
         pUnit->nCachedClass = pUnit->dwClassId;
         pUnit->nCachedType = pUnit->dwUnitType;
-        pUnit->nCachedSizeX = sub_000000014027E550(pUnit);
-        pUnit->nCachedSizeY = sub_000000014027E600(pUnit);
+        pUnit->nCachedSizeX = sub_0000000140237600(pUnit);
+        pUnit->nCachedSizeY = sub_00000001402376B0(pUnit);
     }
     return pUnit->nCachedSizeX;
 }
@@ -326,9 +326,9 @@ __forceinline void SetTarget(D2SkillStrc* pSkill, D2UnitStrc* pTarget)
 
 __forceinline void AttackInLeap(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2SkillStrc* pSkill)
 {
-    sub_000000014042DB70(pUnit, 4);
-    sub_000000014042E440(pUnit, pGame);
-    sub_000000014039B150(pGame, pUnit, pTarget, 0, true);
+    sub_00000001403D5DA0(pUnit, 4);
+    sub_00000001403D66E0(pUnit, pGame);
+    sub_000000014034FC30(pGame, pUnit, pTarget, 0, true);
     if (!GetUsedSkill(pUnit))
     {
         LOGMANAGER_WriteLogLine("WARNING: Lost handle to hSkill in sMonsterAttackInLeap (%s:%d)", "", 0);
@@ -353,13 +353,13 @@ __forceinline bool IsTown(D2ActiveRoomStrc* pRoom)
 
 __forceinline bool MayLeapTo(D2UnitStrc* pUnit, const int& nX, const int& nY, int nSkillId)
 {
-    D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pUnit->tableIndex, nSkillId);
+    D2SkillsTxt* pSkillsTxt = sub_0000000140067390(pUnit->tableIndex, nSkillId);
     if (!pSkillsTxt)
         return false;
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
         return false;
-    pRoom = sub_000000014029DA80(pRoom, nX, nY);
+    pRoom = sub_0000000140255D60(pRoom, nX, nY);
     if (!pRoom)
         return false;
     if (!(pSkillsTxt->nFlags25 & 1) && IsTown(pRoom))
@@ -369,7 +369,7 @@ __forceinline bool MayLeapTo(D2UnitStrc* pUnit, const int& nX, const int& nY, in
 
 __forceinline D2ActiveRoomStrc* FindFreeSpotWithStep(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, int nArg5)
 {
-    return sub_00000001402ACDB0(pRoom, pCoord, 0, nSize, nMask, nMask, nArg5, 50, 1);
+    return sub_0000000140265040(pRoom, pCoord, 0, nSize, nMask, nMask, nArg5, 50, 1);
 }
 
 __forceinline bool FindFreeSpot(D2UnitStrc* pUnit, int* pX, int* pY)
@@ -388,7 +388,7 @@ __forceinline bool GetPoint(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* 
 {
     int nX;
     int nY;
-    if (!sub_00000001403B4750(pGame, pUnit, &nX, &nY))
+    if (!sub_0000000140368A20(pGame, pUnit, &nX, &nY))
         return false;
     *pX = nX;
     *pY = nY;
@@ -399,11 +399,11 @@ __forceinline bool GetFreePoint(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill
 {
     int nX;
     int nY;
-    if (!sub_00000001403B4750(pGame, pUnit, &nX, &nY))
+    if (!sub_0000000140368A20(pGame, pUnit, &nX, &nY))
         return false;
     if (!MayLeapTo(pUnit, nX, nY, nSkillId))
         return false;
-    if (!sub_0000000140472E70(pGame, pUnit, nSkillId, nSkillLevel, &nX, &nY))
+    if (!sub_00000001404277A0(pGame, pUnit, nSkillId, nSkillLevel, &nX, &nY))
         return false;
     *pX = nX;
     *pY = nY;
@@ -418,10 +418,10 @@ __forceinline void GetXY(D2UnitStrc* pUnit, int* pX, int* pY)
 
 // Starts a leap. A monster strikes its target first and leaps to the mirrored point behind it, a player leaps to a free
 // point near the target. Marks the landing point, sets the leaping state and keeps the leap in the used skill.
-// 0x00000001404732D0
-int sub_00000001404732D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+// 0x0000000140427C00
+int sub_0000000140427C00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    if (!sub_000000014006CD90(pGame->tableIndex, nSkillId))
+    if (!sub_0000000140067390(pGame->tableIndex, nSkillId))
         return 0;
     D2SkillStrc* pSkill = GetUsedSkill(pUnit);
     if (!pSkill)
@@ -446,7 +446,7 @@ int sub_00000001404732D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         {
             int nToX;
             int nToY;
-            if (!sub_00000001403B4750(pGame, pUnit, &nToX, &nToY))
+            if (!sub_0000000140368A20(pGame, pUnit, &nToX, &nToY))
             {
                 ClearUsedSkill(pUnit);
                 return 0;
@@ -472,18 +472,18 @@ int sub_00000001404732D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     {
         int nToX;
         int nToY;
-        if (!sub_00000001403B4750(pGame, pUnit, &nToX, &nToY))
+        if (!sub_0000000140368A20(pGame, pUnit, &nToX, &nToY))
             return 0;
         if (!MayLeapTo(pUnit, nToX, nToY, nSkillId))
             return 0;
-        if (!sub_0000000140472E70(pGame, pUnit, nSkillId, nSkillLevel, &nToX, &nToY))
+        if (!sub_00000001404277A0(pGame, pUnit, nSkillId, nSkillLevel, &nToX, &nToY))
             return 0;
         nY = nToY;
         nX = nToX;
     }
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    pRoom = sub_000000014029DA80(pRoom, nX, nY);
-    COLLISION_SetMaskWithPattern(pRoom, nX, nY, sub_000000014026CF30(pUnit), 0x80);
+    pRoom = sub_0000000140255D60(pRoom, nX, nY);
+    COLLISION_SetMaskWithPattern(pRoom, nX, nY, sub_0000000140226030(pUnit), 0x80);
     SUNIT_SetUninterruptable(pUnit, 1);
     EnableState(pUnit, 18);
     if (!GetUsedSkill(pUnit))
@@ -506,6 +506,6 @@ int sub_00000001404732D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         pSkill->nFlags = 0x80;
         return 1;
     }
-    sub_0000000140473240(pGame, pUnit, pSkill);
+    sub_0000000140427B70(pGame, pUnit, pSkill);
     return 1;
 }

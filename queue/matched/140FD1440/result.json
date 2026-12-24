@@ -2,24 +2,21 @@
  "status": "MATCHED",
  "va": "0x0000000140FD1440",
  "target": "sub_0000000140FD1440",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Value_140FD1440::Value_140FD1440"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140FD1440"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "5f571139a6b7d2f0cb3951d80e99c349c94ca00ee54d6b4f3f2ce0842dccfa66",
+ "source_sha256": "156414efa8fe604e6ddc2fd7d50915edc2b207000027db1769dd656d1d943744",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:40:02",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
- "attempts": 2,
+ "time": "2026-12-12 22:16:48",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:51:23"
+ "verified": "2026-12-13 00:05:56"
 }

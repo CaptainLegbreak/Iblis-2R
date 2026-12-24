@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140795770",
+ "target": "Files_140795770::sub_0000000140795770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_00000001405A5060::Data, Shared_00000001405A5060::Length, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_140795770::Ref_140795770, Ref_140795770::~Ref_140795770, Ref_140795770::operator->, Text_140795770::Data, Text_140795770::Length, Text_140795770::IsEmpty, Text_140795770::Writable, Text_140795770::~Text_140795770, Text_140795770::Text_140795770, Tidy, TextView_140795770::TextView_140795770, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140795770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6ddeaa68777e8844a5c259376bcd8916ec7178110ae878ca4a37ac23a6a065e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:55:59",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23"
+}

@@ -1,90 +1,37 @@
-// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::~GetGameTimeRemainingInfoRequest, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GetGameTimeRemainingInfoRequest* GetGameTimeRemainingInfoRequest_default_instance_;   // 0x0000000141D20CF0
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411903C0 : public ::google::protobuf::Message
-{
-public:
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    union { Message_14118E1C0* case1_; ::google::protobuf::string* case3_; } union_18_;   // 0x18
-    ::google::protobuf::uint32 union_18_case_;   // 0x20
-};
-
-__forceinline int Message_1411903C0::ByteSize() const {
-  int total_size = 0;
-
-  switch (static_cast<int>(union_18_case_)) {
-    // optional Message_14118E1C0 = 1;
-    case 1: {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          *union_18_.case1_);
-      break;
-    }
-    // optional fixed32 = 2;
-    case 2: {
-      total_size += 1 + 4;
-      break;
-    }
-    // optional string = 3;
-    case 3: {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(*union_18_.case3_);
-      break;
-    }
-    case 0: {
-      break;
-    }
+IBLIS_SHDTOR void bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::SharedDtor() {
+  if (benefactor_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete benefactor_id_;
   }
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
+  if (this != GetGameTimeRemainingInfoRequest_default_instance_) {
+    delete game_account_id_;
+    delete account_id_;
   }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
 }
 
-namespace google {
-namespace protobuf {
-namespace internal {
-
-template <>
-// 0x00000001411903C0
-int WireFormatLite::MessageSizeNoVirtual<Message_1411903C0>(const Message_1411903C0& value)
-{
-  return LengthDelimitedSize(value.Message_1411903C0::ByteSize());
+IBLIS_DTOR bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::~GetGameTimeRemainingInfoRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GetGameTimeRemainingInfoRequest)
+  SharedDtor();
 }
 
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::GetGameTimeRemainingInfoRequest() {}
+
+// 0x00000001411903C0 thunk vdtor:bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest

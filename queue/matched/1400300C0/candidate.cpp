@@ -1,23 +1,17 @@
-// A global array's dynamic initializer (stands for the compiler's ??__E symbol, which match.py cannot mark): the
-// compiler's vector constructor iterator, inlined, constructs each of the 250 32-byte elements with sub_000000014016E810, then registers the array's destructor sub_00000001415B0CC0 with atexit.
-void sub_000000014016E810(void* pObject);   // 0x000000014016E810
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B0CC0();   // 0x00000001415B0CC0
-extern char g_0000000141E128C0[8000];   // 0x0000000141E128C0
+// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-// non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
-inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))
-{
-    while (nCount-- > 0)
-    {
-        pfnCtor(pArray);
-        pArray = (char*)pArray + nSize;
-    }
-}
+struct String_1407B2BF0;
+String_1407B2BF0* sub_00000001407B2BF0();   // 0x00000001407B2BF0
+struct Setting_0000000140093760;
+Setting_0000000140093760* sub_0000000140141E90();   // 0x0000000140141E90
+struct Element_140096DD0;
+struct GrowArray_140096DD0;
+Element_140096DD0* sub_0000000140096DD0(GrowArray_140096DD0* pArray, const Element_140096DD0* pValue);   // 0x0000000140096DD0
 
 // 0x00000001400300C0
 void sub_00000001400300C0()
 {
-    VectorConstructorIterator(g_0000000141E128C0, 32, 250, sub_000000014016E810);
-    atexit(sub_00000001415B0CC0);
+    void* pTable = ((void*)sub_00000001407B2BF0());
+    void* pKey = ((void*)sub_0000000140141E90());
+    sub_0000000140096DD0((GrowArray_140096DD0*)pTable, (const Element_140096DD0*)&pKey);
 }

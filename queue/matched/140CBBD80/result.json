@@ -3,81 +3,35 @@
  "va": "0x0000000140CBBD80",
  "target": "sub_0000000140CBBD80",
  "problems": [
-  "bodies not compared (no marker and not used by the target): D2UiEvent_140CBBD80::D2UiEvent_140CBBD80, D2UiEvent_140CBBD80::~D2UiEvent_140CBBD80"
+  "bodies not compared (no marker and not used by the target): ??_GBase_140618770@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
-  "0x00000001400649B0",
   "0x0000000140CBBD80"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x50",
-   "callee": "0x0000000140CBBAD0",
-   "name": "",
-   "argument": 1,
-   "removed": "xor ecx, ecx",
-   "bytes": "33c9"
-  }
- ],
- "ltcg_unreviewed": [],
+ "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "36ccca355e8fe44c3fdfcb0a74759fb79bfc8ceff778b46f256be74848ba1afe",
+ "source_sha256": "b3b024c727d06842c2d0c13f2b4b736802dade7232c29af2fd87206ba0612b9c",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 10:57:08",
- "contributor": "claude",
- "chat": "2r-m14k",
- "attempts": 1,
- "history": [
-  {
-   "chat": "2r-oahk",
-   "contributor": "claude",
-   "claimed": "2026-12-22 08:48:30Z",
-   "released": "2026-12-22 09:01:42Z",
-   "reason": "equal once argument 0 of 0x140CBBAD0 is in the reviewed dropped-args table (proved already); see NOTES",
-   "compiles": 2,
-   "distance": 0,
-   "last_problem": "bodies not compared (no marker and not used by the target): D2UiEvent_140CBBD80::D2UiEvent_140CBBD80, D2UiEvent_140CBBD80::~D2UiEvent_140CBBD80",
-   "best": true
-  },
-  {
-   "chat": "2r-5fe7",
-   "contributor": "claude",
-   "claimed": "2026-12-22 10:47:44Z",
-   "released": "2026-12-22 10:49:35Z",
-   "reason": "EQUAL, waits for the review of a dropped argument",
-   "compiles": 2,
-   "distance": 0,
-   "last_problem": "bodies not compared (no marker and not used by the target): D2UiEvent_140CBBD80::D2UiEvent_140CBBD80, D2UiEvent_140CBBD80::~D2UiEvent_140CBBD80"
-  }
- ],
+ "time": "2026-12-13 13:31:09",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 3,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 11:24:26",
+ "verified": "2026-12-13 13:42:55",
  "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
   {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T06:08:14Z",
+   "verified": "2026-12-23T06:10:24Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous1.cpp"
   }
  ]
 }

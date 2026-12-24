@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400867D0",
+ "target": "D2MovableRecordStrc::D2MovableRecordStrc",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2MovableHandleStrc::D2MovableHandleStrc, D2RecordNameStrc::D2RecordNameStrc, D2RecordHeadStrc::D2RecordHeadStrc"
+ ],
+ "functions_verified": [
+  "0x00000001400867D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a80fbe0f5144e62394cb6c499efb8b345605386d5d9a18640d8e7d9100e24b5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:27:33",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

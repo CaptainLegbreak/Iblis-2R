@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028BF50",
+ "target": "sub_000000014028BF50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Type"
+ ],
+ "functions_verified": [
+  "0x000000014028BF50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x10b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x131",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x157",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "16c872bf96321ed4ba14a9fb803c69d4e5ccc01580c7bb6bc4422ae835088f24",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:43:31",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

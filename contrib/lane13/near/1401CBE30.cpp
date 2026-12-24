@@ -9,7 +9,7 @@ struct D2UnitStrc
     unsigned char tableIndex;               // 0x1BD
 };
 
-struct Record_1401B75D0
+struct Record_140180910
 {
     char unk0x00[0xE];
     short nFirstId;                         // 0x0E
@@ -18,7 +18,7 @@ struct Record_1401B75D0
     short nValue;                           // 0x18
 };
 // iblis: differs the lookup is verified on opaque 0x44-byte records; only these fields are read here
-Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
+Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
 
 struct D2DataTablesStrc
 {
@@ -32,24 +32,24 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 struct TagD_ { explicit TagD_() = default; };
 inline constexpr TagD_ g_tTagD{};
-void sub_00000001400E28D0(D2UnitStrc* pUnit, TagD_, int nId);   // 0x00000001400E28D0
+void sub_00000001400CB260(D2UnitStrc* pUnit, TagD_, int nId);   // 0x00000001400CB260
 
-inline unsigned char GetVersion_1401CBE30(D2UnitStrc* pUnit)
+inline unsigned char GetVersion_1401898D0(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return 0;
     return pUnit->tableIndex;
 }
 
-// 0x00000001401CBE30
-void sub_00000001401CBE30(D2UnitStrc* pUnit, int nIndex)
+// 0x00000001401898D0
+void sub_00000001401898D0(D2UnitStrc* pUnit, int nIndex)
 {
-    unsigned char nVersion = GetVersion_1401CBE30(pUnit);
-    Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nIndex);
+    unsigned char nVersion = GetVersion_1401898D0(pUnit);
+    Record_140180910* pRecord = sub_0000000140180910(nVersion, nIndex);
     if (!pRecord || !(pRecord->nFlags & 0x20) || pRecord->nFirstId <= 0)
         return;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
@@ -59,5 +59,5 @@ void sub_00000001401CBE30(D2UnitStrc* pUnit, int nIndex)
     if (pRecord->nValue < 0 || pRecord->nValue > pTables->nValueLimit)
         return;
     for (int i = 0; i < 3; i++)
-        sub_00000001400E28D0(pUnit, g_tTagD, pRecord->nFirstId + i);
+        sub_00000001400CB260(pUnit, g_tTagD, pRecord->nFirstId + i);
 }

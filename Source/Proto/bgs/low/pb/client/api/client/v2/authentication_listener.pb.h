@@ -73,27 +73,27 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogonCompleteNotification* New() const;   // 0x000000014128B780
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014128BCF0
+  LogonCompleteNotification* New() const;   // 0x0000000141206C30
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412071A0
   void CopyFrom(const LogonCompleteNotification& from);
   void MergeFrom(const LogonCompleteNotification& from);
-  void Clear();   // 0x000000014128B7F0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141206CA0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014128BC00
+  int ByteSize() const;   // 0x00000001412070B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014128B880
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141206D30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014128BA90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014128BB80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141206F40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141207030
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014128BE30
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412072E0
 
   // nested types ----------------------------------------------------
 
@@ -111,7 +111,7 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
   inline void clear_record();
   static const int kRecordFieldNumber = 2;
   inline const ::bgs::protocol::authentication::v2::client::LogonRecord& record() const;
-  ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();   // 0x000000014128ABD0
+  ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();   // 0x0000000141206080
   inline ::bgs::protocol::authentication::v2::client::LogonRecord* release_record();
   inline void set_allocated_record(::bgs::protocol::authentication::v2::client::LogonRecord* record);
 
@@ -133,7 +133,7 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonCompleteNotification* default_instance_;   // 0x0000000141E10380
+  static LogonCompleteNotification* default_instance_;   // 0x0000000141D21158
 };
 // -------------------------------------------------------------------
 
@@ -164,27 +164,27 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogonQueueUpdateNotification* New() const;   // 0x000000014128BEF0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014128C500
+  LogonQueueUpdateNotification* New() const;   // 0x00000001412073A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412079B0
   void CopyFrom(const LogonQueueUpdateNotification& from);
   void MergeFrom(const LogonQueueUpdateNotification& from);
-  void Clear();   // 0x000000014128BF60
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141207410
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014128C3C0
+  int ByteSize() const;   // 0x0000000141207870
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014128C030
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412074E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014128C200
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014128C2D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412076B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141207780
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014128C640
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141207AF0
 
   // nested types ----------------------------------------------------
 
@@ -195,7 +195,7 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::authentication::v2::client::LogonQueueState& state() const;
-  ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();   // 0x000000014128AC90
+  ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();   // 0x0000000141206140
   inline ::bgs::protocol::authentication::v2::client::LogonQueueState* release_state();
   inline void set_allocated_state(::bgs::protocol::authentication::v2::client::LogonQueueState* state);
 
@@ -214,14 +214,14 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonQueueUpdateNotification* default_instance_;   // 0x0000000141E10388
+  static LogonQueueUpdateNotification* default_instance_;   // 0x0000000141D21160
 };
 // -------------------------------------------------------------------
 
 class ExternalChallengeNotification : public ::google::protobuf::Message {
  public:
   ExternalChallengeNotification();
-  virtual ~ExternalChallengeNotification();   // 0x000000014128C6D0
+  virtual ~ExternalChallengeNotification();   // 0x0000000141207B80
 
   ExternalChallengeNotification(const ExternalChallengeNotification& from);
 
@@ -245,27 +245,27 @@ class ExternalChallengeNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ExternalChallengeNotification* New() const;   // 0x000000014128C840
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014128CEC0
+  ExternalChallengeNotification* New() const;   // 0x0000000141207CF0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141208370
   void CopyFrom(const ExternalChallengeNotification& from);
   void MergeFrom(const ExternalChallengeNotification& from);
-  void Clear();   // 0x000000014128C8D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141207D80
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014128CD90
+  int ByteSize() const;   // 0x0000000141208240
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014128C9A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141207E50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014128CC70
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014128CD00
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141208120
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412081B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014128D000
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412084B0
 
   // nested types ----------------------------------------------------
 
@@ -328,7 +328,7 @@ class ExternalChallengeNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static ExternalChallengeNotification* default_instance_;   // 0x0000000141E10390
+  static ExternalChallengeNotification* default_instance_;   // 0x0000000141D21168
 };
 // ===================================================================
 
@@ -379,7 +379,7 @@ inline const ::bgs::protocol::authentication::v2::client::LogonRecord& LogonComp
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v2.client.LogonCompleteNotification.record)
   return record_ != NULL ? *record_ : *default_instance_->record_;
 }
-#ifndef IBLIS_KEPT_LogonCompleteNotification_record   // retail also has this accessor at 0x000000014128ABD0
+#ifndef IBLIS_KEPT_LogonCompleteNotification_record   // retail also has this accessor at 0x0000000141206080
 inline ::bgs::protocol::authentication::v2::client::LogonRecord* LogonCompleteNotification::mutable_record() {
   set_has_record();
   if (record_ == NULL) record_ = new ::bgs::protocol::authentication::v2::client::LogonRecord;
@@ -426,7 +426,7 @@ inline const ::bgs::protocol::authentication::v2::client::LogonQueueState& Logon
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
-#ifndef IBLIS_KEPT_LogonQueueUpdateNotification_state   // retail also has this accessor at 0x000000014128AC90
+#ifndef IBLIS_KEPT_LogonQueueUpdateNotification_state   // retail also has this accessor at 0x0000000141206140
 inline ::bgs::protocol::authentication::v2::client::LogonQueueState* LogonQueueUpdateNotification::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::authentication::v2::client::LogonQueueState;

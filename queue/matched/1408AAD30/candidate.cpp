@@ -1,81 +1,162 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
-// iblis: std:c++17
-struct StringView_140548580
-{
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140548580
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
-};
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#include <atomic>
 
-struct MetaAny_140548580;
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
 
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
+struct IAllocator_415AEB00
 {
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+// non-original: a one-member struct around a pointer; it decides which registers the compiler hands out.
+template<class T> struct Pointer_1408AAD30
+{
+    T* p;                                   // 0x00
 };
 
-enum AnyOperation_140548580
+struct String_1400357E0;
+struct View_1400F2880;
+String_1400357E0* sub_00000001400F2880(String_1400357E0* pString, const View_1400F2880* pView);   // 0x00000001400F2880
+
+// A name with a 0x9A-character buffer of its own; the capacity's top bit marks storage it does not own.
+struct Name_1408AAD30
 {
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
-};
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[0x9B];                     // 0x18
 
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
+    Name_1408AAD30(const Name_1408AAD30& tOther) { sub_00000001400F2880((String_1400357E0*)this, (const View_1400F2880*)&tOther); }
+    ~Name_1408AAD30()
     {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+        if (!bNotOwned)
+        {
+            Pointer_1408AAD30<char> tOld;
+            tOld.p = pData;
+            sub_0000000140B3AC60()->Free(tOld.p);
+        }
     }
 };
 
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408AAD30
+unsigned long long sub_000000014005F960(const void* key, unsigned long long len);   // 0x000000014005F960
+struct Node_140C2E2D0;
+struct String_140C2E2D0;
+Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
+
+struct Node_1408AAD30
 {
-    MetaAny_140548580 tAny;
+    Node_1408AAD30* pNext;                          // 0x00
+    char* pText;                            // 0x08
+    unsigned long long nSize;               // 0x10
+    long long nCapacity;                    // 0x18: negative when the text is not owned
+
+    ~Node_1408AAD30()
+    {
+        if (nCapacity >= 0)
+        {
+            char* pOld = pText;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
+    }
 };
 
-struct Any_1408BBDC0;
-const void* sub_00000001408BBDC0(const Any_1408BBDC0* pAny);   // 0x00000001408BBDC0
-bool sub_0000000140548580(MetaAny_140548580* pAny);   // 0x0000000140548580
-struct Any_140548CE0;
-const void* sub_0000000140548CE0(const Any_140548CE0* pAny);   // 0x0000000140548CE0
-
-// The class as this setter sees it: the member at 0x28.
-struct Class_1408AAD30
+struct Map_1408AAD30
 {
-    char aUnknown00[0x28];
-    int tMember;
+    unsigned long long nBuckets;            // 0x00
+    Node_1408AAD30** ppBuckets;                     // 0x08
+    unsigned long long nCount;              // 0x10
+
+    __forceinline void Erase(const Name_1408AAD30& tKey)
+    {
+        if (Node_1408AAD30** ppData = ppBuckets)
+        {
+            const unsigned long long nHash = sub_000000014005F960(tKey.pData, tKey.nSize);
+            const unsigned long long nIndex = nHash & (nBuckets - 1);
+            Node_1408AAD30** ppLink = (Node_1408AAD30**)sub_0000000140064A60(nIndex, (Node_140C2E2D0**)&ppData[nIndex], (const String_140C2E2D0*)&tKey);
+            if (Node_1408AAD30* pNode = *ppLink)
+            {
+                Node_1408AAD30* pNext = pNode->pNext;
+                pNode->~Node_1408AAD30();
+                sub_0000000140B3AC60()->Free(pNode);
+                *ppLink = pNext;
+                --nCount;
+            }
+        }
+    }
 };
 
+void sub_0000000140B4DDE0(void* pList, char* pObject);   // 0x0000000140B4DDE0
+
+struct Lock_1408AAD30
+{
+    void* pLock;
+
+    Lock_1408AAD30(void* p) : pLock(p) { AcquireSRWLockExclusive(pLock); }
+    ~Lock_1408AAD30() { ReleaseSRWLockExclusive(pLock); }
+};
+
+struct Pool_1408AAD30
+{
+    char aData[0x98];                       // 0x00
+
+    void* pLock;                            // 0x98
+
+    __forceinline void Free(void* pMemory)
+    {
+        Lock_1408AAD30 tLock(&pLock);
+        sub_0000000140B4DDE0(this, (char*)pMemory);
+    }
+};
+
+struct Registry_1408AAD30
+{
+    void* pLock;                            // 0x00
+    Map_1408AAD30 tMap;                             // 0x08
+    char aUnk20[0x10];                      // 0x20
+    Pool_1408AAD30 tPool;                          // 0x30
+};
+
+struct Instance_14152C930;
+Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880
+
+struct Resource_1408AAD30
+{
+    virtual void Slot0();
+    virtual void Destroy(int nFlags);
+
+    Name_1408AAD30 tName;                           // 0x08
+    int nUnkC0;                             // 0xC0
+    std::atomic<int> nUses;                 // 0xC4
+
+    void Release();
+};
+
+void sub_00000001408AA3D0(Resource_1408AAD30* pResource);   // 0x00000001408AA3D0
+
+// Drops one use. The last one takes the resource out of the registry by its name, destroys it and gives its memory back to
+// the pool.
 // 0x00000001408AAD30
-bool sub_00000001408AAD30(MetaHandle_1408AAD30 tInstance, MetaAny_140548580 tValue)
+void Resource_1408AAD30::Release()
 {
-    Class_1408AAD30* pClass = (Class_1408AAD30*)sub_00000001408BBDC0(reinterpret_cast<const Any_1408BBDC0*>(&tInstance.tAny));
-    if (pClass && sub_0000000140548580(&tValue))
+    Pointer_1408AAD30<Registry_1408AAD30> tRegistry;
+    tRegistry.p = (Registry_1408AAD30*)((char*)sub_00000001407EA880() + 0x164C8);
+    Lock_1408AAD30 tLock(&tRegistry.p->pLock);
+    if (nUses.fetch_sub(1) == 1)
     {
-        pClass->tMember = *static_cast<const int*>(sub_0000000140548CE0(reinterpret_cast<const Any_140548CE0*>(&tValue)));
-        return true;
+        Name_1408AAD30 tKey(tName);
+        tRegistry.p->tMap.Erase(tKey);
+        // Non-original, no code: one more use, which settles the order in which the registers are given out.
+        if ((int)(long long)(tRegistry.p)) { _ReadWriteBarrier(); }
+        sub_00000001408AA3D0(this);
+        Destroy(0);
+        tRegistry.p->tPool.Free(this);
     }
-    return false;
 }

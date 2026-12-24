@@ -1,0 +1,11 @@
+// Written by port/autogen.py from the disassembly.
+
+struct Ptr_14088D800;
+void sub_000000014088D800(Ptr_14088D800* pPtr);   // 0x000000014088D800
+extern Ptr_14088D800 g_0000000141FA24F0;   // 0x0000000141FA24F0
+
+// 0x000000014152D2E0
+void sub_000000014152D2E0()
+{
+    sub_000000014088D800(&g_0000000141FA24F0);
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 03:08:29",
+  "released": "2026-12-17 03:11:13",
+  "reason": "165/162B HRESULT switch CFG/constants exact but native direct short-immediate stores versus merged ECX code; callback setup R10/R9 phase also differs. Six source forms including actual Result ctor inert or worse. NOTES/source retained.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "Factory_1409EDD70::Create: ours is 165 bytes, the original is 162",
+  "best": true
+ }
+]

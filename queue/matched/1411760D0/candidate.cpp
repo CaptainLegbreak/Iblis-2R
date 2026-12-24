@@ -1,33 +1,39 @@
-// bgs::protocol::account::v1::GameAccountHandle::New, as protoc wrote it in account_types.pb.cc
+// bgs::protocol::channel::v2::membership::SubscribeResponse::SerializeWithCachedSizesToArray, as protoc wrote it in channel_membership_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_types.pb.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountHandle::SharedCtor() {
-  _cached_size_ = 0;
-  id_ = 0u;
-  program_ = 0u;
-  region_ = 0u;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
+namespace google {
+namespace protobuf {
+namespace internal {
 
-IBLIS_CTOR bgs::protocol::account::v1::GameAccountHandle::GameAccountHandle()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountHandle)
-}
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::channel::v2::ChannelMembershipState>(int field_number_arg, const ::bgs::protocol::channel::v2::ChannelMembershipState& value, uint8* target);   // 0x0000000141179A60
 
-IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountHandle::SharedDtor() {
-  if (this != default_instance_) {
-  }
-}
-
-IBLIS_DTOR bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountHandle)
-  SharedDtor();
-}
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411760D0
-bgs::protocol::account::v1::GameAccountHandle* bgs::protocol::account::v1::GameAccountHandle::New() const {
-  return new GameAccountHandle;
+::google::protobuf::uint8* bgs::protocol::channel::v2::membership::SubscribeResponse::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.membership.SubscribeResponse)
+  // optional .bgs.protocol.channel.v2.ChannelMembershipState state = 1;
+  if (has_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->state(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.membership.SubscribeResponse)
+  return target;
 }

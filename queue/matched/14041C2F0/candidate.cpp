@@ -1,95 +1,238 @@
-// iblis: std:c++17
-#include <atomic>
-extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange)
+// Source/D2Game/Skills/SkillDruid.cpp
+// Adapted from Iblis-Codex SKILLS_SrvSt56_FeralRage_Maul (1.14d, Source/D2Game/SKILLS/SkillDruid.cpp) and D2MOO (MIT):
+// the shape-shifted strike that rolls its hit, adds dwCalc[0] percent of damage and a converted share when it lands,
+// and records on the skill whether it did.
 
-// Reconstructed game control block: two reserved slots precede destroy/delete.
-// Atomic counters retain the observed increment-if-live and acq_rel release behavior.
-struct RefCount_14027D6D0
+// The helpers defined inline have no call here: the link inlined them.
+
+#include "D2Assert.h"
+
+struct D2DynamicPathStrc;
+struct Game;
+struct D2SkillListStrc;
+struct D2SkillStrc;
+struct D2SkillsTxt;
+struct D2UnitStrc;
+
+struct D2DamageStrc;
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+union Tagged14005F1C0;
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
+
+struct DamageCallbackObject
 {
-    virtual void Unknown00() = 0;
-    virtual void Unknown08() = 0;
-    virtual void Destroy() = 0;
-    virtual void DeleteThis() = 0;
-    std::atomic<long> nUses;                        // 0x08
-    std::atomic<long> nWeaks;                       // 0x0C
+    virtual ~DamageCallbackObject();
 };
 
-struct Unit_14027D6D0
+struct DamageCallbackStorage
 {
-    char pad00[0x90];
-    void* pDefault;                             // 0x90
-    void* pObject;                              // 0x98
-    RefCount_14027D6D0* pRep;                   // 0xA0
-};
-
-__forceinline bool IncrementIfNonZero_14027D6D0(RefCount_14027D6D0* pRep)
-{
-    long nCount;
-    do
+    union
     {
-        nCount = pRep->nUses.load(std::memory_order_relaxed);
-        if (nCount == 0)
-            return false;
-    } while (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&pRep->nUses), nCount + 1, nCount) != nCount);
-    return true;
-}
+        unsigned char aInlineData[0x28];    // 0x00
+        unsigned long long nTaggedObject;   // 0x00
+    };
 
-__forceinline void Release_14027D6D0(RefCount_14027D6D0* pRep)
-{
-    if (pRep->nUses.fetch_sub(1, std::memory_order_acq_rel) == 1)
+    __forceinline DamageCallbackStorage() : aInlineData{}
     {
-        pRep->Destroy();
-        long nWeaks = pRep->nWeaks.fetch_sub(1, std::memory_order_acq_rel);
-        if (nWeaks - 1 == 0)
-            pRep->DeleteThis();
+        nTaggedObject = 1;
     }
-}
 
-struct Ref_14027D6D0
-{
-    void* pObject;                              // 0x00
-    RefCount_14027D6D0* pRep;                   // 0x08
-
-    __forceinline ~Ref_14027D6D0()
+    __forceinline DamageCallbackObject* getObject()
     {
-        if (pRep)
-            Release_14027D6D0(pRep);
+        if (nTaggedObject & 1)
+            return reinterpret_cast<DamageCallbackObject*>(nTaggedObject & ~1ull);
+        return reinterpret_cast<DamageCallbackObject*>(this);
+    }
+
+    __forceinline ~DamageCallbackStorage()
+    {
+        if (DamageCallbackObject* pObject = getObject())
+        {
+            pObject->~DamageCallbackObject();
+            sub_000000014005EF70(reinterpret_cast<Tagged14005F1C0*>(this));
+        }
     }
 };
 
-// Full verified inventory getter source, inlined as retail does in the slot loop.
-__forceinline void* InventoryObject(Unit_14027D6D0* pUnit)
+struct DamageAllocator;
+struct DamageAllocatorVTable
 {
-    Ref_14027D6D0 tRef;
-    tRef.pObject = nullptr;
-    tRef.pRep = pUnit->pRep;
-    if (tRef.pRep)
+    void (*pReserved[4])();                 // 0x00
+    void (*pfFree)(DamageAllocator*, void*); // 0x20
+};
+
+struct DamageAllocator
+{
+    const DamageAllocatorVTable* pVTable;   // 0x00
+};
+
+struct DamageListEntry { int aWords[3]; };
+
+struct DamageList
+{
+    DamageListEntry* pData;                 // 0x00
+    unsigned long long nSize;               // 0x08
+    long long nCapacity;                    // 0x10
+    char aInline[0xC0];                     // 0x18
+
+    __forceinline DamageList() : pData(reinterpret_cast<DamageListEntry*>(aInline)), nSize(0), nCapacity(-9223372036854775807LL + 15) {}
+
+    __forceinline ~DamageList()
     {
-        if (IncrementIfNonZero_14027D6D0(tRef.pRep))
-            tRef.pObject = pUnit->pObject;
-        else
-            tRef.pRep = nullptr;
+        if (nCapacity >= 0)
+        {
+            void* const pAllocation = pData;
+            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+            pAllocator->pVTable->pfFree(pAllocator, pAllocation);
+        }
     }
-    if (tRef.pObject)
-        return tRef.pObject;
-    return pUnit->pDefault;
+};
+
+struct D2DamageStrc
+{
+    unsigned int dwHitFlags;
+    unsigned short wResultFlags;
+    unsigned short wExtra;
+    char unk0x08[0x10];
+    int nTickCount;
+    int dwEnDmgPct;
+    char unk0x20[0x20];
+    DamageList damageList;                  // 0x40
+    char unk0x118[0x2C];
+    int nEffectParam;
+    bool bEffectEnabled;
+    unsigned char nConvType;
+    char unk0x14A[0x2];
+    int dwConvPct;
+    char unk0x150[0x8];
+    DamageCallbackStorage callback;         // 0x158
+};
+
+struct Game
+{
+    char unk0x00[0x106];
+    unsigned char nDataSet;                 // 0x106
+};
+
+struct D2SkillStrc
+{
+    char unk0x00[0x24];
+    unsigned char nParam1;                  // 0x24
+};
+
+struct D2SkillsTxt
+{
+    char unk0x00[0x29];
+    unsigned char nFlags29;                 // 0x29
+    char unk0x2A[0x166];
+    unsigned int dwCalc[4];                 // 0x190
+    char unk0x1A0[0xAD];
+    unsigned char nHitClass;                // 0x24D
+    char unk0x24E[0x36];
+    unsigned char nEType;                   // 0x284
+};
+
+struct D2SkillListStrc
+{
+    char unk0x00[0x18];
+    D2SkillStrc* pUsedSkill;                // 0x18
+};
+
+struct D2UnitStrc
+{
+    unsigned int dwUnitType;                // 0x00
+    char unk0x04[0x34];
+    D2DynamicPathStrc* pDynamicPath;        // 0x38
+    char unk0x40[0xC0];
+    D2SkillListStrc* pHolder;               // 0x100
+};
+
+struct D2DynamicPathStrc
+{
+    char unk0x00[0x70];
+    D2UnitStrc* pTargetUnit;                // 0x70
+};
+
+const D2SkillsTxt* sub_0000000140067390(unsigned char nDataSet, int nSkill);   // 0x0000000140067390
+// iblis: differs the same object under the type this unit uses
+void sub_000000014032D070(Game* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+unsigned short SUNITDMG_GetResultFlags(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x00000001403507F0
+// iblis: differs the same object under the type this unit uses
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x000000014024BD10
+int sub_000000014028D240(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+// iblis: differs the same object under the type this unit uses
+void sub_0000000140350A70(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140350A70
+// iblis: differs the same object under the type this unit uses
+
+inline D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pList)
+{
+    return pList ? pList->pUsedSkill : nullptr;
 }
 
-struct UnitSlot41C2F0{int type,classId,id;};struct Inventory{unsigned signature;};struct Grid{char p0[0x18];UnitSlot41C2F0** slots;};struct Info;
-struct GridInfo;
-extern GridInfo g_GridInfo; // 0x0000000141995918
-Grid* INVENTORY_GetGrid(Inventory*,unsigned long long,const Info*); // 0x0000000140285100
-__forceinline UnitSlot41C2F0* Slot(Inventory* inventory,unsigned long long index){if(!inventory||inventory->signature!=0x1020304||index>12)return nullptr;auto grid=INVENTORY_GetGrid(inventory,0,(const Info*)&g_GridInfo);if(!grid)return nullptr;return grid->slots[index];}
-// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
-// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
-__forceinline void DroppedBuffer_14041C2F0(int n)
+inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc* pUnit)
 {
-    char aBuffer[16];
-    aBuffer[n & 15] = 0;
+    D2_ASSERT(pUnit);
+    return SKILLS_GetUsedSkillFromSkillList(pUnit->pHolder);
+}
+
+inline D2UnitStrc* SUNIT_GetTargetUnit(Game* pGame, D2UnitStrc* pUnit)
+{
+    sub_000000014032D070(pGame, pUnit);
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
+    if (!pPath)
+        return nullptr;
+    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    return pTarget != pUnit ? pTarget : nullptr;
 }
 
 // 0x000000014041C2F0
-void sub_000000014041C2F0(Unit_14027D6D0* owner,int* output){ DroppedBuffer_14041C2F0(3);for(long long i=1;i<13;++i){auto inventory=(Inventory*)InventoryObject(owner);auto unit=Slot(inventory,(unsigned long long)i);*output=unit?unit->id:-1;++output;}}
+int SKILLS_SrvSt56_FeralRage_Maul(Game* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    const D2SkillsTxt* pSkillsTxtRecord = sub_0000000140067390(pGame->nDataSet, nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
 
+    D2SkillStrc* pSkill = UNITS_GetUsedSkill(pUnit);
+    if (!pSkill)
+    {
+        return 0;
+    }
 
+    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    if (!pTarget)
+    {
+        pSkill->nParam1 = 0;
+        return 1;
+    }
+
+    D2DamageStrc damage = {};
+    damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & static_cast<unsigned char>(0x1u)) != 0, 0);
+    if (damage.wResultFlags & 1)
+    {
+        if (pSkillsTxtRecord->nEType > 0)
+        {
+            damage.dwConvPct = sub_000000014028D240(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[3], nSkillId, nSkillLevel);
+            if (damage.dwConvPct > 0)
+            {
+                damage.nConvType = pSkillsTxtRecord->nEType;
+            }
+        }
+
+        damage.dwEnDmgPct = sub_000000014028D240(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
+    }
+
+    unsigned char nSrcDam = pSkillsTxtRecord->nHitClass;
+    if (!nSrcDam)
+    {
+        nSrcDam = 0x80;
+    }
+
+    sub_0000000140350A70(pGame, pUnit, pTarget, &damage, nSrcDam);
+    pSkill->nParam1 = (damage.wResultFlags & 1) != 0;
+    return 1;
+}

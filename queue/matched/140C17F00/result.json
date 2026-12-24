@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C17F00",
+ "target": "Array_140C17F00::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Message_0000000140CEBB70::Message_0000000140CEBB70, Message_0000000140CEBB70::Message_0000000140CEBB70, Element_140C17F00::Element_140C17F00, Element_140C17F00::Element_140C17F00, Array_140C17F00::Destroy, Array_140C17F00::EraseTail, Array_140C17F00::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140C17F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d24e80b7ca09e8dc7d265e6108f3852cfd437820fd170779dcfd949a0d7cc0c3",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:56:41",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:58:59",
+   "released": "2026-12-20 01:08:07",
+   "reason": "Message-array resize (one template, 7 instances 140C17700..140C18300). Same size and instruction sequence; only register choice differs: retail keeps the size in rax from entry (cmp rdx,rax) and reloads it after the data store on the grow path, ours keeps it in rdx. Ctor store order matters: vtbl, metadata, cached size (0x14), has bits (0x10), then fields; the 0x30 int is a separate member copied after MergeFrom. Candidate is in work/ (generated from the 140C17700 one).",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140C17F00+0x8f: g_00000001416B7828 is marked 0x1416b7ae0 but the original uses 0x1416b7828"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

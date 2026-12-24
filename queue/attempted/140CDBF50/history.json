@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-hhbb",
+  "contributor": "claude",
+  "claimed": "2026-12-12 21:58:09",
+  "released": "2026-12-12 22:04:59",
+  "reason": "zero result hoisted before the listener null test (xor eax,eax twice) and 0x24 by mov not lea; every C++ shape tail-merges one xor after the call, see NOTES",
+  "compiles": 22,
+  "distance": 1002,
+  "last_problem": "sub_0000000140CDBF50: ours is 47 bytes, the original is 49",
+  "best": true
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F6A60",
+ "target": "Handler_1412F6A60::sub_00000001412F6A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_000000014005D040::String_000000014005D040, String_000000014005D040::~String_000000014005D040, Message_1412F6A60::~Message_1412F6A60, Message_1412F6A60::Message_1412F6A60, Message_1412F6A60::Message_1412F6A60"
+ ],
+ "functions_verified": [
+  "0x00000001412F6A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80956f861435bc7e0efdb2ae44412d482e09905588bcc63d8255c821d139aff1",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:01:27",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12"
+}

@@ -1,0 +1,131 @@
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
+{
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
+};
+
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001405CEA80(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001405CEA80
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1405BA420;
+Object_1405BA420* sub_00000001405BA420();   // 0x00000001405BA420
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_1407BC860
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_1407BC860(MoveTag)
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_1407BC860()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_1407BC860(const bool& tValue)
+        : pStorage08(nullptr)
+    {
+        pfnVtable = &sub_00000001405CEA80;
+        new (&pStorage08) bool(tValue);
+    }
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_1407BC860
+{
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_1407BC860(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const bool& tValue)
+        : BasicAny_1407BC860(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001405BA420())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_1407BC860(BasicAny_1407BC860::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1407BC860
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_1407C4910;
+const void* sub_00000001407C4910(const Any_1407C4910* pAny);   // 0x00000001407C4910
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_1407BC860
+{
+    bool tMember;
+};
+
+// 0x00000001407BC860
+MetaAny_1404D9D30 sub_00000001407BC860(MetaHandle_1407BC860 tInstance)
+{
+    const Class_1407BC860* pClass = (const Class_1407BC860*)sub_00000001407C4910(reinterpret_cast<const Any_1407C4910*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
+}
+

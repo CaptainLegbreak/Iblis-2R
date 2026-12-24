@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140985330",
+ "target": "sub_0000000140985330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cf2_hintmap_isValid, cf2_glyphpath_moveTo"
+ ],
+ "functions_verified": [
+  "0x0000000140985330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5655582a1cd954aee881aafbec71420bef6354319e75758d9bf3a16ac6036198",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:16:17",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00"
+}

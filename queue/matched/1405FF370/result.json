@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405FF370",
+ "target": "Outer_1405FF370::~Outer_1405FF370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_1405FF370::~Inner_1405FF370"
+ ],
+ "functions_verified": [
+  "0x00000001405FF370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3cb0e16806a4c69097d579118fc8d41f069cf97e9b6cfa80a5bc3bc38bf63cf5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:38:09",
+ "contributor": "claude",
+ "chat": "2r-t02a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:07:41",
+   "released": "2026-12-12 22:14:07",
+   "reason": "right body but MSVC adds a dead rbx-restore block before the shared epilogue (57 vs 52) whenever pMemory is read before the allocator call; see NOTES",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "Buffer_1405FF370::Release: ours is 57 bytes, the original is 52",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

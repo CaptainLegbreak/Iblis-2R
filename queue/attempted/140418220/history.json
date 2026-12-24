@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:44:52Z",
+  "released": "2026-12-24 02:48:57Z",
+  "reason": "Currentpreferred935normalized/native917, modeoutput separatelyinitializedfromprimarylevel and originallevel preservedforformula. First855 REJECTEDconflatedmode/level; portablecorrectsourceinNOTES. No uninitializedfallbackassumption, noEQUAL; equivrefuses28/27instructions.",
+  "compiles": 2,
+  "distance": 1040,
+  "last_problem": "sub_0000000140418220: ours is 959 bytes, the original is 917",
+  "best": true
+ }
+]

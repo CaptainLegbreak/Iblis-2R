@@ -8,15 +8,16 @@
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "e8d27fd99de75d655c7c805dd0aa81e5d2e416c978c857e2f9b4754f30c8ec4f",
+ "source_sha256": "7ef6c0105071614ca238ad7a6b727321f0714d7321cd2b5a89af959bd75b7c85",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:38:03",
+ "time": "2026-12-16 14:32:59",
  "contributor": "claude",
- "chat": "2r-fla4",
+ "chat": "2r-f15o",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:52:40"
+ "verified": "2026-12-15 22:41:07"
 }

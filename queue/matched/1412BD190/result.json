@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412BD190",
+ "target": "Owner_1412BD190::GetName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1412BD190::String_1412BD190"
+ ],
+ "functions_verified": [
+  "0x00000001412BD190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21c383f31fb8b99ecef7c86af0062d3595fb30b43d4751e4bbcfadf14d4ebd80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:13:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:02:29",
+   "released": "2026-12-13 09:08:46",
+   "reason": "register swap only: original keeps pOwner in rbx and the result in rdi, ours the reverse (10 bytes at +0x10). Flag test needs (bool)((nFlags>>4)&1) as in 0x1413105C0. Tried free fn, member by value (NRVO, inline ctor), inline helpers, reload, C++17.",
+   "compiles": 16,
+   "distance": 10,
+   "last_problem": "sub_00000001412BD190_Owner::GetName: 10 byte(s) differ, first at +0x10: ours da 48 8b f9 48 85 c0 74 / original fa 48 8b d9 48 85 c0 74",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

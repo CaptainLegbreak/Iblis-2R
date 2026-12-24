@@ -1,12 +1,12 @@
 #include <atomic>
-typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -29,22 +29,22 @@ struct Shared_0000000140614050
         if ((*(std::atomic<int>*)&nRefs)-- == 1)
         {
             Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(this, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(this, 0);
             else
-                sub_00000001407E3030(this, 0);
+                sub_0000000140771F10(this, 0);
         }
     }
 };
-struct SharedRef_0000000140614050
+struct SharedRef_00000001405A5060
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 };
 // Assigns a new shared object: takes a reference to it and drops the old one, destroying and freeing it on the last.
-// 0x000000014061D0E0
-__declspec(noinline) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared)
+// 0x00000001405AD780
+__declspec(noinline) void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared)
 {
-    Shared_0000000140614050* pOld = pRef->pShared;
+    Shared_00000001405A5060* pOld = pRef->pShared;
     if (pShared == pOld)
     {
         return;
@@ -58,10 +58,10 @@ __declspec(noinline) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef,
     if (pOld && (*(std::atomic<int>*)&pOld->nRefs)-- == 1)
     {
         pOld->Destroy(0);
-        if (g_0000000141DE7278)
-            g_0000000141DE7278(pOld, 0);
+        if (g_0000000141CF8068)
+            g_0000000141CF8068(pOld, 0);
         else
-            sub_00000001407E3030(pOld, 0);
+            sub_0000000140771F10(pOld, 0);
     }
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
@@ -79,9 +79,9 @@ extern "C" int _mm_movemask_epi8(__m128i vValue);
 extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nMask);
 #pragma intrinsic(_BitScanForward)
 
-struct String_1407E4900;
+struct String_1407737E0;
 
-void sub_00000001407E4980(String_1407E4900* pString, const char* pText, int nLength);   // 0x00000001407E4980
+void sub_0000000140773860(String_1407737E0* pString, const char* pText, int nLength);   // 0x0000000140773860
 
 static inline int StringLength(const char* pText)
 {
@@ -107,71 +107,71 @@ static inline int StringLength(const char* pText)
     return (int)((unsigned int)(unsigned long long)pBlock - (unsigned int)(unsigned long long)pText) + nIndex;
 }
 
-// 0x00000001407E4900
-__declspec(noinline) String_1407E4900* sub_00000001407E4900(String_1407E4900* pString, const char* pText)
+// 0x00000001407737E0
+__declspec(noinline) String_1407737E0* sub_00000001407737E0(String_1407737E0* pString, const char* pText)
 {
-    sub_00000001407E4980(pString, pText, StringLength(pText));
+    sub_0000000140773860(pString, pText, StringLength(pText));
     return pString;
 }
 
 // A shared text.
-struct Text_140808E10
+struct Text_140797CF0
 {
-    Shared_0000000140614050* p;             // 0x00
+    Shared_00000001405A5060* p;             // 0x00
 
-    __forceinline Text_140808E10() : p(nullptr) {}
-    __forceinline Text_140808E10(Text_140808E10&& t) : p(t.p) { t.p = nullptr; }
-    __forceinline Text_140808E10& operator=(Text_140808E10&& t)
+    __forceinline Text_140797CF0() : p(nullptr) {}
+    __forceinline Text_140797CF0(Text_140797CF0&& t) : p(t.p) { t.p = nullptr; }
+    __forceinline Text_140797CF0& operator=(Text_140797CF0&& t)
     {
-        Shared_0000000140614050* pOld = p;
+        Shared_00000001405A5060* pOld = p;
         p = t.p;
         t.p = pOld;
-        sub_000000014061D0E0((SharedRef_0000000140614050*)&t, nullptr);
+        sub_00000001405AD780((SharedRef_00000001405A5060*)&t, nullptr);
         return *this;
     }
-    __forceinline ~Text_140808E10()
+    __forceinline ~Text_140797CF0()
     {
         if (p)
             p->Release();
     }
 };
-struct Raw_140808E10
+struct Raw_140797CF0
 {
-    Shared_0000000140614050* p;             // 0x00
+    Shared_00000001405A5060* p;             // 0x00
 
-    __forceinline ~Raw_140808E10()
+    __forceinline ~Raw_140797CF0()
     {
         if (p)
             p->Release();
     }
 };
-__forceinline Text_140808E10 Make_140808E10(const char* sz)
+__forceinline Text_140797CF0 Make_140797CF0(const char* sz)
 {
-    Raw_140808E10 tRaw;
-    return Text_140808E10((Text_140808E10&&)*sub_00000001407E4900((String_1407E4900*)&tRaw, sz));
+    Raw_140797CF0 tRaw;
+    return Text_140797CF0((Text_140797CF0&&)*sub_00000001407737E0((String_1407737E0*)&tRaw, sz));
 }
-__forceinline Text_140808E10 Make2_140808E10(const char* sz)
+__forceinline Text_140797CF0 Make2_140797CF0(const char* sz)
 {
     if (sz && *sz)
-        return Make_140808E10(sz);
-    return Text_140808E10();
+        return Make_140797CF0(sz);
+    return Text_140797CF0();
 }
-struct New_140808E10 : Text_140808E10
+struct New_140797CF0 : Text_140797CF0
 {
-    __forceinline New_140808E10(const char* sz)
+    __forceinline New_140797CF0(const char* sz)
     {
         if (sz && *sz)
         {
-            Raw_140808E10 tRaw;
-            Text_140808E10& t = *(Text_140808E10*)sub_00000001407E4900((String_1407E4900*)&tRaw, sz);
+            Raw_140797CF0 tRaw;
+            Text_140797CF0& t = *(Text_140797CF0*)sub_00000001407737E0((String_1407737E0*)&tRaw, sz);
             p = t.p;
             t.p = nullptr;
-            sub_000000014061D0E0((SharedRef_0000000140614050*)&t, nullptr);
+            sub_00000001405AD780((SharedRef_00000001405A5060*)&t, nullptr);
         }
     }
 };
 // Takes the line ends off the end of a text of n characters.
-static inline void Trim_140808E10(char* sz, unsigned long n)
+static inline void Trim_140797CF0(char* sz, unsigned long n)
 {
     while (n != 0)
     {
@@ -183,18 +183,18 @@ static inline void Trim_140808E10(char* sz, unsigned long n)
 }
 
 // The system's words for the last error, without the line ends after them.
-// 0x0000000140808E10
-Text_140808E10 sub_0000000140808E10()
+// 0x0000000140797CF0
+Text_140797CF0 sub_0000000140797CF0()
 {
     char* szMessage;
     const unsigned long nError = GetLastError();
     unsigned long n = FormatMessageA(0x1100, nullptr, nError, 0x400, (char*)&szMessage, 0, nullptr);
     if (szMessage)
     {
-        Trim_140808E10(szMessage, n);
-        New_140808E10 tText(szMessage);
+        Trim_140797CF0(szMessage, n);
+        New_140797CF0 tText(szMessage);
         LocalFree(szMessage);
         return tText;
     }
-    return Text_140808E10();
+    return Text_140797CF0();
 }

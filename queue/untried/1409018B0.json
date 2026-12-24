@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l40k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:32:38Z",
-  "reason": "chunked copy loop with a by-value callable (small-buffer object with a low tag bit) that the function destroys at the end; 0x140901700 is still open"
- }
-]

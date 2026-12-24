@@ -1,47 +1,44 @@
-// 0x00000001407E58E0  a new string from characters [nStart, nEnd) of a text (empty when the range is empty)
-#include <intrin.h>
-struct Body{virtual void Destroy(int);volatile long refs;unsigned unknown;int flags;char gap[0xC];union{char local[1];char* external;};const char* Data()const{return flags<0?external:local;}};
-struct Ref{Body* p;Ref(){}Ref(const Ref& o):p(o.p){if(p)_InterlockedIncrement(&p->refs);}~Ref();};
-typedef void (*Free_0000000140614050)(void*,int);
-extern Free_0000000140614050 g_0000000141DE7278; // 0x0000000141DE7278
-void sub_00000001407E3030(void**); // 0x00000001407E3030
-void sub_000000014061D0E0(Ref*,Body*); // 0x000000014061D0E0
-// iblis: differs inferred local-prefix layout names; physical pointer fields and refcount semantics agree with canonical SharedRef.
-Ref* sub_00000001407E4980(Ref*,const char*,int); // 0x00000001407E4980
-// iblis: differs explicit observed Win64 output-pointer return model: native consumes RAX as initialized output Ref pointer; canonical void declaration omits this observed result.
-inline Ref::~Ref(){Body* body=p;if(body&&_InterlockedExchangeAdd(&body->refs,-1)==1){body->Destroy(0);if(g_0000000141DE7278)g_0000000141DE7278(body,0);else reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(body,0);}}
+extern "C" long _InterlockedExchangeAdd(long volatile* Addend, long Value);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-struct RefCopy_1407E58E0
+struct RefCount_1407E58E0
 {
-    Body* p;
-    RefCopy_1407E58E0(const Ref& o) : p(o.p) { if (p) _InterlockedIncrement(&p->refs); }
-    ~RefCopy_1407E58E0()
-    {
-        if (p && _InterlockedExchangeAdd(&p->refs, -1) == 1)
-        {
-            struct { Body* v; } bodyHeld;   // non-original: a one-member struct decides the register
-    bodyHeld.v = p;
-            bodyHeld.v->Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(bodyHeld.v, 0);
-            else
-                reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(bodyHeld.v, 0);
-        }
-    }
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();      // 0x10
+    virtual void DeleteThis();   // 0x18
+    volatile long nUses;    // 0x08
+    volatile long nWeaks;   // 0x0C
 };
 
-inline void Swap_1407E58E0(Body*& a, Body*& b) { Body* t = a; a = b; b = t; }
+extern const char g_000000014166D050[];   // 0x000000014166D050
+struct sub_00000001409198E0Strc;
+void sub_00000001409198E0(sub_00000001409198E0Strc* p);   // 0x00000001409198E0
 
-// 0x00000001407E58E0
-Ref* sub_00000001407E58E0(Ref* pOut, const char* pText, int nStart, int nEnd)
+struct Object_1407E58E0
 {
-    pOut->p = 0;
-    if (nStart != nEnd)
+    const void* pVtbl;               // 0x00
+    void* pShared;                   // 0x08
+    RefCount_1407E58E0* pRep;        // 0x10
+    void* pHandle;                   // 0x18
+};
+
+// Destructor: releases the handle, then drops the shared reference.
+// 0x00000001407E58E0
+void sub_00000001407E58E0(Object_1407E58E0* pObject)
+{
+    pObject->pVtbl = g_000000014166D050;
+    if (pObject->pHandle)
+        sub_00000001409198E0((sub_00000001409198E0Strc*)pObject->pHandle);
+    RefCount_1407E58E0* pRep = pObject->pRep;
+    if (pRep)
     {
-        Ref tTemporary;
-        RefCopy_1407E58E0 tCopy(*sub_00000001407E4980(&tTemporary, pText + (unsigned)nStart, nEnd - nStart));
-        Swap_1407E58E0(pOut->p, tCopy.p);
-        sub_000000014061D0E0(reinterpret_cast<Ref*>(&tCopy), nullptr);
+        if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+        {
+            pRep->Destroy();
+            long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+            if (nWeaks - 1 == 0)
+                pRep->DeleteThis();
+        }
     }
-    return pOut;
 }

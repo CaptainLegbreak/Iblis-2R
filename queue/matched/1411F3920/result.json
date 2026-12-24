@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411F3920",
+ "target": "Message_1411F3920::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411F3920::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian64ToArray, Message_1411F3920::HasBit, Message_1411F3920::fourth"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406ACF80",
+  "0x00000001409F1CA0",
+  "0x00000001409F2A80",
+  "0x00000001411F3920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ff87d5ad6351a0c2f4045748a41a69a86026dba2d42a69624f913cb6110e52e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:32:38",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3sa",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

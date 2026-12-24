@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:33:43Z",
+  "reason": "a function-local static's initialiser (eight 0x1C8-byte objects through the open 0x140135A10, then a hash map filled from a constant table); several released functions wait on it."
+ }
+]

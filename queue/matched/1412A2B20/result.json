@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A2B20",
+ "target": "sub_00000001412A2B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_14129A2B0::Accumulate, call_14129A2B0, NowSeconds_1412A2B20, ReadValue_1412A2B20"
+ ],
+ "functions_verified": [
+  "0x000000014129A2B0",
+  "0x00000001412A2B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 3 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "92f5e4c147526d81a7e79684d4e822288b6c8b13f0840113a2c6d7a489a0f68d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:00:13",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:11:52Z",
+   "released": "2026-12-22 07:14:25Z",
+   "reason": "ported from look-alike 1412A20A0; differs",
+   "compiles": 4,
+   "distance": 19,
+   "last_problem": "sub_00000001412A2B20: 19 byte(s) differ, first at +0x4f: ours 43 08 48 8d 4c 24 30 c7 / original 4b 08 c7 81 b0 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:20:21Z",
+   "released": "2026-12-22 07:21:48Z",
+   "reason": "twin of 0x1412A28C0 (matched today: value read, apply 14129A2B0, +0xB0 = -1, unix-seconds stamp via an inline helper). 19 bytes: here the original stores the -1 through rcx before the time call's lea rcx, ours loads pState to rax and does the lea first. Tried volatile, plain locals, a state local",
+   "compiles": 5,
+   "distance": 19,
+   "last_problem": "Updater_1412A2B20::sub_00000001412A2B20: 19 byte(s) differ, first at +0x4f: ours 43 08 48 8d 4c 24 30 c7 / original 4b 08 c7 81 b0 00 00 00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

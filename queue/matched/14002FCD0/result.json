@@ -7,29 +7,45 @@
   "0x000000014002FCD0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "91ee1af47a69a53ec425e204ae51fc06ea686877b539138cf775ff44dd3d8cc4",
+ "source_sha256": "c92d863acd9fd0b18ebdd480448b5229da84097101bb6d7f5502c4771df50e83",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:57:45",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
+ "time": "2026-12-11 14:50:26",
+ "contributor": "claude",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 12:12:16",
+ "verified": "2026-12-11 17:55:10",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-19T21:34:19Z",
+   "verified": "2026-12-22T23:32:58Z",
    "verifier": "claude",
    "what": [
-    "cstring"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:05:05Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

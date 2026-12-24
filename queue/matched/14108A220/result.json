@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108A220",
+ "target": "sub_000000014108A220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_14108A220::Lock_14108A220, Lock_14108A220::~Lock_14108A220, Object_14108A220::GetChannel, Channel_14108A220::AttributeChanged, Channel_14108A220::AddRef, Channel_14108A220::Release, Pointer_14108A220::Pointer_14108A220, Pointer_14108A220::Pointer_14108A220, Pointer_14108A220::~Pointer_14108A220, Service_14108A220::Find"
+ ],
+ "functions_verified": [
+  "0x000000014108A220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "03e6aeed9633d66abf89637d69729c53caadae78877fea50f28d9577c764589d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:19:53",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

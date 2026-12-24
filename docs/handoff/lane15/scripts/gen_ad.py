@@ -2,7 +2,7 @@
 component's vector.  growth(va, E, src) / adder(va, E, src, assure, growth_va, store, desc)"""
 import where
 ALLOC='''// The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_14053D7B0
+struct IAllocator_1404CEF10
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -10,7 +10,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
 
 '''
 VEC='''// The standard allocator with the game's memory behind it.
@@ -20,8 +20,8 @@ class std::allocator<{E}>
 public:
     typedef {E} value_type;
     allocator() {}
-    {E}* allocate(size_t n) { return static_cast<{E}*>(sub_00000001406DC3E0()->Allocate(n * sizeof({E}), alignof({E}))); }
-    void deallocate({E}* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
+    {E}* allocate(size_t n) { return static_cast<{E}*>(sub_000000014066C7B0()->Allocate(n * sizeof({E}), alignof({E}))); }
+    void deallocate({E}* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
@@ -32,7 +32,7 @@ template<> __forceinline {E}* std::vector<{E}>::_Umove({E}* pFirst, {E}* pLast, 
 {
     return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal());
 }
-template<> [[noreturn]] void std::vector<{E}>::_Xlength();   // 0x00000001401B4B70
+template<> [[noreturn]] void std::vector<{E}>::_Xlength();   // 0x0000000140177220
 // iblis: differs the standard library's own name for it
 
 {C}// {G}
@@ -56,31 +56,31 @@ def adder(va,E,src,assure,gva,store,desc,inc='',reader=None,body=True,grow_decl=
     if body: t+=GROW.replace('{C}','// Its body stands here so that the compiler knows what the growth does with its argument, as the linker did.\n')
     else: t+=grow_decl
     t+='''
-template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0
+template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001404CAC50
 // iblis: differs EnTT's own name for it
 template<> template<> entt::storage_traits<entt::entity, {E}>::storage_type* entt::basic_registry<entt::entity>::assure<{E}>();   // {A}
 // iblis: differs EnTT's own name for it
 template<> const void* entt::any::basic_vtable<{E}&>(const operation, const any&, const void*);   // {S}
 // iblis: differs EnTT's own name for it
-template<> void entt::meta_any::basic_vtable<{E}>(const operation, const any&, void*);   // 0x000000014005F410
+template<> void entt::meta_any::basic_vtable<{E}>(const operation, const any&, void*);   // 0x0000000140063C80
 template<> entt::internal::meta_type_node* entt::internal::meta_node<{E}>::resolve() noexcept;   // {D}
 // iblis: differs EnTT's own name for it
 
-struct JsonValue_1406E5560;
+struct JsonValue_140675930;
 // rapidjson::GenericObject
-struct JsonObject_1406E5560
+struct JsonObject_140675930
 {
-    const JsonValue_1406E5560& value;
+    const JsonValue_140675930& value;
 
-    JsonObject_1406E5560(const JsonObject_1406E5560& other) : value(other.value) {}
+    JsonObject_140675930(const JsonObject_140675930& other) : value(other.value) {}
 };
-void sub_00000001406E5560(entt::meta_handle instance, entt::meta_type type, JsonObject_1406E5560 object);   // 0x00000001406E5560
+void sub_0000000140675930(entt::meta_handle instance, entt::meta_type type, JsonObject_140675930 object);   // 0x0000000140675930
 
 // {V}
-{E}& sub_{N}(entt::registry& tRegistry, const entt::entity nEntity, entt::meta_type tType, const JsonObject_1406E5560& tObject)
+{E}& sub_{N}(entt::registry& tRegistry, const entt::entity nEntity, entt::meta_type tType, const JsonObject_140675930& tObject)
 {
     {E}& tComponent = tRegistry.emplace<{E}>(nEntity);
-    sub_00000001406E5560(tComponent, tType, tObject);
+    sub_0000000140675930(tComponent, tType, tObject);
     return tComponent;
 }
 '''

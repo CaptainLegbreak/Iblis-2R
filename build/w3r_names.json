@@ -7,2629 +7,2629 @@
     "name": "unsigned __int64 __cdecl SStrCopySafe(char *, char const *, unsigned __int64)"
    }
   ],
-  "0x000000014005CDA0": [
+  "0x000000014005CDB0": [
    {
     "symbol": "?_init@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@IEAAXPEBD_K@Z",
     "name": "protected: void __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::_init(char const *, unsigned __int64)"
    }
   ],
-  "0x000000014005CEC0": [
+  "0x000000014005CEA0": [
    {
     "symbol": "?reserve@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAX_K@Z",
     "name": "public: void __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::reserve(unsigned __int64)"
    }
   ],
-  "0x000000014005D060": [
+  "0x000000014005D040": [
    {
     "symbol": "??0?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAA@$$QEAV01@@Z",
     "name": "public: __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>(class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> &&)"
    }
   ],
-  "0x000000014005EDE0": [
+  "0x0000000140084AD0": [
    {
     "symbol": "?format@StringBuilder@nv@@QEAAAEAV12@PEBDZZ",
     "name": "public: class nv::StringBuilder & __cdecl nv::StringBuilder::format(char const *, ...)"
    }
   ],
-  "0x000000014005F070": [
+  "0x000000014005EE20": [
    {
     "symbol": "?insert@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAAEAV12@_KPEBD0@Z",
     "name": "public: class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> & __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::insert(unsigned __int64, char const *, unsigned __int64)"
    }
   ],
-  "0x000000014005F130": [
+  "0x000000014005EEE0": [
    {
     "symbol": "?append@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAAEAV12@PEBD_K@Z",
     "name": "public: class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> & __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::append(char const *, unsigned __int64)"
    }
   ],
-  "0x000000014005F220": [
+  "0x000000014005F000": [
    {
     "symbol": "??$string_find@U?$char_traits@D@blz@@@blz@@YA_KPEBD_K011@Z",
     "name": "unsigned __int64 __cdecl blz::string_find<struct blz::char_traits<char>>(char const *, unsigned __int64, char const *, unsigned __int64, unsigned __int64)"
    }
   ],
-  "0x00000001400644A0": [
+  "0x0000000140B40350": [
    {
     "symbol": "??$swprintf_s@$0BAE@@@YAHAEAY0BAE@_WPEB_WZZ",
     "name": "int __cdecl swprintf_s<260>(wchar_t (&)[260], wchar_t const *, ...)"
    }
   ],
-  "0x000000014006A040": [
+  "0x0000000140084F50": [
    {
     "symbol": "?AddMember@?$GenericValue@U?$UTF8@D@rapidjson@@V?$MemoryPoolAllocator@VBlzAllocator@json@@@2@@rapidjson@@QEAAAEAV12@AEAV12@0AEAV?$MemoryPoolAllocator@VBlzAllocator@json@@@2@@Z",
     "name": "public: class rapidjson::GenericValue<struct rapidjson::UTF8<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator>> & __cdecl rapidjson::GenericValue<struct rapidjson::UTF8<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator>>::AddMember(class rapidjson::GenericValue<struct rapidjson::UTF8<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator>> &, class rapidjson::GenericValue<struct rapidjson::UTF8<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator>> &, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator> &)"
    }
   ],
-  "0x000000014006BEB0": [
+  "0x0000000140084EC0": [
    {
     "symbol": "?SetStringRaw@?$GenericValue@U?$UTF8@D@rapidjson@@V?$MemoryPoolAllocator@VBlzAllocator@json@@@2@@rapidjson@@AEAAXU?$GenericStringRef@D@2@AEAV?$MemoryPoolAllocator@VBlzAllocator@json@@@2@@Z",
     "name": "private: void __cdecl rapidjson::GenericValue<struct rapidjson::UTF8<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator>>::SetStringRaw(struct rapidjson::GenericStringRef<char>, class rapidjson::MemoryPoolAllocator<class json::BlzAllocator> &)"
    }
   ],
-  "0x0000000140088C40": [
+  "0x0000000140079DF0": [
    {
     "symbol": "?swap@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAXAEAV12@@Z",
     "name": "public: void __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::swap(class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> &)"
    }
   ],
-  "0x0000000140091050": [
+  "0x00000001400803C0": [
    {
     "symbol": "?u32toa@internal@rapidjson@@YAPEADIPEAD@Z",
     "name": "char * __cdecl rapidjson::internal::u32toa(unsigned int, char *)"
    }
   ],
-  "0x00000001400912C0": [
+  "0x0000000140080630": [
    {
     "symbol": "?u64toa@internal@rapidjson@@YAPEAD_KPEAD@Z",
     "name": "char * __cdecl rapidjson::internal::u64toa(unsigned __int64, char *)"
    }
   ],
-  "0x0000000140091F40": [
+  "0x00000001400812B0": [
    {
     "symbol": "?Prettify@internal@rapidjson@@YAPEADPEADHHH@Z",
     "name": "char * __cdecl rapidjson::internal::Prettify(char *, int, int, int)"
    }
   ],
-  "0x00000001400A3C50": [
+  "0x0000000140093350": [
    {
     "symbol": "sscanf",
     "name": "sscanf"
    }
   ],
-  "0x00000001400DCD90": [
+  "0x00000001400C5580": [
    {
     "symbol": "??$_bcToUtf@DV?$_bcIteratorRangeGenerator@PEA_U@@AEAV?$_bcIteratorRangeConsumer@PEAD@@@@YA?AW4bcUtfResult@@$$QEAV?$_bcIteratorRangeGenerator@PEA_U@@AEAV?$_bcIteratorRangeConsumer@PEAD@@AEAUbcUtfState@@W4bcUtfConversionOptions@@@Z",
     "name": "enum bcUtfResult __cdecl _bcToUtf<char, class _bcIteratorRangeGenerator<char32_t *>, class _bcIteratorRangeConsumer<char *> &>(class _bcIteratorRangeGenerator<char32_t *> &&, class _bcIteratorRangeConsumer<char *> &, struct bcUtfState &, enum bcUtfConversionOptions)"
    }
   ],
-  "0x00000001400DCF70": [
+  "0x00000001400C5760": [
    {
     "symbol": "??$_bcToUtf@DAEAV?$_bcCStringRangeGenerator@PEB_U@@AEAV?$_bcIteratorRangeConsumer@PEAD@@@@YA?AW4bcUtfResult@@AEAV?$_bcCStringRangeGenerator@PEB_U@@AEAV?$_bcIteratorRangeConsumer@PEAD@@AEAUbcUtfState@@W4bcUtfConversionOptions@@@Z",
     "name": "enum bcUtfResult __cdecl _bcToUtf<char, class _bcCStringRangeGenerator<char32_t const *> &, class _bcIteratorRangeConsumer<char *> &>(class _bcCStringRangeGenerator<char32_t const *> &, class _bcIteratorRangeConsumer<char *> &, struct bcUtfState &, enum bcUtfConversionOptions)"
    }
   ],
-  "0x00000001400DD530": [
+  "0x00000001400C5D30": [
    {
     "symbol": "snprintf",
     "name": "snprintf"
    }
   ],
-  "0x00000001400E7D40": [
+  "0x00000001400D0630": [
    {
     "symbol": "sprintf",
     "name": "sprintf"
    }
   ],
-  "0x00000001402318F0": [
+  "0x00000001401ED1C0": [
    {
     "symbol": "?erase@?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAPEADPEBD0@Z",
     "name": "public: char * __cdecl blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>>::erase(char const *, char const *)"
    }
   ],
-  "0x0000000140238010": [
+  "0x00000001401F3360": [
    {
     "symbol": "fprintf",
     "name": "fprintf"
    }
   ],
-  "0x0000000140238060": [
+  "0x00000001401F33B0": [
    {
     "symbol": "?SStrCatSafe@@YA_KPEADPEBD_K@Z",
     "name": "unsigned __int64 __cdecl SStrCatSafe(char *, char const *, unsigned __int64)"
    }
   ],
-  "0x00000001403231B0": [
+  "0x00000001402D9CC0": [
    {
     "symbol": "??_D?$basic_stringstream@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@QEAAXXZ",
     "name": "public: void __cdecl blz::basic_stringstream<char, struct blz::char_traits<char>, class blz::allocator<char>>::`vbase dtor'(void)"
    }
   ],
-  "0x00000001403263E0": [
+  "0x00000001402DCEF0": [
    {
     "symbol": "?seekoff@?$basic_stringbuf@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@MEAA?AV?$fpos@U_Mbstatet@@@2@_JII@Z",
     "name": "protected: virtual class blz::fpos<struct _Mbstatet> __cdecl blz::basic_stringbuf<char, struct blz::char_traits<char>, class blz::allocator<char>>::seekoff(__int64, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140326620": [
+  "0x00000001402DD130": [
    {
     "symbol": "?xsputn@?$basic_streambuf@DU?$char_traits@D@blz@@@blz@@MEAA_JPEBD_J@Z",
     "name": "protected: virtual __int64 __cdecl blz::basic_streambuf<char, struct blz::char_traits<char>>::xsputn(char const *, __int64)"
    }
   ],
-  "0x00000001403266C0": [
+  "0x00000001402DD1D0": [
    {
     "symbol": "?uflow@?$basic_streambuf@DU?$char_traits@D@blz@@@blz@@MEAAHXZ",
     "name": "protected: virtual int __cdecl blz::basic_streambuf<char, struct blz::char_traits<char>>::uflow(void)"
    }
   ],
-  "0x00000001403266F0": [
+  "0x00000001402DD200": [
    {
     "symbol": "?xsgetn@?$basic_streambuf@DU?$char_traits@D@blz@@@blz@@MEAA_JPEAD_J@Z",
     "name": "protected: virtual __int64 __cdecl blz::basic_streambuf<char, struct blz::char_traits<char>>::xsgetn(char *, __int64)"
    }
   ],
-  "0x000000014041FAB0": [
+  "0x00000001403C74E0": [
    {
     "symbol": "??$bcHeapSort@PEAUSpanEdge@ResidencySpanClipper@tact@@U?$less@X@blz@@@@YAXPEAUSpanEdge@ResidencySpanClipper@tact@@0U?$less@X@blz@@@Z",
     "name": "void __cdecl bcHeapSort<struct tact::ResidencySpanClipper::SpanEdge *, struct blz::less<void>>(struct tact::ResidencySpanClipper::SpanEdge *, struct tact::ResidencySpanClipper::SpanEdge *, struct blz::less<void>)"
    }
   ],
-  "0x0000000140711DD0": [
+  "0x00000001406A20D0": [
    {
     "symbol": "?Run@FunctionClosure0@internal@protobuf@google@@UEAAXXZ",
     "name": "public: virtual void __cdecl google::protobuf::internal::FunctionClosure0::Run(void)"
    }
   ],
-  "0x00000001407C0800": [
+  "0x000000014074FFD0": [
    {
     "symbol": "??$SStrCopySafe@$0IAA@@@YA_KAEAY0IAA@DPEBD@Z",
     "name": "unsigned __int64 __cdecl SStrCopySafe<2048>(char (&)[2048], char const *)"
    }
   ],
-  "0x00000001407C2270": [
+  "0x0000000140751730": [
    {
     "symbol": "??1locale@std@@QEAA@XZ",
     "name": "public: __cdecl std::locale::~locale(void)"
    }
   ],
-  "0x00000001407C3660": [
+  "0x0000000140752A90": [
    {
     "symbol": "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
     "name": "public: class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> & __cdecl std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>>::assign(char const *const, unsigned __int64)"
    }
   ],
-  "0x00000001407E4320": [
+  "0x0000000140773200": [
    {
     "symbol": "??0?$TFastHashMap@V?$TValidityTypeWrapper@USLinkageEntry@CCompilerLinkageLookup@PopcornFX@@@PopcornFX@@V?$TFastHashMapTraits@V?$TValidityTypeWrapper@USLinkageEntry@CCompilerLinkageLookup@PopcornFX@@@PopcornFX@@V?$TTypeHasher@V?$TValidityTypeWrapper@USLinkageEntry@CCompilerLinkageLookup@PopcornFX@@@PopcornFX@@VCRawHasher_Murmur3@2@@2@V?$TFastHashMapDefaultController@VCFastHashMapProbe_PseudoQuadratic@PopcornFX@@$0CA@$0BA@@2@@2@$0A@@PopcornFX@@QEAA@I@Z",
     "name": "public: __cdecl PopcornFX::TFastHashMap<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::TFastHashMapTraits<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::TTypeHasher<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::CRawHasher_Murmur3>, class PopcornFX::TFastHashMapDefaultController<class PopcornFX::CFastHashMapProbe_PseudoQuadratic, 32, 16>>, 0>::TFastHashMap<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::TFastHashMapTraits<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::TTypeHasher<class PopcornFX::TValidityTypeWrapper<struct PopcornFX::CCompilerLinkageLookup::SLinkageEntry>, class PopcornFX::CRawHasher_Murmur3>, class PopcornFX::TFastHashMapDefaultController<class PopcornFX::CFastHashMapProbe_PseudoQuadratic, 32, 16>>, 0>(unsigned int)"
    }
   ],
-  "0x00000001407E6080": [
+  "0x0000000140774F60": [
    {
     "symbol": "??8PopcornFX@@YA_NAEBVCString@0@AEBVCStringView@0@@Z",
     "name": "bool __cdecl PopcornFX::operator==(class PopcornFX::CString const &, class PopcornFX::CStringView const &)"
    }
   ],
-  "0x00000001407EFF40": [
+  "0x000000014077EE20": [
    {
     "symbol": "??$_Copy@$$CBIVTMemoryView@PopcornFX@@@?$TArray_Base@IV?$TSemiDynamicArray_BaseContainerImpl@I$00V?$TArrayStaticController@$0A@$07$07$0A@$01@PopcornFX@@U?$HasTrivialRelocate@I@TTypeTraits@2@@PopcornFX@@@PopcornFX@@IEAAXAEBV?$TMemoryView@$$CBI@1@@Z",
     "name": "protected: void __cdecl PopcornFX::TArray_Base<unsigned int, class PopcornFX::TSemiDynamicArray_BaseContainerImpl<unsigned int, 1, class PopcornFX::TArrayStaticController<0, 8, 8, 0, 2>, struct PopcornFX::TTypeTraits::HasTrivialRelocate<unsigned int>>>::_Copy<unsigned int const, class PopcornFX::TMemoryView>(class PopcornFX::TMemoryView<unsigned int const> const &)"
    }
   ],
-  "0x00000001407F0930": [
+  "0x000000014077F810": [
    {
     "symbol": "?_InitializeConditionVariable_WinXP@CThreadsInternals@PopcornFX@@CAXPEAPEAX@Z",
     "name": "private: static void __cdecl PopcornFX::CThreadsInternals::_InitializeConditionVariable_WinXP(void **)"
    }
   ],
-  "0x00000001407F0980": [
+  "0x000000014077F860": [
    {
     "symbol": "?_SleepConditionVariableCS_WinXP@CThreadsInternals@PopcornFX@@CAHPEAPEAXPEAU_RTL_CRITICAL_SECTION@@K@Z",
     "name": "private: static int __cdecl PopcornFX::CThreadsInternals::_SleepConditionVariableCS_WinXP(void **, struct _RTL_CRITICAL_SECTION *, unsigned long)"
    }
   ],
-  "0x00000001407F1660": [
+  "0x0000000140780540": [
    {
     "symbol": "?FileMove@IFileSystem@PopcornFX@@UEAA_NAEBVCString@2@0_N@Z",
     "name": "public: virtual bool __cdecl PopcornFX::IFileSystem::FileMove(class PopcornFX::CString const &, class PopcornFX::CString const &, bool)"
    }
   ],
-  "0x00000001407F2330": [
+  "0x0000000140781210": [
    {
     "symbol": "?AddLogicalProcessor@SCPUDetectionToolkit@PopcornFX@@SA?AV?$TGuid@I@2@AEAVCCaps@CPU@2@AEBUSAPICTopology@2@_N@Z",
     "name": "public: static class PopcornFX::TGuid<unsigned int> __cdecl PopcornFX::SCPUDetectionToolkit::AddLogicalProcessor(class PopcornFX::CPU::CCaps &, struct PopcornFX::SAPICTopology const &, bool)"
    }
   ],
-  "0x00000001407F3DF0": [
+  "0x0000000140782CD0": [
    {
     "symbol": "?GetTotalMemory@CCaps@Mem@PopcornFX@@MEBA_KW4EType@123@@Z",
     "name": "protected: virtual unsigned __int64 __cdecl PopcornFX::Mem::CCaps::GetTotalMemory(enum PopcornFX::Mem::CCaps::EType) const"
    }
   ],
-  "0x00000001407F3E90": [
+  "0x0000000140782D70": [
    {
     "symbol": "?GetAvailableMemory@CCaps@Mem@PopcornFX@@MEBA_KW4EType@123@@Z",
     "name": "protected: virtual unsigned __int64 __cdecl PopcornFX::Mem::CCaps::GetAvailableMemory(enum PopcornFX::Mem::CCaps::EType) const"
    }
   ],
-  "0x00000001407F3F30": [
+  "0x0000000140782E10": [
    {
     "symbol": "?Refresh@CCaps@Mem@PopcornFX@@UEBAXXZ",
     "name": "public: virtual void __cdecl PopcornFX::Mem::CCaps::Refresh(void) const"
    }
   ],
-  "0x00000001407F3F90": [
+  "0x0000000140782E70": [
    {
     "symbol": "?SkipBlock@SBufferParsingUtils@PopcornFX@@SAIPEBDI@Z",
     "name": "public: static unsigned int __cdecl PopcornFX::SBufferParsingUtils::SkipBlock(char const *, unsigned int)"
    }
   ],
-  "0x00000001407F6340": [
+  "0x0000000140785220": [
    {
     "symbol": "?_UnregisterLinkRef@CInternals@HBO@PopcornFX@@CAXPEAVCBaseObject@3@AEBVCLink@23@@Z",
     "name": "private: static void __cdecl PopcornFX::HBO::CInternals::_UnregisterLinkRef(class PopcornFX::CBaseObject *, class PopcornFX::HBO::CLink const &)"
    }
   ],
-  "0x00000001407FE070": [
+  "0x000000014078CF50": [
    {
     "symbol": "?SetAffinityBit@CGenericAffinityMask@PopcornFX@@QEAAXI@Z",
     "name": "public: void __cdecl PopcornFX::CGenericAffinityMask::SetAffinityBit(unsigned int)"
    }
   ],
-  "0x0000000140804790": [
+  "0x0000000140793670": [
    {
     "symbol": "?Seek@CFileStreamFS_Win32@PopcornFX@@UEAA_N_JW4ESeekMode@CStreamReadOnly@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CFileStreamFS_Win32::Seek(__int64, enum PopcornFX::CStreamReadOnly::ESeekMode)"
    }
   ],
-  "0x00000001408047C0": [
+  "0x00000001407936A0": [
    {
     "symbol": "?Tell@CFileStreamFS_Win32@PopcornFX@@UEBA_KXZ",
     "name": "public: virtual unsigned __int64 __cdecl PopcornFX::CFileStreamFS_Win32::Tell(void) const"
    }
   ],
-  "0x0000000140804800": [
+  "0x00000001407936E0": [
    {
     "symbol": "?Eof@CFileStreamFS_Win32@PopcornFX@@UEBA_NXZ",
     "name": "public: virtual bool __cdecl PopcornFX::CFileStreamFS_Win32::Eof(void) const"
    }
   ],
-  "0x0000000140804880": [
+  "0x0000000140793760": [
    {
     "symbol": "?SizeInBytes@CFileStreamFS_Win32@PopcornFX@@UEBA_KXZ",
     "name": "public: virtual unsigned __int64 __cdecl PopcornFX::CFileStreamFS_Win32::SizeInBytes(void) const"
    }
   ],
-  "0x0000000140804910": [
+  "0x00000001407937F0": [
    {
     "symbol": "?Timestamps@CFileStreamFS_Win32@PopcornFX@@UEAAXAEAUSFileTimes@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CFileStreamFS_Win32::Timestamps(struct PopcornFX::SFileTimes &)"
    }
   ],
-  "0x0000000140805490": [
+  "0x0000000140794370": [
    {
     "symbol": "?Fill16@Mem@PopcornFX@@YAXPEAXGI@Z",
     "name": "void __cdecl PopcornFX::Mem::Fill16(void *, unsigned short, unsigned int)"
    }
   ],
-  "0x0000000140805540": [
+  "0x0000000140794420": [
    {
     "symbol": "?Fill32@Mem@PopcornFX@@YAXPEAXII@Z",
     "name": "void __cdecl PopcornFX::Mem::Fill32(void *, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140805660": [
+  "0x0000000140794540": [
    {
     "symbol": "?Fill48@Mem@PopcornFX@@YAXPEAXPEIBXI@Z",
     "name": "void __cdecl PopcornFX::Mem::Fill48(void *, void const *__restrict, unsigned int)"
    }
   ],
-  "0x0000000140805980": [
+  "0x0000000140794860": [
    {
     "symbol": "?Fill64@Mem@PopcornFX@@YAXPEAX_KI@Z",
     "name": "void __cdecl PopcornFX::Mem::Fill64(void *, unsigned __int64, unsigned int)"
    }
   ],
-  "0x0000000140805AE0": [
+  "0x00000001407949C0": [
    {
     "symbol": "?Fill96@Mem@PopcornFX@@YAXPEAXPEIBXI@Z",
     "name": "void __cdecl PopcornFX::Mem::Fill96(void *, void const *__restrict, unsigned int)"
    }
   ],
-  "0x00000001408084C0": [
+  "0x00000001407973A0": [
    {
     "symbol": "?RandomFp32BatchRange@?$TRandomGenerators@VCMersenneTwisterU32@RNG@Random@PopcornFX@@VCMersenneTwisterFloat@234@@PopcornFX@@UEAAXAEBV?$TStridedMemoryView@M$0?0@2@MM@Z",
     "name": "public: virtual void __cdecl PopcornFX::TRandomGenerators<class PopcornFX::Random::RNG::CMersenneTwisterU32, class PopcornFX::Random::RNG::CMersenneTwisterFloat>::RandomFp32BatchRange(class PopcornFX::TStridedMemoryView<float, -1> const &, float, float)"
    }
   ],
-  "0x0000000140812C60": [
+  "0x00000001407A1B40": [
    {
     "symbol": "?ReadFileGeneratorIFP@HBO@PopcornFX@@YAIPEBDAEAI@Z",
     "name": "unsigned int __cdecl PopcornFX::HBO::ReadFileGeneratorIFP(char const *, unsigned int &)"
    }
   ],
-  "0x0000000140816DF0": [
+  "0x00000001407A5CD0": [
    {
     "symbol": "?BatchRandom@CMersenneTwisterU32@RNG@Random@PopcornFX@@QEAAXAEBV?$TMemoryView@I@4@@Z",
     "name": "public: void __cdecl PopcornFX::Random::RNG::CMersenneTwisterU32::BatchRandom(class PopcornFX::TMemoryView<unsigned int> const &)"
    }
   ],
-  "0x00000001408174B0": [
+  "0x00000001407A6390": [
    {
     "symbol": "?WriteIndentToStream@HBO@PopcornFX@@YAXIAEAVCStream@2@@Z",
     "name": "void __cdecl PopcornFX::HBO::WriteIndentToStream(unsigned int, class PopcornFX::CStream &)"
    }
   ],
-  "0x0000000140931FE0": [
+  "0x00000001408C0770": [
    {
     "symbol": "?ComputeBounds@?$TFrameCollector@UpkBatchTypes@@V?$CBillboardingBatchesManager_Default@UpkBatchTypes@@@PopcornFX@@@PopcornFX@@MEAA?AV?$TPrimitiveAABB@M$02@2@PEBVCParticleDescriptor@2@AEBVCParticlePageView@2@@Z",
     "name": "protected: virtual class PopcornFX::TPrimitiveAABB<float, 3> __cdecl PopcornFX::TFrameCollector<struct pkBatchTypes, class PopcornFX::CBillboardingBatchesManager_Default<struct pkBatchTypes>>::ComputeBounds(class PopcornFX::CParticleDescriptor const *, class PopcornFX::CParticlePageView const &)"
    }
   ],
-  "0x00000001409320F0": [
+  "0x00000001408C0880": [
    {
     "symbol": "?AddToExactBounds@CSmartCachedBounds@PopcornFX@@QEAAXAEBV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: void __cdecl PopcornFX::CSmartCachedBounds::AddToExactBounds(class PopcornFX::TPrimitiveAABB<float, 3> const &)"
    }
   ],
-  "0x000000014093CC40": [
+  "0x00000001408CB3D0": [
    {
     "symbol": "??4SBase_BillboardingRequest@Drawers@PopcornFX@@QEAAAEAU012@AEBU012@@Z",
     "name": "public: struct PopcornFX::Drawers::SBase_BillboardingRequest & __cdecl PopcornFX::Drawers::SBase_BillboardingRequest::operator=(struct PopcornFX::Drawers::SBase_BillboardingRequest const &)"
    }
   ],
-  "0x000000014099B500": [
+  "0x00000001409288C0": [
    {
     "symbol": "?SetText@CTextArea@@QEAAXPEBD_K@Z",
     "name": "public: void __cdecl CTextArea::SetText(char const *, unsigned __int64)"
    }
   ],
-  "0x00000001409D5AC0": [
+  "0x0000000140962EB0": [
    {
     "symbol": "FT_GlyphLoader_Reset",
     "name": "FT_GlyphLoader_Reset"
    }
   ],
-  "0x00000001409D64C0": [
+  "0x00000001409638B0": [
    {
     "symbol": "ft_glyphslot_free_bitmap",
     "name": "ft_glyphslot_free_bitmap"
    }
   ],
-  "0x00000001409D8CD0": [
+  "0x00000001409660C0": [
    {
     "symbol": "FT_Get_Module",
     "name": "FT_Get_Module"
    }
   ],
-  "0x00000001409D92D0": [
+  "0x00000001409666C0": [
    {
     "symbol": "FT_Outline_Get_CBox",
     "name": "FT_Outline_Get_CBox"
    }
   ],
-  "0x00000001409D9380": [
+  "0x0000000140966770": [
    {
     "symbol": "FT_Vector_Transform",
     "name": "FT_Vector_Transform"
    }
   ],
-  "0x00000001409D9670": [
+  "0x0000000140966A60": [
    {
     "symbol": "FT_Stream_ReadAt",
     "name": "FT_Stream_ReadAt"
    }
   ],
-  "0x00000001409D96F0": [
+  "0x0000000140966AE0": [
    {
     "symbol": "FT_Stream_EnterFrame",
     "name": "FT_Stream_EnterFrame"
    }
   ],
-  "0x00000001409D9810": [
+  "0x0000000140966C00": [
    {
     "symbol": "FT_Stream_ReadFields",
     "name": "FT_Stream_ReadFields"
    }
   ],
-  "0x0000000140A14E00": [
+  "0x00000001409A21F0": [
    {
     "symbol": "?NewFrame@pmUploadAllocator@@QEAAXXZ",
     "name": "public: void __cdecl pmUploadAllocator::NewFrame(void)"
    }
   ],
-  "0x0000000140A15620": [
+  "0x00000001409A2A10": [
    {
     "symbol": "?LogFmt@pmApiObject@@QEAA?AUpmResult@@W4pmLogLevel@@PEBDU2@1ZZ",
     "name": "public: struct pmResult __cdecl pmApiObject::LogFmt(enum pmLogLevel, char const *, struct pmResult, char const *, ...)"
    }
   ],
-  "0x0000000140A17470": [
+  "0x00000001409A4860": [
    {
     "symbol": "?DeleteUnusedBlock@LibAlloc@@IEAAXPEAUMajorMemBlock@1@@Z",
     "name": "protected: void __cdecl LibAlloc::DeleteUnusedBlock(struct LibAlloc::MajorMemBlock *)"
    }
   ],
-  "0x0000000140A185A0": [
+  "0x00000001409A5990": [
    {
     "symbol": "?CleanupSwapChain@Instance@pm_dxgi@@QEAAXPEAUSwapChain@2@@Z",
     "name": "public: void __cdecl pm_dxgi::Instance::CleanupSwapChain(struct pm_dxgi::SwapChain *)"
    }
   ],
-  "0x0000000140A193D0": [
+  "0x00000001409A67C0": [
    {
     "symbol": "?SetHdrMetadata@Instance@pm_dxgi@@QEAAXPEAUSwapChain@2@AEBUpmHdrMetadata@@@Z",
     "name": "public: void __cdecl pm_dxgi::Instance::SetHdrMetadata(struct pm_dxgi::SwapChain *, struct pmHdrMetadata const &)"
    }
   ],
-  "0x0000000140A1EBD0": [
+  "0x00000001409ABFC0": [
    {
     "symbol": "?Close@ResidencySet@pmD3DX12Residency@@QEAAJXZ",
     "name": "public: long __cdecl pmD3DX12Residency::ResidencySet::Close(void)"
    }
   ],
-  "0x0000000140A1F350": [
+  "0x00000001409AC740": [
    {
     "symbol": "?EndTrackingObject@ResidencyManagerInternal@Internal@pmD3DX12Residency@@QEAAXPEAVManagedObject@3@@Z",
     "name": "public: void __cdecl pmD3DX12Residency::Internal::ResidencyManagerInternal::EndTrackingObject(class pmD3DX12Residency::ManagedObject *)"
    }
   ],
-  "0x0000000140A2C340": [
+  "0x00000001409B9730": [
    {
     "symbol": "?Dispatch@BundleCmdList@pm_dx12@@UEAAIIII@Z",
     "name": "public: virtual unsigned int __cdecl pm_dx12::BundleCmdList::Dispatch(unsigned int, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140A2C400": [
+  "0x00000001409B97F0": [
    {
     "symbol": "?Draw@BundleCmdList@pm_dx12@@UEAAIAEBUpmDrawArgs@@@Z",
     "name": "public: virtual unsigned int __cdecl pm_dx12::BundleCmdList::Draw(struct pmDrawArgs const &)"
    }
   ],
-  "0x0000000140A2C450": [
+  "0x00000001409B9840": [
    {
     "symbol": "?DrawIndexed@BundleCmdList@pm_dx12@@UEAAIAEBUpmDrawIndexedArgs@@@Z",
     "name": "public: virtual unsigned int __cdecl pm_dx12::BundleCmdList::DrawIndexed(struct pmDrawIndexedArgs const &)"
    }
   ],
-  "0x0000000140A2C5E0": [
+  "0x00000001409B99D0": [
    {
     "symbol": "?DrawMesh@BundleCmdList@pm_dx12@@UEAAIIII@Z",
     "name": "public: virtual unsigned int __cdecl pm_dx12::BundleCmdList::DrawMesh(unsigned int, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140A2F590": [
+  "0x00000001409BC980": [
    {
     "symbol": "?SetRenderConstantBufferViews@?$CmdListImpl@UComputeCmdListTraits@pm_dx12@@@pm_dx12@@UEAAXIIIIPEBUpmConstantBufferViewDesc@@@Z",
     "name": "public: virtual void __cdecl pm_dx12::CmdListImpl<struct pm_dx12::ComputeCmdListTraits>::SetRenderConstantBufferViews(unsigned int, unsigned int, unsigned int, unsigned int, struct pmConstantBufferViewDesc const *)"
    }
   ],
-  "0x0000000140A32D30": [
+  "0x00000001409C0120": [
    {
     "symbol": "?SetViewport@?$CmdListImpl@UCmdListTraits@pm_dx12@@@pm_dx12@@UEAAXAEBUpmViewport@@@Z",
     "name": "public: virtual void __cdecl pm_dx12::CmdListImpl<struct pm_dx12::CmdListTraits>::SetViewport(struct pmViewport const &)"
    }
   ],
-  "0x0000000140A32D90": [
+  "0x00000001409C0180": [
    {
     "symbol": "?SetScissor@?$CmdListImpl@UCmdListTraits@pm_dx12@@@pm_dx12@@UEAAXAEBUpmRect@@@Z",
     "name": "public: virtual void __cdecl pm_dx12::CmdListImpl<struct pm_dx12::CmdListTraits>::SetScissor(struct pmRect const &)"
    }
   ],
-  "0x0000000140A34960": [
+  "0x00000001409C1D00": [
    {
     "symbol": "?SetVertexBuffers@?$CmdListImpl@UBundleCmdListTraits@pm_dx12@@@pm_dx12@@UEAAXIIPEBQEBUpmVertexBufferFormat@@PEBQEBUpmBuffer@@PEBI2@Z",
     "name": "public: virtual void __cdecl pm_dx12::CmdListImpl<struct pm_dx12::BundleCmdListTraits>::SetVertexBuffers(unsigned int, unsigned int, struct pmVertexBufferFormat const *const *, struct pmBuffer const *const *, unsigned int const *, unsigned int const *)"
    }
   ],
-  "0x0000000140A34A50": [
+  "0x00000001409C1DF0": [
    {
     "symbol": "?SetStreamOutBuffers@?$CmdListImpl@UBundleCmdListTraits@pm_dx12@@@pm_dx12@@UEAAXIPEBQEBUpmBuffer@@PEBI1@Z",
     "name": "public: virtual void __cdecl pm_dx12::CmdListImpl<struct pm_dx12::BundleCmdListTraits>::SetStreamOutBuffers(unsigned int, struct pmBuffer const *const *, unsigned int const *, unsigned int const *)"
    }
   ],
-  "0x0000000140A3E900": [
+  "0x00000001409CBC10": [
    {
     "symbol": "?CreateQueryPool@Device@pm_dx11@@UEAA?AUpmResult@@AEBUpmQueryPoolDesc@@PEAPEAUpmQueryPool@@@Z",
     "name": "public: virtual struct pmResult __cdecl pm_dx11::Device::CreateQueryPool(struct pmQueryPoolDesc const &, struct pmQueryPool **)"
    }
   ],
-  "0x0000000140A3F960": [
+  "0x00000001409CCC70": [
    {
     "symbol": "?CreateRenderPipelineAsync@Device@pm_dx11@@UEAA?AUpmResult@@AEBUpmRenderPipelineDesc@@P6AXPEAUpmRenderPipeline@@U3@PEAX@Z3@Z",
     "name": "public: virtual struct pmResult __cdecl pm_dx11::Device::CreateRenderPipelineAsync(struct pmRenderPipelineDesc const &, void (__cdecl *)(struct pmRenderPipeline *, struct pmResult, void *), void *)"
    }
   ],
-  "0x0000000140A493F0": [
+  "0x00000001409D6700": [
    {
     "symbol": "?FlushToContext@?$ResourceViewCache@UPixelUnorderedAccessViewCache@pm_dx11@@UID3D11UnorderedAccessView@@$0EA@@pm_dx11@@QEAAXPEAUID3D11DeviceContext@@@Z",
     "name": "public: void __cdecl pm_dx11::ResourceViewCache<struct pm_dx11::PixelUnorderedAccessViewCache, struct ID3D11UnorderedAccessView, 64>::FlushToContext(struct ID3D11DeviceContext *)"
    }
   ],
-  "0x0000000140A4AF50": [
+  "0x00000001409D8260": [
    {
     "symbol": "?FlushToContext@?$ResourceViewCache@UComputeUnorderedAccessViewCache@pm_dx11@@UID3D11UnorderedAccessView@@$0EA@@pm_dx11@@QEAAXPEAUID3D11DeviceContext@@@Z",
     "name": "public: void __cdecl pm_dx11::ResourceViewCache<struct pm_dx11::ComputeUnorderedAccessViewCache, struct ID3D11UnorderedAccessView, 64>::FlushToContext(struct ID3D11DeviceContext *)"
    }
   ],
-  "0x0000000140A4B130": [
+  "0x00000001409D8440": [
    {
     "symbol": "?UnbindSlots@?$ResourceViewCache@UComputeUnorderedAccessViewCache@pm_dx11@@UID3D11UnorderedAccessView@@$0EA@@pm_dx11@@QEAAXPEAUID3D11DeviceContext@@_K@Z",
     "name": "public: void __cdecl pm_dx11::ResourceViewCache<struct pm_dx11::ComputeUnorderedAccessViewCache, struct ID3D11UnorderedAccessView, 64>::UnbindSlots(struct ID3D11DeviceContext *, unsigned __int64)"
    }
   ],
-  "0x0000000140A60900": [
+  "0x00000001409EDBC0": [
    {
     "symbol": "?ReleaseDeviceAndContext@Extension@pm_dx11@@UEAAXPEAUID3D11Device@@PEAUID3D11DeviceContext@@@Z",
     "name": "public: virtual void __cdecl pm_dx11::Extension::ReleaseDeviceAndContext(struct ID3D11Device *, struct ID3D11DeviceContext *)"
    }
   ],
-  "0x0000000140A60CA0": [
+  "0x00000001409EDF60": [
    {
     "symbol": "sscanf_s",
     "name": "sscanf_s"
    }
   ],
-  "0x0000000140A7C380": [
+  "0x0000000140A02670": [
    {
     "symbol": "?SkipMessage@WireFormatLite@internal@protobuf@google@@SA_NPEAVCodedInputStream@io@34@@Z",
     "name": "public: static bool __cdecl google::protobuf::internal::WireFormatLite::SkipMessage(class google::protobuf::io::CodedInputStream *)"
    }
   ],
-  "0x0000000140B18D70": [
+  "0x0000000140A9EFE0": [
    {
     "symbol": "??0exception@std@@QEAA@AEBV01@@Z",
     "name": "public: __cdecl std::exception::exception(class std::exception const &)"
    }
   ],
-  "0x0000000140B1BEA0": [
+  "0x0000000140AA1FD0": [
    {
     "symbol": "?Release@IORefcount@@QEAAXXZ",
     "name": "public: void __cdecl IORefcount::Release(void)"
    }
   ],
-  "0x0000000140B22C00": [
+  "0x0000000140AA8D30": [
    {
     "symbol": "?Authenticate@ArchiveMpq@archive@classic@@UEBA?AW4Authentication@Archive@23@XZ",
     "name": "public: virtual enum classic::archive::Archive::Authentication __cdecl classic::archive::ArchiveMpq::Authenticate(void) const"
    }
   ],
-  "0x0000000140B252D0": [
+  "0x0000000140AAB2D0": [
    {
     "symbol": "SSignatureVerifyStream_ProvideData",
     "name": "SSignatureVerifyStream_ProvideData"
    }
   ],
-  "0x0000000140B27DC0": [
+  "0x0000000140AADDC0": [
    {
     "symbol": "MD5Update",
     "name": "MD5Update"
    }
   ],
-  "0x0000000140B27E90": [
+  "0x0000000140AADE90": [
    {
     "symbol": "MD5Final",
     "name": "MD5Final"
    }
   ],
-  "0x0000000140B28910": [
+  "0x0000000140AAE910": [
    {
     "symbol": "?Open@IOWin32FileUnit@@SAPEAXPEBUIOFileParam@@@Z",
     "name": "public: static void * __cdecl IOWin32FileUnit::Open(struct IOFileParam const *)"
    }
   ],
-  "0x0000000140B28AD0": [
+  "0x0000000140AAEAD0": [
    {
     "symbol": "?SetCursor@IOWin32FileUnit@@AEAA_N_J@Z",
     "name": "private: bool __cdecl IOWin32FileUnit::SetCursor(__int64)"
    }
   ],
-  "0x0000000140B28D50": [
+  "0x0000000140AAED50": [
    {
     "symbol": "??0IOWin32UnbufferedFileUnit@@QEAA@PEAXPEBUIOFileParam@@@Z",
     "name": "public: __cdecl IOWin32UnbufferedFileUnit::IOWin32UnbufferedFileUnit(void *, struct IOFileParam const *)"
    }
   ],
-  "0x0000000140B290E0": [
+  "0x0000000140AAF0E0": [
    {
     "symbol": "?Write@IOWin32UnbufferedFileUnit@@UEAA_NPEBX_J_K@Z",
     "name": "public: virtual bool __cdecl IOWin32UnbufferedFileUnit::Write(void const *, __int64, unsigned __int64)"
    }
   ],
-  "0x0000000140B29210": [
+  "0x0000000140AAF210": [
    {
     "symbol": "?Acquire@IORefcount@@QEAAXXZ",
     "name": "public: void __cdecl IORefcount::Acquire(void)"
    }
   ],
-  "0x0000000140B29260": [
+  "0x0000000140AAF260": [
    {
     "symbol": "?Seek@IOCursorUnit@@QEAA_J_JW4SeekMethod@1@@Z",
     "name": "public: __int64 __cdecl IOCursorUnit::Seek(__int64, enum IOCursorUnit::SeekMethod)"
    }
   ],
-  "0x0000000140B2BF60": [
+  "0x0000000140AB1EC0": [
    {
     "symbol": "?Pump@Sha1@@CAXQEAIQEBE@Z",
     "name": "private: static void __cdecl Sha1::Pump(unsigned int *const, unsigned char const *const)"
    }
   ],
-  "0x0000000140B2C6D0": [
+  "0x0000000140AB2630": [
    {
     "symbol": "?Append@Sha1@@QEAAXPEBX_K@Z",
     "name": "public: void __cdecl Sha1::Append(void const *, unsigned __int64)"
    }
   ],
-  "0x0000000140B2C7C0": [
+  "0x0000000140AB2720": [
    {
     "symbol": "?Finalize@Sha1@@QEAAXQEAE@Z",
     "name": "public: void __cdecl Sha1::Finalize(unsigned char *const)"
    }
   ],
-  "0x0000000140B34440": [
+  "0x0000000140ABA480": [
    {
     "symbol": "??$_FindPrev@PEAX@?$_bcHashTable@U?$_bcHashMapTraits@PEAXKU?$bcHash@PEAX@@U?$bcHashKeyDefaultEqual@PEAX@@@@@@IEBA?AU_FindResult@0@AEBQEAX@Z",
     "name": "protected: struct _bcHashTable<struct _bcHashMapTraits<void *, unsigned long, struct bcHash<void *>, struct bcHashKeyDefaultEqual<void *>>>::_FindResult __cdecl _bcHashTable<struct _bcHashMapTraits<void *, unsigned long, struct bcHash<void *>, struct bcHashKeyDefaultEqual<void *>>>::_FindPrev<void *>(void *const &) const"
    }
   ],
-  "0x0000000140B74800": [
+  "0x0000000140AFA890": [
    {
     "symbol": "??$_bcMedian9@PEAUSpanEdge@ResidencySpanClipper@tact@@U?$less@X@blz@@@@YAPEAUSpanEdge@ResidencySpanClipper@tact@@PEAU012@0U?$less@X@blz@@@Z",
     "name": "struct tact::ResidencySpanClipper::SpanEdge * __cdecl _bcMedian9<struct tact::ResidencySpanClipper::SpanEdge *, struct blz::less<void>>(struct tact::ResidencySpanClipper::SpanEdge *, struct tact::ResidencySpanClipper::SpanEdge *, struct blz::less<void>)"
    }
   ],
-  "0x0000000140BB53F0": [
+  "0x0000000140B3B480": [
    {
     "symbol": "?OsPathGetRootChars@@YA_KPEBD@Z",
     "name": "unsigned __int64 __cdecl OsPathGetRootChars(char const *)"
    }
   ],
-  "0x0000000140BB54D0": [
+  "0x0000000140B3B560": [
    {
     "symbol": "?OsGetDocumentsDirectory@@YA_NPEADI@Z",
     "name": "bool __cdecl OsGetDocumentsDirectory(char *, unsigned int)"
    }
   ],
-  "0x0000000140BB5690": [
+  "0x0000000140B3B720": [
    {
     "symbol": "?DesktopDisplayMode@OsDisplay@@QEBA?AUOsDisplayMode@@XZ",
     "name": "public: struct OsDisplayMode __cdecl OsDisplay::DesktopDisplayMode(void) const"
    }
   ],
-  "0x0000000140BB6430": [
+  "0x0000000140B3C3D0": [
    {
     "symbol": "?FromDesktopCoordinates@OsWindow@@QEBA?AU?$OsSize@H@@U?$OsSize@M@@@Z",
     "name": "public: struct OsSize<int> __cdecl OsWindow::FromDesktopCoordinates(struct OsSize<float>) const"
    }
   ],
-  "0x0000000140BB6A30": [
+  "0x0000000140B3C9D0": [
    {
     "symbol": "?OsInputGetKeyModifers@@YAIXZ",
     "name": "unsigned int __cdecl OsInputGetKeyModifers(void)"
    }
   ],
-  "0x0000000140BB8EE0": [
+  "0x0000000140B3ED50": [
    {
     "symbol": "?OsGetPhysicalMemory@@YA_KXZ",
     "name": "unsigned __int64 __cdecl OsGetPhysicalMemory(void)"
    }
   ],
-  "0x0000000140BC0F90": [
+  "0x0000000140B46C50": [
    {
     "symbol": "?equivalent@error_category@std@@UEBA_NHAEBVerror_condition@2@@Z",
     "name": "public: virtual bool __cdecl std::error_category::equivalent(int, class std::error_condition const &) const"
    }
   ],
-  "0x0000000140BC1140": [
+  "0x0000000140B46E00": [
    {
     "symbol": "??0system_error@std@@QEAA@AEBV01@@Z",
     "name": "public: __cdecl std::system_error::system_error(class std::system_error const &)"
    }
   ],
-  "0x0000000140BC11A0": [
+  "0x0000000140B46E60": [
    {
     "symbol": "??0_System_error@std@@QEAA@AEBV01@@Z",
     "name": "public: __cdecl std::_System_error::_System_error(class std::_System_error const &)"
    }
   ],
-  "0x0000000140BC1810": [
+  "0x0000000140B474D0": [
    {
     "symbol": "?vsprintf@blz@@YAHPEAD_KPEBD0@Z",
     "name": "int __cdecl blz::vsprintf(char *, unsigned __int64, char const *, char *)"
    }
   ],
-  "0x0000000140BC6280": [
+  "0x0000000140B4BEE0": [
    {
     "symbol": "?bcFileExists@@YA_NPEBD@Z",
     "name": "bool __cdecl bcFileExists(char const *)"
    }
   ],
-  "0x0000000140BC6340": [
+  "0x0000000140B4BFA0": [
    {
     "symbol": "?bcRemoveFile@@YA?AUbcResult@@PEBD@Z",
     "name": "struct bcResult __cdecl bcRemoveFile(char const *)"
    }
   ],
-  "0x0000000140BC6420": [
+  "0x0000000140B4C080": [
    {
     "symbol": "?bcRenameDirectory@@YA?AUbcResult@@PEBD0@Z",
     "name": "struct bcResult __cdecl bcRenameDirectory(char const *, char const *)"
    }
   ],
-  "0x0000000140BC68B0": [
+  "0x0000000140B4C510": [
    {
     "symbol": "?bcSetFileSize@@YA?AUbcResult@@AEAUbcFile@@_K@Z",
     "name": "struct bcResult __cdecl bcSetFileSize(struct bcFile &, unsigned __int64)"
    }
   ],
-  "0x0000000140BC6AA0": [
+  "0x0000000140B4C700": [
    {
     "symbol": "?vsnprintf@blz@@YAHPEAD_KPEBD0@Z",
     "name": "int __cdecl blz::vsnprintf(char *, unsigned __int64, char const *, char *)"
    }
   ],
-  "0x0000000140BC7740": [
+  "0x0000000140B4D3A0": [
    {
     "symbol": "?bcDirectoryExists@@YA_NPEBD@Z",
     "name": "bool __cdecl bcDirectoryExists(char const *)"
    }
   ],
-  "0x0000000140BC8180": [
+  "0x0000000140B4DDE0": [
    {
     "symbol": "?_RawFree@_bcObjectPoolBase@@IEAAXPEBD@Z",
     "name": "protected: void __cdecl _bcObjectPoolBase::_RawFree(char const *)"
    }
   ],
-  "0x0000000140BC8210": [
+  "0x0000000140B4DE70": [
    {
     "symbol": "?_FreeInBlock@_bcObjectPoolBase@@AEAAPEAU_bcObjectPoolBlock@@PEBD@Z",
     "name": "private: struct _bcObjectPoolBlock * __cdecl _bcObjectPoolBase::_FreeInBlock(char const *)"
    }
   ],
-  "0x0000000140BCAF80": [
+  "0x0000000140B50BE0": [
    {
     "symbol": "?to_chars_jeaiii@@YA_KPEAD_K1@Z",
     "name": "unsigned __int64 __cdecl to_chars_jeaiii(char *, unsigned __int64, unsigned __int64)"
    }
   ],
-  "0x0000000140BCBD60": [
+  "0x0000000140B519C0": [
    {
     "symbol": "?bcQuatA_FromMtx@@YA?AT__m128@@AEBUbcMtx44@@@Z",
     "name": "union __m128 __cdecl bcQuatA_FromMtx(struct bcMtx44 const &)"
    }
   ],
-  "0x0000000140BCBEF0": [
+  "0x0000000140B51B50": [
    {
     "symbol": "?bcMtx44_Transform@@YA?AUbcMtx44@@T__m128@@00@Z",
     "name": "struct bcMtx44 __cdecl bcMtx44_Transform(union __m128, union __m128, union __m128)"
    }
   ],
-  "0x0000000140BCC120": [
+  "0x0000000140B51D80": [
    {
     "symbol": "?bcMtx44_LH_Ortho@@YA?AUbcMtx44@@MMMMMM@Z",
     "name": "struct bcMtx44 __cdecl bcMtx44_LH_Ortho(float, float, float, float, float, float)"
    }
   ],
-  "0x0000000140BCC290": [
+  "0x0000000140B51EF0": [
    {
     "symbol": "?bcMtx44_RH_Ortho@@YA?AUbcMtx44@@MMMMMM@Z",
     "name": "struct bcMtx44 __cdecl bcMtx44_RH_Ortho(float, float, float, float, float, float)"
    }
   ],
-  "0x0000000140BCC400": [
+  "0x0000000140B52060": [
    {
     "symbol": "?bcAdjoint@@YA?AUbcMtx44@@AEBU1@@Z",
     "name": "struct bcMtx44 __cdecl bcAdjoint(struct bcMtx44 const &)"
    }
   ],
-  "0x0000000140BCD020": [
+  "0x0000000140B52C80": [
    {
     "symbol": "?bcEncodeBase64@@YA_NPEADPEA_KPEBX_K@Z",
     "name": "bool __cdecl bcEncodeBase64(char *, unsigned __int64 *, void const *, unsigned __int64)"
    }
   ],
-  "0x0000000140BCD190": [
+  "0x0000000140B52DF0": [
    {
     "symbol": "?bcDecodeBase64@@YA_NPEAXPEA_KPEBD_K@Z",
     "name": "bool __cdecl bcDecodeBase64(void *, unsigned __int64 *, char const *, unsigned __int64)"
    }
   ],
-  "0x0000000140BCE050": [
+  "0x0000000140B53460": [
    {
     "symbol": "?bcOutputDebugString@@YAXPEBD@Z",
     "name": "void __cdecl bcOutputDebugString(char const *)"
    }
   ],
-  "0x0000000140BCE1B0": [
+  "0x0000000140B535C0": [
    {
     "symbol": "??$bcScanInt@GD@@YAGPEBDPEAPEBDHPEA_N@Z",
     "name": "unsigned short __cdecl bcScanInt<unsigned short, char>(char const *, char const **, int, bool *)"
    }
   ],
-  "0x0000000140BCE330": [
+  "0x0000000140B53740": [
    {
     "symbol": "??$bcScanInt@_JD@@YA_JPEBDPEAPEBDHPEA_N@Z",
     "name": "__int64 __cdecl bcScanInt<__int64, char>(char const *, char const **, int, bool *)"
    }
   ],
-  "0x0000000140BCF100": [
+  "0x0000000140B54510": [
    {
     "symbol": "?Assign@bcString@@QEAAXPEBDI@Z",
     "name": "public: void __cdecl bcString::Assign(char const *, unsigned int)"
    }
   ],
-  "0x0000000140BCF2F0": [
+  "0x0000000140B54700": [
    {
     "symbol": "?_GrowToSize@bcString@@AEAAXI@Z",
     "name": "private: void __cdecl bcString::_GrowToSize(unsigned int)"
    }
   ],
-  "0x0000000140BD2480": [
+  "0x0000000140B577D0": [
    {
     "symbol": "?SStrHashHT@@YAKPEBD@Z",
     "name": "unsigned long __cdecl SStrHashHT(char const *)"
    }
   ],
-  "0x0000000140BD3D20": [
+  "0x0000000140B59130": [
    {
     "symbol": "?AppendFormat@?$SStrQPrintf@$0EAA@@@QEAAHPEBDZZ",
     "name": "public: int __cdecl SStrQPrintf<1024>::AppendFormat(char const *, ...)"
    }
   ],
-  "0x0000000140BD3D70": [
+  "0x0000000140B59180": [
    {
     "symbol": "??0?$SStrQPrintf@$0EAA@@@QEAA@PEBDZZ",
     "name": "public: __cdecl SStrQPrintf<1024>::SStrQPrintf<1024>(char const *, ...)"
    }
   ],
-  "0x0000000140BD7500": [
+  "0x0000000140B5C910": [
    {
     "symbol": "??$sprintf_s@$09@@YAHAEAY09DPEBDZZ",
     "name": "int __cdecl sprintf_s<10>(char (&)[10], char const *, ...)"
    }
   ],
-  "0x0000000140BD9B20": [
+  "0x0000000140B5EF30": [
    {
     "symbol": "inflateEnd",
     "name": "inflateEnd"
    }
   ],
-  "0x0000000140BD9E50": [
+  "0x0000000140B5F260": [
    {
     "symbol": "deflateReset",
     "name": "deflateReset"
    }
   ],
-  "0x0000000140BDAA50": [
+  "0x0000000140B5FE60": [
    {
     "symbol": "deflateEnd",
     "name": "deflateEnd"
    }
   ],
-  "0x0000000140BDC5B0": [
+  "0x0000000140B619C0": [
    {
     "symbol": "inflate_table",
     "name": "inflate_table"
    }
   ],
-  "0x0000000140BDE2E0": [
+  "0x0000000140B636F0": [
    {
     "symbol": "_tr_flush_block",
     "name": "_tr_flush_block"
    }
   ],
-  "0x0000000140BEA160": [
+  "0x0000000140B6F570": [
    {
     "symbol": "?close@Report@crashy@@QEAA_NXZ",
     "name": "public: bool __cdecl crashy::Report::close(void)"
    }
   ],
-  "0x0000000140BEA420": [
+  "0x0000000140B6F830": [
    {
     "symbol": "?printf@Report@crashy@@QEAAHPEBDZZ",
     "name": "public: int __cdecl crashy::Report::printf(char const *, ...)"
    }
   ],
-  "0x0000000140BEA490": [
+  "0x0000000140B6F8A0": [
    {
     "symbol": "?GetThreadStackInfo@crashy@@YA_NKAEA_K00@Z",
     "name": "bool __cdecl crashy::GetThreadStackInfo(unsigned long, unsigned __int64 &, unsigned __int64 &, unsigned __int64 &)"
    }
   ],
-  "0x0000000140D81AC0": [
+  "0x0000000140CFD7F0": [
    {
     "symbol": "?findFreeBlocks@MemPool@FMOD@@AEAAHHHH@Z",
     "name": "private: int __cdecl FMOD::MemPool::findFreeBlocks(int, int, int)"
    }
   ],
-  "0x0000000140D98230": [
+  "0x0000000140D13F60": [
    {
     "symbol": "?start@ChannelI@FMOD@@QEAA?AW4FMOD_RESULT@@XZ",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::ChannelI::start(void)"
    }
   ],
-  "0x0000000140D982C0": [
+  "0x0000000140D13FF0": [
    {
     "symbol": "?updateSyncPoints@ChannelI@FMOD@@QEAA?AW4FMOD_RESULT@@_N@Z",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::ChannelI::updateSyncPoints(bool)"
    }
   ],
-  "0x0000000140D99460": [
+  "0x0000000140D15190": [
    {
     "symbol": "?setFrequency@ChannelI@FMOD@@QEAA?AW4FMOD_RESULT@@M@Z",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::ChannelI::setFrequency(float)"
    }
   ],
-  "0x0000000140D99F20": [
+  "0x0000000140D15C50": [
    {
     "symbol": "?set3DAttributes@ChannelI@FMOD@@QEAA?AW4FMOD_RESULT@@PEBUFMOD_VECTOR@@0@Z",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::ChannelI::set3DAttributes(struct FMOD_VECTOR const *, struct FMOD_VECTOR const *)"
    }
   ],
-  "0x0000000140D9BC50": [
+  "0x0000000140D17980": [
    {
     "symbol": "?getMemoryUsedImpl@ChannelI@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelI::getMemoryUsedImpl(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140D9BCD0": [
+  "0x0000000140D17A00": [
    {
     "symbol": "?getMemoryUsed@DSPI@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::DSPI::getMemoryUsed(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DAFA00": [
+  "0x0000000140D2B730": [
    {
     "symbol": "?getMemoryUsedImpl@Codec@FMOD@@QEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::Codec::getMemoryUsedImpl(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DB1870": [
+  "0x0000000140D2D5A0": [
    {
     "symbol": "?setLoopPoints@Sample@FMOD@@UEAA?AW4FMOD_RESULT@@IIII@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::Sample::setLoopPoints(unsigned int, unsigned int, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140DB1910": [
+  "0x0000000140D2D640": [
    {
     "symbol": "?getMemoryUsedImpl@Sample@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::Sample::getMemoryUsedImpl(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DB1A30": [
+  "0x0000000140D2D760": [
    {
     "symbol": "?moveChannelGroup@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVChannelGroupI@2@0_N@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::moveChannelGroup(class FMOD::ChannelGroupI *, class FMOD::ChannelGroupI *, bool)"
    }
   ],
-  "0x0000000140DB1D60": [
+  "0x0000000140D2DA90": [
    {
     "symbol": "?start@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@XZ",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::start(void)"
    }
   ],
-  "0x0000000140DB2200": [
+  "0x0000000140D2DF30": [
    {
     "symbol": "?setMode@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@I@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::setMode(unsigned int)"
    }
   ],
-  "0x0000000140DB2850": [
+  "0x0000000140D2E580": [
    {
     "symbol": "?setSpeakerLevels@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@HPEAMH@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::setSpeakerLevels(int, float *, int)"
    }
   ],
-  "0x0000000140DB3830": [
+  "0x0000000140D2F560": [
    {
     "symbol": "?addDSP@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVDSPI@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::addDSP(class FMOD::DSPI *)"
    }
   ],
-  "0x0000000140DB3890": [
+  "0x0000000140D2F5C0": [
    {
     "symbol": "?removeDSP@ChannelStream@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVDSPI@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelStream::removeDSP(class FMOD::DSPI *)"
    }
   ],
-  "0x0000000140DB4040": [
+  "0x0000000140D2FD70": [
    {
     "symbol": "?reallyRead@MemoryFile@FMOD@@UEAA?AW4FMOD_RESULT@@PEAXIPEAI@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::MemoryFile::reallyRead(void *, unsigned int, unsigned int *)"
    }
   ],
-  "0x0000000140DD3CB0": [
+  "0x0000000140D4F9E0": [
    {
     "symbol": "?flush@Stream@FMOD@@QEAA?AW4FMOD_RESULT@@XZ",
     "name": "public: enum FMOD_RESULT __cdecl FMOD::Stream::flush(void)"
    }
   ],
-  "0x0000000140DD42E0": [
+  "0x0000000140D50010": [
    {
     "symbol": "?getMemoryUsedImpl@Stream@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::Stream::getMemoryUsedImpl(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DD4380": [
+  "0x0000000140D500B0": [
    {
     "symbol": "?release@DSPFilter@FMOD@@MEAA?AW4FMOD_RESULT@@_N@Z",
     "name": "protected: virtual enum FMOD_RESULT __cdecl FMOD::DSPFilter::release(bool)"
    }
   ],
-  "0x0000000140DD6280": [
+  "0x0000000140D51FB0": [
    {
     "symbol": "?SetRoom@DSPSfxReverb@FMOD@@IEAA_NPEAU_I3DL2_LISTENERPROPERTIES@@@Z",
     "name": "protected: bool __cdecl FMOD::DSPSfxReverb::SetRoom(struct _I3DL2_LISTENERPROPERTIES *)"
    }
   ],
-  "0x0000000140DD6830": [
+  "0x0000000140D52560": [
    {
     "symbol": "?SetReflectionsLevel@DSPSfxReverb@FMOD@@IEAA_NPEAU_I3DL2_LISTENERPROPERTIES@@@Z",
     "name": "protected: bool __cdecl FMOD::DSPSfxReverb::SetReflectionsLevel(struct _I3DL2_LISTENERPROPERTIES *)"
    }
   ],
-  "0x0000000140DD6970": [
+  "0x0000000140D526A0": [
    {
     "symbol": "?SetReverbLevel@DSPSfxReverb@FMOD@@IEAA_NPEAU_I3DL2_LISTENERPROPERTIES@@@Z",
     "name": "protected: bool __cdecl FMOD::DSPSfxReverb::SetReverbLevel(struct _I3DL2_LISTENERPROPERTIES *)"
    }
   ],
-  "0x0000000140DD6AB0": [
+  "0x0000000140D527E0": [
    {
     "symbol": "?SetReverbDelay@DSPSfxReverb@FMOD@@IEAA_NPEAU_I3DL2_LISTENERPROPERTIES@@@Z",
     "name": "protected: bool __cdecl FMOD::DSPSfxReverb::SetReverbDelay(struct _I3DL2_LISTENERPROPERTIES *)"
    }
   ],
-  "0x0000000140DD6CE0": [
+  "0x0000000140D52A10": [
    {
     "symbol": "?SetHFReference@DSPSfxReverb@FMOD@@IEAA_NPEAU_I3DL2_LISTENERPROPERTIES@@@Z",
     "name": "protected: bool __cdecl FMOD::DSPSfxReverb::SetHFReference(struct _I3DL2_LISTENERPROPERTIES *)"
    }
   ],
-  "0x0000000140DE4200": [
+  "0x0000000140D5FF30": [
    {
     "symbol": "?getMemoryUsed@ChannelSoftware@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelSoftware::getMemoryUsed(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DE7F30": [
+  "0x0000000140D63C60": [
    {
     "symbol": "?setMode@ChannelSoftware@FMOD@@UEAA?AW4FMOD_RESULT@@I@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelSoftware::setMode(unsigned int)"
    }
   ],
-  "0x0000000140DE8690": [
+  "0x0000000140D643C0": [
    {
     "symbol": "?moveChannelGroup@ChannelSoftware@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVChannelGroupI@2@0_N@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::ChannelSoftware::moveChannelGroup(class FMOD::ChannelGroupI *, class FMOD::ChannelGroupI *, bool)"
    }
   ],
-  "0x0000000140DE8740": [
+  "0x0000000140D64470": [
    {
     "symbol": "?getMemoryUsed@SampleSoftware@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::SampleSoftware::getMemoryUsed(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140DE9860": [
+  "0x0000000140D65590": [
    {
     "symbol": "?alloc@DSPSoundCard@FMOD@@EEAA?AW4FMOD_RESULT@@PEAUFMOD_DSP_DESCRIPTION_EX@2@@Z",
     "name": "private: virtual enum FMOD_RESULT __cdecl FMOD::DSPSoundCard::alloc(struct FMOD::FMOD_DSP_DESCRIPTION_EX *)"
    }
   ],
-  "0x0000000140DE9E80": [
+  "0x0000000140D65BB0": [
    {
     "symbol": "?getMemoryUsedImpl@DSPCodecRaw@FMOD@@UEAA?AW4FMOD_RESULT@@PEAVMemoryTracker@2@@Z",
     "name": "public: virtual enum FMOD_RESULT __cdecl FMOD::DSPCodecRaw::getMemoryUsedImpl(class FMOD::MemoryTracker *)"
    }
   ],
-  "0x0000000140E07850": [
+  "0x0000000140D83580": [
    {
     "symbol": "FLAC__bitreader_read_raw_uint32",
     "name": "FLAC__bitreader_read_raw_uint32"
    }
   ],
-  "0x0000000140E07B20": [
+  "0x0000000140D83850": [
    {
     "symbol": "FLAC__bitreader_skip_byte_block_aligned_no_crc",
     "name": "FLAC__bitreader_skip_byte_block_aligned_no_crc"
    }
   ],
-  "0x0000000140E500D0": [
+  "0x0000000140DCBE00": [
    {
     "symbol": "vp9_loop_filter_worker",
     "name": "vp9_loop_filter_worker"
    }
   ],
-  "0x0000000140E6E7F0": [
+  "0x0000000140DEA520": [
    {
     "symbol": "vpx_h_predictor_16x16_c",
     "name": "vpx_h_predictor_16x16_c"
    }
   ],
-  "0x0000000140E861D0": [
+  "0x0000000140E01F00": [
    {
     "symbol": "vpx_idct16x16_10_add_c",
     "name": "vpx_idct16x16_10_add_c"
    }
   ],
-  "0x0000000140E86870": [
+  "0x0000000140E025A0": [
    {
     "symbol": "idct32_c",
     "name": "idct32_c"
    }
   ],
-  "0x0000000140ED2F00": [
+  "0x0000000140E4EC30": [
    {
     "symbol": "??$RunStream_1@M@?$TUnroller@USFnFpExp@FullPrecision@SIMD_SSE@PopcornFX@@$00@PopcornFX@@SAXPEAMPEBMI@Z",
     "name": "public: static void __cdecl PopcornFX::TUnroller<struct PopcornFX::SIMD_SSE::FullPrecision::SFnFpExp, 1>::RunStream_1<float>(float *, float const *, unsigned int)"
    }
   ],
-  "0x0000000140ED3410": [
+  "0x0000000140E4F140": [
    {
     "symbol": "??$RunStream_1@M@?$TUnroller@USFnFpExp@LowPrecision@SIMD_SSE@PopcornFX@@$00@PopcornFX@@SAXPEAMPEBMI@Z",
     "name": "public: static void __cdecl PopcornFX::TUnroller<struct PopcornFX::SIMD_SSE::LowPrecision::SFnFpExp, 1>::RunStream_1<float>(float *, float const *, unsigned int)"
    }
   ],
-  "0x0000000140ED3860": [
+  "0x0000000140E4F590": [
    {
     "symbol": "??$RunStream_1@M@?$TUnroller@USFnFpExp2@FullPrecision@SIMD_SSE@PopcornFX@@$00@PopcornFX@@SAXPEAMPEBMI@Z",
     "name": "public: static void __cdecl PopcornFX::TUnroller<struct PopcornFX::SIMD_SSE::FullPrecision::SFnFpExp2, 1>::RunStream_1<float>(float *, float const *, unsigned int)"
    }
   ],
-  "0x0000000140ED3D40": [
+  "0x0000000140E4FA70": [
    {
     "symbol": "??$RunStream_1@M@?$TUnroller@USFnFpExp2@LowPrecision@SIMD_SSE@PopcornFX@@$00@PopcornFX@@SAXPEAMPEBMI@Z",
     "name": "public: static void __cdecl PopcornFX::TUnroller<struct PopcornFX::SIMD_SSE::LowPrecision::SFnFpExp2, 1>::RunStream_1<float>(float *, float const *, unsigned int)"
    }
   ],
-  "0x0000000140ED5EC0": [
+  "0x0000000140E51BF0": [
    {
     "symbol": "?Normalize@?$TVectorImpl@M$02@PopcornFX@@QEAAXXZ",
     "name": "public: void __cdecl PopcornFX::TVectorImpl<float, 3>::Normalize(void)"
    }
   ],
-  "0x0000000140EDAAE0": [
+  "0x0000000140E56810": [
    {
     "symbol": "?GetParticlePosFromPrimIndex@BillboardRibbonHelper@PopcornFX@@YAAEBV?$TVector@M$02@2@IAEBV?$TArray@IV?$TArrayStaticController@$0A@$07$07$0A@$01@PopcornFX@@@2@V?$TMemoryView@$$CBUSRibbon_CPU_DrawRequest@Drawers@PopcornFX@@@2@@Z",
     "name": "class PopcornFX::TVector<float, 3> const & __cdecl PopcornFX::BillboardRibbonHelper::GetParticlePosFromPrimIndex(unsigned int, class PopcornFX::TArray<unsigned int, class PopcornFX::TArrayStaticController<0, 8, 8, 0, 2>> const &, class PopcornFX::TMemoryView<struct PopcornFX::Drawers::SRibbon_CPU_DrawRequest const>)"
    }
   ],
-  "0x0000000140EDAD80": [
+  "0x0000000140E56AB0": [
    {
     "symbol": "?ComputeSliceCountAndRange@BillboardRibbonHelper@PopcornFX@@YAXIMAEBV?$TPrimitiveAABB@M$02@2@AEBV?$TVector@M$02@2@1AEAIAEAM@Z",
     "name": "void __cdecl PopcornFX::BillboardRibbonHelper::ComputeSliceCountAndRange(unsigned int, float, class PopcornFX::TPrimitiveAABB<float, 3> const &, class PopcornFX::TVector<float, 3> const &, class PopcornFX::TVector<float, 3> const &, unsigned int &, float &)"
    }
   ],
-  "0x0000000140EDE2F0": [
+  "0x0000000140E5A020": [
    {
     "symbol": "??1CAsynchronousJob@PopcornFX@@UEAA@XZ",
     "name": "public: virtual __cdecl PopcornFX::CAsynchronousJob::~CAsynchronousJob(void)"
    }
   ],
-  "0x0000000140EDF770": [
+  "0x0000000140E5B4A0": [
    {
     "symbol": "??$Sort11@USSortKeyExtractor_TriangleIndexAndDepth@PopcornFX@@PEAUSIndexAndDepth@2@@?$TRadixSort@$00@PopcornFX@@SAXPEAUSIndexAndDepth@1@00AEAUSSortKeyExtractor_TriangleIndexAndDepth@1@@Z",
     "name": "public: static void __cdecl PopcornFX::TRadixSort<1>::Sort11<struct PopcornFX::SSortKeyExtractor_TriangleIndexAndDepth, struct PopcornFX::SIndexAndDepth *>(struct PopcornFX::SIndexAndDepth *, struct PopcornFX::SIndexAndDepth *, struct PopcornFX::SIndexAndDepth *, struct PopcornFX::SSortKeyExtractor_TriangleIndexAndDepth &)"
    }
   ],
-  "0x0000000140EEFDE0": [
+  "0x0000000140E6BAB0": [
    {
     "symbol": "??$Sort11@USSortKeyExtractor@CRibbon_ThreadSort_Policy@PopcornFX@@PEAUSSortData@23@@?$TRadixSort@$00@PopcornFX@@SAXPEAUSSortData@CRibbon_ThreadSort_Policy@1@00AEAUSSortKeyExtractor@31@@Z",
     "name": "public: static void __cdecl PopcornFX::TRadixSort<1>::Sort11<struct PopcornFX::CRibbon_ThreadSort_Policy::SSortKeyExtractor, struct PopcornFX::CRibbon_ThreadSort_Policy::SSortData *>(struct PopcornFX::CRibbon_ThreadSort_Policy::SSortData *, struct PopcornFX::CRibbon_ThreadSort_Policy::SSortData *, struct PopcornFX::CRibbon_ThreadSort_Policy::SSortData *, struct PopcornFX::CRibbon_ThreadSort_Policy::SSortKeyExtractor &)"
    }
   ],
-  "0x0000000140EF17D0": [
+  "0x0000000140E6D4A0": [
    {
     "symbol": "?BlitStream_Impl@Drawers@PopcornFX@@YAXPEAXIIPEBXIIAEBV?$TStridedMemoryView@$$CBE$0?0@2@@Z",
     "name": "void __cdecl PopcornFX::Drawers::BlitStream_Impl(void *, unsigned int, unsigned int, void const *, unsigned int, unsigned int, class PopcornFX::TStridedMemoryView<unsigned char const, -1> const &)"
    }
   ],
-  "0x0000000140EF3FD0": [
+  "0x0000000140E6FCA0": [
    {
     "symbol": "?_VirtualLaunch@CExecCallback@Task@Drawers@PopcornFX@@MEAA_NXZ",
     "name": "protected: virtual bool __cdecl PopcornFX::Drawers::Task::CExecCallback::_VirtualLaunch(void)"
    }
   ],
-  "0x0000000140EFB630": [
+  "0x0000000140E77300": [
    {
     "symbol": "?_FindSpatialMedium_NoLock@CParticleMediumCollection@PopcornFX@@AEAAPEAVCParticleSpatialMedium@2@PEBVCParticleSpatialDescriptor@2@@Z",
     "name": "private: class PopcornFX::CParticleSpatialMedium * __cdecl PopcornFX::CParticleMediumCollection::_FindSpatialMedium_NoLock(class PopcornFX::CParticleSpatialDescriptor const *)"
    }
   ],
-  "0x0000000140EFEFB0": [
+  "0x0000000140E7AC80": [
    {
     "symbol": "?InvokeStaticFunction@?$FastDelegate2@PEBVCParticleDescriptor@PopcornFX@@AEBVCParticlePageView@2@V?$TPrimitiveAABB@M$02@2@@PopcornFX@@AEBA?AV?$TPrimitiveAABB@M$02@2@PEBVCParticleDescriptor@2@AEBVCParticlePageView@2@@Z",
     "name": "private: class PopcornFX::TPrimitiveAABB<float, 3> __cdecl PopcornFX::FastDelegate2<class PopcornFX::CParticleDescriptor const *, class PopcornFX::CParticlePageView const &, class PopcornFX::TPrimitiveAABB<float, 3>>::InvokeStaticFunction(class PopcornFX::CParticleDescriptor const *, class PopcornFX::CParticlePageView const &) const"
    }
   ],
-  "0x0000000140F08400": [
+  "0x0000000140E840D0": [
    {
     "symbol": "?SetupFrame@CCoordinateFrame@PopcornFX@@SAXW4ECoordinateFrame@2@AEBUSAbsoluteAxes@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CCoordinateFrame::SetupFrame(enum PopcornFX::ECoordinateFrame, struct PopcornFX::SAbsoluteAxes const &)"
    }
   ],
-  "0x0000000140F0C660": [
+  "0x0000000140E88330": [
    {
     "symbol": "?SubDeterminant@?$TMatrixInternalTools@M$03$03@PopcornFX@@SAMAEBV?$TMatrixImpl@M$03$03@2@@Z",
     "name": "public: static float __cdecl PopcornFX::TMatrixInternalTools<float, 4, 4>::SubDeterminant(class PopcornFX::TMatrixImpl<float, 4, 4> const &)"
    }
   ],
-  "0x0000000140F14120": [
+  "0x0000000140E8FDF0": [
    {
     "symbol": "?IsFinite@?$TNumericTraits@V?$TVector@M$01@PopcornFX@@@PopcornFX@@SA_NAEBV?$TVector@M$01@2@@Z",
     "name": "public: static bool __cdecl PopcornFX::TNumericTraits<class PopcornFX::TVector<float, 2>>::IsFinite(class PopcornFX::TVector<float, 2> const &)"
    }
   ],
-  "0x0000000140F15E70": [
+  "0x0000000140E91B40": [
    {
     "symbol": "?ComputeMul32Divisor@IntegerTools@PopcornFX@@YA?AUSMulDivisor@12@H@Z",
     "name": "struct PopcornFX::IntegerTools::SMulDivisor __cdecl PopcornFX::IntegerTools::ComputeMul32Divisor(int)"
    }
   ],
-  "0x0000000140F16950": [
+  "0x0000000140E92620": [
    {
     "symbol": "?CosStreamRange_0_1_Aligned16@LowPrecision@SIMD_SSE@PopcornFX@@YAXPEIBMPEIAMI@Z",
     "name": "void __cdecl PopcornFX::SIMD_SSE::LowPrecision::CosStreamRange_0_1_Aligned16(float const *__restrict, float *__restrict, unsigned int)"
    }
   ],
-  "0x0000000140F16DF0": [
+  "0x0000000140E92AC0": [
    {
     "symbol": "?SinCos@LowPrecision@SIMD_SSE@PopcornFX@@YAXVScalar@23@AEAV423@1@Z",
     "name": "void __cdecl PopcornFX::SIMD_SSE::LowPrecision::SinCos(class PopcornFX::SIMD_SSE::Scalar, class PopcornFX::SIMD_SSE::Scalar &, class PopcornFX::SIMD_SSE::Scalar &)"
    }
   ],
-  "0x0000000140F16F20": [
+  "0x0000000140E92BF0": [
    {
     "symbol": "?SinCosStream_Aligned16@LowPrecision@SIMD_SSE@PopcornFX@@YAXPEIBMPEIAM1I@Z",
     "name": "void __cdecl PopcornFX::SIMD_SSE::LowPrecision::SinCosStream_Aligned16(float const *__restrict, float *__restrict, float *__restrict, unsigned int)"
    }
   ],
-  "0x0000000140F17210": [
+  "0x0000000140E92EE0": [
    {
     "symbol": "?ArcTan2@LowPrecision@SIMD_SSE@PopcornFX@@YA?AVScalar@23@V423@0@Z",
     "name": "class PopcornFX::SIMD_SSE::Scalar __cdecl PopcornFX::SIMD_SSE::LowPrecision::ArcTan2(class PopcornFX::SIMD_SSE::Scalar, class PopcornFX::SIMD_SSE::Scalar)"
    }
   ],
-  "0x0000000140F1BCE0": [
+  "0x0000000140E979B0": [
    {
     "symbol": "??$Sort11@USSortKeyExtractor_TriangleIndexAndDepth@PopcornFX@@V?$TContiguousBaseIterator@USIndexAndDepth@PopcornFX@@@2@@?$TRadixSort@$00@PopcornFX@@SAXV?$TContiguousBaseIterator@USIndexAndDepth@PopcornFX@@@1@00AEAUSSortKeyExtractor_TriangleIndexAndDepth@1@@Z",
     "name": "public: static void __cdecl PopcornFX::TRadixSort<1>::Sort11<struct PopcornFX::SSortKeyExtractor_TriangleIndexAndDepth, class PopcornFX::TContiguousBaseIterator<struct PopcornFX::SIndexAndDepth>>(class PopcornFX::TContiguousBaseIterator<struct PopcornFX::SIndexAndDepth>, class PopcornFX::TContiguousBaseIterator<struct PopcornFX::SIndexAndDepth>, class PopcornFX::TContiguousBaseIterator<struct PopcornFX::SIndexAndDepth>, struct PopcornFX::SSortKeyExtractor_TriangleIndexAndDepth &)"
    }
   ],
-  "0x0000000140F1D4C0": [
+  "0x0000000140E99190": [
    {
     "symbol": "?FillTexcoordsFromAtlas@CAxialBillboarderCapsule@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@G$01@PopcornFX@@$0?0@2@0AEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV?$TStridedMemoryView@$$CBE$0?0@2@AEBU?$TRectangleMapper@G@2@_N@Z",
     "name": "public: virtual void __cdecl PopcornFX::CAxialBillboarderCapsule::FillTexcoordsFromAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<unsigned short, 2>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<unsigned short, 2>, -1> const &, class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<unsigned char const, -1> const &, struct PopcornFX::TRectangleMapper<unsigned short> const &, bool) const"
    }
   ],
-  "0x0000000140F1D5D0": [
+  "0x0000000140E992A0": [
    {
     "symbol": "?FillTexcoordsFromAtlas@CAxialBillboarderCapsule@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@F$01@PopcornFX@@$0?0@2@0AEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV?$TStridedMemoryView@$$CBE$0?0@2@AEBU?$TRectangleMapper@F@2@_N@Z",
     "name": "public: virtual void __cdecl PopcornFX::CAxialBillboarderCapsule::FillTexcoordsFromAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<short, 2>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<short, 2>, -1> const &, class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<unsigned char const, -1> const &, struct PopcornFX::TRectangleMapper<short> const &, bool) const"
    }
   ],
-  "0x0000000140F237F0": [
+  "0x0000000140E9F4C0": [
    {
     "symbol": "?Align@CPlanarBillboarderQuad@PopcornFX@@UEBAXAEBV?$TMatrix@M$03$03@2@AEBUSAlignmentContext@CBillboarder@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CPlanarBillboarderQuad::Align(class PopcornFX::TMatrix<float, 4, 4> const &, struct PopcornFX::CBillboarder::SAlignmentContext const &) const"
    }
   ],
-  "0x0000000140F280A0": [
+  "0x0000000140EA3D70": [
    {
     "symbol": "?Slice@SAlignmentContext@CBillboarder@PopcornFX@@QEAAXIIIII@Z",
     "name": "public: void __cdecl PopcornFX::CBillboarder::SAlignmentContext::Slice(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000140F29E50": [
+  "0x0000000140EA5B20": [
    {
     "symbol": "?FillTexcoords@CBillboarder@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@G$01@PopcornFX@@$0?0@2@_N@Z",
     "name": "public: virtual void __cdecl PopcornFX::CBillboarder::FillTexcoords(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<unsigned short, 2>, -1> const &, bool) const"
    }
   ],
-  "0x0000000140F2AAC0": [
+  "0x0000000140EA6790": [
    {
     "symbol": "?FillTexcoords@CBillboarder@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@F$01@PopcornFX@@$0?0@2@_N@Z",
     "name": "public: virtual void __cdecl PopcornFX::CBillboarder::FillTexcoords(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<short, 2>, -1> const &, bool) const"
    }
   ],
-  "0x0000000140F2BD30": [
+  "0x0000000140EA7A00": [
    {
     "symbol": "?Neg@Range@PopcornFX@@YA?AUSConstantRange@12@AEBU312@W4EBaseTypeID@2@@Z",
     "name": "struct PopcornFX::Range::SConstantRange __cdecl PopcornFX::Range::Neg(struct PopcornFX::Range::SConstantRange const &, enum PopcornFX::EBaseTypeID)"
    }
   ],
-  "0x0000000140F2F4D0": [
+  "0x0000000140EAB1A0": [
    {
     "symbol": "?_Ribbon_UVFactors4@PopcornFX@@YAXAEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@1@AEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@1@@Z",
     "name": "void __cdecl PopcornFX::_Ribbon_UVFactors4(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &)"
    }
   ],
-  "0x0000000140F2F660": [
+  "0x0000000140EAB330": [
    {
     "symbol": "?FillUVRemap@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillUVRemap(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &) const"
    }
   ],
-  "0x0000000140F2F9C0": [
+  "0x0000000140EAB690": [
    {
     "symbol": "?FillUVRemapFromAtlas@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBUSCentersIndex@CRibbonBillboarder@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TStridedMemoryView@$$CBM$0?0@PopcornFX@@$0?0@2@AEBU?$TRectangleMapper@M@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillUVRemapFromAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &, class PopcornFX::TStridedMemoryView<struct PopcornFX::CRibbonBillboarder::SCentersIndex const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &, struct PopcornFX::TRectangleMapper<float> const &) const"
    }
   ],
-  "0x0000000140F2FB40": [
+  "0x0000000140EAB810": [
    {
     "symbol": "?FillUVRemapFromUAndAtlas@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBUSCentersIndex@CRibbonBillboarder@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TStridedMemoryView@$$CBM$0?0@PopcornFX@@$0?0@2@2AEBU?$TRectangleMapper@M@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillUVRemapFromUAndAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &, class PopcornFX::TStridedMemoryView<struct PopcornFX::CRibbonBillboarder::SCentersIndex const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &, struct PopcornFX::TRectangleMapper<float> const &) const"
    }
   ],
-  "0x0000000140F2FE40": [
+  "0x0000000140EABB10": [
    {
     "symbol": "?FillTexcoordsForUVFactors@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillTexcoordsForUVFactors(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &) const"
    }
   ],
-  "0x0000000140F2FF20": [
+  "0x0000000140EABBF0": [
    {
     "symbol": "?FillTexcoords@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillTexcoords(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &) const"
    }
   ],
-  "0x0000000140F30050": [
+  "0x0000000140EABD20": [
    {
     "symbol": "?FillAtlasIds@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBUSCentersIndex@CRibbonBillboarder@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TStridedMemoryView@$$CBM$0?0@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillAtlasIds(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<struct PopcornFX::CRibbonBillboarder::SCentersIndex const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &) const"
    }
   ],
-  "0x0000000140F305A0": [
+  "0x0000000140EAC270": [
    {
     "symbol": "?FillTexcoordsFromAtlas@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBUSCentersIndex@CRibbonBillboarder@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TStridedMemoryView@$$CBM$0?0@PopcornFX@@$0?0@2@AEBU?$TRectangleMapper@M@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillTexcoordsFromAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::TStridedMemoryView<struct PopcornFX::CRibbonBillboarder::SCentersIndex const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &, struct PopcornFX::TRectangleMapper<float> const &) const"
    }
   ],
-  "0x0000000140F30750": [
+  "0x0000000140EAC420": [
    {
     "symbol": "?FillTexcoordsFromAtlas@CRibbonBillboarder_WideLinesQuad@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@2@0AEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBUSCentersIndex@CRibbonBillboarder@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TStridedMemoryView@$$CBM$0?0@PopcornFX@@$0?0@2@AEBU?$TRectangleMapper@M@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CRibbonBillboarder_WideLinesQuad::FillTexcoordsFromAtlas(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<struct PopcornFX::CRibbonBillboarder::SCentersIndex const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TStridedMemoryView<float const, -1> const, -1> const &, struct PopcornFX::TRectangleMapper<float> const &) const"
    }
   ],
-  "0x0000000140F325F0": [
+  "0x0000000140EAE2C0": [
    {
     "symbol": "?Finished@CRibbon_ThreadSort_Policy@PopcornFX@@IEAAXAEBV?$TMemoryView@$$CBUSSortData@CRibbon_ThreadSort_Policy@PopcornFX@@@2@@Z",
     "name": "protected: void __cdecl PopcornFX::CRibbon_ThreadSort_Policy::Finished(class PopcornFX::TMemoryView<struct PopcornFX::CRibbon_ThreadSort_Policy::SSortData const> const &)"
    }
   ],
-  "0x0000000140F49740": [
+  "0x0000000140EC5410": [
    {
     "symbol": "?SetOwner@CParticleUpdateManager_Auto@PopcornFX@@UEAAXPEAVCParticleMediumCollection@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CParticleUpdateManager_Auto::SetOwner(class PopcornFX::CParticleMediumCollection *)"
    }
   ],
-  "0x0000000140F49780": [
+  "0x0000000140EC5450": [
    {
     "symbol": "?Clear@CParticleUpdateManager_Auto@PopcornFX@@UEAAXXZ",
     "name": "public: virtual void __cdecl PopcornFX::CParticleUpdateManager_Auto::Clear(void)"
    }
   ],
-  "0x0000000140F497C0": [
+  "0x0000000140EC5490": [
    {
     "symbol": "?Clean@CParticleUpdateManager_Auto@PopcornFX@@UEAAXXZ",
     "name": "public: virtual void __cdecl PopcornFX::CParticleUpdateManager_Auto::Clean(void)"
    }
   ],
-  "0x0000000140F49800": [
+  "0x0000000140EC54D0": [
    {
     "symbol": "?UpdatePre@CParticleUpdateManager_Auto@PopcornFX@@UEAAXXZ",
     "name": "public: virtual void __cdecl PopcornFX::CParticleUpdateManager_Auto::UpdatePre(void)"
    }
   ],
-  "0x0000000140F49840": [
+  "0x0000000140EC5510": [
    {
     "symbol": "?UpdatePost@CParticleUpdateManager_Auto@PopcornFX@@UEAAXXZ",
     "name": "public: virtual void __cdecl PopcornFX::CParticleUpdateManager_Auto::UpdatePost(void)"
    }
   ],
-  "0x0000000140F58E60": [
+  "0x0000000140ED4B30": [
    {
     "symbol": "?_OnExportedNameModified@CParticleAttributeDeclaration@PopcornFX@@AEAA_NXZ",
     "name": "private: bool __cdecl PopcornFX::CParticleAttributeDeclaration::_OnExportedNameModified(void)"
    }
   ],
-  "0x0000000140F5AFB0": [
+  "0x0000000140ED6C80": [
    {
     "symbol": "?_OnExportedNameModified@CParticleAttributeSamplerDeclaration@PopcornFX@@AEAA_NXZ",
     "name": "private: bool __cdecl PopcornFX::CParticleAttributeSamplerDeclaration::_OnExportedNameModified(void)"
    }
   ],
-  "0x0000000140F62360": [
+  "0x0000000140EDE030": [
    {
     "symbol": "??$StreamForReading@_N@CParticlePageView@PopcornFX@@QEBA?AV?$TStridedMemoryView@$$CBE$0?0@1@V?$TGuid@I@1@@Z",
     "name": "public: class PopcornFX::TStridedMemoryView<unsigned char const, -1> __cdecl PopcornFX::CParticlePageView::StreamForReading<bool>(class PopcornFX::TGuid<unsigned int>) const"
    }
   ],
-  "0x0000000140F6BFE0": [
+  "0x0000000140EE7CB0": [
    {
     "symbol": "?GeneratePureRandomSeed32@Random@PopcornFX@@YAIXZ",
     "name": "unsigned int __cdecl PopcornFX::Random::GeneratePureRandomSeed32(void)"
    }
   ],
-  "0x0000000140F78BC0": [
+  "0x0000000140EF4890": [
    {
     "symbol": "?SinCosStream_OffAligned16@LowPrecision@SIMD_Common@PopcornFX@@YAXPEIBMPEIAM1I@Z",
     "name": "void __cdecl PopcornFX::SIMD_Common::LowPrecision::SinCosStream_OffAligned16(float const *__restrict, float *__restrict, float *__restrict, unsigned int)"
    }
   ],
-  "0x0000000140F78CA0": [
+  "0x0000000140EF4970": [
    {
     "symbol": "?Union@Range@PopcornFX@@YA?AUSConstantRange@12@AEBU312@0W4EBaseTypeID@2@@Z",
     "name": "struct PopcornFX::Range::SConstantRange __cdecl PopcornFX::Range::Union(struct PopcornFX::Range::SConstantRange const &, struct PopcornFX::Range::SConstantRange const &, enum PopcornFX::EBaseTypeID)"
    }
   ],
-  "0x0000000140F78E80": [
+  "0x0000000140EF4B50": [
    {
     "symbol": "?Clamp@Range@PopcornFX@@YA?AUSConstantRange@12@AEBU312@0W4EBaseTypeID@2@@Z",
     "name": "struct PopcornFX::Range::SConstantRange __cdecl PopcornFX::Range::Clamp(struct PopcornFX::Range::SConstantRange const &, struct PopcornFX::Range::SConstantRange const &, enum PopcornFX::EBaseTypeID)"
    }
   ],
-  "0x0000000140F7C580": [
+  "0x0000000140EF8250": [
    {
     "symbol": "?_OnLimitsModified@CParticleNodeSamplerData_Curve@PopcornFX@@AEAA_NXZ",
     "name": "private: bool __cdecl PopcornFX::CParticleNodeSamplerData_Curve::_OnLimitsModified(void)"
    }
   ],
-  "0x0000000140F801A0": [
+  "0x0000000140EFBE70": [
    {
     "symbol": "??0?$TFieldAttributes@V?$TVector@M$03@PopcornFX@@@HBO@PopcornFX@@QEAA@AEBV012@@Z",
     "name": "public: __cdecl PopcornFX::HBO::TFieldAttributes<class PopcornFX::TVector<float, 4>>::TFieldAttributes<class PopcornFX::TVector<float, 4>>(class PopcornFX::HBO::TFieldAttributes<class PopcornFX::TVector<float, 4>> const &)"
    }
   ],
-  "0x0000000140F82650": [
+  "0x0000000140EFE320": [
    {
     "symbol": "?LookupAdvance@CFontMetrics@PopcornFX@@UEBAMDD@Z",
     "name": "public: virtual float __cdecl PopcornFX::CFontMetrics::LookupAdvance(char, char) const"
    }
   ],
-  "0x0000000140F86200": [
+  "0x0000000140F01ED0": [
    {
     "symbol": "?RebuildTransforms@CParticleNodeSamplerData_AnimTrack@PopcornFX@@MEAAXAEAV?$TMatrix@M$03$03@2@@Z",
     "name": "protected: virtual void __cdecl PopcornFX::CParticleNodeSamplerData_AnimTrack::RebuildTransforms(class PopcornFX::TMatrix<float, 4, 4> &)"
    }
   ],
-  "0x0000000140FB4590": [
+  "0x0000000140F30260": [
    {
     "symbol": "?Slerp@?$TQuaternion@M@PopcornFX@@SA?AV12@AEBV12@0M@Z",
     "name": "public: static class PopcornFX::TQuaternion<float> __cdecl PopcornFX::TQuaternion<float>::Slerp(class PopcornFX::TQuaternion<float> const &, class PopcornFX::TQuaternion<float> const &, float)"
    }
   ],
-  "0x0000000140FB6D50": [
+  "0x0000000140F32A20": [
    {
     "symbol": "?_ResetSampler@CFastNoise3@PopcornFX@@AEAAXPEAVCAbstractRandomGenerator@2@@Z",
     "name": "private: void __cdecl PopcornFX::CFastNoise3::_ResetSampler(class PopcornFX::CAbstractRandomGenerator *)"
    }
   ],
-  "0x0000000140FB6E20": [
+  "0x0000000140F32AF0": [
    {
     "symbol": "?SampleQuintic1D@CFastNoise3@PopcornFX@@QEBAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@@Z",
     "name": "public: void __cdecl PopcornFX::CFastNoise3::SampleQuintic1D(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &) const"
    }
   ],
-  "0x0000000140FB70D0": [
+  "0x0000000140F32DA0": [
    {
     "symbol": "?SampleQuintic2D@CFastNoise3@PopcornFX@@QEBAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$01@PopcornFX@@$0?0@2@@Z",
     "name": "public: void __cdecl PopcornFX::CFastNoise3::SampleQuintic2D(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2> const, -1> const &) const"
    }
   ],
-  "0x0000000140FB7E70": [
+  "0x0000000140F33B40": [
    {
     "symbol": "?SampleQuintic4D@CFastNoise3@PopcornFX@@QEBAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$03@PopcornFX@@$0?0@2@@Z",
     "name": "public: void __cdecl PopcornFX::CFastNoise3::SampleQuintic4D(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4> const, -1> const &) const"
    }
   ],
-  "0x0000000140FB84E0": [
+  "0x0000000140F341B0": [
    {
     "symbol": "?SampleLinear@CFastNoise3@PopcornFX@@QEBA?AVScalar@SIMD_SSE@2@VFloat4@42@@Z",
     "name": "public: class PopcornFX::SIMD_SSE::Scalar __cdecl PopcornFX::CFastNoise3::SampleLinear(class PopcornFX::SIMD_SSE::Float4) const"
    }
   ],
-  "0x0000000140FB8640": [
+  "0x0000000140F34310": [
    {
     "symbol": "?SampleCubic@CFastNoise3@PopcornFX@@QEBA?AVScalar@SIMD_SSE@2@VFloat4@42@@Z",
     "name": "public: class PopcornFX::SIMD_SSE::Scalar __cdecl PopcornFX::CFastNoise3::SampleCubic(class PopcornFX::SIMD_SSE::Float4) const"
    }
   ],
-  "0x0000000140FB87B0": [
+  "0x0000000140F34480": [
    {
     "symbol": "?SampleQuintic@CFastNoise3@PopcornFX@@QEBA?AVScalar@SIMD_SSE@2@VFloat4@42@@Z",
     "name": "public: class PopcornFX::SIMD_SSE::Scalar __cdecl PopcornFX::CFastNoise3::SampleQuintic(class PopcornFX::SIMD_SSE::Float4) const"
    }
   ],
-  "0x0000000140FB89A0": [
+  "0x0000000140F346D0": [
    {
     "symbol": "?_ResetSampler@CRotatableFastNoise3@PopcornFX@@AEAAXPEAVCAbstractRandomGenerator@2@@Z",
     "name": "private: void __cdecl PopcornFX::CRotatableFastNoise3::_ResetSampler(class PopcornFX::CAbstractRandomGenerator *)"
    }
   ],
-  "0x0000000140FBD770": [
+  "0x0000000140F394A0": [
    {
     "symbol": "?MapNamedCache@CParticleEvaluationContext@PopcornFX@@QEBA_NVCStringId@2@IAEAUSParticleEvaluationBuffer@2@I@Z",
     "name": "public: bool __cdecl PopcornFX::CParticleEvaluationContext::MapNamedCache(class PopcornFX::CStringId, unsigned int, struct PopcornFX::SParticleEvaluationBuffer &, unsigned int) const"
    }
   ],
-  "0x0000000140FBF800": [
+  "0x0000000140F3B530": [
    {
     "symbol": "?GetAtlasRectCount@CParticleSamplerDescriptor_Image_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@H$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Image_Default::GetAtlasRectCount(class PopcornFX::TStridedMemoryView<int, -1> const &) const"
    }
   ],
-  "0x0000000140FBF840": [
+  "0x0000000140F3B570": [
    {
     "symbol": "?Sample@CParticleSamplerDescriptor_Image_Default@PopcornFX@@UEBA_NAEBUSParticleEvaluationBuffer@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$01@PopcornFX@@$0?0@2@W4EFilterType@CImageSamplerInterface@2@W4ETexcoordMode@62@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Image_Default::Sample(struct PopcornFX::SParticleEvaluationBuffer const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2> const, -1> const &, enum PopcornFX::CImageSamplerInterface::EFilterType, enum PopcornFX::CImageSamplerInterface::ETexcoordMode) const"
    }
   ],
-  "0x0000000140FC6DE0": [
+  "0x0000000140F42B10": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@PopcornFX@@PEBVCParticleSamplerCPU_Texture@2@IIPEBVCRandomContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::CParticleSamplerCPU_Texture const *, unsigned int, unsigned int, class PopcornFX::CRandomContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FC6E10": [
+  "0x0000000140F42B40": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@PopcornFX@@PEBVCParticleSamplerCPU_Texture@2@IIPEBVCRandomContext@2@PEBVCParticleContextInstance@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::CParticleSamplerCPU_Texture const *, unsigned int, unsigned int, class PopcornFX::CRandomContext const *, class PopcornFX::CParticleContextInstance const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FC6EA0": [
+  "0x0000000140F42BD0": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@V?$TVector@M$01@PopcornFX@@$0?0@PopcornFX@@PEBVCParticleSamplerCPU_Texture@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@IIPEBVCRandomContext@2@PEBVCParticleContextInstance@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2>, -1> const &, class PopcornFX::CParticleSamplerCPU_Texture const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, unsigned int, class PopcornFX::CRandomContext const *, class PopcornFX::CParticleContextInstance const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FC9F70": [
+  "0x0000000140F45CA0": [
    {
     "symbol": "?_GetterSurfaceImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterSurfaceImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA060": [
+  "0x0000000140F45D90": [
    {
     "symbol": "?_GetterVolumeImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterVolumeImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA150": [
+  "0x0000000140F45E80": [
    {
     "symbol": "?_GetterRadiusImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterRadiusImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA240": [
+  "0x0000000140F45F70": [
    {
     "symbol": "?_GetterInnerRadiusImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterInnerRadiusImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA340": [
+  "0x0000000140F46070": [
    {
     "symbol": "?_GetterHeightImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterHeightImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA420": [
+  "0x0000000140F46150": [
    {
     "symbol": "?_GetterVertexCountImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterVertexCountImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA510": [
+  "0x0000000140F46240": [
    {
     "symbol": "?_GetterTriangleCountImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterTriangleCountImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA670": [
+  "0x0000000140F463A0": [
    {
     "symbol": "?_GetterTetraCountImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterTetraCountImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA770": [
+  "0x0000000140F464A0": [
    {
     "symbol": "?_GetterMeshScaleImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterMeshScaleImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA860": [
+  "0x0000000140F46590": [
    {
     "symbol": "?_GetterBoxDimImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterBoxDimImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCA950": [
+  "0x0000000140F46680": [
    {
     "symbol": "?_GetterShapeTypeImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterShapeTypeImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCAA20": [
+  "0x0000000140F46750": [
    {
     "symbol": "?_GetterAxisSideImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterAxisSideImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCAB70": [
+  "0x0000000140F468A0": [
    {
     "symbol": "?_GetterAxisVerticalImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterAxisVerticalImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCACC0": [
+  "0x0000000140F469F0": [
    {
     "symbol": "?_GetterAxisDepthImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterAxisDepthImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCAE10": [
+  "0x0000000140F46B40": [
    {
     "symbol": "?_GetterAxisImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@W4EAbsoluteAxis@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterAxisImpl(struct PopcornFX::SParticleEvaluationBuffer *, enum PopcornFX::EAbsoluteAxis, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCAF70": [
+  "0x0000000140F46CA0": [
    {
     "symbol": "?_GetterPositionImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_GetterPositionImpl(struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCB4B0": [
+  "0x0000000140F471E0": [
    {
     "symbol": "?Project@CParticleSamplerDescriptor_Shape_Default@PopcornFX@@UEBA_NAEBUSParticleEvaluationBuffer@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Shape_Default::Project(struct PopcornFX::SParticleEvaluationBuffer const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &) const"
    }
   ],
-  "0x0000000140FCB970": [
+  "0x0000000140F476A0": [
    {
     "symbol": "?Project@CParticleSamplerDescriptor_Shape_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@V?$TVector@H$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Shape_Default::Project(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &) const"
    }
   ],
-  "0x0000000140FCBAA0": [
+  "0x0000000140F477D0": [
    {
     "symbol": "?_SampleParametricCoordinatesImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEBVCRandomContext@2@PEAUSParticleEvaluationBuffer@2@IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_SampleParametricCoordinatesImpl(class PopcornFX::CRandomContext const *, struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCC610": [
+  "0x0000000140F48340": [
    {
     "symbol": "?_SampleImpl@CParticleSamplerCPU_Shape@PopcornFX@@AEBA_NPEBVCRandomContext@2@W4EStream@CSampleDataStream@2@V?$TGuid@I@2@PEAUSParticleEvaluationBuffer@2@3IIPEBVCParticleSamplerDescriptor_Shape@2@@Z",
     "name": "private: bool __cdecl PopcornFX::CParticleSamplerCPU_Shape::_SampleImpl(class PopcornFX::CRandomContext const *, enum PopcornFX::CSampleDataStream::EStream, class PopcornFX::TGuid<unsigned int>, struct PopcornFX::SParticleEvaluationBuffer *, struct PopcornFX::SParticleEvaluationBuffer *, unsigned int, unsigned int, class PopcornFX::CParticleSamplerDescriptor_Shape const *) const"
    }
   ],
-  "0x0000000140FCE8E0": [
+  "0x0000000140F4A610": [
    {
     "symbol": "?SampleParametricCoordinates_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@PEBVCRandomContext@2@PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::SampleParametricCoordinates_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CRandomContext const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FCE960": [
+  "0x0000000140F4A690": [
    {
     "symbol": "?SampleParametricCoordinatesStatic_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@PEBVCRandomContext@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::SampleParametricCoordinatesStatic_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CRandomContext const *)"
    }
   ],
-  "0x0000000140FCFB00": [
+  "0x0000000140F4B830": [
    {
     "symbol": "?BuildParametricCoordinatesConeVolume_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@000@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::BuildParametricCoordinatesConeVolume_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &)"
    }
   ],
-  "0x0000000140FCFCB0": [
+  "0x0000000140F4B9E0": [
    {
     "symbol": "?BuildParametricCoordinatesCylinder_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@000@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::BuildParametricCoordinatesCylinder_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SStridedMemoryViewRawStorage const &)"
    }
   ],
-  "0x0000000140FCFEA0": [
+  "0x0000000140F4BBD0": [
    {
     "symbol": "?SampleDistanceField_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@0PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::SampleDistanceField_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FCFF70": [
+  "0x0000000140F4BCA0": [
    {
     "symbol": "?Contains_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@0PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::Contains_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD03C0": [
+  "0x0000000140F4C0F0": [
    {
     "symbol": "?SampleSurfaceParametricCoordsFromUV_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@0PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::SampleSurfaceParametricCoordsFromUV_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD0490": [
+  "0x0000000140F4C1C0": [
    {
     "symbol": "?Project_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@0PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::Project_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD0560": [
+  "0x0000000140F4C290": [
    {
     "symbol": "?ProjectParametricCoords_Entry@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@2@PEBV12@0PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::ProjectParametricCoords_Entry(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD36D0": [
+  "0x0000000140F4F400": [
    {
     "symbol": "??$GetterAxis_Entry@$0A@@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<0>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD3740": [
+  "0x0000000140F4F470": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$0A@@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<0>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD37A0": [
+  "0x0000000140F4F4D0": [
    {
     "symbol": "??$GetterAxis_Entry@$00@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<1>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD3810": [
+  "0x0000000140F4F540": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$00@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<1>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD3880": [
+  "0x0000000140F4F5B0": [
    {
     "symbol": "??$GetterAxis_Entry@$01@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<2>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD38F0": [
+  "0x0000000140F4F620": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$01@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<2>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD3960": [
+  "0x0000000140F4F690": [
    {
     "symbol": "??$GetterAxis_Entry@$02@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<3>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD39D0": [
+  "0x0000000140F4F700": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$02@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<3>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD3A40": [
+  "0x0000000140F4F770": [
    {
     "symbol": "??$GetterAxis_Entry@$03@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<4>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD3AB0": [
+  "0x0000000140F4F7E0": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$03@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<4>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD3B20": [
+  "0x0000000140F4F850": [
    {
     "symbol": "??$GetterAxis_Entry@$04@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxis_Entry<5>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD3B90": [
+  "0x0000000140F4F8C0": [
    {
     "symbol": "??$GetterAxisStatic_Entry@$04@CParticleSamplerCPU_Shape@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Shape::GetterAxisStatic_Entry<5>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Shape const *)"
    }
   ],
-  "0x0000000140FD52A0": [
+  "0x0000000140F50FD0": [
    {
     "symbol": "?SampleParametricField_Entry@CParticleSamplerCPU_Spectrum@PopcornFX@@SAXAEBV?$TStridedMemoryView@M$0?0@2@PEBV12@AEBV?$TStridedMemoryView@$$CBM$0?0@2@IPEBVCParticleContextScene@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Spectrum::SampleParametricField_Entry(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, class PopcornFX::CParticleContextScene const *)"
    }
   ],
-  "0x0000000140FD5300": [
+  "0x0000000140F51030": [
    {
     "symbol": "?SampleParametricFieldInstance_Entry@CParticleSamplerCPU_Spectrum@PopcornFX@@SAXAEBV?$TStridedMemoryView@M$0?0@2@PEBV12@AEBV?$TStridedMemoryView@$$CBM$0?0@2@IPEBVCParticleContextScene@2@PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Spectrum::SampleParametricFieldInstance_Entry(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, class PopcornFX::CParticleContextScene const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD5360": [
+  "0x0000000140F51090": [
    {
     "symbol": "?SampleParametricFieldConvolution_Entry@CParticleSamplerCPU_Spectrum@PopcornFX@@SAXAEBV?$TStridedMemoryView@M$0?0@2@PEBV12@AEBV?$TStridedMemoryView@$$CBM$0?0@2@2IIPEBVCParticleContextScene@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Spectrum::SampleParametricFieldConvolution_Entry(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, unsigned int, class PopcornFX::CParticleContextScene const *)"
    }
   ],
-  "0x0000000140FD53B0": [
+  "0x0000000140F510E0": [
    {
     "symbol": "?SampleParametricFieldConvolutionInstance_Entry@CParticleSamplerCPU_Spectrum@PopcornFX@@SAXAEBV?$TStridedMemoryView@M$0?0@2@PEBV12@AEBV?$TStridedMemoryView@$$CBM$0?0@2@2IIPEBVCParticleContextScene@2@PEBVCParticleContextInstance@2@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Spectrum::SampleParametricFieldConvolutionInstance_Entry(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, unsigned int, class PopcornFX::CParticleContextScene const *, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FD54B0": [
+  "0x0000000140F511E0": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@M$0?0@PopcornFX@@PEBVCParticleSamplerCPU_Spectrum@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV42@IIPEBVCParticleContextScene@2@PEBVCParticleContextInstance@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, unsigned int, class PopcornFX::CParticleContextScene const *, class PopcornFX::CParticleContextInstance const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FD54F0": [
+  "0x0000000140F51220": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@M$0?0@PopcornFX@@PEBVCParticleSamplerCPU_Spectrum@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@IPEBVCParticleContextScene@2@PEBVCParticleContextInstance@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::CParticleSamplerCPU_Spectrum const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, unsigned int, class PopcornFX::CParticleContextScene const *, class PopcornFX::CParticleContextInstance const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FDA0C0": [
+  "0x0000000140F55DF0": [
    {
     "symbol": "?SampleCharCodeFromCharID@CParticleSamplerDescriptor_Text_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBH$0?0@2@AEBV?$TStridedMemoryView@H$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Text_Default::SampleCharCodeFromCharID(class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::TStridedMemoryView<int, -1> const &) const"
    }
   ],
-  "0x0000000140FDA150": [
+  "0x0000000140F55E80": [
    {
     "symbol": "?SampleCharCodeFromCharAndLineID@CParticleSamplerDescriptor_Text_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBV?$TVector@H$01@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@H$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Text_Default::SampleCharCodeFromCharAndLineID(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 2> const, -1> const &, class PopcornFX::TStridedMemoryView<int, -1> const &) const"
    }
   ],
-  "0x0000000140FDA220": [
+  "0x0000000140F55F50": [
    {
     "symbol": "?SampleCharLineIDFromCharID@CParticleSamplerDescriptor_Text_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBH$0?0@2@AEBV?$TStridedMemoryView@V?$TVector@H$01@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Text_Default::SampleCharLineIDFromCharID(class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 2>, -1> const &) const"
    }
   ],
-  "0x0000000140FDA2F0": [
+  "0x0000000140F56020": [
    {
     "symbol": "?SampleCharOffsetFromCharID@CParticleSamplerDescriptor_Text_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBH$0?0@2@0AEBV?$TStridedMemoryView@M$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Text_Default::SampleCharOffsetFromCharID(class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::TStridedMemoryView<float, -1> const &) const"
    }
   ],
-  "0x0000000140FDA430": [
+  "0x0000000140F56160": [
    {
     "symbol": "?GetCharCountFromLineID@CParticleSamplerDescriptor_Text_Default@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBH$0?0@2@AEBV?$TStridedMemoryView@H$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Text_Default::GetCharCountFromLineID(class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::TStridedMemoryView<int, -1> const &) const"
    }
   ],
-  "0x0000000140FE0980": [
+  "0x0000000140F5C6B0": [
    {
     "symbol": "??$IntegrateCurveSingleStatic_Entry@M@CParticleSamplerCPU_Curve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@2@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Curve::IntegrateCurveSingleStatic_Entry<float>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Curve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &)"
    }
   ],
-  "0x0000000140FE09D0": [
+  "0x0000000140F5C700": [
    {
     "symbol": "??$IntegrateCurveSingleStatic_Entry@V?$TVector@M$01@PopcornFX@@@CParticleSamplerCPU_Curve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@2@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Curve::IntegrateCurveSingleStatic_Entry<class PopcornFX::TVector<float, 2>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Curve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &)"
    }
   ],
-  "0x0000000140FE0A20": [
+  "0x0000000140F5C750": [
    {
     "symbol": "??$IntegrateCurveSingleStatic_Entry@V?$TVector@M$02@PopcornFX@@@CParticleSamplerCPU_Curve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@2@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Curve::IntegrateCurveSingleStatic_Entry<class PopcornFX::TVector<float, 3>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Curve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &)"
    }
   ],
-  "0x0000000140FE0A70": [
+  "0x0000000140F5C7A0": [
    {
     "symbol": "??$IntegrateCurveSingleStatic_Entry@V?$TVector@M$03@PopcornFX@@@CParticleSamplerCPU_Curve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@2@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_Curve::IntegrateCurveSingleStatic_Entry<class PopcornFX::TVector<float, 4>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_Curve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &)"
    }
   ],
-  "0x0000000140FE0F00": [
+  "0x0000000140F5CC30": [
    {
     "symbol": "??$SampleCurveDoubleSingle_Entry@M@CParticleSamplerCPU_DoubleCurve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_DoubleCurve::SampleCurveDoubleSingle_Entry<float>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_DoubleCurve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FE0F70": [
+  "0x0000000140F5CCA0": [
    {
     "symbol": "??$SampleCurveDoubleSingle_Entry@V?$TVector@M$01@PopcornFX@@@CParticleSamplerCPU_DoubleCurve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_DoubleCurve::SampleCurveDoubleSingle_Entry<class PopcornFX::TVector<float, 2>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_DoubleCurve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FE0FE0": [
+  "0x0000000140F5CD10": [
    {
     "symbol": "??$SampleCurveDoubleSingle_Entry@V?$TVector@M$02@PopcornFX@@@CParticleSamplerCPU_DoubleCurve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_DoubleCurve::SampleCurveDoubleSingle_Entry<class PopcornFX::TVector<float, 3>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_DoubleCurve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FE1050": [
+  "0x0000000140F5CD80": [
    {
     "symbol": "??$SampleCurveDoubleSingle_Entry@V?$TVector@M$03@PopcornFX@@@CParticleSamplerCPU_DoubleCurve@PopcornFX@@SAXAEBUSStridedMemoryViewRawStorage@1@PEBV01@AEBV?$TStridedMemoryView@$$CBM$0?0@1@PEBVCParticleContextInstance@1@@Z",
     "name": "public: static void __cdecl PopcornFX::CParticleSamplerCPU_DoubleCurve::SampleCurveDoubleSingle_Entry<class PopcornFX::TVector<float, 4>>(struct PopcornFX::SStridedMemoryViewRawStorage const &, class PopcornFX::CParticleSamplerCPU_DoubleCurve const *, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleContextInstance const *)"
    }
   ],
-  "0x0000000140FE5F20": [
+  "0x0000000140F61C50": [
    {
     "symbol": "?Transform@CParticleSamplerDescriptor_AnimTrack_Default@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV?$TStridedMemoryView@$$CBH$0?0@2@I@Z",
     "name": "public: virtual void __cdecl PopcornFX::CParticleSamplerDescriptor_AnimTrack_Default::Transform(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<int const, -1> const &, unsigned int) const"
    }
   ],
-  "0x0000000140FE5F70": [
+  "0x0000000140F61CA0": [
    {
     "symbol": "?SamplePosition@CParticleSamplerDescriptor_AnimTrack_Default@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV?$TStridedMemoryView@$$CBH$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CParticleSamplerDescriptor_AnimTrack_Default::SamplePosition(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<int const, -1> const &) const"
    }
   ],
-  "0x0000000140FE5FD0": [
+  "0x0000000140F61D00": [
    {
     "symbol": "?SampleScale@CParticleSamplerDescriptor_AnimTrack_Default@PopcornFX@@UEBAXAEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV?$TStridedMemoryView@$$CBH$0?0@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CParticleSamplerDescriptor_AnimTrack_Default::SampleScale(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<int const, -1> const &) const"
    }
   ],
-  "0x0000000140FEC1F0": [
+  "0x0000000140F67F20": [
    {
     "symbol": "??$RotateVector@M@?$TQuaternion@M@PopcornFX@@QEBA?AV?$TVector@M$02@1@AEBV21@@Z",
     "name": "public: class PopcornFX::TVector<float, 3> __cdecl PopcornFX::TQuaternion<float>::RotateVector<float>(class PopcornFX::TVector<float, 3> const &) const"
    }
   ],
-  "0x0000000140FEC320": [
+  "0x0000000140F68050": [
    {
     "symbol": "??$FromEuler@M@Quaternion@Transforms@PopcornFX@@YA?AV?$TQuaternion@M@2@AEBV?$TVector@M$02@2@@Z",
     "name": "class PopcornFX::TQuaternion<float> __cdecl PopcornFX::Transforms::Quaternion::FromEuler<float>(class PopcornFX::TVector<float, 3> const &)"
    }
   ],
-  "0x0000000140FEECF0": [
+  "0x0000000140F6AA20": [
    {
     "symbol": "?EventCountBetweenTimestamps@CParticleSamplerDescriptor_EventStream_DefaultInline@PopcornFX@@UEBAIAEBV?$TStridedMemoryView@$$CBM$0?0@2@0AEBV?$TStridedMemoryView@I$0?0@2@@Z",
     "name": "public: virtual unsigned int __cdecl PopcornFX::CParticleSamplerDescriptor_EventStream_DefaultInline::EventCountBetweenTimestamps(class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<unsigned int, -1> const &) const"
    }
   ],
-  "0x0000000140FEF7E0": [
+  "0x0000000140F6B510": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@V?$TVector@H$02@PopcornFX@@$0?0@PopcornFX@@PEBVCParticleSamplerCPU_EventStream@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@H$01@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@AEBV52@AEBV52@AEBV52@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3>, -1> const &, class PopcornFX::CParticleSamplerCPU_EventStream const *, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 2> const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000140FF25C0": [
+  "0x0000000140F6E2F0": [
    {
     "symbol": "?Sample@CParticleSamplerDescriptor_Turbulence_VectorField@PopcornFX@@UEBA_NAEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@MAEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CParticleSamplerDescriptor_Turbulence_VectorField::Sample(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, float, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &) const"
    }
   ],
-  "0x000000014100D090": [
+  "0x0000000140F88DC0": [
    {
     "symbol": "?Inverse@?$TQuaternion@M@PopcornFX@@QEBA?AV12@XZ",
     "name": "public: class PopcornFX::TQuaternion<float> __cdecl PopcornFX::TQuaternion<float>::Inverse(void) const"
    }
   ],
-  "0x000000014100D380": [
+  "0x0000000140F890B0": [
    {
     "symbol": "?_FnMathsMortonEncode3@Vanilla@CPU@ParticleScript@PopcornFX@@YAXAEBV?$TStridedMemoryView@H$0?0@4@AEBV?$TStridedMemoryView@$$CBV?$TVector@H$02@PopcornFX@@$0?0@4@@Z",
     "name": "void __cdecl PopcornFX::ParticleScript::CPU::Vanilla::_FnMathsMortonEncode3(class PopcornFX::TStridedMemoryView<int, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3> const, -1> const &)"
    }
   ],
-  "0x000000014100D840": [
+  "0x0000000140F89570": [
    {
     "symbol": "?_FnMathsMortonDecode3@Vanilla@CPU@ParticleScript@PopcornFX@@YAXAEBV?$TStridedMemoryView@V?$TVector@H$02@PopcornFX@@$0?0@4@AEBV?$TStridedMemoryView@$$CBH$0?0@4@@Z",
     "name": "void __cdecl PopcornFX::ParticleScript::CPU::Vanilla::_FnMathsMortonDecode3(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3>, -1> const &, class PopcornFX::TStridedMemoryView<int const, -1> const &)"
    }
   ],
-  "0x00000001410225C0": [
+  "0x0000000140F9E2F0": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBUSStridedMemoryViewRawStorage@PopcornFX@@PEBUSParticleImplementationSpatialCPU@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@PEBVCParticleSamplerCPU_Curve@2@HPEBVCParticleContextScene@2@PEBVCParticleContextInstance@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SParticleImplementationSpatialCPU const *, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, class PopcornFX::CParticleSamplerCPU_Curve const *, int, class PopcornFX::CParticleContextScene const *, class PopcornFX::CParticleContextInstance const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000141022600": [
+  "0x0000000140F9E330": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBUSStridedMemoryViewRawStorage@PopcornFX@@PEBUSParticleImplementationSpatialCPU@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@HHHHPEBVCParticleContextScene@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, struct PopcornFX::SStridedMemoryViewRawStorage const &, struct PopcornFX::SParticleImplementationSpatialCPU const *, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &, int, int, int, int, class PopcornFX::CParticleContextScene const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x00000001410326D0": [
+  "0x0000000140FAE400": [
    {
     "symbol": "?Finalize@?$SProximityQueryFunctor_Average@U?$SProximityContentSpatialHash@USParticleProximityEntry@PopcornFX@@@PopcornFX@@V?$TVector@H$01@2@@CPU@ParticleScript@PopcornFX@@QEAAXXZ",
     "name": "public: void __cdecl PopcornFX::ParticleScript::CPU::SProximityQueryFunctor_Average<struct PopcornFX::SProximityContentSpatialHash<struct PopcornFX::SParticleProximityEntry>, class PopcornFX::TVector<int, 2>>::Finalize(void)"
    }
   ],
-  "0x0000000141032800": [
+  "0x0000000140FAE530": [
    {
     "symbol": "?Finalize@?$SProximityQueryFunctor_Average@U?$SProximityContentSpatialHash@USParticleProximityEntry@PopcornFX@@@PopcornFX@@V?$TVector@M$02@2@@CPU@ParticleScript@PopcornFX@@QEAAXXZ",
     "name": "public: void __cdecl PopcornFX::ParticleScript::CPU::SProximityQueryFunctor_Average<struct PopcornFX::SProximityContentSpatialHash<struct PopcornFX::SParticleProximityEntry>, class PopcornFX::TVector<float, 3>>::Finalize(void)"
    }
   ],
-  "0x000000014103F630": [
+  "0x0000000140FBB360": [
    {
     "symbol": "?Call@?$TGenericCallerN@V?$TVector@H$01@PopcornFX@@AEBV?$TStridedMemoryView@$$CBV?$TVector@H$01@PopcornFX@@$0?0@2@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<class PopcornFX::TVector<int, 2>, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 2> const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x000000014103F680": [
+  "0x0000000140FBB3B0": [
    {
     "symbol": "?Call@?$TGenericCallerN@V?$TVector@H$00@PopcornFX@@AEBV?$TStridedMemoryView@$$CBV?$TVector@H$00@PopcornFX@@$0?0@2@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<class PopcornFX::TVector<int, 1>, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 1> const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x000000014103F6B0": [
+  "0x0000000140FBB3E0": [
    {
     "symbol": "?Call@?$TGenericCallerN@V?$TVector@M$01@PopcornFX@@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$01@PopcornFX@@$0?0@2@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<class PopcornFX::TVector<float, 2>, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 2> const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x000000014103F700": [
+  "0x0000000140FBB430": [
    {
     "symbol": "?Call@?$TGenericCallerN@V?$TVector@M$00@PopcornFX@@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$00@PopcornFX@@$0?0@2@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<class PopcornFX::TVector<float, 1>, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 1> const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x000000014103F830": [
+  "0x0000000140FBB560": [
    {
     "symbol": "?Call@?$TGenericCallerN@V?$TVector@H$01@PopcornFX@@AEBV?$TStridedMemoryView@$$CBV?$TVector@H$01@PopcornFX@@$0?0@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<class PopcornFX::TVector<int, 2>, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 2> const, -1> const &>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000141047D00": [
+  "0x0000000140FC3A30": [
    {
     "symbol": "?ValueAtRightBound@CCurveDescriptor@PopcornFX@@UEBA?BV?$TVector@M$03@2@XZ",
     "name": "public: virtual class PopcornFX::TVector<float, 4> const __cdecl PopcornFX::CCurveDescriptor::ValueAtRightBound(void) const"
    }
   ],
-  "0x0000000141048030": [
+  "0x0000000140FC3D60": [
    {
     "symbol": "?_ComputeParametricDomain@CCurveDescriptor@PopcornFX@@IEBA?AV?$TVector@M$01@2@XZ",
     "name": "protected: class PopcornFX::TVector<float, 2> __cdecl PopcornFX::CCurveDescriptor::_ComputeParametricDomain(void) const"
    }
   ],
-  "0x000000014104E4F0": [
+  "0x0000000140FCA220": [
    {
     "symbol": "??$FromQuaternion@M@Euler@Transforms@PopcornFX@@YA?AV?$TVector@M$02@2@AEBV?$TQuaternion@M@2@@Z",
     "name": "class PopcornFX::TVector<float, 3> __cdecl PopcornFX::Transforms::Euler::FromQuaternion<float>(class PopcornFX::TQuaternion<float> const &)"
    }
   ],
-  "0x000000014104FA80": [
+  "0x0000000140FCB7B0": [
    {
     "symbol": "?BuildLocalBox@CShapeDescriptor_Cylinder@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_Cylinder::BuildLocalBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x00000001410557A0": [
+  "0x0000000140FD14D0": [
    {
     "symbol": "?BuildTransformedBox@CShapeDescriptor_Sphere@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_Sphere::BuildTransformedBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x000000014105E090": [
+  "0x0000000140FD9DC0": [
    {
     "symbol": "?BuildLocalBox@CShapeDescriptor_Cone@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_Cone::BuildLocalBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x0000000141063E80": [
+  "0x0000000140FDFBB0": [
    {
     "symbol": "??$_AbstractStreamFromInternalIndexImpl@V?$TVector@M$02@PopcornFX@@@CMeshVStream@PopcornFX@@CA?AV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@1@AEAV01@V?$TGuid@I@1@@Z",
     "name": "private: static class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> __cdecl PopcornFX::CMeshVStream::_AbstractStreamFromInternalIndexImpl<class PopcornFX::TVector<float, 3>>(class PopcornFX::CMeshVStream &, class PopcornFX::TGuid<unsigned int>)"
    }
   ],
-  "0x0000000141063F20": [
+  "0x0000000140FDFC50": [
    {
     "symbol": "??$_AbstractStreamFromInternalIndexImpl@V?$TVector@M$03@PopcornFX@@@CMeshVStream@PopcornFX@@CA?AV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@1@AEAV01@V?$TGuid@I@1@@Z",
     "name": "private: static class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> __cdecl PopcornFX::CMeshVStream::_AbstractStreamFromInternalIndexImpl<class PopcornFX::TVector<float, 4>>(class PopcornFX::CMeshVStream &, class PopcornFX::TGuid<unsigned int>)"
    }
   ],
-  "0x0000000141066B30": [
+  "0x0000000140FE2860": [
    {
     "symbol": "?BuildLocalBox@CShapeDescriptor_Capsule@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_Capsule::BuildLocalBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x0000000141071D30": [
+  "0x0000000140FEDA60": [
    {
     "symbol": "?BuildLocalBox@CShapeDescriptor_Box@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_Box::BuildLocalBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x00000001410750C0": [
+  "0x0000000140FF0DF0": [
    {
     "symbol": "?BuildLocalBox@CShapeDescriptor_ComplexEllipsoid@PopcornFX@@UEBAXAEAV?$TPrimitiveAABB@M$02@2@@Z",
     "name": "public: virtual void __cdecl PopcornFX::CShapeDescriptor_ComplexEllipsoid::BuildLocalBox(class PopcornFX::TPrimitiveAABB<float, 3> &) const"
    }
   ],
-  "0x000000014107AA00": [
+  "0x0000000140FF6730": [
    {
     "symbol": "?RandRangeBatch@CRandomContext@PopcornFX@@QEBAXAEBV?$TMemoryView@M@2@PEBV?$TVector@M$00@2@I1III@Z",
     "name": "public: void __cdecl PopcornFX::CRandomContext::RandRangeBatch(class PopcornFX::TMemoryView<float> const &, class PopcornFX::TVector<float, 1> const *, unsigned int, class PopcornFX::TVector<float, 1> const *, unsigned int, unsigned int, unsigned int) const"
    }
   ],
-  "0x000000014107BFC0": [
+  "0x0000000140FF7CF0": [
    {
     "symbol": "?Project@CShapeDescriptor@PopcornFX@@UEBA_NAEBV?$TMatrix@M$03$03@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@V?$TVector@H$02@PopcornFX@@$0?0@2@@Z",
     "name": "public: virtual bool __cdecl PopcornFX::CShapeDescriptor::Project(class PopcornFX::TMatrix<float, 4, 4> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3>, -1> const &) const"
    }
   ],
-  "0x000000014107CA20": [
+  "0x0000000140FF8750": [
    {
     "symbol": "?RotateFloat3Stream_Aligned16@SIMD_SSE@PopcornFX@@YAXAEBVFloat4x4@12@PEAV?$TVector@M$02@2@I@Z",
     "name": "void __cdecl PopcornFX::SIMD_SSE::RotateFloat3Stream_Aligned16(class PopcornFX::SIMD_SSE::Float4x4 const &, class PopcornFX::TVector<float, 3> *, unsigned int)"
    }
   ],
-  "0x000000014107D230": [
+  "0x0000000140FF8F60": [
    {
     "symbol": "?HandleGenericFp16ToFp32@Internal@Converters@SIMD_SSE@PopcornFX@@YAXVFloat4@34@AEAV534@1@Z",
     "name": "void __cdecl PopcornFX::SIMD_SSE::Converters::Internal::HandleGenericFp16ToFp32(class PopcornFX::SIMD_SSE::Float4, class PopcornFX::SIMD_SSE::Float4 &, class PopcornFX::SIMD_SSE::Float4 &)"
    }
   ],
-  "0x000000014107DB50": [
+  "0x0000000140FF9880": [
    {
     "symbol": "?SampleSimplexNoise4D@Noise@PopcornFX@@YAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$03@PopcornFX@@$0?0@2@@Z",
     "name": "void __cdecl PopcornFX::Noise::SampleSimplexNoise4D(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4> const, -1> const &)"
    }
   ],
-  "0x000000014107E200": [
+  "0x0000000140FF9F30": [
    {
     "symbol": "?SampleSimplexNoiseDerivative4D@Noise@PopcornFX@@YAXAEBV?$TStridedMemoryView@V?$TVector@M$03@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$03@PopcornFX@@$0?0@2@@Z",
     "name": "void __cdecl PopcornFX::Noise::SampleSimplexNoiseDerivative4D(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 4> const, -1> const &)"
    }
   ],
-  "0x000000014107EF10": [
+  "0x0000000140FFAC40": [
    {
     "symbol": "?SampleSimplexNoiseDerivative3D@Noise@PopcornFX@@YAXAEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TStridedMemoryView@$$CBV?$TVector@M$02@PopcornFX@@$0?0@2@@Z",
     "name": "void __cdecl PopcornFX::Noise::SampleSimplexNoiseDerivative3D(class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3> const, -1> const &)"
    }
   ],
-  "0x0000000141080C40": [
+  "0x0000000140FFC970": [
    {
     "symbol": "?SampleSimplexNoise1D@Noise@PopcornFX@@YAXAEBV?$TStridedMemoryView@M$0?0@2@AEBV?$TStridedMemoryView@$$CBM$0?0@2@@Z",
     "name": "void __cdecl PopcornFX::Noise::SampleSimplexNoise1D(class PopcornFX::TStridedMemoryView<float, -1> const &, class PopcornFX::TStridedMemoryView<float const, -1> const &)"
    }
   ],
-  "0x0000000141088120": [
+  "0x0000000141003E50": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@H$0?0@PopcornFX@@V?$TGuid@I@2@AEBV?$TStridedMemoryView@$$CBH$0?0@2@IAEBV42@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<int, -1> const &, class PopcornFX::TGuid<unsigned int>, class PopcornFX::TStridedMemoryView<int const, -1> const &, unsigned int, class PopcornFX::TStridedMemoryView<int const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x0000000141088150": [
+  "0x0000000141003E80": [
    {
     "symbol": "?Call@?$TGenericCallerN@XAEBV?$TStridedMemoryView@H$0?0@PopcornFX@@V?$TGuid@I@2@HAEBV?$TStridedMemoryView@$$CBV?$TVector@H$02@PopcornFX@@$0?0@2@PEBVCParticleEvaluationContext@2@@Binders@Compiler@PopcornFX@@SAXPEBUSArgHolder@4@IPEAX1@Z",
     "name": "public: static void __cdecl PopcornFX::Compiler::Binders::TGenericCallerN<void, class PopcornFX::TStridedMemoryView<int, -1> const &, class PopcornFX::TGuid<unsigned int>, int, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<int, 3> const, -1> const &, class PopcornFX::CParticleEvaluationContext const *>::Call(struct PopcornFX::SArgHolder const *, unsigned int, void *, void *)"
    }
   ],
-  "0x00000001410BD890": [
+  "0x00000001410395C0": [
    {
     "symbol": "?_InternalEval_Linear@?$TInterpolableVectorArrayView_EvalCore@$$CBV?$TVector@M$02@PopcornFX@@$0A@@PopcornFX@@SAXPEBV?$TInterpolableVectorArrayView@$$CBV?$TVector@M$02@PopcornFX@@@2@AEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TMemoryView@$$CBM@2@@Z",
     "name": "public: static void __cdecl PopcornFX::TInterpolableVectorArrayView_EvalCore<class PopcornFX::TVector<float, 3> const, 0>::_InternalEval_Linear(class PopcornFX::TInterpolableVectorArrayView<class PopcornFX::TVector<float, 3> const> const *, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TMemoryView<float const> const &)"
    }
   ],
-  "0x00000001410BDDD0": [
+  "0x0000000141039B00": [
    {
     "symbol": "?_InternalEval_Hermite@?$TInterpolableVectorArrayView_EvalCore@$$CBV?$TVector@M$02@PopcornFX@@$0A@@PopcornFX@@SAXPEBV?$TInterpolableVectorArrayView@$$CBV?$TVector@M$02@PopcornFX@@@2@AEBV?$TStridedMemoryView@V?$TVector@M$02@PopcornFX@@$0?0@2@AEBV?$TMemoryView@$$CBM@2@@Z",
     "name": "public: static void __cdecl PopcornFX::TInterpolableVectorArrayView_EvalCore<class PopcornFX::TVector<float, 3> const, 0>::_InternalEval_Hermite(class PopcornFX::TInterpolableVectorArrayView<class PopcornFX::TVector<float, 3> const> const *, class PopcornFX::TStridedMemoryView<class PopcornFX::TVector<float, 3>, -1> const &, class PopcornFX::TMemoryView<float const> const &)"
    }
   ],
-  "0x00000001410C1CF0": [
+  "0x000000014103DA20": [
    {
     "symbol": "?Convert_BGRA4G_BGRA8G@Conversion@Imaging@PopcornFX@@YA?AV?$TRefPtr@VCRefCountedMemoryBuffer@PopcornFX@@@3@AEBV43@AEBV?$TVector@I$02@3@W4EFormat@CImage@3@2PEBUSImageConvertSettings@3@@Z",
     "name": "class PopcornFX::TRefPtr<class PopcornFX::CRefCountedMemoryBuffer> __cdecl PopcornFX::Imaging::Conversion::Convert_BGRA4G_BGRA8G(class PopcornFX::TRefPtr<class PopcornFX::CRefCountedMemoryBuffer> const &, class PopcornFX::TVector<unsigned int, 3> const &, enum PopcornFX::CImage::EFormat, enum PopcornFX::CImage::EFormat, struct PopcornFX::SImageConvertSettings const *)"
    }
   ],
-  "0x00000001410C7050": [
+  "0x0000000141042D80": [
    {
     "symbol": "?_InternalSampleStream_R32F_R32F_Linear_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_R32F_R32F_Linear_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410C7840": [
+  "0x0000000141043570": [
    {
     "symbol": "?_InternalSampleStream_BGRA8_RGBA32F_Linear_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_BGRA8_RGBA32F_Linear_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410C8B70": [
+  "0x00000001410448A0": [
    {
     "symbol": "?_InternalSampleStream_RGBA32F_RGBA32F_Linear_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_RGBA32F_RGBA32F_Linear_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410CC2F0": [
+  "0x0000000141048020": [
    {
     "symbol": "?AbstractElementStreamDescriptorFromInternalIndex@CVertexStreamDescriptor@PopcornFX@@QEBA?AUSVertexElementStreamDescriptor@2@V?$TGuid@I@2@@Z",
     "name": "public: struct PopcornFX::SVertexElementStreamDescriptor __cdecl PopcornFX::CVertexStreamDescriptor::AbstractElementStreamDescriptorFromInternalIndex(class PopcornFX::TGuid<unsigned int>) const"
    }
   ],
-  "0x00000001410CC820": [
+  "0x0000000141048550": [
    {
     "symbol": "?_Copy_StreamedToStreamed@PopcornFX@@YAXAEBUSVStreamCode@1@PEBE0PEAEI@Z",
     "name": "void __cdecl PopcornFX::_Copy_StreamedToStreamed(struct PopcornFX::SVStreamCode const &, unsigned char const *, struct PopcornFX::SVStreamCode const &, unsigned char *, unsigned int)"
    }
   ],
-  "0x00000001410CC940": [
+  "0x0000000141048670": [
    {
     "symbol": "?_Copy_InterleavedToStreamed@PopcornFX@@YAXAEBUSVStreamCode@1@PEBEI0PEAEI@Z",
     "name": "void __cdecl PopcornFX::_Copy_InterleavedToStreamed(struct PopcornFX::SVStreamCode const &, unsigned char const *, unsigned int, struct PopcornFX::SVStreamCode const &, unsigned char *, unsigned int)"
    }
   ],
-  "0x00000001410CC9E0": [
+  "0x0000000141048710": [
    {
     "symbol": "?_Copy_StreamedToInterleaved@PopcornFX@@YAXAEBUSVStreamCode@1@PEBE0PEAEII@Z",
     "name": "void __cdecl PopcornFX::_Copy_StreamedToInterleaved(struct PopcornFX::SVStreamCode const &, unsigned char const *, struct PopcornFX::SVStreamCode const &, unsigned char *, unsigned int, unsigned int)"
    }
   ],
-  "0x00000001410CD780": [
+  "0x00000001410494B0": [
    {
     "symbol": "??$_Copy@$$CBUSVStreamCode@PopcornFX@@VTMemoryView@2@@?$TArray_Base@USVStreamCode@PopcornFX@@V?$TSemiDynamicArray_BaseContainerImpl@USVStreamCode@PopcornFX@@$05V?$TArrayStaticController@$0A@$07$07$0A@$01@2@U?$HasTrivialRelocate@USVStreamCode@PopcornFX@@@TTypeTraits@2@@2@@PopcornFX@@IEAAXAEBV?$TMemoryView@$$CBUSVStreamCode@PopcornFX@@@1@@Z",
     "name": "protected: void __cdecl PopcornFX::TArray_Base<struct PopcornFX::SVStreamCode, class PopcornFX::TSemiDynamicArray_BaseContainerImpl<struct PopcornFX::SVStreamCode, 6, class PopcornFX::TArrayStaticController<0, 8, 8, 0, 2>, struct PopcornFX::TTypeTraits::HasTrivialRelocate<struct PopcornFX::SVStreamCode>>>::_Copy<struct PopcornFX::SVStreamCode const, class PopcornFX::TMemoryView>(class PopcornFX::TMemoryView<struct PopcornFX::SVStreamCode const> const &)"
    }
   ],
-  "0x00000001410CF520": [
+  "0x000000014104B250": [
    {
     "symbol": "?Reformat@CMeshIStream@PopcornFX@@QEAA_NW4EFormat@12@@Z",
     "name": "public: bool __cdecl PopcornFX::CMeshIStream::Reformat(enum PopcornFX::CMeshIStream::EFormat)"
    }
   ],
-  "0x00000001410CFC00": [
+  "0x000000014104B930": [
    {
     "symbol": "??$_ConsumeStream_D@GUTDataAccessorGeneric@PopcornFX@@@SMeshTriangleDensityIterator@PopcornFX@@QEAAMIAEBV?$TMemoryView@M@1@@Z",
     "name": "public: float __cdecl PopcornFX::SMeshTriangleDensityIterator::_ConsumeStream_D<unsigned short, struct PopcornFX::TDataAccessorGeneric>(unsigned int, class PopcornFX::TMemoryView<float> const &)"
    }
   ],
-  "0x00000001410D0100": [
+  "0x000000014104BE30": [
    {
     "symbol": "??$_ConsumeStream@GUTDataAccessorGeneric@PopcornFX@@@SMeshTriangleDensityIterator@PopcornFX@@QEAAMIAEBV?$TMemoryView@M@1@@Z",
     "name": "public: float __cdecl PopcornFX::SMeshTriangleDensityIterator::_ConsumeStream<unsigned short, struct PopcornFX::TDataAccessorGeneric>(unsigned int, class PopcornFX::TMemoryView<float> const &)"
    }
   ],
-  "0x00000001410D10E0": [
+  "0x000000014104CE10": [
    {
     "symbol": "??$_ConsumeStream_D@IUTDataAccessorGeneric@PopcornFX@@@SMeshTriangleDensityIterator@PopcornFX@@QEAAMIAEBV?$TMemoryView@M@1@@Z",
     "name": "public: float __cdecl PopcornFX::SMeshTriangleDensityIterator::_ConsumeStream_D<unsigned int, struct PopcornFX::TDataAccessorGeneric>(unsigned int, class PopcornFX::TMemoryView<float> const &)"
    }
   ],
-  "0x00000001410D15D0": [
+  "0x000000014104D300": [
    {
     "symbol": "??$_ConsumeStream@IUTDataAccessorGeneric@PopcornFX@@@SMeshTriangleDensityIterator@PopcornFX@@QEAAMIAEBV?$TMemoryView@M@1@@Z",
     "name": "public: float __cdecl PopcornFX::SMeshTriangleDensityIterator::_ConsumeStream<unsigned int, struct PopcornFX::TDataAccessorGeneric>(unsigned int, class PopcornFX::TMemoryView<float> const &)"
    }
   ],
-  "0x00000001410D4100": [
+  "0x000000014104FE30": [
    {
     "symbol": "?SimulateSplitCost@CPvMeshKdTreeBuilder@PopcornFX@@QEAAMPEAUSBuilerNode@12@MIAEBV?$TVector@M$02@2@PEBM@Z",
     "name": "public: float __cdecl PopcornFX::CPvMeshKdTreeBuilder::SimulateSplitCost(struct PopcornFX::CPvMeshKdTreeBuilder::SBuilerNode *, float, unsigned int, class PopcornFX::TVector<float, 3> const &, float const *)"
    }
   ],
-  "0x00000001410D5800": [
+  "0x0000000141051530": [
    {
     "symbol": "??$QuickSort@V?$TSortDefaultCompare@PEAI@PopcornFX@@PEAI@PopcornFX@@YAXPEAI0@Z",
     "name": "void __cdecl PopcornFX::QuickSort<class PopcornFX::TSortDefaultCompare<unsigned int *>, unsigned int *>(unsigned int *, unsigned int *)"
    }
   ],
-  "0x00000001410D9A20": [
+  "0x0000000141055750": [
    {
     "symbol": "?ExtractColorBlock@SDXTCompressionHelper@PopcornFX@@SAXPEBV?$TVector@E$03@2@AEBV?$TVector@I$01@2@1AEAUSColorBlock@CImageCompressionDXT@2@@Z",
     "name": "public: static void __cdecl PopcornFX::SDXTCompressionHelper::ExtractColorBlock(class PopcornFX::TVector<unsigned char, 4> const *, class PopcornFX::TVector<unsigned int, 2> const &, class PopcornFX::TVector<unsigned int, 2> const &, struct PopcornFX::CImageCompressionDXT::SColorBlock &)"
    }
   ],
-  "0x00000001410DAB60": [
+  "0x0000000141056890": [
    {
     "symbol": "?CompressDXT1@CImageCompressionDXT@PopcornFX@@SAXAEBUSColorBlock@12@IIAEAUSDXTColorBlock@12@@Z",
     "name": "public: static void __cdecl PopcornFX::CImageCompressionDXT::CompressDXT1(struct PopcornFX::CImageCompressionDXT::SColorBlock const &, unsigned int, unsigned int, struct PopcornFX::CImageCompressionDXT::SDXTColorBlock &)"
    }
   ],
-  "0x00000001410DB010": [
+  "0x0000000141056D40": [
    {
     "symbol": "?Compress@CImageCompressionDXT@PopcornFX@@SAXAEBUSColorBlock@12@IIAEAUSDXTColorBlock@12@@Z",
     "name": "public: static void __cdecl PopcornFX::CImageCompressionDXT::Compress(struct PopcornFX::CImageCompressionDXT::SColorBlock const &, unsigned int, unsigned int, struct PopcornFX::CImageCompressionDXT::SDXTColorBlock &)"
    }
   ],
-  "0x00000001410DB990": [
+  "0x00000001410576C0": [
    {
     "symbol": "?Transcode_ColorRemap@CImageCompressionDXT@PopcornFX@@SAXPEBXPEAXW4EFormat@CImage@2@AEBV?$TVector@I$01@2@PEBE@Z",
     "name": "public: static void __cdecl PopcornFX::CImageCompressionDXT::Transcode_ColorRemap(void const *, void *, enum PopcornFX::CImage::EFormat, class PopcornFX::TVector<unsigned int, 2> const &, unsigned char const *)"
    }
   ],
-  "0x00000001410DBC70": [
+  "0x00000001410579A0": [
    {
     "symbol": "?Decompress@CImageCompressionDXT@PopcornFX@@SAXAEBUSDXTInterpolatedAlphaBlock@12@AEAUSColorBlock@12@@Z",
     "name": "public: static void __cdecl PopcornFX::CImageCompressionDXT::Decompress(struct PopcornFX::CImageCompressionDXT::SDXTInterpolatedAlphaBlock const &, struct PopcornFX::CImageCompressionDXT::SColorBlock &)"
    }
   ],
-  "0x00000001410DD930": [
+  "0x0000000141059660": [
    {
     "symbol": "?_InternalSampleStream_R32F_R32F_Point_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_R32F_R32F_Point_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410DE900": [
+  "0x000000014105A630": [
    {
     "symbol": "?_InternalSampleStream_RGBA32F_RGBA32F_Point_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_RGBA32F_RGBA32F_Point_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410DEF80": [
+  "0x000000014105ACB0": [
    {
     "symbol": "?_InternalSampleStream_DXT1_RGBA32F_Point_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_DXT1_RGBA32F_Point_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410DF470": [
+  "0x000000014105B1A0": [
    {
     "symbol": "?_InternalSamplePoint_DXT1_RGBA32F@CImageSampler@PopcornFX@@IEBA?AV?$TVector@M$03@2@AEBV?$TVector@M$01@2@W4ETexcoordMode@CImageSamplerInterface@2@@Z",
     "name": "protected: class PopcornFX::TVector<float, 4> __cdecl PopcornFX::CImageSampler::_InternalSamplePoint_DXT1_RGBA32F(class PopcornFX::TVector<float, 2> const &, enum PopcornFX::CImageSamplerInterface::ETexcoordMode) const"
    }
   ],
-  "0x00000001410DF7F0": [
+  "0x000000014105B520": [
    {
     "symbol": "?_InternalSampleStream_BGRA4_RGBA32F_Point_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_BGRA4_RGBA32F_Point_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410DFC40": [
+  "0x000000014105B970": [
    {
     "symbol": "?_InternalSampleStream_BGRA8_RGBA32F_Point_Clamp@Vanilla@PopcornFX@@YAXAEBUSImageSamplerData@2@PEBMPEAMI@Z",
     "name": "void __cdecl PopcornFX::Vanilla::_InternalSampleStream_BGRA8_RGBA32F_Point_Clamp(struct PopcornFX::SImageSamplerData const &, float const *, float *, unsigned int)"
    }
   ],
-  "0x00000001410DFE40": [
+  "0x000000014105BB70": [
    {
     "symbol": "?RayTraceTriangle@Colliders@PopcornFX@@YA_NAEBV?$TPrimitiveRay@M$02@2@AEBUSTriangleTraceAccelerator@12@AEAUSTraceResult@12@@Z",
     "name": "bool __cdecl PopcornFX::Colliders::RayTraceTriangle(class PopcornFX::TPrimitiveRay<float, 3> const &, struct PopcornFX::Colliders::STriangleTraceAccelerator const &, struct PopcornFX::Colliders::STraceResult &)"
    }
   ],
-  "0x00000001410E00D0": [
+  "0x000000014105BE00": [
    {
     "symbol": "??0STriangleTraceAccelerator@Colliders@PopcornFX@@QEAA@AEBV?$TVector@M$02@2@00@Z",
     "name": "public: __cdecl PopcornFX::Colliders::STriangleTraceAccelerator::STriangleTraceAccelerator(class PopcornFX::TVector<float, 3> const &, class PopcornFX::TVector<float, 3> const &, class PopcornFX::TVector<float, 3> const &)"
    }
   ],
-  "0x00000001410E0330": [
+  "0x000000014105C060": [
    {
     "symbol": "?RayTraceCulledTriangle@Colliders@PopcornFX@@YA_NAEBV?$TPrimitiveRay@M$02@2@AEBUSTriangleTraceAccelerator@12@AEAUSTraceResult@12@@Z",
     "name": "bool __cdecl PopcornFX::Colliders::RayTraceCulledTriangle(class PopcornFX::TPrimitiveRay<float, 3> const &, struct PopcornFX::Colliders::STriangleTraceAccelerator const &, struct PopcornFX::Colliders::STraceResult &)"
    }
   ],
-  "0x0000000141142990": [
+  "0x00000001410BE350": [
    {
     "symbol": "?sync@?$basic_filebuf@DU?$char_traits@D@blz@@@blz@@MEAAHXZ",
     "name": "protected: virtual int __cdecl blz::basic_filebuf<char, struct blz::char_traits<char>>::sync(void)"
    }
   ],
-  "0x0000000141142A60": [
+  "0x00000001410BE420": [
    {
     "symbol": "?seekoff@?$basic_filebuf@DU?$char_traits@D@blz@@@blz@@MEAA?AV?$fpos@U_Mbstatet@@@2@_JII@Z",
     "name": "protected: virtual class blz::fpos<struct _Mbstatet> __cdecl blz::basic_filebuf<char, struct blz::char_traits<char>>::seekoff(__int64, unsigned int, unsigned int)"
    }
   ],
-  "0x0000000141142BC0": [
+  "0x00000001410BE580": [
    {
     "symbol": "?overflow@?$basic_filebuf@DU?$char_traits@D@blz@@@blz@@MEAAHH@Z",
     "name": "protected: virtual int __cdecl blz::basic_filebuf<char, struct blz::char_traits<char>>::overflow(int)"
    }
   ],
-  "0x0000000141142CF0": [
+  "0x00000001410BE6B0": [
    {
     "symbol": "?pbackfail@?$basic_filebuf@DU?$char_traits@D@blz@@@blz@@MEAAHH@Z",
     "name": "protected: virtual int __cdecl blz::basic_filebuf<char, struct blz::char_traits<char>>::pbackfail(int)"
    }
   ],
-  "0x0000000141143220": [
+  "0x00000001410BEBE0": [
    {
     "symbol": "?close@?$basic_filebuf@DU?$char_traits@D@blz@@@blz@@QEAAPEAV12@XZ",
     "name": "public: class blz::basic_filebuf<char, struct blz::char_traits<char>> * __cdecl blz::basic_filebuf<char, struct blz::char_traits<char>>::close(void)"
    }
   ],
-  "0x00000001411A51E0": [
+  "0x0000000141120B20": [
    {
     "symbol": "?IsInitialized@UpdateStatsBulk@Client@Net@W3@@UEBA_NXZ",
     "name": "public: virtual bool __cdecl W3::Net::Client::UpdateStatsBulk::IsInitialized(void) const"
    }
   ],
-  "0x000000014132BD20": [
+  "0x00000001412A5770": [
    {
     "symbol": "??0RegexError@Scintilla@@QEAA@XZ",
     "name": "public: __cdecl Scintilla::RegexError::RegexError(void)"
    }
   ],
-  "0x000000014133A620": [
+  "0x00000001412B3B70": [
    {
     "symbol": "?GetAchievement@CAchievements@@QEBAPEBVAchievement@1@AEBV?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@@Z",
     "name": "public: class CAchievements::Achievement const * __cdecl CAchievements::GetAchievement(class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> const &) const"
    }
   ],
-  "0x000000014133F8B0": [
+  "0x00000001412B8DF0": [
    {
     "symbol": "?rehash@?$chained_hash_table@U?$unordered_multimap_traits@IU?$pair@V?$weak_ptr@VFaceFXSharedActor@FacialAnimation@@@blz@@V?$weak_ptr@VFaceFXSharedAnimationSet@FacialAnimation@@@2@@blz@@@blz@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIU?$pair@V?$weak_ptr@VFaceFXSharedActor@FacialAnimation@@@blz@@V?$weak_ptr@VFaceFXSharedAnimationSet@FacialAnimation@@@2@@blz@@@blz@@@2@@blz@@QEAAX_K@Z",
     "name": "public: void __cdecl blz::chained_hash_table<struct blz::unordered_multimap_traits<unsigned int, struct blz::pair<class blz::weak_ptr<class FacialAnimation::FaceFXSharedActor>, class blz::weak_ptr<class FacialAnimation::FaceFXSharedAnimationSet>>>, struct blz::hash<unsigned int>, struct blz::equal_to<unsigned int>, class blz::allocator<struct blz::pair<unsigned int const, struct blz::pair<class blz::weak_ptr<class FacialAnimation::FaceFXSharedActor>, class blz::weak_ptr<class FacialAnimation::FaceFXSharedAnimationSet>>>>>::rehash(unsigned __int64)"
    }
   ],
-  "0x00000001413608C0": [
+  "0x0000000141469930": [
    {
     "symbol": "?GetAssignedContentType@UploadFileInfo@@QEBA?AV?$basic_string@DU?$char_traits@D@blz@@V?$allocator@D@2@@blz@@XZ",
     "name": "public: class blz::basic_string<char, struct blz::char_traits<char>, class blz::allocator<char>> __cdecl UploadFileInfo::GetAssignedContentType(void) const"
    }
   ],
-  "0x0000000141398A20": [
+  "0x0000000141309BC0": [
    {
     "symbol": "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBVKeyModifiers@Scintilla@@I@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVKeyModifiers@Scintilla@@I@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBVKeyModifiers@Scintilla@@I@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBVKeyModifiers@Scintilla@@I@std@@PEAX@1@@Z",
     "name": "public: void __cdecl std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class Scintilla::KeyModifiers const, unsigned int>>>::_Erase_tree<class std::allocator<struct std::_Tree_node<struct std::pair<class Scintilla::KeyModifiers const, unsigned int>, void *>>>(class std::allocator<struct std::_Tree_node<struct std::pair<class Scintilla::KeyModifiers const, unsigned int>, void *>> &, struct std::_Tree_node<struct std::pair<class Scintilla::KeyModifiers const, unsigned int>, void *> *)"
    }
   ],
-  "0x0000000141398A80": [
+  "0x0000000141309C20": [
    {
     "symbol": "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CB_JH@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_JH@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CB_JH@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CB_JH@std@@PEAX@1@@Z",
     "name": "public: void __cdecl std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<__int64 const, int>>>::_Erase_tree<class std::allocator<struct std::_Tree_node<struct std::pair<__int64 const, int>, void *>>>(class std::allocator<struct std::_Tree_node<struct std::pair<__int64 const, int>, void *>> &, struct std::_Tree_node<struct std::pair<__int64 const, int>, void *> *)"
    }
   ],
-  "0x000000014143A280": [
+  "0x00000001413AB450": [
    {
     "symbol": "?Encrypt@SChannelFilter@cssl@@UEAA_NAEAUCipherTextBuffers@2@PEBEAEA_K@Z",
     "name": "public: virtual bool __cdecl cssl::SChannelFilter::Encrypt(struct cssl::CipherTextBuffers &, unsigned char const *, unsigned __int64 &)"
    }
   ],
-  "0x000000014143A410": [
+  "0x00000001413AB5E0": [
    {
     "symbol": "?Decrypt@SChannelFilter@cssl@@UEAA_NAEAUCipherTextBuffers@2@PEAEAEA_K@Z",
     "name": "public: virtual bool __cdecl cssl::SChannelFilter::Decrypt(struct cssl::CipherTextBuffers &, unsigned char *, unsigned __int64 &)"
    }
   ],
-  "0x000000014143EAE0": [
+  "0x00000001413AFC50": [
    {
     "symbol": "?seekoff@?$basic_stringbuf@_WU?$char_traits@_W@blz@@V?$allocator@_W@2@@blz@@MEAA?AV?$fpos@U_Mbstatet@@@2@_JII@Z",
     "name": "protected: virtual class blz::fpos<struct _Mbstatet> __cdecl blz::basic_stringbuf<wchar_t, struct blz::char_traits<wchar_t>, class blz::allocator<wchar_t>>::seekoff(__int64, unsigned int, unsigned int)"
    }
   ],
-  "0x000000014143EBB0": [
+  "0x00000001413AFD20": [
    {
     "symbol": "?overflow@?$basic_stringbuf@_WU?$char_traits@_W@blz@@V?$allocator@_W@2@@blz@@MEAAGG@Z",
     "name": "protected: virtual unsigned short __cdecl blz::basic_stringbuf<wchar_t, struct blz::char_traits<wchar_t>, class blz::allocator<wchar_t>>::overflow(unsigned short)"
    }
   ],
-  "0x000000014143ED20": [
+  "0x00000001413AFE90": [
    {
     "symbol": "?xsputn@?$basic_streambuf@_WU?$char_traits@_W@blz@@@blz@@MEAA_JPEB_W_J@Z",
     "name": "protected: virtual __int64 __cdecl blz::basic_streambuf<wchar_t, struct blz::char_traits<wchar_t>>::xsputn(wchar_t const *, __int64)"
    }
   ],
-  "0x000000014143EDF0": [
+  "0x00000001413AFF60": [
    {
     "symbol": "?uflow@?$basic_streambuf@_WU?$char_traits@_W@blz@@@blz@@MEAAGXZ",
     "name": "protected: virtual unsigned short __cdecl blz::basic_streambuf<wchar_t, struct blz::char_traits<wchar_t>>::uflow(void)"
    }
   ],
-  "0x000000014143EE30": [
+  "0x00000001413AFFA0": [
    {
     "symbol": "?xsgetn@?$basic_streambuf@_WU?$char_traits@_W@blz@@@blz@@MEAA_JPEA_W_J@Z",
     "name": "protected: virtual __int64 __cdecl blz::basic_streambuf<wchar_t, struct blz::char_traits<wchar_t>>::xsgetn(wchar_t *, __int64)"
    }
   ],
-  "0x000000014144F4E0": [
+  "0x00000001413C0EA0": [
    {
     "symbol": "sprintf_s",
     "name": "sprintf_s"
    }
   ],
-  "0x00000001415303C0": [
+  "0x00000001414A1D80": [
    {
     "symbol": "?_Throw_bad_cast@std@@YAXXZ",
     "name": "void __cdecl std::_Throw_bad_cast(void)"
    }
   ],
-  "0x0000000141537B70": [
+  "0x00000001414A9530": [
    {
     "symbol": "??1?$_Tree_head_scoped_ptr@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@PEAX@std@@@std@@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@@std@@@2@@std@@QEAA@XZ",
     "name": "public: __cdecl std::_Tree_head_scoped_ptr<class std::allocator<struct std::_Tree_node<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, int>, void *>>, class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, int>>>>::~_Tree_head_scoped_ptr<class std::allocator<struct std::_Tree_node<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, int>, void *>>, class std::_Tree_val<struct std::_Tree_simple_types<struct std::pair<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const, int>>>>(void)"
    }
   ],
-  "0x0000000141547364": [
+  "0x00000001414B8D24": [
    {
     "symbol": "?_Xbad_alloc@std@@YAXXZ",
     "name": "void __cdecl std::_Xbad_alloc(void)"
    }
   ],
-  "0x0000000141552414": [
+  "0x00000001414C3DD4": [
    {
     "symbol": "?_Getcat@?$messages@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
     "name": "public: static unsigned __int64 __cdecl std::messages<unsigned short>::_Getcat(class std::locale::facet const **, class std::locale const *)"
    }
   ],
-  "0x00000001415524D0": [
+  "0x00000001414C3E90": [
    {
     "symbol": "?_Getcat@?$messages@_W@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
     "name": "public: static unsigned __int64 __cdecl std::messages<wchar_t>::_Getcat(class std::locale::facet const **, class std::locale const *)"
    }
   ],
-  "0x000000014155258C": [
+  "0x00000001414C3F4C": [
    {
     "symbol": "?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
     "name": "?_Getcat@?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z"
    }
   ],
-  "0x0000000141552648": [
+  "0x00000001414C4008": [
    {
     "symbol": "?_Getcat@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z",
     "name": "public: static unsigned __int64 __cdecl std::money_get<wchar_t, class std::istreambuf_iterator<wchar_t, struct std::char_traits<wchar_t>>>::_Getcat(class std::locale::facet const **, class std::locale const *)"
    }
   ],
-  "0x000000014156F360": [
+  "0x00000001414E0D20": [
    {
     "symbol": "??0CAtlBaseModule@ATL@@QEAA@XZ",
     "name": "public: __cdecl ATL::CAtlBaseModule::CAtlBaseModule(void)"
    }
   ],
-  "0x000000014156F408": [
+  "0x00000001414E0DC8": [
    {
     "symbol": "??1CAtlBaseModule@ATL@@QEAA@XZ",
     "name": "public: __cdecl ATL::CAtlBaseModule::~CAtlBaseModule(void)"
    }
   ],
-  "0x000000014156F810": [
+  "0x00000001414E11D0": [
    {
     "symbol": "longjmp",
     "name": "longjmp"
    }
   ],
-  "0x0000000141570D24": [
+  "0x00000001414E26E4": [
    {
     "symbol": "_GetImageBase",
     "name": "_GetImageBase"
    }
   ],
-  "0x0000000141570D38": [
+  "0x00000001414E26F8": [
    {
     "symbol": "_GetThrowImageBase",
     "name": "_GetThrowImageBase"
    }
   ],
-  "0x00000001415710A8": [
+  "0x00000001414E2A68": [
    {
     "symbol": "__current_exception",
     "name": "__current_exception"
    }
   ],
-  "0x00000001415710BC": [
+  "0x00000001414E2A7C": [
    {
     "symbol": "__current_exception_context",
     "name": "__current_exception_context"
    }
   ],
-  "0x0000000141575250": [
+  "0x00000001414E6C10": [
    {
     "symbol": "_CallSettingFrame",
     "name": "_CallSettingFrame"
    }
   ],
-  "0x00000001415752A0": [
+  "0x00000001414E6C60": [
    {
     "symbol": "_CallSettingFrame_LookupContinuationIndex",
     "name": "_CallSettingFrame_LookupContinuationIndex"
    }
   ],
-  "0x00000001415752D0": [
+  "0x00000001414E6C90": [
    {
     "symbol": "_CallSettingFrame_NotifyContinuationAddr",
     "name": "_CallSettingFrame_NotifyContinuationAddr"
    }
   ],
-  "0x0000000141575360": [
+  "0x00000001414E6D20": [
    {
     "symbol": "_NLG_Notify",
     "name": "_NLG_Notify"
    }
   ],
-  "0x000000014158B8EC": [
+  "0x00000001414FD22C": [
    {
     "symbol": "_wcsicmp",
     "name": "_wcsicmp"
    }
   ],
-  "0x000000014158D4A8": [
+  "0x00000001414FEDE8": [
    {
     "symbol": "_lock_locales",
     "name": "_lock_locales"
    }
   ],
-  "0x00000001415957E0": [
+  "0x0000000141507120": [
    {
     "symbol": "_sopen_s",
     "name": "_sopen_s"
    }
   ],
-  "0x0000000141595BFC": [
+  "0x000000014150753C": [
    {
     "symbol": "_wsopen_s",
     "name": "_wsopen_s"

@@ -18,7 +18,7 @@ for v in sys.argv[1:]:
     static void Merge(const {T}& from, {T}* to) {{ to->MergeFrom(from); }}
     const {T}& Get(int index) const {{ return *cast(elements_[index]); }}
     {T}* Add() {{ return reinterpret_cast<{T}*>({F}(reinterpret_cast<{P}*>(this))); }}
-    void Reserve(int new_size) {{ reinterpret_cast<Array_140A692E0*>(this)->Reserve(new_size); }}
+    void Reserve(int new_size) {{ reinterpret_cast<Array_1409EF5D0*>(this)->Reserve(new_size); }}
 
     void MergeFrom(const {N}& other) {{ MergeFromBase(other); }}
 

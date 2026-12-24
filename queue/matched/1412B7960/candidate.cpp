@@ -1,0 +1,33 @@
+// 0x00000001412B7960  forwards a value to the owner's handler when its settings enable it
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+
+// volatile: the original loads the pointer into a register and tests it instead of comparing memory with 0.
+extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
+
+struct Settings_1412B7960
+{
+    char pad00[0xA8];
+    unsigned int nFlags;                    // 0xA8
+    char padAC[0x179 - 0xAC];
+    bool bEnabled;                          // 0x179
+};
+struct Owner_1412B8AD0
+{
+    bool sub_00000001412B8AD0(void* pArg, int nValue);   // 0x00000001412B8AD0
+    char pad000[0xE8];
+    Settings_1412B7960* pSettings;          // 0xE8
+    char pad0F0[0x1E8 - 0xF0];
+    void* pHandler;                         // 0x1E8
+};
+
+
+// 0x00000001412B7960
+void sub_00000001412B7960(Owner_1412B8AD0* pOwner, void* pValue)
+{
+    Settings_1412B7960* pSettings = pOwner->pSettings;
+    if (pSettings && (bool)((pSettings->nFlags >> 4) & 1) && g_0000000141DCE268)
+        GetCurrentThreadId();
+    if (pOwner->pSettings->bEnabled && pOwner->pHandler)
+        pOwner->sub_00000001412B8AD0(pValue, 0);
+}

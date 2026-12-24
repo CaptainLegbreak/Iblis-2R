@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403D3260",
+ "target": "sub_00000001403D3260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, QUESTS_UnitIterate"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403D3260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6dede88ea645a312037923c5b1bd11a63ac14aa67eb403f9533956bd1730f901",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:44:06",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 23:24:58Z",
+   "released": "2026-12-21 23:34:24Z",
+   "reason": "LTCG keeps pGame/GUID in r10/r9 across 0x14032BC10",
+   "compiles": 1,
+   "distance": 1023,
+   "last_problem": "sub_00000001403D3260: ours is 235 bytes, the original is 212",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:46:45"
+}

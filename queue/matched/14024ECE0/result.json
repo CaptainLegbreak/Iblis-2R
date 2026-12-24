@@ -2,9 +2,7 @@
  "status": "MATCHED",
  "va": "0x000000014024ECE0",
  "target": "sub_000000014024ECE0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Buffer_14024ECE0::Release"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014024ECE0"
  ],
@@ -12,14 +10,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "a69194506b2042229649649ebe3c3990b5e9afa09fb3dde267dc84879d98b5b5",
+ "source_sha256": "8cbedf3fde5667c06300d0d5fc3a73b72503d1e1a12b50bb22a605ace1637d29",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 08:36:37",
- "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 7,
+ "time": "2026-12-13 12:09:25",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 21:29:08"
+ "verified": "2026-12-13 13:03:47",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

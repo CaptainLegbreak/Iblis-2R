@@ -3,49 +3,35 @@
  "va": "0x0000000140682690",
  "target": "sub_0000000140682690",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, HashName, Send, AsList"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_140682690::~MetaHandle_140682690, Vector2::operator="
  ],
  "functions_verified": [
   "0x0000000140682690"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "f3333bd0b6f860336b09e5069d3f23b0770b0e8ac4bbdd6722a28cdf5ef294ee",
+ "source_sha256": "a7be66ff33be66f585b3c8bab9eee57c7198de53ac418002c21cd3518ae8ecf3",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "time": "2026-12-22 13:02:24",
+ "std": "c++17",
+ "time": "2026-12-20 14:20:54",
  "contributor": "claude",
- "chat": "2r-fla4",
- "attempts": 4,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 13:05:58",
- "reworks": [
+ "attempts": 2,
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:15:45Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:04:52Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:04:59",
+   "released": "2026-12-20 14:05:08",
+   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_0000000140682690: ours is 315 bytes, the original is 335",
+   "compiles": 1,
+   "distance": 1020,
+   "last_problem": "sub_0000000140682690: ours is 315 bytes, the original is 335",
+   "best": true
   }
- ]
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
 }

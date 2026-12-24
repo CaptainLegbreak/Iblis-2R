@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141119230",
+ "target": "Message_141119230::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141119230::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian32ToArray"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F2A10",
+  "0x0000000141119230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a37aefa85b5e4fb8aa8e8fa9e3caff2190b949bf4e41ca81d536c6ea7e8ca11d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:46:13",
+ "contributor": "claude",
+ "chat": "2r-m2s6",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:40:41",
+   "released": "2026-12-13 09:44:07",
+   "reason": "same length; only the register holding the target differs (original keeps it in r8, ours rdx). HasBit(n) helper gets both bit tests. See NOTES.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "Message_0000000141119230::Serialize+0x38: sub_00000001406A3F40 is marked 0x1406a3f40 but the original uses 0x101a5262b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

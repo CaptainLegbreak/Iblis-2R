@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B8AA90",
+ "target": "Object_140B8AA90::Object_140B8AA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, Value_140B8AA90::Value_140B8AA90, UString_1400357E0::?$Optional_140B8AA90::?$Optional_140B8AA90, _K::?$Optional_140B8AA90::?$Optional_140B8AA90, UValue_140B8AA90::?$Optional_140B8AA90::?$Optional_140B8AA90, H::?$Optional_140B8AA90::?$Optional_140B8AA90"
+ ],
+ "functions_verified": [
+  "0x0000000140B8AA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c0d84bbe95d8a9c5bd54b40166d102d14cb031df2c12ad0a8ecfe76d5224a544",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:46:56",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

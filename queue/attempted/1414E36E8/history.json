@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:05:37",
+  "released": "2026-12-12 23:08:37",
+  "reason": "vcruntime jump-buffer check (CFG on, Rsp inside TEB stack limits, Frame non-null, fastfail 13). Logic matches; the original loads the guard pointer into rax first and sets ecx=13 once for both fastfail sites, which /O2 here won't do (63 vs 65 bytes); looks built with the CRT's own flags like the rest of 0x14157xxxx",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_00000001414E36E8: ours ends after 65 bytes, but the original continues (next byte 83)"
+ }
+]

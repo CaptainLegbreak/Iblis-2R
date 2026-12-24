@@ -1,0 +1,10 @@
+struct Map_140063F50;
+// Destroys the static object at 0x0000000141F70A98 at exit.
+void sub_0000000140063F50(Map_140063F50* pMap);   // 0x0000000140063F50
+extern char g_0000000141F70A98[];   // 0x0000000141F70A98
+
+// 0x00000001415286C0
+void sub_00000001415286C0()
+{
+    sub_0000000140063F50(reinterpret_cast<Map_140063F50*>(g_0000000141F70A98));
+}

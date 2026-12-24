@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:05:37",
+  "released": "2026-12-12 23:07:20",
+  "reason": "wcscspn from the CRT library; the original was built for size (zero kept in r10, one-load inner loop) and the plain loop at /O2 comes out 73 bytes; needs the CRT's own build flags",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014150CAE4: ours ends after 73 bytes, but the original continues (next byte 57)"
+ }
+]

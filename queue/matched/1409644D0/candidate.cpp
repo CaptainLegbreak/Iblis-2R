@@ -1,34 +1,40 @@
-// iblis: std:c++17
-// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<...>, Component...>::traverse: visits the entities of one component's pool
-// that have every other component and none of the excluded ones, and calls the functor.
-#include <intrin.h>
-#include <cstdint>
-#include <tuple>
-
-namespace entt { enum class entity : std::uint32_t; }
-struct C0_1409641B0 { int aData[52]; };
-struct C1_1409641B0 { int aData[19]; };
-struct E2_1409641B0 {};
-
-void sub_000000014095EB50(void* p0, void* p1, void* p2, void* p3, void* p4, void* p5, bool b6, bool b7);   // 0x000000014095EB50
-
-struct Visit_1409641B0
+struct Context_1409644D0
 {
-    void* p0;                           // 0x00
-    void* p1;                           // 0x08
-    void* p2;                           // 0x10
-    void* p3;                           // 0x18
-
-    void operator()(entt::entity, C0_1409641B0& t0, const C1_1409641B0& t1) const
-    {
-        sub_000000014095EB50(p0, (void*)&t0, (void*)&t1, p1, p2, p3, false, false);
-    }
+    void* pUser;                                                        // 0x00
+    void* (*pfnAlloc)(Context_1409644D0* pContext, unsigned long long nSize);   // 0x08
+    void (*pfnFree)(Context_1409644D0* pContext, void* pMemory);       // 0x10
 };
 
-#define ENTT_PAGE_SIZE 1024
-#include "entt/entt.hpp"
+struct Item_1409644D0
+{
+    char aPad00[0x10];
+    void (*pfnCleanup)(Item_1409644D0* pItem);   // 0x10
+    char aPad18[0x20];
+    void* pBuffer;                               // 0x38
+};
 
-struct X0_1409641B0 { int nUnused; };
+struct Class_1409644D0
+{
+    char aPad00[0x60];
+    void (*pfnDestroy)(Item_1409644D0* pItem);   // 0x60
+};
 
+struct Owner_1409644D0
+{
+    char aPad00[0x18];
+    Class_1409644D0* pClass;   // 0x18
+};
+
+// Runs the item's own cleanup and its class's destroy hook, then frees its buffer and the item through the context.
 // 0x00000001409644D0
-template void entt::basic_view<entt::entity, entt::exclude_t<X0_1409641B0>, C0_1409641B0, const C1_1409641B0, const E2_1409641B0>::traverse<const E2_1409641B0, Visit_1409641B0>(Visit_1409641B0) const;
+void sub_00000001409644D0(Context_1409644D0* pContext, Item_1409644D0* pItem, Owner_1409644D0* pOwner)
+{
+    if (pItem->pfnCleanup)
+        pItem->pfnCleanup(pItem);
+    if (pOwner->pClass->pfnDestroy)
+        pOwner->pClass->pfnDestroy(pItem);
+    if (pItem->pBuffer)
+        pContext->pfnFree(pContext, pItem->pBuffer);
+    pItem->pBuffer = nullptr;
+    pContext->pfnFree(pContext, pItem);
+}

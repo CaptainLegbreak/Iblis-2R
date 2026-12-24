@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141325E70",
+ "target": "sub_0000000141325E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_141325E70::LiteString_141325E70, Message_141325E70::Message_141325E70, Message_141325E70::SharedCtor, operator new, RefCountObj_141325E70::RefCountObj_141325E70"
+ ],
+ "functions_verified": [
+  "0x0000000141325E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b1973805b2e60e54a2703551b2e030d3e5a75b0a52723e09cc059f8a1cd28d2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:32:19",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:03:08Z",
+   "released": "2026-12-21 05:07:43Z",
+   "reason": "store scheduling in the inlined ctor; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "Factory_141325E70::Create: ours is 192 bytes, the original is 195",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

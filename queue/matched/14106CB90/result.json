@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014106CB90",
+ "target": "Owner_14106CB90::sub_000000014106CB90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, AllocFrom, String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, Value_1411ECD80::Value_1411ECD80, Value_1411ECD80::~Value_1411ECD80, Map_1411ECD80::Map_1411ECD80, Map_1411ECD80::~Map_1411ECD80, Map_1411ECD80::Reserve, Map_1411ECD80::Set, Service_14106CB90::Service_14106CB90, Service_14106CB90::~Service_14106CB90, FunctionImplBase::FunctionImplBase, Slot_14106CB90::Get, BoundArgs_14106CB90::BoundArgs_14106CB90, Bound_14106CB90::Bound_14106CB90, Bound_14106CB90::Bound_14106CB90, Holder_14106CB90::Holder_14106CB90, Impl_14106CB90::Impl_14106CB90, Impl2_14106CB90::Impl2_14106CB90, Function_14106CB90::Function_14106CB90, Function_14106CB90::Function_14106CB90, Function_14106CB90::~Function_14106CB90, Function_14106CB90::Get, Function_14106CB90::Reset, CallableInfo_1410F0E70C::CallableInfo_1410F0E70C, Callback_14106CB90::Get, Callback_14106CB90::Callback_14106CB90, Handler_14106CB90::Handler_14106CB90, Handler_14106CB90::operator new, Register1_14106CB90, Owner_14106CB90::GetChannelId, Subscribe_14106CB90, Subscribe_14106CB90"
+ ],
+ "functions_verified": [
+  "0x000000014106CB90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x38c",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x50e",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "46971823fff41ed86606b681cb98c63cbe7da0e7b0107c20b36622272c7d0ba2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:05:15",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}

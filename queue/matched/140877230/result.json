@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140877230",
+ "target": "Manager_140877230::Open",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, Resource_140877230::State, ResourceRef_140877230::ResourceRef_140877230, ResourceRef_140877230::ResourceRef_140877230, ResourceRef_140877230::ResourceRef_140877230, ResourceRef_140877230::~ResourceRef_140877230, Lookup_140877230::~Lookup_140877230, Lambda_140877230::Lambda_140877230, Lambda_140877230::Lambda_140877230, Lambda_140877230::Lambda_140877230, Lambda_140877230::~Lambda_140877230, move, Holder_140877230::Holder_140877230, move, Storage_140877230::Storage_140877230, Storage_140877230::Set, Job_140877230::Job_140877230, Job_140877230::Set, JobPointer_140877230::JobPointer_140877230, JobPointer_140877230::~JobPointer_140877230, Submit"
+ ],
+ "functions_verified": [
+  "0x0000000140877230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0573617a31c59a51d135c49a406d83ab139bc32e3216fae3b7c754dcf82a6755",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:11:04",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -9,18 +9,18 @@ struct sockaddr;
 extern "C" __declspec(dllimport) dnssd_sock_t __stdcall socket(int af, int type, int protocol);
 extern "C" __declspec(dllimport) unsigned long __stdcall inet_addr(const char* cp);
 '''
-F['1413B1610']=('sends a request to the daemon and waits for its error code.',LOG+OP+HDR+CONV+FREE+WR+RD+WSA+SOCK+SA+'''extern "C" __declspec(dllimport) int __stdcall bind(dnssd_sock_t s, const sockaddr* name, int namelen);
+F['1413232A0']=('sends a request to the daemon and waits for its error code.',LOG+OP+HDR+CONV+FREE+WR+RD+WSA+SOCK+SA+'''extern "C" __declspec(dllimport) int __stdcall bind(dnssd_sock_t s, const sockaddr* name, int namelen);
 extern "C" __declspec(dllimport) int __stdcall getsockname(dnssd_sock_t s, sockaddr* name, int* namelen);
 extern "C" __declspec(dllimport) int __stdcall listen(dnssd_sock_t s, int backlog);
 extern "C" __declspec(dllimport) dnssd_sock_t __stdcall accept(dnssd_sock_t s, sockaddr* addr, int* addrlen);
 extern "C" __declspec(dllimport) unsigned long __stdcall ntohl(unsigned long netlong);
-int sub_00000001413B0FD0(dnssd_sock_t sock);   // 0x00000001413B0FD0
-#define set_waitlimit sub_00000001413B0FD0
+int sub_0000000141322C60(dnssd_sock_t sock);   // 0x0000000141322C60
+#define set_waitlimit sub_0000000141322C60
 
 #define deliver_request_bailout(MSG) \\
     do { syslog(LOG_WARNING, "dnssd_clientstub deliver_request: %s failed %d (%s)", (MSG), dnssd_errno, dnssd_strerror(dnssd_errno)); goto cleanup; } while(0)
 
-// 0x00000001413B1610
+// 0x00000001413232A0
 int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr)
 {
     unsigned int datalen = hdr->datalen;    // We take a copy here because we're going to convert hdr->datalen to network byte order
@@ -101,7 +101,7 @@ cleanup:
     return err;
 }
 ''')
-F['1413B19B0']=('reads one or more replies from the daemon and passes them to their handler.',LOG+OP+HDR+(CBH%'ipc_msg_hdr ipc_hdr;    ')+CONV+MEM+FREE+RD+GU32+'''extern "C" void* __cdecl calloc(size_t nCount, size_t nSize);   // 0x00000001415885BC
+F['141323640']=('reads one or more replies from the daemon and passes them to their handler.',LOG+OP+HDR+(CBH%'ipc_msg_hdr ipc_hdr;    ')+CONV+MEM+FREE+RD+GU32+'''extern "C" void* __cdecl calloc(size_t nCount, size_t nSize);   // 0x00000001414F9E9C
 // iblis: differs the runtime's calloc, declared as its header does
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -161,10 +161,10 @@ static __forceinline int more_bytes(dnssd_sock_t sd)
     return (ret > 0);
 }
 
-extern int g_0000000141F67FF0;   // 0x0000000141F67FF0
-#define num_logs g_0000000141F67FF0
+extern int g_0000000141E78D80;   // 0x0000000141E78D80
+#define num_logs g_0000000141E78D80
 
-// 0x00000001413B19B0
+// 0x0000000141323640
 int DNSServiceProcessResult(DNSServiceOp* sdRef)
 {
     int morebytes = 0;
@@ -264,7 +264,7 @@ int DNSServiceProcessResult(DNSServiceOp* sdRef)
     return 0;
 }
 ''')
-F['1413B1140']=('opens the connection to the daemon, or joins an operation to a shared one.',LOG+OP+MEM+FREE+FDO+WSA+SOCK+SA+'''extern "C" int __cdecl strcmp(const char* a, const char* b);   // 0x00000001415A95C0
+F['141322DD0']=('opens the connection to the daemon, or joins an operation to a shared one.',LOG+OP+MEM+FREE+FDO+WSA+SOCK+SA+'''extern "C" int __cdecl strcmp(const char* a, const char* b);   // 0x000000014151AF00
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(unsigned short hostshort);
 extern "C" __declspec(dllimport) int __stdcall connect(dnssd_sock_t s, const sockaddr* name, int namelen);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -344,10 +344,10 @@ exit:
     return ret;
 }
 
-extern int g_0000000141F67FEC;   // 0x0000000141F67FEC
-#define g_initWinsock g_0000000141F67FEC
+extern int g_0000000141E78D7C;   // 0x0000000141E78D7C
+#define g_initWinsock g_0000000141E78D7C
 
-// 0x00000001413B1140
+// 0x0000000141322DD0
 int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext)
 {
     int NumTries = 0;

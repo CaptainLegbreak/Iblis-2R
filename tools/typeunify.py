@@ -1,7 +1,7 @@
 """Which struct names in the verified tree are the same type (owner side).
 
-Verified units each declare their own structs, so one game type appears under many names (D2UnitStrc, Object_1402019A0,
-Game_140291B00...). Two names are the same type when a function's verified definition types a parameter (or its
+Verified units each declare their own structs, so one game type appears under many names (D2UnitStrc, Object_1401B5340,
+Game_14024AAB0...). Two names are the same type when a function's verified definition types a parameter (or its
 return) as one and a verified caller types the same slot as the other. A link is kept only when:
 
   - the proven members of the two sides (build/members.json) agree: no offset where they have members of different
@@ -40,7 +40,7 @@ NOUNS = {'unit', 'room', 'game', 'client', 'item', 'monster', 'player', 'level',
 
 
 def noun(n):
-    """The game noun a struct name is about (Room_140076480 -> room, D2ActiveRoomStrc -> room), or None."""
+    """The game noun a struct name is about (Room_14006C8A0 -> room, D2ActiveRoomStrc -> room), or None."""
     s = ADDR.sub('', n).lower().replace('strc', '').strip('_')
     s = s[2:] if s.startswith('d2') else s
     hits = [w for w in NOUNS if s == w or s.endswith(w) or s.startswith(w + '_')]

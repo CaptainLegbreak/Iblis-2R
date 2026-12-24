@@ -1,42 +1,134 @@
-struct _RTL_CRITICAL_SECTION { char a[0x28]; };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* pSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* pSection);
-
-struct Owner_14081EB60;
-
-struct Shared_14081EB60
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    virtual void DeletingDestructor(unsigned int nFlags);
-    Owner_14081EB60* pOwner;     // +0x08
-    char pad10[8];
-    int nRefs;                   // +0x18
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
+};
 
-    void AddRef() { ++nRefs; }
-    void Release()
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA7E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA7E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6A90;
+Object_1404D6A90* sub_00000001404D6A90();   // 0x00000001404D6A90
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_14081EB60
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_14081EB60(MoveTag)
     {
-        --nRefs;
-        if (nRefs <= 0)
-            DeletingDestructor(1);
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_14081EB60()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_14081EB60(const float& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA7E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) float(tValue);
     }
 };
 
-struct Owner_14081EB60
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_14081EB60
 {
-    char pad000[0x28];
-    Shared_14081EB60* pShared;            // +0x28
-    char pad030[0x218];
-    _RTL_CRITICAL_SECTION tSection;       // +0x248
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_14081EB60(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const float& tValue)
+        : BasicAny_14081EB60(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6A90())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_14081EB60(BasicAny_14081EB60::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
 };
 
-// Replaces the owner's shared object under its lock: releases the old one and takes a reference on the new one.
-// 0x000000014081EB60
-void sub_000000014081EB60(Owner_14081EB60* pOwner, Shared_14081EB60* pShared)
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_14081EB60
 {
-    EnterCriticalSection(&pOwner->tSection);
-    if (pOwner->pShared)
-        pOwner->pShared->Release();
-    pOwner->pShared = pShared;
-    pShared->pOwner = pOwner;
-    pOwner->pShared->AddRef();
-    LeaveCriticalSection(&pOwner->tSection);
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_140847D40;
+const void* sub_0000000140847D40(const Any_140847D40* pAny);   // 0x0000000140847D40
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_14081EB60
+{
+    char aUnknown00[0x4];
+    float tMember;
+};
+
+// 0x000000014081EB60
+MetaAny_1404D9D30 sub_000000014081EB60(MetaHandle_14081EB60 tInstance)
+{
+    const Class_14081EB60* pClass = (const Class_14081EB60*)sub_0000000140847D40(reinterpret_cast<const Any_140847D40*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

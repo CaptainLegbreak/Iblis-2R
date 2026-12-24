@@ -1,115 +1,216 @@
 #include <new>
-// Parses a duration such as "2w 3d 04:05:06" into seconds: weeks, days, hours, minutes and seconds.
-struct View_140D3D990;
 
-// The library's string stream: a stream with a virtual ios base over a buffer that reads from a string.
-struct StreamBuffer
+struct PayloadInfo_14007FF80;
+struct IPayload_14007FF80
 {
-    ~StreamBuffer() {}
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-
-    char* aPointers[6];                     // 0x08
-};
-struct StringBuffer_140D3D990 : StreamBuffer
-{
-    StringBuffer_140D3D990(const View_140D3D990& tView, unsigned nNewMode);   // 0x0000000140D3D990
-    ~StringBuffer_140D3D990();   // 0x00000001403265B0
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140326920
-
-    char aText[0x28];                       // 0x38
-    unsigned nMode;                         // 0x60
-};
-struct IosBase
-{
-    IosBase() : pBuffer(nullptr), nState(0) {}
-    virtual void* DeletingDestructor(unsigned int nFlags);   // 0x0000000140322CB0
-
-    void Init(StreamBuffer* p) { pBuffer = p; nState = p == nullptr; }
-
-    StreamBuffer* pBuffer;                  // 0x08
-    int nState;                             // 0x10
-};
-#pragma vtordisp(off)   // the image has no displacement field before the virtual base
-struct InStream : virtual IosBase   // vtable 0x0000000141732030
-{
-    explicit InStream(StreamBuffer* p) : nRead(0) { Init(p); }
-    ~InStream() {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140326B60
-
-    unsigned long long nRead;               // 0x08
-};
-struct StringInStream : InStream   // vtable 0x00000001417C6D48
-{
-    explicit StringInStream(const View_140D3D990& tText) : InStream(&tBuffer), tBuffer(tText, 8) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014115CA80
-
-    StringBuffer_140D3D990 tBuffer;         // 0x10
+    virtual void Destroy(int nFlags);
+    virtual void Unknown08();
+    virtual void GetInfo(PayloadInfo_14007FF80* pInfo);
+    virtual void MoveTo(void* pWhere);
 };
 
-struct InStream_141327CC0
-{
-    int Peek();   // 0x0000000141327CC0
-};
-struct IStream_14132F9D0;
-int sub_000000014132F9D0(IStream_14132F9D0* pStream);   // 0x000000014132F9D0
-struct IStream_141328210;
-IStream_141328210& sub_0000000141328210(IStream_141328210& tStream, int& nValue);   // 0x0000000141328210
+union Tagged14005F1C0 { unsigned char bHeap : 1; unsigned long long nValue; };
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
-inline int Peek(IStream_141328210& tStream)
+// Bit 0 set: the slot holds a heap pointer (1 alone is empty); clear: the object lives in the slot itself.
+struct Slot_14007FF80
 {
-    return reinterpret_cast<InStream_141327CC0&>(tStream).Peek();
-}
-inline void Get(IStream_141328210& tStream)
-{
-    sub_000000014132F9D0(reinterpret_cast<IStream_14132F9D0*>(&tStream));
-}
+    unsigned long long nValue;
 
-// 0x0000000141327B10
-void sub_0000000141327B10(const View_140D3D990* pText, int* pSeconds)
-{
-    // non-original: the stream is built in a buffer so that its destructor's last vtable store stays.
-    alignas(8) char aStream[sizeof(StringInStream)];
-    StringInStream* pStream = new (aStream) StringInStream(*pText);
-    int nWeeks = 0;
-    int nDays = 0;
-    int nHours;
-    int nNumber;
-    int nClockHours = 0;
-    int nMinutes = 0;
-    int nSeconds = 0;
-    IStream_141328210& tIn = reinterpret_cast<IStream_141328210&>(*pStream);
-    sub_0000000141328210(tIn, nNumber);
-    switch (Peek(tIn))
+    IPayload_14007FF80* Get()
     {
-    case 'w':
-        Get(tIn);
-        nWeeks = nNumber;
-        if (Peek(tIn) == ' ')
-            Get(tIn);
-        sub_0000000141328210(tIn, nNumber);
-        if (Peek(tIn) != 'd')
-        {
-            nHours = nNumber;
-            break;
-        }
-    case 'd':
-        Get(tIn);
-        nDays = nNumber;
-        if (Peek(tIn) == ' ')
-            Get(tIn);
-        sub_0000000141328210(tIn, nClockHours);
-        nHours = nClockHours;
-        break;
-    default:
-        nHours = nNumber;
-        break;
+        return (*(unsigned char*)&nValue & 1) ? (IPayload_14007FF80*)(nValue & ~1ull) : (IPayload_14007FF80*)this;
     }
-    if (Peek(tIn) == ':')
-        Get(tIn);
-    IStream_141328210& tRest = sub_0000000141328210(tIn, nMinutes);
-    if (Peek(tRest) == ':')
-        Get(tRest);
-    sub_0000000141328210(tRest, nSeconds);
-    *pSeconds = (((nWeeks * 7 + nDays) * 24 + nHours) * 60 + nMinutes) * 60 + nSeconds;
-    pStream->~StringInStream();
+};
+void sub_000000014007FF80(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014007FF80
+// iblis: differs it returns pTo, which no caller here uses
+
+// A callable: a function object of up to 40 bytes stored in place, or a pointer to one on the heap.
+struct IAllocator_415AEB00;
+struct IAllocatorVtbl_85FD60
+{
+    void* pSlots[4];
+    void (*Free)(IAllocator_415AEB00* pThis, void* pMemory);
+};
+struct IAllocator_415AEB00
+{
+    IAllocatorVtbl_85FD60* pVtbl;
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+inline void* AllocPayload_14007FF80(unsigned long long nSize)
+{
+    IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+    void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator->pVtbl->pSlots[1];
+    return pfnAlloc(pAllocator, nSize, 16);
+}
+
+struct Payload_1412F4B00;
+struct PayloadSlot_141095C00;
+void sub_0000000141095C00(PayloadSlot_141095C00* pThis, PayloadSlot_141095C00* pOther);   // 0x0000000141095C00
+
+template <typename F> struct Callable_141327B10;
+struct Payload_1412F4B00
+{
+    unsigned long long nValue;
+    char aStorage[32];
+
+    __forceinline Payload_1412F4B00() { nValue = 1; }
+    Payload_1412F4B00(const Payload_1412F4B00& other);   // 0x000000014007E0E0
+
+    // Owns the storage of a function object until the object has been constructed in it.
+    struct Storage
+    {
+        void* pWhere;
+        void* pInPlace;
+
+        __forceinline Storage(void* p, void* pSlot) : pWhere(p), pInPlace(pSlot) {}
+        __forceinline ~Storage()
+        {
+            if (pWhere && pWhere != pInPlace)
+            {
+                IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+                pAllocator->pVtbl->Free(pAllocator, pWhere);
+            }
+        }
+        __forceinline void Release() { pWhere = nullptr; }
+    };
+    template <typename F> __forceinline Payload_1412F4B00(F tFunction)
+    {
+        nValue = 1;
+        void* pWhere;
+        if (sizeof(Callable_141327B10<F>) <= sizeof(*this))
+            pWhere = this;
+        else
+            pWhere = AllocPayload_14007FF80(sizeof(Callable_141327B10<F>));
+        if (pWhere != this)
+            nValue = (unsigned long long)pWhere | 1;
+        Storage tStorage(pWhere, this);
+        new (tStorage.pWhere) Callable_141327B10<F>(tFunction);
+        tStorage.Release();
+    }
+    __forceinline ~Payload_1412F4B00() { Clear(); }
+    __forceinline void Swap(Payload_1412F4B00& other) { sub_0000000141095C00((PayloadSlot_141095C00*)this, (PayloadSlot_141095C00*)&other); }
+    __forceinline IPayload_14007FF80* Get() { return ((Slot_14007FF80*)this)->Get(); }
+    __forceinline void Clear()
+    {
+        IPayload_14007FF80* pObject = Get();
+        if (pObject)
+        {
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
+        }
+    }
+    template <typename F> __forceinline Payload_1412F4B00& operator=(const F& f) { Payload_1412F4B00(f).Swap(*this); return *this; }
+    __forceinline Payload_1412F4B00& operator=(Payload_1412F4B00&& other)
+    {
+        Clear();
+        sub_000000014007FF80(&nValue, &other.nValue);
+        return *this;
+    }
+};
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
+// iblis: differs the compiler declares it this way itself
+
+// The interface of the function objects a payload holds.
+struct CallableBase_141327B10   // vtable 0x000000014162B7F8
+{
+    __forceinline CallableBase_141327B10() {}
+    virtual void Destroy(int nFlags);   // 0x000000014005F160
+    virtual void Invoke() = 0;
+    virtual void GetInfo(PayloadInfo_14007FF80* pInfo) const = 0;
+    virtual void MoveTo(void* pWhere) = 0;
+    virtual void CopyTo(void* pWhere) const = 0;
+};
+// One function object behind that interface.
+template <typename F> struct Callable_141327B10 : CallableBase_141327B10, F
+{
+    __forceinline Callable_141327B10(const F& other) : F(other) {}
+    void Destroy(int nFlags) override;
+    void Invoke() override;
+    void GetInfo(PayloadInfo_14007FF80* pInfo) const override;
+    void MoveTo(void* pWhere) override;
+    void CopyTo(void* pWhere) const override;
+};
+
+// The captureless callbacks.
+struct Fn30_141327B10 {};
+struct Fn58_141327B10 {};
+struct FnD0_141327B10 {};
+struct FnF8_141327B10 {};
+
+struct ITransport_141327B10;
+
+// The function object a finished request calls: the caller's callback and the transport.
+struct Handler_141327B10
+{
+    Payload_1412F4B00 tCallback;            // 0x00
+    ITransport_141327B10* pTransport;       // 0x28
+
+    __forceinline Handler_141327B10(const Payload_1412F4B00& other, ITransport_141327B10* p) : tCallback(other), pTransport(p) {}
+    __forceinline Handler_141327B10(const Handler_141327B10& other) : tCallback(other.tCallback), pTransport(other.pTransport) {}
+};
+
+template <> void Callable_141327B10<Fn30_141327B10>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141327B10<Fn30_141327B10>::Invoke();   // 0x0000000141327EE0
+template <> void Callable_141327B10<Fn30_141327B10>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141327B10<Fn30_141327B10>::MoveTo(void* pWhere);   // 0x0000000141327ED0
+template <> void Callable_141327B10<Fn30_141327B10>::CopyTo(void* pWhere) const;   // 0x0000000141327ED0
+template <> void Callable_141327B10<Fn58_141327B10>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141327B10<Fn58_141327B10>::Invoke();   // 0x0000000141326050
+template <> void Callable_141327B10<Fn58_141327B10>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141327B10<Fn58_141327B10>::MoveTo(void* pWhere);   // 0x0000000141326040
+template <> void Callable_141327B10<Fn58_141327B10>::CopyTo(void* pWhere) const;   // 0x0000000141326040
+template <> void Callable_141327B10<Handler_141327B10>::Destroy(int nFlags);   // 0x000000014108C7C0
+template <> void Callable_141327B10<Handler_141327B10>::Invoke();   // 0x00000001413258B0
+template <> void Callable_141327B10<Handler_141327B10>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140488EC0
+template <> void Callable_141327B10<Handler_141327B10>::MoveTo(void* pWhere);   // 0x0000000141325850
+template <> void Callable_141327B10<Handler_141327B10>::CopyTo(void* pWhere) const;   // 0x0000000141325850
+template <> void Callable_141327B10<FnD0_141327B10>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141327B10<FnD0_141327B10>::Invoke();   // 0x0000000141327F30
+template <> void Callable_141327B10<FnD0_141327B10>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141327B10<FnD0_141327B10>::MoveTo(void* pWhere);   // 0x0000000141327F20
+template <> void Callable_141327B10<FnD0_141327B10>::CopyTo(void* pWhere) const;   // 0x0000000141327F20
+template <> void Callable_141327B10<FnF8_141327B10>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141327B10<FnF8_141327B10>::Invoke();   // 0x00000001413260A0
+template <> void Callable_141327B10<FnF8_141327B10>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141327B10<FnF8_141327B10>::MoveTo(void* pWhere);   // 0x0000000141326090
+template <> void Callable_141327B10<FnF8_141327B10>::CopyTo(void* pWhere) const;   // 0x0000000141326090
+
+__declspec(noreturn) void sub_000000014130A780(const char* szExpression, const char* szFile, int nLine);   // 0x000000014130A780
+// iblis: differs its matched body ignores the three arguments every caller passes
+
+struct Object_141327B10
+{
+    char unk0x00[0x30];
+    Payload_1412F4B00 tCallback30;          // 0x30
+    Payload_1412F4B00 tCallback58;          // 0x58
+    Payload_1412F4B00 tCallback80;          // 0x80
+    char unk0xa8[0x28];
+    Payload_1412F4B00 tCallbackD0;          // 0xD0
+    Payload_1412F4B00 tCallbackF8;          // 0xF8
+
+    void Start(ITransport_141327B10* transport, Payload_1412F4B00& tCallback);
+};
+
+// Installs the request's callbacks: tCallback is what the answer goes to, over transport.
+// 0x0000000141327B10
+void Object_141327B10::Start(ITransport_141327B10* transport, Payload_1412F4B00& tCallback)
+{
+    IPayload_14007FF80* callback = tCallback.Get();
+    if (callback)
+    {
+        if (transport)
+        {
+            Handler_141327B10 tHandler(tCallback, transport);
+            tCallback30 = Payload_1412F4B00(Fn30_141327B10());
+            tCallback58 = Payload_1412F4B00(Fn58_141327B10());
+            tCallback80 = tHandler;
+            tCallbackD0 = FnD0_141327B10();
+            tCallbackF8 = FnF8_141327B10();
+            return;
+        }
+        sub_000000014130A780("ASSERT(transport)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14B);
+    }
+    sub_000000014130A780("ASSERT(callback)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14A);
 }

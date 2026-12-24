@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-7a4c",
-  "contributor": "claude",
-  "time": "2026-12-21 05:11:53Z",
-  "reason": "obfuscated: anti-disassembly junk (overlapping jumps, call-to-ret) after an XOR-decode loop; not compiler output"
- }
-]

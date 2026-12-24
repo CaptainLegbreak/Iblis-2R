@@ -3,15 +3,15 @@ import where
 from gen_ad import *
 P=open(where.HERE+'/g14C0.cpp').read()
 def eb(va,E,src,inc='',change=None,umove='',args=None):
-    t=P.replace('0x00000001408C14C0',h(va))
-    a=t.index('struct Component_14089DB40'); b=t.index('// The standard allocator with')
+    t=P.replace('0x000000014084FFC0',h(va))
+    a=t.index('struct Component_14082C740'); b=t.index('// The standard allocator with')
     t=t[:a]+src+t[b:]
-    a=t.index('template<> void std::vector<Component_14089DB40>::_Change_array'); b=t.index('template<> [[noreturn]]')
-    cs='' if not change else t[a:b].replace('0x00000001408B7AD0',h(change))
+    a=t.index('template<> void std::vector<Component_14082C740>::_Change_array'); b=t.index('template<> [[noreturn]]')
+    cs='' if not change else t[a:b].replace('0x00000001408465D0',h(change))
     t=t[:a]+cs+t[b:]
     t=t.replace('// The library\'s own body, written',umove+'// The library\'s own body, written')
     t=t.replace('#include <vector>\n','#include <vector>\n'+inc,1)
-    return t.replace('Component_14089DB40',E)
+    return t.replace('Component_14082C740',E)
 UM='''// Inlined at both calls in the original; the compiler's own choice here is a call.
 template<> __forceinline {E}* std::vector<{E}>::_Umove({E}* pFirst, {E}* pLast, {E}* pTo)
 {

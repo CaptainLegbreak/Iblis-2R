@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:04:55Z",
+  "reason": "416 bytes with three open callees (0x1401F6180, 0x1401F5700, 0x1401F5F60) and an indirect call; match those first."
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:07:33Z",
+  "reason": "not attempted by 2r-6yyw: large; taking small functions first"
+ }
+]

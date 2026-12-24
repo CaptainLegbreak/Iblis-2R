@@ -1,0 +1,55 @@
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_000000014171B8D8[];   // 0x000000014171B8D8
+
+struct sub_0000000141358DE0Obj
+{
+    const void* pVTable;            // 0x00
+    char* pData;                    // 0x08
+    unsigned long long nCount;      // 0x10
+    long long nCapacity;            // 0x18 (negative: storage not owned)
+    char aInline[16];               // 0x20
+    void* p30;                      // 0x30
+    void* p38;                      // 0x38
+
+    sub_0000000141358DE0Obj()
+        : pVTable(g_000000014171B8D8), pData(aInline), nCount(0), nCapacity((long long)0x800000000000000FULL)
+    {
+        *pData = 0;
+        p30 = 0;
+        p38 = 0;
+    }
+};
+
+// Creates the object in memory from the default allocator (a factory's create).
+// 0x0000000141358DE0
+sub_0000000141358DE0Obj* sub_0000000141358DE0()
+{
+    void* pMemory = GetAllocator()->Allocate(sizeof(sub_0000000141358DE0Obj), 0x10);
+    return pMemory ? new (pMemory) sub_0000000141358DE0Obj() : 0;
+}

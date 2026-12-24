@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C7990",
+ "target": "thunk:vcall:C_1409C7990",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409C7990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a57f54d4e238f6fbdad411104b9e0811cd6afffdf14e7daf4ee4be88bae89eaf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:27:50",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:10",
+   "released": "2026-12-12 05:08:44",
+   "reason": "vcall thunk (??_9): orig 'jmp [rax+X]' has no REX.W, a C++ virtual tail call emits 48 ff a0; compiler-made from &Class::Virtual, no source definition",
+   "compiles": 4,
+   "distance": 5,
+   "last_problem": "sub_00000001409C7990: 5 byte(s) differ, first at +0x3: ours 48 ff a0 f8 00 00 00 / original ff a0 f8 00 00 00 cc",
+   "best": true
+  },
+  {
+   "chat": "2r-fb19",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 01:24:08",
+   "released": "2026-12-19 01:25:36",
+   "reason": "cloud family run left it held after compile: DIFF: sub_00000001409C7990: 5 byte(s) differ, first at +0x3: ours 48 ff a0 f8 00 00 00 / original ff a0 f8 00 00 00 cc",
+   "compiles": 1,
+   "distance": 5,
+   "last_problem": "sub_00000001409C7990: 5 byte(s) differ, first at +0x3: ours 48 ff a0 f8 00 00 00 / original ff a0 f8 00 00 00 cc"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

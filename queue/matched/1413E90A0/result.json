@@ -3,7 +3,7 @@
  "va": "0x00000001413E90A0",
  "target": "sub_00000001413E90A0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, sub_00000001413E90A0_String::sub_00000001413E90A0_String, sub_00000001413E90A0_Object::sub_00000001413E90A0_Object, sub_00000001413E90A0_Object::operator new"
+  "bodies not compared (no marker and not used by the target): String_Construct"
  ],
  "functions_verified": [
   "0x00000001413E90A0"
@@ -12,36 +12,14 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "204a449b1bf8aad71d480a5540fc7abe4c925f7b4122840181554cfbfe901dc1",
+ "source_sha256": "45f4dd6f6582152abbd1e860d65c1eaec121622a1515c79f34a4b83cc505f978",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 12:20:08",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
+ "time": "2026-12-13 09:21:42",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:58:47",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:48:20Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:41:11Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-15 23:58:47"
 }

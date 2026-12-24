@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140297BA0",
+ "target": "sub_0000000140297BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_140297BA0"
+ ],
+ "functions_verified": [
+  "0x0000000140297BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ebbb6c57e93f8ae7e34adf9f7f247a463a92d5c9e4417651718000374b1bfbeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:24",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:24:34",
+   "released": "2026-12-13 07:27:56",
+   "reason": "register choice not reached; see NOTES.md",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "sub_0000000140297BA0: ours is 101 bytes, the original is 94",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

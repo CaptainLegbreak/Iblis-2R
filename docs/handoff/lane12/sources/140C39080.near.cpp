@@ -9,125 +9,125 @@ struct IAllocator
     virtual void Free(void* p);
 };
 struct DefaultAllocator { const void* pVtbl; };
-extern const char g_0000000141788AB8[];     // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;            // 0x0000000141F2E780
+extern const char g_000000014169B820[];     // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator; // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;            // 0x0000000141E3F510
 
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = (IAllocator*)&g_DefaultAllocator;
     }
     return g_pAllocator;
 }
 inline void* operator new(unsigned long long nSize) { return GetAllocator()->Allocate(nSize, 16); }
 inline void operator delete(void* p) noexcept { GetAllocator()->Free(p); }
-struct Source_141125650;
-struct Session_141125650
+struct Source_1410A0F20;
+struct Session_1410A0F20
 {
     void* p00;                              // 0x00
-    Source_141125650* pOwner;               // 0x08
+    Source_1410A0F20* pOwner;               // 0x08
     void* aRemovers[3];                     // 0x10
 
-    void Subscribe();   // 0x0000000141125650
+    void Subscribe();   // 0x00000001410A0F20
 };
-struct Object_1410F9FE0;
-void sub_00000001410F9FE0(Object_1410F9FE0* pThis);   // 0x00000001410F9FE0
+struct Object_141075C40;
+void sub_0000000141075C40(Object_141075C40* pThis);   // 0x0000000141075C40
 
-struct Base_140C39080   // vtable 0x00000001417BFE40
+struct Base_140BBE050   // vtable 0x00000001416D2860
 {
-    virtual void* Destroy(unsigned int nFlags);   // 0x00000001410E86A0
+    virtual void* Destroy(unsigned int nFlags);   // 0x00000001410643D0
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
 
-    Source_141125650* pOwner;               // 0x08
+    Source_1410A0F20* pOwner;               // 0x08
     void* pFirst;                           // 0x10
     void* pLast;                            // 0x18
     void* pEnd;                             // 0x20
 
-    __forceinline Base_140C39080(Source_141125650* pSource) : pOwner(pSource), pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
+    __forceinline Base_140BBE050(Source_1410A0F20* pSource) : pOwner(pSource), pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
     {
-        ((Session_141125650*)this)->Subscribe();
+        ((Session_1410A0F20*)this)->Subscribe();
     }
 };
 
-struct Table_140C39080
+struct Table_140BBE050
 {
     unsigned long long nBucketCount;        // 0x00
     void* pBuckets;                         // 0x08
     unsigned long long nSize;               // 0x10
     float fMaxLoadFactor;                   // 0x18
 
-    Table_140C39080() { nBucketCount = 8; nSize = 0; pBuckets = nullptr; fMaxLoadFactor = 1.0f; }
+    Table_140BBE050() { nBucketCount = 8; nSize = 0; pBuckets = nullptr; fMaxLoadFactor = 1.0f; }
 };
-struct Link_140C39080
+struct Link_140BBE050
 {
     void* pFirst;                           // 0x00
-    Link_140C39080* pNext;                  // 0x08
-    Link_140C39080* pPrev;                  // 0x10
+    Link_140BBE050* pNext;                  // 0x08
+    Link_140BBE050* pPrev;                  // 0x10
     bool bOwned;                            // 0x18
     void* pLast;                            // 0x20
 
-    Link_140C39080() : pFirst(nullptr), pNext(this), pPrev(this), bOwned(false), pLast(nullptr) {}
+    Link_140BBE050() : pFirst(nullptr), pNext(this), pPrev(this), bOwned(false), pLast(nullptr) {}
 };
-struct Index_140C39080
+struct Index_140BBE050
 {
-    Table_140C39080 tFirst;                 // 0x00
-    Table_140C39080 tSecond;                // 0x20
-    Link_140C39080 tOrder;                  // 0x40
+    Table_140BBE050 tFirst;                 // 0x00
+    Table_140BBE050 tSecond;                // 0x20
+    Link_140BBE050 tOrder;                  // 0x40
 };
 // A callable slot: 1 alone is empty.
-struct Callback_140C39080
+struct Callback_140BBE050
 {
     unsigned long long nValue;              // 0x00
     void* aStorage[4];                      // 0x08
 };
-struct EmptyCallback_140C39080 : Callback_140C39080
+struct EmptyCallback_140BBE050 : Callback_140BBE050
 {
-    __forceinline EmptyCallback_140C39080() : Callback_140C39080() { nValue = 1; }
+    __forceinline EmptyCallback_140BBE050() : Callback_140BBE050() { nValue = 1; }
 };
-struct Holder_140C39080   // vtable 0x00000001417BDE88
+struct Holder_140BBE050   // vtable 0x00000001416D08A8
 {
-    virtual void* Destroy(unsigned int nFlags);   // 0x00000001410FA040
+    virtual void* Destroy(unsigned int nFlags);   // 0x0000000141075CA0
 
-    EmptyCallback_140C39080 tCallback;      // 0x08
+    EmptyCallback_140BBE050 tCallback;      // 0x08
     void* p30;                              // 0x30
     char p38[0x10];
 
-    Holder_140C39080() : p30(nullptr)
+    Holder_140BBE050() : p30(nullptr)
     {
-        sub_00000001410F9FE0((Object_1410F9FE0*)this);
+        sub_0000000141075C40((Object_141075C40*)this);
     }
 };
-struct Subscription_140C39080 : Base_140C39080   // vtable 0x00000001417BDE18
+struct Subscription_140BBE050 : Base_140BBE050   // vtable 0x00000001416D0808
 {
-    void* Destroy(unsigned int nFlags) override;   // 0x00000001410FA0E0
-    void Slot1() override;   // 0x00000001410FA190
-    void Slot2() override;   // 0x00000001410FA300
+    void* Destroy(unsigned int nFlags) override;   // 0x0000000141075D40
+    void Slot1() override;   // 0x0000000141075DF0
+    void Slot2() override;   // 0x0000000141075F60
 
     void* p28;                              // 0x28
     void* p30;                              // 0x30
     void* p38;                              // 0x38
-    Index_140C39080* pIndex;                // 0x40
-    Holder_140C39080* pHolder;              // 0x48
+    Index_140BBE050* pIndex;                // 0x40
+    Holder_140BBE050* pHolder;              // 0x48
     bool bBusy;                             // 0x50
     int nState;                             // 0x54
 
-    __forceinline Subscription_140C39080(Source_141125650* pSource)
-        : Base_140C39080(pSource), p28(nullptr), p30(nullptr), p38(nullptr), pIndex(new Index_140C39080), pHolder(new Holder_140C39080), bBusy(false), nState(0)
+    __forceinline Subscription_140BBE050(Source_1410A0F20* pSource)
+        : Base_140BBE050(pSource), p28(nullptr), p30(nullptr), p38(nullptr), pIndex(new Index_140BBE050), pHolder(new Holder_140BBE050), bBusy(false), nState(0)
     {
     }
 };
-struct Owner_140C39080
+struct Owner_140BBE050
 {
-    Subscription_140C39080* p;
-    Owner_140C39080(Subscription_140C39080* pNew) : p(pNew) {}
+    Subscription_140BBE050* p;
+    Owner_140BBE050(Subscription_140BBE050* pNew) : p(pNew) {}
 };
 
-// 0x0000000140C39080
-Owner_140C39080 sub_0000000140C39080(Source_141125650* pSource)
+// 0x0000000140BBE050
+Owner_140BBE050 sub_0000000140BBE050(Source_1410A0F20* pSource)
 {
-    return Owner_140C39080(new Subscription_140C39080(pSource));
+    return Owner_140BBE050(new Subscription_140BBE050(pSource));
 }

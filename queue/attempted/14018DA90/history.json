@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:42:37",
+  "released": "2026-12-19 16:52:00",
+  "reason": "Full SpawnPair source all9 collision slots; explicit X/Y snapshots yield717normalized/native717 but78 real byte differences beginning coordinate store timing. InterleavedCoord writes722; publication reorder/real Path assert boundaries inert701. No exact claim.",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_000000014018DA90: ours is 729 bytes, the original is 717",
+  "best": true
+ }
+]

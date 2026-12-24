@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014060BB50",
+ "target": "sub_000000014060BB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ToggleButtonWidget_000000014060BB50::ToggleButtonWidget_000000014060BB50"
+ ],
+ "functions_verified": [
+  "0x000000014060BB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "450ff77e6292cb6c526992c5e7da61beb898eeb171f7bbcef9701fabb4ea27f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:13:05",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

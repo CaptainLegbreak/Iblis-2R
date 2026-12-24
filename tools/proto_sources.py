@@ -4,7 +4,7 @@
   proto_sources.py            write Source/Proto/**.proto and compile each back with protoc to check it
   proto_sources.py --check    check only
 
-Generated protobuf code registers its file as an encoded FileDescriptorProto (InternalAddGeneratedFile, 0x140A808C0).
+Generated protobuf code registers its file as an encoded FileDescriptorProto (InternalAddGeneratedFile, 0x140A06B30).
 That descriptor is the .proto file but for comments and layout, so the text here is Blizzard's: file, package, message,
 field, enum and service names, numbers, types, defaults and options. 131 files compile back to the image's descriptor
 (json names aside, which newer protoc adds; the pieces of one message option merged, as newer protoc writes them; and
@@ -24,7 +24,7 @@ for x in F:
     if s<100 or s>20000: continue
     b=img.read(v-B,s); i=b.find(b'\xe8')
     while i>=0 and i+5<=len(b):
-        if v+i+5+struct.unpack_from('<i',b,i+1)[0]==0x140A808C0:
+        if v+i+5+struct.unpack_from('<i',b,i+1)[0]==0x140A06B30:
             I=list(md.disasm(b[max(0,i-64):i],0)) if 0 else list(md.disasm(b,v)); k=next(j for j,q in enumerate(I) if q.address==v+i); p=n=None
             for q in reversed(I[max(0,k-8):k]):
                 if p is None and q.mnemonic=='lea' and q.op_str.startswith('rcx, [rip'): m=re.search(r'rip ([+-]) (0x\w+|\d+)',q.op_str); p=q.address+q.size+int(m.group(1)+str(int(m.group(2),0)))

@@ -1,12 +1,21 @@
-// bgs::protocol::channel::v2::ChannelMembershipState::IsInitialized, as protoc wrote it in channel_types.pb.cc
+// bgs::protocol::block_list::v1::client::SubscribeResponse::SerializeWithCachedSizes, as protoc wrote it in block_list_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "bgs/low/pb/client/api/client/v1/block_list_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411A8340
-bool bgs::protocol::channel::v2::ChannelMembershipState::IsInitialized() const {
+void bgs::protocol::block_list::v1::client::SubscribeResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.block_list.v1.client.SubscribeResponse)
+  // optional .bgs.protocol.block_list.v1.client.BlockListState state = 1;
+  if (has_state()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->state(), output);
+  }
 
-  if (!::google::protobuf::internal::AllAreInitialized(this->description())) return false;
-  if (!::google::protobuf::internal::AllAreInitialized(this->invitation())) return false;
-  return true;
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.block_list.v1.client.SubscribeResponse)
 }

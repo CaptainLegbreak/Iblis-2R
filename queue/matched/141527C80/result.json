@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141527C80",
+ "target": "sub_0000000141527C80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141527C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d6917b341002196b47b38ff024c093657457e128ad720105b2336e2b3a4317c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:26:56",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:29:24",
+   "released": "2026-12-13 00:33:54",
+   "reason": "2 bytes off: the weak-count decrement test form (lea/test vs cmp 1); see NOTES.md",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "sub_0000000141527C80: ours is 79 bytes, the original is 81",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

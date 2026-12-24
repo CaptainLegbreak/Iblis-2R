@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EDE490",
+ "target": "Object_140EDE490::SetConnectedPins",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryView_140EDE490::EntryView_140EDE490, EntryView_140EDE490::operator[], Index_140EDE490::Index_140EDE490, Object_140EDE490::SetByIndex, Length_140EDE490, Same_140EDE490, Find_140EDE490, Lookup_140EDE490"
+ ],
+ "functions_verified": [
+  "0x0000000140EDE490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (199 bytes)",
+  "padded the loop heads again for their new place",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ed578bd6986c4fc1e18d0e0a94ee9e71e2c454d771e97e85a7a5005c4f657e8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:28:32",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

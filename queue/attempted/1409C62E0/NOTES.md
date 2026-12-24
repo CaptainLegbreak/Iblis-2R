@@ -1,0 +1,1 @@
+1409C62E0 vs matched 1409C6450: matched CopyTexture copy = 396 vs 357 bytes (96 vs 85 ins). Exact diff: target has no stack cookie, keeps pTo in rsi/pFrom in rbp and builds the 3 copy locations more compactly; our copy has the stack cookie and 39 extra bytes. Released.

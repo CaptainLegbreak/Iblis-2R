@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 17:27:00Z",
+  "released": "2026-12-21 22:24:31Z",
+  "reason": "Registry removal: takes g_141E07688 and the target's two SRW locks, finds the entry whose strong ref (weak_ptr::lock via CAS loop) equals the handle's target in the list at g_1419973B0/590/598 (nodes prev,next,value; value = shared ref + name with 0xA0 inline buffer + short/int), erases it (sub_1405DE0C0 + allocator Free), moves the pending shared ref at +0x10 onto the release list g_1419973C8/5B0 under g_141E07438, then resets settings 0x20..0x6C. Logic and control flow line up; 151 diff lines left. Open: the original keeps the it != end check after the break (ours folds it away), a 0x40-byte stack temporary at rsp+0x100 whose first qword is copied to +0x30 with movsd (looks like a 0x40-byte state struct at +0x30 assigned from a temporary; a version with that struct got the frame size exactly right but folded differently), floats at +0x24/+0x28/+0x2C stored from xmm, and b5C written only if it changes.",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "sub_00000001405DC830: ours is 715 bytes, the original is 751",
+  "best": true
+ }
+]

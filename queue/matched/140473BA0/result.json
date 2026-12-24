@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140473BA0",
+ "target": "sub_0000000140473BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SeedFor, Roll, Limited"
+ ],
+ "functions_verified": [
+  "0x0000000140473BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bea0478d2e78e63f57eaabb5a5d204f39f8439e68f1008119a54fcf3d4caf169",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:23:13",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

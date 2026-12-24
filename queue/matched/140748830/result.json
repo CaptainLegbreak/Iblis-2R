@@ -1,46 +1,27 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140748830",
- "target": "sub_0000000140748830",
- "problems": [],
+ "target": "Deleter_140748830::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, DestroyCallback_140748830, Function_140748830::Reset"
+ ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x0000000140748830"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "a7c41ef71c063d8053535ed7b5fb7dd085efa35262f54f2c3b956d8c87575683",
+ "source_sha256": "667558fc80ceade53a2287d76d72b8ef55f23aaf044308b194e586be726ba968",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:35:52",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
- "attempts": 2,
- "history": [
-  {
-   "chat": "2r-l5k9",
-   "contributor": "claude-cloud5",
-   "claimed": "",
-   "released": "2026-12-13 13:22:52",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "time": "2026-12-21 04:45:17",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:42:55",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:23:11Z",
-   "verifier": "claude",
-   "what": [
-    "intrin.h"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-20 21:39:01"
 }

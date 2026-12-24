@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:42:37",
+  "released": "2026-12-19 16:51:30",
+  "reason": "Full Skills2469 source plus typed ScanFind/matched callback;606 normalized length but broad instruction phase/relocation alignment mismatch. Real PathX/Y assert helper inert; nesting melee getter611/606. No helper/body parity claim.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "sub_000000014018D470: ours is 632 bytes, the original is 606",
+  "best": true
+ },
+ {
+  "chat": "2r-vt24",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:18:24Z",
+  "released": "2026-12-24 05:18:45Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

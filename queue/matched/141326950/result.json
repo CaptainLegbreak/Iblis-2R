@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141326950",
+ "target": "Client_141326950::Request",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmptyPayload_141326950::EmptyPayload_141326950, String_1400357E0::String_1400357E0, Shared_141326950::Shared_141326950, Request_141326950::Request_141326950"
+ ],
+ "functions_verified": [
+  "0x0000000141326950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1b895ee150e84fd94cabe815b6423ba003ba39e3b5454d04e470bb7589d940e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:08:41",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:27:30Z",
+   "released": "2026-12-21 22:31:32Z",
+   "reason": "command group loader: port of 0x140BC1320 did not match: DIFF   sub_0000000141326950: ours is 3 bytes, the original is 259",
+   "compiles": 1,
+   "distance": 1256,
+   "last_problem": "sub_0000000141326950: ours is 3 bytes, the original is 259",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

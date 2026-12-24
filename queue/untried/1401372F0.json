@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:26:34Z",
+  "reason": "four open callees, including the thread-safe static initialiser 0x140135760."
+ }
+]

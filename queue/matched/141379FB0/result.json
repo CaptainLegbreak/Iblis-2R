@@ -1,41 +1,49 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141379FB0",
- "target": "Owner_141379FB0::sub_0000000141379FB0",
+ "target": "Message_0000000141379FB0::MergeFrom",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Function_141379FB0::Word, Function_141379FB0::Target, Function_141379FB0::Destroy, <lambda_a25699e891b35e17d28eaf5875efeed5>::operator(), <lambda_a25699e891b35e17d28eaf5875efeed5>::<lambda_a25699e891b35e17d28eaf5875efeed5>, MakeMessageId_141379FB0"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_0000000141379FB0::has_50, Message_0000000141379FB0::set_50, ?6$0CC"
  ],
  "functions_verified": [
   "0x0000000141379FB0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "80f06495f2d22c91d3f589932ba77049c2ac700875342c4567bc39d310710edd",
+ "source_sha256": "0fcdf807e3f9160c560dc5fc395eb6f43fe491d716d592207f7c249878850430",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 09:23:08",
+ "time": "2026-12-21 20:02:02",
  "contributor": "claude",
- "chat": "2r-5fe7",
+ "chat": "2r-cx7a",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-22 05:13:55Z",
-   "released": "2026-12-22 05:22:13Z",
-   "reason": "10 bytes short: original re-reads the callable tag for the call; see NOTES (best source kept)",
-   "compiles": 9,
-   "distance": 1010,
-   "last_problem": "Owner_141379FB0::sub_0000000141379FB0: ours is 239 bytes, the original is 249",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 10:01:39"
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:20:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

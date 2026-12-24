@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140557510",
+ "target": "sub_0000000140557510",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140557510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94f41ae3c9018765fc099b9cc94c3477bc6ee3d858d5f19dd8c81e7841c70b56",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:21:59",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:04:54",
+   "released": "2026-12-19 03:05:06",
+   "reason": "clone_port from twin 0x0000000140557690: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:7: 0x0000000140522D90 is Payload_1407D6B60 in the verified tree; declare it under that name",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:10:58Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A16C0",
+ "target": "Message_00000001413A16C0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_00000001413A16C0::has_38, Message_00000001413A16C0::has_3c, Message_00000001413A16C0::set_38, Message_00000001413A16C0::set_3c, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001413A16C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f50bb825b8c7ed6e31cec66d9ca36ba07fea17394f0c706458ab1954646b9545",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:42:04",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fs03",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fs02",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:04:35",
+   "released": "2026-12-19 10:05:55",
+   "reason": "cloud family run left it held after compile: DIFF: Message_00000001413A16C0::MergeFrom: ours is 361 bytes, the original is 363",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Message_00000001413A16C0::MergeFrom: ours is 361 bytes, the original is 363",
+   "best": true
+  },
+  {
+   "chat": "2r-gy09",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:27:41",
+   "released": "2026-12-19 10:29:09",
+   "reason": "cloud family run left it held after compile: DIFF: Message_00000001413A16C0::MergeFrom: ours is 361 bytes, the original is 363",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Message_00000001413A16C0::MergeFrom: ours is 361 bytes, the original is 363"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:25:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:44:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

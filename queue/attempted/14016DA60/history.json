@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:45:09Z",
+  "released": "2026-12-23 23:04:37Z",
+  "reason": "needs 0x14016D420 argument 1 (rdx) dropped, asked of the verifier 22:54; plus registers in the name block (szName rbp shrink-wrapped, -1 in rdi consumed as n); 47 diffs; see NOTES",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "sub_000000014016DA60: ours is 444 bytes, the original is 454",
+  "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:36:20Z",
+  "released": "2026-12-24 02:38:22Z",
+  "reason": "argument entry now in; 442 vs 454, 47 diffs: name block registers (original szName in shrink-wrapped rbp, -1 made inside the block in rdi and consumed as n; ours hoists -1 above the test); see NOTES",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_000000014016DA60: ours is 444 bytes, the original is 454"
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E8290",
+ "target": "MessageVector_1400E8290::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetEmptyString_1400E8290, Msg_1400E8290::Msg_1400E8290, Msg_1400E8290::Msg_1400E8290, Msg_1400E8290::SharedCtor, Message_1406C2310::Message_1406C2310, Message_1406C2310::Message_1406C2310, DestroyRange_1400E8290, MessageVector_1400E8290::Begin, MessageVector_1400E8290::End, MessageVector_1400E8290::Erase"
+ ],
+ "functions_verified": [
+  "0x00000001400E8290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e2e420641647ccb1a6fbfd461431fa0932eda02a39154c2abe5728abb5e245d0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:54:00",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:12:32",
+   "released": "2026-12-20 12:23:34",
+   "reason": "copy loop dest bias +0x14 vs ours +0x10 (family blocker) and shrink-branch pData/nSize register choice; default loop matched via value-init (Element : Message {}), see notes",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "MessageVector_1400E8290::Resize+0x3b: sub_00000001406C2310 is marked 0x1406C2310 but the original uses 0x14054688e"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

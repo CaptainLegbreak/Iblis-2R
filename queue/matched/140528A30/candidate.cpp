@@ -1,19 +1,35 @@
-struct Quat_140528A30
+struct IAllocator_415AEB00
 {
-    float x;   // 0x00
-    float y;   // 0x04
-    float z;   // 0x08
-    float w;   // 0x0C
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Element_140528A30
+{
+    void* pData;            // 0x00
+    unsigned long long nCount;
+    long long nCapacity;    // 0x10, negative: storage not owned
+    char _unk0x18[0x10];
 };
 
-// Quaternion product: lhs * rhs.
-// 0x0000000140528A30
-Quat_140528A30 sub_0000000140528A30(const Quat_140528A30& a, const Quat_140528A30& b)
+inline void ReleaseBuffer_140528A30(Element_140528A30& element)
 {
-    Quat_140528A30 r;
-    r.x = b.x * a.w + a.x * b.w + b.z * a.y - b.y * a.z;
-    r.y = b.y * a.w - b.z * a.x + a.y * b.w + a.z * b.x;
-    r.z = b.z * a.w + b.y * a.x - a.y * b.x + a.z * b.w;
-    r.w = a.w * b.w - b.x * a.x - b.y * a.y - a.z * b.z;
-    return r;
+    if (element.nCapacity >= 0)
+    {
+        void* pMemory = element.pData;
+        sub_0000000140B3AC60()->Free(pMemory);
+        element.pData = nullptr;
+    }
+}
+
+// Destroys a range of elements.
+// 0x0000000140528A30
+void sub_0000000140528A30(Element_140528A30* pFirst, Element_140528A30* pLast)
+{
+    for (; pFirst != pLast; ++pFirst)
+        ReleaseBuffer_140528A30(*pFirst);
 }

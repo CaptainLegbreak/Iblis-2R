@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:52:17",
+  "released": "2026-12-16 19:55:35",
+  "reason": "196vs193 B only extra MOVRCX,RBX before cleanup2C9AF0; real676B callee2EF980 preservesRCX. CleanupverifiedrequiresRoom*, cannotremoveargument. FullsourceinNOTES; blockedoncalleeIPRA.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001402A82C0: ours is 196 bytes, the original is 193",
+  "best": true
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FD0F0",
+ "target": "sub_00000001410FD0F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410FD0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f14363bd5432556890d98ccf902eff58dd18512de3ef7bfa955858fb7d6363a8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:40:34",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:32:06",
+   "released": "2026-12-13 23:35:03",
+   "reason": "Close or runtime internals; see NOTES.md",
+   "compiles": 4,
+   "distance": 3,
+   "last_problem": "sub_00000001410FD0F0: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:38:07",
+   "released": "2026-12-19 20:39:34",
+   "reason": "Ported from its shape twin 0x14154D0D0 (same instructions); result DIFF: sub_00000001410FD0F0+0x7: g_00000001425330B8 is marked 0x1425330b8 but the original uses 0x14118161b",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001410FD0F0+0x7: g_00000001425330B8 is marked 0x1425330b8 but the original uses 0x14118161b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:41:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 
   homeslot_pushedtest.py
 
-0x1407E32A0 pushes rbx, rbp, rsi, rdi and r14 and has two locals in home slots, one stored with `mov [rsp+0x50], rbx`. A unit
+0x140772180 pushes rbx, rbp, rsi, rdi and r14 and has two locals in home slots, one stored with `mov [rsp+0x50], rbx`. A unit
 puts both in other slots.
 1. The right source: EQUAL, by moving the two locals.
 2. Must fail: the same when the unwind records aren't looked at.
@@ -20,7 +20,7 @@ from common import *
 import homeslot
 import match
 
-VA = 0x1407E32A0
+VA = 0x140772180
 SRC = os.path.join(HERE, 'homeslot_tests', 'pushed_%X.cpp' % VA)
 img = Image(settings()['image'])
 plain_read, saves = img.read, homeslot._saves

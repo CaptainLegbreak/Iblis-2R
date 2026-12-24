@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AA400",
+ "target": "PacketService::PacketService",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Table_141311330::Table_141311330, Slot_14007FF80::Get, PayloadSlot_141095C00::Clear, Swap, GetAllocator, MemberCall::MemberCall, MemberCall::~MemberCall, Lock::Lock, Condition::Condition, EmptySlot::EmptySlot, ZeroedSlot::ZeroedSlot, Threads::Threads, Threads::SetCallback, ThreadsOwner::Reset, ThreadsOwner::operator->, Packet::Packet, List::List, PacketServiceBase::PacketServiceBase"
+ ],
+ "functions_verified": [
+  "0x00000001412AA400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a08639976b550f756f7f37a8257a38b6f83cad20cb44e20e44bdc6c77416801c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:53:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EB7E70",
+ "target": "sub_0000000140EB7E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Member30::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140EB7E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e478eff711d3d106ec4f2b28064aa2f0695d1cd071ad966d413051a6f19466c3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:20:36",
+ "contributor": "claude",
+ "chat": "wider3",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:31:10",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:27:48Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140106450",
+ "target": "sub_0000000140106450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetDataVersion, UNITS_GetClassId"
+ ],
+ "functions_verified": [
+  "0x0000000140106450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "30b2aeb05b9cea422b281f9c215de216bad33945b035c0a7c9868f66253e290a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 18:16:27",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:26:25",
+   "released": "2026-12-13 16:26:26",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

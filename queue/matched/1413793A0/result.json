@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413793A0",
+ "target": "Message_1413793A0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt64NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteUInt64, google::protobuf::internal::WireFormatLite::WriteBool, google::protobuf::internal::WireFormatLite::WriteMessage, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_1413793A0::has_field1, Message_1413793A0::field1, Message_1413793A0::has_field2, Message_1413793A0::field2, Message_1413793A0::has_field3, Message_1413793A0::field3, Message_1413793A0::field4_size, Message_1413793A0::field4, Message_1413793A0::has_field5, Message_1413793A0::field5, Message_1413793A0::has_field6, Message_1413793A0::field6, Message_1413793A0::has_field7, Message_1413793A0::field7, Message_1413793A0::has_field8, Message_1413793A0::field8, Message_1413793A0::has_field9, Message_1413793A0::field9, Message_1413793A0::has_field10, Message_1413793A0::field10, Message_1413793A0::unknown_fields, google::protobuf::VMessageLite::?$RepeatedPtrField::size, google::protobuf::VMessageLite::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001413793A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc2c8566a9619b2d246071486e2658c26ffe5ee4ee783ab168bcf3fb0ce541e5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:48:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

@@ -3,42 +3,49 @@
  "va": "0x0000000140322420",
  "target": "sub_0000000140322420",
  "problems": [
-  "bodies not compared (no marker and not used by the target): InventoryOf, Next, State"
+  "bodies not compared (no marker and not used by the target): Array_1400D6190::operator[]"
  ],
  "functions_verified": [
   "0x0000000140322420"
  ],
  "restored": [],
- "ltcg": [
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86aad55b93aaa37fe56d44cf1d689e6d310591dc348891b6f351b7d1a95af651",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:52",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
   {
-   "at": "+0x10d",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 18:41:36",
+   "released": "2026-12-16 18:51:54",
+   "reason": "Alias-safe int-vector append162 B,23 differing epilogue/store bytes. Real<new>, memberPushBack andconstint& unchanged. Manualplacement176 B nullcheck rejected. Verified helpers/layout retained.",
+   "compiles": 6,
+   "distance": 23,
+   "last_problem": "GrowArray_1400D6190::PushBack: 23 byte(s) differ, first at +0x81: ours 48 8b 6c 24 38 48 8b 74 / original 89 01 48 ff 43 08 48 8b",
+   "best": true
   }
  ],
- "pgo": [],
- "imports": {},
- "source_sha256": "e396bb7c5bb21d9ffad472a69171558962b508b5ad9625daddad48411dea5d06",
- "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-16 22:58:16",
- "contributor": "esk",
- "chat": "2r-lanes0709-esk",
- "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:37:37",
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15",
  "reworks": [
   {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:04:52Z",
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:12Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "prototype its callers use"
    ],
    "replaced": "previous1.cpp"
   }

@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014037BC70",
+ "target": "sub_000000014037BC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stat, DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x000000014037BC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "75231af72d607ac25575e67dd3beea9778b017b56c769641ff2bcd55d0c7d623",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:26:10",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

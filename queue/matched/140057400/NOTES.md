@@ -1,0 +1,1 @@
+Dynamic initializer of a 4-element array of sub_00000001405D6C70: written as the verified sibling 0x140057240 (explicit constructor call in a while(nCount--) loop, unsized extern array). The earlier placement new[] source matched bytes but failed verification.

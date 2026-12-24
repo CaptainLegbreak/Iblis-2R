@@ -2,18 +2,28 @@
  "status": "MATCHED",
  "va": "0x000000014002CDD0",
  "target": "sub_000000014002CDD0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_14002CDD0::Clear, Function_14002CDD0::Set, Set, Set"
+ ],
  "functions_verified": [
   "0x000000014002CDD0"
  ],
  "restored": [],
- "source_sha256": "8f5229719932faa4c34428204dcf1b4420b6ab1cbbcddbc7eda62f151617bf8c",
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c2f7d5b5a7e74bfe25a51e07b5300e473fa2b86aee4b2a795a2c606efdb5bdb4",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-11 14:34:12",
- "contributor": "claude",
+ "opt": null,
+ "time": "2026-12-23 14:56:29",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 17:53:16"
+ "verified": "2026-12-23 16:03:14"
 }

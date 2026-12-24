@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014022B9A0",
+ "target": "sub_000000014022B9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BaseRecord, AddedStack"
+ ],
+ "functions_verified": [
+  "0x000000014022B9A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4533a39e0884378712cb2488ebe3b7f81d6be7ecff4b3d23897dc36cfd840fa0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:29:54",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

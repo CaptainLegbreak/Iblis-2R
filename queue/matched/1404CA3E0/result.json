@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404CA3E0",
+ "target": "sub_00000001404CA3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dense_1404CA3E0::PopBack, SparseSlot_1404CA3E0"
+ ],
+ "functions_verified": [
+  "0x00000001404CA3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "370250a3e5e1043c24bafe6e73efd6a82475d3ba81170659f7134e9d24bc5803",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 13:37:13",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 22:18:27",
+   "released": "2026-12-19 22:26:02",
+   "reason": "7 bytes: pop before the vtable load at the tail call; see NOTES.md",
+   "compiles": 5,
+   "distance": 7,
+   "last_problem": "Storage_1404CA3E0::Remove: 7 byte(s) differ, first at +0x96: ours 8b 06 49 83 46 28 fc 48 / original 83 46 28 fc 49 8b 06 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 13:44:19"
+}

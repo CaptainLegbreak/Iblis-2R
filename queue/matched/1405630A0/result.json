@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405630A0",
+ "target": "sub_00000001405630A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1405630A0::Name_1405630A0, Info_1405630A0::Info_1405630A0"
+ ],
+ "functions_verified": [
+  "0x00000001405630A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5e6a80db4c62b5d71446428ffe835f833b75cce3e7f2f2033efd56150274be04",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 06:54:36",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb37",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BED30",
+ "target": "sub_00000001401BED30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables"
+ ],
+ "functions_verified": [
+  "0x00000001401BED30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "be0861fa674b5a98526f9a8aa082a5a9fc24a927f4328a53e5a5ac87f42c4082",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 16:00:48",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 15:29:24",
+   "released": "2026-12-19 15:36:53",
+   "reason": "Fullsource AuraOverlay2bodies309\u2192278/native274; trueGetTables inliningrestoresoperationalbody, remaining SOURCE8thGfxOverlayargsetup/current7slot gate. EighthUSEDinprimaryGfx3405, preservedall8; noomit/checkerchange. Callee-firstmodernAPIevidence needed.",
+   "compiles": 2,
+   "distance": 1011,
+   "last_problem": "sub_00000001401BED30: ours is 285 bytes, the original is 274",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:02:52",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

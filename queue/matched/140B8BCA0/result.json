@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B8BCA0",
+ "target": "sub_0000000140B8BCA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GObject_140B8BDE0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B8BCA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "dfd6949d195e1a622f3868dd66f4ae0d02eec8b7edca8a73ad0fad0845e8ef19",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:22:25",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

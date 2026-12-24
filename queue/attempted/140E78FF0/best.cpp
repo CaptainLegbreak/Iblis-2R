@@ -1,0 +1,62 @@
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedIncrement(long volatile* pAddend);
+#pragma intrinsic(_InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedIncrement)
+
+typedef void (*Free_000000014152BCA0)(void* pMemory, int nFlags);
+extern Free_000000014152BCA0 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
+// iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
+
+class RefObject_000000014152BCA0
+{
+public:
+    virtual void Destroy(int nFlags);
+    long volatile nRefCount;        // 0x08
+};
+
+extern RefObject_000000014152BCA0* g_0000000141D3BC28;   // 0x0000000141D3BC28
+
+// A counted reference: copying takes a reference, destroying drops it and frees the object on the last one.
+struct Ref_140E78FF0
+{
+    RefObject_000000014152BCA0* pObject;
+
+    Ref_140E78FF0(RefObject_000000014152BCA0* pFrom) : pObject(pFrom)
+    {
+        if (pObject)
+            _InterlockedIncrement(&pObject->nRefCount);
+    }
+    Ref_140E78FF0(const Ref_140E78FF0& tOther) : pObject(tOther.pObject)
+    {
+        if (pObject)
+            _InterlockedIncrement(&pObject->nRefCount);
+    }
+    ~Ref_140E78FF0()
+    {
+        if (pObject && _InterlockedExchangeAdd(&pObject->nRefCount, -1) == 1)
+        {
+            pObject->Destroy(0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pObject, 0);
+            else
+                sub_0000000140771F10(pObject, 0);
+        }
+    }
+};
+
+bool sub_0000000140ECCE00(void* pTarget, int nIndex, Ref_140E78FF0 tRef);   // 0x0000000140ECCE00
+
+struct Owner_140E78FF0
+{
+    char aUnknown000[0x178];
+    char aTarget[8];                        // 0x178
+};
+
+// Hands the shared object in g_0000000141D3BC28 to the target at +0x178 and returns its answer.
+// 0x0000000140E78FF0
+bool sub_0000000140E78FF0(Owner_140E78FF0* pOwner)
+{
+    Ref_140E78FF0 tRef(g_0000000141D3BC28);
+    return sub_0000000140ECCE00(pOwner->aTarget, 0, tRef);
+}

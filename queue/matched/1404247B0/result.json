@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404247B0",
+ "target": "sub_00000001404247B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetOther_1404247B0"
+ ],
+ "functions_verified": [
+  "0x00000001404247B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "020562c4df0f92b549309ce5d79c4429c2122484bbb0adcc0ac06f140d6be599",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:36:09",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

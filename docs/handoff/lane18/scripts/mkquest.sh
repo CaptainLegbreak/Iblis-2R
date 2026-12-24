@@ -9,10 +9,10 @@ struct D2BitBufferStrc
 {
     unsigned char* pBuffer;
 };
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_000000014036BB80(D2UnitStrc* pPlayer, int nQuestId);   // 0x000000014036BB80
+struct Owner_1402C4E80;
+struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
+void sub_0000000140320790(D2UnitStrc* pPlayer, int nQuestId);   // 0x0000000140320790
 
 // QUESTRECORD_GetQuestState, inlined across files by LTCG.
 inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -25,12 +25,12 @@ inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nSta
 // 0x$VA
 int sub_$VA(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
+    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
     D2_ASSERT(pQuestFlags);
     if (!QuestRecord_GetBit(pQuestFlags, $Q, 0) && !QuestRecord_GetBit(pQuestFlags, $Q, 1) && !QuestRecord_GetBit(pQuestFlags, $Q, 13))
     {
         pQuestFlags->pBuffer[0x$B] |= 0x40;
-        sub_000000014036BB80(pPlayer, $ID);
+        sub_0000000140320790(pPlayer, $ID);
     }
     return 0;
 }

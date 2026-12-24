@@ -3,10 +3,10 @@ import itertools
 def rep(s,a,b,k=1):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='140979FE0'; s=open(f'{W}{v}/a0.cpp').read()
-t=rep(s,f"extern IMemory_{v} g_0000000141D0CEA0;","extern char g_0000000141D0CEA0[];"); t=rep(t,"g_0000000141D0CEA0.Free(pMemory)",f"reinterpret_cast<IMemory_{v}*>(g_0000000141D0CEA0)->Free(pMemory)")
+v='1409075A0'; s=open(f'{W}{v}/a0.cpp').read()
+t=rep(s,f"extern IMemory_{v} g_0000000141C1DCD0;","extern char g_0000000141C1DCD0[];"); t=rep(t,"g_0000000141C1DCD0.Free(pMemory)",f"reinterpret_cast<IMemory_{v}*>(g_0000000141C1DCD0)->Free(pMemory)")
 w(v,'b0',t)
-v='14053D810'; s=open(f'{W}{v}/a0.cpp').read(); I=f"Item_{v}"
+v='1404CEF70'; s=open(f'{W}{v}/a0.cpp').read(); I=f"Item_{v}"
 A=f"p00(tOther.p00), t08(static_cast<Body_{v}&&>(tOther.t08)) {{}}"; assert A in s
 CR=f"new (pTo) {I}(static_cast<{I}&&>(*p));"; assert CR in s
 H=f"{I}({I}&& tOther) : {A}"

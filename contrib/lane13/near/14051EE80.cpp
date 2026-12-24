@@ -2,8 +2,8 @@
 struct Inner { void* a; void* b; void* c; };
 struct Obj { char tag; char pad[7]; Inner in; };
 
-// 0x000000014051EE80
-Obj* sub_000000014051EE80(Obj* o)
+// 0x00000001404B0B50
+Obj* sub_00000001404B0B50(Obj* o)
 {
     
     o->in = Inner();

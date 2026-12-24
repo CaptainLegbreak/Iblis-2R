@@ -1,36 +1,26 @@
-// Bump allocation of nCount elements of nSize bytes from a block, rounded up to 8 bytes; when the block has no room,
-// the default allocator supplies 16-byte aligned memory instead.
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+extern "C" unsigned long long __cdecl strlen(const char* pString);
+struct File_140B26B20;
+char* sub_00000001414F2A0C(char* pBuffer, int nSize, File_140B26B20* pFile);   // 0x00000001414F2A0C
 
-struct Block_0000000140B26B20
-{
-    char* pCursor;   // 0x00
-    unsigned int nCapacity;   // 0x08
-    char unk0x0C[0x04];
-    char* pBase;   // 0x10
-};
-
+// Reads the next complete line into the buffer, skipping the pieces of any line too long for it; returns the buffer, or 0 at the end of the file.
 // 0x0000000140B26B20
-void* sub_0000000140B26B20(Block_0000000140B26B20* pBlock, unsigned int nCount, unsigned int nSize)
+char* sub_0000000140B26B20(char* pBuffer, int nSize, File_140B26B20* pFile)
 {
-    unsigned int nBytes = nCount * nSize;
-    if (nBytes & 7)
-        nBytes += 8 - (nBytes & 7);
-    long long nLeft = pBlock->pBase + pBlock->nCapacity - pBlock->pCursor;
-    unsigned long long nWide = nBytes;
-    if ((long long)nWide < nLeft)
+    bool bSkipping = false;
+    char* pLine;
+    while ((pLine = sub_00000001414F2A0C(pBuffer, nSize, pFile)) != 0)
     {
-        char* pResult = pBlock->pCursor;
-        pBlock->pCursor = pResult + nWide;
-        return pResult;
+        unsigned long long nLength = strlen(pLine);
+        if (nLength && pLine[nLength - 1] == '\n')
+        {
+            if (!bSkipping)
+                return pLine;
+            bSkipping = false;
+        }
+        else
+        {
+            bSkipping = true;
+        }
     }
-    return sub_0000000140BB4BD0()->Alloc(nWide, 16);
+    return 0;
 }

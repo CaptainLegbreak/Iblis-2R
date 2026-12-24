@@ -1,37 +1,58 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140426320",
- "target": "OBJECTS_InitFunction06_CairnStone",
+ "target": "sub_0000000140426320",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetQuest, Id"
+  "bodies not compared (no marker and not used by the target): ITEMS_GetBodyLoc, INVENTORY_GetMainWeapon"
  ],
  "functions_verified": [
   "0x0000000140426320"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x18c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "30d59026bf3ef9e3a46087829748415cc984617778a9f8d827f3208ac5749aad",
+ "source_sha256": "2f2cd70d8f57def6ffad37cf18543bdefff5a460215b0bf09c84aa608f514f42",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-20 19:47:28",
- "contributor": "claude",
- "chat": "2r-mm21",
+ "opt": null,
+ "time": "2026-12-23 04:50:11",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-mkh0",
-   "contributor": "esk",
-   "claimed": "",
-   "released": "2026-12-19 09:52:16",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (legbreak) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:42:37"
+ "verified": "2026-12-23 05:03:21",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

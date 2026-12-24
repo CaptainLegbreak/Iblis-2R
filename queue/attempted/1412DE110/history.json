@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "??_GObject_1412DE110@@UEAAPEAXI@Z: 2 byte(s) differ, first at +0x8d: ours 50 e8 00 00 00 00 48 8d / original 48 e8 7d 8f d9 fe 48 8d",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ??_GObject_1412DE110@@UEAAPEAXI@Z: 2 byte(s) differ, first at +0x8d: ours 50 e8 00 00 00 00 48 8d / original 48 e8 7d 8f d9 fe 48 8d"
+ }
+]

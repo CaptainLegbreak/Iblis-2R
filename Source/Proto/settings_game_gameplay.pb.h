@@ -68,27 +68,27 @@ class GameplaySettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameplaySettings* New() const;   // 0x00000001407575A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140757AA0
+  GameplaySettings* New() const;   // 0x00000001406E78A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406E7DA0
   void CopyFrom(const GameplaySettings& from);
   void MergeFrom(const GameplaySettings& from);
-  void Clear();   // 0x0000000140752410
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406E2710
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407579B0
+  int ByteSize() const;   // 0x00000001406E7CB0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140757610
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406E7910
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140757810
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140757900
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406E7B10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406E7C00
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140757D80
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406E8080
 
   // nested types ----------------------------------------------------
 
@@ -146,7 +146,7 @@ class GameplaySettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fgameplay_2eproto();
 
   void InitAsDefaultInstance();
-  static GameplaySettings* default_instance_;   // 0x0000000141DDCEA8
+  static GameplaySettings* default_instance_;   // 0x0000000141CEDC98
 };
 // ===================================================================
 

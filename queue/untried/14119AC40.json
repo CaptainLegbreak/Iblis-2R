@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-21 22:33:30Z",
+  "reason": "LTCG register knowledge: keeps the default instance in r10 across the call to 0x14110AD10"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-21 22:55:18Z",
+  "reason": "default instance kept in r10 across a call (LTCG register knowledge); parked"
+ }
+]

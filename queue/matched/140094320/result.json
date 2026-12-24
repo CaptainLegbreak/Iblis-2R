@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140094320",
+ "target": "sub_0000000140094320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_0000000140094320::Function_0000000140094320, Function_0000000140094320::Function_0000000140094320, Function_0000000140094320::~Function_0000000140094320, OptionalInt_0000000140094320::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140094320",
+  "0x000000014151FBE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "ca7722eccf1144e66acacd0ed3c77eb7b70347dc31e2e141bdf4334f60ac6034",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-13 10:42:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-st71",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 12:12:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

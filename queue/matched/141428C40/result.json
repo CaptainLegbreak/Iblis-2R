@@ -2,40 +2,36 @@
  "status": "MATCHED",
  "va": "0x0000000141428C40",
  "target": "sub_0000000141428C40",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
  "functions_verified": [
   "0x0000000141428C40"
  ],
  "restored": [],
- "source_sha256": "396e725027dd9078bb7f720254612ed9c55586aac49c835362b2083d4fdebbdd",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a0b177fccd6b8edca0dd4b505e90d9babd1cb6c9a3c12d54d7ca1e3e14cc2f35",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:06:22",
+ "time": "2026-12-14 10:13:53",
  "contributor": "claude",
+ "chat": "2r-l7qx",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 19:17:09",
+ "verified": "2026-12-15 23:58:47",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T01:25:03Z",
+   "verified": "2026-12-22T21:51:34Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "names"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:14:44Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

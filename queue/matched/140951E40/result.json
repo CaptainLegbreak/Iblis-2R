@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140951E40",
+ "target": "sub_0000000140951E40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140951E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "27db5fe965523389cd309d4ae4f75ff24090d2cefbb40a45b8f35882dc5b2be5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:06:34",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:08:11",
+   "released": "2026-12-19 22:29:25",
+   "reason": "instructions equal; original aligns the inner loop head with 16 bytes of nop padding, ours does not; best source in NOTES",
+   "compiles": 13,
+   "distance": 1015,
+   "last_problem": "sub_0000000140951E40: ours is 138 bytes, the original is 154",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

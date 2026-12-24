@@ -1,0 +1,238 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+extern "C" unsigned long __cdecl _lrotl(unsigned long value, int shift);
+#pragma intrinsic(_lrotl)
+
+typedef unsigned char stbi_uc;
+typedef unsigned int stbi__uint32;
+typedef unsigned short stbi__uint16;
+typedef int stbi__int32;
+
+#define stbi__err(x, y) 0
+
+typedef struct
+{
+    int (*read)(void* user, char* data, int size);
+    void (*skip)(void* user, int n);
+    int (*eof)(void* user);
+} stbi_io_callbacks;
+
+typedef struct
+{
+    stbi__uint32 img_x, img_y;
+    int img_n, img_out_n;
+
+    stbi_io_callbacks io;
+    void* io_user_data;
+
+    int read_from_callbacks;
+    int buflen;
+    stbi_uc buffer_start[128];
+
+    stbi_uc* img_buffer, * img_buffer_end;
+    stbi_uc* img_buffer_original, * img_buffer_original_end;
+} stbi__context;
+
+// One colour component of the JPEG decoder.
+struct stbi__jpeg_comp
+{
+    int id;
+    int h, v;
+    int tq;
+    int hd, ha;
+    int dc_pred;
+
+    int x, y, w2, h2;
+    stbi_uc* data;
+    void* raw_data, * raw_coeff;
+    stbi_uc* linebuf;
+    short* coeff;   // progressive only
+    int coeff_w, coeff_h; // number of 8x8 coefficient blocks
+};
+
+// The JPEG decoder state; only the fields used here are spelled out.
+typedef struct
+{
+    stbi__context* s;
+    char pad08[0x3488 - 8];
+    stbi__uint16 dequant[4][64];            // 0x3488
+    char pad3688[0x46A0 - 0x3688];
+    stbi__jpeg_comp img_comp[4];            // 0x46A0
+    unsigned int code_buffer;               // 0x4820
+    int code_bits;                          // 0x4824
+    unsigned char marker;                   // 0x4828
+    char pad4829[3];
+    int nomore;                             // 0x482C
+    int progressive;                        // 0x4830
+    int spec_start;                         // 0x4834
+    int spec_end;                           // 0x4838
+    int succ_high;                          // 0x483C
+    int succ_low;                           // 0x4840
+    int eob_run;                            // 0x4844
+    int jfif;                               // 0x4848
+    int app14_color_transform;              // 0x484C
+    int rgb;                                // 0x4850
+
+    int scan_n, order[4];                   // 0x4854
+    int restart_interval;                   // 0x4868
+    char pad486C[4];
+    // kernels
+    void (*idct_block_kernel)(stbi_uc* out, int out_stride, short data[64]);   // 0x4870
+} stbi__jpeg;
+
+#define STBI_ASSERT(x)
+#define stbi_lrot(x,y)  _lrotl(x,y)
+
+#define FAST_BITS   9  // larger handles more cases; smaller stomps less cache
+
+// huffman decoding acceleration
+typedef struct
+{
+    stbi_uc fast[1 << FAST_BITS];
+    // weirdly, repacking this into AoS is a 10% speed loss, instead of a win
+    stbi__uint16 code[256];
+    stbi_uc values[256];
+    stbi_uc size[257];
+    unsigned int maxcode[18];
+    int delta[17];   // old 'firstsymbol' - old 'firstcode'
+} stbi__huffman;
+
+#define STBI__MARKER_none  0xff
+#define stbi__DNL(x)         ((x) == 0xdc)
+#define stbi__SOS(x)         ((x) == 0xda)
+#define stbi__EOI(x)         ((x) == 0xd9)
+
+enum
+{
+    STBI__SCAN_load = 0,
+    STBI__SCAN_type,
+    STBI__SCAN_header
+};
+
+void stbi__grow_buffer_unsafe(stbi__jpeg* j);   // 0x0000000140B750A0
+// iblis: differs stb_image names the decoder stbi__jpeg
+
+// bias[n] = (-1<<n) + 1
+// 0x00000001415CA720
+static const int stbi__jbias[16] = { 0,-1,-3,-7,-15,-31,-63,-127,-255,-511,-1023,-2047,-4095,-8191,-16383,-32767 };
+
+// (1 << n) - 1
+// 0x00000001415CA950
+static const stbi__uint32 stbi__bmask[17] = { 0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535 };
+
+// decode a jpeg huffman value from the bitstream
+__forceinline int stbi__jpeg_huff_decode(stbi__jpeg* j, stbi__huffman* h)
+{
+    unsigned int temp;
+    int c, k;
+
+    if (j->code_bits < 16) stbi__grow_buffer_unsafe(j);
+
+    // look at the top FAST_BITS and determine what symbol ID it is,
+    // if the code is <= FAST_BITS
+    c = (j->code_buffer >> (32 - FAST_BITS)) & ((1 << FAST_BITS) - 1);
+    k = h->fast[c];
+    if (k < 255) {
+        int s = h->size[k];
+        if (s > j->code_bits)
+            return -1;
+        j->code_buffer <<= s;
+        j->code_bits -= s;
+        return h->values[k];
+    }
+
+    // naive test is to shift the code_buffer down so k bits are
+    // valid, then test against maxcode. To speed this up, we've
+    // preshifted maxcode left so that it has (16-k) 0s at the
+    // end; in other words, regardless of the number of bits, it
+    // wants to be compared against something shifted to have 16;
+    // that way we don't need to shift inside the loop.
+    temp = j->code_buffer >> 16;
+    for (k = FAST_BITS + 1; ; ++k)
+        if (temp < h->maxcode[k])
+            break;
+    if (k == 17) {
+        // error! code not found
+        j->code_bits -= 16;
+        return -1;
+    }
+
+    if (k > j->code_bits)
+        return -1;
+
+    // convert the huffman code to the symbol id
+    c = ((j->code_buffer >> (32 - k)) & stbi__bmask[k]) + h->delta[k];
+    STBI_ASSERT((((j->code_buffer) >> (32 - h->size[c])) & stbi__bmask[h->size[c]]) == h->code[c]);
+
+    // convert the id to a symbol
+    j->code_bits -= k;
+    j->code_buffer <<= k;
+    return h->values[c];
+}
+
+// combined JPEG 'receive' and JPEG 'extend', since baseline
+// always extends everything it receives.
+__forceinline int stbi__extend_receive(stbi__jpeg* j, int n)
+{
+    unsigned int k;
+    int sgn;
+    if (j->code_bits < n) stbi__grow_buffer_unsafe(j);
+
+    sgn = (stbi__int32)j->code_buffer >> 31; // sign bit is always in MSB
+    k = stbi_lrot(j->code_buffer, n);
+    STBI_ASSERT(n >= 0 && n < (int)(sizeof(stbi__bmask) / sizeof(*stbi__bmask)));
+    j->code_buffer = k & ~stbi__bmask[n];
+    k &= stbi__bmask[n];
+    j->code_bits -= n;
+    return k + (stbi__jbias[n] & ~sgn);
+}
+
+// get some unsigned bits
+__forceinline int stbi__jpeg_get_bits(stbi__jpeg* j, int n)
+{
+    unsigned int k;
+    if (j->code_bits < n) stbi__grow_buffer_unsafe(j);
+    k = stbi_lrot(j->code_buffer, n);
+    j->code_buffer = k & ~stbi__bmask[n];
+    k &= stbi__bmask[n];
+    j->code_bits -= n;
+    return k;
+}
+
+__forceinline int stbi__jpeg_get_bit(stbi__jpeg* j)
+{
+    unsigned int k;
+    if (j->code_bits < 1) stbi__grow_buffer_unsafe(j);
+    k = j->code_buffer;
+    j->code_buffer <<= 1;
+    --j->code_bits;
+    return k & 0x80000000;
+}
+
+// stb_image: stbi__jpeg_decode_block_prog_dc, decodes the DC coefficient of one block in a progressive JPEG scan.
+// 0x0000000140B75740
+int stbi__jpeg_decode_block_prog_dc(stbi__jpeg* j, short data[64], stbi__huffman* hdc, int b)
+{
+    int diff, dc;
+    int t;
+    if (j->spec_end != 0) return stbi__err("can't merge dc and ac", "Corrupt JPEG");
+
+    if (j->code_bits < 16) stbi__grow_buffer_unsafe(j);
+
+    if (j->succ_high == 0) {
+        // first scan for DC coefficient, must be first
+        memset(data, 0, 64 * sizeof(data[0])); // 0 all the ac values now
+        t = stbi__jpeg_huff_decode(j, hdc);
+        diff = t ? stbi__extend_receive(j, t) : 0;
+
+        dc = j->img_comp[b].dc_pred + diff;
+        j->img_comp[b].dc_pred = dc;
+        data[0] = (short)(dc << j->succ_low);
+    }
+    else {
+        // refinement scan for DC coefficient
+        if (stbi__jpeg_get_bit(j))
+            data[0] += (short)(1 << j->succ_low);
+    }
+    return 1;
+}

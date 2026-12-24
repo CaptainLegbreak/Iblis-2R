@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Type-descriptor accessors: `static Object s; return &s;` whose object starts with a type info (index, id, empty
-name) and then fixed fields, two of which point back at the accessor (0x1405450C0, 0x14082D3B0 and their kin).
+name) and then fixed fields, two of which point back at the accessor (0x1404D6870, 0x1407BC270 and their kin).
 
   python -I contrib/families/typedesc.py scan          list the open members (VA, size, form)
   python -I contrib/families/typedesc.py gen 0xVA      print a candidate for one member
@@ -18,7 +18,7 @@ from common import Image, settings  # noqa: E402
 import capstone  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-HEADER, FOOTER = 0x14156E2CC, 0x14156E26C
+HEADER, FOOTER = 0x1414DFC8C, 0x1414DFC2C
 
 
 def rip_target(i):

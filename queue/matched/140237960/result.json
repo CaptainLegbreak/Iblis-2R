@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140237960",
+ "target": "sub_0000000140237960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Footprint"
+ ],
+ "functions_verified": [
+  "0x0000000140237960"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e97b976c5f39e89a3d6def431a3e7e3c563f1c9350b7d83dd8d83783f8a2f060",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:22:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T13:19:02Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

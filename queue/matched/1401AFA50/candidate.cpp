@@ -1,74 +1,45 @@
-struct String_140035890;
-String_140035890* sub_00000001401B0520(String_140035890* pTo, String_140035890* pFrom);   // 0x00000001401B0520
-struct Record_1401B0310;
-Record_1401B0310* sub_00000001401B0310(Record_1401B0310* pThis, Record_1401B0310* pRight);   // 0x00000001401B0310
-struct Object_1401B0260;
-void sub_00000001401B0260(Object_1401B0260* pThis);   // 0x00000001401B0260
-
-// A shared pointer: the object and its control block.
-struct Shared_1401AFA50
+struct Vec2
 {
-    void* pObject;                          // 0x00
-    void* pControl;                         // 0x08
+    float x, y;
+};
+struct Vec3
+{
+    float x, y, z;
 };
 
-// One block of 0x48 bytes, moved by 0x1401B0520.
-struct Inner_1401AFA50
+#pragma pack(push, 4)
+struct Widget_1405F75A0
 {
-    long long a[9];
+    virtual void Slot0();
+    char aBase[0x80];                       // 0x008
+
+    Widget_1405F75A0(void* pFirst, void* pSecond);   // 0x00000001405F75A0
 };
 
-// The 0x110-byte record of 0x1401B0310 and 0x1401B0260.
-struct Record_1401AFA50
+struct Owner_1401AFA50 : Widget_1405F75A0
 {
-    Shared_1401AFA50 tHead;                 // 0x00
-    int n10;                                // 0x10
-    long long n18;                          // 0x18
-    int n20;                                // 0x20
-    Inner_1401AFA50 tFirst;                 // 0x28
-    Inner_1401AFA50 tSecond;                // 0x70
-    Inner_1401AFA50 tThird;                 // 0xB8
-    float fX;                               // 0x100
-    float fY;                               // 0x104
-    char b108;                              // 0x108
+    Vec3 tPosition;                         // 0x088
+    Vec3 tSize;                             // 0x094
+    Vec3 tScale;                            // 0x0A0
+    Vec3 tAC;                               // 0x0AC
+    Vec2 tB8;                               // 0x0B8
+    unsigned long long nC0;                 // 0x0C0
+    unsigned long long nC8;                 // 0x0C8
+    unsigned long long nD0;                 // 0x0D0
+    unsigned long long nD8;                 // 0x0D8
+    unsigned long long nE0;                 // 0x0E0
+    unsigned short nE8;                     // 0x0E8
+    unsigned short nUnkEA;                  // 0x0EA
+    float aExtra[6];                        // 0x0EC
 
-    Record_1401AFA50(Record_1401AFA50& other)
-    {
-        tHead.pObject = other.tHead.pObject;
-        tHead.pControl = other.tHead.pControl;
-        other.tHead.pObject = nullptr;
-        other.tHead.pControl = nullptr;
-        n10 = other.n10;
-        n18 = other.n18;
-        n20 = other.n20;
-        sub_00000001401B0520((String_140035890*)&tFirst, (String_140035890*)&other.tFirst);
-        sub_00000001401B0520((String_140035890*)&tSecond, (String_140035890*)&other.tSecond);
-        sub_00000001401B0520((String_140035890*)&tThird, (String_140035890*)&other.tThird);
-        fX = other.fX;
-        fY = other.fY;
-        b108 = other.b108;
-    }
-    ~Record_1401AFA50()
-    {
-        sub_00000001401B0260((Object_1401B0260*)this);
-    }
+    void Slot0() override;                  // 0x0000000140186550
+    Owner_1401AFA50(void* pFirst, void* pSecond);
 };
+#pragma pack(pop)
 
-struct Owner_1401AFA50
-{
-    char pad00[0x38];
-    Record_1401AFA50* pFirst;               // 0x38
-    Record_1401AFA50* pLast;                // 0x40
-
-    void sub_00000001401AFA50(unsigned long long nIndex);
-};
-
-// Removes the record at the index by moving the last record into its place.
 // 0x00000001401AFA50
-void Owner_1401AFA50::sub_00000001401AFA50(unsigned long long nIndex)
+Owner_1401AFA50::Owner_1401AFA50(void* pFirst, void* pSecond)
+    : Widget_1405F75A0(pFirst, pSecond), tPosition{ 0, 0, 0 }, tSize{ 1, 0, 1 }, tScale{ 1, 1, 0 }, tAC{ 0, 0, 0 }, tB8{ 0, 0 },
+      nC0(0), nC8(0), nD0(0), nD8(0), nE0(0), nE8(0), aExtra{}
 {
-    Record_1401AFA50 tLast(pLast[-1]);
-    sub_00000001401B0310((Record_1401B0310*)&pFirst[nIndex], (Record_1401B0310*)&tLast);
-    pLast[-1].~Record_1401AFA50();
-    --pLast;
 }

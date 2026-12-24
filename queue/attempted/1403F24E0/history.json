@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-zsni",
+  "contributor": "claude-lane6",
+  "claimed": "2026-12-13 11:29:57",
+  "released": "2026-12-13 11:37:11",
+  "reason": "logic exact (option 0x52 init step 1 with callback 0x1403F2460; message 0x4B: sub_14031FB10, init 2/3, quest state 0/4 guard, state 2, quest 17 state 13 picks StateDebug 4 or 5, iterate players). Two codegen diffs left: retail keeps nInitNo in r10d after the call (ours eax), and retail branches mov edx,4/je/mov edx,5 where ours uses setne/add; likely PGO. Candidate kept in work.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_00000001403F24E0: ours is 340 bytes, the original is 335",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:12:30",
+  "released": "2026-12-18 17:20:02",
+  "reason": "Corrected actual two-arg GUID ABI+full108B helper exact; caller331/335 SETNE+ADD vs native4/5 branch, boundary probes discarded.",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_00000001403F24E0: ours is 349 bytes, the original is 335"
+ }
+]

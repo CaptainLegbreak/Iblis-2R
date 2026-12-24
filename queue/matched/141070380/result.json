@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141070380",
+ "target": "Vector_141070380::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Message_0000000141141380::Message_0000000141141380, Message_0000000141141380::Message_0000000141141380, Message_0000000141141380::~Message_0000000141141380, ??_GMessage_0000000141141380@@QEAAPEAXI@Z, Vector_141070380::Allocate, Vector_141070380::MoveRange, Vector_141070380::DestroyRange, Vector_141070380::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000141070380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "265255bf145e85ef06f18232d8666386ffc832f91415780dbbbc1155c437b17d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:52:29",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 21:12:19",
+   "released": "2026-12-19 21:19:32",
+   "reason": "2 bytes short: bitfield store operand order and the appended element's store order; flow is right (see NOTES.md)",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_0000000141070380: ours is 406 bytes, the original is 408",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:22:38",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

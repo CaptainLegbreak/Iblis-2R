@@ -10,7 +10,7 @@ LI=['inline int Pct(D2SeedStrc* pSeed)\n{\n    return (unsigned int)Roll64(pSeed
 LI+=[x.replace('int Pct(D2SeedStrc* pSeed)','unsigned int Pct(D2SeedStrc* pSeed)') for x in LI]
 T='    D2UnitStrc* pTarget = pAiTickParam->pTarget;\n';M='    D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;\n';N='    @ND@ nDifficulty = pAiTickParam->nDifficulty;\n';S='    D2SeedStrc* pSeed = UNITS_GetSeed(pUnit);\n'
 SEED=['pSeed','UNITS_GetSeed(pUnit)']
-FN('140494E60','AITHINK_Fn002_Skeleton: in combat attacks in one of two modes at its chance or stalls; out of combat walks to its target\nat its chance or stalls.',['TAMN'],'''
+FN('140449580','AITHINK_Fn002_Skeleton: in combat attacks in one of two modes at its chance or stalls; out of combat walks to its target\nat its chance or stalls.',['TAMN'],'''
     if (pAiTickParam->bCombat)
     {
         if ((int)Pct(@SD@) < PARAM(2))

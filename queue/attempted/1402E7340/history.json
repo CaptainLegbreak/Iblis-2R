@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 14:31:38",
+  "released": "2026-12-19 14:35:47",
+  "reason": "Fullprimary GroundRemovalTime417norm/native416 butnotisolated1B: canonicalbyteQuestTESTALvsEAX +frame snapshot acrossstatquery. Actualframe helper ternary457,if/zerojoin421;4boundedbodies,firstfaithful417restored. No fakeclobbers/padding/checkchanges.",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001402E7340: ours is 428 bytes, the original is 416",
+  "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:16:19Z",
+  "released": "2026-12-24 03:17:48Z",
+  "reason": "gold branch: frame read between the two stat calls (linker mod/ref); test eax fixed; see NOTES",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_00000001402E7340: ours is 424 bytes, the original is 416"
+ }
+]

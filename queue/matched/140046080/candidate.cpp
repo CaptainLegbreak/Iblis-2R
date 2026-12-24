@@ -1,13 +1,14 @@
-// A dynamic initializer: stands for the compiler's ??__E symbol of a global slim reader/writer lock, initialised
-// in place, with its (empty) destructor registered with atexit.
-extern "C" __declspec(dllimport) void InitializeSRWLock(void** pLock);
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415BE710();   // 0x00000001415BE710
-extern void* g_0000000141E53900;   // 0x0000000141E53900
+// Written by port/gen2.py from the disassembly.
+
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141530080();   // 0x0000000141530080
+extern String_1400357E0 g_0000000141C2D8F8;   // 0x0000000141C2D8F8
 
 // 0x0000000140046080
 void sub_0000000140046080()
 {
-    InitializeSRWLock(&g_0000000141E53900);
-    atexit(sub_00000001415BE710);
+    sub_000000014005CDB0(&g_0000000141C2D8F8, "Game Chat", 9);
+    atexit(sub_0000000141530080);
 }

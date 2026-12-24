@@ -38,9 +38,9 @@ struct D2AuraCallbackStrc;
 typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
 
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct TaggedSlot140405C70;
-void sub_0000000140405C70(TaggedSlot140405C70* pSlot);   // 0x0000000140405C70
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct TaggedSlot14007E4D0;
+void sub_000000014007E4D0(TaggedSlot14007E4D0* pSlot);   // 0x000000014007E4D0
 
 struct D2ListAllocator;
 struct D2ListAllocatorVTable
@@ -67,7 +67,7 @@ struct D2FilterSlot
     }
     ~D2FilterSlot()
     {
-        sub_0000000140405C70(reinterpret_cast<TaggedSlot140405C70*>(this));
+        sub_000000014007E4D0(reinterpret_cast<TaggedSlot14007E4D0*>(this));
     }
 };
 
@@ -95,7 +95,7 @@ struct D2FoundUnitList
         if (nCapacity >= 0)
         {
             void* const pAllocation = pData;
-            D2ListAllocator* const pAllocator = reinterpret_cast<D2ListAllocator*>(sub_0000000140BB4BD0());
+            D2ListAllocator* const pAllocator = reinterpret_cast<D2ListAllocator*>(sub_0000000140B3AC60());
             pAllocator->pVTable->pfFree(pAllocator, pAllocation);
         }
         pData = nullptr;
@@ -111,10 +111,10 @@ struct D2FindUnitsContext
 };
 struct D2NearerUnit {};
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nUnused, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
-int sub_00000001403ADDB0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x00000001403ADDB0
-void sub_00000001403B7F60(D2FoundUnit* pFirst, D2FoundUnit* pLast, long long nIdeal, D2NearerUnit tLess);   // 0x00000001403B7F60
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nUnused, int nUnused9, int nUnused10);   // 0x00000001403612D0
+int sub_00000001403620A0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x00000001403620A0
+void sub_000000014036C230(D2FoundUnit* pFirst, D2FoundUnit* pLast, long long nIdeal, D2NearerUnit tLess);   // 0x000000014036C230
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -187,7 +187,7 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, i
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = nX;
     tPosition.nY = nY;
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nUnused, 0, 1);
+    sub_00000001403612D0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nUnused, 0, 1);
 }
 
 inline void SKILLS_FindSortedUnits(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2FindUnitsArgs& tArgs, D2FoundUnitList& tList)
@@ -198,14 +198,14 @@ inline void SKILLS_FindSortedUnits(D2GameStrc* pGame, D2UnitStrc* pUnit, const D
     tContext.bStop = false;
     tContext.pArgs = &tArgs;
     tContext.pList = &tList;
-    SKILLS_FindTargetsAtPosition(pGame, pUnit, tArgs.tCoord.nX, tArgs.tCoord.nY, tArgs.nRange, tArgs.dwFilter, sub_00000001403ADDB0, &tContext, 0);
-    sub_00000001403B7F60(tList.begin(), tList.end(), tList.end() - tList.begin(), D2NearerUnit());
+    SKILLS_FindTargetsAtPosition(pGame, pUnit, tArgs.tCoord.nX, tArgs.tCoord.nY, tArgs.nRange, tArgs.dwFilter, sub_00000001403620A0, &tContext, 0);
+    sub_000000014036C230(tList.begin(), tList.end(), tList.end() - tList.begin(), D2NearerUnit());
 }
 
 // Finds the nearest unit around a point, or around a unit when no point is given. Without a center unit, a first hit at
 // distance zero is passed over for the next one.
-// 0x0000000140402A40
-D2UnitStrc* sub_0000000140402A40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nRange, D2UnitStrc* pCenter, const D2CoordStrc* pCoord)
+// 0x00000001403AA3B0
+D2UnitStrc* sub_00000001403AA3B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nRange, D2UnitStrc* pCenter, const D2CoordStrc* pCoord)
 {
     D2UnitStrc* pTarget = pCenter ? pCenter : pUnit;
     D2UnitSearch tSearch(pCoord, pTarget);

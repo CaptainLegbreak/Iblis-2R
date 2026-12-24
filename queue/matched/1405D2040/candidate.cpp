@@ -1,5 +1,4 @@
-
-int sub_0000000140599DF0();   // 0x0000000140599DF0
+int sub_00000001405D21E0();   // 0x00000001405D21E0
 
 struct Name_1405D2040
 {
@@ -12,19 +11,18 @@ struct Info_1405D2040
 {
     int nTypeId;                            // 0x00
     int nSignatureId;                       // 0x04
-    Name_1405D2040 tName;                        // 0x08
+    Name_1405D2040 tName;                          // 0x08
 
     Info_1405D2040(int nSignature, int nType, Name_1405D2040 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
 };
-struct Value_1405D2040 { float x, y, z; bool operator==(const Value_1405D2040& o) const { return x == o.x && y == o.y && z == o.z; } };
 struct Storage_1405D2040
 {
     void* pfManager;                        // 0x00
-    Value_1405D2040* pValue;                     // 0x08
+    void* pFunctor;                         // 0x08
 };
 
-// The manager of a value held by reference: copies the reference (0, 1), compares the value (3), hands out the
-// pointer (4, 5), installs a manager with the reference (6, 7) and describes the type (8).
+// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
+// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
 // 0x00000001405D2040
 void* sub_00000001405D2040(int nOp, Storage_1405D2040* pSrc, void* pDst)
 {
@@ -36,15 +34,15 @@ void* sub_00000001405D2040(int nOp, Storage_1405D2040* pSrc, void* pDst)
         // fall through
     case 0:
     case 1:
-        static_cast<Storage_1405D2040*>(pDst)->pValue = pSrc->pValue;
+        static_cast<Storage_1405D2040*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
-        return *pSrc->pValue == *static_cast<Value_1405D2040*>(pDst) ? pDst : nullptr;
+        return pSrc->pFunctor == pDst ? pDst : nullptr;
     case 5:
-        return pSrc->pValue;
+        return pSrc->pFunctor;
     case 8:
     {
-        *static_cast<Info_1405D2040*>(pDst) = Info_1405D2040(sub_0000000140599DF0(), sub_0000000140599DF0(), Name_1405D2040());
+        *static_cast<Info_1405D2040*>(pDst) = Info_1405D2040(sub_00000001405D21E0(), sub_00000001405D21E0(), Name_1405D2040());
         return nullptr;
     }
     }

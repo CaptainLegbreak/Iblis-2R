@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:23:21",
+  "released": "2026-12-17 06:27:39",
+  "reason": "Native290; initial290/22diff, negative-null getter folds sentinel MOV to LEA and XOR CL vs ECX; pointer memcmp splits null tests291 and does not solve. Downstream inventory loop and page updates recovered; bounded source-shape probes.",
+  "compiles": 7,
+  "distance": 22,
+  "last_problem": "sub_00000001402D8E20+0x2e: sub_0000000140214DE0 is marked 0x140214de0 but the original uses 0xd9ef0bf9",
+  "best": true
+ }
+]

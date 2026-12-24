@@ -2,36 +2,41 @@
  "status": "MATCHED",
  "va": "0x00000001415289C0",
  "target": "sub_00000001415289C0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, InlineString16::InlineString16, Object_00000001415289C0::Object_00000001415289C0"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001415289C0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "f2b60883285f7cdfb410e36d80a1ae554d60595a5b3312abc192c348357417b8",
+ "source_sha256": "df8d3bbe0a199eb5d33cf4b78b23b3109675c8e26a9541505c1e3c2e9afe6267",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 13:46:52",
+ "time": "2026-12-11 15:41:27",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-16 00:11:02",
+ "verified": "2026-12-11 19:32:26",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T21:53:15Z",
+   "verified": "2026-12-23T01:28:25Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:42:10Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -3,7 +3,7 @@
 #include "ftstream.h"
 #include "ftrealloc.h"
 
-FT_Error sub_00000001409D96F0(FT_Stream stream, FT_ULong count);   // 0x00000001409D96F0
+FT_Error sub_0000000140966AE0(FT_Stream stream, FT_ULong count);   // 0x0000000140966AE0
 // iblis: differs FreeType FT_Stream_EnterFrame; this unit names the stream record FT_StreamRec_FT
 
 #include "ftstream_inl.h"

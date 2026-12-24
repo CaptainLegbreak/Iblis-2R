@@ -1,170 +1,105 @@
-// EnTT: basic_registry::assure<Component>: the component's pool, made on first use, with its poly_storage view.
-#include <new>
-#include <cstring>
-#include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// 0x00000001405AD910  destroys the state held at +0x10: clears it, then frees its arrays and drops its shared and owned parts
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-struct Registry_1406DC3E0
+struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
+
+struct Owned_1405BB390;
+struct Resource_1405D3C30
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct AllocatorVtbl_14053D7B0
-{
-    void* pfnSlot0;
-    void* (*pfnAllocate)(Registry_1406DC3E0* pThis, unsigned long long nSize, unsigned long long nAlignment);
-};
-Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-
-int sub_00000001405B9330();   // 0x00000001405B9330
-
-struct Callable_1401AE050;
-void sub_00000001401AE050(Callable_1401AE050* pFirst, Callable_1401AE050* pSecond);   // 0x00000001401AE050
-
-struct Storage_1405D7570;
-void* sub_00000001405D7570(int nOp, Storage_1405D7570* pSrc, void* pDst);   // 0x00000001405D7570
-void* sub_00000001405CDAE0(void* pThis);   // 0x00000001405CDAE0
-struct Any_1405CDB00;
-void sub_00000001405CDB00(Any_1405CDB00* pHolder, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001405CDB00
-
-struct Ends_1405AD910 { void* pEnd; void* pCapacity; };
-struct Vector_1405AD910
-{
-    void* pBegin; Ends_1405AD910 tEnds;
-    void ZeroV() { pBegin = nullptr; tEnds.pEnd = nullptr; *(void* volatile*)&tEnds.pCapacity = nullptr; }
-    void Zero() { pBegin = nullptr; tEnds.pEnd = nullptr; tEnds.pCapacity = nullptr; }
-};
-// entt::basic_sparse_set: the sparse pages, the packed entities and the paged payload.
-class __declspec(novtable) SparseSet_1405AD910
-{
-public:
-    SparseSet_1405AD910() { memset(&tSparse.tEnds, 0, 16); memset(&tPacked.tEnds, 0, 16); memset(&tDense.tEnds, 0, 16); tSparse.ZeroV(); tPacked.ZeroV(); tDense.ZeroV(); }
-
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void* Destroy(unsigned int nFlags) = 0;
-
-    Vector_1405AD910 tSparse;              // 0x08
-    Vector_1405AD910 tPacked;              // 0x20
-    Vector_1405AD910 tDense;               // 0x38
+    void Release();   // 0x00000001405D3C30
 };
 
-// The component's storage: the sparse set, then its on_construct, on_destroy and on_update signals.
-class Pool_1405AD910 : public SparseSet_1405AD910
+struct Array_1405AD910
 {
-public:
-    Pool_1405AD910() { tFirst.Zero(); tSecond.Zero(); tThird.Zero(); }
+    void* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    long long nCapacity;                    // 0x10
 
-    void Slot0() override;   // 0x000000014059B2C0
-    void Slot1() override;   // 0x000000014059B180
-    void Slot2() override;   // 0x000000014059B150
-    void* Destroy(unsigned int nFlags) override;   // 0x00000001405B8F60
-
-    Vector_1405AD910 tFirst;               // 0x50
-    Vector_1405AD910 tSecond;              // 0x68
-    Vector_1405AD910 tThird;               // 0x80
-};
-
-inline void* Allocate_1405AD910(unsigned long long nSize, unsigned long long nAlignment)
-{
-    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
-    void* (*pfnAllocate)(Registry_1406DC3E0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
-    return pfnAllocate(pAllocator, nSize, nAlignment);
-}
-
-typedef void* (*AnyVtable_1405AD910)(int nOp, void* pSource, void* pDest);
-
-// poly_storage: a reference to the pool as a basic_any, with the table of the operations on it.
-struct StorageVtable_1405AD910
-{
-    void* pfnFirst;                         // 0x00
-    void* pfnSecond;                        // 0x08
-
-    StorageVtable_1405AD910(void* pfnA, void* pfnB)
+    ~Array_1405AD910()
     {
-        pfnSecond = pfnB;
-        pfnFirst = pfnA;
-    }
-};
-
-struct PolyStorage_1405AD910
-{
-    AnyVtable_1405AD910 pfnVtable;         // 0x00
-    void* pInstance;                        // 0x08
-    void* pUnused10;                        // 0x10
-    const StorageVtable_1405AD910* pVtable;  // 0x18
-
-    static const StorageVtable_1405AD910* GetVtable()
-    {
-        static StorageVtable_1405AD910 s_tVtable((void*)&sub_00000001405CDB00, (void*)&sub_00000001405CDAE0);
-        return &s_tVtable;
-    }
-    explicit PolyStorage_1405AD910(Pool_1405AD910* pPool)
-        : pfnVtable((AnyVtable_1405AD910)&sub_00000001405D7570), pInstance(pPool), pVtable(GetVtable())
-    {
-    }
-    ~PolyStorage_1405AD910() { pfnVtable(2, this, nullptr); }
-    PolyStorage_1405AD910& operator=(PolyStorage_1405AD910&& other)
-    {
-        sub_00000001401AE050((Callable_1401AE050*)&other, (Callable_1401AE050*)this);
-        const StorageVtable_1405AD910* pOther = other.pVtable;
-        other.pVtable = pVtable;
-        pVtable = pOther;
-        return *this;
-    }
-};
-
-struct PoolData_1405AD910
-{
-    PolyStorage_1405AD910 tPoly;           // 0x00
-    Pool_1405AD910* pPool;                 // 0x20
-
-    void Reset(Pool_1405AD910* pNew)
-    {
-        Pool_1405AD910* pOld = pPool;
-        pPool = pNew;
-        if (pOld)
+        if (nCapacity >= 0)
         {
-            Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
-            pOld->Destroy(0);
-            pAllocator->Free(pOld);
+            void* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+            pData = nullptr;
         }
     }
 };
 
-struct Vector_1401B27F0
+struct RefCount_1405AD910
 {
-    PoolData_1405AD910* pBegin;            // 0x00
-    PoolData_1405AD910* pEnd;              // 0x08
-    PoolData_1405AD910* pCapacity;         // 0x10
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
 
-    unsigned long long size() const { return pEnd - pBegin; }
+    long volatile nUses;    // 0x08
+    long volatile nWeaks;   // 0x0C
 };
-void sub_00000001401B27F0(Vector_1401B27F0* pThis, unsigned long long nNewSize);   // 0x00000001401B27F0
 
-struct Registry_1405AD910
+struct SharedPtr_1405AD910
 {
-    Vector_1401B27F0 tPools;           // 0x00
+    void* pObject;                          // 0x00
+    RefCount_1405AD910* pRefCount;          // 0x08
 
-    Pool_1405AD910& Assure();
+    ~SharedPtr_1405AD910()
+    {
+        RefCount_1405AD910* pCount = pRefCount;
+        if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
+        {
+            pCount->Destroy();
+            long nWeaks = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+            if (nWeaks - 1 == 0)
+                pCount->DeleteThis();
+        }
+    }
+};
+
+struct OwnedPtr_1405AD910
+{
+    Owned_1405BB390* p;
+
+    ~OwnedPtr_1405AD910()
+    {
+        if (p)
+            reinterpret_cast<Resource_1405D3C30*>(p)->Release();
+    }
+};
+
+struct State_1405AD910
+{
+    char pad000[0xE0];
+    Array_1405AD910 tFirst;                 // 0x0E0
+    char pad0F8[0x2A0 - 0xF8];
+    OwnedPtr_1405AD910 tOwned;              // 0x2A0
+    char pad2A8[8];
+    SharedPtr_1405AD910 tShared;            // 0x2B0
+    char pad2C0[0x10];
+    Array_1405AD910 tSecond;                // 0x2D0
+    Array_1405AD910 tThird;                 // 0x2E8
+    Array_1405AD910 tFourth;                // 0x300
+
+    ~State_1405AD910();
+};
+struct Object_1405D4A50;
+void sub_00000001405D4A50(Object_1405D4A50* self);   // 0x00000001405D4A50
+
+State_1405AD910::~State_1405AD910()
+{
+    sub_00000001405D4A50(reinterpret_cast<Object_1405D4A50*>(this));
+}
+
+struct Holder_1405AD910
+{
+    char pad00[0x10];
+    State_1405AD910 tState;                 // 0x10
+
+    ~Holder_1405AD910();
 };
 
 // 0x00000001405AD910
-Pool_1405AD910& Registry_1405AD910::Assure()
+Holder_1405AD910::~Holder_1405AD910()
 {
-    const unsigned int nIndex = sub_00000001405B9330();
-    if (nIndex >= tPools.size())
-        sub_00000001401B27F0(&tPools, nIndex + 1ull);
-    PoolData_1405AD910& tData = tPools.pBegin[nIndex];
-    if (!tData.pPool)
-    {
-        tData.Reset(new (Allocate_1405AD910(sizeof(Pool_1405AD910), 1)) Pool_1405AD910());
-        tData.tPoly = PolyStorage_1405AD910(tData.pPool);
-    }
-    return *tPools.pBegin[nIndex].pPool;
 }

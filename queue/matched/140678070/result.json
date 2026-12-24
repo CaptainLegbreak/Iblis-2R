@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140678070",
+ "target": "sub_0000000140678070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_140678070::StringView_140678070, TypeInfo_140678070::TypeInfo_140678070, GetTypeInfo_140678070, Object_140678070::Object_140678070"
+ ],
+ "functions_verified": [
+  "0x0000000140678070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "9b2f80d845fbb61656ab215ffdba3c94b78c33158db3a457f2b32d422c43091e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:58:48",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:37:39",
+   "released": "2026-12-16 22:48:04",
+   "reason": "Code/relocs270 B exact after PGO normalization; fails1 unwind entry vs3. Seventh owner packet source preserved; not EQUAL.",
+   "compiles": 3,
+   "distance": 2,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_0000000140678070: 1 unwind entries on our side, 3 on the original",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

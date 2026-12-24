@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-24 02:11:27Z",
+  "released": "2026-12-24 02:22:23Z",
+  "reason": "Byte-equal once argument 4 of 0x14007BD30 is in the reviewed table (asked 02:02 Dec 24 in verifier-requests.md). best.cpp is the source; 2r-l21a submits it then.",
+  "compiles": 1,
+  "distance": 1028,
+  "last_problem": "Step_140075C60::sub_0000000140075C60: ours is 717 bytes, the original is 689",
+  "best": true
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141047F50",
+ "target": "Slots_0000000141047F50::sub_0000000141047F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_0000000141047F50::Index_0000000141047F50, List_0000000141047F50::Data, Slots_0000000141047F50::PackedIndex, Slots_0000000141047F50::OverflowIndex"
+ ],
+ "functions_verified": [
+  "0x0000000141047F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8b8ae69fa4f145f8f4e1da0c326b1e71e584d8a709f1e752296aee112cb3b695",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:27:01",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 8,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:28:15"
+}

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CCC420",
+ "target": "Slider_140CCC420::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xba50915f::D2UIPointStrc::D2UIPointStrc, ?A0xba50915f::D2UIRectStrc::D2UIRectStrc, Slider_140CCC420::GetRectInlined"
+ ],
+ "functions_verified": [
+  "0x00000001405F8000",
+  "0x0000000140CCC420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "01df403842b512b908da02593b53aaf5e0a3b2198bf9a4e3d0386fc23fdbe7d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:02:59",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 09:24:02",
+   "released": "2026-12-13 09:30:26",
+   "reason": "LTCG register preservation: original keeps this in r9 and the float in xmm1 across the call to 0x1405F8000 (callee known not to clobber them); per-unit compile must spill to rbx/xmm6. Source shape is right (verified Entry_1401AC920 types). See NOTES.md",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000140CCC420+0x30: Source_1401AC920::sub_00000001405F8000 is marked 0x1405F8000 but the original uses 0xca0d2638"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

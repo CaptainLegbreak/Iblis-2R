@@ -1,0 +1,16 @@
+// Atexit destructor: tears down two adjacent globals, written as a plain function.
+struct Map_140063F50;
+void sub_0000000140063F50(Map_140063F50* pMap);   // 0x0000000140063F50
+struct Object_1405F5EB0
+{
+    void sub_00000001405F5EB0();   // 0x00000001405F5EB0
+};
+extern Map_140063F50 g_0000000141F71A38;   // 0x0000000141F71A38
+extern Object_1405F5EB0 g_0000000141F71A10;   // 0x0000000141F71A10
+
+// 0x0000000141529180
+void sub_0000000141529180()
+{
+    sub_0000000140063F50(&g_0000000141F71A38);
+    g_0000000141F71A10.sub_00000001405F5EB0();
+}

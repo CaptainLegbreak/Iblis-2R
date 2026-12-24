@@ -7,24 +7,21 @@
   "0x00000001411E1D40"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "6adcc889e83d193ffaaba6618e33e6ec5a3489dcf80035b6dbe5c71a972c920b",
+ "source_sha256": "29da659c63b791fc7c2e51aac34d16e19b34ea0c7948e86fbfc8dd814c7841b5",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 12:27:08",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-11 15:40:20",
+ "contributor": "claude",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:21:45",
+ "verified": "2026-12-11 19:04:16",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:13:07Z",
+   "verified": "2026-12-22T13:16:06Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

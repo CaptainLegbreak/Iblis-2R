@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014068CF60",
+ "target": "sub_000000014068CF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_14068CF60::Name_14068CF60, Info_14068CF60::Info_14068CF60"
+ ],
+ "functions_verified": [
+  "0x000000014068CF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2c4c34f67932f924a4da761d8a6cf4c2133c6e41084a7d5d29c071996d7d654b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 08:34:55",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42"
+}

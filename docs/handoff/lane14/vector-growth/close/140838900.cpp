@@ -4,7 +4,7 @@
 #include <vector>
 
 // The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_14053D7B0
+struct IAllocator_1404CEF10
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -12,7 +12,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
@@ -91,7 +91,7 @@ struct SharedRef16
     SharedRef16(SharedRef16&& t) : p(t.p) { t.p = nullptr; }
     ~SharedRef16();
 };
-struct Element_140835900
+struct Element_1407C4740
 {
     struct Block { float a[5]; } tBlock;
     bool bFirst;          // 0x14
@@ -99,49 +99,49 @@ struct Element_140835900
     CountedRef tOwner;    // 0x18
 };
 
-struct Element_140835900;
-struct Vector_140835900
+struct Element_1407C4740;
+struct Vector_1407C4740
 {
-    void ChangeArray(Element_140835900*, unsigned long long, unsigned long long);   // 0x0000000140835900
+    void ChangeArray(Element_1407C4740*, unsigned long long, unsigned long long);   // 0x00000001407C4740
 };
 // The standard allocator with the game's memory behind it.
 template <>
-class std::allocator<Element_140835900>
+class std::allocator<Element_1407C4740>
 {
 public:
-    typedef Element_140835900 value_type;
+    typedef Element_1407C4740 value_type;
     allocator() {}
-    Element_140835900* allocate(size_t n) { return static_cast<Element_140835900*>(sub_00000001406DC3E0()->Allocate(n * sizeof(Element_140835900), alignof(Element_140835900))); }
-    void deallocate(Element_140835900* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
+    Element_1407C4740* allocate(size_t n) { return static_cast<Element_1407C4740*>(sub_000000014066C7B0()->Allocate(n * sizeof(Element_1407C4740), alignof(Element_1407C4740))); }
+    void deallocate(Element_1407C4740* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
 };
-template<> __forceinline Element_140835900* std::vector<Element_140835900>::_Umove(Element_140835900* pFirst, Element_140835900* pLast, Element_140835900* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
-template<> __forceinline void std::vector<Element_140835900>::_Umove_if_noexcept(Element_140835900* pFirst, Element_140835900* pLast, Element_140835900* pTo) 
+template<> __forceinline Element_1407C4740* std::vector<Element_1407C4740>::_Umove(Element_1407C4740* pFirst, Element_1407C4740* pLast, Element_1407C4740* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
+template<> __forceinline void std::vector<Element_1407C4740>::_Umove_if_noexcept(Element_1407C4740* pFirst, Element_1407C4740* pLast, Element_1407C4740* pTo) 
 {
-    std::_Uninitialized_backout_al<std::allocator<Element_140835900>> tBackout{pTo, _Getal()};
+    std::_Uninitialized_backout_al<std::allocator<Element_1407C4740>> tBackout{pTo, _Getal()};
     for (; pFirst != pLast; ++pFirst)
         tBackout._Emplace_back(*pFirst);
     tBackout._Release();
 }
-template<> __forceinline void std::vector<Element_140835900>::_Change_array(Element_140835900* const pNew, const size_t nSize, const size_t nCapacity) { ((Vector_140835900*)this)->ChangeArray((Element_140835900*)pNew, nSize, nCapacity); }
-template<> [[noreturn]] void std::vector<Element_140835900>::_Xlength();   // 0x00000001401B4B70
+template<> __forceinline void std::vector<Element_1407C4740>::_Change_array(Element_1407C4740* const pNew, const size_t nSize, const size_t nCapacity) { ((Vector_1407C4740*)this)->ChangeArray((Element_1407C4740*)pNew, nSize, nCapacity); }
+template<> [[noreturn]] void std::vector<Element_1407C4740>::_Xlength();   // 0x0000000140177220
 // iblis: differs the standard library's own name for it
 
-// 0x0000000140838900
-template<> template<> Element_140835900* std::vector<Element_140835900>::_Emplace_reallocate<Element_140835900>(Element_140835900* const pWhere, Element_140835900&& tValue)
+// 0x00000001407C7740
+template<> template<> Element_1407C4740* std::vector<Element_1407C4740>::_Emplace_reallocate<Element_1407C4740>(Element_1407C4740* const pWhere, Element_1407C4740&& tValue)
 {
-    Element_140835900*& pFirst = _Mypair._Myval2._Myfirst;
-    Element_140835900*& pLast = _Mypair._Myval2._Mylast;
+    Element_1407C4740*& pFirst = _Mypair._Myval2._Myfirst;
+    Element_1407C4740*& pLast = _Mypair._Myval2._Mylast;
     const size_t nWhere = static_cast<size_t>(pWhere - pFirst);
     const size_t nOldSize = static_cast<size_t>(pLast - pFirst);
     if (nOldSize == max_size())
         _Xlength();
     const size_t nNewSize = nOldSize + 1;
     const size_t nNewCapacity = _Calculate_growth(nNewSize);
-    Element_140835900* const pNew = _Getal().allocate(nNewCapacity);
-    std::allocator_traits<std::allocator<Element_140835900>>::construct(_Getal(), pNew + nWhere, std::forward<Element_140835900>(tValue));
+    Element_1407C4740* const pNew = _Getal().allocate(nNewCapacity);
+    std::allocator_traits<std::allocator<Element_1407C4740>>::construct(_Getal(), pNew + nWhere, std::forward<Element_1407C4740>(tValue));
     if (pWhere == pLast)
         _Umove_if_noexcept(pFirst, pLast, pNew);
     else

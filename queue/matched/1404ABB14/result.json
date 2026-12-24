@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404ABB14",
+ "target": "thunk:vcall:C_1404ABB14",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404ABB14"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5d0d2cdd618449223830cd99ac6af486d2659d1df86ccccdc96a6dcb2020f1d3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:07:13",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:36:27",
+   "released": "2026-12-11 19:38:32",
+   "reason": "vcall thunk (??_9 shape, unaligned, jmp without REX); an ordinary tail call gives rex.W jmp; see NOTES.md",
+   "compiles": 2,
+   "distance": 4,
+   "last_problem": "sub_00000001404ABB14: 4 byte(s) differ, first at +0x3: ours 48 ff 60 10 / original ff 60 10 cc",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

@@ -36,10 +36,10 @@ typedef struct PSH_BluesRec_
 } PSH_BluesRec, *PSH_Blues;
 
 // psh_blues_set_zones_0
-void sub_0000000140A01810(PSH_Blues target, FT_Bool is_others, FT_UInt read_count, FT_Short* read, PSH_Blue_Table top_table, PSH_Blue_Table bot_table);   // 0x0000000140A01810
+void sub_000000014098EC00(PSH_Blues target, FT_Bool is_others, FT_UInt read_count, FT_Short* read, PSH_Blue_Table top_table, PSH_Blue_Table bot_table);   // 0x000000014098EC00
 
-// 0x0000000140A01950
-void sub_0000000140A01950(PSH_Blues target, FT_UInt count, FT_Short* blues, FT_UInt count_others, FT_Short* other_blues, FT_Int fuzz, FT_Int family)
+// 0x000000014098ED40
+void sub_000000014098ED40(PSH_Blues target, FT_UInt count, FT_Short* blues, FT_UInt count_others, FT_Short* other_blues, FT_Int fuzz, FT_Int family)
 {
   PSH_Blue_Table  top_table, bot_table;
   FT_UInt         count_top, count_bot;
@@ -61,9 +61,9 @@ void sub_0000000140A01950(PSH_Blues target, FT_UInt count, FT_Short* blues, FT_U
   bot_table->count = 0;
 
   /* first, the blues */
-  sub_0000000140A01810( nullptr, 0,
+  sub_000000014098EC00( nullptr, 0,
                          count, blues, top_table, bot_table );
-  sub_0000000140A01810( nullptr, 1,
+  sub_000000014098EC00( nullptr, 1,
                          count_others, other_blues, top_table, bot_table );
 
   count_top = top_table->count;

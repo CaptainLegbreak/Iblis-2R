@@ -1,18 +1,24 @@
-// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141745FC0[];   // 0x0000000141745FC0
-
-struct Callable
-{
-    void** pVtbl;
-    void* pCapture;
-};
+// Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::Clear, as protoc wrote it in item_chronicle_added.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "item_chronicle_added.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001406C2480
-Callable* sub_00000001406C2480(const Callable* pThis, Callable* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pCapture = pThis->pCapture;
-    pWhere->pVtbl = g_0000000141745FC0;
-    return pWhere;
+void Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
+    }
+    entry_id_ = 0u;
+    if (has_entry_type()) {
+      if (entry_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        entry_type_->clear();
+      }
+    }
+    if (has_game_context()) {
+      if (game_context_ != NULL) game_context_->::Blizzard::Telemetry::Fenway::Client::GameContext::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

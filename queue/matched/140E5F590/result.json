@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E5F590",
+ "target": "Loader_140E5F590::~Loader_140E5F590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_140E5F590, Free_140E5F590, Buffer_140E5F590::~Buffer_140E5F590, SharedRef_140E5F590::~SharedRef_140E5F590, Event_140E5F590::~Event_140E5F590"
+ ],
+ "functions_verified": [
+  "0x0000000140E5F590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "feb56fd6d5738169649631fd64fcf8706702292eed4000c9d1976bf518b11a98",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:50:59",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

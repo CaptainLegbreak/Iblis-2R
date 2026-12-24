@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407CF3C0",
+ "target": "sub_00000001407CF3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Count_1407CF3C0::Count_1407CF3C0, Object_1407CDF10::Object_1407CDF10, ObjectRef_1407CDF10::ObjectRef_1407CDF10, ObjectRef_1407CDF10::ObjectRef_1407CDF10, ObjectRef_1407CDF10::Set, ObjectRef_1407CDF10::~ObjectRef_1407CDF10, Acquired_1407CDF10::~Acquired_1407CDF10, ToLower_1407CDF10, HashText_1407CDF10, Slot, Make"
+ ],
+ "functions_verified": [
+  "0x00000001407CF3C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6d",
+   "callee": "0x00000001407D18D0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x108",
+   "callee": "0x00000001407D18D0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3de70bc32e5abc86803286e83879f3dc105db08882540229aedb3e5e63f352fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:57:13",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

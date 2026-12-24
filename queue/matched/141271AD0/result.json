@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141271AD0",
+ "target": "sub_0000000141271AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_set_label"
+ ],
+ "functions_verified": [
+  "0x0000000141271AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa521cbc41bd57b911137bb7c87e9e9306087fd1473a9d1289d1cf87b82e8f46",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:26:17",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:00:23",
+   "released": "2026-12-19 22:02:45",
+   "reason": "do_casefulcmp: 622 vs 620, the only difference being that the image never sets r8 (dstw) before sljit emit_fast_enter 0x1412647F0, which ignores it (LTCG-dropped; ours does xor r8d,r8d). Matches once ltcg_dropped_args.json lists 0x1412647F0 arg 2. Source in work/141271AD0 is final.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000141271AD0: ours is 622 bytes, the original is 620",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06"
+}

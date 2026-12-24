@@ -9,14 +9,14 @@ def addrs(va):
         if i.mnemonic=='mov' and i.operands[0].type==X.X86_OP_MEM and i.operands[0].mem.base==X.X86_REG_RIP: st=i.address+i.size+i.operands[0].mem.disp
     return g,st
 DECL='''extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
+extern "C" void _Init_thread_header(int* pGuard);   // 0x00000001414DFC8C
 
 // non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
 // isn't equal: the block behind the guard isn't laid out and coloured as in the retail build. The footer stands in a namespace
 // here, because under both plain names the compiler takes that block for one that hardly ever runs and moves it to the end.
 namespace crt
 {
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+void _Init_thread_footer(int* pGuard);   // 0x00000001414DFC2C
 }
 '''
 def conv(v,t):

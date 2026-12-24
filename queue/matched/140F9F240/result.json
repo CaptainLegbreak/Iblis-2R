@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9F240",
+ "target": "sub_0000000140F9F240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_140FADA00::Index_140FADA00, Index_140FADA00::Index_140FADA00, Index_140FADA00::operator==, Index_140FADA00::Valid, Place_140FADA00::GetElement, Place_140FADA00::GetStorage, Handles_140FADA00::Find, Decode, GetStream, UV4::?$View_140FADA00::?$View_140FADA00, UV4::?$View_140FADA00::?$View_140FADA00, UV4::?$View_140FADA00::operator[], Search_140FA64C0::Search_140FA64C0, Cache_140F9EE10::GetKeys, Cache_140F9EE10::GetSize, VanishingLoop, Free, Allocate, Reallocate, Entry_140F394A0::~Entry_140F394A0, Entry_140F394A0::Allocate2, Entry_140F394A0::Grow, ??_GEntry_140F394A0@@QEAAPEAXI@Z, Array_140F39190::SetCapacity, Array_140F39190::Reserve, Array_140F39190::Add, Array_140F39190::Remove, Result_140F394A0::Clear, Take, GetCache, FindId, Fill, UV4::?$Span_140FA3460::GetSize, UV4::?$Span_140FA3460::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140F39190",
+  "0x0000000140F394A0",
+  "0x0000000140F9F240",
+  "0x0000000140FA6270",
+  "0x0000000140FADBE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e7f8af4bd5aedbcdef52234a74ff5c1782264cf2afcd68acd0bb170cb465a89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:18:42",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-iyeu",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 00:35:33",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "equal, so keep this source: all six of the family (0x140F9E5B0, 0x140F9E9E0, 0x140F9EE10, 0x140F9F240, 0x140F9FC40, 0x140FA00B0) are equal. It goes back only because its copied-in 0x140F39190 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate).",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 05:28:03",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

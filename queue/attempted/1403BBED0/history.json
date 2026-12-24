@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:29:43",
+  "released": "2026-12-17 02:34:59",
+  "reason": "162B operationalbodyexact but RSI deferredsave afterfirsteligibilitycall vsnativeunconditionalprologue, shiftsrelocs/restoreCFG. Flatguards andbyte/int ratinghelper inert. True414250 source/layout/canonicalcalls retained, no fakeclobber.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001403BBED0+0x1f: sub_00000001403BB920 is marked 0x1403bb920 but the original uses 0x1a8b56bb4"
+ }
+]

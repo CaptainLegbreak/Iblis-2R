@@ -2,7 +2,7 @@ from atom import w,W
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='140909900'; s=open(f'{W}{v}/a0.cpp').read()
+v='1408982E0'; s=open(f'{W}{v}/a0.cpp').read()
 a=s.index("    Pair_%s* Find("%v); b=s.index("};\nstruct Visitor_",a)
 P=f"Pair_{v}"
 F=[f'''    {P}* Find(unsigned int nKey, {P}* pHint)

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141524930",
+ "target": "sub_0000000141524930",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141524930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0afc918b4c165c4cb67f0dda68f7dce4418aa63a7c05598d03ffeb3c6d894ab0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:31:06",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:29:13",
+   "released": "2026-12-13 00:31:54",
+   "reason": "Open: exit-time shared-pointer release. Everything matches except the weak count: the original keeps the xadd result and tests it with lea eax,[rdi-1]; test eax,eax, where _InterlockedDecrement(...) == 0 (and ExchangeAdd - 1, !Decrement, an inline Decwref, unsigned counts) folds to cmp edi,1. <memory> is not available to include",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000141524930: ours is 79 bytes, the original is 81",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:42:10Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

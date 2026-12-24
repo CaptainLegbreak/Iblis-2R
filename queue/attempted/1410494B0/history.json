@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:51:41Z",
+  "released": "2026-12-22 00:56:13Z",
+  "reason": "small array (6 in place, top bit of count = heap) assigned from a span. candidate.cpp gets the doubled SetCount after Reserve (SetCount inside the grow branch and again after) and the null-checked placement construct (engine-style noexcept placement new); 205 vs 202: our loop sets rdx before the count test and isn't aligned, original tests edi, then sets rcx/rdx and pads to the loop head. i != n gives 202 but moves rdi's save and drops the count test",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "Array_00000001410494B0::sub_00000001410494B0: ours is 205 bytes, the original is 202",
+  "best": true
+ }
+]

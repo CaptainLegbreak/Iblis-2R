@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B7AAC0",
+ "target": "stbi__compute_huffman_codes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__zget8, stbi__fill_bits, stbi__zreceive, stbi__zhuffman_decode"
+ ],
+ "functions_verified": [
+  "0x0000000140B7AAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae8ef2fdeb6f8585303e6e9ab8eed105542121c492959d1dca7078d3d8dea642",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:38:51",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

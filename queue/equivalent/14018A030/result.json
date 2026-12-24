@@ -1,0 +1,58 @@
+{
+ "va": "0x000000014018A030",
+ "target": "sub_000000014018A030",
+ "bytes": 951,
+ "instructions": 271,
+ "states": 87,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001400CB260",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

@@ -9,7 +9,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
 #define FT_MEM_SET_ERROR( cond )  ( (cond), error != 0 )
 #define FT_ASSIGNP( p, val )  (p) = cplusplus_typeof( (p), (val) )
 #define FT_ASSIGNP_INNER( p, exp )  FT_ASSIGNP( p, exp )
-#define ft_memset   sub_0000000141571240
+#define ft_memset   sub_00000001414E2C00
 #define FT_MEM_SET( dest, byte, count )               \
           ft_memset( dest, byte, (FT_Offset)(count) )
 #define FT_MEM_ZERO( dest, count )  FT_MEM_SET( dest, 0, count )
@@ -138,7 +138,7 @@ typedef struct PSH_GlobalsRec_
 } PSH_GlobalsRec;
 
 // memset
-void* sub_0000000141571240(void*, int, size_t);   // 0x0000000141571240
+void* sub_00000001414E2C00(void*, int, size_t);   // 0x00000001414E2C00
 
 static __forceinline FT_Pointer ft_mem_qalloc(FT_Memory memory, FT_Long size, FT_Error *p_error)
 {
@@ -174,8 +174,8 @@ static __forceinline FT_Pointer ft_mem_alloc(FT_Memory memory, FT_Long size, FT_
 }
 
 // psh_blues_set_zones_0
-// 0x0000000140A01810
-static __declspec(noinline) void sub_0000000140A01810(PSH_Blues target, FT_Bool is_others, FT_UInt read_count, FT_Short* read, PSH_Blue_Table top_table, PSH_Blue_Table bot_table)
+// 0x000000014098EC00
+static __declspec(noinline) void sub_000000014098EC00(PSH_Blues target, FT_Bool is_others, FT_UInt read_count, FT_Short* read, PSH_Blue_Table top_table, PSH_Blue_Table bot_table)
 {
   FT_UInt  count_top = top_table->count;
   FT_UInt  count_bot = bot_table->count;
@@ -258,8 +258,8 @@ static __declspec(noinline) void sub_0000000140A01810(PSH_Blues target, FT_Bool 
 }
 
 // psh_blues_set_zones
-// 0x0000000140A01950
-static __declspec(noinline) void sub_0000000140A01950(PSH_Blues target, FT_UInt count, FT_Short* blues, FT_UInt count_others, FT_Short* other_blues, FT_Int fuzz, FT_Int family)
+// 0x000000014098ED40
+static __declspec(noinline) void sub_000000014098ED40(PSH_Blues target, FT_UInt count, FT_Short* blues, FT_UInt count_others, FT_Short* other_blues, FT_Int fuzz, FT_Int family)
 {
   PSH_Blue_Table  top_table, bot_table;
   FT_UInt         count_top, count_bot;
@@ -281,9 +281,9 @@ static __declspec(noinline) void sub_0000000140A01950(PSH_Blues target, FT_UInt 
   bot_table->count = 0;
 
   /* first, the blues */
-  sub_0000000140A01810( nullptr, 0,
+  sub_000000014098EC00( nullptr, 0,
                          count, blues, top_table, bot_table );
-  sub_0000000140A01810( nullptr, 1,
+  sub_000000014098EC00( nullptr, 1,
                          count_others, other_blues, top_table, bot_table );
 
   count_top = top_table->count;
@@ -411,8 +411,8 @@ static __forceinline FT_Long FT_DivFix(FT_Long a_, FT_Long b_)
   return s < 0 ? NEG_LONG( q_ ) : q_;
 }
 
-// 0x0000000140A01DA0
-FT_Error sub_0000000140A01DA0(FT_Memory memory, T1_Private* priv, PSH_Globals *aglobals)
+// 0x000000014098F190
+FT_Error sub_000000014098F190(FT_Memory memory, T1_Private* priv, PSH_Globals *aglobals)
 {
   PSH_Globals  globals = NULL;
   FT_Error     error;
@@ -462,11 +462,11 @@ FT_Error sub_0000000140A01DA0(FT_Memory memory, T1_Private* priv, PSH_Globals *a
     }
 
     /* copy blue zones */
-    sub_0000000140A01950( &globals->blues, priv->num_blue_values,
+    sub_000000014098ED40( &globals->blues, priv->num_blue_values,
                          priv->blue_values, priv->num_other_blues,
                          priv->other_blues, priv->blue_fuzz, 0 );
 
-    sub_0000000140A01950( &globals->blues, priv->num_family_blues,
+    sub_000000014098ED40( &globals->blues, priv->num_family_blues,
                          priv->family_blues, priv->num_family_other_blues,
                          priv->family_other_blues, priv->blue_fuzz, 1 );
 

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 22:43:17",
+  "released": "2026-12-18 22:47:49",
+  "reason": "Full primaryCrate1725normalized/native1646;3boundedprobes full64RNG/Seedunion actualmode type inert. Full10Alloc/assert/cluster semantics retained; no broadgrammar or omittedargs.",
+  "compiles": 3,
+  "distance": 1093,
+  "last_problem": "sub_00000001403280D0: ours is 1739 bytes, the original is 1646",
+  "best": true
+ }
+]

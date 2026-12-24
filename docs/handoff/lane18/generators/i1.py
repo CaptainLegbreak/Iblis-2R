@@ -1,5 +1,5 @@
 from atom import *
-v='140C0D4A0'
+v='140B927D0'
 s=f'''#include <atomic>
 struct IAllocator_415AEB00
 {{
@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 }};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_{v}
@@ -26,17 +26,17 @@ struct String_{v}
         if (!bLocal)
         {{
             void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
+            sub_0000000140B3AC60()->Free(pMemory);
         }}
     }}
 }};
-struct Object_14008B440;
-void sub_000000014008B440(Object_14008B440* pObject);   // 0x000000014008B440
+struct Object_140481200;
+void sub_0000000140481200(Object_140481200* pObject);   // 0x0000000140481200
 struct Presence_{v}
 {{
     char unk0x000[0x120];
 
-    ~Presence_{v}() {{ sub_000000014008B440((Object_14008B440*)this); }}
+    ~Presence_{v}() {{ sub_0000000140481200((Object_140481200*)this); }}
 }};
 
 // A value that may be missing.
@@ -70,7 +70,7 @@ struct Info_{v}
 struct Identity_{v};
 struct Store_{v}
 {{
-    bool sub_0000000140C48110(const Identity_{v}* pIdentity, Info_{v}* pInfo);   // 0x0000000140C48110
+    bool sub_0000000140BCCCE0(const Identity_{v}* pIdentity, Info_{v}* pInfo);   // 0x0000000140BCCCE0
 }};
 
 // The message that holds the identity; a message without one hands out the default instance's.
@@ -80,7 +80,7 @@ struct Holder_{v}
     Identity_{v}* pIdentity;          // 0x18
 
     const Identity_{v}* Get() const {{ return pIdentity ? pIdentity : default_instance_->pIdentity; }}
-    static Holder_{v}* default_instance_;   // 0x0000000141E0F938
+    static Holder_{v}* default_instance_;   // 0x0000000141D20718
 }};
 struct Session_{v}
 {{
@@ -100,18 +100,18 @@ struct AccountStorage_{v}
 }};
 
 // The number of the account that is signed in, or 0.
-// 0x0000000140C0D4A0
-unsigned int sub_0000000140C0D4A0(AccountStorage_{v}* pThis)
+// 0x0000000140B927D0
+unsigned int sub_0000000140B927D0(AccountStorage_{v}* pThis)
 {{
     if (!pThis->IsReady())
         return 0;
     Info_{v} tInfo;
-    if (!pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo))
+    if (!pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo))
         return 0;
     return tInfo.nId;
 }}
 '''
 w(v,'a0',s)
-w(v,'a1',s.replace("    if (!pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    return pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo) ? tInfo.nId : 0;"))
-w(v,'a2',s.replace("    if (!pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    Store_140C0D4A0* pStore = &pThis->pSession->tStore;\n    return pStore->sub_0000000140C48110(pThis->tHolder.Get(), &tInfo) ? tInfo.nId : 0;"))
-w(v,'a3',s.replace("    if (!pThis->IsReady())\n        return 0;\n","    unsigned int nId = 0;\n    if (!pThis->IsReady())\n        return nId;\n").replace("    if (!pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    if (pThis->pSession->tStore.sub_0000000140C48110(pThis->tHolder.Get(), &tInfo))\n        nId = tInfo.nId;\n    return nId;"))
+w(v,'a1',s.replace("    if (!pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    return pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo) ? tInfo.nId : 0;"))
+w(v,'a2',s.replace("    if (!pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    Store_140B927D0* pStore = &pThis->pSession->tStore;\n    return pStore->sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo) ? tInfo.nId : 0;"))
+w(v,'a3',s.replace("    if (!pThis->IsReady())\n        return 0;\n","    unsigned int nId = 0;\n    if (!pThis->IsReady())\n        return nId;\n").replace("    if (!pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo))\n        return 0;\n    return tInfo.nId;","    if (pThis->pSession->tStore.sub_0000000140BCCCE0(pThis->tHolder.Get(), &tInfo))\n        nId = tInfo.nId;\n    return nId;"))

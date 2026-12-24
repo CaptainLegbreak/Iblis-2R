@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:30:43",
+  "released": "2026-12-12 05:32:41",
+  "reason": "Microsoft runtime asm (UCRT fpsr.asm _fclrf: stmxcsr/and ~0x3f/ldmxcsr on the home slot), in the 0x1415xxxxx runtime range; library_identity missed it",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014150F01A: ours ends after 3 bytes, but the original continues (next byte 24)"
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 18:49:47",
+  "released": "2026-12-19 18:56:49",
+  "reason": "Fullmodern1A9690 source+signedLimited gives1103/native1103 with25 registeroperandbytes only. Literal ternary/oneSeed/memset/constframe port inert. Threefaithful bodies; no RAgrammar/flags/check changes.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001400FC1E0: ours is 1110 bytes, the original is 1103",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 19:19:17",
+  "released": "2026-12-19 19:23:54",
+  "reason": "FreshactualPATH assert-getter source boundary frommodern1A9690 oneprobe inert1103normalized/25operandbytes. Full4draws/frameStamp preserved; no broader RAgrammar or repeat.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_00000001400FC1E0: ours is 1110 bytes, the original is 1103"
+ }
+]

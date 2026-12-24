@@ -1,26 +1,29 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408AAD30",
- "target": "sub_00000001408AAD30",
+ "target": "Resource_1408AAD30::Release",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_1408AAD30::~MetaHandle_1408AAD30"
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Name_1408AAD30::Name_1408AAD30, Name_1408AAD30::~Name_1408AAD30, Node_1408AAD30::~Node_1408AAD30, ??_GNode_1408AAD30@@QEAAPEAXI@Z, Map_1408AAD30::Erase, Lock_1408AAD30::Lock_1408AAD30, Lock_1408AAD30::~Lock_1408AAD30, Pool_1408AAD30::Free, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
  ],
  "functions_verified": [
   "0x00000001408AAD30"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "8a5cc7ba1f9e04645fb4719180482b77ade84d65ec6106804c3b9422b5c3c148",
+ "source_sha256": "0c48f55802b5c98cec7a03ee588dff53e1023ff7a4f45becac27ea6100eeb8a4",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-20 13:12:35",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:18:11",
  "contributor": "claude",
- "chat": "2r-cx7a",
+ "chat": "2r-m19c",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 13:22:31"
+ "verified": "2026-12-22 19:20:32"
 }

@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403401B0",
+ "target": "sub_00000001403401B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAiControl, GetMapAi, MoveMapAi, GetQuest, GetUnitId"
+ ],
+ "functions_verified": [
+  "0x00000001403401B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x87",
+   "callee": "0x0000000140320850",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3f49d19972fddf984d3edb54f23b4cce71c4749469339332e03a4ac6aa077ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:42:24",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:10:24Z",
+   "released": "2026-12-22 11:21:06Z",
+   "reason": "0x140320850 arg 4 unused and dropped by LTCG (not yet listed), plus rax vs rdx/rcx register choice in two spots",
+   "compiles": 12,
+   "distance": 1012,
+   "last_problem": "sub_00000001403401B0: ours is 247 bytes, the original is 235",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:43:05",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-c104",
+   "verified": "2026-12-23T17:52:51Z",
+   "verifier": "claude",
+   "what": [
+    "0 for an unused argument whose original value is not known"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

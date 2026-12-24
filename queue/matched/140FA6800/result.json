@@ -2,37 +2,32 @@
  "status": "MATCHED",
  "va": "0x0000000140FA6800",
  "target": "sub_0000000140FA6800",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, PointGrid_140FA6C30::FindCell, Array_140775090::Resize, Reserve, FloatBits_140FA6C30, IsFinite_140FA6C30, Mask3_140FA6C30, Mask1_140FA6C30, Load3_140FA6C30, Hash_140FA6C30, Float4::Float4, Float4::Float4, Float4::Min, Float4::Max, operator+, operator-, operator*, LoadFloat4, Int4::Int4, FloorToInt, Store, Clamp"
+ ],
  "functions_verified": [
+  "0x0000000140776F10",
+  "0x00000001408C1670",
   "0x0000000140FA6800"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x18 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "ed2231f6d8f65b7616b97032f23e1ab2df2827c60b8849909a071e8a0ed1dc8d",
+ "source_sha256": "1601966968739c4ac4fc3316b4f598a36dffe66374edb247574ad82f264d1efe",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 07:54:54",
+ "time": "2026-12-23 09:47:17",
  "contributor": "claude",
- "chat": "2r-cl08",
- "attempts": 1,
+ "chat": "2r-l27b",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 08:33:40",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:31:46Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-23 11:38:27"
 }

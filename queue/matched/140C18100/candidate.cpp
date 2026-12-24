@@ -1,60 +1,119 @@
+// iblis: std:c++17
+// Resizes an array of protobuf messages with an int beside each: destroys the tail, or grows (by half again, at
+// least to the size) and value-initialises the new elements.
+#include <cstring>
+#include <new>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct Owned_0000000140C18100
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
+extern const char g_00000001416B72B0[];   // 0x00000001416B72B0
 
-// A generated message: vtable, metadata and has-bits, and an owned submessage.
-struct Message
+struct Message_0000000140CE9CB0
 {
     const void* pVtbl;                      // 0x00
-    char aMembers[0x10];                    // 0x08
-    Owned_0000000140C18100* pOwned;         // 0x18
-};
-extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
-extern void* g_00000001417CE390[];   // 0x00000001417CE390
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+    void* pMetadata;                        // 0x08
+    unsigned int nHasBits;                  // 0x10
+    int nCachedSize;                        // 0x14
+    unsigned long long nField18;            // 0x18
+    unsigned long long nField20;            // 0x20
+    unsigned long long nField28;            // 0x28
 
-struct Object_0000000140C18100
+    Message_0000000140CE9CB0()
+        : pVtbl(g_00000001416B72B0), pMetadata(nullptr)
+    {
+        nCachedSize = 0;
+        nField18 = 0;
+        nField20 = 0;
+        nField28 = 0;
+        memset(&nHasBits, 0, sizeof(nHasBits));
+    }
+    Message_0000000140CE9CB0(const Message_0000000140CE9CB0& tFrom)
+        : Message_0000000140CE9CB0()
+    {
+        MergeFrom(tFrom);
+    }
+    void MergeFrom(const Message_0000000140CE9CB0& from);   // 0x0000000140CE9CB0
+};
+
+struct Message_140C19DA0;
+void sub_0000000140C19DA0(Message_140C19DA0* pFirst, Message_140C19DA0* pLast);   // 0x0000000140C19DA0
+
+struct Element_140C18100
 {
-    char aHead[0x28];                       // 0x00
-    char* pName;                            // 0x28
-    unsigned long long nNameSize;           // 0x30
-    long long nNameCapacity;                // 0x38, top bit set when the storage is not owned
-    char aGap40[0x10];
-    Message tMessage;      // 0x50
+    Message_0000000140CE9CB0 tMessage;                         // 0x00
+    int nValue;                             // 0x30
 };
 
-// Destroys the object (its message, then its name) and frees it.
+struct Array_140C18100
+{
+    Element_140C18100* pData;                     // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+
+    static void Destroy(Element_140C18100* pFirst, Element_140C18100* pLast)
+    {
+        sub_0000000140C19DA0(reinterpret_cast<Message_140C19DA0*>(pFirst), reinterpret_cast<Message_140C19DA0*>(pLast));
+    }
+
+    void EraseTail(Element_140C18100* pFirst, Element_140C18100* pLast)
+    {
+        if (pFirst != pLast)
+        {
+            Element_140C18100* pEnd = pData + nSize;
+            for (; pLast != pEnd; ++pFirst, ++pLast)
+                *pFirst = *pLast;
+            Destroy(pFirst, pEnd);
+            nSize = pFirst - pData;
+        }
+    }
+
+    void Reserve(unsigned long long nNeeded)
+    {
+        if (nNeeded > nCapacity)
+        {
+            unsigned long long nNew = (nCapacity >> 1) + nCapacity;
+            if (nNew < nNeeded)
+                nNew = nNeeded;
+            nCapacity = nNew;
+            Element_140C18100* pNew = static_cast<Element_140C18100*>(sub_0000000140B3AC60()->Allocate(nNew * sizeof(Element_140C18100), 16));
+            Element_140C18100* pTo = pNew;
+            for (Element_140C18100 *pFrom = pData, *pEnd = pFrom + nSize; pFrom != pEnd; ++pFrom, ++pTo)
+                new (pTo) Element_140C18100(*pFrom);
+            Destroy(pData, pData + nSize);
+            if (!bNotOwned)
+            {
+                Element_140C18100* pOld = pData;
+                sub_0000000140B3AC60()->Free(pOld);
+            }
+            bNotOwned = 0;
+            pData = pNew;
+        }
+    }
+
+    void Resize(unsigned long long nNewSize);
+};
+
 // 0x0000000140C18100
-void sub_0000000140C18100(void* pContext, Object_0000000140C18100* pObject)
+void Array_140C18100::Resize(unsigned long long nNewSize)
 {
-    Message* pMessage = &pObject->tMessage;
-    // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pMessage != ChannelId_default_instance_)
+    if (nNewSize < nSize)
     {
-        pMessage->pVtbl = (const char*)g_00000001417CE390;
-        if (pMessage->pOwned)
-            pMessage->pOwned->DeletingDestructor(1);
+        EraseTail(pData + nNewSize, pData + nSize);
     }
-    else
-        pMessage->pVtbl = (const char*)g_00000001417CE390;
-    sub_0000000140A7CCF0(&pMessage->aMembers[0x0]);
-    pMessage->pVtbl = g_000000014176C5F0;
-    if (pObject->nNameCapacity >= 0)
+    else if (nNewSize > nSize)
     {
-        char* pName = pObject->pName;
-        sub_0000000140BB4BD0()->Free(pName);
+        Reserve(nNewSize);
+        for (Element_140C18100 *pElement = pData + nSize, *pEnd = pData + nNewSize; pElement != pEnd; ++pElement)
+            new (pElement) Element_140C18100();
+        nSize = nNewSize;
     }
-    sub_0000000140BB4BD0()->Free(pObject);
 }

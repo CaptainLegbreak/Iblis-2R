@@ -1,82 +1,50 @@
-// bgs::protocol::account::v1::GameLevelInfo::ByteSize, as protoc wrote it in account_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
+// bgs::protocol::leaderboard::v1::client::Rank::mutable_user, as protoc wrote it in leaderboard_types.pb.h
 // The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/account_types.pb.h"
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_Rank_user
+#include "bgs/low/pb/client/api/client/v1/leaderboard_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/account_types.ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Identity* Identity_default_instance_;   // 0x0000000141D21298
+}  // namespace v2
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v2::Identity::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = GOOGLE_ULONGLONG(0);
+  game_account_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::account::v2::Identity::Identity()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v2.Identity)
+}
+
+IBLIS_SHDTOR void bgs::protocol::account::v2::Identity::SharedDtor() {
+  if (this != Identity_default_instance_) {
+    delete game_account_;
+  }
+}
+
+IBLIS_DTOR bgs::protocol::account::v2::Identity::~Identity() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v2.Identity)
+  SharedDtor();
+}
 
 // 0x0000000141181340
-int bgs::protocol::account::v1::GameLevelInfo::ByteSize() const {
-  int total_size = 0;
-
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool is_trial = 4;
-    if (has_is_trial()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool is_lifetime = 5;
-    if (has_is_lifetime()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool is_restricted = 6;
-    if (has_is_restricted()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool is_beta = 7;
-    if (has_is_beta()) {
-      total_size += 1 + 1;
-    }
-
-    // optional string name = 8;
-    if (has_name()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->name());
-    }
-
-    // optional fixed32 program = 9;
-    if (has_program()) {
-      total_size += 1 + 4;
-    }
-
-    // optional uint32 realm_permissions = 11;
-    if (has_realm_permissions()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->realm_permissions());
-    }
-
-  }
-  if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
-    // optional uint64 last_logout_time_ms = 12 [deprecated = true];
-    if (has_last_logout_time_ms()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->last_logout_time_ms());
-    }
-
-  }
-  // repeated .bgs.protocol.account.v1.AccountLicense licenses = 10;
-  total_size += 1 * this->licenses_size();
-  for (int i = 0; i < this->licenses_size(); i++) {
-    total_size +=
-      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-        this->licenses(i));
-  }
-
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
-  }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
+::bgs::protocol::account::v2::Identity* bgs::protocol::leaderboard::v1::client::Rank::mutable_user() {
+  set_has_user();
+  if (user_ == NULL) user_ = new ::bgs::protocol::account::v2::Identity;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.user)
+  return user_;
 }

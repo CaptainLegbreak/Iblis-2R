@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414FBF38",
+ "target": "sub_00000001414FBF38",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414FBF38"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "21d74b9de0d06e59a2f1bf7543580e3e21ac2f7d7142bdfa245bf20bcf3a7191",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 02:21:38",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb24",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lu6u",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:06:25",
+   "released": "2026-12-12 04:36:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:09:01"
+}

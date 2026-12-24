@@ -19,32 +19,32 @@ struct ParamObj
     unsigned int nIndex;
 };
 
-extern int g_00000001419D40E4;                          // 0x00000001419D40E4
-extern void* g_0000000141EC1688;                        // 0x0000000141EC1688
-void* sub_00000001407CA910();                           // 0x00000001407CA910
-void sub_00000001407CBED0(void* pUnused, void* pItem);  // 0x00000001407CBED0
-char* sub_000000014028B4C0();                           // 0x000000014028B4C0
-void sub_000000014008F610(void* pDst, void* pSrc);      // 0x000000014008F610
-void sub_00000001407C48F0();                            // 0x00000001407C48F0
-void sub_0000000140078B10();                            // 0x0000000140078B10
+extern int g_00000001418E5104;                          // 0x00000001418E5104
+extern void* g_0000000141DD23B0;                        // 0x0000000141DD23B0
+void* sub_0000000140759B70();                           // 0x0000000140759B70
+void sub_000000014075B1E0(void* pUnused, void* pItem);  // 0x000000014075B1E0
+char* sub_0000000140244490();                           // 0x0000000140244490
+void sub_000000014007FCD0(void* pDst, void* pSrc);      // 0x000000014007FCD0
+void sub_0000000140753D20();                            // 0x0000000140753D20
+void sub_000000014006EBD0();                            // 0x000000014006EBD0
 
-// 0x0000000140067170
-bool sub_0000000140067170(ParamObj* pObj)
+// 0x0000000140061F80
+bool sub_0000000140061F80(ParamObj* pObj)
 {
-    if (g_00000001419D40E4 == 0)
+    if (g_00000001418E5104 == 0)
     {
-        Entry120& rEntry = reinterpret_cast<SystemA*>(sub_00000001407CA910())->aEntries[pObj->nIndex];
+        Entry120& rEntry = reinterpret_cast<SystemA*>(sub_0000000140759B70())->aEntries[pObj->nIndex];
         void** pEnd = rEntry.pData + rEntry.nCount;
         for (void** pCur = rEntry.pData; pCur != pEnd; ++pCur)
         {
-            sub_00000001407CBED0(nullptr, *pCur);
+            sub_000000014075B1E0(nullptr, *pCur);
         }
         rEntry.nCount = 0;
     }
 
-    auto t1_66 = sub_000000014028B4C0();
-sub_000000014008F610(t1_66 + 0x568, g_0000000141EC1688);
-    sub_00000001407C48F0();
-    sub_0000000140078B10();
+    auto t1_66 = sub_0000000140244490();
+sub_000000014007FCD0(t1_66 + 0x568, g_0000000141DD23B0);
+    sub_0000000140753D20();
+    sub_000000014006EBD0();
     return true;
 }

@@ -20,7 +20,7 @@ struct DamageAllocator
 };
 
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct BlzIntHashNode
 {
@@ -48,24 +48,24 @@ static __forceinline unsigned long long HashKey(long long nKey)
     return h ^ (h >> 33);
 }
 
-extern char g_00000001419EB7E8[];   // 0x00000001419EB7E8
+extern char g_00000001418FC778[];   // 0x00000001418FC778
 
-void sub_000000014018B4D0(BlzIntHashTable* pUnused, unsigned long long nRequested);   // 0x000000014018B4D0
+void sub_0000000140156E00(BlzIntHashTable* pUnused, unsigned long long nRequested);   // 0x0000000140156E00
 
-// Adds nKey to the global int set at 0x1419EB7E8 (a node with no value) unless it is already there, growing the
+// Adds nKey to the global int set at 0x1418FC778 (a node with no value) unless it is already there, growing the
 // buckets when the load factor goes over the maximum.
-// 0x000000014018A740
-void sub_000000014018A740(int nKey)
+// 0x0000000140155FE0
+void sub_0000000140155FE0(int nKey)
 {
-    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>(g_00000001419EB7E8);
+    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>(g_00000001418FC778);
     if (!pMap->ppBuckets)
-        sub_000000014018B4D0( nullptr, pMap->nBucketCount);
+        sub_0000000140156E00( nullptr, pMap->nBucketCount);
     BlzIntHashNode** ppLink = &pMap->ppBuckets[HashKey(nKey) & (pMap->nBucketCount - 1)];
     for (BlzIntHashNode* pNode = *ppLink; pNode && nKey != pNode->nKey; pNode = *ppLink)
         ppLink = &pNode->pNext;
     if (*ppLink)
         return;
-    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
+    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
     void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
     BlzIntHashNode* pNew = static_cast<BlzIntHashNode*>(pfAlloc(pAllocator, 0x10, 0x10));
     pNew->pNext = nullptr;
@@ -73,5 +73,5 @@ void sub_000000014018A740(int nKey)
     *ppLink = pNew;
     ++pMap->nSize;
     if ((float)pMap->nSize / (float)pMap->nBucketCount > pMap->fMaxLoadFactor)
-        sub_000000014018B4D0( nullptr, pMap->nBucketCount * 2);
+        sub_0000000140156E00( nullptr, pMap->nBucketCount * 2);
 }

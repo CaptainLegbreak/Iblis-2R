@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007E540",
+ "target": "sub_000000014007E540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LongString_14007E540::ConstructFrom, LongString_14007E540::Assign, OptionalString_14007E540::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014007E540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8e7c7e90ab02cfee0ac9b6735dca8f5b7630b1dae19509e660a1efb3bf86daf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:52:47",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 22:28:13"
+}

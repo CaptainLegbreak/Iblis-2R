@@ -1,41 +1,66 @@
-// Clears a vector of 0x18-byte entries, dropping each entry's counted reference (the last one is released through
-// slot 3).
-
-#include <intrin.h>
-
-struct Counted_1409071A0
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Release();
-    int unk0x08;
-    long volatile nRefs;   // 0x0C
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct Entry_1409071A0
-{
-    void* unk0x00;
-    Counted_1409071A0* pRef;   // 0x08
-    void* unk0x10;
-};
-struct Object_1409071A0
-{
-    char unk0x00[0x38];
-    Entry_1409071A0* pBegin;   // 0x38
-    Entry_1409071A0* pEnd;   // 0x40
-};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-// 0x00000001409071A0
-void sub_00000001409071A0(Object_1409071A0* pThis)
+struct Owner_98D5A0;
+void sub_000000014091A9E0(Owner_98D5A0*owner);   // 0x000000014091A9E0
+
+// An owning pointer: destroys what it points at, if anything.
+struct Item4098D5A0_1409071A0
 {
-    Entry_1409071A0* pEnd = pThis->pEnd;
-    for (Entry_1409071A0* pEntry = pThis->pBegin; pEntry != pEnd; ++pEntry)
+    void* pObject;
+
+    ~Item4098D5A0_1409071A0()
     {
-        Counted_1409071A0* pRef = pEntry->pRef;
-        if (pRef && _InterlockedExchangeAdd(&pRef->nRefs, -1) == 1)
+        if (pObject)
         {
-            pRef->Release();
+            sub_000000014091A9E0((Owner_98D5A0*)((void*)pObject));
         }
     }
-    pThis->pEnd = pThis->pBegin;
+};
+
+// An array: destroys its items, then frees the storage unless the capacity is negative (borrowed storage), and forgets
+// the pointer.
+struct ItemArray4098D5A0_1409071A0
+{
+    Item4098D5A0_1409071A0* pData;   // 0x00
+    long long nSize;           // 0x08
+    long long nCapacity;       // 0x10
+
+    ~ItemArray4098D5A0_1409071A0()
+    {
+        for (Item4098D5A0_1409071A0* pItem = pData, *pEnd = pData + nSize; pItem != pEnd; ++pItem)
+        {
+            pItem->~Item4098D5A0_1409071A0();
+        }
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+            pData = nullptr;
+        }
+    }
+};
+
+// One element.
+struct Element_1409071A0
+{
+    char aPad00[0x8];
+    ItemArray4098D5A0_1409071A0 tItems08;   // 0x8
+};
+
+// Destroys every element in [pFirst, pLast).
+// 0x00000001409071A0
+void sub_00000001409071A0(Element_1409071A0* pFirst, Element_1409071A0* pLast)
+{
+    for (; pFirst != pLast; ++pFirst)
+    {
+        pFirst->~Element_1409071A0();
+    }
 }

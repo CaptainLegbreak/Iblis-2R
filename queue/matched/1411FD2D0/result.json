@@ -1,33 +1,44 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411FD2D0",
- "target": "Message_1411FD2D0::Serialize",
+ "target": "Object_1411FD1F0::MergePartialFromCodedStream",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Metadata_1411FD2D0::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteMessageToArray, Message_1411FD2D0::HasBit"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, Object_1411FD1F0::mutable_unknown_fields, Object_1411FD1F0::set_has_field1, Object_1411FD1F0::set_has_field2, Object_1411FD1F0::set_has_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
  ],
  "functions_verified": [
-  "0x0000000140A6B9B0",
   "0x00000001411FD2D0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "ad6abc089717041690a537569e811501faeed32748dbb639d41f7f354bdb6849",
+ "source_sha256": "22379a2fa60180a733768eff8ec4760d4b44da7c40289c76c4eb3f5830491e7e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 15:51:05",
+ "time": "2026-12-20 04:59:08",
  "contributor": "claude",
- "chat": "2r-m3sd",
+ "chat": "2r-kknr",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 03:59:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-15 23:21:45",
+ "verified": "2026-12-20 05:12:13",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:13:17Z",
+   "verified": "2026-12-22T13:16:16Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

@@ -1,41 +1,52 @@
 {
  "status": "MATCHED",
  "va": "0x000000014118F530",
- "target": "WireFormatLite::MessageSizeNoVirtual",
+ "target": "Message_14118F530::ByteSize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xab26dcb4::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14118F530::has_bit0, Message_14118F530::has_bit1, Message_14118F530::has_bit2, Message_14118F530::has_bit3, Message_14118F530::unknown_fields, Message_14118F530::ByteSize"
+  "bodies not compared (no marker and not used by the target): Repeated_14118F530::size, Repeated_14118F530::Get"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
   "0x000000014118F530"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "fa01abd06c476787708d63fe39a1623a727c40e8b559d7d337c01588d0479f14",
+ "source_sha256": "67b3462f8ae7b7ccaf579303676a451ea91ab8c4e25a1fec0862ff61197d0025",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 14:16:06",
- "contributor": "claude",
- "chat": "2r-9zy1",
- "attempts": 1,
+ "time": "2026-12-20 01:39:05",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
  "history": [
   {
-   "chat": "2r-gd5r",
+   "chat": "2r-7a4c",
    "contributor": "claude",
-   "claimed": "2026-12-17 07:09:56",
-   "released": "2026-12-17 07:18:08",
-   "reason": "protobuf ByteSize + VarintSize32 prefix (four optional fixed32 fields, 5 bytes each). Retail keeps the size in r8d and this in r9 across the call to 0x140A6CFB0 (LTCG register allocation), so it needs the IPRA stub support proposed in docs/notes/claude.md (2026-12-16); bit tests are the (nBits >> n) & 1 form.",
-   "compiles": 2,
-   "distance": 1002,
-   "last_problem": "sub_000000014118F530: ours is 191 bytes, the original is 193",
+   "claimed": "2026-12-13 23:48:58",
+   "released": "2026-12-13 23:52:16",
+   "reason": "save slots shifted one home slot (rbx/rsi/r14); body identical",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "Message_14118F530::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 59 / original 20 57 48 83 ec 20 8b 59",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27"
+ "verified": "2026-12-20 01:41:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:55Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

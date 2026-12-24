@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:12:19Z",
+  "released": "2026-12-22 11:23:34Z",
+  "reason": "4 bytes long: logic matches (twin of 0x1401C4350: 0x1401C3F50 with the 0x1401C3690 callback for units 0x14023D4E0 accepts, else clear the two results and call 0x1401C3490 with the cursor item), but ours turns the last call into a tail jump and keeps the byte argument in rbx, while the image makes a plain call with one shared epilogue and keeps the byte in rbp with a zero in rbx for every null store. Tried branch order, an if-init for the item, a shared zero local; none kept the call.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_00000001401C4230: ours is 244 bytes, the original is 240",
+  "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:52:42Z",
+  "released": "2026-12-23 22:54:17Z",
+  "reason": "one step closer: the item lookup now matches (`mov rcx,rax; ... mov ecx,ebx` default null) with an inline helper `Unit* p = nullptr; if (pInventory) p = GetLeftHand(pInventory); return p;` as in 0x1401C36C0. Still open: ours tail-jumps to 0x1401C3490 where the image calls it and shares the epilogue, and the byte argument sits in rbx instead of rbp. Tried this session: if/else both ways, a shared zero constant.",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_00000001401C4230: ours is 244 bytes, the original is 240"
+ }
+]

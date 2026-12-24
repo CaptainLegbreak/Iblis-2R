@@ -1,6 +1,6 @@
 from atom import *
 import re
-v='140C02D80'
+v='140B881A0'
 for b in('ftMRABL','ftPMRABL','ftRMABL','c9','ftMRPABL'):
     s=open(f'{W}{v}/{b}.cpp').read()
     base=dict(o=s)
@@ -9,7 +9,7 @@ for b in('ftMRABL','ftPMRABL','ftRMABL','c9','ftMRPABL'):
     base['i']=s.replace("unsigned long long nId, Text","unsigned int nId, Text")
     # fields as bits set after
     base['h']=re.sub(r"\{ nHasBits \|= (\d); (\w+) = n; \}",r"{ \2 = n; nHasBits |= \1; }",s)
-    base['c']=s.replace("pVtbl(g_00000001417CBF80), nCachedSize(0) {","{ pVtbl = g_00000001417CBF80; nCachedSize = 0;")
-    base['w']=s.replace("pVtbl(g_00000001417CBF80), nCachedSize(0) { memset(&nHasBits, 0, sizeof(nHasBits)); }","{ nCachedSize = 0; memset(&nHasBits, 0, sizeof(nHasBits)); pVtbl = g_00000001417CBF80; }")
+    base['c']=s.replace("pVtbl(g_00000001416DE220), nCachedSize(0) {","{ pVtbl = g_00000001416DE220; nCachedSize = 0;")
+    base['w']=s.replace("pVtbl(g_00000001416DE220), nCachedSize(0) { memset(&nHasBits, 0, sizeof(nHasBits)); }","{ nCachedSize = 0; memset(&nHasBits, 0, sizeof(nHasBits)); pVtbl = g_00000001416DE220; }")
     base['q']=s.replace("nMode(2), bDirty(false) {}","nMode(2) { bDirty = false; }")
     for k,t in base.items(): w(v,f'h{k}{b}',t)

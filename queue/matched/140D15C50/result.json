@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D15C50",
+ "target": "Sound3D_140D15C50::Set3DAttributes",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D15C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "32eaf12368a8e58d6642891f197501fd6069093c7f930b916bf5f6ad9a747fab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:58:46",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:00:53"
+}

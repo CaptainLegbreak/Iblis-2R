@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:36:11",
+  "released": "2026-12-17 06:39:22",
+  "reason": "Three probes:194 flat,201 volatile captures,199 refined but relocation alignment still off; native frame30 vs20 and local homes. Guarded293F90 proves4formals, do not add invented stack argument to force frame. Switch/table body recovered.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_000000014023BA90+0xa1: g_000000014163C5D0 has no address marker; the original uses 0x1083cb81d. Declare it with a trailing \"// 0x00000001083cb81d\"",
+  "best": true
+ }
+]

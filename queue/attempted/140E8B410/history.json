@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:07:52",
+  "released": "2026-12-17 07:11:56",
+  "reason": "Three bounded uniform SIMD predicates166B78 register operands differ, native maskXMM3 and count/end/limitroles versus sourceXMM2. Float loads recover bodylength/alignment; rotateflat.",
+  "compiles": 3,
+  "distance": 78,
+  "last_problem": "sub_0000000140E8B410: 78 byte(s) differ, first at +0xe: ours 49 08 45 85 c9 0f 84 8a / original 59 08 45 85 db 0f 84 8a",
+  "best": true
+ }
+]

@@ -1,50 +1,38 @@
-int sub_00000001405D96B0();   // 0x00000001405D96B0
-
-struct Name_1405D8BF0
+class IAllocator_415AEB00
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1405D8BF0() : pData(nullptr), nSize(0) {}
+public:
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual void Free(void* pMemory);
 };
-struct Info_1405D8BF0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+typedef void (*FreeHook_1406FD790)(void* pMemory);
+extern FreeHook_1406FD790 g_0000000141E09438;   // 0x0000000141E09438
+
+extern const char g_000000014164FBB0[];   // 0x000000014164FBB0
+extern const char g_000000014164FC50[];   // 0x000000014164FC50
+
+struct Object_00000001405D8BF0
 {
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405D8BF0 tName;                          // 0x08
-
-    Info_1405D8BF0(int nSignature, int nType, Name_1405D8BF0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
+    const void* pVtbl;
+    void* pData;
 };
-struct Storage_1405D8BF0
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
-};
+void sub_00000001405D8FA0(Object_00000001405D8BF0* pObject);   // 0x00000001405D8FA0
+// iblis: differs the body passes this in rcx; the tree's starter declared no parameters
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+// Destructor: runs the cleanup, frees the buffer, then drops to the base vtable.
 // 0x00000001405D8BF0
-void* sub_00000001405D8BF0(int nOp, Storage_1405D8BF0* pSrc, void* pDst)
+void sub_00000001405D8BF0(Object_00000001405D8BF0* pObject)
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405D8BF0*>(pDst)->pfManager = (void*)&sub_00000001405D8BF0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405D8BF0*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405D8BF0*>(pDst) = Info_1405D8BF0(sub_00000001405D96B0(), sub_00000001405D96B0(), Name_1405D8BF0());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    pObject->pVtbl = g_000000014164FBB0;
+    sub_00000001405D8FA0(pObject);
+    void* pData = pObject->pData;
+    if (g_0000000141E09438)
+        g_0000000141E09438(pData);
+    else
+        sub_0000000140B3AC60()->Free(pData);
+    pObject->pVtbl = g_000000014164FC50;
 }

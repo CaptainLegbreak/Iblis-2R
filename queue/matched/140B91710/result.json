@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B91710",
+ "target": "sub_0000000140B91710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14110ED60::Object_14110ED60, operator new, sub_000000014110ED60"
+ ],
+ "functions_verified": [
+  "0x0000000140B91710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d15488076feb6dfd200a4fd301aa59e7ed81dd4b4658971edc493604f2be4801",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:27:38",
+ "contributor": "claude-cloud-c10",
+ "chat": "2r-c10z",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

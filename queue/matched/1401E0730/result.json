@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E0730",
+ "target": "sub_00000001401E0730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1401E0730::Text_1401E0730, Text_1401E0730::~Text_1401E0730, Name_1401E0730::Name_1401E0730, Name_1401E0730::~Name_1401E0730, MakeKey_1401E0730, Entry_1401E0730::Entry_1401E0730, Entry_1401E0730::~Entry_1401E0730"
+ ],
+ "functions_verified": [
+  "0x00000001401E0730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd7e4778e0f6c54587e6a29e68162644d6c3783b01775c877f018eaede4ac3b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:11:25",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:13:15",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

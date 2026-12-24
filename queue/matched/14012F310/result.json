@@ -3,49 +3,80 @@
  "va": "0x000000014012F310",
  "target": "sub_000000014012F310",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MissileData, SetElapsed, Remaining"
+  "bodies not compared (no marker and not used by the target): OptionalFile_14012F310::Get, OptionalFile_14012F310::~OptionalFile_14012F310"
  ],
  "functions_verified": [
   "0x000000014012F310"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x43",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
  "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "34ae5db1e71ab5f18d95abd6fdefd570475c577976a579a408a75ae5bd5ab254",
+ "source_sha256": "bec1c647c182320b39f04e5ce97d999c02a8c3e8bfbae3b1853e03ce84d045d4",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 17:12:55",
+ "time": "2026-12-22 18:14:53",
  "contributor": "claude-lane13",
  "chat": "2r-l13k",
- "attempts": 1,
+ "attempts": 2,
  "history": [
   {
-   "chat": "2r-l8q4",
-   "contributor": "claude",
-   "claimed": "2026-12-14 20:13:16",
-   "released": "2026-12-15 06:28:45",
-   "reason": "claim expired after 8 hours",
-   "compiles": 0,
-   "distance": null,
-   "last_problem": ""
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:21:08",
+   "released": "2026-12-17 09:23:55",
+   "reason": "171/168B Settings optional GS restores native layout; extra MOV RCX RAX for actual ignored FileTime/physical wait input remains; no undefined arg adopted",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_000000014012F310: ours is 173 bytes, the original is 168",
+   "best": true
   },
   {
-   "chat": "2r-lanes0709-esk",
-   "contributor": "esk",
-   "claimed": "2026-12-16 18:13:13",
-   "released": "2026-12-16 18:17:47",
-   "reason": "Object animation value update:base-ceilf(time/40) setter and tailcall.142\u2192144 B vs145 original. Early accessor, explicit setter and zero-default variants tried; guard merging/RDI-save placement residue.",
-   "compiles": 4,
-   "distance": 1001,
-   "last_problem": "sub_000000014012F310: ours is 144 bytes, the original is 145",
-   "best": true
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:47:30Z",
+   "released": "2026-12-22 11:54:57Z",
+   "reason": "Complete but for one unused argument the original does not set; needs that callee in the reviewed dropped-argument table, evidence in NOTES.md",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_000000014012F310: ours is 171 bytes, the original is 168"
+  },
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-22 18:07:43",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the last parameter of 0x140758E30 is a bool, not an int; submit the corrected version",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 18:07:43"
+ "verified": "2026-12-22 18:17:25",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

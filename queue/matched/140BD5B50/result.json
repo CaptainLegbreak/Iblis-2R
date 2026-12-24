@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BD5B50",
+ "target": "Vector_140BD5B50::EmplaceBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Unknown_140BD5B50::Unknown_140BD5B50, Message_140BD5B50::Message_140BD5B50, Message_140BD5B50::~Message_140BD5B50, Message_140BD5B50::SharedCtor, Entry_140BD5B50::Entry_140BD5B50, Entry_140BD5B50::~Entry_140BD5B50, ??_GEntry_140BD5B50@@QEAAPEAXI@Z, Vector_140BD5B50::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140BD5B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb8f644d414e54d1d053b47c9729c17228ae47357e3a5f7f92ed30734af605b8",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:04:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

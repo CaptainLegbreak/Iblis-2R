@@ -12,20 +12,20 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_14005CEA0;
+void sub_000000014005CEA0(String_14005CEA0* pString, unsigned long long nRequired);   // 0x000000014005CEA0
 
-struct TextView_140C0FE30
+struct TextView_140B95170
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-struct String_140088E90
+struct String_14007A040
 {
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
 };
-struct Inner_14051EDB0
+struct Inner_1404B0A80
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -33,65 +33,65 @@ struct Inner_14051EDB0
     unsigned long long bInBuffer : 1;       //      set: the text is in aBuffer
     char aBuffer[64];                       // 0x18
 
-    __forceinline Inner_14051EDB0(const char* pText, unsigned long long nLength)
+    __forceinline Inner_1404B0A80(const char* pText, unsigned long long nLength)
     {
         nSize = 0;
         pData = aBuffer;
         *(unsigned long long*)(&nSize + 1) = 0x800000000000003F;
         aBuffer[0] = 0;
-        sub_000000014005CEC0((String_14005CEC0*)this, nLength);
+        sub_000000014005CEA0((String_14005CEA0*)this, nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
         pData[nLength] = 0;
         nSize = nLength;
     }
-    Inner_14051EDB0(Inner_14051EDB0&& tOther);   // 0x000000014051EDB0
-    __forceinline Inner_14051EDB0& operator=(Inner_14051EDB0&& tOther)
+    Inner_1404B0A80(Inner_1404B0A80&& tOther);   // 0x00000001404B0A80
+    __forceinline Inner_1404B0A80& operator=(Inner_1404B0A80&& tOther)
     {
-        ((String_140088E90*)this)->MoveFrom((String_140088E90&)tOther);
+        ((String_14007A040*)this)->MoveFrom((String_14007A040&)tOther);
         return *this;
     }
-    __forceinline ~Inner_14051EDB0()
+    __forceinline ~Inner_1404B0A80()
     {
         if (!bInBuffer)
         {
             void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
+            sub_0000000140B3AC60()->Free(pMemory);
         }
     }
 };
-__forceinline void Swap_140C0FE30(Inner_14051EDB0& tA, Inner_14051EDB0& tB)
+__forceinline void Swap_140B95170(Inner_1404B0A80& tA, Inner_1404B0A80& tB)
 {
-    Inner_14051EDB0 tCopy(static_cast<Inner_14051EDB0&&>(tA));
-    tA = static_cast<Inner_14051EDB0&&>(tB);
-    tB = static_cast<Inner_14051EDB0&&>(tCopy);
+    Inner_1404B0A80 tCopy(static_cast<Inner_1404B0A80&&>(tA));
+    tA = static_cast<Inner_1404B0A80&&>(tB);
+    tB = static_cast<Inner_1404B0A80&&>(tCopy);
 }
 
-struct Optional_140C0FE30
+struct Optional_140B95170
 {
     union
     {
-        Inner_14051EDB0 tValue;             // 0x00
+        Inner_1404B0A80 tValue;             // 0x00
     };
     bool bSet;                              // 0x58
 
-    __forceinline Optional_140C0FE30(Inner_14051EDB0&& tFrom) : bSet(true) { new (&tValue) Inner_14051EDB0(static_cast<Inner_14051EDB0&&>(tFrom)); }
-    __forceinline ~Optional_140C0FE30() { Reset(); }
+    __forceinline Optional_140B95170(Inner_1404B0A80&& tFrom) : bSet(true) { new (&tValue) Inner_1404B0A80(static_cast<Inner_1404B0A80&&>(tFrom)); }
+    __forceinline ~Optional_140B95170() { Reset(); }
     __forceinline void Reset()
     {
         if (bSet)
-            tValue.~Inner_14051EDB0();
+            tValue.~Inner_1404B0A80();
         bSet = false;
     }
-    __forceinline void Take(Inner_14051EDB0& tFrom)
+    __forceinline void Take(Inner_1404B0A80& tFrom)
     {
-        new (&tValue) Inner_14051EDB0(static_cast<Inner_14051EDB0&&>(tFrom));
+        new (&tValue) Inner_1404B0A80(static_cast<Inner_1404B0A80&&>(tFrom));
         bSet = true;
     }
-    __forceinline void Swap(Optional_140C0FE30& tOther)
+    __forceinline void Swap(Optional_140B95170& tOther)
     {
         if (bSet && tOther.bSet)
-            Swap_140C0FE30(tValue, tOther.tValue);
+            Swap_140B95170(tValue, tOther.tValue);
         else if (bSet)
             tOther.Take(tValue);
         else if (tOther.bSet)
@@ -100,14 +100,14 @@ struct Optional_140C0FE30
             tOther.Reset();
         }
     }
-    Optional_140C0FE30& sub_0000000140C0FE30(const TextView_140C0FE30& tText);
+    Optional_140B95170& sub_0000000140B95170(const TextView_140B95170& tText);
 };
 
-// 0x0000000140C0FE30
-Optional_140C0FE30& Optional_140C0FE30::sub_0000000140C0FE30(const TextView_140C0FE30& tText)
+// 0x0000000140B95170
+Optional_140B95170& Optional_140B95170::sub_0000000140B95170(const TextView_140B95170& tText)
 {
-    Inner_14051EDB0 tString(tText.pData, tText.nSize);
-    Optional_140C0FE30 tNew(static_cast<Inner_14051EDB0&&>(tString));
+    Inner_1404B0A80 tString(tText.pData, tText.nSize);
+    Optional_140B95170 tNew(static_cast<Inner_1404B0A80&&>(tString));
     tNew.Swap(*this);
     return *this;
 }

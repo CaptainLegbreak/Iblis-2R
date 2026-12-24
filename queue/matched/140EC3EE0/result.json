@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EC3EE0",
+ "target": "sub_0000000140EC3EE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140EC3EE0"
+ ],
+ "functions_verified": [
+  "0x0000000140EC3EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2aedbd1581af8f5e2518fa0d26539291e79306394b72b20f959de02598203103",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:06:00",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

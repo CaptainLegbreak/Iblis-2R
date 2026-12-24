@@ -1,51 +1,45 @@
 {
  "status": "MATCHED",
  "va": "0x000000014063B630",
- "target": "Registry_14063B630::Assure",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Vector_14063B630::ZeroV, Vector_14063B630::Zero, SparseSet_14063B630::SparseSet_14063B630, Pool_14063B630::Pool_14063B630, Allocate_14063B630, StorageVtable_14063B630::StorageVtable_14063B630, PolyStorage_14063B630::GetVtable, PolyStorage_14063B630::PolyStorage_14063B630, PolyStorage_14063B630::~PolyStorage_14063B630, PolyStorage_14063B630::operator=, PoolData_14063B630::Reset, PoolVector_1401B15C0::size"
- ],
+ "target": "sub_000000014063B630",
+ "problems": [],
  "functions_verified": [
   "0x000000014063B630"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0x148",
-  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
-  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
- ],
+ "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "0cf8f3b41f71c84a4f03b13e746121e48709cb2cc87b2edc040697b444507bb4",
+ "source_sha256": "14e82e49256e8dbb645ccc58bcd91f85b722497aeb625799c08eae0f1a2dcb19",
  "cl": "19.28.29924",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-21 17:12:49",
- "contributor": "claude",
- "chat": "2r-9zy1",
- "attempts": 1,
+ "time": "2026-12-22 01:39:33",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 02:39:35",
+ "verified": "2026-12-22 01:47:38",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
+   "verified": "2026-12-23T05:10:00Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "signatures",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T10:12:48Z",
+   "verified": "2026-12-23T06:06:33Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "one declaration per variable"
    ],
    "replaced": "previous2.cpp"
   }

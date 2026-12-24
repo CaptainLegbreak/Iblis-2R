@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:55:59Z",
+  "released": "2026-12-22 09:58:00Z",
+  "reason": "Body equal after the LTCG strip (stores of the event's +1 then +0); only the order of the three assert blocks differs: the image puts the unit-type assert's block first, then null, then the quest-record one (all short jumps), ours emits null, record, type, so the type jne needs a near jump (+4 bytes). Tried the type assert inline in a GetPlayerData helper, both null and type asserts in it, and a GetQuestRecord helper holding type and record asserts.",
+  "compiles": 6,
+  "distance": 1025,
+  "last_problem": "sub_00000001403B1440: ours is 217 bytes, the original is 192",
+  "best": true
+ },
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 16:49:43Z",
+  "released": "2026-12-22 16:54:19Z",
+  "reason": "only the order of the three assert blocks differs (type, null, record in the original; null, record, type in ours), and one jump length the compare tool leaves long; see NOTES.md",
+  "compiles": 3,
+  "distance": 1025,
+  "last_problem": "sub_00000001403B1440: ours is 217 bytes, the original is 192"
+ }
+]

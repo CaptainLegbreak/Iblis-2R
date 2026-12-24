@@ -12,36 +12,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "2d9fc95e7a9285c967086e9711d30048b42b83656a7a72628694fca84cd43914",
+ "source_sha256": "091f1870215e440b9fc9a97b2a7c7c5911af25524802f82973b021e60b7a45e1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 09:27:35",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
- "attempts": 1,
+ "time": "2026-12-14 00:25:11",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:25:18",
+ "verified": "2026-12-15 22:49:45",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-19T22:38:26Z",
+   "verified": "2026-12-19T22:42:18Z",
    "verifier": "claude",
    "what": [
     "allocator classes (D2R/Allocator.h)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:17:34Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

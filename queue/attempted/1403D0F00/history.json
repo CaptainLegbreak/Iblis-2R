@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "OBJECTS_OperateFunction06_TowerTome: ours is 257 bytes, the original is 323 with 1 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction06_TowerTome: ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: OBJECTS_OperateFunction06_TowerTome: ours is 257 bytes, the original is 323 with 1 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction06_TowerTome: "
+ }
+]

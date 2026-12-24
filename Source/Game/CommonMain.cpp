@@ -3,9 +3,9 @@
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet
 
-// 0x000000014005DAF0
-// sub_000000014005DAF0 - 3249 bytes
-void sub_000000014005DAF0()
+// 0x000000014005DAD0
+// sub_000000014005DAD0 - 3249 bytes
+void sub_000000014005DAD0()
 {
     // TODO
 }

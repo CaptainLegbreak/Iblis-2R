@@ -3,7 +3,7 @@
  "va": "0x000000014083BF70",
  "target": "sub_000000014083BF70",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::Ref_000000014063F490, Ref_000000014063F490::~Ref_000000014063F490, StartOnce_000000014063F490"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_14083BF70::~MetaHandle_14083BF70"
  ],
  "functions_verified": [
   "0x000000014083BF70"
@@ -11,37 +11,16 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "72a9d3da4bd06c518dc7184037ba41633d2ee4fbe9ba184bd80af93527ae30cd",
+ "source_sha256": "bd2bca1f0c41111280a8582dd98ba94b769b38c3b600c9b449c1e7db899e68d0",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-13 23:35:10",
+ "std": "c++17",
+ "time": "2026-12-20 13:14:51",
  "contributor": "claude",
- "chat": "2r-bulk1",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:41:07",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:17:38Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:22:07Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-20 13:22:31"
 }

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014116A860",
+ "target": "sub_000000014116A860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator_0000000141143560, ProtoString_14132B2C0::~ProtoString_14132B2C0, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_0000000141143560::~Base_0000000141143560, Metadata_0000000141143560::~Metadata_0000000141143560, Message::~Message, ??_GMessage@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014116A860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89f0ad5fba69fa598e1f741c655229c22209cd2f63b97d5ad5e22893093fb087",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:48:58",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

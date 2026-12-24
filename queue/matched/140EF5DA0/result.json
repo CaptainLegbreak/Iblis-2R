@@ -2,38 +2,18 @@
  "status": "MATCHED",
  "va": "0x0000000140EF5DA0",
  "target": "sub_0000000140EF5DA0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Free_140EF5DA0, FreeChain_140EF5DA0, Buckets_140EF5DA0::begin, Buckets_140EF5DA0::end, Buckets_140EF5DA0::Free"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140EF5DA0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "homeslot": [],
- "imports": {},
- "source_sha256": "739e209158d711a7f6a47babf5bcb565f58e4b3a83912ec870b4b42718407492",
+ "source_sha256": "ea8d44b09cdcea80a7440dbea99f7e0b5da00713891db88f8412b2826f715b5b",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 05:30:58",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-11 14:23:58",
+ "contributor": "claude",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 05:53:26",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:41:52Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-11 18:41:26"
 }

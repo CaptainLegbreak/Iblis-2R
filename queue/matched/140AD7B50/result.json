@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AD7B50",
+ "target": "sub_0000000140AD7B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Registry_140AD7B50::Registry_140AD7B50"
+ ],
+ "functions_verified": [
+  "0x0000000140AD7B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d66955f88e400ac51521a83f6d01fa5fc03c905e09982ef0940e710f6334f93",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:36:04",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:27:55",
+   "released": "2026-12-13 07:31:28",
+   "reason": "Function-local static accessor: thread-safe guard (_Init_thread_header/footer, epoch read through gs:[0x58] and a SECREL offset), then a call that builds the static, an atexit of its destructor thunk, and the static's address returned. Two blockers: the builder is called with no argument (it writes the static's globals directly, so LTCG specialised the constructor for this one object), and match.py does not compare the SECREL epoch read yet (lessons: park magic statics). The candidate is only a shape placeholder.",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000140AD7B50: ours is 123 bytes, the original is 94",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

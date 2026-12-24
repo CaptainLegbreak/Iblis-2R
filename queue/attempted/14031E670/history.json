@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:20:43",
+  "released": "2026-12-17 00:24:53",
+  "reason": "244B12differences after recovered count/do/search flow; bitresultEAX vsnativeEDX and holder scheduling. Output-ref/search/setbit boundaries inert.",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_000000014031E670: ours is 258 bytes, the original is 244",
+  "best": true
+ }
+]

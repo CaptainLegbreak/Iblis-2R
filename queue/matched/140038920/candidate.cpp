@@ -1,0 +1,11 @@
+struct Setting_0000000140093760;
+Setting_0000000140093760* sub_0000000140142A30();   // 0x0000000140142A30
+int sub_00000001407B2D20(void* pObject);   // 0x00000001407B2D20
+extern int g_0000000141D39D68;   // 0x0000000141D39D68
+
+// Stands for the compiler's dynamic initializer (??__E) of the global.
+// 0x0000000140038920
+void sub_0000000140038920()
+{
+    g_0000000141D39D68 = sub_00000001407B2D20(((void*)sub_0000000140142A30()));
+}

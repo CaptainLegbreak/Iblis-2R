@@ -1,8 +1,10 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140795AC0",
- "target": "sub_0000000140795AC0",
- "problems": [],
+ "target": "Files_140795AC0::sub_0000000140795AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_00000001405A5060::Data, Shared_00000001405A5060::Length, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_140795AC0::Ref_140795AC0, Ref_140795AC0::~Ref_140795AC0, Ref_140795AC0::operator->, Text_140795AC0::Data, Text_140795AC0::Length, Text_140795AC0::IsEmpty, Text_140795AC0::Writable, Text_140795AC0::~Text_140795AC0, Text_140795AC0::Text_140795AC0, Tidy, TextView_140795AC0::TextView_140795AC0, _Atomic_address_as"
+ ],
  "functions_verified": [
   "0x0000000140795AC0"
  ],
@@ -12,28 +14,28 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "354fef39648866637189f1a93295d32a94152537148a0b14e9558e98fd56b4cd",
+ "source_sha256": "efab4783f2c3cf0c00af546d2474977f0c9f7c1707a64d364e45a9e0349c8ee4",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++14",
+ "std": "c++17",
  "opt": null,
- "time": "2026-12-22 08:39:45",
+ "time": "2026-12-22 21:55:58",
  "contributor": "claude",
- "chat": "2r-qssz",
+ "chat": "2r-l16f",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-mkh0",
-   "contributor": "esk",
-   "claimed": "2026-12-17 03:32:46",
-   "released": "2026-12-17 03:35:20",
-   "reason": "163/163B ordinary31diff at five zero stores/next B8 load/RCXstack setup phase. Barrier29/member29/qualifiedfields28 allmiss; removed extra qualifiers/barrier, ordinary source retained. Four bounded compiles; NOTES precise.",
-   "compiles": 4,
-   "distance": 28,
-   "last_problem": "sub_0000000140795AC0: 28 byte(s) differ, first at +0x47: ours 48 8b 97 b8 00 00 00 33 / original 33 c0 48 8b cb 48 89 47",
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:01:51Z",
+   "released": "2026-12-22 19:12:48Z",
+   "reason": "family of 0x14078F020; body pointer kept in rbx across the virtual call in the original, cl reloads it",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_0000000140795AC0: ours is 329 bytes, the original is 307",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 08:43:24"
+ "verified": "2026-12-22 23:16:23"
 }

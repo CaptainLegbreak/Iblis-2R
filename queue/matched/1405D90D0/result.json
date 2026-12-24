@@ -1,29 +1,37 @@
 {
  "status": "MATCHED",
  "va": "0x00000001405D90D0",
- "target": "std::_Sort_unchecked",
- "problems": [
-  "bodies not compared (no marker and not used by the target): entt::PEAW4entity::?$reverse_iterator::?$reverse_iterator, entt::PEAW4entity::?$reverse_iterator::operator*, entt::PEAW4entity::?$reverse_iterator::operator--, entt::PEAW4entity::?$reverse_iterator::operator+, entt::PEAW4entity::?$reverse_iterator::_Get_current, ?GPEAW4entity, _Make_heap_unchecked, _Sort_heap_unchecked, move, _Pop_heap_unchecked, move, _Pop_heap_hole_unchecked, forward"
- ],
+ "target": "sub_00000001405D90D0",
+ "problems": [],
  "functions_verified": [
   "0x00000001405D90D0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "aefc8e22cd7f39ed7d763a49ed37ab3e8fb2d00a7fce2a2aecebbba167668d70",
+ "source_sha256": "e0e4dd8f1213a6ff16945687fb1e69831a7f8707a7d59236e44fc6a5c3044690",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
+ "std": "c++14",
  "opt": null,
- "time": "2026-12-22 12:07:49",
+ "time": "2026-12-22 04:42:44",
  "contributor": "claude",
- "chat": "2r-l17k",
- "attempts": 1,
- "history": [],
+ "chat": "2r-6yyw",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:55:24",
+   "released": "2026-12-12 05:59:31",
+   "reason": "vcall forwarder (slot 2) with two byte-sized stack args: original re-normalizes the arg at +0x38 before +0x30; ours does +0x30 first for every bool/char mix and local-copy order tried. best 4 bytes",
+   "compiles": 13,
+   "distance": 4,
+   "last_problem": "sub_00000001405D90D0: 4 byte(s) differ, first at +0x4: ours 30 4c 8b 11 88 44 24 30 / original 38 4c 8b 11 88 44 24 38",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-22 12:14:49"
+ "verified": "2026-12-22 05:46:31"
 }

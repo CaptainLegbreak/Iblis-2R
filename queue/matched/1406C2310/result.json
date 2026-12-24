@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C2310",
+ "target": "sub_00000001406C2310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_1406C2310::~Base_1406C2310, Message_1406C2310::~Message_1406C2310, ??_GMessage_1406C2310@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406C2310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f96240c0839ae5a9a355caac6d2022b1c6a4e04592bbd53e6e2266f9c8930da4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:26:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:26:57",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

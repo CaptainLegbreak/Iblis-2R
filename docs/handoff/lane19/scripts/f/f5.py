@@ -43,7 +43,7 @@ G2='''    if (pAiTickParam->bCombat)
     }
     IDLE(PARAM(1));
 '''
-def cook(t): return re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',r'pMonStatsTxt->wAiParam[\1][nDifficulty]',t))
-for va,c,x,e in (('1404976B0','AITHINK_Fn012_019_Goatman_Swarm: attacks in combat and walks to its target out of it, each at its chance, or stalls.','AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);',''),
-  ('140496850','AITHINK_Fn009_Wraith: attacks in combat and flits about its target out of it, each at its chance, or stalls.','sub_000000014042D620(pGame, pUnit, pTarget, 2, 12, 0);','int sub_000000014042D620(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nMove, int nDirection);   // 0x000000014042D620\n')):
+def cook(t): return re.sub(r'\bIDLE\(',r'sub_00000001403D47E0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',r'pMonStatsTxt->wAiParam[\1][nDifficulty]',t))
+for va,c,x,e in (('14044BDD0','AITHINK_Fn012_019_Goatman_Swarm: attacks in combat and walks to its target out of it, each at its chance, or stalls.','AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);',''),
+  ('14044AF70','AITHINK_Fn009_Wraith: attacks in combat and flits about its target out of it, each at its chance, or stalls.','sub_00000001403D5850(pGame, pUnit, pTarget, 2, 12, 0);','int sub_00000001403D5850(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nMove, int nDirection);   // 0x00000001403D5850\n')):
     FN(va,c,['TAMN','TMN'],'@BB@',extra=e,axes=dict(BB=[cook(G%x),cook(G2%x)],RT=['unsigned int'],PT=['int','unsigned int'][:1]),needs='attack idle walkf',limit=2000)

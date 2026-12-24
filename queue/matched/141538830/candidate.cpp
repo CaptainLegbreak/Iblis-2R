@@ -1,19 +1,30 @@
-struct Object_0000000141538830;
-typedef void (*Method_0000000141538830)(Object_0000000141538830* pSelf, void* pArg1, void* pArg2);
-
-struct Object_0000000141538830
+// The compiler's atexit destructor of a global buffer: frees the storage through the default allocator when
+// its capacity is non-negative.
+struct IAllocator_415AEB00
 {
-    Method_0000000141538830* pVtable;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+extern String_1400357E0 g_0000000141C30220;   // 0x0000000141C30220
+extern long long g_0000000141C30230;   // 0x0000000141C30230
 
-typedef void (*GuardCheck_00000001415DD258)(void* pTarget);
-extern GuardCheck_00000001415DD258 g_00000001415DD258;   // 0x00000001415DD258
-
-// Calls virtual slot 7 through the Control Flow Guard check.
 // 0x0000000141538830
-void sub_0000000141538830(Object_0000000141538830* pSelf, void* pArg1, void* pArg2)
+void sub_0000000141538830()
 {
-    Method_0000000141538830 pMethod = pSelf->pVtable[7];
-    g_00000001415DD258((void*)pMethod);
-    pMethod(pSelf, pArg1, pArg2);
+    struct Guard
+    {
+        ~Guard()
+        {
+            if (*reinterpret_cast<long long*>(&g_0000000141C30230) >= 0)
+            {
+                void* pData = *reinterpret_cast<void**>(&g_0000000141C30220);
+                sub_0000000140B3AC60()->Free(pData);
+            }
+        }
+    } tGuard;
 }

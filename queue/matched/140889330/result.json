@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140889330",
+ "target": "sub_0000000140889330_Object::sub_0000000140889330_Object",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x02ac5943::_K$03::?$InlineArray_140815C10::?$InlineArray_140815C10, ?A0x02ac5943::I$01::?$InlineArray_140815C10::?$InlineArray_140815C10, _K$0O::?$InlineArray_140815C10::?$InlineArray_140815C10, Slots_140889330::Slots_140889330"
+ ],
+ "functions_verified": [
+  "0x0000000140815C10",
+  "0x0000000140889330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4422ceba7cb0e45a73cc22c21fa516afaa3e33f3bde322c41cfa53bd367709a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:43:44",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:29:58",
+   "released": "2026-12-13 00:33:26",
+   "reason": "LTCG keeps rcx live across call to 140815C10",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "sub_0000000140889330: ours is 88 bytes, the original is 82",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:35"
+}

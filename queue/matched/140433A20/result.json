@@ -3,32 +3,27 @@
  "va": "0x0000000140433A20",
  "target": "sub_0000000140433A20",
  "problems": [
-  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState"
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_ApplyAuraState"
  ],
  "functions_verified": [
   "0x0000000140433A20"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0xee",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "a027c36a412afd7797870674d91d8f4ee9fc4a9633dc10efcf5eeafebb7e2dd5",
+ "source_sha256": "a26c749e8cf4a5019b9184ecfd829f7e1090d92b7920528dc13930a872b60cf9",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 10:44:13",
- "contributor": "claude-lane6",
- "chat": "2r-zsni",
+ "opt": null,
+ "time": "2026-12-23 04:50:11",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:03:47"
+ "verified": "2026-12-23 05:03:21"
 }

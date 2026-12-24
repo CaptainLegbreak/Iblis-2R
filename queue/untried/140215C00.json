@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l32k",
-  "contributor": "claude",
-  "time": "2026-12-24 02:59:37Z",
-  "reason": "inventory tooltip text with a 0x400 buffer and four open callees (0x140215410, 0x1402537A0, 0x1402CFDF0, 0x1404C3C50), so their prototypes would have to be guessed."
- }
-]

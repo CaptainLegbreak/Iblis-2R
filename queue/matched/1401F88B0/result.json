@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F88B0",
+ "target": "sub_00000001401F88B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_1401F88B0, sub_0000000140477D10_Key::sub_0000000140477D10_Key"
+ ],
+ "functions_verified": [
+  "0x00000001401F88B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5cd7cf50a99638ac8897e3665950e53a76e03ab839dcd9ca739d84aeb03400e4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:02:36",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:20:19",
+   "released": "2026-12-13 13:22:54",
+   "reason": "Name lookup in the 0x140477D10 tables (default 0x1506). Hand loop strlen gives the right loop but a by-value key copy through xmm0; intrinsic strlen drops the copy but schedules the key stores late. Original stores the name pointer before the length loop. Probably a string-view constructor; tried 8 shapes.",
+   "compiles": 16,
+   "distance": 1008,
+   "last_problem": "sub_00000001401F88B0: ours is 119 bytes, the original is 108",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

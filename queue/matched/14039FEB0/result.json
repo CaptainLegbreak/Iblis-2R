@@ -2,32 +2,40 @@
  "status": "MATCHED",
  "va": "0x000000014039FEB0",
  "target": "sub_000000014039FEB0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, X, Y, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, OptionalArea::OptionalArea, CastId, SetCastId"
+ ],
  "functions_verified": [
   "0x000000014039FEB0"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {},
- "source_sha256": "ec1a52a234ca72e334aff0beda4aa175fd9bfdc2cfa50735f44dfc72fd2b9fc5",
- "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-13 08:17:02",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
- "attempts": 1,
- "history": [
+ "ltcg": [
   {
-   "chat": "2r-fr7q",
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-12 23:25:57",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "at": "+0x1cc",
+   "callee": "0x0000000140397910",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
   }
  ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b94cde3bb950c6b22c5444f58d3dfa2aaa2488831b72eee2f583fa3452c3b0e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:28:46",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:38"
+ "verified": "2026-12-23 22:48:00"
 }

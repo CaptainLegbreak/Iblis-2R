@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:01:02",
+  "released": "2026-12-16 23:05:11",
+  "reason": "actual Codex UModsOfData/Count helpers289normvs297: native separate zero-return LEA/CMOVNE lifetimes; count-loop variants285/297 wrongroles",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001403D79D0: ours is 296 bytes, the original is 297",
+  "best": true
+ }
+]

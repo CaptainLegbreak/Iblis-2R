@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:30:14",
+  "released": "2026-12-14 08:38:59",
+  "reason": "1 byte: lea base/index order at the store",
+  "compiles": 18,
+  "distance": 1,
+  "last_problem": "sub_00000001401F6E50: 1 byte(s) differ, first at +0x5d: ours 08 48 3b f9 73 08 0f b6 / original 01 48 3b f9 73 08 0f b6",
+  "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:25:48Z",
+  "released": "2026-12-22 08:34:31Z",
+  "reason": "1 byte, base/index order of the store address. 480 variants (address by reference, End() helpers, ternary, Put helpers, sum either way round) all leave it",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "sub_00000001401F6E50: 1 byte(s) differ, first at +0x5d: ours 08 48 3b f9 73 08 0f b6 / original 01 48 3b f9 73 08 0f b6"
+ }
+]

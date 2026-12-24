@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140255370",
+ "target": "sub_0000000140255370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Erase_140206AC0, Resize"
+ ],
+ "functions_verified": [
+  "0x0000000140255370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b93c26a182bde99c76c9ced83858381311c33934fe4f45272a76bbfa409bb3ec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:20:48",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\140255370\\candidate.cpp(2): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

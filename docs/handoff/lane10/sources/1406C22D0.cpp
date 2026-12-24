@@ -32,7 +32,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x0000000140667940
+// 0x00000001405F8000
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -46,7 +46,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 
 // GetRect, as LTCG inlined it into its callers one level deep.
-inline D2UIRectStrc GetRectInlined_1406C22D0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_1406529B0(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -66,7 +66,7 @@ struct Widget {
 };
 
 // The verified search, kept in this unit for its register knowledge.
-// 0x0000000140667600
+// 0x00000001405F7CC0
 static __declspec(noinline) Widget* UI_FindDescendantByName(Widget* root, const char* name)
 {
     Widget** end = root->begin + root->count;
@@ -92,34 +92,34 @@ static __declspec(noinline) Widget* UI_FindDescendantByName(Widget* root, const 
     return nullptr;
 }
 
-struct Slot_1406C22D0
+struct Slot_1406529B0
 {
     int nKind;                                         // +0x00
     int aMore[3];                                      // +0x04
 };
 
-struct Panel_1406C22D0
+struct Panel_1406529B0
 {
     char _unk0x000[0xD0];
     Widget* pRoot;                                     // +0x0D0
     char _unk0x0D8[0x290 - 0xD8];
-    Slot_1406C22D0* pSlots;                            // +0x290
+    Slot_1406529B0* pSlots;                            // +0x290
     int nSlots;                                        // +0x298
 };
 
-struct Owner_1406C22D0
+struct Owner_1406529B0
 {
     void* pVtbl;                                       // +0x00
-    Panel_1406C22D0* pPanel;                           // +0x08
+    Panel_1406529B0* pPanel;                           // +0x08
 
     D2UIRectStrc GetSlotRect(const int& nSlot) const;
 };
 
 // The place of a slot's picture or toggle, or an empty rectangle when there is none.
-// 0x00000001406C22D0
-D2UIRectStrc Owner_1406C22D0::GetSlotRect(const int& nSlot) const
+// 0x00000001406529B0
+D2UIRectStrc Owner_1406529B0::GetSlotRect(const int& nSlot) const
 {
-    const Panel_1406C22D0* const pShown = pPanel;
+    const Panel_1406529B0* const pShown = pPanel;
     if (nSlot >= 0 && nSlot < pShown->nSlots && pShown->pRoot)
     {
         const int nKind = pShown->pSlots[nSlot].nKind;
@@ -129,7 +129,7 @@ D2UIRectStrc Owner_1406C22D0::GetSlotRect(const int& nSlot) const
         else if (nKind == 0)
             pWidget = UI_FindDescendantByName(pShown->pRoot, "ListToggle");
         if (pWidget)
-            return GetRectInlined_1406C22D0(reinterpret_cast<const D2UIWidgetStrc*>(pWidget));
+            return GetRectInlined_1406529B0(reinterpret_cast<const D2UIWidgetStrc*>(pWidget));
     }
     return D2UIRectStrc(0, 0, 0, 0);
 }

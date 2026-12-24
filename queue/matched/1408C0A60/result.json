@@ -1,47 +1,27 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408C0A60",
- "target": "FunctionImpl_1408C0A60::CopyTo",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, SmallFunctionImplBase::SmallFunctionImplBase, Callable_1408C0A60::Callable_1408C0A60, FunctionImpl_1408C0A60::FunctionImpl_1408C0A60"
- ],
+ "target": "thunk:vdtor:Object_1408C0A60",
+ "problems": [],
  "functions_verified": [
-  "0x00000001408C0A60"
+  "0x00000001405DB460",
+  "0x00000001408C0A60",
+  "0x000000014094E764"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "d315f022cbb442ad8497c5ba033d4e31b2f7fb365c192a47ca5e210f778fc84a",
+ "source_sha256": "761d3ed25140b077ef607bbc97aeec8a135048efca262ca482fe0e065bb3c447",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 06:54:55",
+ "opt": null,
+ "time": "2026-12-21 20:55:36",
  "contributor": "claude",
- "chat": "2r-cl08",
+ "chat": "2r-8osc",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-12 23:52:40",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:39",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:33:57Z",
-   "verifier": "claude",
-   "what": [
-    "new"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 05:46:31"
 }

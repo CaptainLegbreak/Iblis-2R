@@ -1,16 +1,57 @@
-#include <intrin.h>
-struct Pools;
-Pools* sub_00000001407C14D0(); // 0x00000001407C14D0
-struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-// Non-original demonstrated resource, allocator and owner prefix views.
-struct Resource_C06F40{virtual void Destroy(int);char pad8[0x20];volatile short refs;};
-struct Allocator_C06F40{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-struct Owner_C06F40{char pad0[0x30];void* firstData;unsigned long long firstSize;long long firstCapacity;char pad48[0x38];void* secondData;unsigned long long secondSize;long long secondCapacity;char pad98[0x40];bool ownsSecond;char padD9[7];Resource_C06F40* resource;bool ownsResource;};
-// Non-original compiler sequencing barriers preserve flag-clear publication before testing the following resource; they emit no instructions.
-// Releases the optional reference-counted resource and two embedded string allocations.
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_gpu_details, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_UserReportV4_gpu_details
+#include "user_report_V4.pb.h"
+#include "settings_system_gpu.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GpuDetails* GpuDetails_default_instance_;   // 0x0000000141CEDC90
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  vendor_id_ = 0u;
+  device_id_ = 0u;
+  device_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  driver_version_ = GOOGLE_ULONGLONG(0);
+  video_memory_size_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::GpuDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedDtor() {
+  if (device_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete device_name_;
+  }
+  if (this != GpuDetails_default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::~GpuDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+  SharedDtor();
+}
+
 // 0x0000000140C06F40
-void sub_0000000140C06F40(Owner_C06F40* p){if(p->ownsResource){Resource_C06F40* resource=p->resource;if(resource&&_InterlockedExchangeAdd16(&resource->refs,-1)==1){resource->Destroy(0);Allocator_C06F40* allocator=(Allocator_C06F40*)((char*)sub_00000001407C14D0()+0x1a8);allocator->Free(resource);}}p->ownsResource=false;_ReadWriteBarrier();if(p->ownsSecond){if(p->secondCapacity>=0){void* data=p->secondData;sub_0000000140BB4BD0()->Free(data);}}p->ownsSecond=false;_ReadWriteBarrier();if(p->firstCapacity>=0){void* data=p->firstData;sub_0000000140BB4BD0()->Free(data);}}
-
-
-
+::Blizzard::Telemetry::Fenway::Client::GpuDetails* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_gpu_details() {
+  set_has_gpu_details();
+  if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.gpu_details)
+  return gpu_details_;
+}

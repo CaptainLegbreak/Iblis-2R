@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412B2280",
+ "target": "Owner_1412B2280::~Owner_1412B2280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_1412B2280::~Slot_1412B2280, Buffer_1412B2280::~Buffer_1412B2280, Map_1412B2280::~Map_1412B2280, SharedRef_1412B2280::~SharedRef_1412B2280"
+ ],
+ "functions_verified": [
+  "0x00000001412B2280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "674bcc5697b7b5fc0ee881c21338ff8222e2b306aa85e2de29632762f0d24eeb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:58:35",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:00:25"
+}

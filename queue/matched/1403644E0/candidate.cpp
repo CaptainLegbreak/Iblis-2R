@@ -1,0 +1,28 @@
+struct Game {
+    unsigned char reserved[262];
+    unsigned char tableIndex;
+    unsigned char padding[105];
+    unsigned int frame;
+};
+struct Unit {
+    int type;
+    int classId;
+};
+struct UnitRecord {
+    unsigned char reserved[80];
+    int minDelay;
+};
+UnitRecord* sub_000000014006E750(unsigned char, int); // 0x14006E750
+bool sub_0000000140249FE0(Unit*, unsigned int); // 0x140249FE0
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x1402EC310
+
+// 0x1403644E0
+void D2GAME_SKILLS_SetDelay(Game* game, Unit* unit, int delay)
+{
+    UnitRecord* record = sub_000000014006E750(game->tableIndex, !unit ? 0xFFFFFFFFu : unit->classId);
+    if (record && record->minDelay > delay)
+        delay = record->minDelay;
+    unsigned int frame = game->frame + delay;
+    if (sub_0000000140249FE0(unit, frame))
+        EVENT_SetEvent(game, unit, 12, frame, 0, 0, 0);
+}

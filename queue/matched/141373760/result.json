@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141373760",
+ "target": "sub_0000000141373760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14007FF80::Get, PayloadSlot_141095C00::PayloadSlot_141095C00, PayloadSlot_141095C00::~PayloadSlot_141095C00, PayloadSlot_141095C00::Clear, PayloadSlot_141095C00::Assign, PayloadSlot_141095C00::SwapIn"
+ ],
+ "functions_verified": [
+  "0x0000000141373760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5785310a7184ba98cc0675f6c3b6b7329f839d33d12e48a552101dd7266e1361",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:06:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

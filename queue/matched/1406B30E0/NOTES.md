@@ -1,0 +1,3 @@
+# 0x1406B30E0
+
+Drafted by tools/pbsize.py (protoc 2.6.1 ByteSize, see the draft in candidate.cpp); the compare: Z:\home\claude\iblis-2r\work\1406B30E0\candidate.cpp(39): error C2535: 'int Object_1406B2AB0::ByteSize(void) const': member function already defined or declared

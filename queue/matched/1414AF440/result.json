@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414AF440",
+ "target": "sub_00000001414AF440",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414AF440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "46ca2f9eadd2d425697a81389839de9e96e36dae45a20ffaef876841ef0ceffe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:38:45",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:51:42",
+   "released": "2026-12-12 22:54:36",
+   "reason": "Bytes match only with '#pragma function(memset)' added after the memset declaration (the original calls memset for a constant 0x78 clear; /O2 inlines it). Looks like this library at 0x1415xxxxx was built without /Oi (see also 0x1414C0314's 'or eax,-1' size idioms). Not submitted because the pragma acts like a flag change; the owner can decide whether it is acceptable.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "sub_00000001414AF440: ours is 84 bytes, the original is 59",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

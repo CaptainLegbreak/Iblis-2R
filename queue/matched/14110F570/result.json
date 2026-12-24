@@ -2,34 +2,29 @@
  "status": "MATCHED",
  "va": "0x000000014110F570",
  "target": "sub_000000014110F570",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, CopyBound_14110F570"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014110F570"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "81a4604226f4b2dfc9affcbfc266ed1f56b4a85c648e903506438ca322182fa3",
+ "source_sha256": "e1a59367787a27536331dcb8fe74f42162c92e50aa849eba1657fa1a2762ab3e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:42:51",
- "contributor": "claude-cloud7",
- "chat": "2r-l7c7",
- "attempts": 3,
+ "time": "2026-12-11 15:38:38",
+ "contributor": "claude",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 14:03:06",
+ "verified": "2026-12-11 18:41:26",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T21:31:46Z",
+   "verified": "2026-12-22T13:07:09Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

@@ -1,9 +1,9 @@
 """Compiler's atexit destructors of a global buffer:
 
-    sub rsp,28h; cmp qword ptr [g+10h],0; jl out; mov [rsp+20h],rbx; mov rbx,[g]; call sub_140BB4BD0;
+    sub rsp,28h; cmp qword ptr [g+10h],0; jl out; mov [rsp+20h],rbx; mov rbx,[g]; call sub_140B3AC60;
     mov rdx,rbx; mov rcx,rax; mov r8,[rax]; mov rbx,[rsp+20h]; add rsp,28h; jmp [r8+20h]; out: add rsp,28h; ret
 
-The function frees the storage through the default allocator (sub_140BB4BD0) when the global buffer's signed
+The function frees the storage through the default allocator (sub_140B3AC60) when the global buffer's signed
 capacity is non-negative. The buffer starts at g, with its capacity at g+0x10.
 
   python contrib/families/global_buffer_free.py scan     open VAs, one per line (for grind.py --list)
@@ -13,7 +13,7 @@ import json, os, re, sys
 import capstone
 from familylib import image, functions, taken, short, full, BASE, ROOT
 
-ALLOC = 0x140BB4BD0
+ALLOC = 0x140B3AC60
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 _reg = None
 
@@ -101,7 +101,7 @@ def gen(va, g1, g2):
         '    virtual void Slot3();',
         '    virtual void Free(void* pMemory);',
         '};',
-        'IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0',
+        'IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60',
         decl(g1, 'extern void* g_%s;   // %s'),
         decl(g2, 'extern long long g_%s;   // %s'),
         '',
@@ -115,7 +115,7 @@ def gen(va, g1, g2):
         '            if (%s >= 0)' % load_cap,
         '            {',
         '                void* pData = %s;' % load_ptr,
-        '                sub_0000000140BB4BD0()->Free(pData);',
+        '                sub_0000000140B3AC60()->Free(pData);',
         '            }',
         '        }',
         '    } tGuard;',

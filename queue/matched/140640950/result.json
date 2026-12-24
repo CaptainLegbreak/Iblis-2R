@@ -1,37 +1,32 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140640950",
- "target": "sub_0000000140640950",
+ "target": "Splitter_1406407E0::SetShare",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Name_140640950::Name_140640950, Info_140640950::Info_140640950"
+  "bodies not compared (no marker and not used by the target): fabsf, ?A0x4bc00ed1::D2UIPointStrc::D2UIPointStrc, ?A0x4bc00ed1::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406407E0, GetPlace_1406424C0, GetOffset_140640950, Clamp_140640950, Clamp_140640950"
  ],
  "functions_verified": [
-  "0x0000000140640950"
+  "0x00000001405F8000",
+  "0x00000001406407E0",
+  "0x0000000140640950",
+  "0x00000001406424C0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "d2572de04ab24503658688dd48159be1f84e7e1864d06709d81c838405aba709",
+ "source_sha256": "894dac86e28add07da277d0abc95b457c37bc28a6213fbcd128d933f3342386e",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-19 07:27:51",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb61",
+ "opt": null,
+ "time": "2026-12-23 00:21:09",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:14:39Z",
-   "verifier": "claude",
-   "what": [
-    "protos"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "claude",
+ "verified": "2026-12-23 00:22:29"
 }

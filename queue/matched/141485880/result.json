@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141485880",
+ "target": "sub_0000000141485880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141485880::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141485880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f5f55f83436d8061df3fcd23e2b4197bdd9227e8785b2876d61d1aa1c5ab727",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 18:23:10",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:27:57",
+   "released": "2026-12-12 23:31:44",
+   "reason": "Stream/text reset, body and layout settled (flags dword at +0x30, pending +0x38/+0x48, owned text +0x40 compared with g_141CFBD30, then buffer +8 and length +0x10 cleared). Closest (best.cpp, 62 vs 69 bytes): a union with a low byte for the 0xF test. The original stores +0x38 from its own zeroed rax, then re-reads the flags dword and does shr 3 / test al,1 before the +0x48 store, as if the +0x38 store may alias the flags. Tried: plain & 0xF, bitfield or-test, volatile flags (reloads both), unsigned int* and void** for +0x38.",
+   "compiles": 10,
+   "distance": null,
+   "last_problem": "sub_0000000141485880: ours ends after 62 bytes, but the original continues (next byte 88)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

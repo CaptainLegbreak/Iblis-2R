@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141213CC0",
+ "target": "Message_141213CC0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_141213CC0::field_40_size, Message_141213CC0::field_40, Message_141213CC0::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x0000000141213CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aaf6955923070c19518c4cb9756871ac00b1f5cd6350bbf1f49cf075084e26a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:31:45",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:28:40Z",
+   "released": "2026-12-22 01:29:56Z",
+   "reason": "protobuf draft from tools/pbserialize.py, all modes: ValueError: 0x141213CC0 is not slot 9 of a message vtable",
+   "compiles": 2,
+   "distance": 1248,
+   "last_problem": "sub_0000000141213CC0: ours is 3 bytes, the original is 251",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

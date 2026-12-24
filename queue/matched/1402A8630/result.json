@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402A8630",
+ "target": "sub_00000001402A8630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new[]"
+ ],
+ "functions_verified": [
+  "0x00000001402A8630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8eacba75a786557c276d12176c179885d2399e652fd58d4904d6a0b3914de862",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 23:57:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:53:36",
+   "released": "2026-12-17 09:57:43",
+   "reason": "269B near: firstalloc vtableR9 vsnativeRAX adds1prefixbyte beforememset thenpaddingabsorbsit; counteddo/while fixes271baseline. Explicitpool ABI model inert.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001402A8630+0x66: memset is marked 0x1414E2C00 but the original uses 0x188302cb7",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

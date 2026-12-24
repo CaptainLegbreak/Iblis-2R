@@ -1,3 +1,0 @@
-Compatibility: documented original image via guarded runner;105 recovered pages excluded.
-
-EQUAL155 bytes. Resets vtable, frees three nullable owned pointers68/58/48 through installed hook or default backend, clears each pointer, deletes critical section20. Two fresh compiles: first canonical fallback's narrowed one-parameter definition caused XOR EDX setup only on hooked path (21diff); reused established verified sibling140614050 memory/flags fallback declaration, documented with iblis: differs, reproduces sharedzero before hook test and all bytes. Fallback ignores flags; this is the existing dual backend ABI used across verified sources. No tool or registry edits.

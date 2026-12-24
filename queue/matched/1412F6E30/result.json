@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F6E30",
+ "target": "sub_00000001412F6E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, DestroyHeld"
+ ],
+ "functions_verified": [
+  "0x00000001412F6E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8cbb4ec1b64c10d554aedcc5e03e1db7ec18fa212a2087fa43f53942b23f3d4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:52:17",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:46:38",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -9,26 +9,14 @@
  "restored": [],
  "ltcg": [],
  "imports": {},
- "source_sha256": "e3af5899f8f8ee7f4fcdef9c4ec42d0febecb6a8b8dac7a119784f045b3e05c5",
+ "source_sha256": "4498c21dcde166a576e523b93fda88b7b7d746391dbd85a5cfd99bac1f66fd53",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 07:00:14",
+ "time": "2026-12-12 23:40:15",
  "contributor": "claude",
- "chat": "2r-fla4",
+ "chat": "2r-w2zu",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:39",
- "reworks": [
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:41:11Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-13 00:58:41"
 }

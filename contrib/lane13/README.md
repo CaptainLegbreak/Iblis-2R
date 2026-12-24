@@ -38,7 +38,7 @@ that is all they need. A run needs the lane alive: background jobs stop when the
 - The tidy step drops locals that are no longer used and inlines temporaries that are used once.
 - `chk.py VA...` runs the same test on a candidate that is already submitted, against its old source in /root/s/bases/<VA>.cpp.
 - Hits found before this change must be searched again, or checked by hand. If one only worked through a banned edit, look for the real
-  idiom: 0x1409A5470 wanted a `memset` of 8 bytes (`xor eax,eax; mov [rcx+8],rax`), not another return type.
+  idiom: 0x140932830 wanted a `memset` of 8 bytes (`xor eax,eax; mov [rcx+8],rax`), not another return type.
 
 - submit.sh was fixed at 08:31 UTC: match.py counts arguments from 1, the table from 0, so it wrongly refused (or let through) dropped-argument
   matches. Copy it again.
@@ -70,15 +70,15 @@ run it again with another output file, a larger number if it is worth it.
 
 ## The string-capacity form (solved and submitted, copy from any of these)
 
-    struct ProtoString_1413B9650 {
+    struct ProtoString_14132B2C0 {
         char* pData; unsigned long long nSize;
         unsigned long long nCapacity : 63; unsigned long long bInline : 1;   // bInline set: pData is the local buffer
         char aInline[0x10];
-        ProtoString_1413B9650() { nSize = 0; pData = aInline; nCapacity = 15; bInline = 1; aInline[0] = 0; }
+        ProtoString_14132B2C0() { nSize = 0; pData = aInline; nCapacity = 15; bInline = 1; aInline[0] = 0; }
     };
 
-Merge functions: 140738C20 140745DE0 140750790 140D754D0 140D77D30 140D795A0 140D7A950 140D7D160 140D7E9D0 1412684B0 14126D280 1413C8410 1413D2FB0 1413DA070 1413DED70 1413FA8D0 1413FADB0 141407600 141408600 1414108A0 141411040 1414118C0 141421100 141421A60 141433DC0 141525B10 
-Other shapes: 140C31A80 1413F8080 141271720
+Merge functions: 1406C8F20 1406D60E0 1406E0A90 140CF1200 140CF3A60 140CF52D0 140CF6680 140CF8E90 140CFA700 1411E3B10 1411E88E0 141339FC0 1413447E0 14134B6F0 1413503F0 14136BAD0 14136BFB0 1413787E0 1413797E0 141381A80 141382220 141382AA0 1413922E0 141392C40 1413A4F90 1414974D0 
+Other shapes: 140BB6B10 141369290 1411ECD80
 
 ## 13:40 UTC: closest solved match for every open function, and tricks that decided a match
 
@@ -95,11 +95,11 @@ hand edits of field offsets, extra calls and constants in the ported source.
   In protobuf code first add the switched-off index checks in `Get` (`while (false) GOOGLE_CHECK(index >= 0)` and `< size()`): the compiler
   counts their temporaries, which is also why a CHECK flag is 0x10 where ours says 4.
 - **`xor edx,edx` shared by all zero stores, and a buffer cleared before it is filled:** make_shared of a message does
-  `memset(&tObject, 0, sizeof(tObject))` and then runs the constructor (0x141405640).
+  `memset(&tObject, 0, sizeof(tObject))` and then runs the constructor (0x141376830).
 - **Loop over children, loads after the stores before it:** write a range-for over a small `{pointer, count}` struct with begin() and end().
-- **`return child && ...` with a separate exit for null:** keep a `bool result = false;` and nested ifs (0x1401EBB30).
-- **Static object built at first use, all zero:** plain `= nullptr` stores to each field in the initialiser (0x14131BF80).
+- **`return child && ...` with a separate exit for null:** keep a `bool result = false;` and nested ifs (0x1401A9560).
+- **Static object built at first use, all zero:** plain `= nullptr` stores to each field in the initialiser (0x1412959D0).
 - **Quest or item flag tests that end in `xor eax,eax; test eax,eax; setne al`:** an inline helper that returns the masked bits, one
-  `if (...) return 0;` per test, compared with 0 by the caller (0x140297EA0).
+  `if (...) return 0;` per test, compared with 0 by the caller (0x140250240).
 
 Wanted unused arguments with every call site: dropped-args-wanted.md. Sources that wait for them or for the matcher: fix/.

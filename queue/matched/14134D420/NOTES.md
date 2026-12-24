@@ -1,5 +1,0 @@
-First source bytesEQUAL225; second scratch only documents canonical clone ABI consistency. Genuine owned by-value40B Callback parameter explains cleanup after SRW lock release and final tail free. Real callback copy constructor initializes tag1 then invokes verified781C0; alias-safe append computes source index before reserve and selects relocated source afterward. Canonical reserve shared40B header retained via labelled prefix view. Lock148/array150 offsets observed. No extra storage, qualifiers or barriers.
-
-781C0 declaration matches its actual verified Storage* return/prefix parameters; many earlier void(u64*,constu64*) declarations are erased ABI views. Explanation is explicit without shared declaration edits. Parameter/member lifetimes are genuine: appending copies, then automatic owned parameter destruction runs after unlock; destination remains valid.
-
-Original-image guarded runner/pinned compiler; checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded. Scratch EQUAL then logged match.

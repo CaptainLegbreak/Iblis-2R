@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405B0900",
+ "target": "sub_00000001405B0900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Swap_1405B0900, Swap_1405B0900, Swap_1405B0900, Swap_1405B0900"
+ ],
+ "functions_verified": [
+  "0x00000001405B0900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6e5acd461778119a492dbcb76adde60c92e6ca2e60242666ac7eebd8a27510aa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:15:04",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:16:43"
+}

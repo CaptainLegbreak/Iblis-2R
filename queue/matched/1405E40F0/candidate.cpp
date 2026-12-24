@@ -1,0 +1,50 @@
+// Sets the pending flag, moves the cursor to the event's position, sends a "indableMouseButtonUp" input message carrying the
+// 0x38-byte event to the UI and returns the UI's +0xB8 flag (false when there is no UI).
+unsigned long long sub_000000014005FAB0(const char*,unsigned long long); // 0x000000014005FAB0
+struct Buffer_1405E7EA0;
+void sub_00000001405E7EA0(Buffer_1405E7EA0*,const void*,unsigned long long); // 0x00000001405E7EA0
+void sub_0000000140133C20(int x,int y); // 0x0000000140133C20
+struct Message{unsigned long long target,action;void*data;bool flag;};
+struct UI{void**table;char gap8[0xB0];bool bFlag;};
+extern UI* g_0000000141E076A8; // 0x0000000141E076A8
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+extern bool g_0000000141DEBB2C; // 0x0000000141DEBB2C
+
+// A mouse button event (0x38 bytes); only the position is read here.
+struct MouseButtonEvent_1405E4010
+{
+    int nButton;        // 0x00 (not read here)
+    int nX;             // 0x04
+    int nY;             // 0x08
+    char gap0C[0x2C];
+};
+
+// 0x00000001405E40F0
+bool sub_00000001405E40F0(const MouseButtonEvent_1405E4010* pEvent)
+{
+    const int nY = pEvent->nY;
+    const int nX = pEvent->nX;
+    g_0000000141DEBB2C = true;
+    sub_0000000140133C20(nX, nY);
+    auto action = sub_000000014005FAB0("indableMouseButtonUp", 0xaf63ff4c86022805ull);
+    auto target = sub_000000014005FAB0("nputMessage", 0xaf64044c86023084ull);
+    Message m;
+    m.data = nullptr;
+    m.target = target;
+    m.action = action;
+    m.flag = false;
+    sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&m), pEvent, 0x38);
+    if (g_0000000141E076A8)
+    {
+        using Dispatch = void(*)(UI*,Message*);
+        reinterpret_cast<Dispatch>(g_0000000141E076A8->table[4])(g_0000000141E076A8, &m);
+    }
+    if (m.data)
+    {
+        using Free = void(*)(void*,void*);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141998D18);
+        reinterpret_cast<Free>((*a)[4])(a, m.data);
+    }
+    return g_0000000141E076A8 ? g_0000000141E076A8->bFlag : false;
+}

@@ -1,20 +1,37 @@
-// Allocates an object through the allocation hook, or the default allocator when none is set, and constructs it.
-typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
-
-extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags); // 0x00000001407E2F70
-void* Object_140F9E660(void* pObject);   // 0x0000000140F9E660
-// iblis: differs the constructor is called here only through this pointer-argument ABI
-
-// 0x0000000140F9DAA0
-void* sub_0000000140F9DAA0()
+// The id of a node array, by value.
+struct Id_140F9DAA0
 {
-    void* pObject;
-    if (g_0000000141DE7268)
-        pObject = g_0000000141DE7268(0xa0, 8, 0);
+    unsigned int n;
+};
+struct Table_140F9DAA0
+{
+    void* pKeys;                            // 0x00
+    void* pNames;                           // 0x08
+    Id_140F9DAA0* pValues;                  // 0x10
+    unsigned int nCount;                    // 0x18
+
+    bool Find(unsigned int nIndex, Id_140F9DAA0* pId) const
+    {
+        if (!pKeys || !pNames || nIndex >= nCount)
+            return false;
+        *pId = pValues[nIndex];
+        return true;
+    }
+};
+struct Buffer_140F9A0C0;
+bool sub_0000000140FA4B10(Buffer_140F9A0C0* pBuffer, Table_140F9DAA0* pTable, void* pFirst, void* pSecond, Id_140F9DAA0 tId);   // 0x0000000140FA4B10
+void sub_0000000140FA04B0(Buffer_140F9A0C0* pBuffer);   // 0x0000000140FA04B0
+
+// Binds the id at an index of a complete node table, or resets the binder.
+// 0x0000000140F9DAA0
+void sub_0000000140F9DAA0(Buffer_140F9A0C0* pBuffer, Table_140F9DAA0* pTable, void* pFirst, void* pSecond, unsigned int nIndex)
+{
+    Id_140F9DAA0 tId;
+    if (pTable && pTable->Find(nIndex, &tId))
+    {
+        if (!sub_0000000140FA4B10(pBuffer, pTable, pFirst, pSecond, tId))
+            sub_0000000140FA04B0(pBuffer);
+    }
     else
-        pObject = sub_00000001407E2F70(0xa0, 8, 0);
-    if (pObject)
-        return Object_140F9E660(pObject);
-    return nullptr;
+        sub_0000000140FA04B0(pBuffer);
 }

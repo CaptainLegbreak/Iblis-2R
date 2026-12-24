@@ -1,9 +1,9 @@
 from atom import w,W
-v='1410F13F0'
-N=open('/home/claude/iblis-2r/queue/matched/1411060E0/candidate.cpp').read()
-N=N[:N.index('struct Owner_1411060E0')]
+v='14106D110'
+N=open('/home/claude/iblis-2r/queue/matched/141081D20/candidate.cpp').read()
+N=N[:N.index('struct Owner_141081D20')]
 def mk(v,dt,rest,loop):
-    return N.replace('1411060E0',v)+f'''struct IAllocator_415AEB00
+    return N.replace('141081D20',v)+f'''struct IAllocator_415AEB00
 {{
     virtual void Slot0();
     virtual void Slot1();
@@ -11,8 +11,8 @@ def mk(v,dt,rest,loop):
     virtual void Slot3();
     virtual void Free(void* pMemory);
 }};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_0000000140A02FE0(void* pMember);   // 0x0000000140A02FE0
 
 struct CRITICAL_SECTION
 {{
@@ -28,7 +28,7 @@ struct Lock_{v}
     __forceinline ~Lock_{v}() {{ LeaveCriticalSection(pSection); }}
 }};
 
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
 {dt}
 template <class Node>
 struct Map_{v}
@@ -55,7 +55,7 @@ LP='''                Node* pNode = ppBuckets[i];
                 {
                     Node* pNext = pNode->pNext;
                     pNode->~Node();
-                    sub_0000000140BB4BD0()->Free(pNode);
+                    sub_0000000140B3AC60()->Free(pNode);
                     pNode = pNext;
                 }
 '''
@@ -63,13 +63,13 @@ MSG=lambda v,n,vt:f'''
 struct MessageBase{n}_{v}
 {{
     const void* pVtbl;                      // 0x00
-    ~MessageBase{n}_{v}() {{ pVtbl = g_000000014176C5F0; }}
+    ~MessageBase{n}_{v}() {{ pVtbl = g_000000014167F0C8; }}
 }};
 extern void* g_0000000{vt}[];   // 0x0000000{vt}
 struct Metadata{n}_{v}
 {{
     char aData[0x10];
-    ~Metadata{n}_{v}() {{ sub_0000000140A7CCF0(this); }}
+    ~Metadata{n}_{v}() {{ sub_0000000140A02FE0(this); }}
 }};
 struct Message{n}_{v} : MessageBase{n}_{v}
 {{
@@ -89,7 +89,7 @@ union Tagged14005F1C0
     unsigned char bHeap : 1;
     unsigned long long nValue;
 }};
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 // blz::function: bit 0 set means the slot holds a heap pointer (1 alone is empty); clear means the object lives in the slot.
 struct Function_{v}
@@ -104,14 +104,14 @@ struct Function_{v}
         if (pObject)
         {{
             pObject->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
         }}
     }}
     __forceinline ~Function_{v}() {{ Reset(); }}
 }};
 '''
 def f1(v):
-    dt=MSG(v,1,'1417D2E00')+FUN(v)+f'''
+    dt=MSG(v,1,'1416E5810')+FUN(v)+f'''
 // Two messages, the key and the value.
 struct PairNode_{v}
 {{
@@ -174,10 +174,10 @@ struct Listener_{v}
     virtual void Slot2();
     virtual void Clear();                   // 0x18
 }};
-void sub_0000000141137B60(void* pObject);   // 0x0000000141137B60
-void sub_0000000141135EF0(void* pObject);   // 0x0000000141135EF0
-void sub_00000001411362C0(void* pMember);   // 0x00000001411362C0
-struct Object_1410F3F00
+void sub_00000001410B3520(void* pObject);   // 0x00000001410B3520
+void sub_00000001410B18B0(void* pObject);   // 0x00000001410B18B0
+void sub_00000001410B1C80(void* pMember);   // 0x00000001410B1C80
+struct Object_14106FC20
 {{
     unsigned char pad00[0x20];
     unsigned char tMember[8];               // 0x20
@@ -189,7 +189,7 @@ struct Owner_{v}
     Map_{v}<PairNode_{v}> tPairs;           // 0x28
     char aUnknown40[0x48 - 0x40];
     SharedLock_{v} tPairsLock;        // 0x48
-    Object_1410F3F00* pObject;              // 0x68
+    Object_14106FC20* pObject;              // 0x68
     CRITICAL_SECTION tObjectLock;           // 0x70
     void* pStore;                           // 0x98
     Listener_{v} tListener;           // 0xA0
@@ -212,15 +212,15 @@ void Owner_{v}::sub_0000000{v}(int nChannel)
     Notify_{v}(nChannel, 0x890AB85F80000001ull);
     Notify_{v}(nChannel, 0x890AB85F80000002ull);
     tListener.Clear();
-    sub_0000000141137B60(pStore);
+    sub_00000001410B3520(pStore);
     tPairsLock.Lock();
     tPairs.Clear();
     tPairsLock.Unlock();
     {{
         Lock_{v} tLock(tObjectLock);
-        Object_1410F3F00* pKept = pObject;
-        sub_0000000141135EF0(pKept);
-        sub_00000001411362C0(pKept->tMember);
+        Object_14106FC20* pKept = pObject;
+        sub_00000001410B18B0(pKept);
+        sub_00000001410B1C80(pKept->tMember);
     }}
     {{
         Lock_{v} tLock(tSecondLock);
@@ -248,17 +248,17 @@ struct String_{v}
         if (nCapacity >= 0)
         {{
             char* pText = pData;
-            sub_0000000140BB4BD0()->Free(pText);
+            sub_0000000140B3AC60()->Free(pText);
         }}
     }}
 }};
 '''
-    dt=MSG(v,1,'1417CBD98').replace('    char aUnknown18[0x28 - 0x18];\n','    char aUnknown18[0x20 - 0x18];\n')+MSG(v,2,'1417CBF80')+FUN(v)+st+f'''
-void sub_0000000141135440(void* pObject);   // 0x0000000141135440
+    dt=MSG(v,1,'1416DE3E8').replace('    char aUnknown18[0x28 - 0x18];\n','    char aUnknown18[0x20 - 0x18];\n')+MSG(v,2,'1416DE220')+FUN(v)+st+f'''
+void sub_00000001410B0E00(void* pObject);   // 0x00000001410B0E00
 struct Value_{v}
 {{
     char aData[8];
-    ~Value_{v}() {{ sub_0000000141135440(this); }}
+    ~Value_{v}() {{ sub_00000001410B0E00(this); }}
 }};
 struct FirstNode_{v}
 {{
@@ -311,11 +311,11 @@ void Owner_{v}::sub_0000000{v}(int nChannel)
 }}
 '''
     return mk(v,dt,rest,LP)
-w('1410EBC90','a0',f2('1410EBC90'))
-s=open(W+'1410F13F0/a0.cpp').read(); v='1410F13F0'
-O='''        Object_1410F3F00* pKept = pObject;
-        sub_0000000141135EF0(pKept);
-        sub_00000001411362C0(pKept->tMember);
+w('1410679C0','a0',f2('1410679C0'))
+s=open(W+'14106D110/a0.cpp').read(); v='14106D110'
+O='''        Object_14106FC20* pKept = pObject;
+        sub_00000001410B18B0(pKept);
+        sub_00000001410B1C80(pKept->tMember);
 '''
 assert O in s
 ob='''    unsigned char tMember[8];               // 0x20
@@ -323,19 +323,19 @@ ob='''    unsigned char tMember[8];               // 0x20
 s1=s.replace(ob,ob[:-2]+'''
     __forceinline void Clear()
     {
-        sub_0000000141135EF0(this);
-        sub_00000001411362C0(tMember);
+        sub_00000001410B18B0(this);
+        sub_00000001410B1C80(tMember);
     }
 };''')
 w(v,'b0',s1.replace(O,'        pObject->Clear();\n'))
-w(v,'b1',s.replace(O,O.replace('Object_1410F3F00* pKept','Object_1410F3F00& tKept').replace('= pObject','= *pObject').replace('(pKept)','(&tKept)').replace('pKept->','tKept.')))
-w(v,'b2',s1.replace(O,'        Object_1410F3F00* const pKept = pObject;\n        pKept->Clear();\n'))
+w(v,'b1',s.replace(O,O.replace('Object_14106FC20* pKept','Object_14106FC20& tKept').replace('= pObject','= *pObject').replace('(pKept)','(&tKept)').replace('pKept->','tKept.')))
+w(v,'b2',s1.replace(O,'        Object_14106FC20* const pKept = pObject;\n        pKept->Clear();\n'))
 L=f'    __forceinline Lock_{v}(CRITICAL_SECTION& tSection) : pSection(&tSection) {{ EnterCriticalSection(pSection); }}'
 assert L in s
 alt=s.replace(f'    CRITICAL_SECTION* pSection;\n\n    __forceinline Lock_{v}(CRITICAL_SECTION& tSection) : pSection(&tSection) {{ EnterCriticalSection(pSection); }}\n    __forceinline ~Lock_{v}() {{ LeaveCriticalSection(pSection); }}',f'    CRITICAL_SECTION& tSection;\n\n    __forceinline Lock_{v}(CRITICAL_SECTION& t) : tSection(t) {{ EnterCriticalSection(&tSection); }}\n    __forceinline ~Lock_{v}() {{ LeaveCriticalSection(&tSection); }}')
 w(v,'b3',alt)
-w(v,'b4',s.replace(O,O.replace('sub_00000001411362C0(pKept->tMember);','sub_00000001411362C0((char*)pKept + 0x20);')))
-s=open(W+'1410EBC90/a0.cpp').read(); v='1410EBC90'
+w(v,'b4',s.replace(O,O.replace('sub_00000001410B1C80(pKept->tMember);','sub_00000001410B1C80((char*)pKept + 0x20);')))
+s=open(W+'1410679C0/a0.cpp').read(); v='1410679C0'
 K='''        Tables_%s* pKept = pTables;
         pKept->tFirst.Clear();
         pKept->tSecond.Clear();

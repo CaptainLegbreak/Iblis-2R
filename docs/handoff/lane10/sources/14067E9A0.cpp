@@ -33,13 +33,13 @@ struct D2UIWidgetStrc
     int nDirection;                                    // +0x104
 
     D2UIRectStrc GetRect() const;
-    D2UIRectStrc sub_0000000140667990() const;         // 0x0000000140667990
-    float sub_000000014067E9A0() const;
+    D2UIRectStrc sub_00000001405F8050() const;         // 0x00000001405F8050
+    float sub_000000014060F010() const;
 };
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x0000000140667940
+// 0x00000001405F8000
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -52,7 +52,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 }
 
-inline D2UIRectStrc GetRectInlined_14067E9A0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_14060F010(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
         return pWidget->pParent->GetRect();
@@ -60,7 +60,7 @@ inline D2UIRectStrc GetRectInlined_14067E9A0(const D2UIWidgetStrc* pWidget)
 }
 
 // GetRect where only the position is wanted: a widget that fits its parent is at the origin.
-inline D2UIRectStrc GetPlace_14067E9A0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetPlace_14060F010(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
         return D2UIRectStrc(0, 0, 0, 0);
@@ -68,26 +68,26 @@ inline D2UIRectStrc GetPlace_14067E9A0(const D2UIWidgetStrc* pWidget)
 }
 
 // How far the content is scrolled, from 0 to 1.
-// 0x000000014067E9A0
-float D2UIWidgetStrc::sub_000000014067E9A0() const
+// 0x000000014060F010
+float D2UIWidgetStrc::sub_000000014060F010() const
 {
     const int nDir = nDirection;
-    const D2UIRectStrc tContent = pContent->sub_0000000140667990();
-    const D2UIPointStrc tViewSize = GetRectInlined_14067E9A0(this).tSize;
+    const D2UIRectStrc tContent = pContent->sub_00000001405F8050();
+    const D2UIPointStrc tViewSize = GetRectInlined_14060F010(this).tSize;
     int nPosition;
     int nRange;
     if (nDir == 1)
     {
         if (tContent.tSize.nX <= tViewSize.nX)
             return 0.0f;
-        nPosition = -GetPlace_14067E9A0(pContent).tPosition.nX;
+        nPosition = -GetPlace_14060F010(pContent).tPosition.nX;
         nRange = tContent.tSize.nX - tViewSize.nX;
     }
     else
     {
         if (tContent.tSize.nY <= tViewSize.nY)
             return 0.0f;
-        nPosition = -GetPlace_14067E9A0(pContent).tPosition.nY;
+        nPosition = -GetPlace_14060F010(pContent).tPosition.nY;
         nRange = tContent.tSize.nY - tViewSize.nY;
     }
     return static_cast<float>(nPosition) / static_cast<float>(nRange);

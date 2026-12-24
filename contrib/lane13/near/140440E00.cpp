@@ -65,16 +65,16 @@ struct D2SpawnEventStrc
 };
 extern const D2CoordStrc g_aPortalOffsets[8];   // 0x00000001419F9570
 
-typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
-int sub_0000000140440C00(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x0000000140440C00
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_000000014036AF70(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom);   // 0x000000014036AF70
-void* AllocUnit(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x00000001403767C0
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
+int sub_00000001403F5580(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x00000001403F5580
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_000000014031FB80(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom);   // 0x000000014031FB80
+void* AllocUnit(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x000000014032B170
 
 // The solved body of the called function: it leaves the unit's id in its register.
-// 0x0000000140377260
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -95,10 +95,10 @@ static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2G
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppUnitList = sub_0000000140377260(nUnitType, pGame, nUnitGUID);
+    D2UnitStrc** ppUnitList = sub_000000014032BC10(nUnitType, pGame, nUnitGUID);
     if (ppUnitList)
     {
-        for (D2UnitStrc* pUnit = *(sub_0000000140377260(nUnitType, pGame, nUnitGUID)); pUnit; pUnit = pUnit->pListNext)
+        for (D2UnitStrc* pUnit = *(sub_000000014032BC10(nUnitType, pGame, nUnitGUID)); pUnit; pUnit = pUnit->pListNext)
         {
             if (pUnit->dwUnitId == nUnitGUID)
                 return pUnit;
@@ -146,12 +146,12 @@ inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoords)
 }
 
 // Opens portals on every other point around the event's monster, after telling the players once.
-// 0x0000000140440E00
-bool sub_0000000140440E00(D2GameStrc* pGame, D2SpawnEventStrc* pEvent)
+// 0x00000001403F5780
+bool sub_00000001403F5780(D2GameStrc* pGame, D2SpawnEventStrc* pEvent)
 {
     if (!pEvent->bPlayersTold)
     {
-        SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_0000000140440C00);
+        SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_00000001403F5580);
         pEvent->bPlayersTold = true;
         pEvent->bField2D = false;
         D2UnitStrc* pMonster = SUNIT_GetServerUnit(pGame, 1, pEvent->nMonsterGUID);
@@ -167,7 +167,7 @@ bool sub_0000000140440E00(D2GameStrc* pGame, D2SpawnEventStrc* pEvent)
                 tCoords.nX += g_aPortalOffsets[nIndex].nX;
                 tCoords.nY += g_aPortalOffsets[nIndex].nY;
                 D2ActiveRoomStrc* pFreeRoom;
-                sub_000000014036AF70(pGame, pRoom, &tCoords, 3, 0x3F11, &pFreeRoom);
+                sub_000000014031FB80(pGame, pRoom, &tCoords, 3, 0x3F11, &pFreeRoom);
                 if (pFreeRoom)
                     AllocUnit(2, 131, tCoords.nX, tCoords.nY, pGame, pFreeRoom, 1, 0, 0, nullptr);
             }

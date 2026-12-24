@@ -1,58 +1,42 @@
-#include <tuple>
-#include <cstring>
-#include <new>
-
-struct IAllocator_415AEB00
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
+struct RefCounted_140533D80
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot1();
     virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void Release();
+    int nUnused;
+    long nRefs;
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-#pragma pack(push, 4)
-struct Entry_140533D80
+struct String_14007A040
 {
-    void* a; float b;
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
+    void* pData[0xB];
 };
-#pragma pack(pop)
 
-struct Vector_0000000140533D80
+
+struct Holder_140533D80
 {
-    Entry_140533D80* pData;                  // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
-
-    void Reserve(unsigned long long nRequired);
+    int nValue;
+    String_14007A040 inner;
+    void* pObject;
+    RefCounted_140533D80* pRef;
 };
 
-// Grows the vector to hold at least nRequired elements: copies them into a new block, then destroys the old ones.
 // 0x0000000140533D80
-void Vector_0000000140533D80::Reserve(unsigned long long nRequired)
+Holder_140533D80* sub_0000000140533D80(Holder_140533D80* pThis, Holder_140533D80* pOther)
 {
-    if (nRequired > nCapacity)
-    {
-        unsigned long long nNew = nCapacity + nCapacity / 2;
-        if (nNew < nRequired)
-            nNew = nRequired;
-        nCapacity = nNew;
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
-            (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Entry_140533D80* pNew = (Entry_140533D80*)pfnAllocate(pAllocator, nNew * sizeof(Entry_140533D80), 16);
-        Entry_140533D80* pOut = pNew;
-        Entry_140533D80* pEnd = pData + nSize;
-        for (Entry_140533D80* p = pData; p != pEnd; ++pOut, ++p)
-            { pOut->a = p->a; pOut->b = p->b; }
-        if (!bNotOwned)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-        pData = pNew;
-        bNotOwned = 0;
-    }
+    pThis->nValue = pOther->nValue;
+    (&pThis->inner)->MoveFrom(*(String_14007A040*)(&pOther->inner));
+    RefCounted_140533D80* pRef = pOther->pRef;
+    void* pObject = pOther->pObject;
+    pOther->pRef = nullptr;
+    RefCounted_140533D80* pOld = pThis->pRef;
+    pThis->pObject = pObject;
+    pThis->pRef = pRef;
+    if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+        pOld->Release();
+    return pThis;
 }

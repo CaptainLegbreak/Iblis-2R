@@ -10,7 +10,7 @@ struct D2UnitStrc
     char pad08[0x1B5];
     unsigned char nDataSet;                 // +0x1BD
 };
-D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nVersion, int nMonsterId);   // 0x000000014006CAE0
+D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char nVersion, int nMonsterId);   // 0x00000001400670E0
 
 // 93847: 0x00000001401A2D90 (no function here; every other marker is this build's)
 int UNITS_GetBaseMonsterId(D2UnitStrc* pUnit)

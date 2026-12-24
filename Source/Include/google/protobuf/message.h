@@ -202,7 +202,7 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
 
   // Like FindInitializationErrors, but joins all the strings, delimited by
   // commas, and returns them.
-  string InitializationErrorString() const;   // 0x0000000140A698A0
+  string InitializationErrorString() const;   // 0x00000001409EFB90
 
   // Clears all unknown fields from this message and all embedded messages.
   // Normally, if unknown tag numbers are encountered when parsing a message,
@@ -214,12 +214,12 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   // method after parsing.
   //
   // See Reflection::GetUnknownFields() for more on unknown fields.
-  virtual void DiscardUnknownFields();   // 0x0000000140A69960
+  virtual void DiscardUnknownFields();   // 0x00000001409EFC50
 
   // Computes (an estimate of) the total number of bytes currently used for
   // storing the message in memory.  The default implementation calls the
   // Reflection object's SpaceUsed() method.
-  virtual int SpaceUsed() const;   // 0x0000000140A69B70
+  virtual int SpaceUsed() const;   // 0x00000001409EFE60
 
   // Debugging & Testing----------------------------------------------
 
@@ -266,10 +266,10 @@ class LIBPROTOBUF_EXPORT Message : public MessageLite {
   // These methods are pure-virtual in MessageLite, but Message provides
   // reflection-based default implementations.
 
-  virtual string GetTypeName() const;   // 0x0000000140A69840
+  virtual string GetTypeName() const;   // 0x00000001409EFB30
   virtual void Clear();
   virtual bool IsInitialized() const;
-  virtual void CheckTypeAndMergeFrom(const MessageLite& other);   // 0x0000000140A69660
+  virtual void CheckTypeAndMergeFrom(const MessageLite& other);   // 0x00000001409EF950
   virtual bool MergePartialFromCodedStream(io::CodedInputStream* input);
   virtual int ByteSize() const;
   virtual void SerializeWithCachedSizes(io::CodedOutputStream* output) const;

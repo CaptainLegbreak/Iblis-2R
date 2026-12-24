@@ -1,0 +1,77 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CEDAB0",
+ "target": "sub_0000000140CEDAB0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CEDAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "56719c34f741254e721efa7a2daaf985554c4db1282f140642a5861466d74bf4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:34:20",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:19:20",
+   "released": "2026-12-13 07:23:56",
+   "reason": "register allocation not reached; see NOTES.md",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_0000000140CEDAB0+0x1e: g_0000000141CFC690 is marked 0x141cfc690 but the original uses 0x1816265a3"
+  },
+  {
+   "chat": "2r-m2s2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 22:59:59",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:18:08",
+   "released": "2026-12-19 03:18:21",
+   "reason": "clone_port from twin 0x000000014111DA90: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:24: global g_0000000141CFC690 is declared Message_14111DA90* here but Deletable_0000000140CED280* by its dec",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "type Sub_14111DA90 -> IMessage"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

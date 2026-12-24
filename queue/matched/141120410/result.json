@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141120410",
+ "target": "Object_141120410::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, Object_141120410::has_field_18, Object_141120410::field_18, Object_141120410::has_field_50, Object_141120410::field_50, Object_141120410::field_20_size, Object_141120410::field_20, Object_141120410::field_38_size, Object_141120410::field_38, Object_141120410::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x0000000141120410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b9bc6960366c77d4915276510ffc4f6169c58a48c26aea7a5364c970f5a3d6cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:44:17",
+ "contributor": "claude-cloud",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:01Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

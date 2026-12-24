@@ -1,60 +1,49 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140828A30 (sub_0000000140828A30): the same code once relocations are masked.
-struct Registry_140828A30;
+// Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::New, as protoc wrote it in settings_game_global_creation.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "settings_game_global_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Listener_140828A30
-{
-    void (*pfnCall)(void* pContext, Registry_140828A30* pRegistry, unsigned int nEntity);
-    void* pContext;
-};
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GlobalGameCreationSettings* GlobalGameCreationSettings_default_instance_;   // 0x0000000141CEDC50
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct Storage_140828A30
-{
-    void* pVtbl;                                // 0x00
-    unsigned int** ppSparseBegin;               // 0x08
-    unsigned int** ppSparseEnd;                 // 0x10
-    char aUnk18[0x20];
-    Listener_140828A30* pConstructBegin;        // 0x38
-    Listener_140828A30* pConstructEnd;          // 0x40
-    char aUnk48[0x20];
-    Listener_140828A30* pUpdateBegin;           // 0x68
-    Listener_140828A30* pUpdateEnd;             // 0x70
-
-    bool Contains(unsigned int nEntity) const
-    {
-        unsigned long long nPage = (nEntity >> 8) & 0xFFF;
-        if (nPage < (unsigned long long)(ppSparseEnd - ppSparseBegin))
-        {
-            unsigned int* pPage = ppSparseBegin[nPage];
-            if (pPage && (pPage[nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF)
-                return true;
-        }
-        return false;
-    }
-};
-
-Storage_140828A30* Assure(Registry_140828A30* pRegistry);   // 0x000000014053C110
-// iblis: differs same accessor call with opaque pointer view; the verified prototype names the owner type.
-struct Notifier_140554A70;
-void sub_00000001405394F0(Notifier_140554A70* pStorage, int nEntity);   // 0x00000001405394F0
-
-inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEnd, Registry_140828A30* pRegistry, unsigned int nEntity)
-{
-    for (Listener_140828A30* p = pBegin; p != pEnd; ++p)
-        p->pfnCall(p->pContext, pRegistry, nEntity);
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  item_drop_spacing_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-// Adds the component when the entity lacks it (telling the construct listeners), otherwise tells the update listeners.
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::GlobalGameCreationSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedDtor() {
+  if (item_drop_spacing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete item_drop_spacing_;
+  }
+  if (this != GlobalGameCreationSettings_default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::~GlobalGameCreationSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+  SharedDtor();
+}
+
 // 0x00000001406DCA90
-void sub_00000001406DCA90(Registry_140828A30* pRegistry, unsigned int nEntity)
-{
-    Storage_140828A30* pStorage = Assure(pRegistry);
-    if (pStorage->Contains(nEntity))
-    {
-        Notify_140828A30(pStorage->pUpdateBegin, pStorage->pUpdateEnd, pRegistry, nEntity);
-    }
-    else
-    {
-        sub_00000001405394F0(reinterpret_cast<Notifier_140554A70*>(pStorage), (int)nEntity);
-        Notify_140828A30(pStorage->pConstructBegin, pStorage->pConstructEnd, pRegistry, nEntity);
-    }
+Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::New() const {
+  return new GlobalGameCreationSettings;
 }

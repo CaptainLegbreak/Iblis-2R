@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146E2E0",
+ "target": "Derived_14146E2E0::Derived_14146E2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, RefCount_14146E2E0::RefCount_14146E2E0, RefCount_14146E2E0::Destroy, RefCount_14146E2E0::DeleteThis, Handler_14146E2E0::Handler_14146E2E0, Control_14146E2E0::Control_14146E2E0, Control_14146E2E0::operator new, Holder_14146E2E0::Holder_14146E2E0, Holder_14146E2E0::Ref, Holder_14146E2E0::~Holder_14146E2E0"
+ ],
+ "functions_verified": [
+  "0x000000014146E2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efbb8398838ea27e87008064741b0cc5512e24b9662043a746a01c952e7bc65c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:26:59",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

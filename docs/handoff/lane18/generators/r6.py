@@ -1,10 +1,10 @@
 from atom import w
 from r3 import mk
 import r5
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 def base(q):
-    s=mk(*q); s=s.replace(r5.m,r5.KD+r5.m).replace("void* pUnused","Unread_14010CF60 tUnread")
-    return s.replace(r5.a,"{\n    Unread_14010CF60 tCopy = tUnread;\n    const unsigned long long nKey =")
+    s=mk(*q); s=s.replace(r5.m,r5.KD+r5.m).replace("void* pUnused","Unread_1400EDBA0 tUnread")
+    return s.replace(r5.a,"{\n    Unread_1400EDBA0 tCopy = tUnread;\n    const unsigned long long nKey =")
 s=base((1,1,0,1,0))
 a=s.index(f"        Node{X}** const ppFirst = ppBuckets;"); b=s.index("    }\n};\n",a)
 I=lambda n,k,e="ppBuckets + nBucketCount":f"Iterator{X}({n}, {k}, {e})"

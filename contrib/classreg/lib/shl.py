@@ -1,5 +1,5 @@
 from full3 import *
-# joins written with a free operator, as 0x140F07000 shows the original's (result, left, right in rcx, rdx, r8)
+# joins written with a free operator, as 0x140E82CD0 shows the original's (result, left, right in rcx, rdx, r8)
 def shlall(t,inl='inline'):
     ST={}
     def strip(m):
@@ -32,7 +32,7 @@ def shlall(t,inl='inline'):
     return h+b
 if __name__=='__main__':
     import hBBD2
-    for V,b in [(0x140F9DAF0,builder(0x140F9DAF0)),(0x140F77E50,builder(0x140F77E50)),(0x140FBBD50,hBBD2.b),(0x140F78250,builder(0x140F78250)),(0x1407E8C50,builder(0x1407E8C50))]:
+    for V,b in [(0x140F197C0,builder(0x140F197C0)),(0x140EF3B20,builder(0x140EF3B20)),(0x140F37A80,hBBD2.b),(0x140EF3F20,builder(0x140EF3F20)),(0x140777B30,builder(0x140777B30))]:
         L=[]
         for n,t in vs(b,((),('-e',))):
             if 'cur' in n or 'ter r1' in n or 'ter r7' in n:

@@ -2,10 +2,10 @@ from atom import w,W
 from w2 import mk,s
 import itertools
 BLK="struct Block_V\n{\n    float a[4];\n};\nstruct Element_V\n{\n    Block_V a[8];\n};\n"
-mk('14057B970','d0',BLK); p=f'{W}14057B970/d0.cpp'; t=open(p).read(); open(p,'w').write(t.replace("inline void CopyRange","__forceinline void CopyRange"))
+mk('14050CF60','d0',BLK); p=f'{W}14050CF60/d0.cpp'; t=open(p).read(); open(p,'w').write(t.replace("inline void CopyRange","__forceinline void CopyRange"))
 Q=s.replace("*p, *pTo","*p, *pTo")
 def mv(v,name,el,destroy,decl):
-    a=s.index("struct Element_14041F1B0"); b=s.index("inline void CopyRange"); c=s.index("struct Array_14041F1B0")
+    a=s.index("struct Element_1403C6BE0"); b=s.index("inline void CopyRange"); c=s.index("struct Array_1403C6BE0")
     t=s[:a]+el+decl+'''
 FORCE void MoveRange(Element_V* pBegin, Element_V* pEnd, Element_V* pDest)
 {
@@ -18,7 +18,7 @@ FORCE void MoveRange(Element_V* pBegin, Element_V* pEnd, Element_V* pDest)
     x="        MoveRange(pTo, pLarge->end(), pSmall->end());\n"; assert x in t
     t=t.replace(x,x+f"        {destroy}(pTo, pLarge->end());\n")
     for n,f in enumerate(("inline","__forceinline")):
-        w(v,f'{name}{n}',t.replace("FORCE",f).replace("14041F1B0",v).replace("Element_V","Element_"+v).replace("Ref_V","Ref_"+v))
+        w(v,f'{name}{n}',t.replace("FORCE",f).replace("1403C6BE0",v).replace("Element_V","Element_"+v).replace("Ref_V","Ref_"+v))
 SH='''// A counted reference: the object and the block that counts it.
 struct Ref_V
 {
@@ -34,9 +34,9 @@ struct Ref_V
 template <typename T>
 inline void Swap(T& tLeft, T& tRight);
 '''
-EL={'14057AAC0':(SH+"typedef Ref_V Element_V;\ninline void Swap(Ref_V& tLeft, Ref_V& tRight)\n{\n    Swap(tLeft.pObject, tRight.pObject);\n    Swap(tLeft.pRep, tRight.pRep);\n}\n","sub_0000000140548190","struct SharedPtr_140548190;\nvoid sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190\n","SharedPtr_140548190"),
-'140534230':(SH+"struct Element_V\n{\n    void* p00;                              // 0x00\n    Ref_V t08;                              // 0x08\n\n    Element_V(Element_V&& tOther) : p00(tOther.p00), t08(static_cast<Ref_V&&>(tOther.t08)) {}\n};\ninline void Swap(Element_V& tLeft, Element_V& tRight)\n{\n    Swap(tLeft.p00, tRight.p00);\n    Swap(tLeft.t08.pObject, tRight.t08.pObject);\n    Swap(tLeft.t08.pRep, tRight.t08.pRep);\n}\n","sub_00000001405381C0","struct Element_1405381C0;\nvoid sub_00000001405381C0(Element_1405381C0* pFirst, Element_1405381C0* pLast);   // 0x00000001405381C0\n","Element_1405381C0"),
-'1414E5BE0':(SH+"struct Element_V\n{\n    Ref_V t00;                              // 0x00\n    void* p10;                              // 0x10\n    void* p18;                              // 0x18\n\n    Element_V(Element_V&& tOther) : t00(static_cast<Ref_V&&>(tOther.t00)), p10(tOther.p10), p18(tOther.p18) { tOther.p18 = nullptr; }\n};\ninline void Swap(Element_V& tLeft, Element_V& tRight)\n{\n    Swap(tLeft.t00.pObject, tRight.t00.pObject);\n    Swap(tLeft.t00.pRep, tRight.t00.pRep);\n    Swap(tLeft.p10, tRight.p10);\n    Swap(tLeft.p18, tRight.p18);\n}\n","sub_00000001414E6380","struct Element_1414E6380;\nvoid sub_00000001414E6380(Element_1414E6380* pFirst, Element_1414E6380* pLast);   // 0x00000001414E6380\n","Element_1414E6380")}
+EL={'14050C0B0':(SH+"typedef Ref_V Element_V;\ninline void Swap(Ref_V& tLeft, Ref_V& tRight)\n{\n    Swap(tLeft.pObject, tRight.pObject);\n    Swap(tLeft.pRep, tRight.pRep);\n}\n","sub_00000001404D9940","struct SharedPtr_1404D9940;\nvoid sub_00000001404D9940(SharedPtr_1404D9940* pFirst, SharedPtr_1404D9940* pLast);   // 0x00000001404D9940\n","SharedPtr_1404D9940"),
+'1404C5990':(SH+"struct Element_V\n{\n    void* p00;                              // 0x00\n    Ref_V t08;                              // 0x08\n\n    Element_V(Element_V&& tOther) : p00(tOther.p00), t08(static_cast<Ref_V&&>(tOther.t08)) {}\n};\ninline void Swap(Element_V& tLeft, Element_V& tRight)\n{\n    Swap(tLeft.p00, tRight.p00);\n    Swap(tLeft.t08.pObject, tRight.t08.pObject);\n    Swap(tLeft.t08.pRep, tRight.t08.pRep);\n}\n","sub_00000001404C9920","struct Element_1404C9920;\nvoid sub_00000001404C9920(Element_1404C9920* pFirst, Element_1404C9920* pLast);   // 0x00000001404C9920\n","Element_1404C9920"),
+'1414575B0':(SH+"struct Element_V\n{\n    Ref_V t00;                              // 0x00\n    void* p10;                              // 0x10\n    void* p18;                              // 0x18\n\n    Element_V(Element_V&& tOther) : t00(static_cast<Ref_V&&>(tOther.t00)), p10(tOther.p10), p18(tOther.p18) { tOther.p18 = nullptr; }\n};\ninline void Swap(Element_V& tLeft, Element_V& tRight)\n{\n    Swap(tLeft.t00.pObject, tRight.t00.pObject);\n    Swap(tLeft.t00.pRep, tRight.t00.pRep);\n    Swap(tLeft.p10, tRight.p10);\n    Swap(tLeft.p18, tRight.p18);\n}\n","sub_0000000141457D50","struct Element_141457D50;\nvoid sub_0000000141457D50(Element_141457D50* pFirst, Element_141457D50* pLast);   // 0x0000000141457D50\n","Element_141457D50")}
 for v,(e,d,dc,ty) in EL.items():
     mv(v,'a',e,d,dc)
     for k in '01':

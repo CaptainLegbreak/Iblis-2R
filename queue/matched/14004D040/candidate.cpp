@@ -1,14 +1,14 @@
 // Written by port/gen2.py from the disassembly.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415CA1F0();   // 0x00000001415CA1F0
-extern char g_0000000141E574E8[];   // 0x0000000141E574E8
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014153BBB0();   // 0x000000014153BBB0
+extern String_1400357E0 g_0000000141C30E80;   // 0x0000000141C30E80
 
 // 0x000000014004D040
 void sub_000000014004D040()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E574E8, "whisper_chat", 12);
-    atexit(sub_00000001415CA1F0);
+    sub_000000014005CDB0(&g_0000000141C30E80, "Trade", 5);
+    atexit(sub_000000014153BBB0);
 }

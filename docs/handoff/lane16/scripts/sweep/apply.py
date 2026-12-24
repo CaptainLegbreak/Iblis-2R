@@ -1,7 +1,7 @@
 import json,csv,sys,collections
 sys.path.insert(0,'/root/sweep'); 
-W='/root/wt2/'; r=json.load(open('/root/sweep/newfn.json')); SZ={0x1402C07C0:132,0x140BB5580:260,0x1412ED2A0:144,0x141536E10:120}
-OUT={0x140006830:'video codec assembly area',0x141436630:'ICU character lookup'}
+W='/root/wt2/'; r=json.load(open('/root/sweep/newfn.json')); SZ={0x14028C420:132,0x140B3B610:260,0x141268900:144,0x1414A87D0:120}
+OUT={0x140006830:'video codec assembly area',0x1413A7800:'ICU character lookup'}
 add={x[0]:SZ.get(x[0],x[1]) for x in r if x[4]=='game' and x[0] not in OUT}
 p=W+'build/functions.json'; raw=open(p).read(); d=json.loads(raw); assert raw==json.dumps(d,separators=(',',':'))
 F=[e for e in d['functions'] if int(e[0],16) not in(0x1400712F1,0x1400ED7B7)]; assert len(F)==len(d['functions'])-2

@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014023AA50",
+ "target": "sub_000000014023AA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): min"
+ ],
+ "functions_verified": [
+  "0x000000014023AA50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x93",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xbb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "33ca4e96c96546550ef06fb4659992702f60ded3c2c2afe5615c8e89a2ded4a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:18:50",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14023AA50\\candidate.cpp(2): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

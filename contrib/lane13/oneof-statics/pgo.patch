@@ -45,7 +45,7 @@
      for b, e, si, off in ents:
          for b2, e2, si2, off2 in ents:
 -            if (si, off) != (si2, off2) and b in moved and b2 < b < e2 \
-+            # an initialiser may land exactly where another entry begins (0x14128E080): that entry stays
++            # an initialiser may land exactly where another entry begins (0x141209530): that entry stays
 +            if (si, off) != (si2, off2) and b in moved \
 +                    and (b2 < b < e2 or b2 == b and (si, off) in own and (si2, off2) not in own) \
                      and same(o2.sections[si], off, o2.sections[si2], off2):

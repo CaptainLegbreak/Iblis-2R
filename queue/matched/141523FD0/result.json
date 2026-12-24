@@ -1,38 +1,42 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141523FD0",
- "target": "Message_141523FD0::Message_141523FD0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): LiteString_141523FD0::LiteString_141523FD0, RepeatedPtrField_141523FD0::RepeatedPtrField_141523FD0, Message_141523FD0::SharedCtor"
- ],
+ "target": "sub_0000000141523FD0",
+ "problems": [],
  "functions_verified": [
   "0x0000000141523FD0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "331fb368787e2f81d7e9846e64e404a22c075db8bfce4e8048d14a02a2e276b0",
+ "source_sha256": "4116fe9165097d67918d973b92a856fba50250c2b4c8e9a9ede8f87ec2c90118",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 04:47:31",
+ "time": "2026-12-11 15:41:09",
  "contributor": "claude",
- "chat": "2r-cl07",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:09:05",
+ "verified": "2026-12-11 19:32:26",
  "reworks": [
   {
-   "contributor": "claude",
-   "chat": "2r-9zy1",
-   "verified": "2026-12-24T02:10:15Z",
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:28:25Z",
    "verifier": "claude",
    "what": [
-    "prototype its callers use"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:42:10Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

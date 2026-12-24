@@ -3,7 +3,7 @@
  "va": "0x00000001412C3290",
  "target": "sub_00000001412C3290",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
+  "bodies not compared (no marker and not used by the target): HashKey_1412C3290"
  ],
  "functions_verified": [
   "0x00000001412C3290"
@@ -11,58 +11,16 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "deea41182586d5e44fb70c3cda04bf287cac2c8e5b110f3827f266f3b88055d9",
+ "source_sha256": "554d9cf85077295b75d0de62587c95976b84321aa92c90fc542933d0f8ae1f3c",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 23:56:55",
- "contributor": "claude",
- "chat": "2r-bulk1",
- "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:44:10",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "time": "2026-12-20 02:28:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 2,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:46:38",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:42:40Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-20T00:06:14Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "protogen",
-   "chat": null,
-   "verified": "2026-12-22T13:02:07Z",
-   "verifier": "claude",
-   "what": [
-    "Blizzard's own generated source (Source/Proto)"
-   ],
-   "replaced": "previous3.cpp"
-  }
- ]
+ "verified": "2026-12-20 02:30:20"
 }

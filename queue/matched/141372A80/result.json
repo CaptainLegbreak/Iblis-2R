@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141372A80",
- "target": "Forwarder_141372A80::Forward",
+ "target": "Client_141326950::sub_0000000141372A80",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Key_141372A80::Value"
+  "bodies not compared (no marker and not used by the target): EmptyPayload_141326950::EmptyPayload_141326950, String_1400357E0::String_1400357E0, Shared_141326950::Shared_141326950, Request_141326950::Request_141326950"
  ],
  "functions_verified": [
   "0x0000000141372A80"
@@ -11,15 +11,29 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "f22d8cdc6ce0a9bd2237505f0e60bbdc8e6ecb2aac13907afcf2caf5c4991ece",
+ "source_sha256": "efb0a8ac3071c8a0d70a09d42beff8472122cc1c23c07a61da34577634739770",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-16 11:01:37",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:22:41",
  "contributor": "claude",
- "chat": "2r-k7q9",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:46:38"
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:20:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

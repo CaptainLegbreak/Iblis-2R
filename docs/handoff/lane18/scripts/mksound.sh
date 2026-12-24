@@ -24,10 +24,10 @@ struct D2BitBufferStrc
 {
     uint8_t* pBuffer;                       // 0x00
 };
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+struct Owner_1402C4E80;
+struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 // QUESTRECORD_GetQuestState and SUNIT_AttachSound, inlined across files by LTCG.
 inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -41,7 +41,7 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
     D2_ASSERT(pUnit);
     pUnit->pSoundSync = pSoundUnit;
     pUnit->nSoundId = nSound;
-    sub_00000001402AA2B0(pUnit);
+    sub_0000000140262540(pUnit);
     pUnit->dwFlagEx |= 0x400;
 }
 
@@ -49,7 +49,7 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
 // 0x$VA
 int sub_$VA(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
+    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QuestRecord_GetBit(pQuestFlags, $Q, 13))
         SUNIT_AttachSound(pPlayer, $S, pPlayer);

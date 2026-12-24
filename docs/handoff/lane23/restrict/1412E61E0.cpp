@@ -62,11 +62,11 @@ typedef struct compile_data {
 
 
 // The link knew that `cd` and what it points to never overlap `start_bits`; `__restrict` says so here. Proof: the function's
-// address is never taken and all its calls (0x00000001412E65BE, 0x00000001412E65DE, 0x00000001412E65FE, 0x00000001412E696E, 0x00000001412E69A9 and 0x00000001412E69E4) are in set_start_bits (0x00000001412E6340), which hands
+// address is never taken and all its calls (0x00000001412E65BE, 0x00000001412E65DE, 0x00000001412E65FE, 0x00000001412E696E, 0x00000001412E69A9 and 0x00000001412E69E4) are in set_start_bits (0x00000001412617F0), which hands
 // on its own `start_bits` and `cd` unchanged. set_start_bits is called by itself (0x00000001412E63F1, 0x00000001412E646F),
 // again unchanged, and by pcre_study (0x00000001412E6D11) with its own locals `pcre_uint8 start_bits[32]` and
 // `compile_data compile_block`, two separate objects whose addresses go nowhere else.
-// 0x00000001412E61E0
+// 0x0000000141261690
 void set_nottype_bits(pcre_uint8 *start_bits, int cbit_type, unsigned int table_limit, compile_data * __restrict cd)
 {
 register pcre_uint32 c;

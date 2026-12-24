@@ -1,16 +1,16 @@
 struct Unit;
 struct Inventory;
-struct Unit_14027D6D0;
-struct Grid_1400E2B10;
-__declspec(noalias) void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-__declspec(noalias) void sub_0000000140288930(Inventory* pInventory, Unit* pItem);   // 0x0000000140288930
-__declspec(noalias) unsigned char sub_0000000140283DD0(Unit* pPlayer, Unit* pItem);   // 0x0000000140283DD0
-__declspec(noalias) void sub_00000001400E2B10(Grid_1400E2B10* pGrid, unsigned char nIndex);   // 0x00000001400E2B10
-__declspec(noalias) void sub_0000000140286AB0(Unit* player, Inventory* inventory, Unit** output, unsigned slot);   // 0x0000000140286AB0
-__declspec(noalias) void sub_0000000140284D40(Unit*);   // 0x0000000140284D40
-__declspec(noalias) Unit* sub_0000000140286B70(Inventory*);   // 0x0000000140286B70
-__declspec(noalias) void sub_0000000140252850(unsigned char tableIndex, void* stats);   // 0x0000000140252850
-__declspec(noalias) void sub_000000014006EE70(int nUnitId, int nUnitType);   // 0x000000014006EE70
+struct Unit_140236970;
+struct Grid_1400CB4A0;
+__declspec(noalias) void* sub_0000000140236970(Unit_140236970* pUnit);   // 0x0000000140236970
+__declspec(noalias) void sub_0000000140241A00(Inventory* pInventory, Unit* pItem);   // 0x0000000140241A00
+__declspec(noalias) unsigned char sub_000000014023CE30(Unit* pPlayer, Unit* pItem);   // 0x000000014023CE30
+__declspec(noalias) void sub_00000001400CB4A0(Grid_1400CB4A0* pGrid, unsigned char nIndex);   // 0x00000001400CB4A0
+__declspec(noalias) void sub_000000014023FAF0(Unit* player, Inventory* inventory, Unit** output, unsigned slot);   // 0x000000014023FAF0
+__declspec(noalias) void sub_000000014023DD50(Unit*);   // 0x000000014023DD50
+__declspec(noalias) Unit* sub_000000014023FBB0(Inventory*);   // 0x000000014023FBB0
+__declspec(noalias) void sub_000000014020D2B0(unsigned char tableIndex, void* stats);   // 0x000000014020D2B0
+__declspec(noalias) void sub_0000000140067700(int nUnitId, int nUnitType);   // 0x0000000140067700
 
 struct ItemNode_1400C2260
 {
@@ -69,13 +69,13 @@ return t12_57; } else { return 0; }
 // 0x00000001400C2260
 void sub_00000001400C2260(Unit_1400C2260* pPlayer, Unit* pItem)
 {
-    Inventory* pInventory = (Inventory*)sub_000000014027D6D0((Unit_14027D6D0*)pPlayer);
+    Inventory* pInventory = (Inventory*)sub_0000000140236970((Unit_140236970*)pPlayer);
     const unsigned char nBodyLoc = BodyLoc_1400C2260((Unit_1400C2260*)pItem);
     if ((unsigned int)(nBodyLoc - 4) <= 1)
     {
-        sub_0000000140288930(pInventory, pItem);
-        sub_00000001400E2B10((Grid_1400E2B10*)pPlayer, sub_0000000140283DD0((Unit*)pPlayer, pItem));
-        sub_0000000140286AB0((Unit*)pPlayer, pInventory, &pItem, nBodyLoc);
+        sub_0000000140241A00(pInventory, pItem);
+        sub_00000001400CB4A0((Grid_1400CB4A0*)pPlayer, sub_000000014023CE30((Unit*)pPlayer, pItem));
+        sub_000000014023FAF0((Unit*)pPlayer, pInventory, &pItem, nBodyLoc);
     }
     Unit_1400C2260* const pUnit = (Unit_1400C2260*)pItem;
     if (pInventory)
@@ -84,16 +84,16 @@ void sub_00000001400C2260(Unit_1400C2260* pPlayer, Unit* pItem)
         ItemNode_1400C2260* pNode;
         if (pData && (pNode = &pData->tNode) != nullptr && pNode->pOwner == pInventory)
         {
-            sub_0000000140284D40((Unit*)pUnit);
+            sub_000000014023DD50((Unit*)pUnit);
             if (pPlayer)
             {
                 if (pPlayer->dwUnitType == 0)
-                    sub_0000000140286B70((Inventory*)sub_000000014027D6D0((Unit_14027D6D0*)pPlayer));
+                    sub_000000014023FBB0((Inventory*)sub_0000000140236970((Unit_140236970*)pPlayer));
                 if (!HasFlag_1400C2260(pUnit, 0x100) && pUnit->stats)
-                    sub_0000000140252850(pUnit->tableIndex, pUnit->stats);
+                    sub_000000014020D2B0(pUnit->tableIndex, pUnit->stats);
             }
         }
     }
     auto t26_25 = pUnit->dwUnitId;
-sub_000000014006EE70(pUnit ? t26_25 : -1, pUnit ? pUnit->dwUnitType : 6);
+sub_0000000140067700(pUnit ? t26_25 : -1, pUnit ? pUnit->dwUnitType : 6);
 }

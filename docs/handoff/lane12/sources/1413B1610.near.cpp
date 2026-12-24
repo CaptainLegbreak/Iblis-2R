@@ -1,7 +1,7 @@
 // From mDNSResponder's client library (dnssd_clientstub.c, Copyright Apple Inc., Three-Clause BSD License):
 // sends a request to the daemon and waits for its error code.
-void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
-#define syslog(priority, ...) sub_00000001413B0D60((void*)(priority), __VA_ARGS__)
+void sub_00000001413229F0(void* pUnused, const char* pFormat, ...);   // 0x00000001413229F0
+#define syslog(priority, ...) sub_00000001413229F0((void*)(priority), __VA_ARGS__)
 #define LOG_WARNING 0x1388
 typedef unsigned long long dnssd_sock_t;
 #define dnssd_InvalidSocket ((dnssd_sock_t)-1)
@@ -53,16 +53,16 @@ static __forceinline void ConvertHeaderBytes(ipc_msg_hdr* hdr)
     hdr->op        = htonl(hdr->op);
     hdr->reg_index = htonl(hdr->reg_index);
 }
-extern "C" void __cdecl free(void* pMemory);   // 0x000000014157AA04
+extern "C" void __cdecl free(void* pMemory);   // 0x00000001414E8158
 // iblis: differs the runtime's free, declared as its header does
-int sub_00000001413B0E20(dnssd_sock_t sd, char* buf, size_t len);   // 0x00000001413B0E20
-#define write_all sub_00000001413B0E20
-int sub_00000001413B0ED0(dnssd_sock_t sd, char* buf, int len);   // 0x00000001413B0ED0
-#define read_all sub_00000001413B0ED0
+int sub_0000000141322AB0(dnssd_sock_t sd, char* buf, size_t len);   // 0x0000000141322AB0
+#define write_all sub_0000000141322AB0
+int sub_0000000141322B60(dnssd_sock_t sd, char* buf, int len);   // 0x0000000141322B60
+#define read_all sub_0000000141322B60
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError(void);
-char* sub_00000001413B30B0(unsigned int nError);   // 0x00000001413B30B0
+char* sub_0000000141324D40(unsigned int nError);   // 0x0000000141324D40
 #define dnssd_errno WSAGetLastError()
-#define dnssd_strerror(X) sub_00000001413B30B0(X)
+#define dnssd_strerror(X) sub_0000000141324D40(X)
 extern "C" __declspec(dllimport) int __stdcall closesocket(dnssd_sock_t s);
 struct sockaddr_in
 {
@@ -79,13 +79,13 @@ extern "C" __declspec(dllimport) int __stdcall getsockname(dnssd_sock_t s, socka
 extern "C" __declspec(dllimport) int __stdcall listen(dnssd_sock_t s, int backlog);
 extern "C" __declspec(dllimport) dnssd_sock_t __stdcall accept(dnssd_sock_t s, sockaddr* addr, int* addrlen);
 extern "C" __declspec(dllimport) unsigned long __stdcall ntohl(unsigned long netlong);
-int sub_00000001413B0FD0(dnssd_sock_t sock);   // 0x00000001413B0FD0
-#define set_waitlimit sub_00000001413B0FD0
+int sub_0000000141322C60(dnssd_sock_t sock);   // 0x0000000141322C60
+#define set_waitlimit sub_0000000141322C60
 
 #define deliver_request_bailout(MSG) \
     do { syslog(LOG_WARNING, "dnssd_clientstub deliver_request: %s failed %d (%s)", (MSG), dnssd_errno, dnssd_strerror(dnssd_errno)); goto cleanup; } while(0)
 
-// 0x00000001413B1610
+// 0x00000001413232A0
 int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr)
 {
     unsigned int datalen = hdr->datalen;    // We take a copy here because we're going to convert hdr->datalen to network byte order

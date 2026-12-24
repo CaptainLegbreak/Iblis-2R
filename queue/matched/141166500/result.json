@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141166500",
+ "target": "Message_141166500::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, Message_141166500::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141166500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d3615f3c12f5bf899d89a705ebdb28c32ee3ac1153291fde86d89f0df383d45c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:48:56",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c22q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:53:47",
+   "released": "2026-12-19 03:54:01",
+   "reason": "clone_port from twin 0x00000001406D3100: DIFF:   Message_1406D3100::sub_0000000141166500+0x20: Clear is marked 0x1411186d0 but the original uses 0x1406E2710   bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Message_1406D3100::sub_0000000141166500+0x20: Clear is marked 0x1411186d0 but the original uses 0x1406E2710",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:53:06"
+}

@@ -3,7 +3,7 @@
  "va": "0x0000000140565340",
  "target": "sub_0000000140565340",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Pool_140565340::Contains, Pool_140565340::Index, Pool_140565340::TryGet, SetScale_140565340"
+  "bodies not compared (no marker and not used by the target): Name_140565340::Name_140565340, Info_140565340::Info_140565340"
  ],
  "functions_verified": [
   "0x0000000140565340"
@@ -11,17 +11,27 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "d10914a1ef3d08c0d0dcc9bbf3d112c992e146136b40ca89dabc15114709c879",
+ "source_sha256": "28baefc9dbc943244c044723c3f368e279258e52df443bff58efbe675a11facf",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 00:28:55",
- "contributor": "claude-cloud-l2",
- "chat": "2r-s48u",
- "attempts": 2,
+ "time": "2026-12-19 07:26:54",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb57",
+ "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 00:42:12"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:13:29Z",
+   "verifier": "claude",
+   "what": [
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

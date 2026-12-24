@@ -1,0 +1,1 @@
+Twin copy-assign of a different record layout: calls 14007A040 on +0x08 and 140B9D1B0 on +0x30 (optional<u64> at +0x60); sibling 140B8AB40 assigns string via 1400648B0 and optional name via 140B8AC80; same optional-assign folding blocker.

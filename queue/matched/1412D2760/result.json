@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D2760",
+ "target": "Service_1412D2760::SendEmpty",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Object_141337890::Object_141337890"
+ ],
+ "functions_verified": [
+  "0x00000001412D2760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "261bf4b46d883a087a3b7d8d61442c7389e0dd6b76c341b7cea04937e391eddc",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 22:48:25",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

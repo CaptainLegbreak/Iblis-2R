@@ -1,10 +1,10 @@
 from grid import *
-call='pSink->Add(pSink->pSource->GetStream<Vector4_1410318D0>(nStorage, pSink->tStream)[nElement], vDistance, nPending);'
-OB={'1410310C0':('Object_1410322D0','141032F50','1410322D0'),'141030010':('Object_141032520','1410335F0','141032520')}
-MASK=('_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_14102AF00())','_mm_and_ps(Mask3_14102AF00(), *pPoint)')
+call='pSink->Add(pSink->pSource->GetStream<Vector4_140FAD600>(nStorage, pSink->tStream)[nElement], vDistance, nPending);'
+OB={'140FACDF0':('Object_140FAE000','140FAEC80','140FAE000'),'140FABD40':('Object_140FAE250','140FAF320','140FAE250')}
+MASK=('_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_140FA6C30())','_mm_and_ps(Mask3_140FA6C30(), *pPoint)')
 def mk(v,vec,add,edit=None):
     o,f,d=OB[v]; s=base(v,o,vec,add.replace('VEC','Vec_'+v),f,d)
-    if v=='141030010': s=rep(s,*MASK)
+    if v=='140FABD40': s=rep(s,*MASK)
     return s
 if __name__=='__main__':
   for v in OB:

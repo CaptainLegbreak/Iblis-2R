@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:16:31",
+  "released": "2026-12-16 21:20:29",
+  "reason": "178raw171normalized vs182; compiler merges2 identical cleanupcall sites, retail retains2. Canonical39E300 unusedfirstformal nullptr also emitsXORECX droppedbyLTCG. Earlycontinue/scopedprevious/reversedheadbranches inert. No falseABI omission. NOTES.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014034D920: ours is 178 bytes, the original is 182",
+  "best": true
+ }
+]

@@ -1,7 +1,7 @@
-__declspec(noalias) void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x000000014010F530
-__declspec(noalias) bool sub_000000014015A520(int nId, bool bFlag, unsigned short nKey, void** ppResult);   // 0x000000014015A520
+__declspec(noalias) void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+__declspec(noalias) bool sub_000000014012F500(int nId, bool bFlag, unsigned short nKey, void** ppResult);   // 0x000000014012F500
 
-struct Panel_140D088D0
+struct Panel_140C86440
 {
     char aUnk000[0x170];
     int nSoundId;                    // 0x170
@@ -13,21 +13,21 @@ struct Panel_140D088D0
     bool bEmpty;                     // 0x1AA
 };
 
-__declspec(noalias) void sub_0000000140D08950(Panel_140D088D0* pThis, void* pResult);   // 0x0000000140D08950
+__declspec(noalias) void sub_0000000140C864C0(Panel_140C86440* pThis, void* pResult);   // 0x0000000140C864C0
 
 // Looks the key up; on success switches the panel to id 0x45, plays its sound and marks it empty when nothing came
 // back, then hands the result on.
-// 0x0000000140D088D0
-void sub_0000000140D088D0(Panel_140D088D0* pThis, unsigned short nKey)
+// 0x0000000140C86440
+void sub_0000000140C86440(Panel_140C86440* pThis, unsigned short nKey)
 {
     void* pResult;
-if (sub_000000014015A520(pThis->nId, pThis->bFlag, nKey, &pResult))
+if (sub_000000014012F500(pThis->nId, pThis->bFlag, nKey, &pResult))
     {
         pThis->nId = 0x45;
-        sub_000000014010F530(pThis->nSoundId, nullptr, nullptr, nullptr, false);
+        sub_00000001400F0180(pThis->nSoundId, nullptr, nullptr, nullptr, false);
         if (!pResult)
             pThis->bEmpty = true;
     }
-    sub_0000000140D08950(pThis, pResult);
+    sub_0000000140C864C0(pThis, pResult);
     pResult = 0;
 }

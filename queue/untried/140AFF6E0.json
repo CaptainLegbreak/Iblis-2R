@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:29:05Z",
+  "reason": "mostly calls into library code (0x140B15D60, 0x140B19E60, 0x140B1D770) and the open 0x140AFCD40; not attempted in this batch."
+ }
+]

@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E73110",
+ "target": "sub_000000014140EF7440",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E73110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98811cb4a9f67ed6af1a87ec2f15126c52ae361e786e38bb99015f667ee6129b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:49:59",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:03:38",
+   "released": "2026-12-14 13:10:07",
+   "reason": "folded vtable alias 0x1416C0F58 loaded twice in the original; one symbol is CSE'd (same as 140E61FD0)",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000140E73110+0x6: g_000000014162FB10 is marked 0x14162fb10 but the original uses 0xc9eff689"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 16:53:31",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:41:46Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

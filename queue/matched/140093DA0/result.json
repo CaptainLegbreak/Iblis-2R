@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140093DA0",
+ "target": "sub_0000000140093DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, Function_A46A0::Function_A46A0, Function_A46A0::InitEmpty, Function_A46A0::Init, Function_A46A0::Init, Function_A46A0::Function_A46A0, Function_A46A0::~Function_A46A0, Function_A46A0::Reset, Optional_A46A0::Optional_A46A0, ZeroGroup_A46A0::ZeroGroup_A46A0, ZeroGroup_A46A0::Clear, Setting_0000000140093760::Setting_0000000140093760"
+ ],
+ "functions_verified": [
+  "0x0000000140093DA0",
+  "0x000000014151FBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (259 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "7aea9690239e9817a3ced419b076dd4c7b772f66dad5c110f5dc760101aee8de",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 10:07:55",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\140093DA0\\candidate.cpp(2): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

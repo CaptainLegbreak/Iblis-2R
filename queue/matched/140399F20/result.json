@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140399F20",
+ "target": "MISSMODE_SrvDo07_GuidedArrow_BoneSpirit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetTargetXPointer, MISSILE_GetTargetX, MISSILE_GetCurrentFrame, SUNIT_GetOwner, UNITS_GetDynamicPath, UNITS_GetUnitType, SUNIT_IsDead, DUNGEON_IsRoomInTown, PATH_GetTargetUnit, SUNIT_GetTargetUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140399F20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x285",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "927a75aa66b10a7b8736957debd43532d54db03679f93ed5a2d1784e2b0a5513",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:42:56",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:23:44",
+   "released": "2026-12-18 18:32:27",
+   "reason": "Actualfullsource7; best665raw651norm/native661 after2assertdrops, NOT4operandbytes. FullnestedStep andactualTargetpositiveguard improve2rawB; nativeownerRAX/typeEDX/targetR8 vsoursownerR14/typeEAX/targetRDI. Full4formalhostility/pathcompute0,1; opaqueknownmath, no inventedclobbers. Boundedsourcephaseprobesinnotes.",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "MISSMODE_SrvDo07_GuidedArrow_BoneSpirit: ours is 665 bytes, the original is 661",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

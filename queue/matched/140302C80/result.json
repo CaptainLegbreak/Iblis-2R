@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140302C80",
+ "target": "sub_0000000140302C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LevelId, Town, X, Y"
+ ],
+ "functions_verified": [
+  "0x0000000140302C80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x174",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "410ca3946125e2d7babbc96cc3ead22e76e75b9c8a04a1f005e17f48a63ab39a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:37:53",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

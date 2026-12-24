@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:51:41Z",
+  "released": "2026-12-22 01:00:03Z",
+  "reason": "small array (3 in place) assigned from a span with memcpy; same family as 0x1410494B0. candidate.cpp is 174 B; only rdi's save differs: the original saves it before the first compare, ours after the null checks (shrink-wrapped). Tried nested ifs, combined checks, reading the count or Data() first",
+  "compiles": 10,
+  "distance": 18,
+  "last_problem": "Array_000000014077EE20::sub_000000014077EE20: 18 byte(s) differ, first at +0x2b: ours 39 02 74 74 44 89 01 48 / original 89 7c 24 30 48 39 02 74",
+  "best": true
+ }
+]

@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D52B0",
+ "target": "sub_00000001405D52B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LowerBound_1405D52B0"
+ ],
+ "functions_verified": [
+  "0x00000001405D52B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "97c37036d00bcd375f605ced148473d31b0678c75dc3fe54cf8b1f35d7d2bb47",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 18:10:49",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:16:42",
+   "released": "2026-12-13 08:19:18",
+   "reason": "lower_bound find over 64-byte entries: equal up to the end, but the original re-reads *key after the loop (keeps rdx in r11) where ours reuses the loaded key; tried plain loop, inline helper, template with comparator. See NOTES.md",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_00000001405D52B0: ours ends after 93 bytes, but the original continues (next byte 8b)"
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:46:40Z",
+   "released": "2026-12-21 03:50:27Z",
+   "reason": "looked at only; earlier NOTES stand",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001405D52B0: ours ends after 3 bytes, but the original continues (next byte 4c)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16"
+}

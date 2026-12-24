@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:20:47Z",
+  "released": "2026-12-22 10:30:55Z",
+  "reason": "4 bytes short: defender level kept in edx, not copied to r8d at the start",
+  "compiles": 20,
+  "distance": 1001,
+  "last_problem": "sub_0000000140351640: ours is 372 bytes, the original is 376",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:22:16Z",
+  "released": "2026-12-24 04:24:30Z",
+  "reason": "One fresh complete primary/modernunsignedRatio/two11array source probe293/native376; hypothesis negative, prior20handshapedprobes not replayed. No private parity/IPRA claim or further variants.",
+  "compiles": 1,
+  "distance": 1083,
+  "last_problem": "SUNITDMG_ApplyLevelDifferenceFactor: ours is 293 bytes, the original is 376"
+ }
+]

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ACB520",
+ "target": "sub_0000000140ACB520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedLockGuard_140ACB520::SharedLockGuard_140ACB520, SharedLockGuard_140ACB520::~SharedLockGuard_140ACB520"
+ ],
+ "functions_verified": [
+  "0x0000000140ACB520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "AcquireSRWLockShared": "0x000000014154E9E8",
+  "ReleaseSRWLockShared": "0x000000014154E9F0"
+ },
+ "source_sha256": "2660ba816ec125994ebd12897463c87b551ee5aed0a33e73c5b2db960dfd43b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 00:18:13",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
+}

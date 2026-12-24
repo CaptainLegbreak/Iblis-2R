@@ -1,0 +1,71 @@
+#include <new>
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned int nAlignment);
+};
+
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+extern const char g_00000001416A90E8[];         // 0x00000001416A90E8
+
+void* sub_00000001405F75A0(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001405F75A0
+// iblis: differs the caller passes the constructor its two arguments, which its body may never read
+void sub_00000001405F42B0(void* pBuffer, void* pSource, void* pExtra); // 0x00000001405F42B0
+
+struct Style_140C49FE0
+{
+    void* pFirst;
+    void* pSecond;
+
+    Style_140C49FE0(const char* szName) : pFirst(nullptr), pSecond(nullptr) { sub_00000001405F42B0(this, (void*)szName, nullptr); }
+};
+
+struct Base_140C49FE0
+{
+    const void* pVtbl;                          // 0x00
+    char aBase[0x88 - 0x08];                    // 0x08
+
+    Base_140C49FE0(void* pArg1, void* pArg2) { sub_00000001405F75A0(this, pArg1, pArg2); }
+};
+
+// The panel's vtable goes in before its members are set.
+struct Panel_140C49FE0 : Base_140C49FE0
+{
+    Panel_140C49FE0(void* pArg1, void* pArg2) : Base_140C49FE0(pArg1, pArg2) { pVtbl = g_00000001416A90E8; }
+};
+
+struct Object_140C49FE0 : Panel_140C49FE0
+{
+    int n88 = 5;                                // 0x88
+    int n8C = 50;                               // 0x8C
+    int n90 = 25;                               // 0x90
+    int n94 = 10;                               // 0x94
+    int n98 = 15;                               // 0x98
+    int n9C = 10;                               // 0x9C
+    int nA0 = 5;                                // 0xA0
+    int nA4 = 5;                                // 0xA4
+    int nA8 = 4;                                // 0xA8
+    int nAC = 2;                                // 0xAC
+    int nB0 = 15;                               // 0xB0
+    int nB4 = 10;                               // 0xB4
+    int nB8 = 5;                                // 0xB8
+    int nBC = 5;                                // 0xBC
+    int nC0 = 4;                                // 0xC0
+    int nC4 = 2;                                // 0xC4
+    Style_140C49FE0 tStyle = "PANEL/invwarn";   // 0xC8
+    void* pD8 = nullptr;                        // 0xD8
+    void* pE0 = nullptr;                        // 0xE0
+    void* pE8 = nullptr;                        // 0xE8
+
+    Object_140C49FE0(void* pArg1, void* pArg2) : Panel_140C49FE0(pArg1, pArg2) {}
+};
+
+// Allocates and constructs the 0xF0-byte warning panel from the shared allocator. Returns null on failure.
+// 0x0000000140C49FE0
+Object_140C49FE0* sub_0000000140C49FE0(void* pUnused, void* pArg1, void* pArg2)
+{
+    void* pMemory = reinterpret_cast<IAllocator*>((char*)&g_0000000141998D18)->Alloc(0xF0, 4);
+    return pMemory ? new (pMemory) Object_140C49FE0(pArg1, pArg2) : nullptr;
+}

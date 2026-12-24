@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406E6640",
+ "target": "sub_00000001406E6640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1406E6640, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_1406E6640::~Base_1406E6640, Message_1406E6640::~Message_1406E6640, ??_GMessage_1406E6640@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001406E6640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fc309e8f976f092bd7a994c7b8c95562702eaba816ee4187fb8cd76cb36f8ee1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:03:05",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:24:01Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T12:59:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

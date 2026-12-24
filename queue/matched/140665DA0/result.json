@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140665DA0",
+ "target": "sub_0000000140665DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_140665DA0::MoveIterator_140665DA0, MoveIterator_140665DA0::operator*, MoveIterator_140665DA0::operator++, MoveIterator_140665DA0::operator!=, MoveIterator_140665DA0::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140665DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0fd3a478266a0bd7ab7dee717527e327fe4f78455f92d63481510b228770552b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:38:46",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:04:54",
+   "released": "2026-12-20 02:11:47",
+   "reason": "family of 0x14007BC20/0x1413ACC80; inline Assign(this, first, last) fixes the mask register, cast the allocator global to avoid devirtualisation. Left: this/end in rdi/rsi swapped, take-over branch load order. See NOTES.",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_0000000140665DA0+0x9e: g_0000000141998D18 has no address marker; the original uses 0x141998d18. Declare it with a trailing \"// 0x0000000141998d18\"",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

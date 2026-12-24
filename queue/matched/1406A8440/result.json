@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A8440",
+ "target": "WireFormatLite::WriteMessageNoVirtualToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0x53823abf::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteBoolToArray, google::protobuf::internal::?A0x53823abf::Inline_WriteStringToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x53823abf::WireFormatLite_WriteDoubleToArray, Message_14120E9E0::GetCachedSize"
+ ],
+ "functions_verified": [
+  "0x00000001406A8440",
+  "0x00000001409F1CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3effdd26f431f4e84a9bfcd21cbb1dca588e5527b3939665aa88da2856792b3b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:58:13",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:06:55",
+   "released": "2026-12-14 05:10:12",
+   "reason": "LTCG keeps msg in volatile r9 across the varint helper call",
+   "compiles": 3,
+   "distance": 1011,
+   "last_problem": "sub_00000001406A8440: ours is 135 bytes, the original is 124",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:02:22",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

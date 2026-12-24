@@ -1,14 +1,12 @@
-// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
-// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
+struct Pool_140537A00 { char pad[0x50]; char aData[1]; };
+struct Range_1407FECC0 { void* pFirst; char* pSecond; Range_1407FECC0(void* a, char* b) : pFirst(a), pSecond(b) {} };
+struct Registry_140537A00 { 
+    Pool_140537A00& Assure();   // 0x0000000140537A00
+Range_1407FECC0 GetRange(); };
 
-struct Object_1407FECC0
+// 0x00000001407FECC0
+Range_1407FECC0 Registry_140537A00::GetRange()
 {
-    Object_1407FECC0();
-    virtual ~Object_1407FECC0() {}
-};
-
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1407FECC0::Object_1407FECC0() {}
-
-// 0x00000001407FECC0 thunk vdtor:Object_1407FECC0
+    char* pData = (&this->Assure())->aData;
+    return Range_1407FECC0(nullptr, pData);
+}

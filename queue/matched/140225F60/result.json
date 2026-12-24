@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140225F60",
+ "target": "sub_0000000140225F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Straight"
+ ],
+ "functions_verified": [
+  "0x0000000140225F60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b98088a16d26c9bcd4f2d6eb5557cf6b931d9358a46c213fcac6b30bf9e46d3b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 06:15:19",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

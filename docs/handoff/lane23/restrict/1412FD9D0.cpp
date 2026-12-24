@@ -4,9 +4,9 @@
 // Written by Philip Hazel. Copyright (c) 1997-2013 University of Cambridge. All rights reserved.
 // The machine code generator part (this module) was written by Zoltan Herczeg. Copyright (c) 2010-2013.
 // Distributed under the "BSD" licence of PCRE; its conditions and disclaimer are in NOTICE-PCRE.txt.
-// sub_00000001412E9F00 is sljit's emit_op1.
-// sub_00000001412EC4A0 is sljit's emit_jump.
-// sub_00000001412EC9F0 is sljit's emit_cmp.
+// sub_0000000141265420 is sljit's emit_op1.
+// sub_00000001412679C0 is sljit's emit_jump.
+// sub_0000000141268050 is sljit's emit_cmp.
 // iblis: lang:c
 
 #include <stddef.h>
@@ -476,28 +476,28 @@ typedef struct compiler_common {
 #define DEFINE_COMPILER \
   struct sljit_compiler *compiler = common->compiler
 #define OP1(op, dst, dstw, src, srcw) \
-  sub_00000001412E9F00(compiler, (op), (dst), (dstw), (src), (srcw))
+  sub_0000000141265420(compiler, (op), (dst), (dstw), (src), (srcw))
 #define JUMP(type) \
-  sub_00000001412EC4A0(compiler, (type))
+  sub_00000001412679C0(compiler, (type))
 #define JUMPTO(type, label) \
-  sljit_set_label(sub_00000001412EC4A0(compiler, (type)), (label))
+  sljit_set_label(sub_00000001412679C0(compiler, (type)), (label))
 
-#define _pcre_utf8_table4 g_00000001416D4F40
-extern const pcre_uint8 g_00000001416D4F40[64];   // 0x00000001416D4F40
+#define _pcre_utf8_table4 g_00000001415ED470
+extern const pcre_uint8 g_00000001415ED470[64];   // 0x00000001415ED470
 // iblis: differs this is PCRE's own type; the record names it its own way
-#define ensure_abuf sub_00000001412E8100
-void* sub_00000001412E8100(struct sljit_compiler *compiler, sljit_uw size);   // 0x00000001412E8100
+#define ensure_abuf sub_0000000141263620
+void* sub_0000000141263620(struct sljit_compiler *compiler, sljit_uw size);   // 0x0000000141263620
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-sljit_s32 sub_00000001412E9F00(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x00000001412E9F00
+sljit_s32 sub_0000000141265420(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x0000000141265420
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-struct sljit_jump* sub_00000001412EC4A0(struct sljit_compiler *compiler, sljit_s32 type);   // 0x00000001412EC4A0
+struct sljit_jump* sub_00000001412679C0(struct sljit_compiler *compiler, sljit_s32 type);   // 0x00000001412679C0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-struct sljit_jump* sub_00000001412EC9F0(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EC9F0
+struct sljit_jump* sub_0000000141268050(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x0000000141268050
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-#define allocate_stack sub_00000001412EEF90
-void sub_00000001412EEF90(compiler_common *common, int size);   // 0x00000001412EEF90
+#define allocate_stack sub_000000014126A5F0
+void sub_000000014126A5F0(compiler_common *common, int size);   // 0x000000014126A5F0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-void compile_matchingpath(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, backtrack_common *parent);   // 0x0000000141303D90
+void compile_matchingpath(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, backtrack_common *parent);   // 0x000000014127F110
 
 static __forceinline sljit_s32 sljit_get_compiler_error(struct sljit_compiler *compiler)
 { return compiler->error; }
@@ -530,7 +530,7 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 #undef CMP
 
 #define CMP(type, src1, src1w, src2, src2w) \
-  sub_00000001412EC9F0(compiler, (type), (src1), (src1w), (src2), (src2w))
+  sub_0000000141268050(compiler, (type), (src1), (src1w), (src2), (src2w))
 
 static pcre_uchar *bracketend(pcre_uchar *cc)
 {
@@ -541,7 +541,7 @@ cc += 1 + LINK_SIZE;
 return cc;
 }
 
-// 0x00000001412ECB30
+// 0x0000000141268190
 static __declspec(noinline) pcre_uchar *next_opcode(compiler_common *common, pcre_uchar *cc)
 {
 SLJIT_UNUSED_ARG(common);
@@ -736,7 +736,7 @@ switch(*cc)
 // 0x00000001412FFD95 in compile_bracket_matchingpath, 0x00000001413011D0 in compile_bracketpos_matchingpath, 0x0000000141303C28 in
 // compile_then_trap_matchingpath and 0x00000001413080E6 in compile_recurse. Each passes &needs_control_head, its own local BOOL,
 // which it gives to nothing else.
-// 0x00000001412ED9D0
+// 0x0000000141269030
 static __declspec(noinline) int get_framesize(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL * __restrict needs_control_head)
 {
 int length = 0;
@@ -941,7 +941,7 @@ if (list_item)
 
 #define BACKTRACK_AS(type) ((type *)backtrack)
 
-// 0x00000001412FD9D0
+// 0x0000000141278DA0
 pcre_uchar *compile_recurse_matchingpath(compiler_common *common, pcre_uchar *cc, backtrack_common *parent)
 {
 DEFINE_COMPILER;

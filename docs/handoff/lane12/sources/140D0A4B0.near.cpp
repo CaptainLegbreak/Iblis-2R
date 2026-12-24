@@ -16,21 +16,21 @@ struct Widget
     Widget** begin;                         // 0x58
     unsigned long long count;               // 0x60
 };
-Widget* UI_FindDescendantByName(Widget* root, const char* name);   // 0x0000000140667600
-WidgetType* sub_0000000140672D80();   // 0x0000000140672D80
-struct Widget_140CFE2D0;
-Widget_140CFE2D0* sub_0000000140CFE2D0(Widget_140CFE2D0* root);   // 0x0000000140CFE2D0
+Widget* UI_FindDescendantByName(Widget* root, const char* name);   // 0x00000001405F7CC0
+WidgetType* sub_00000001406034D0();   // 0x00000001406034D0
+struct Widget_140C7B4D0;
+Widget_140C7B4D0* sub_0000000140C7B4D0(Widget_140C7B4D0* root);   // 0x0000000140C7B4D0
 
-struct Color_1406D3D60
+struct Color_140664130
 {
     int r, g, b, a;
 };
-struct ColorSet_1406D3D60
+struct ColorSet_140664130
 {
     char pad000[0x188];
-    Color_1406D3D60 aColors[13];            // 0x188
+    Color_140664130 aColors[13];            // 0x188
 };
-struct Focus_140D0A4B0
+struct Focus_140C87FC0
 {
     char unk0x000[0x178];
     Widget* pFocused;                       // 0x178
@@ -40,49 +40,49 @@ struct UI
     char unknown00[0xB8];
     bool pending, bEnabled;                 // 0xB8
     char padBA[0xC8 - 0xBA];
-    ColorSet_1406D3D60* pColors;            // 0xC8
-    Focus_140D0A4B0* pFocus;                // 0xD0
+    ColorSet_140664130* pColors;            // 0xC8
+    Focus_140C87FC0* pFocus;                // 0xD0
 };
-extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-extern float g_0000000141EDE590;   // 0x0000000141EDE590
-struct Rgb_1406D3D60
+extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
+extern float g_0000000141DEF328;   // 0x0000000141DEF328
+struct Rgb_140664130
 {
     unsigned char r, g, b;
 };
-extern const Rgb_1406D3D60 g_0000000141D709D8[13];   // 0x0000000141D709D8
+extern const Rgb_140664130 g_0000000141C817C8[13];   // 0x0000000141C817C8
 
-struct Text_140D0A4B0 : Widget
+struct Text_140C87FC0 : Widget
 {
     char unk0x68[0xBC - 0x68];
-    Color_1406D3D60 tColor;                 // 0xBC
+    Color_140664130 tColor;                 // 0xBC
 };
 
 inline bool IsHd()
 {
-    if (g_0000000141EF6910)
-        return g_0000000141EF6910->bEnabled;
-    return g_0000000141EDE590 > 0.0f;
+    if (g_0000000141E076A8)
+        return g_0000000141E076A8->bEnabled;
+    return g_0000000141DEF328 > 0.0f;
 }
 // The colour of a text colour index below 13, opaque.
-__forceinline Color_1406D3D60 GetColor_140D0A4B0(bool bFocus)
+__forceinline Color_140664130 GetColor_140C87FC0(bool bFocus)
 {
     unsigned char g = 0, r = 0, b = 0;
     const bool bHd = IsHd();
     if (bHd)
     {
-        auto c = g_0000000141EF6910->pColors->aColors[bFocus ? 3 : 0];
+        auto c = g_0000000141E076A8->pColors->aColors[bFocus ? 3 : 0];
         r = (unsigned char)c.r;
         g = (unsigned char)c.g;
         b = (unsigned char)c.b;
     }
     else
     {
-        const Rgb_1406D3D60 c = g_0000000141D709D8[bFocus ? 3 : 0];
+        const Rgb_140664130 c = g_0000000141C817C8[bFocus ? 3 : 0];
         r = c.r;
         g = c.g;
         b = c.b;
     }
-    Color_1406D3D60 tResult;
+    Color_140664130 tResult;
     tResult.r = r;
     tResult.g = g;
     tResult.b = b;
@@ -91,11 +91,11 @@ __forceinline Color_1406D3D60 GetColor_140D0A4B0(bool bFocus)
 }
 
 // Returns the widget only when its type is, or derives from, the wanted one.
-__forceinline Widget* AsButton_140D0A4B0(Widget* pWidget)
+__forceinline Widget* AsButton_140C87FC0(Widget* pWidget)
 {
     if (pWidget)
     {
-        WidgetType* pWanted = sub_0000000140672D80();
+        WidgetType* pWanted = sub_00000001406034D0();
         for (WidgetType* pType = pWidget->GetType(); pType; pType = pType->parent)
         {
             if (pType == pWanted)
@@ -107,15 +107,15 @@ __forceinline Widget* AsButton_140D0A4B0(Widget* pWidget)
 
 // Per-frame update: colours the cancel button's text by whether the button has the focus, then updates the active
 // children.
-// 0x0000000140D0A4B0
-void sub_0000000140D0A4B0(Widget* pPanel)
+// 0x0000000140C87FC0
+void sub_0000000140C87FC0(Widget* pPanel)
 {
-    Widget* pCancel = AsButton_140D0A4B0(UI_FindDescendantByName(pPanel, "CancelButton"));
+    Widget* pCancel = AsButton_140C87FC0(UI_FindDescendantByName(pPanel, "CancelButton"));
     if (pCancel)
     {
-        Text_140D0A4B0* pText = (Text_140D0A4B0*)sub_0000000140CFE2D0((Widget_140CFE2D0*)pCancel);
+        Text_140C87FC0* pText = (Text_140C87FC0*)sub_0000000140C7B4D0((Widget_140C7B4D0*)pCancel);
         if (pText)
-            pText->tColor = GetColor_140D0A4B0(g_0000000141EF6910->pFocus->pFocused == pCancel);
+            pText->tColor = GetColor_140C87FC0(g_0000000141E076A8->pFocus->pFocused == pCancel);
     }
     if (pPanel->active)
     {

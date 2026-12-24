@@ -1,55 +1,46 @@
-struct Storage_00000001408CC2F0;
-struct Storage_1408CC2F0;
-void* sub_00000001408CC2F0(int nOp, Storage_1408CC2F0* pSrc, void* pDst);   // 0x00000001408CC2F0
-
-int sub_00000001408CCAE0();   // 0x00000001408CCAE0
-
-struct Name_1408CA220
+struct Block_1408CA840
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1408CA220() : pData(nullptr), nSize(0) {}
-};
-struct Info_1408CA220
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1408CA220 tName;                          // 0x08
-
-    Info_1408CA220(int nSignature, int nType, Name_1408CA220 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1408CA220
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    char _unk0x00[0x18];
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+typedef __declspec(align(16)) Block_1408CA840 AlignedBlock_1408CA220;
+extern AlignedBlock_1408CA220 g_0000000141EA7150;   // 0x0000000141EA7150
+// iblis: differs the global is 16-byte aligned, so its copy loads with movaps
+
+struct Base_1408CA220
+{
+    void sub_0000000140958F50();   // 0x0000000140958F50
+};
+
+struct Child_1408CA220
+{
+    void Clear();   // 0x00000001408C1E40
+};
+
+struct Object_1408CA220
+{
+    char pad000[0x8];
+    Base_1408CA220 tBase;   // +0x008
+    char pad009[0x26F];
+    int nCount;   // +0x278
+    char pad27C[0x4];
+    Child_1408CA220 tChild;   // +0x280
+    char pad281[0x8B];
+    int nState;   // +0x30C
+    Block_1408CA840 tRange;   // +0x310
+    char pad328[0x4];
+    bool bDirty;   // +0x32C
+
+    void Reset();
+};
+
 // 0x00000001408CA220
-void* sub_00000001408CA220(int nOp, Storage_1408CA220* pSrc, void* pDst)
+void Object_1408CA220::Reset()
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1408CA220*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001408CA220 : (void*)&sub_00000001408CC2F0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1408CA220*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 4:
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1408CA220*>(pDst) = Info_1408CA220(sub_00000001408CCAE0(), sub_00000001408CCAE0(), Name_1408CA220());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    tBase.sub_0000000140958F50();
+    bDirty = true;
+    nState = 0;
+    tRange = g_0000000141EA7150;
+    nCount = 0;
+    tChild.Clear();
 }

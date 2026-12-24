@@ -1,61 +1,123 @@
-// Move constructor of a 0x290-byte record: a leading value, two inline-buffer strings of each kind, a 64-byte block
-// of plain data, two move-only pointer pairs and a trailing byte.
-
-struct String_1402A5050
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store a copy of the value's cast, a string, in the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    char* pData;                                // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
-    char aBuffer[0x9B];                       // 0x18
-
-    String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-// A string with a 64-byte buffer inside it; the capacity's high bit marks the inline buffer.
-struct Inner_14051EDB0
-{
-    char* pData;                        // 0x00
-    unsigned long long nSize;           // 0x08
-    unsigned long long nCapacity : 63;  // 0x10
-    unsigned long long bLocal : 1;
-    char aBuffer[0x40];                 // 0x18
+struct MetaAny_1404D9D30;
 
-    Inner_14051EDB0(Inner_14051EDB0&& tOther);   // 0x000000014051EDB0
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-// Two pointers owned together; moving takes both and clears them in the source.
-struct OwnedPair_14057DBE0
+enum AnyOperation_1404D9D30
 {
-    void* pFirst;                               // 0x00
-    void* pSecond;                              // 0x08
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
 
-    OwnedPair_14057DBE0(OwnedPair_14057DBE0&& tOther) : pFirst(tOther.pFirst), pSecond(tOther.pSecond)
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
     {
-        tOther.pFirst = nullptr;
-        tOther.pSecond = nullptr;
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
     }
 };
 
-struct Block_14057DBE0
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_14057DBE0
 {
-    unsigned long long aValues[8];              // 0x00
+    MetaAny_1404D9D30 tAny;
 };
 
-struct Record_14057DBE0
+struct IAllocator_415AEB00
 {
-    unsigned long long nValue;                  // 0x000
-    String_1402A5050 tName;                     // 0x008
-    Inner_14051EDB0 tFirst;                     // 0x0C0
-    Inner_14051EDB0 tSecond;                    // 0x118
-    Block_14057DBE0 tBlock;                     // 0x170
-    String_1402A5050 tPath;                     // 0x1B0
-    OwnedPair_14057DBE0 tPairA;                 // 0x268
-    OwnedPair_14057DBE0 tPairB;                 // 0x278
-    unsigned char nFlag;                        // 0x288
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-    Record_14057DBE0(Record_14057DBE0&& tOther);
+// Blizzard's string: the capacity's top bit is set while the text is in the buffer.
+struct String_14007A040
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
+};
+struct String_1404DA380;
+struct StringView_1404DA380;
+String_1404DA380* sub_00000001404DA380(String_1404DA380* pString, const StringView_1404DA380* pSource);   // 0x00000001404DA380
+
+struct StringCopy_14057DBE0 : String_14007A040
+{
+    char aBuffer[0x38];             // 0x18
+
+    __forceinline explicit StringCopy_14057DBE0(const void* pSource)
+    {
+        sub_00000001404DA380((String_1404DA380*)this, (const StringView_1404DA380*)pSource);
+    }
+    __forceinline ~StringCopy_14057DBE0()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* pText = pData;
+            sub_0000000140B3AC60()->Free(pText);
+        }
+    }
+};
+
+struct Any_14057EF60;
+const void* sub_000000014057EF60(const Any_14057EF60* pAny);   // 0x000000014057EF60
+struct MetaAny_1404DA010;
+bool sub_00000001404DA010(MetaAny_1404DA010* pAny);   // 0x00000001404DA010
+struct Any_1404DA6E0;
+const void* sub_00000001404DA6E0(const Any_1404DA6E0* pAny);   // 0x00000001404DA6E0
+
+// The class as this setter sees it: the member at 0x0.
+struct Class_14057DBE0
+{
+    String_14007A040 tMember;       // 0x0
 };
 
 // 0x000000014057DBE0
-Record_14057DBE0::Record_14057DBE0(Record_14057DBE0&& tOther) = default;
+bool sub_000000014057DBE0(MetaHandle_14057DBE0 tInstance, MetaAny_1404D9D30 tValue)
+{
+    Class_14057DBE0* pClass = (Class_14057DBE0*)sub_000000014057EF60(reinterpret_cast<const Any_14057EF60*>(&tInstance.tAny));
+    if (pClass && sub_00000001404DA010(reinterpret_cast<MetaAny_1404DA010*>(&tValue)))
+    {
+        StringCopy_14057DBE0 tCopy(sub_00000001404DA6E0(reinterpret_cast<const Any_1404DA6E0*>(&tValue)));
+        pClass->tMember.MoveFrom(tCopy);
+        return true;
+    }
+    return false;
+}

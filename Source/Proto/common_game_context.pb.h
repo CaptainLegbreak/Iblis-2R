@@ -69,27 +69,27 @@ class Level : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Level* New() const;   // 0x000000014073EEA0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014073F360
+  Level* New() const;   // 0x00000001406CF1A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406CF660
   void CopyFrom(const Level& from);
   void MergeFrom(const Level& from);
-  void Clear();   // 0x000000014073EF30
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406CF230
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014073F290
+  int ByteSize() const;   // 0x00000001406CF590
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014073EFD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406CF2D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014073F190
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014073F220
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406CF490
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406CF520
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014073F6A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406CF9A0
 
   // nested types ----------------------------------------------------
 
@@ -132,14 +132,14 @@ class Level : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
 
   void InitAsDefaultInstance();
-  static Level* default_instance_;   // 0x0000000141DDCE10
+  static Level* default_instance_;   // 0x0000000141CEDC00
 };
 // -------------------------------------------------------------------
 
 class GameContext : public ::google::protobuf::Message {
  public:
-  GameContext();   // 0x000000014073F6D0
-  virtual ~GameContext();   // 0x000000014073F790
+  GameContext();   // 0x00000001406CF9D0
+  virtual ~GameContext();   // 0x00000001406CFA90
 
   GameContext(const GameContext& from);
 
@@ -163,27 +163,27 @@ class GameContext : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameContext* New() const;   // 0x000000014073F970
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140740CF0
+  GameContext* New() const;   // 0x00000001406CFC70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D0FF0
   void CopyFrom(const GameContext& from);
   void MergeFrom(const GameContext& from);
-  void Clear();   // 0x000000014073F9D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406CFCD0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407408A0
+  int ByteSize() const;   // 0x00000001406D0BA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014073FB60
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406CFE60
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407403A0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140740650
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D06A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D0950
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407412B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D15B0
 
   // nested types ----------------------------------------------------
 
@@ -265,7 +265,7 @@ class GameContext : public ::google::protobuf::Message {
   inline void clear_current_level();
   static const int kCurrentLevelFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::Level& current_level() const;
-  ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();   // 0x000000014073E4E0
+  ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();   // 0x00000001406CE7E0
   inline ::Blizzard::Telemetry::Fenway::Client::Level* release_current_level();
   inline void set_allocated_current_level(::Blizzard::Telemetry::Fenway::Client::Level* current_level);
 
@@ -363,7 +363,7 @@ class GameContext : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fgame_5fcontext_2eproto();
 
   void InitAsDefaultInstance();
-  static GameContext* default_instance_;   // 0x0000000141DDCE18
+  static GameContext* default_instance_;   // 0x0000000141CEDC08
 };
 // ===================================================================
 
@@ -842,7 +842,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Level& GameContext::current_
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameContext.current_level)
   return current_level_ != NULL ? *current_level_ : *default_instance_->current_level_;
 }
-#ifndef IBLIS_KEPT_GameContext_current_level   // retail also has this accessor at 0x000000014073E4E0
+#ifndef IBLIS_KEPT_GameContext_current_level   // retail also has this accessor at 0x00000001406CE7E0
 inline ::Blizzard::Telemetry::Fenway::Client::Level* GameContext::mutable_current_level() {
   set_has_current_level();
   if (current_level_ == NULL) current_level_ = new ::Blizzard::Telemetry::Fenway::Client::Level;

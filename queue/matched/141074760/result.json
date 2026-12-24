@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141074760",
+ "target": "Root_141074760::~Root_141074760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Base_141074760::~Base_141074760, Unknown_141074760::~Unknown_141074760, Outer_141074760::~Outer_141074760, Nested_141074760::~Nested_141074760, Callback_141074760::~Callback_141074760"
+ ],
+ "functions_verified": [
+  "0x0000000141074760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f9c602c2c5c8d5b869e5108e561a3da4a8eb99bde21d2f94d855dabb49f0bf41",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:13:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

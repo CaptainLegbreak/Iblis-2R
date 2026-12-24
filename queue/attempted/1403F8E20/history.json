@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-lane13",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "SKILLS_SrvDo020_StaticField: ours is 545 bytes, the original is 596 with 3 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo020_StaticField: ours is 524 byte",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: SKILLS_SrvDo020_StaticField: ours is 545 bytes, the original is 596 with 3 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo020_StaticField: ours is 524 byte"
+ }
+]

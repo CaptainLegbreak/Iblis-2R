@@ -6,7 +6,7 @@ _30=open('/home/claude/s/f/f30.py').read()
 def _ex(n):
     i=_30.index(n+"='''")+len(n)+4; return _30[i:_30.index("'''",i)]
 LISTS=_ex('LISTS'); GETU=_ex('GETU').replace('@GU@','__forceinline'); OWN=_ex('OWN')
-SQD=SKR[SKR.index('int sub_0000000140413030'):SKR.index('inline int MONSTERS_GetComponent')]
+SQD=SKR[SKR.index('int sub_00000001403BAC50'):SKR.index('inline int MONSTERS_GetComponent')]
 if W and W[0] in('1404A7A90',):
     Q['game']=Q['game'].replace('    int frame;                              // 0x170\n','    int frame;                              // 0x170\n    char unk0x174[0x2230 - 0x174];\n'+LISTS)
     if 'struct D2UnitStrc;' not in Q['game']: Q['game']='struct D2UnitStrc;\n'+Q['game']
@@ -75,7 +75,7 @@ F('1404A7A90','AITHINK_Fn071_Regurgitator: finds a corpse near by, walks to it, 
     D2AiFindArgsStrc tArgs;
     tArgs.pResult = nullptr;
     tArgs.nDistance = PARAM(5) * PARAM(5);
-    sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404A7920, 1);
+    sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001404A7920, 1);
     pCorpse = tArgs.pResult;
     if (pAiControl->dwAiParam[0] == 1)
     {
@@ -140,8 +140,8 @@ SKA='''struct Record_1401B7560
     char unk0x00[0xA0];
     short nAuraState;                       // 0xA0
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-unsigned int sub_000000014029D380(D2UnitStrc* pUnit, int nState);   // 0x000000014029D380
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+unsigned int sub_0000000140255660(D2UnitStrc* pUnit, int nState);   // 0x0000000140255660
 '''+SKR[SKR.index('inline int MONSTERS_GetComponent'):]
 if W and W[0]=='1404A83D0':
     Q['unit']=Q['unit'].replace('    char unk0x00[0x1A];\n','    char unk0x00[0x12];\n    unsigned char nComponent10;             // 0x12\n    char unk0x13[0x1A - 0x13];\n')
@@ -151,11 +151,11 @@ SKA+='''__forceinline int SEED_RollMasked(D2SeedStrc* pSeed, unsigned int nMax)
 }
 '''
 F('1404A83D0','AITHINK_Fn073_AbyssKnight: armours itself when hurt, strikes in combat, and otherwise casts, waits out its cast and closes in or circles.',['DCTAKMN','DCTAMKN','DCTANMK'],'''
-    const int nLife = sub_0000000140281450(pUnit);
+    const int nLife = sub_000000014023A4B0(pUnit);
     if (pMonStatsTxt->nSkill[1] >= 0)
     {
-        Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, pMonStatsTxt->nSkill[1]);
-        if (pRecord && pRecord->nAuraState >= 0 && !sub_000000014029D380(pUnit, pRecord->nAuraState) && nLife < PARAM(0) && CH(1))
+        Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, pMonStatsTxt->nSkill[1]);
+        if (pRecord && pRecord->nAuraState >= 0 && !sub_0000000140255660(pUnit, pRecord->nAuraState) && nLife < PARAM(0) && CH(1))
         {
             '''+US(0,1,'nullptr',0)+'''
             return;
@@ -193,7 +193,7 @@ F('1404A83D0','AITHINK_Fn073_AbyssKnight: armours itself when hurt, strikes in c
     IDLE(15);
 ''',extra=SKA,axes=dict(WT=['AITACTICS_SetAiParam(pUnit, 2, 0, AI_RollUnitSeed(pUnit) & 1 ? 7 : 6);','AITACTICS_SetAiParam(pUnit, 2, 0, 6 + ((AI_RollUnitSeed(pUnit) & 1) != 0));','AITACTICS_SetAiParam(pUnit, 2, 0, AI_RollUnitSeed(pUnit) % 2 ? 7 : 6);','AITACTICS_SetAiParam(pUnit, 2, 0, (AI_RollUnitSeed(pUnit) & 1) == 0 ? 6 : 7);','AITACTICS_SetAiParam(pUnit, 2, 0, SEED_RollMasked(&pUnit->pSeed, 2) + 6);']),needs='life attack walkf game useskill',limit=800)
 F('1404A5C30','AITHINK_Fn064_SkeletonMage: keeps its distance from a target it can hit and shoots it; otherwise closes in or circles.',['YTANM','YTAMN','YTNAM'],'''
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
     if (pSeen)
     {
         if (nDistance > PARAM(1) && CH(2))

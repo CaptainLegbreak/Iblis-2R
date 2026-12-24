@@ -1,38 +1,38 @@
 #include <atomic>
 
-struct Resource_14090D6F0
+struct Resource_14089C0D0
 {
     char unk0x00[0xC4];
     std::atomic<int> nRefs;                 // 0xC4
 
-    void Release();   // 0x000000014090D6F0
+    void Release();   // 0x000000014089C0D0
 };
-struct ResourceRef_1409540F0
+struct ResourceRef_1408E13E0
 {
-    Resource_14090D6F0* p;
+    Resource_14089C0D0* p;
 
-    ResourceRef_1409540F0(const ResourceRef_1409540F0& tOther) : p(tOther.p)
+    ResourceRef_1408E13E0(const ResourceRef_1408E13E0& tOther) : p(tOther.p)
     {
         if (p)
             p->nRefs.fetch_add(1);
     }
-    ~ResourceRef_1409540F0()
+    ~ResourceRef_1408E13E0()
     {
         if (p)
             p->Release();
     }
 };
 
-struct Owner_1409540F0
+struct Owner_1408E13E0
 {
     char unk0x00[0xC4];
     std::atomic<int> nRefs;                 // 0xC4
     std::atomic<unsigned char> nState;      // 0xC8
 };
-void sub_000000014091B800(Owner_1409540F0* pOwner, ResourceRef_1409540F0 tResource, long long nArg2, long long nArg3);   // 0x000000014091B800
+void sub_00000001408AA1F0(Owner_1408E13E0* pOwner, ResourceRef_1408E13E0 tResource, long long nArg2, long long nArg3);   // 0x00000001408AA1F0
 // iblis: differs both numbers are loaded here as 64-bit values
 
-struct RefCount_140954810
+struct RefCount_1408E1B00
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -53,7 +53,7 @@ struct RefCount_140954810
     }
 };
 
-struct Data_140954A80
+struct Data_1408E1D70
 {
     char pad00[8];
     long long nFirst;                       // 0x08
@@ -61,78 +61,78 @@ struct Data_140954A80
 };
 
 // A shared reference.
-struct Shared_140954A80
+struct Shared_1408E1D70
 {
-    Data_140954A80* p;                      // 0x00
-    RefCount_140954810* pRep;               // 0x08
+    Data_1408E1D70* p;                      // 0x00
+    RefCount_1408E1B00* pRep;               // 0x08
 
-    __forceinline Shared_140954A80(const Shared_140954A80& t) : p(t.p), pRep(t.pRep)
+    __forceinline Shared_1408E1D70(const Shared_1408E1D70& t) : p(t.p), pRep(t.pRep)
     {
         if (pRep && !pRep->AddUse())
             p = nullptr;
     }
 };
 
-struct OwnerRef_140954A80
+struct OwnerRef_1408E1D70
 {
-    Owner_1409540F0* p;
+    Owner_1408E13E0* p;
 
-    __forceinline OwnerRef_140954A80(const OwnerRef_140954A80& tOther) : p(tOther.p)
+    __forceinline OwnerRef_1408E1D70(const OwnerRef_1408E1D70& tOther) : p(tOther.p)
     {
         if (p)
             p->nRefs.fetch_add(1);
     }
 };
 
-struct ResourcePointer_140954A80
+struct ResourcePointer_1408E1D70
 {
-    Resource_14090D6F0* p;
+    Resource_14089C0D0* p;
 
-    __forceinline ResourcePointer_140954A80(const ResourcePointer_140954A80& tOther) : p(tOther.p)
+    __forceinline ResourcePointer_1408E1D70(const ResourcePointer_1408E1D70& tOther) : p(tOther.p)
     {
         if (p)
             p->nRefs.fetch_add(1);
     }
 };
 
-void sub_0000000140954780(void* pMember);   // 0x0000000140954780
+void sub_00000001408E1A70(void* pMember);   // 0x00000001408E1A70
 
-inline void Load_140954A80(const OwnerRef_140954A80& tOwner, ResourceRef_1409540F0 tResource, long long nFirst, long long nSecond)
+inline void Load_1408E1D70(const OwnerRef_1408E1D70& tOwner, ResourceRef_1408E13E0 tResource, long long nFirst, long long nSecond)
 {
     unsigned char nExpected = 2;
     if (tOwner.p->nState.compare_exchange_strong(nExpected, 3))
-        sub_000000014091B800(tOwner.p, tResource, nFirst, nSecond);
+        sub_00000001408AA1F0(tOwner.p, tResource, nFirst, nSecond);
 }
 
-struct Lambda_140954A80
+struct Lambda_1408E1D70
 {
-    OwnerRef_140954A80 tOwner;              // 0x00
-    Shared_140954A80 tData;                 // 0x08
-    ResourcePointer_140954A80 tResource;    // 0x18
+    OwnerRef_1408E1D70 tOwner;              // 0x00
+    Shared_1408E1D70 tData;                 // 0x08
+    ResourcePointer_1408E1D70 tResource;    // 0x18
 
-    __forceinline Lambda_140954A80(const Lambda_140954A80& t) : tOwner(t.tOwner), tData(t.tData), tResource(t.tResource) {}
-    __forceinline ~Lambda_140954A80() { sub_0000000140954780(this); }
+    __forceinline Lambda_1408E1D70(const Lambda_1408E1D70& t) : tOwner(t.tOwner), tData(t.tData), tResource(t.tResource) {}
+    __forceinline ~Lambda_1408E1D70() { sub_00000001408E1A70(this); }
 };
 
-struct Argument_140954A80
+struct Argument_1408E1D70
 {
     void* p;
 };
 
-struct Holder_140954A80
+struct Holder_1408E1D70
 {
     const void* pVtbl;                      // 0x00
-    Lambda_140954A80 tLambda;               // 0x08
+    Lambda_1408E1D70 tLambda;               // 0x08
 
-    bool Run(Argument_140954A80 tArgument);
+    bool Run(Argument_1408E1D70 tArgument);
 };
 
 // Runs the queued job on a copy of what it holds: the owner loads from the resource unless another thread took it on.
-// 0x0000000140954A80
-bool Holder_140954A80::Run(Argument_140954A80 tArgument)
+// 0x00000001408E1D70
+bool Holder_1408E1D70::Run(Argument_1408E1D70 tArgument)
 {
-    Lambda_140954A80 tCopy(tLambda);
-    Load_140954A80(tCopy.tOwner, (const ResourceRef_1409540F0&)tCopy.tResource, tCopy.tData.p->nFirst, tCopy.tData.p->nSecond);
-    Argument_140954A80 tKeep(tArgument);
+    Lambda_1408E1D70 tCopy(tLambda);
+    Load_1408E1D70(tCopy.tOwner, (const ResourceRef_1408E13E0&)tCopy.tResource, tCopy.tData.p->nFirst, tCopy.tData.p->nSecond);
+    Argument_1408E1D70 tKeep(tArgument);
     return true;
 }

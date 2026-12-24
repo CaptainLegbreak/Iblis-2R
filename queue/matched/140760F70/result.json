@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140760F70",
+ "target": "sub_0000000140760F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140760F70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8f29e2d7ee6004e6b831504417e95be839071ffb135a91279ab58529332ea960",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:26:10",
+ "contributor": "claude-cloud-c7",
+ "chat": "2r-c7q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:26:15Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

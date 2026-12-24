@@ -26,12 +26,12 @@ struct D2UnitStrc
     char p18[0x140];
     D2UnitStrc* pListNext;                  // 0x158
 };
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -52,7 +52,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -75,8 +75,8 @@ inline unsigned int CheckItemFlag(D2UnitStrc* pItem, unsigned int nFlag)
 | pItem->dwUnitType != 4) return 0; D2ItemDataStrc* pData = pItem->pItemData; if (pData) return pData->dwItemFlags & nFlag; return 0;
 }
 
-// 0x000000014031E6F0
-int sub_000000014031E6F0(D2GameStrc* pGame, unsigned int nItemId)
+// 0x00000001402D4C00
+int sub_00000001402D4C00(D2GameStrc* pGame, unsigned int nItemId)
 {
     D2UnitStrc* pItem = FindUnit(pGame, 4, nItemId);
     if (!pItem |\

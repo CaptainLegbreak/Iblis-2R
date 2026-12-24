@@ -1,34 +1,30 @@
 {
  "status": "MATCHED",
  "va": "0x00000001406808C0",
- "target": "sub_00000001406808C0",
- "problems": [],
+ "target": "entt::internal::getter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::D::DU?$char_traits::?$basic_string_view::?$basic_string_view, entt::type_info::type_info, entt::type_info::type_info, entt::type_info::operator==, entt::any::any, entt::any::~any, entt::any::type, entt::any::data, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::~meta_handle, entt::meta_handle::operator->, entt::internal::Umeta_base_node::?$meta_range::?$meta_range, entt::internal::Umeta_base_node::?$meta_range::begin, entt::internal::Umeta_base_node::?$meta_range::end, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator++, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator==, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator!=, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator->, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator*, vtable_of, move, move, move, try_cast, invoke, ?RAEBW4Value_1406808C0, forward, ?0AEBW4Value_1406808C0, any_cast, <lambda_f4b62308f4b9b347d61e542848d00427>::<lambda_f4b62308f4b9b347d61e542848d00427>, ?0W4Value_1406808C0, type_id, ?RUmeta_base_node, ?0W4Value_1406808C0, UType_1406808C0::?$type_hash::value, UType_1406808C0::?$type_name::value, vtable_of, type_name"
+ ],
  "functions_verified": [
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x00000001404DA400",
   "0x00000001406808C0"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "7115bf9145e4d390d8e2097169a81d24ea9de01251d694752ece7c85759a05a0",
+ "source_sha256": "248b4b3b1c363e992f50b36af5f81b8b718cc97dd5ec3d20e5c36b510ec24a83",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-12 07:21:34",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:54:17",
  "contributor": "claude",
- "chat": "2r-c9q2",
+ "chat": "2r-9zy1",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:25:57",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:15:45Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 01:57:09"
 }

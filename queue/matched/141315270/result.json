@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141315270",
+ "target": "Server_141315270::OnVerificationFailed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, std::E$00::?$_Atomic_storage::load, Sink_141315270::IsOverride, LogMessage_141315270::LogMessage_141315270, LogMessage_141315270::Stream, MinLevel_141315270, IsLogged_141315270, operator<<, ?6$0BK, ?6$0BN, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141315270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "485af8d7a6902d7695ef75ebdbae9a441221b18d8ff75b88eca86c09343043f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:21:42",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,29 +1,37 @@
-// bgs::protocol::channel::v2::membership::UnsubscribeRequest::GetMetadata, as protoc wrote it in channel_membership_service.pb.cc
+// bgs::protocol::session::v2::client::SessionState::~SessionState, as protoc wrote it in session_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace channel {
+namespace session {
 namespace v2 {
-namespace membership {
-extern const ::google::protobuf::Descriptor* UnsubscribeRequest_descriptor_;   // 0x0000000141F66E20
-extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;   // 0x0000000141F66E68
-void protobuf_AssignDescriptorsOnce();   // 0x00000001411F94C0
-}  // namespace membership
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SessionState* SessionState_default_instance_;   // 0x0000000141D21108
+}  // namespace client
 }  // namespace v2
-}  // namespace channel
+}  // namespace session
 }  // namespace protocol
 }  // namespace bgs
 
-// 0x00000001411FB100
-::google::protobuf::Metadata bgs::protocol::channel::v2::membership::UnsubscribeRequest::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = UnsubscribeRequest_descriptor_;
-  metadata.reflection = UnsubscribeRequest_reflection_;
-  return metadata;
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::SessionState::SharedDtor() {
+  if (this != SessionState_default_instance_) {
+    delete session_id_;
+    delete billing_;
+    delete constraint_;
+  }
 }
+
+IBLIS_DTOR bgs::protocol::session::v2::client::SessionState::~SessionState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.SessionState)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::session::v2::client::SessionState::SessionState() {}
+
+// 0x00000001411FB100 thunk vdtor:bgs::protocol::session::v2::client::SessionState

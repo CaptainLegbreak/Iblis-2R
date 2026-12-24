@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404AD380",
+ "target": "Owner_1404AD380::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Copy, Text_1404AD380::Text_1404AD380, Text_1404AD380::~Text_1404AD380, Vector_1404AD380::begin, Vector_1404AD380::end, Vector_1404AD380::Allocate, Vector_1404AD380::MoveRange, Vector_1404AD380::Reserve, Vector_1404AD380::Add, GetFirst, GetSecond"
+ ],
+ "functions_verified": [
+  "0x00000001404AD380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aec419298a43f5d210ae94d646b9e6921f6130cc1c440f8e024ca827f9c36e30",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:21:11",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F6C90",
+ "target": "sub_00000001406F6C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetBox_1406F6C90"
+ ],
+ "functions_verified": [
+  "0x00000001406F6C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "08ec129289143f089994acbcff561f35b4c8a3952829a0294dd5dd4205f17661",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:02:23",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:02:52"
+}

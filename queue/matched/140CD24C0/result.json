@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD24C0",
+ "target": "Box_140CD24C0::Transformed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX_140CD24C0, GetY_140CD24C0, GetZ_140CD24C0, SetX_140CD24C0, SetY_140CD24C0, SetZ_140CD24C0, Transform_140CD24C0, Box_140CD24C0::Box_140CD24C0, Box_140CD24C0::Box_140CD24C0, Box_140CD24C0::Merge"
+ ],
+ "functions_verified": [
+  "0x0000000140CD24C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6ff3f88475dddef5f7120953ea056c0639361f80a8961f7104c864354ef47bc4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 07:28:21",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:12:33"
+}

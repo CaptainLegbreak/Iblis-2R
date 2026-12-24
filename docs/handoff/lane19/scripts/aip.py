@@ -52,23 +52,23 @@ Q['mode']=P['mode'][:P['mode'].index('// The monster attacks')]
 Q['attack']='''__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
 {
     ModeChange tModeChange;
-    sub_00000001403E5120(pUnit, nMode, (SlotState_1403E5120*)&tModeChange);
+    sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
-    sub_00000001403E4A40(pGame, &tModeChange, 1);
+    sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
 '''
 Q['attackxy']='''__forceinline void AITACTICS_ChangeModeAndTargetCoordinates(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, int nX, int nY)
 {
     ModeChange tModeChange;
-    sub_00000001403E5120(pUnit, nMode, (SlotState_1403E5120*)&tModeChange);
+    sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.x = nX;
     tModeChange.y = nY;
-    sub_00000001403E4A40(pGame, &tModeChange, 1);
+    sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
 '''
 Q['walkf']='''inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
 {
-    sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 '''
 Q['aipstruct']='''struct D2PathInfoStrc
@@ -162,7 +162,7 @@ inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
     }
 }
 '''
-Q['walkaway0']='int sub_000000014042CC10(void* pGame, void* pUnit, int nX, int nY, unsigned char nDistance, int nZero, short nFlags);   // 0x000000014042CC10\n'
+Q['walkaway0']='int sub_00000001403D4E40(void* pGame, void* pUnit, int nX, int nY, unsigned char nDistance, int nZero, short nFlags);   // 0x00000001403D4E40\n'
 Q['walkaway']='''// Walks away from the target, at most so many steps.
 __forceinline int AITACTICS_WalkAwayFromTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent)
 {
@@ -173,7 +173,7 @@ __forceinline int AITACTICS_WalkAwayFromTarget(D2GameStrc* pGame, D2UnitStrc* pU
     const short nFlags = bDeleteEvent ? 4 : 0;
     const int nY = CLIENTS_GetUnitY(pTarget);
     const int nX = CLIENTS_GetUnitX(pTarget);
-    return sub_000000014042CC10(pGame, pUnit, nX, nY, nMaxDistance, 0, nFlags);
+    return sub_00000001403D4E40(pGame, pUnit, nX, nY, nMaxDistance, 0, nFlags);
 }
 '''
 Q['randpath']='''// Walks to the target along one of two kinds of path.
@@ -183,14 +183,14 @@ Q['randpath']='''// Walks to the target along one of two kinds of path.
     if ((AI_RollUnitSeed(pUnit) & 0xFF) < 128)
         nPathType = 5;
     AITACTICS_SetAiParam(pUnit, nPathType, 0, nNewDistance);
-    return sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, bDeleteEvent ? 4 : 0);
+    return sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, bDeleteEvent ? 4 : 0);
 }
 '''
-Q['walkclose']='int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0\n'
-Q['life']='int sub_0000000140281450(D2UnitStrc* pUnit);   // 0x0000000140281450\n'
-Q['selcol']='D2UnitStrc* sub_0000000140415470(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pDistance, int* pCombat);   // 0x0000000140415470\n'
-Q['findcb']='void sub_0000000140414A50(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);   // 0x0000000140414A50\n'
-Q['room']='struct D2ActiveRoomStrc;\nD2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0\n'
+Q['walkclose']='int AITACTICS_WalkCloseToUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x00000001403D5110\n'
+Q['life']='int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0\n'
+Q['selcol']='D2UnitStrc* sub_00000001403BCF90(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pDistance, int* pCombat);   // 0x00000001403BCF90\n'
+Q['findcb']='void sub_00000001403BC5D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);   // 0x00000001403BC5D0\n'
+Q['room']='struct D2ActiveRoomStrc;\nD2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0\n'
 Q['hit']='''inline int AIUTIL_IsGettingHit(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
@@ -201,15 +201,15 @@ Q['hit']='''inline int AIUTIL_IsGettingHit(D2UnitStrc* pUnit)
 '''
 Q['walkfn']='''inline void AITACTICS_WalkToTargetUnitWithSteps(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps)
 {
-    sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, nSteps, 0);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, nSteps, 0);
 }
 inline void AITACTICS_RunToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
 {
-    sub_000000014042C800(pGame, pUnit, pTarget, 15, 0, 0, 1, nFlags);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 15, 0, 0, 1, nFlags);
 }
 inline void AITACTICS_RunToTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 {
-    sub_000000014042C800(pGame, pUnit, pTarget, 15, 0, 0, 1, 0);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 15, 0, 0, 1, 0);
 }
 '''
 Q['command']='''struct AiCommand
@@ -225,10 +225,10 @@ Q['command']='''struct AiCommand
     void* p28;                              // 0x28
 };
 '''
-Q['escape']='int sub_000000014042D620(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nMove, int nDirection);   // 0x000000014042D620\n'
-Q['place']='int sub_0000000140493780(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, D2UnitStrc* pTarget, int nX, int nY);   // 0x0000000140493780\n'
-Q['server']='D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0\n'
-Q['freecmd']='void sub_0000000140339930(void* pGame, D2UnitStrc* pUnit);   // 0x0000000140339930\n'
+Q['escape']='int sub_00000001403D5850(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nMove, int nDirection);   // 0x00000001403D5850\n'
+Q['place']='int sub_0000000140447EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, D2UnitStrc* pTarget, int nX, int nY);   // 0x0000000140447EB0\n'
+Q['server']='D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80\n'
+Q['freecmd']='void sub_00000001402EEED0(void* pGame, D2UnitStrc* pUnit);   // 0x00000001402EEED0\n'
 Q['tables']='''struct D2DataTablesStrc
 {
     char unk0x000[0x2D0];
@@ -243,7 +243,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
@@ -253,17 +253,17 @@ inline int MONSTERS_ValidateMonsterId(unsigned char nVersion, @VS@)
 {
 @VM@}
 '''
-Q['canspawn']='''int sub_00000001404935D0(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6);   // 0x00000001404935D0
+Q['canspawn']='''int sub_0000000140447D00(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6);   // 0x0000000140447D00
 inline int MONSTERSPAWN_CanSpawnMonster(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
 @MW@}
 '''
-Q['event']='struct Game;\nstruct Unit;\nvoid EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140336780\n'
+Q['event']='struct Game;\nstruct Unit;\nvoid EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x00000001402EC310\n'
 PFH='inline @PRT@ AI_GetParam(D2MonStatsTxt* pMonStatsTxt, int nParam, @PF@ nDifficulty)\n{\n    return pMonStatsTxt->wAiParam[nParam][nDifficulty];\n}\n'
 PF=['unsigned char','int','unsigned long long','const unsigned char','unsigned int','const unsigned int&','const unsigned long long&','unsigned short','unsigned long long const','const unsigned char&']
 VM=['    const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;\n    return nMonsterId >= nRecords ? -1 : nMonsterId;\n']
 VS=['int nMonsterId']
-MW=['    return sub_00000001404935D0(nVersion, MONSTERS_ValidateMonsterId(nVersion, nMonsterId), pRoom, nX, nY, 0);\n','    nMonsterId = MONSTERS_ValidateMonsterId(nVersion, nMonsterId);\n    return sub_00000001404935D0(nVersion, nMonsterId, pRoom, nX, nY, 0);\n','    const int nValidId = MONSTERS_ValidateMonsterId(nVersion, nMonsterId);\n    return sub_00000001404935D0(nVersion, nValidId, pRoom, nX, nY, 0);\n']
+MW=['    return sub_0000000140447D00(nVersion, MONSTERS_ValidateMonsterId(nVersion, nMonsterId), pRoom, nX, nY, 0);\n','    nMonsterId = MONSTERS_ValidateMonsterId(nVersion, nMonsterId);\n    return sub_0000000140447D00(nVersion, nMonsterId, pRoom, nX, nY, 0);\n','    const int nValidId = MONSTERS_ValidateMonsterId(nVersion, nMonsterId);\n    return sub_0000000140447D00(nVersion, nValidId, pRoom, nX, nY, 0);\n']
 Q['states']='''struct D2StatListStrc
 {
     char unk0x00[0x1C];
@@ -323,24 +323,24 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->nVersion;
                 const unsigned long long nOffset = (DATATBLS_GetDataTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
+                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_00000001402AA2B0(pUnit);
+        sub_0000000140262540(pUnit);
     }
 }
 '''
-H_ENABLE0='''struct Record_1401B75D0
+H_ENABLE0='''struct Record_140180910
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 '''
-H_SKILL='''int sub_0000000140292180(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x0000000140292180
+H_SKILL='''int sub_000000014024B130(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x000000014024B130
 // iblis: differs the unit and its skill record under the type names this unit uses
 inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, short nSkillId)
 {
@@ -370,7 +370,7 @@ inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBon
         return 0;
     int nLevel = pSkill->nSkillLevel;
     if (bBonus && pSkill->nOwnerGUID == -1)
-        nLevel += sub_0000000140292180(pUnit, pSkill, 0);
+        nLevel += sub_000000014024B130(pUnit, pSkill, 0);
     return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nVersion));
 }
 '''
@@ -391,8 +391,8 @@ struct D2SkillStrc
 };
 '''
 DEP={'states':['unit'],'skillrec':['unit','tables'],'tables':['assert','game'],'canspawn':['room','tables'],'walkfn':['walk'],'randpath':['aiparam','walk'],'walkaway':['unitxy','aiparam','walkaway0'],'unitxy':['unit','assert'],'attack':['mode'],'attackxy':['mode'],'walkf':['walk'],'useskill':['skill'],'mode':['unit'],'unit':['seed0'],'mon':['unit']}
-AUTO=[('STATES_CheckState','states'),('EnableState','states'),('SKILLS_GetSkillLevel','skillrec'),('MONSTERS_ValidateMonsterId','tables'),('DATATBLS_GetDataTables','tables'),('sub_00000001404935D0','canspawn'),('MONSTERSPAWN_CanSpawnMonster','canspawn'),('EVENT_SetEvent','event'),('sub_000000014042D620','escape'),('sub_0000000140493780','place'),('sub_00000001403772D0','server'),('sub_0000000140339930','freecmd'),('AITACTICS_WalkToTargetUnitWithSteps','walkfn'),('AITACTICS_RunToTargetUnit','walkfn'),('AITACTICS_WalkToTargetWithRandomPathType','randpath'),('AITACTICS_WalkAwayFromTarget','walkaway'),('AITACTICS_WalkCloseToUnit','walkclose'),('CLIENTS_GetUnitX','unitxy'),('CLIENTS_GetUnitY','unitxy'),('sub_0000000140281450','life'),('sub_0000000140415470','selcol'),('sub_0000000140414A50','findcb'),('UNITS_GetRoom','room'),('AIUTIL_IsGettingHit','hit'),('AITACTICS_ChangeModeAndTargetUnit','attack'),('AITACTICS_ChangeModeAndTargetCoordinates','attackxy'),('sub_000000014042C5B0','idle'),('AITACTICS_WalkToTargetUnitWithFlags','walkf'),('sub_000000014042C800','walk'),('AITACTICS_UseSkill(','useskill'),('AITACTICS_SetAiParam','aiparam'),
- ('sub_000000014042C720','wait'),('sub_000000014042C680','wait2'),('sub_0000000140441530','aistate'),('sub_0000000140378760','refresh'),('SUNITDMG_KillMonster','kill'),('GetPathTarget','target'),('AiCommand* ','command'),('AiCommand t','command'),('sub_0000000140339B40','cmdget'),('sub_00000001403399D0','cmdset'),('D2_ASSERT','assert'),('ModeChange ','mode')]
+AUTO=[('STATES_CheckState','states'),('EnableState','states'),('SKILLS_GetSkillLevel','skillrec'),('MONSTERS_ValidateMonsterId','tables'),('DATATBLS_GetDataTables','tables'),('sub_0000000140447D00','canspawn'),('MONSTERSPAWN_CanSpawnMonster','canspawn'),('EVENT_SetEvent','event'),('sub_00000001403D5850','escape'),('sub_0000000140447EB0','place'),('sub_000000014032BC80','server'),('sub_00000001402EEED0','freecmd'),('AITACTICS_WalkToTargetUnitWithSteps','walkfn'),('AITACTICS_RunToTargetUnit','walkfn'),('AITACTICS_WalkToTargetWithRandomPathType','randpath'),('AITACTICS_WalkAwayFromTarget','walkaway'),('AITACTICS_WalkCloseToUnit','walkclose'),('CLIENTS_GetUnitX','unitxy'),('CLIENTS_GetUnitY','unitxy'),('sub_000000014023A4B0','life'),('sub_00000001403BCF90','selcol'),('sub_00000001403BC5D0','findcb'),('UNITS_GetRoom','room'),('AIUTIL_IsGettingHit','hit'),('AITACTICS_ChangeModeAndTargetUnit','attack'),('AITACTICS_ChangeModeAndTargetCoordinates','attackxy'),('sub_00000001403D47E0','idle'),('AITACTICS_WalkToTargetUnitWithFlags','walkf'),('sub_00000001403D4A30','walk'),('AITACTICS_UseSkill(','useskill'),('AITACTICS_SetAiParam','aiparam'),
+ ('sub_00000001403D4950','wait'),('sub_00000001403D48B0','wait2'),('sub_00000001403F5EB0','aistate'),('sub_000000014032D070','refresh'),('SUNITDMG_KillMonster','kill'),('GetPathTarget','target'),('AiCommand* ','command'),('AiCommand t','command'),('sub_00000001402EF0E0','cmdget'),('sub_00000001402EEF70','cmdset'),('D2_ASSERT','assert'),('ModeChange ','mode')]
 ROLL='''inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
 {
 @R@@ST@    return (unsigned int)nSeed;
@@ -489,8 +489,8 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
         body=_r(body); axes={k_:[_r(x_) for x_ in v_] for k_,v_ in (axes or {}).items()}
         order=[o_.replace('N','') for o_ in order]; order=list(dict.fromkeys(order+[o_.replace('M','') for o_ in order if 'pMonStatsTxt->' not in body+str(axes)]))
         extra='@TP@'+extra; axes['TP']=TPS
-    body=re.sub(r'\bPARAM\((\d)\)',r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if pfn else r'pMonStatsTxt->wAiParam[\1][nDifficulty]',body); body=re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',body)
-    if axes: axes={k_:[re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',(r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if (os.environ.get('PF') is not None or pf) else r'pMonStatsTxt->wAiParam[\1][nDifficulty]'),x_)) for x_ in v_] for k_,v_ in axes.items()}
+    body=re.sub(r'\bPARAM\((\d)\)',r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if pfn else r'pMonStatsTxt->wAiParam[\1][nDifficulty]',body); body=re.sub(r'\bIDLE\(',r'sub_00000001403D47E0(pGame, pUnit, ',body)
+    if axes: axes={k_:[re.sub(r'\bIDLE\(',r'sub_00000001403D47E0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',(r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if (os.environ.get('PF') is not None or pf) else r'pMonStatsTxt->wAiParam[\1][nDifficulty]'),x_)) for x_ in v_] for k_,v_ in axes.items()}
     sl=os.environ.get('SEEDLOC') and 'AI_Roll' in body+str(axes or '')
     if sl:
         def _sl(x): return x.replace('AI_RollPercentage(pUnit)','@QA@').replace('AI_RollPercentageB(pUnit)','@QB@').replace('AI_RollUnitSeed(pUnit)','AI_RollSeed(pSeed)')

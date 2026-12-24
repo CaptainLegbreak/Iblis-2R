@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:08:44Z",
+  "released": "2026-12-22 04:13:14Z",
+  "reason": "make_shared-style: control block (vtbl g_141645AF8, uses/weaks=1) + node (base vtbl g_14165B6A8: id, 3 nulls, Vec3 copied from g_141577C60 (12-byte zero const, not a 0.0 literal); derived vtbl g_14165B988: target ptr/rep locked with Incref_nz loop, mask 0xFFFFF), then the moved-in Shared param is decref'd. Candidate is close (348 vs 346): the original keeps the dead base-vtable store; ours drops it. Probably needs real C++ classes for node base/derived (base slots 14066C940 vdtor, 14066C920, 140676750; derived slot0 14069B0B0). 14069B4C0 is the same function family minus the mask store",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001408E9470: ours is 348 bytes, the original is 346",
+  "best": true
+ }
+]

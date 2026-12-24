@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:14:28Z",
+  "released": "2026-12-23 09:32:36Z",
+  "reason": "same instructions, three saved registers rotated: image has pCoord/pair/result in rbx, pTarget in rsi, list data in rdi; ours rsi, rdi, rbx. 100 hand variants and 3,500 random ones tried",
+  "compiles": 2,
+  "distance": 1014,
+  "last_problem": "sub_00000001403AA3B0: ours is 557 bytes, the original is 543",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:37:36Z",
+  "released": "2026-12-24 03:52:39Z",
+  "reason": "still the three rotated registers (coordinates, target, list data); language version, reference parameters and early returns change nothing, see NOTES",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_00000001403AA3B0: ours is 557 bytes, the original is 543"
+ }
+]

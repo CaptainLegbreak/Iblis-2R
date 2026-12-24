@@ -80,16 +80,16 @@ struct SharedRef16
 '''
 if __name__=='__main__':
     A=set(sys.argv[1:])
-    e('1405D02F0','Record_1405D02F0',opaque('Record_1405D02F0',0xd8,copy='1405C5C40',move='14057D950',dtor=True),[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline',drange='1405972F0')
-    e('1405FD1B0','Element_1405FD380','''@0@
-struct Element_1405FD380
+    e('140561740','Record_140561740',opaque('Record_140561740',0xd8,copy='140557090',move='14050EF40',dtor=True),[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='inline',drange='1405289C0')
+    e('14058E370','Element_14058E540','''@0@
+struct Element_14058E540
 {
     Pair a, b, c;
     @1@
 };
-''',[['struct Pair { void* x; void* y; };','struct Pair { double x, y; };','struct Pair { unsigned long long a[2]; };','struct Pair { float x, y, z; float w; void* f() { return 0; } }; '],['','Element_1405FD380() {} Element_1405FD380(const Element_1405FD380&) = default;']],Ps=['nnn'],arg='c',umove='inline',copyr='loop',change='1405FD380')
-    e('14060B450','Outer_14060B450',opaque('Outer_14060B450',0x6b0,copy='14060BAC0',move='1405A2830',dtor=False).replace('struct Outer_14060B450\n','struct alignas(16) Outer_14060B450\n'),[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='14060B1A0')
-    e('140613C30','Entry_140613E40',REFS+'''struct Entry_140613E40
+''',[['struct Pair { void* x; void* y; };','struct Pair { double x, y; };','struct Pair { unsigned long long a[2]; };','struct Pair { float x, y, z; float w; void* f() { return 0; } }; '],['','Element_14058E540() {} Element_14058E540(const Element_14058E540&) = default;']],Ps=['nnn'],arg='c',umove='inline',copyr='loop',change='14058E540')
+    e('14059C5A0','Outer_14059C5A0',opaque('Outer_14059C5A0',0x6b0,copy='14059CB80',move='140533F00',dtor=False).replace('struct Outer_14059C5A0\n','struct alignas(16) Outer_14059C5A0\n'),[['']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='14059C2F0')
+    e('1405A4C40','Entry_1405A4E50',REFS+'''struct Entry_1405A4E50
 {
     CountedRef tOwner;   // 0x00
     int nFirst;          // 0x08
@@ -97,30 +97,30 @@ struct Element_1405FD380
     int nThird;          // 0x10
     @0@
 };
-''',[['','Entry_140613E40(const Entry_140613E40&) = default; Entry_140613E40(Entry_140613E40&&) = default; ~Entry_140613E40();']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='140613E40')
-    e('14063BBF0','Record_14063C640',REFS.replace('    ~SharedRef();\n','').replace('    ~SharedRef16();\n','')+Fn('1405A2720').decl()+'''@0@
-struct Record_14063C640
+''',[['','Entry_1405A4E50(const Entry_1405A4E50&) = default; Entry_1405A4E50(Entry_1405A4E50&&) = default; ~Entry_1405A4E50();']],Ps=['nnn'],arg='m',umove='inline',copyr='loop',change='1405A4E50')
+    e('1405CC280','Record_1405CCCD0',REFS.replace('    ~SharedRef();\n','').replace('    ~SharedRef16();\n','')+Fn('140533DF0').decl()+'''@0@
+struct Record_1405CCCD0
 {
     @1@
     void* pValue;             // 0x18
     SharedRef tObject;        // 0x20
     SharedRef16 tShared;      // 0x30
 
-    Record_14063C640(const Record_14063C640&) = default;
-    Record_14063C640(Record_14063C640&&) = default;
-    ~Record_14063C640() { sub_00000001405A2720(reinterpret_cast<Owner_1405A2720*>(this)); }
+    Record_1405CCCD0(const Record_1405CCCD0&) = default;
+    Record_1405CCCD0(Record_1405CCCD0&&) = default;
+    ~Record_1405CCCD0() { sub_0000000140533DF0(reinterpret_cast<Owner_140533DF0*>(this)); }
 };
-''',[['struct Block { float x, y, z, w; };','struct Block { void* a; void* b; };','struct Block { float a[5]; };','struct Block { float a[4]; int b; };'],['Block tBlock; int nValue;','Block tBlock;']],Ps=['nnn'],arg='m',umove='14063C640',copyr='loop',change='inline')
-    e('14063BE40','Record_14063C6C0',REFS.replace('    ~CountedRef();\n','')+'''struct Resource_1406435A0 { void Release(); };   // 0x00000001406435A0
+''',[['struct Block { float x, y, z, w; };','struct Block { void* a; void* b; };','struct Block { float a[5]; };','struct Block { float a[4]; int b; };'],['Block tBlock; int nValue;','Block tBlock;']],Ps=['nnn'],arg='m',umove='1405CCCD0',copyr='loop',change='inline')
+    e('1405CC4D0','Record_1405CCD50',REFS.replace('    ~CountedRef();\n','')+'''struct Resource_1405D3C30 { void Release(); };   // 0x00000001405D3C30
 struct alignas(16) Transform { float a[@1@]; };
-struct alignas(16) Record_14063C6C0
+struct alignas(16) Record_1405CCD50
 {
     bool bFlag;               // 0x00
     @2@
     CountedRef tOwner;        // 0xB0
 
-    Record_14063C6C0(const Record_14063C6C0&) = default;
-    Record_14063C6C0(Record_14063C6C0&&) = default;
-    ~Record_14063C6C0()@0@
+    Record_1405CCD50(const Record_1405CCD50&) = default;
+    Record_1405CCD50(Record_1405CCD50&&) = default;
+    ~Record_1405CCD50()@0@
 };
-'''.replace('    ~CountedRef();\n',''),[[' { if (tOwner.p) reinterpret_cast<Resource_1406435A0*>(tOwner.p)->Release(); }',' { Resource_1406435A0* p = reinterpret_cast<Resource_1406435A0*>(tOwner.p); if (p) p->Release(); }'],['28'],['Transform tFirst; struct alignas(16) Second { float a[12]; } tSecond;','char _pad01[0xF]; struct Body { float a[40]; } tBody;','struct alignas(16) Body { float a[40]; } tBody;']],Ps=PA,arg='m',umove='14063C6C0',copyr='loop',change='inline')
+'''.replace('    ~CountedRef();\n',''),[[' { if (tOwner.p) reinterpret_cast<Resource_1405D3C30*>(tOwner.p)->Release(); }',' { Resource_1405D3C30* p = reinterpret_cast<Resource_1405D3C30*>(tOwner.p); if (p) p->Release(); }'],['28'],['Transform tFirst; struct alignas(16) Second { float a[12]; } tSecond;','char _pad01[0xF]; struct Body { float a[40]; } tBody;','struct alignas(16) Body { float a[40]; } tBody;']],Ps=PA,arg='m',umove='1405CCD50',copyr='loop',change='inline')

@@ -1,19 +1,21 @@
-struct Object_00000001415384F0;
-typedef void (*Method_00000001415384F0)(Object_00000001415384F0* pSelf, void* pArg1, void* pArg2);
-
-struct Object_00000001415384F0
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    Method_00000001415384F0* pVtable;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D67048;   // 0x0000000141D67048
+extern char g_0000000141D67038[];   // 0x0000000141D67038
 
-typedef void (*GuardCheck_00000001415DD258)(void* pTarget);
-extern GuardCheck_00000001415DD258 g_00000001415DD258;   // 0x00000001415DD258
-
-// Calls virtual slot 12 through the Control Flow Guard check.
 // 0x00000001415384F0
-void sub_00000001415384F0(Object_00000001415384F0* pSelf, void* pArg1, void* pArg2)
+void sub_00000001415384F0()
 {
-    Method_00000001415384F0 pMethod = pSelf->pVtable[12];
-    g_00000001415DD258((void*)pMethod);
-    pMethod(pSelf, pArg1, pArg2);
+    if (g_0000000141D67048 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D67038);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

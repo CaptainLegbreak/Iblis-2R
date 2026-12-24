@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C0850",
+ "target": "Value_1410C0850::Value_1410C0850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CrtAllocator_1410C0850::Malloc, StringRef_1410C0850::StringRef_1410C0850, Value_1410C0850::SetStringPointer, Value_1410C0850::SetStringRaw"
+ ],
+ "functions_verified": [
+  "0x00000001410C0850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad6ce87a6766225b3b7fa41340b075414fdbdda563a41ac1da170432d32e8484",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:21:20",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:21:57",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

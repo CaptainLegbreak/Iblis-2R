@@ -1,0 +1,13 @@
+# 0x1406D0BA0 Message ByteSize (protobuf 2.x lite)
+
+candidate.cpp makes the target instruction-for-instruction identical to the image (326 of 326; diff it yourself):
+fourteen has-bit fields (`HasBit(n)` = `(bits >> n) & 1`, as in 0x1406A9A00), VarintSize32 as an if/else chain
+into a local ending in a ternary (else MSVC folds the `1 +` into each branch), the sub-message's ByteSize
+__forceinline'd (LTCG inlined it), default instance g_0000000141CEDC08 (+0x38).
+
+The original keeps r8-r11 live across the unknown-fields call 0x1409F32A0 (LTCG register allocation), so the unit
+defines that middleware function and its two leaves (0x1409F26D0, 0x1409F1FB0) `static __declspec(noinline)`, as
+0x14112CBC0 did. The leaves compare equal; 0x1409F32A0 is identical except rsi and rdi are swapped throughout (the
+running size is esi in the image, edi in ours; 31 bytes). Tried: field(i) accessor, index declared first, a pointer
+to the field. match.py compares that helper because the unit defines it; it is middleware, not a target. A way to
+mark a definition as "register-allocation stub, not compared" in match.py would make this verify as it stands.

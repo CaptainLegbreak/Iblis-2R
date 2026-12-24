@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402899F0",
+ "target": "ITEMMODS_PropertyFunc36",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402899F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a5e5f615096b175adfa0ca40e2825338a3183e4c27e002cf5a6d4d5db94abcdd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:20:59",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:24:26",
+   "released": "2026-12-17 09:26:23",
+   "reason": "Known bucket shadow or open2D1180 dropped-second-formal gate; full precise bounded evidence in NOTES; no fabricated clobbers",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001402899F0: ours is 184 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

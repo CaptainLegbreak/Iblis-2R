@@ -1,0 +1,1 @@
+140CB4AC0 vs matched 1412B72D0: attempt 1 matched Owner destructor copy = 345 vs 351 bytes; attempt 2 with target layout (strings at 0x110/0x138/0x180, shared refs at 0x168/0x238, Vector at 0x248, global allocator free at 0xB8) = 346 vs 351 (5 bytes short). Exact remaining diff: register allocation/order around destructor calls; not EQUAL. Released.

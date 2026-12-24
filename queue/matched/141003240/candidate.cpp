@@ -1,13 +1,8 @@
-struct Inner_141003240 { char pad[0x28]; int nIndex; };
-struct Arg_141003240 { void* p0; Inner_141003240* pInner; };
-void sub_0000000141003030(void* pThis, Arg_141003240* pArg);   // 0x0000000141003030
-void sub_0000000141002E80(void* pThis, Arg_141003240* pArg);   // 0x0000000141002E80
-
+struct Source_141002F60;
+struct Range_141002F60;
+void* sub_0000000141003F60(void* p1, Source_141002F60* pSource, void* p3, void* p4, Range_141002F60* pFirst, Range_141002F60* pSecond, int nFlags, void* pDropped, void* pExtra);   // 0x0000000141003F60
 // 0x0000000141003240
-void sub_0000000141003240(void* pThis, Arg_141003240* pArg)
+void* sub_0000000141003240(void* pA, void* pB, void* pC, void* pD, void* pE, void* pF, int nG, void* pI)
 {
-    if (pArg->pInner->nIndex >= 0)
-        sub_0000000141003030(pThis, pArg);
-    else
-        sub_0000000141002E80(pThis, pArg);
+    return sub_0000000141003F60(pA, (Source_141002F60*)pB, pC, pD, (Range_141002F60*)pE, (Range_141002F60*)pF, nG, false, pI);
 }

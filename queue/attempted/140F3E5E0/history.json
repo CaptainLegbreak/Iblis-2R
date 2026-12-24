@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-19 23:29:04",
+  "released": "2026-12-19 23:37:03",
+  "reason": "our compiler folds the tagged-value check the original keeps (139 vs 193); see NOTES.md",
+  "compiles": 4,
+  "distance": 1054,
+  "last_problem": "sub_0000000140F3E5E0: ours is 139 bytes, the original is 193",
+  "best": true
+ }
+]

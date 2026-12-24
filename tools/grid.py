@@ -123,7 +123,7 @@ input{flex:1 1 220px}select{flex:0 1 200px}button{cursor:pointer}
 #info{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-height:44px;color:var(--dim);overflow-wrap:anywhere}
 #info b{color:var(--fg)}#info a{color:var(--acc)}#count{color:var(--dim);align-self:center}
 </style></head><body>
-<h1>Iblis 2R &middot; Diablo II Resurrected build 95032 (x64)</h1>
+<h1>Iblis 2R &middot; Diablo II Resurrected build 91923 (x64)</h1>
 <div id="sub"></div>
 <div id="bar"></div>
 <div id="key"><h2>Key</h2><div class="rows" id="keyrows"></div>

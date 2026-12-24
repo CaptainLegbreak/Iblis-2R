@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AD600",
+ "target": "sub_00000001412AD600",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412AD600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x33",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "663859cf3c99925f083c65a2080e5be0466100b4f15a6f7192b24318f5619125",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:28:24",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:25:27Z",
+   "released": "2026-12-21 22:30:05Z",
+   "reason": "Set erase(key): one instruction short of EQUAL. The original never sets rcx before calling sub_140064A60 (its first argument is unused), ours adds mov rcx,rax. ltcg.py --scan doesn't list 0x140064A60 because some callers (e.g. 140C2E2D0) happen to have the index in rcx. Would match with a dropped-argument entry for arg 0 of 0x140064A60.",
+   "compiles": 3,
+   "distance": 15,
+   "last_problem": "sub_00000001412AD600: ours is 181 bytes, the original is 178",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 23:19:27",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

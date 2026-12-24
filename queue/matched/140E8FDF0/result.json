@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E8FDF0",
+ "target": "sub_0000000140E8FDF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FloatBits_140E8FDF0, IsInf_140E8FDF0, IsNan_140E8FDF0, FiniteMask_140E8FDF0"
+ ],
+ "functions_verified": [
+  "0x0000000140E8FDF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a9151189c53c8f6bf69c9c12395676acbb20c500e5b5525aa69b6e865afe9d4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:43:14",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:44:59"
+}

@@ -14,7 +14,7 @@ for i in md.disasm(vt.d[o:o+n],va):
         items.append([st,None,None])
     elif i.mnemonic=='call' and i.op_str.startswith('0x'):
         t=int(i.op_str,16)
-        if t!=0x140667600: items[-1][1]='%016X'%t
+        if t!=0x1405F7CC0: items[-1][1]='%016X'%t
     elif i.mnemonic=='mov':
         m=re.match(r'qword ptr \[r\w+ \+ (0x[0-9a-f]+)\], (rsi|rax|0|r\w+)$',i.op_str)
         if m and 'rsp' not in i.op_str:
@@ -24,7 +24,7 @@ for i in md.disasm(vt.d[o:o+n],va):
                 if items[k][2] is None: idx=k; break
             if items[idx][2] is None: items[idx][2]=int(m.group(1),16)
 for x in items: print(x)
-s=open('queue/matched/140D0BC50/candidate.cpp').read().replace('140D0BC50',V)
+s=open('queue/matched/140C896F0/candidate.cpp').read().replace('140C896F0',V)
 a=s.index('struct Panel_'); b=s.index('Widget* UI_FindDescendantByName')
 fld=lambda x:'p'+re.sub(r'\W','',x[0])
 L=sorted(items,key=lambda x:x[2]); at=8; p='struct Panel_%s : Widget\n{\n'%V
@@ -33,7 +33,7 @@ for x in L:
     p+=('    Widget* %s;'%fld(x)).ljust(44)+'// 0x%03X\n'%x[2]; at=x[2]+8
 p+='};\n\n'
 s=s[:a]+p+s[b:]
-D='WidgetType* sub_0000000140675C90();   // 0x0000000140675C90\n// iblis: differs this caller compares the returned type pointer with each ancestor type; other callers ignore it\n'
+D='WidgetType* sub_00000001406063D0();   // 0x00000001406063D0\n// iblis: differs this caller compares the returned type pointer with each ancestor type; other callers ignore it\n'
 assert D in s
 s=s.replace(D,''.join('WidgetType* sub_%s();   // 0x%s\n'%(t,t)+('// iblis: differs this caller compares the returned type pointer with each ancestor type; other callers ignore it\n') for t in dict.fromkeys(x[1] for x in items)))
 i=s.index('// Looks up the three'); 

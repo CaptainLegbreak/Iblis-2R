@@ -1,37 +1,46 @@
 {
  "status": "MATCHED",
  "va": "0x00000001401ADEB0",
- "target": "sub_00000001401ADEB0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Entry_1401ADEB0::~Entry_1401ADEB0, ??_GEntry_1401ADEB0@@QEAAPEAXI@Z"
- ],
+ "target": "sub_1401ADEB0",
+ "problems": [],
  "functions_verified": [
   "0x00000001401ADEB0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "6c8c5bdec5cf3652822b24257a5c4e7fac5a32b86f2cc9affed448ef64ded457",
+ "source_sha256": "3bc8582bfa64f8fb686a25c759b4e78df739ac949d8e6b9db10c48935d90d8d4",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:11:26",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
+ "time": "2026-12-21 15:22:00",
+ "contributor": "claude",
+ "chat": "2r-twin1",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:03:47",
+ "verified": "2026-12-21 23:38:56",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-19T21:41:08Z",
+   "verified": "2026-12-23T05:07:15Z",
    "verifier": "claude",
    "what": [
-    "intrin.h"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

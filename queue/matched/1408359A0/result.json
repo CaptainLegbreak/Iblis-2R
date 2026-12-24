@@ -3,27 +3,24 @@
  "va": "0x00000001408359A0",
  "target": "sub_00000001408359A0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): TypeInfo_1408359A0::TypeInfo_1408359A0, TypeInfo_1408359A0::TypeInfo_1408359A0, TypeInfo_1408359A0::operator==, GetTypeIndex_1408359A0, GetTypeInfo_1408359A0, Any_1408359A0::Type, Any_1408359A0::Data, FindBase_1408359A0"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_1408359A0::BasicAny_1408359A0, BasicAny_1408359A0::BasicAny_1408359A0, BasicAny_1408359A0::BasicAny_1408359A0, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_1408359A0::~MetaHandle_1408359A0"
  ],
  "functions_verified": [
   "0x00000001408359A0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0x60",
-  "moved the static guard's initialiser inline at +0x78 (57 bytes)"
- ],
+ "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "fbe4cf77215d64ef50474dde492734cc9d6c45b50a6398e2f85288c8615fffb5",
+ "source_sha256": "7445e52bb81e2d6336bdcbe407cc406df93d34ab977b4802ae09e2f89f5db2b2",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-20 12:45:54",
+ "std": "c++17",
+ "time": "2026-12-21 04:53:05",
  "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 2,
+ "chat": "2r-6yyw",
+ "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 12:53:17"
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:35"
 }

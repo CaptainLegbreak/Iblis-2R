@@ -2,11 +2,11 @@ import sys,re,time,random,os,collections
 TGS=sys.argv[1].split(','); TT=float(sys.argv[2]); SEED=int(sys.argv[3]); sys.argv=['x','']
 import newf,mass; from newf import FM,OP,HP,NC,MM,MI
 from auto import gen,OPT
-sys.argv=['x','1','1','140F8CAB0']
+sys.argv=['x','1','1','140F08780']
 from first import F,ST
 FO=eval(os.environ.get('FO','(0,0,1,2,3)'))
 random.seed(SEED)
-IN=dict(VT='pVtbl(g_00000001417320E0)',K='tKind(nKindIn)',v='pValue(pValueIn)',t='pTraits(pTraitsIn)',c='pClass(pClassIn)',i='tIndex(-1)',n='szName(szNameIn)',cat='szCategory(pClassIn ? pClassIn->szCategory : 0)')
+IN=dict(VT='pVtbl(g_0000000141645A60)',K='tKind(nKindIn)',v='pValue(pValueIn)',t='pTraits(pTraitsIn)',c='pClass(pClassIn)',i='tIndex(-1)',n='szName(szNameIn)',cat='szCategory(pClassIn ? pClassIn->szCategory : 0)')
 KI=['nKindIn | 0x80000000 : nKindIn']
 KB=['if (bList) nValue = nKind | 0x80000000; else nValue = nKind;','nValue = nKind; if (bList) nValue |= 0x80000000;','nValue = nKind | 0x80000000; if (!bList) nValue = nKind;','nValue = bList ? nKind | 0x80000000 : nKind;']
 TX={}

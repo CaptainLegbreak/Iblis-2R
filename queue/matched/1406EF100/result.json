@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EF100",
+ "target": "Object_1406EF100::Object_1406EF100",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406EF100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "500f2c773b53a0d3641be367dc68970433ebaf4d5a949e8af3550587fd28ce56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:30:31",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:15:24",
+   "released": "2026-12-13 07:18:37",
+   "reason": "store scheduling not reached; see NOTES.md",
+   "compiles": 9,
+   "distance": 8,
+   "last_problem": "sub_00000001406EF100+0x2d: sub_00000001406A3620 is marked 0x1406A3620 but the original uses 0x1647b7979",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

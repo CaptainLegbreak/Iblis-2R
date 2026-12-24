@@ -2,7 +2,7 @@
 // table, builds the trilinear coefficients, and writes the derivative of the smoothstep-blended noise per cell.
 #include <xmmintrin.h>
 
-struct Cell_140FB9610
+struct Cell_140F35340
 {
     float aFraction[4];                     // 0x00
     int nX;                                 // 0x10
@@ -10,30 +10,30 @@ struct Cell_140FB9610
     unsigned int nZ;                        // 0x18
     unsigned int n1C;                       // 0x1C
 };
-struct Cells_140FB9610
+struct Cells_140F35340
 {
-    const Cell_140FB9610* pData;            // 0x00
+    const Cell_140F35340* pData;            // 0x00
     unsigned int nCount;                    // 0x08
 };
-struct Gradients_140FB9610
+struct Gradients_140F35340
 {
     __m128* pData;                          // 0x00
     unsigned int nCount;                    // 0x08
 };
-extern const unsigned int g_00000001416D0630[];   // 0x00000001416D0630
+extern const unsigned int g_00000001415E86E0[];   // 0x00000001415E86E0
 
 // Four floats in one register, with the operators the source spells the maths with.
-struct Float4_140FB9610
+struct Float4_140F35340
 {
     __m128 v;
 
-    Float4_140FB9610() {}
-    Float4_140FB9610(__m128 tValue) : v(tValue) {}
-    explicit Float4_140FB9610(float f) : v(_mm_set1_ps(f)) {}
-    template<int A, int B, int C, int D> Float4_140FB9610 Swizzle() const { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(D, C, B, A)); }
-    template<int I> Float4_140FB9610 Splat() const { return Swizzle<I, I, I, I>(); }
+    Float4_140F35340() {}
+    Float4_140F35340(__m128 tValue) : v(tValue) {}
+    explicit Float4_140F35340(float f) : v(_mm_set1_ps(f)) {}
+    template<int A, int B, int C, int D> Float4_140F35340 Swizzle() const { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(D, C, B, A)); }
+    template<int I> Float4_140F35340 Splat() const { return Swizzle<I, I, I, I>(); }
 };
-typedef Float4_140FB9610 F4;
+typedef Float4_140F35340 F4;
 inline F4 operator+(const F4& a, const F4& b) { return _mm_add_ps(a.v, b.v); }
 inline F4 operator-(const F4& a, const F4& b) { return _mm_sub_ps(a.v, b.v); }
 inline F4 operator*(const F4& a, const F4& b) { return _mm_mul_ps(a.v, b.v); }
@@ -41,11 +41,11 @@ inline F4 AddX(const F4& a, const F4& b) { return _mm_add_ss(a.v, b.v); }
 inline F4 SubX(const F4& a, const F4& b) { return _mm_sub_ss(a.v, b.v); }
 inline F4 Pack(const F4& a, const F4& b, const F4& c) { return _mm_unpacklo_ps(_mm_unpacklo_ps(a.v, b.v), c.v); }
 
-// 0x0000000140FB9610
-void sub_0000000140FB9610(void* pThis, const float* pValues, const Cells_140FB9610& tCells, const Gradients_140FB9610& tOut)
+// 0x0000000140F35340
+void sub_0000000140F35340(void* pThis, const float* pValues, const Cells_140F35340& tCells, const Gradients_140F35340& tOut)
 {
-    const Cell_140FB9610* pCell = tCells.pData;
-    const Cell_140FB9610* const pEnd = pCell + tCells.nCount;
+    const Cell_140F35340* pCell = tCells.pData;
+    const Cell_140F35340* const pEnd = pCell + tCells.nCount;
     float* pOut = (float*)tOut.pData;
     while (pCell < pEnd)
     {
@@ -58,12 +58,12 @@ void sub_0000000140FB9610(void* pThis, const float* pValues, const Cells_140FB96
         const F4 t6 = t * F4(6.0f);
         const F4 vSlope = t6 - t * t6;
 
-        const unsigned int nA = g_00000001416D0630[nX] + nY;
-        const unsigned int nB = g_00000001416D0630[nX + 1] + nY;
-        const F4 v00 = _mm_loadu_ps(pValues + (g_00000001416D0630[nA] + nZ));
-        const F4 v01 = _mm_loadu_ps(pValues + (g_00000001416D0630[nA + 1] + nZ));
-        const F4 v10 = _mm_loadu_ps(pValues + (g_00000001416D0630[nB] + nZ));
-        const F4 v11 = _mm_loadu_ps(pValues + (g_00000001416D0630[nB + 1] + nZ));
+        const unsigned int nA = g_00000001415E86E0[nX] + nY;
+        const unsigned int nB = g_00000001415E86E0[nX + 1] + nY;
+        const F4 v00 = _mm_loadu_ps(pValues + (g_00000001415E86E0[nA] + nZ));
+        const F4 v01 = _mm_loadu_ps(pValues + (g_00000001415E86E0[nA + 1] + nZ));
+        const F4 v10 = _mm_loadu_ps(pValues + (g_00000001415E86E0[nB] + nZ));
+        const F4 v11 = _mm_loadu_ps(pValues + (g_00000001415E86E0[nB + 1] + nZ));
 
         const F4 vX0 = v00.Splat<1>();
         const F4 vYZ = SubX(v01.Splat<1>(), vX0);

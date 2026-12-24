@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DDE60",
+ "target": "sub_00000001412DDE60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1412DDE60::String_1412DDE60, sub_000000014011AB00_Object::sub_000000014011AB00_Object, Bound_1412DDE60::Bound_1412DDE60, Bound_1412DDE60::Bound_1412DDE60, Bound_1412DDE60::~Bound_1412DDE60, CallableBase_1412DDE60::CallableBase_1412DDE60, Callable_1412DDE60::Callable_1412DDE60, Job_1412DDE60::Job_1412DDE60"
+ ],
+ "functions_verified": [
+  "0x00000001412DDE60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "70e65f27cb5bc58a44149c36377b2b89ee5c448027b105eb57077ba583e670eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:44:46",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

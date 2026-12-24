@@ -1,0 +1,89 @@
+// 0x00000001412BC3C0  builds a string from a pair of stream-buffer iterators: appends one character at a time
+// (peeking with the buffer's underflow, advancing with its uflow) until the two iterators compare equal.
+
+struct StreamBuf_1412BC3C0
+{
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual int Underflow();                // +0x38
+    virtual int Uflow();                    // +0x40
+
+    char* pBufferStart;                     // 0x08
+    char* pNext;                            // 0x10
+    char* pEnd;                             // 0x18
+
+    int GetC()
+    {
+        return pNext == pEnd ? Underflow() : (unsigned char)*pNext;
+    }
+    void BumpC()
+    {
+        if (pNext == pEnd)
+            Uflow();
+        else
+            ++pNext;
+    }
+};
+
+struct StreamBufIterator_1412BC3C0
+{
+    StreamBuf_1412BC3C0* pBuffer;
+
+    int AtEnd() const
+    {
+        return !pBuffer || pBuffer->GetC() == -1;
+    }
+    bool operator==(const StreamBufIterator_1412BC3C0& tRight) const
+    {
+        return AtEnd() == tRight.AtEnd();
+    }
+    char operator*() const
+    {
+        return (char)pBuffer->GetC();
+    }
+    StreamBufIterator_1412BC3C0& operator++()
+    {
+        pBuffer->BumpC();
+        return *this;
+    }
+};
+
+struct String_1400357E0
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEA0
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];               // 0x18
+
+    void Append(char cChar);
+};
+
+
+inline void String_1400357E0::Append(char cChar)
+{
+    unsigned long long nNewSize = nSize + 1;
+    this->reserve(nNewSize);
+    pData[nSize] = cChar;
+    pData[nNewSize] = 0;
+    nSize = nNewSize;
+}
+
+// 0x00000001412BC3C0
+String_1400357E0* sub_00000001412BC3C0(String_1400357E0* pString, StreamBufIterator_1412BC3C0* pFirst, StreamBufIterator_1412BC3C0* pLast)
+{
+    StreamBufIterator_1412BC3C0 tLast = *pLast;
+    StreamBufIterator_1412BC3C0 tFirst = *pFirst;
+    pString->nSize = 0;
+    pString->pData = pString->aBuffer;
+    pString->nCapacity = 0x800000000000000F;
+    pString->pData[0] = 0;
+    for (; !(tFirst == tLast); ++tFirst)
+        pString->Append(*tFirst);
+    return pString;
+}

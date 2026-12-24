@@ -1,8 +1,8 @@
 import sys
-T='''struct Record_14065E150;
-Record_14065E150* sub_000000014065E150(Record_14065E150* pThis, Record_14065E150* pRight);   // 0x000000014065E150
-struct Object_1406587F0;
-void sub_00000001406587F0(Object_1406587F0* pObject);   // 0x00000001406587F0
+T='''struct Record_1405EE790;
+Record_1405EE790* sub_00000001405EE790(Record_1405EE790* pThis, Record_1405EE790* pRight);   // 0x00000001405EE790
+struct Object_1405E8EB0;
+void sub_00000001405E8EB0(Object_1405E8EB0* pObject);   // 0x00000001405E8EB0
 
 struct Record_@VA@
 {
@@ -10,7 +10,7 @@ struct Record_@VA@
 
     Record_@VA@& operator=(Record_@VA@&& tOther)
     {
-        sub_000000014065E150(reinterpret_cast<Record_14065E150*>(this), reinterpret_cast<Record_14065E150*>(&tOther));
+        sub_00000001405EE790(reinterpret_cast<Record_1405EE790*>(this), reinterpret_cast<Record_1405EE790*>(&tOther));
         return *this;
     }
 };
@@ -69,7 +69,7 @@ inline unsigned long long Iterator_@VA@::Position() const
 inline void Ring_@VA@::Destroy(Iterator_@VA@ tFirst, Iterator_@VA@ tLast)
 {
     for (; tFirst != tLast; ++tFirst)
-        sub_00000001406587F0(reinterpret_cast<Object_1406587F0*>(&*tFirst));
+        sub_00000001405E8EB0(reinterpret_cast<Object_1405E8EB0*>(&*tFirst));
 }
 
 // Removes the records from tFirst up to tLast by moving the shorter side over the gap, then drops the slots left over

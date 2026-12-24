@@ -1,0 +1,3 @@
+# 0x1405585B0 (lane 4, 2r-l4k9)
+
+EnTT basic_any manager for a held type made of a string and a few trailing members, copied by a copy constructor (generator /mnt/project-files/d2r/lane4/genheap.py; the same form matched 0x140856630, 0x1407CA480 and 0x1405597F0). best.cpp is the right size; only the copy case is scheduled differently: the game copies the last member through eax and clears eax for the return value after it, ours clears eax first and copies through ecx. Tried on 0x1405585B0: the trailing members as one nested struct copied by assignment (16 bytes short), the float pair as two floats, and an initialiser list (4 bytes short).

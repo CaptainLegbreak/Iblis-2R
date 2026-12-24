@@ -510,7 +510,7 @@ def write_stubs(units):
             continue        # a reconstructed file: source_tree.py owns it now
         os.makedirs(os.path.dirname(p), exist_ok=True)
         out = ['// %s' % fs[0]['blizzard_path'],
-               '// D2R build 95032 - %d functions, %s bytes' % (len(fs), format(sum(x['length'] for x in fs), ',')),
+               '// D2R build 91923 - %d functions, %s bytes' % (len(fs), format(sum(x['length'] for x in fs), ',')),
                '//', '// STATUS: stub - addresses and sizes only, no reconstruction yet', '']
         for x in fs:
             out += ['// %s' % x['va'], '// %s - %d bytes' % (x['name'], x['length']), 'void %s()' % x['name'],

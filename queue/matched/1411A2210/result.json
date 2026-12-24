@@ -1,37 +1,54 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411A2210",
- "target": "Message_00000001411A2210::MergeFrom",
- "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
- ],
+ "target": "sub_00000001411A2210",
+ "problems": [],
  "functions_verified": [
   "0x00000001411A2210"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "4613ec3d1a4ee6f1a0ca8d6c96ed4171fbbc2f88f793e27dca3381c8117c7898",
+ "source_sha256": "efa753fa2f662673b24cd922b753c46d250c3be1320387caff7d120bb2e64e95",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 08:32:19",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx19",
- "attempts": 1,
+ "time": "2026-12-12 22:58:29",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 3,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:37:17",
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T13:09:01Z",
+   "verified": "2026-12-22T21:37:55Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:33:56Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:23:51Z",
+  "released": "2026-12-22 03:32:59Z",
+  "reason": "logic done; count/size register shape differs; see NOTES.md",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_00000001403129F0: ours is 616 bytes, the original is 603",
+  "best": true
+ }
+]

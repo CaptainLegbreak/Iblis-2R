@@ -18,16 +18,16 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
@@ -36,10 +36,10 @@ inline IAllocator* GetAllocator()
 // The game's operator new, inlined everywhere by link-time code generation.
 inline void* __cdecl operator new(size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
 inline void* __cdecl operator new[](size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
-void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405B4DA0
+void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405462D0
 inline void __cdecl operator delete[](void* pMemory) noexcept { operator delete(pMemory); }
 
-void sub_00000001407C3A90(void* pMemory, unsigned long long nBytes) noexcept;   // 0x00000001407C3A90
+void sub_0000000140752EC0(void* pMemory, unsigned long long nBytes) noexcept;   // 0x0000000140752EC0
 
 // The standard allocator as the game links it: new inlined, delete through one shared copy.
 template<class T>
@@ -49,7 +49,7 @@ struct NodeAllocator
     NodeAllocator() noexcept {}
     template<class U> NodeAllocator(const NodeAllocator<U>&) noexcept {}
     __forceinline T* allocate(size_t nCount) { return static_cast<T*>(GetAllocator()->Allocate(nCount * sizeof(T), 16)); }
-    __forceinline void deallocate(T* p, size_t nCount) noexcept { sub_00000001407C3A90(p, nCount * sizeof(T)); }
+    __forceinline void deallocate(T* p, size_t nCount) noexcept { sub_0000000140752EC0(p, nCount * sizeof(T)); }
 };
 template<class T, class U> bool operator==(const NodeAllocator<T>&, const NodeAllocator<U>&) noexcept { return true; }
 template<class T, class U> bool operator!=(const NodeAllocator<T>&, const NodeAllocator<U>&) noexcept { return false; }
@@ -85,8 +85,8 @@ public:
         duplicate,
         duplicateOnCopy
     };
-    CZString(const CZString& other);   // 0x0000000141536560
-    ~CZString();   // 0x00000001415365D0
+    CZString(const CZString& other);   // 0x00000001414A7F20
+    ~CZString();   // 0x00000001414A7F90
     bool operator<(const CZString& other) const
     {
         if (cstr_)
@@ -98,38 +98,38 @@ public:
     int index_;                        // 0x08
 };
 
-class JsonValue_14136C180;
-typedef std::map<CZString, JsonValue_14136C180, std::less<CZString>, NodeAllocator<std::pair<const CZString, JsonValue_14136C180>>> ObjectValues;
+class JsonValue_1412DD920;
+typedef std::map<CZString, JsonValue_1412DD920, std::less<CZString>, NodeAllocator<std::pair<const CZString, JsonValue_1412DD920>>> ObjectValues;
 
-struct Handler_141536560
+struct Handler_1414A7F20
 {
-    virtual ~Handler_141536560();
+    virtual ~Handler_1414A7F20();
     virtual char* makeMemberName(const char* memberName);                      // 0x08
     virtual void releaseMemberName(char* memberName);                          // 0x10
     virtual char* duplicateStringValue(const char* value, unsigned int length = 0xFFFFFFFF);   // 0x18
     virtual void releaseStringValue(char* value);                              // 0x20
 };
-Handler_141536560** sub_0000000141536450();   // 0x0000000141536450
-inline Handler_141536560* valueAllocator() { return *sub_0000000141536450(); }
+Handler_1414A7F20** sub_00000001414A7E10();   // 0x00000001414A7E10
+inline Handler_1414A7F20* valueAllocator() { return *sub_00000001414A7E10(); }
 
-struct Comment_1415364E0;
-void sub_00000001415364E0(Comment_1415364E0* pThis, const char* pText);   // 0x00000001415364E0
+struct Comment_1414A7EA0;
+void sub_00000001414A7EA0(Comment_1414A7EA0* pThis, const char* pText);   // 0x00000001414A7EA0
 
-struct Comment_1415364E0
+struct Comment_1414A7EA0
 {
     char* comment_;                    // 0x00
 
-    Comment_1415364E0();   // 0x00000001407E3970
-    ~Comment_1415364E0();   // 0x00000001415364B0
-    void setComment(const char* text) { sub_00000001415364E0(this, text); }
+    Comment_1414A7EA0();   // 0x0000000140772850
+    ~Comment_1414A7EA0();   // 0x00000001414A7E70
+    void setComment(const char* text) { sub_00000001414A7EA0(this, text); }
 };
-typedef Comment_1415364E0 CommentInfo;
+typedef Comment_1414A7EA0 CommentInfo;
 
-class JsonValue_14136C180
+class JsonValue_1412DD920
 {
 public:
-    JsonValue_14136C180(const JsonValue_14136C180& other);
-    ~JsonValue_14136C180();   // 0x00000001415369E0
+    JsonValue_1412DD920(const JsonValue_1412DD920& other);
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
 
 private:
     union ValueHolder
@@ -146,8 +146,8 @@ private:
     CommentInfo* comments_;    // 0x10
 };
 
-// 0x0000000141536730
-JsonValue_14136C180::JsonValue_14136C180(const JsonValue_14136C180 &other) : type_(other.type_) , comments_(0)
+// 0x00000001414A80F0
+JsonValue_1412DD920::JsonValue_1412DD920(const JsonValue_1412DD920 &other) : type_(other.type_) , comments_(0)
 {
    switch (type_)
    {

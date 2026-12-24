@@ -1,0 +1,68 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+
+extern const char g_00000001417197E0[];   // 0x00000001417197E0
+
+// A string with an inline buffer; the top bit of the capacity marks the inline storage.
+struct String_14133A700
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char szBuffer[16];                      // 0x18
+};
+
+struct Message_14133A360;
+
+struct Message_14133A360
+{
+    void SharedCtor();   // 0x000000014133A360
+    Message_14133A360() : pVtbl(g_00000001417197E0)
+    {
+        tName.pData = tName.szBuffer;
+        tName.nSize = 0;
+        tName.nCapacity = 0x800000000000000fULL;
+        tName.pData[0] = 0;
+        p68 = 0;
+        p70 = 0;
+        n78 = 0;
+        this->SharedCtor();
+    }
+
+    const void* pVtbl;                      // 0x00
+    String_14133A700 tName;                 // 0x08
+    char pad30[0x38];
+    void* p68;                              // 0x68
+    void* p70;                              // 0x70
+    int n78;                                // 0x78
+    char pad7C[0x24];
+};
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+
+// Allocates the object from the default allocator and constructs it: an empty inline string, an empty array, then the
+// rest through 0x14133A360.
+// 0x000000014133A700
+Message_14133A360* sub_000000014133A700()
+{
+    IAllocator* pAllocator = g_pAllocator;
+    if (!pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
+    }
+    return new (pAllocator->Alloc(sizeof(Message_14133A360), 0x10)) Message_14133A360();
+}

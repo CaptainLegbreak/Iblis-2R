@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014066CDE0",
+ "target": "Hash_14066CDE0::Hash_14066CDE0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014066CDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2af3baeb2eaee954b9c67cbe558894931cf2a63ab0daee4f9c9f4cb418db7c4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:41:38",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40"
+}

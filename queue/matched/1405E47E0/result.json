@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E47E0",
+ "target": "sub_00000001405E47E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, HashName"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x00000001405E47E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4cebbff026b3bce63e2e385c6b76f5b477a394974328395e49e6875af2634d43",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:22:36",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 03:27:13",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

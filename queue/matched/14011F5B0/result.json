@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014011F5B0",
+ "target": "Vector_000000014011F6E0::sub_000000014011F5B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UnknownFieldSet_Message::UnknownFieldSet_Message, RepeatedField_Message::RepeatedField_Message, Message_00000001406C7910::Message_00000001406C7910, Message_00000001406C7910::SharedCtor, Message_1406C6E70::Message_1406C6E70, Vector_000000014011F6E0::Destroy, Vector_000000014011F6E0::EraseTail"
+ ],
+ "functions_verified": [
+  "0x000000014011F5B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e8df12e0d4e36d756440efc4fff144e5470019a9481130a5b8ce368b9a9a68a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:48:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

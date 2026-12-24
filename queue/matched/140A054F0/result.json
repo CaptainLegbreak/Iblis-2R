@@ -3,29 +3,34 @@
  "va": "0x0000000140A054F0",
  "target": "sub_0000000140A054F0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): FT_Stream_Seek, FT_Stream_ReadUShort, ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, FT_Stream_Read, tt_prepare_zone, TT_Set_CodeRange, TT_Goto_CodeRange, TT_Run_Context"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
-  "0x0000000140A04C70",
-  "0x0000000140A054F0",
-  "0x0000000140A0CEA0"
+  "0x0000000140A054F0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "2c5058b0d7805138d40f16a0cfc42a922495b934165e937b77e0d41a912e8396",
+ "source_sha256": "c183b5fac91384a2e746c7e32811d4184edf6908065e55f663f9c8ca3141eb39",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 17:37:39",
- "contributor": "claude-lane12",
- "chat": "2r-l12x",
- "attempts": 1,
+ "time": "2026-12-13 07:59:10",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 18:13:13"
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:18Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

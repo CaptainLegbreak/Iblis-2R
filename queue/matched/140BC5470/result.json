@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BC5470",
+ "target": "sub_0000000140BC5470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140BC5470::String_140BC5470, String_140BC5470::~String_140BC5470, Field_140BC5470::Field_140BC5470, Field_140BC5470::~Field_140BC5470, StringView_1401A9400::StringView_1401A9400, Invite_140BC5470::Invite_140BC5470, Invite_140BC5470::~Invite_140BC5470, Message_140BC5470::Message_140BC5470, Message_140BC5470::~Message_140BC5470, operator new, FunctionImplBase::FunctionImplBase, Impl_140BC5470::Impl_140BC5470, Slot_140BC5470::Slot_140BC5470, Slot_140BC5470::~Slot_140BC5470, Friends_140BC5470::Get, Friends_140BC5470::Send, PostString_140BC5470, Localize, Refuse"
+ ],
+ "functions_verified": [
+  "0x0000000140BC5470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3be59b2c4885b0c58e65b221e695269e2eccf8b63f2c2c4a3b34d8b09b3ff301",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:11:40",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

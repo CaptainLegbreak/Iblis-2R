@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405A6720",
+ "target": "sub_00000001405A6720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InitHashMap_1405A6720, InitObjectPool_1405A6720"
+ ],
+ "functions_verified": [
+  "0x00000001405A6720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "884a5264e87e5b15eb4b452c37555ee242e863dd5c9e0e0c643e373885d53d97",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:43:50",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

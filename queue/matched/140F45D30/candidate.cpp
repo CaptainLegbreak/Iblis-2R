@@ -1,60 +1,55 @@
-typedef struct _RTL_CRITICAL_SECTION
+union __declspec(intrin_type) __declspec(align(16)) __m128
 {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-} CRITICAL_SECTION;
-
-extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(CRITICAL_SECTION* lpCriticalSection, unsigned long dwSpinCount);
-
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-
-struct Slot_140F45D30
+    float m128_f32[4];
+    unsigned __int64 m128_u64[2];
+    __int32 m128_i32[4];
+};
+union __declspec(intrin_type) __declspec(align(16)) __m128i
 {
-    char pad00[0x50];
-    unsigned int* pOwner;           // 0x50; the pool's free count, which heads its free list
-    unsigned int nIndex;            // 0x58
-    char pad5C[0x90 - 0x5C];
+    __int8 m128i_i8[16];
+    __int32 m128i_i32[4];
+    __int64 m128i_i64[2];
+};
+extern "C" __m128 _mm_set_ss(float fValue);
+extern "C" __m128i _mm_castps_si128(__m128 vValue);
+extern "C" int _mm_cvtsi128_si32(__m128i vValue);
 
-    Slot_140F45D30();   // 0x0000000140F823E0
+inline int FloatBits(float fValue) { return _mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(fValue))); }
+
+void sub_0000000140794420(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140794420
+
+struct Blob_140F45D30
+{
+    void* pData;    // +0x00
+    int nSize;      // +0x08
+    int nFormat;    // +0x0C
 };
 
-struct Lock_140F45D30
+class Source_140F45D30
 {
-    CRITICAL_SECTION tSection;
-
-    Lock_140F45D30()
-    {
-        InitializeCriticalSectionAndSpinCount(&tSection, 0x20);
-    }
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual float GetId();
 };
 
-struct Pool_140F45D30
+struct Owner_140F45D30
 {
-    void* pHead;                    // 0x00
-    Lock_140F45D30 tLock;                // 0x08
-    unsigned int nFree;             // 0x30
-    unsigned char aFree[128];         // 0x34
-    Slot_140F45D30 aSlots[128];            // 0xB8
+    char pad00[0x18];
+    Source_140F45D30* pSource;   // +0x18
 
-    Pool_140F45D30() : pHead(nullptr), nFree(128)
-    {
-        for (unsigned int i = 0; i < 128; ++i)
-        {
-            aFree[i] = (unsigned char)i;
-            aSlots[i].pOwner = &nFree;
-            aSlots[i].nIndex = i;
-        }
-    }
+    bool Apply(const Blob_140F45D30* pBlob);
 };
 
-// Constructor: an empty head, a lock with a spin count of 32, and 128 free slots numbered in order.
 // 0x0000000140F45D30
-Pool_140F45D30* sub_0000000140F45D30(Pool_140F45D30* pThis)
+bool Owner_140F45D30::Apply(const Blob_140F45D30* pBlob)
 {
-    return new (pThis) Pool_140F45D30();
+    if (!pSource || !pBlob->pData || !pBlob->nSize || pBlob->nFormat != 4)
+    {
+        return false;
+    }
+    const int nSize = pBlob->nSize;
+    float fId = pSource->GetId();
+    sub_0000000140794420((unsigned int*)pBlob->pData, FloatBits(fId), nSize);
+    return true;
 }

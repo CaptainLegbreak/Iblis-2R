@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A7B20",
+ "target": "sub_00000001413A7B20",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413A7B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4205aeb34458c2cd2d4075e20e9ac3e2706e24c54c1f1cd97ecad887398b82ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 17:59:47",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:35:19",
+   "released": "2026-12-13 06:39:38",
+   "reason": "short-identifier check: only the text pointer register differs (original r10 keeps rcx/r9 order differently, 13 bytes); tried hoisting the loop bound",
+   "compiles": 3,
+   "distance": 13,
+   "last_problem": "sub_00000001413A7B20: 13 byte(s) differ, first at +0x5: ours c9 85 d2 79 11 49 c7 c0 / original d1 85 d2 79 11 49 c7 c0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16"
+}

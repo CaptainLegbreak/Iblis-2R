@@ -72,27 +72,27 @@ class SubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SubscribeRequest* New() const;   // 0x0000000141250CE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141251030
+  SubscribeRequest* New() const;   // 0x00000001411CC340
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CC690
   void CopyFrom(const SubscribeRequest& from);
   void MergeFrom(const SubscribeRequest& from);
-  void Clear();   // 0x0000000141250D50
-  bool IsInitialized() const;   // 0x0000000141251170
+  void Clear();   // 0x00000001411CC3B0
+  bool IsInitialized() const;   // 0x00000001411CC7D0
 
-  int ByteSize() const;   // 0x0000000141250FD0
+  int ByteSize() const;   // 0x00000001411CC630
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141250DD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CC430
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141250EA0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141250F70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CC500
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CC5D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412511B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CC810
 
   // nested types ----------------------------------------------------
 
@@ -122,7 +122,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;   // 0x0000000141E10138
+  static SubscribeRequest* default_instance_;   // 0x0000000141D20F10
 };
 // -------------------------------------------------------------------
 
@@ -153,27 +153,27 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UnsubscribeRequest* New() const;   // 0x0000000141251270
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141251470
+  UnsubscribeRequest* New() const;   // 0x00000001411CC8D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CCAD0
   void CopyFrom(const UnsubscribeRequest& from);
   void MergeFrom(const UnsubscribeRequest& from);
-  void Clear();   // 0x0000000141250D50
-  bool IsInitialized() const;   // 0x00000001412515B0
+  void Clear();   // 0x00000001411CC3B0
+  bool IsInitialized() const;   // 0x00000001411CCC10
 
-  int ByteSize() const;   // 0x0000000141251410
+  int ByteSize() const;   // 0x00000001411CCA70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141250DD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CC430
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412512E0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412513B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CC940
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CCA10
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412515F0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CCC50
 
   // nested types ----------------------------------------------------
 
@@ -203,14 +203,14 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;   // 0x0000000141E10128
+  static UnsubscribeRequest* default_instance_;   // 0x0000000141D20F00
 };
 // -------------------------------------------------------------------
 
 class PublishRequest : public ::google::protobuf::Message {
  public:
   PublishRequest();
-  virtual ~PublishRequest();   // 0x0000000141251680
+  virtual ~PublishRequest();   // 0x00000001411CCCE0
 
   PublishRequest(const PublishRequest& from);
 
@@ -234,27 +234,27 @@ class PublishRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PublishRequest* New() const;   // 0x00000001412516E0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141251D10
+  PublishRequest* New() const;   // 0x00000001411CCD40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CD370
   void CopyFrom(const PublishRequest& from);
   void MergeFrom(const PublishRequest& from);
-  void Clear();   // 0x0000000141251750
-  bool IsInitialized() const;   // 0x0000000141251E50
+  void Clear();   // 0x00000001411CCDB0
+  bool IsInitialized() const;   // 0x00000001411CD4B0
 
-  int ByteSize() const;   // 0x0000000141251C00
+  int ByteSize() const;   // 0x00000001411CD260
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412517F0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CCE50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141251A00
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141251B50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CD060
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CD1B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141251EC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CD520
 
   // nested types ----------------------------------------------------
 
@@ -265,7 +265,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::Target& target() const;
-  ::bgs::protocol::notification::v1::Target* mutable_target();   // 0x000000014111EA60
+  ::bgs::protocol::notification::v1::Target* mutable_target();   // 0x000000014109A330
   inline ::bgs::protocol::notification::v1::Target* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v1::Target* target);
 
@@ -274,7 +274,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_notification();
   static const int kNotificationFieldNumber = 2;
   inline const ::bgs::protocol::notification::v1::Notification& notification() const;
-  ::bgs::protocol::notification::v1::Notification* mutable_notification();   // 0x000000014111EB20
+  ::bgs::protocol::notification::v1::Notification* mutable_notification();   // 0x000000014109A3F0
   inline ::bgs::protocol::notification::v1::Notification* release_notification();
   inline void set_allocated_notification(::bgs::protocol::notification::v1::Notification* notification);
 
@@ -296,7 +296,7 @@ class PublishRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static PublishRequest* default_instance_;   // 0x0000000141E10130
+  static PublishRequest* default_instance_;   // 0x0000000141D20F08
 };
 // ===================================================================
 
@@ -413,7 +413,7 @@ inline const ::bgs::protocol::notification::v1::Target& PublishRequest::target()
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.PublishRequest.target)
   return target_ != NULL ? *target_ : *default_instance_->target_;
 }
-#ifndef IBLIS_KEPT_PublishRequest_target   // retail also has this accessor at 0x000000014111EA60
+#ifndef IBLIS_KEPT_PublishRequest_target   // retail also has this accessor at 0x000000014109A330
 inline ::bgs::protocol::notification::v1::Target* PublishRequest::mutable_target() {
   set_has_target();
   if (target_ == NULL) target_ = new ::bgs::protocol::notification::v1::Target;
@@ -456,7 +456,7 @@ inline const ::bgs::protocol::notification::v1::Notification& PublishRequest::no
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.PublishRequest.notification)
   return notification_ != NULL ? *notification_ : *default_instance_->notification_;
 }
-#ifndef IBLIS_KEPT_PublishRequest_notification   // retail also has this accessor at 0x000000014111EB20
+#ifndef IBLIS_KEPT_PublishRequest_notification   // retail also has this accessor at 0x000000014109A3F0
 inline ::bgs::protocol::notification::v1::Notification* PublishRequest::mutable_notification() {
   set_has_notification();
   if (notification_ == NULL) notification_ = new ::bgs::protocol::notification::v1::Notification;

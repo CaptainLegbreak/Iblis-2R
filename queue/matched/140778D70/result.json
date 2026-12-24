@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140778D70",
+ "target": "Object_140778D70::~Object_140778D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Release_140779710, Ref_140778D70::~Ref_140778D70, SharedRef_140778D70::~SharedRef_140778D70, SlotArray_140778D70::~SlotArray_140778D70"
+ ],
+ "functions_verified": [
+  "0x0000000140778D70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20",
+   "callee": "0x0000000140779710",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9c6adebb0a0f28e87b91a20ee93f1b0818fcde3a239c7cd5054e93cfab25d13f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:55:47",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lqct",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 01:42:15",
+   "released": "2026-12-20 01:47:40",
+   "reason": "only xor edx: needs dropped-args entry 0x140779710 arg 1 (3 sites, none set rdx)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Object_140778D70::~Object_140778D70+0x23: sub_0000000140779710 is marked 0x140779710 but the original uses 0xcbc69eb7"
+  },
+  {
+   "chat": "2r-ql9b",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 22:42:21Z",
+   "released": "2026-12-21 22:42:56Z",
+   "reason": "needs LTCG strip and home-slot pass together; matcher runs them separately (asked)",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Object_140778D70::~Object_140778D70+0x23: sub_0000000140779710 is marked 0x140779710 but the original uses 0xcbc69eb7"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

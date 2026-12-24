@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120E1A0",
+ "target": "Message_14120E1A0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14120E1A0::HasFields, WriteUInt64ToArray, _K::?$RepeatedField::size, _K::?$RepeatedField::Get, Message_14120E1A0::sub, Message_14120E1A0::values_size, Message_14120E1A0::values"
+ ],
+ "functions_verified": [
+  "0x00000001409F1DD0",
+  "0x000000014120E1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "319a673e49e936808fc98d02e2a5e499729e6fe9eb1892a5b12b0ff0136c3c12",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:30:00",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s04k",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:54:36",
+   "released": "2026-12-16 14:00:33",
+   "reason": "unlisted LTCG dropped arg: only diff is our 'mov ecx, 1' before the call to 0x141211390 (probe without rcx setup is EQUAL, 163 B); all 5 call sites leave the field number unset; needs dropped [0] for 0x141211390 in ltcg_dropped_args.json",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Metadata_14120E1A0::HasFields, WriteUInt64ToArray, _K::?$RepeatedField::size, _K::?$RepeatedField::Get, Message_14120E1A0::sub, Message_14120E1A0::values_size, Message_14120E1A0::values",
+   "best": true
+  },
+  {
+   "chat": "2r-m2sf",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:08:44",
+   "released": "2026-12-16 15:13:03",
+   "reason": "unlisted LTCG dropped arg: 0x141211390 never reads rcx, 0/5 call sites set it; honest candidate is EQUAL unmodified once ltcg_dropped_args.json has dropped [0] (manual) for it; do not submit the old void*/this probe",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "Message_14120E1A0::Serialize+0x32: sub_0000000141211390 is marked 0x141211390 but the original uses 0x1746efdb1"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

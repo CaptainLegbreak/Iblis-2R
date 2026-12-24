@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 05:31:07Z",
+  "reason": "SSE gradient-noise sample (permutation table 1415E86E0, four lerps on __m128 vectors via shuffles); needs an intrinsics-level rewrite"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-21 07:28:46Z",
+  "reason": "intrinsic-heavy noise lookup with a 4x4 transpose; outlined in NOTES.md"
+ }
+]

@@ -1,6 +1,6 @@
 import itertools
 S=open('h0.cpp').read(); hd=S[:S.index('namespace\n')]
-V='140B74950'; T='Entry_'+V; L='Less_'+V
+V='140AFA9E0'; T='Entry_'+V; L='Less_'+V
 n=0
 for prom,topf,argord,popv,sortf,ref,mk in itertools.product((0,1),(0,1),(0,1),(0,1),(0,1,2),('&&',' ','const &'),(0,1)):
     tv={'&&':T+'&& tValue',' ':T+' tValue','const &':'const '+T+'& tValue'}[ref]
@@ -40,6 +40,6 @@ for prom,topf,argord,popv,sortf,ref,mk in itertools.product((0,1),(0,1),(0,1),(0
     if sortf==0: Q='    for (; pLast - pFirst > 1; %s)\n    {\n%s%s    }\n'%(dec,pop,call('0',cnt))
     elif sortf==1: Q='    while (pLast - pFirst > 1)\n    {\n%s%s%s    }\n'%(pop,call('0',cnt),'        --pLast;\n' if popv else '')
     else: Q='    long long nCount = pLast - pFirst;\n    while (nCount > 1)\n    {\n%s        nCount = pLast - pFirst%s;\n        %s%s    }\n'%(pop[:-8],' - 1' if popv else '',call('0','nCount'),'        --pLast;\n' if popv else '')
-    tail=S[S.index('// 0x0000000140B74950'):]
+    tail=S[S.index('// 0x0000000140AFA9E0'):]
     open('he_%d%d%d%d%d%s%d.cpp'%(prom,topf,argord,popv,sortf,{'&&':'m',' ':'v','const &':'c'}[ref],mk),'w').write(hd+'namespace\n{\n'+P+A+'}\n\n'+M+'__forceinline void SortHeap_%s(%s* pFirst, %s* pLast, %s tLess)\n{\n%s}\n\n'%(V,T,T,L,Q)+tail); n+=1
 print(n)

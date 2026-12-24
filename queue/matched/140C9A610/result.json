@@ -1,7 +1,7 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C9A610",
- "target": "Setter::operator()",
+ "target": "sub_0000000140C9A610",
  "problems": [],
  "functions_verified": [
   "0x0000000140C9A610"
@@ -9,27 +9,27 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "daabcd6a1f67a6961b5f884c4cd9d87d17fc073fc3d3ec4dd428efb8c1e43050",
+ "source_sha256": "1106828da4ea79a573604fd436864b27392550dfdf043926f4c2fede77f1cf4d",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 18:18:59",
+ "time": "2026-12-16 13:37:11",
  "contributor": "claude",
- "chat": "2r-lf04",
+ "chat": "2r-t02a",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-cl08",
+   "chat": "2r-hhbb",
    "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:02:27",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "claimed": "2026-12-12 22:07:41",
+   "released": "2026-12-12 22:14:17",
+   "reason": "block layout only (54 vs 52): original's null-heap return epilogue sits between the heap test and the inline path; every shape puts it last with an extra jmp; see NOTES",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C9A610: ours is 54 bytes, the original is 52",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-20 21:23:34"
+ "verified": "2026-12-15 22:59:59"
 }

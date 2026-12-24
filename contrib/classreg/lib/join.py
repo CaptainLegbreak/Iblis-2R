@@ -29,7 +29,7 @@ struct Settings
     Settings With(const Settings& tOther) const
     {
         Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 };
@@ -50,7 +50,7 @@ SCX={'none':rgen.SC['none'],'cap':rgen.SC['cap'],'on':rgen.SC['on'],'kind':'''  
 'on38':'''    // The same for the fourth handler.
     Settings(int, void* pfnCall) : nFlags(0), p48(0), n50(0)
     {
-'''+rgen.zr(['08','18','28','58'])+'''        tHandler38.Set(sub_00000001403264A0(0), pfnCall);
+'''+rgen.zr(['08','18','28','58'])+'''        tHandler38.Set(sub_00000001402DCFB0(0), pfnCall);
     }
 '''}
 SCX['cpy']=rgen.SC['cpy']
@@ -65,7 +65,7 @@ SCX['cpyk']='''    // A kind, joined with others.
         n50 = n;
         const __m128i tNone58 = {};
         _mm_storeu_si128((__m128i*)&szCaption, tNone58);
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 '''
 SCX['cpy38']='''    // The settings of the fourth handler, joined with others.
@@ -79,12 +79,12 @@ SCX['cpy38']='''    // The settings of the fourth handler, joined with others.
         n50 = 0;
         const __m128i tNone58 = {};
         _mm_storeu_si128((__m128i*)&szCaption, tNone58);
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 '''
 def conv(s,ks,exprs):
     i=s.index('struct Handler\n'); j=s.index('// Registers the class')
-    pre='' if 'sub_00000001403264A0(void* pValue);' in s[:i] else rgen.V3264
+    pre='' if 'sub_00000001402DCFB0(void* pValue);' in s[:i] else rgen.V3264
     if '%s Apply' : pass
     s=s[:i]+pre+HD+ST%(''.join(SCX[k]+'\n' for k in ks)+CP)+s[j:]
     return exprs(s)

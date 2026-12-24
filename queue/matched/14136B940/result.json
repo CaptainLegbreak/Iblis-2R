@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136B940",
+ "target": "sub_000000014136B940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141397950, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_141397950::~Base_141397950"
+ ],
+ "functions_verified": [
+  "0x000000014136B940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d427de0b2653e466e44f96ac05bae6c9cec997490548a35266fd7eec34f085b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:15:20",
+ "contributor": "claude",
+ "chat": "2r-egp9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-sjtr",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:11:01",
+   "released": "2026-12-20 13:12:21",
+   "reason": "clone draft: twin destructor name mismatch, illegal global destructor",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\bf_work\\work\\14136B940\\candidate.cpp(89): error C2588: '::~Object_14136B8E0': illegal global destructor"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 13:22:31",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

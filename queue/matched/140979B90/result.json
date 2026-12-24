@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140979B90",
+ "target": "sub_0000000140979B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_Seek, tt_face_lookup_table"
+ ],
+ "functions_verified": [
+  "0x0000000140979B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ee72b8bb8de453bf25a34863e81170567e260785c8b4696ecd1372902f1cae81",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:35:21",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:51:44",
+   "released": "2026-12-16 13:54:35",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37"
+}

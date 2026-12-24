@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413153D0",
+ "target": "sub_00000001413153D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_140BF1100::~String_140BF1100, Object_140BF1100::~Object_140BF1100, ??_GObject_140BF1100@@QEAAPEAXI@Z, Delete_140BF1100"
+ ],
+ "functions_verified": [
+  "0x00000001413153D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c452c10b460774e1a9d7a851a1cd1c1a5962d64e58588d477f39d2b9d007c1f8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:18:14",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

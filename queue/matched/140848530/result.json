@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140848530",
+ "target": "sub_0000000140848530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_140848530::Data, MetaAny_140848530::~MetaAny_140848530, SwapAny_140848530, Swap_140848530, Swap_140848530, FindConv_140848530"
+ ],
+ "functions_verified": [
+  "0x0000000140848530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "121c6349fc24ab363ee4eb65af2bf3aee478e723aac2680640f50a94092b428a",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 02:19:07",
+ "contributor": "claude-cloud",
+ "chat": "2r-lqct",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:20:07"
+}

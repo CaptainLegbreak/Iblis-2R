@@ -1,12 +1,12 @@
 # whole source from the image: b = builder(VA); b(o,w) gives the source that nx()/crv()/run() take
 import dec as D
 from cr import *
-FLOATM={0x140F07190,0x140F07A50,0x140F78AC0}
+FLOATM={0x140E82E60,0x140E83720,0x140EF4790}
 def plan(va):
     ev=D.dec(va); mem=[]; pend=None
     ev=[('call',)+e[1:]+(('+',) if i+1<len(ev) and ev[i+1][0]=='add' and isinstance(e[4],str) and not(isinstance(e[5],tuple) and e[5][0]=='abs') else ()) if e[0]=='call' else e for i,e in enumerate(ev)]
     for e in ev:
-        if e[0]=='call' and e[1]==0x140F072E0: mem[-1]['ap'].append((e[5].replace('\n','\\n'),'call')); continue
+        if e[0]=='call' and e[1]==0x140E82FB0: mem[-1]['ap'].append((e[5].replace('\n','\\n'),'call')); continue
         if e[0]=='call': mem.append(dict(fn=e[1],name=e[4] if isinstance(e[4],str) else None,ap=[],add=e[-1]=='+' )); pend=mem[-1] if mem[-1]['add'] else None
         elif e[0]=='add':
             if pend: pend=None
@@ -43,7 +43,7 @@ HB=["""    unsigned int nCount = tOther.tEntries.nSize;
     {
         unsigned int nTotal = pOwn->tEntries.nSize + nCount;
         if (nTotal > pOwn->tEntries.nCapacity)
-            sub_0000000140816520((Array_140816520*)&pOwn->tEntries, nTotal);
+            sub_00000001407A5400((Array_1407A5400*)&pOwn->tEntries, nTotal);
         for (unsigned int i = 0; i < nCount; ++i)
         {
             Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);
@@ -76,7 +76,7 @@ PN="""
             if (nNew < nNeeded)
                 return 0;
         }
-        return sub_0000000140816520((Array_140816520*)&tEntries, nNew);
+        return sub_00000001407A5400((Array_1407A5400*)&tEntries, nNew);
     }
 """
 NAT='''    // How much room to make for n elements.
@@ -95,7 +95,7 @@ NAT='''    // How much room to make for n elements.
             unsigned int nNew = Grown(nNeeded);
             if (nNew < nNeeded)
                 return -1;
-            if (!sub_0000000140816520((Array_140816520*)this, nNew))
+            if (!sub_00000001407A5400((Array_1407A5400*)this, nNew))
                 return -1;
         }
         nSize = nIndex + 1;
@@ -111,7 +111,7 @@ NATJ='''    unsigned int nCount = tOther.tEntries.nSize;
         EntryArray& tMine = pOwn->tEntries;
         unsigned int nTotal = tMine.nSize + nCount;
         if (nTotal > tMine.nCapacity)
-            sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+            sub_00000001407A5400((Array_1407A5400*)&tMine, nTotal);
         for (unsigned int i = 0; i < nCount; ++i)
         {
             Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);
@@ -171,7 +171,7 @@ JOINM='''    // Joins other settings of the same kind with these.
             EntryArray& tMine = tEntries;
             unsigned int nTotal = tMine.nSize + nCount;
             if (nTotal > tMine.nCapacity)
-                sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+                sub_00000001407A5400((Array_1407A5400*)&tMine, nTotal);
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 const Entry& tFrom = tOther.tEntries.pData[i];
@@ -185,12 +185,12 @@ JOINM='''    // Joins other settings of the same kind with these.
             aLimits[0] = tOther.aLimits[0];
         if (tOther.nFlags & 2)
             aLimits[1] = tOther.aLimits[1];
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 
 '''
 def joinm(t):
-    # the join is a method of the settings (0x140F072E0 is equal with it)
+    # the join is a method of the settings (0x140E82FB0 is equal with it)
     if 'MemberInfo* MemberInfo::ApplyHere(' not in t: return t
     i=t.index('__forceinline MemberInfo* MemberInfo::ApplyHere('); j=t.index('\n}\n',i)+3
     if 'tMine.PushBack' not in t[i:j]: return t
@@ -206,7 +206,7 @@ def natural(t):
     return t
 def here(t,hv=0):
     k='    // Joins the settings of a number member with this one\'s.\n'; assert k in t
-    t=t.replace(k,'    // Joins the settings of a whole number member with this one\'s.\n    MemberInfo* sub_0000000140F072E0(const struct IntSettings& tOther);   // 0x0000000140F072E0\n    // The same where the compiler put it in place.\n    __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);\n\n'+k,1)
+    t=t.replace(k,'    // Joins the settings of a whole number member with this one\'s.\n    MemberInfo* sub_0000000140E82FB0(const struct IntSettings& tOther);   // 0x0000000140E82FB0\n    // The same where the compiler put it in place.\n    __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);\n\n'+k,1)
     B="""__forceinline MemberInfo* MemberInfo::ApplyHere(const IntSettings& tOther)
 {
     IntSettings* pOwn = (IntSettings*)((char*)this + 0x40);
@@ -216,7 +216,7 @@ def here(t,hv=0):
         pOwn->aLimits[0] = tOther.aLimits[0];
     if (tOther.nFlags & 2)
         pOwn->aLimits[1] = tOther.aLimits[1];
-    sub_00000001407EED70((Settings_1407EED70*)pOwn, (const Settings_1407EED70*)&tOther);
+    sub_000000014077DC50((Settings_14077DC50*)pOwn, (const Settings_14077DC50*)&tOther);
     return this;
 }
 
@@ -231,10 +231,10 @@ struct %(T)s
     %(f)s a[%(n)d];
 
 %(ctor)s};
-struct Settings_140F803B0;
-void sub_0000000140F803B0(Settings_140F803B0* pThis, Settings_140F803B0* pOther);   // 0x0000000140F803B0
-struct Settings_140F07C20;
-void sub_0000000140F07C20(Settings_140F07C20* pThis, Settings_140F07C20* pOther);   // 0x0000000140F07C20
+struct Settings_140EFC080;
+void sub_0000000140EFC080(Settings_140EFC080* pThis, Settings_140EFC080* pOther);   // 0x0000000140EFC080
+struct Settings_140E838F0;
+void sub_0000000140E838F0(Settings_140E838F0* pThis, Settings_140E838F0* pOther);   // 0x0000000140E838F0
 struct %(E)s
 {
     void* pData;                        // 0x00
@@ -245,10 +245,10 @@ struct %(E)s
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pData, 0);
             else
-                sub_00000001407E3030(pData, 0);
+                sub_0000000140771F10(pData, 0);
             pData = 0;
         }
     }
@@ -273,21 +273,21 @@ PIN="""// A counted reference, a list of them and the named values of a member t
 struct Reference
 {
     void* p;
-    ~Reference();   // 0x00000001407EA300
+    ~Reference();   // 0x00000001407791E0
 };
 struct ReferenceList
 {
     void* pData;                        // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
-    ~ReferenceList();   // 0x00000001407E9A20
+    ~ReferenceList();   // 0x0000000140778900
 };
 struct ReferenceEntries
 {
     void* pData;                        // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
-    ~ReferenceEntries();   // 0x00000001407EA5F0
+    ~ReferenceEntries();   // 0x00000001407794D0
 };
 
 // The settings of a member that holds a list of references.
@@ -297,33 +297,33 @@ struct PinSettings : Settings
     ReferenceList tStart;               // 0x78
     ReferenceEntries tEntries;          // 0x88
 
-    PinSettings();   // 0x0000000140F69940
+    PinSettings();   // 0x0000000140EE5610
     explicit PinSettings(struct Handler18* pfnCall) : PinSettings()
     {
-        tHandler18.Set(sub_00000001403264A0(0), (void*)pfnCall);
+        tHandler18.Set(sub_00000001402DCFB0(0), (void*)pfnCall);
     }
 };
-struct Settings_140F69D70;
-void sub_0000000140F69D70(Settings_140F69D70* pThis, Settings_140F69D70* pOther);   // 0x0000000140F69D70
+struct Settings_140EE5A40;
+void sub_0000000140EE5A40(Settings_140EE5A40* pThis, Settings_140EE5A40* pOther);   // 0x0000000140EE5A40
 inline MemberInfo* MemberInfo::Apply(const PinSettings& tSettings)
 {
-    sub_0000000140F69D70((Settings_140F69D70*)((char*)this + 0x40), (Settings_140F69D70*)&tSettings);
+    sub_0000000140EE5A40((Settings_140EE5A40*)((char*)this + 0x40), (Settings_140EE5A40*)&tSettings);
     return this;
 }
 
 """
 OUTJ="""// The settings of a number member joined with others, as a new object.
-// 0x0000000140F76B20
+// 0x0000000140EF27F0
 static __declspec(noinline) IntSettings operator<<(const IntSettings& tFirst, const IntSettings& tSecond)
 {
     IntSettings tResult(tFirst);
-    sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tSecond);
+    sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tSecond);
     return tResult;
 }
 
 """
 def outj(t):
-    k='    IntSettings(const IntSettings& tOther);   // 0x0000000140F075D0\n'; assert k in t
+    k='    IntSettings(const IntSettings& tOther);   // 0x0000000140E832A0\n'; assert k in t
     t=t.replace(k,'    __forceinline IntSettings(const IntSettings& tOther)\n        : Settings(tOther), tRange(tOther.tRange), nStart(tOther.nStart), tEntries(tOther.tEntries)\n    {\n    }\n',1)
     t=t.replace('    int aLimits[3];                   // 0x68\n','    IntRange tRange;                    // 0x68\n    int nStart;                         // 0x70\n',1)
     k='    IntSettings(int nWhich, int tValue) : Settings(&tEntries)\n    {\n        aLimits[nWhich] = tValue;\n        nFlags = 1 << nWhich;\n    }\n'; assert k in t
@@ -336,7 +336,7 @@ struct IntRange
 };
 
 // The settings of a number member""",1)
-    t=t.replace('    __forceinline ~EntryArray()\n','    EntryArray(const EntryArray& tOther);   // 0x0000000140F07550\n    __forceinline ~EntryArray()\n',1)
+    t=t.replace('    __forceinline ~EntryArray()\n','    EntryArray(const EntryArray& tOther);   // 0x0000000140E83220\n    __forceinline ~EntryArray()\n',1)
     a='Handler(const Handler& tOther) { pfnCall'
     if a in t: t=t.replace(a,'Handler(const Handler& tOther) : pObject(0), pfnCall(0) { pfnCall')
     t=t.replace('    Settings(const Settings& tOther)\n','    __forceinline Settings(const Settings& tOther)\n',1)
@@ -349,13 +349,13 @@ struct TextData
     virtual void Destroy(int nFlags);
     volatile long nRefs;                // 0x08
 };
-struct SharedRef_0000000140614050;
-struct Shared_0000000140614050;
-void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
+struct SharedRef_00000001405A5060;
+struct Shared_00000001405A5060;
+void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared);   // 0x00000001405AD780
 struct TextRef
 {
     TextData* pData;
-    void Assign(TextData* pOther) { sub_000000014061D0E0((SharedRef_0000000140614050*)this, (Shared_0000000140614050*)pOther); }
+    void Assign(TextData* pOther) { sub_00000001405AD780((SharedRef_00000001405A5060*)this, (Shared_00000001405A5060*)pOther); }
 };
 struct Text : TextRef
 {
@@ -377,23 +377,23 @@ struct Text : TextRef
         if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
         {
             pOld->Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pOld, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pOld, 0);
             else
-                sub_00000001407E3030(pOld, 0);
+                sub_0000000140771F10(pOld, 0);
         }
     }
 };
 
-Text sub_00000001407E4900(const char* szText);   // 0x00000001407E4900
+Text sub_00000001407737E0(const char* szText);   // 0x00000001407737E0
 inline Text::Text(const char* szText)
 {
     pData = 0;
-    *this = sub_00000001407E4900(szText);
+    *this = sub_00000001407737E0(szText);
 }
 
 struct TextSettings;
-TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140F696D0
+TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140EE53A0
 
 // The settings of a text member: its limits, the text it starts with and named values.
 struct TextSettings : Settings
@@ -403,20 +403,20 @@ struct TextSettings : Settings
     unsigned int nEntries;              // 0x88
     unsigned int nCapacity;             // 0x8C
 
-    TextSettings();   // 0x00000001407EA790
+    TextSettings();   // 0x0000000140779670
     explicit TextSettings(const char* szStart) : TextSettings(Text(szStart)) {}
     explicit TextSettings(const Text& tStart) : TextSettings()
     {
         aLimits[2].Assign(tStart.pData);
         nFlags = 4;
     }
-    ~TextSettings();   // 0x00000001407E9E90
+    ~TextSettings();   // 0x0000000140778D70
 };
-struct Settings_140F69BA0;
-void sub_0000000140F69BA0(Settings_140F69BA0* pThis, Settings_140F69BA0* pOther);   // 0x0000000140F69BA0
+struct Settings_140EE5870;
+void sub_0000000140EE5870(Settings_140EE5870* pThis, Settings_140EE5870* pOther);   // 0x0000000140EE5870
 inline MemberInfo* MemberInfo::Apply(const TextSettings& tSettings)
 {
-    sub_0000000140F69BA0((Settings_140F69BA0*)((char*)this + 0x40), (Settings_140F69BA0*)&tSettings);
+    sub_0000000140EE5870((Settings_140EE5870*)((char*)this + 0x40), (Settings_140EE5870*)&tSettings);
     return this;
 }
 
@@ -428,19 +428,19 @@ def text(t):
     i=t.index('// Registers the class with'); b=re.sub(r'TextSettings\(\?None\)','TextSettings(Text())',t[i:])
     if '#include <intrin.h>' not in t: t='// iblis: std:c++17\n#include <intrin.h>\n'+t[len('// iblis: std:c++17\n'):]; i=t.index('// Registers the class with')
     return t[:i]+'\n'.join(shl(l,'TextSettings') if 'Apply(TextSettings(' in l else l for l in b.split('\n'))
-A8INL=(0x140FB9E20,)
+A8INL=(0x140F35B50,)
 A8="""// The value of a list's element, four numbers, left as it is at first.
 struct FourNumbers
 {
     int a[4];                           // 0x00
-    FourNumbers();   // 0x00000001403264A0
+    FourNumbers();   // 0x00000001402DCFB0
     // iblis: differs an empty constructor, folded with the functions that return their argument
 };
 // The same for four switches.
 struct FourSwitches
 {
     bool a[4];                          // 0x00
-    FourSwitches();   // 0x00000001403264A0
+    FourSwitches();   // 0x00000001402DCFB0
     // iblis: differs an empty constructor, folded with the functions that return their argument
 };
 
@@ -481,13 +481,13 @@ struct Traits90
     __forceinline Traits90() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 """
-VISF=(0x140FB9E20,0x140F62F10)
+VISF=(0x140F35B50,0x140EDEBE0)
 VIS="""// A counted text reference that is copied out of line, and one that is copied in place.
-struct Ref_140614030
+struct Ref_1405A5040
 {
     TextData* pData;
-    Ref_140614030* sub_0000000140614030(const Ref_140614030* pOther);   // 0x0000000140614030
-    Ref_140614030(const Ref_140614030& tOther) { sub_0000000140614030(&tOther); }
+    Ref_1405A5040* sub_00000001405A5040(const Ref_1405A5040* pOther);   // 0x00000001405A5040
+    Ref_1405A5040(const Ref_1405A5040& tOther) { sub_00000001405A5040(&tOther); }
 };
 struct TextStart : TextRef
 {
@@ -503,29 +503,29 @@ struct TextEntries
     void* pData;                        // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
-    TextEntries(const TextEntries& tOther) { sub_0000000140F69890((Tail_140F69890*)this, (const Tail_140F69890*)&tOther); }
+    TextEntries(const TextEntries& tOther) { sub_0000000140EE5560((Tail_140EE5560*)this, (const Tail_140EE5560*)&tOther); }
 };
 
 """
 def visible(t):
-    t=t.replace("struct TextSettings;\nTextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140F696D0\n","struct Tail_140F69890;\nTail_140F69890* sub_0000000140F69890(Tail_140F69890* pThis, const Tail_140F69890* pOther);   // 0x0000000140F69890\n"+VIS,1)
+    t=t.replace("struct TextSettings;\nTextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140EE53A0\n","struct Tail_140EE5560;\nTail_140EE5560* sub_0000000140EE5560(Tail_140EE5560* pThis, const Tail_140EE5560* pOther);   // 0x0000000140EE5560\n"+VIS,1)
     a=t.index("    TextRef aLimits[3]; "); b=t.index("    explicit TextSettings(const char*",a)
-    t=t[:a]+"""    Ref_140614030 aLimits[2];           // 0x68: the smallest and the largest
+    t=t[:a]+"""    Ref_1405A5040 aLimits[2];           // 0x68: the smallest and the largest
     TextStart tStart;                   // 0x78: the text it starts with
     TextEntries tEntries;               // 0x80
 
     __forceinline TextSettings(const TextSettings& tOther) = default;
-    TextSettings();   // 0x00000001407EA790
+    TextSettings();   // 0x0000000140779670
 """+t[b:]
     t=t.replace("const Text& tStart) : TextSettings()","const Text& tStartIn) : TextSettings()").replace("aLimits[2].Assign(tStart.pData);","tStart.Assign(tStartIn.pData);")
     t=t.replace("    Handler(const Handler& tOther) { pfnCall","    Handler(const Handler& tOther) : pObject(0), pfnCall(0) { pfnCall",1).replace("    Settings(const Settings& tOther)\n","    __forceinline Settings(const Settings& tOther)\n",1)
-    k="struct Settings_140F69BA0;"
+    k="struct Settings_140EE5870;"
     return t.replace(k,"""// The settings of a text member joined with others, as a new object.
-// 0x0000000140F696D0
+// 0x0000000140EE53A0
 static __declspec(noinline) TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond)
 {
     TextSettings tResult(tFirst);
-    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);
+    sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tSecond);
     return tResult;
 }
 
@@ -533,19 +533,19 @@ static __declspec(noinline) TextSettings operator<<(const TextSettings& tFirst, 
 def starts(t):
     k='// Registers the class with'
     out=''
-    for n,a,c in (('NumberStart','140F6BE30','that starts with a value'),('NumberLowest','140F6BE80','with a smallest value')):
+    for n,a,c in (('NumberStart','140EE7B00','that starts with a value'),('NumberLowest','140EE7B50','with a smallest value')):
         if n+'(' in t: out+='// The settings of a number member %s.\nNumberSettings sub_0000000%s(const float& tValue);   // 0x0000000%s\n\n'%(c,a,a); t=t.replace(n+'(','sub_0000000%s('%a)
     return t.replace(k,out+k,1)
-DTF=(0x140F00BB0,0x140F741B0)
+DTF=(0x140E7C880,0x140EEFE80)
 def dtors(t):
     a="""    __forceinline ~EntryArray()
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pData, 0);
             else
-                sub_00000001407E3030(pData, 0);
+                sub_0000000140771F10(pData, 0);
             pData = 0;
         }
     }
@@ -562,110 +562,110 @@ def dtors(t):
 """,1)
     k='inline void* AllocateObject('; i=t.rindex('\n\n',0,t.index(k))+2
     t=t[:i]+"""// The free hook when one is installed, the default release otherwise.
-// 0x00000001407E3010
+// 0x0000000140771EF0
 inline void FreeMemory(void* pMemory, int nFlags = 0)
 {
     if (!pMemory)
         return;
-    if (g_0000000141DE7278)
-        g_0000000141DE7278(pMemory, nFlags);
+    if (g_0000000141CF8068)
+        g_0000000141CF8068(pMemory, nFlags);
     else
-        sub_00000001407E3030(pMemory, nFlags);
+        sub_0000000140771F10(pMemory, nFlags);
 }
 
 """+t[i:]
     for n in ('IntSettings','NumberSettings'):
-        k='    %s(const %s& tOther);   // 0x0000000140F075D0\n'%(n,n)
-        if k in t: t=t.replace(k,k+'    // 0x00000001407EA2B0\n    ~%s() {}\n'%n,1)
+        k='    %s(const %s& tOther);   // 0x0000000140E832A0\n'%(n,n)
+        if k in t: t=t.replace(k,k+'    // 0x0000000140779190\n    ~%s() {}\n'%n,1)
     return t
 LATEDEF={
 'LateCaption(':"""// The settings that hold a caption, built out of line.
-// 0x0000000140F6BC30
+// 0x0000000140EE7900
 static __declspec(noinline) Settings LateCaption(const char* szCaption)
 {
     return Settings(szCaption);
 }
 """,
 'LateHidden(':"""// The settings that hold only the flag 16, built out of line.
-// 0x0000000140F6BCB0
+// 0x0000000140EE7980
 static __declspec(noinline) Settings LateHidden()
 {
     return Settings(HIDDEN);
 }
 """,
 'LateKind(':"""// The settings that hold a kind, built out of line.
-// 0x0000000140F6BC70
+// 0x0000000140EE7940
 static __declspec(noinline) Settings LateKind(int nKind)
 {
     return Settings(nKind);
 }
 """,
 'NumberStart(':"""// The settings of a number member that starts with a value, built out of line.
-// 0x0000000140F6BE30
-static __declspec(noinline) NumberSettings sub_0000000140F6BE30(const float& tValue)
+// 0x0000000140EE7B00
+static __declspec(noinline) NumberSettings sub_0000000140EE7B00(const float& tValue)
 {
     return NumberSettings(2, tValue);
 }
-inline NumberSettings NumberStart(float tValue) { return sub_0000000140F6BE30(tValue); }
+inline NumberSettings NumberStart(float tValue) { return sub_0000000140EE7B00(tValue); }
 """,
 'NumberLowest(':"""// The settings of a number member with a smallest value, built out of line.
-// 0x0000000140F6BE80
-static __declspec(noinline) NumberSettings sub_0000000140F6BE80(const float& tValue)
+// 0x0000000140EE7B50
+static __declspec(noinline) NumberSettings sub_0000000140EE7B50(const float& tValue)
 {
     return NumberSettings(0, tValue);
 }
-inline NumberSettings NumberLowest(float tValue) { return sub_0000000140F6BE80(tValue); }
+inline NumberSettings NumberLowest(float tValue) { return sub_0000000140EE7B50(tValue); }
 """,
-'sub_00000001407E3050(':"""// Infinity.
-// 0x00000001407E3050
-static __declspec(noinline) float sub_00000001407E3050()
+'sub_0000000140771F30(':"""// Infinity.
+// 0x0000000140771F30
+static __declspec(noinline) float sub_0000000140771F30()
 {
     return _mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0x7F800000)));
 }
 """}
 def late(t):
     k='// Registers the class with'; i=t.index(k); body=t[i:]; h=t[:i]
-    body=body.replace("('flt?',)",'sub_00000001407E3050()')
-    body=re.sub(r'Apply(?:Here)?\(Late ','sub_0000000140F07240(',body)
+    body=body.replace("('flt?',)",'sub_0000000140771F30()')
+    body=re.sub(r'Apply(?:Here)?\(Late ','sub_0000000140E82F10(',body)
     Ts=[T for T in ('IntSettings','NumberSettings') if re.search(r'struct (?:alignas\(16\) )?%s : Settings'%T,h)]
     if 'LateHidden' in body and 'enum Mark' not in h: h=h.replace('    explicit Settings(const char* szCaptionIn)','@@',1); m=re.search(r'@@.*?\n    \}\n',h,re.S).group(0); h=h.replace(m,m.replace('@@','    explicit Settings(const char* szCaptionIn)')+m.replace('@@','    explicit Settings(Mark)').replace('        szCaption = szCaptionIn;\n','').replace('        p60 = 0;\n','        szCaption = 0;\n        p60 = 0;\n').replace('    }\n','        nFlags = HIDDEN;\n    }\n'),1).replace('// What a member\'s editor shows','// A flag that some members carry; what it does is not known.\nenum Mark { HIDDEN = 16 };\n\n// What a member\'s editor shows',1)
     if 'LateKind' in body and 'explicit Settings(int n' not in h: h=h.replace('    explicit Settings(const char* szCaptionIn)','@@',1); m=re.search(r'@@.*?\n    \}\n',h,re.S).group(0); h=h.replace(m,m.replace('@@','    explicit Settings(const char* szCaptionIn)')+m.replace('@@','    explicit Settings(int nKind)').replace('        szCaption = szCaptionIn;\n','').replace('        n50 = 0;\n','        n50 = nKind;\n').replace('        p60 = 0;\n','        szCaption = 0;\n        p60 = 0;\n').replace('    }\n','        nFlags = 8;\n    }\n'),1)
     # destructors out of line
     h=re.sub(r'    (?:__forceinline )?~EntryArray\(\)\n    \{\n.*?\n    \}\n','',h,flags=re.S)
     if 'PUSH' in body:
-        h=h.replace('struct EntryArray\n{\n','struct Index_140F69CE0\n{\n    int nValue;\n    Index_140F69CE0(const Index_140F69CE0& tOther);\n};\nstruct EntryArray\n{\n',1).replace('    int PushBack(const Entry& tEntry)\n','    // The same as PushBack, out of line.\n    Index_140F69CE0 Add(const Entry& tEntry);   // 0x0000000140F69CE0\n    int PushBack(const Entry& tEntry)\n',1)
+        h=h.replace('struct EntryArray\n{\n','struct Index_140EE59B0\n{\n    int nValue;\n    Index_140EE59B0(const Index_140EE59B0& tOther);\n};\nstruct EntryArray\n{\n',1).replace('    int PushBack(const Entry& tEntry)\n','    // The same as PushBack, out of line.\n    Index_140EE59B0 Add(const Entry& tEntry);   // 0x0000000140EE59B0\n    int PushBack(const Entry& tEntry)\n',1)
     h=h.replace('// What a member\'s editor shows','// Says that a part of the settings is built out of line.\nenum Push { PUSH };\nenum PushB { PUSHB };\n\n// What a member\'s editor shows',1) if 'PUSH' in body else h
     if 'PUSHB' in body: h=h.replace('    Settings() : nFlags(0)\n','    explicit Settings(struct EntryArray** ppEntries);\n    Settings() : nFlags(0)\n',1)
     ap=''
     for T in Ts:
-        c='    %s(const %s& tOther);   // 0x0000000140F075D0\n'%(T,T); assert c in h,T
-        x=c+'    ~%s();   // 0x00000001407EA2B0\n'%T
+        c='    %s(const %s& tOther);   // 0x0000000140E832A0\n'%(T,T); assert c in h,T
+        x=c+'    ~%s();   // 0x0000000140779190\n'%T
         if '%s(PUSH,'%T in body: x+='    %s(Push, const char* szName, int nValue) : Settings(&tEntries) { tEntries.Add(Entry(szName, nValue)); }\n'%T
         if '%s(PUSHB,'%T in body: x+='    %s(PushB, const char* szName, int nValue) : Settings((EntryArray**)&tEntries) { tEntries.Add(Entry(szName, nValue)); }\n'%T
         h=h.replace(c,x,1)
-        ap+='    MemberInfo* sub_0000000140F07240(const struct %s& tSettings);   // 0x0000000140F07240\n'%T
+        ap+='    MemberInfo* sub_0000000140E82F10(const struct %s& tSettings);   // 0x0000000140E82F10\n'%T
     q='    template <class T>\n    __forceinline MemberInfo* Add('; assert q in h
     h=h.replace(q,'    // The same as Apply, out of line.\n'+ap+q,1)
     out=''
     for a,b in LATEDEF.items():
         if a in body: out+=b+'\n'
-    if 'LateNamed(' in body: out+='IntSettings sub_0000000140F69800(const char* szName, const int& nValue);   // 0x0000000140F69800\ninline IntSettings LateNamed(const char* szName, int nValue) { return sub_0000000140F69800(szName, nValue); }\n\n'
+    if 'LateNamed(' in body: out+='IntSettings sub_0000000140EE54D0(const char* szName, const int& nValue);   // 0x0000000140EE54D0\ninline IntSettings LateNamed(const char* szName, int nValue) { return sub_0000000140EE54D0(szName, nValue); }\n\n'
     code=re.sub(r'"(?:[^"\\\\]|\\\\.)*"','""',body)
     for T in Ts:
         out+="""// The settings joined with others of the same kind, as a new object.
-// 0x0000000140F072B0
+// 0x0000000140E82F80
 static __declspec(noinline) %s operator<<(const %s& tFirst, const %s& tSecond)
 {
     %s tResult(tFirst);
-    sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tSecond);
+    sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tSecond);
     return tResult;
 }
 // The same with settings that any member has.
-// 0x0000000140F07210
+// 0x0000000140E82EE0
 static __declspec(noinline) %s operator<<(const %s& tFirst, const Settings& tSecond)
 {
     %s tResult(tFirst);
-    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);
+    sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tSecond);
     return tResult;
 }
 
@@ -673,23 +673,23 @@ static __declspec(noinline) %s operator<<(const %s& tFirst, const Settings& tSec
     if 'emmintrin' not in h: h=h.replace('// iblis: std:c++17\n','// iblis: std:c++17\n#include <emmintrin.h>\n',1)
     return tidy(h+out+body)
 def tidy(t):
-    # the forms that made 0x140F88E00 equal: values by reference down to the constructor, bodies for the out-of-line parts, '>>' for settings of the same kind
+    # the forms that made 0x140F04AD0 equal: values by reference down to the constructor, bodies for the out-of-line parts, '>>' for settings of the same kind
     k='// Registers the class with'
     t=re.sub(r'inline (?:IntSettings LateNamed|NumberSettings Number(?:Start|Lowest))\([^\n]*\n','',t)
     i=t.index(k); h,b=t[:i],t[i:]
-    b=b.replace('NumberStart(','sub_0000000140F6BE30(').replace('NumberLowest(','sub_0000000140F6BE80(').replace('LateNamed(','sub_0000000140F69800(')
-    for x in ('IntSettings(','NumberSettings(','sub_0000000140F69800(','sub_0000000140F6BE30(','sub_0000000140F6BE80('): b=b.replace(' << '+x,' >> '+x)
+    b=b.replace('NumberStart(','sub_0000000140EE7B00(').replace('NumberLowest(','sub_0000000140EE7B50(').replace('LateNamed(','sub_0000000140EE54D0(')
+    for x in ('IntSettings(','NumberSettings(','sub_0000000140EE54D0(','sub_0000000140EE7B00(','sub_0000000140EE7B50('): b=b.replace(' << '+x,' >> '+x)
     for T in ('IntSettings','NumberSettings'):
         h=h.replace('    %s(const char* szName, int nValue) : Settings(&tEntries)'%T,'    %s%s(const char* szName, const int& nValue) : Settings(&tEntries)'%('__forceinline ' if T[0]=='I' else '',T))
         h=h.replace('%s operator<<(const %s& tFirst, const %s& tSecond)'%(T,T,T),'%s operator>>(const %s& tFirst, const %s& tSecond)'%(T,T,T))
-    h=h.replace('IntSettings sub_0000000140F69800(const char* szName, const int& nValue);   // 0x0000000140F69800\n','''// The settings of a number member with one named value, built out of line.
-// 0x0000000140F69800
-static __declspec(noinline) IntSettings sub_0000000140F69800(const char* szName, const int& nValue)
+    h=h.replace('IntSettings sub_0000000140EE54D0(const char* szName, const int& nValue);   // 0x0000000140EE54D0\n','''// The settings of a number member with one named value, built out of line.
+// 0x0000000140EE54D0
+static __declspec(noinline) IntSettings sub_0000000140EE54D0(const char* szName, const int& nValue)
 {
     return IntSettings(szName, nValue);
 }
 ''')
-    h=h.replace('    explicit Settings(struct EntryArray** ppEntries);\n','    explicit Settings(struct EntryArray** ppEntries);   // 0x00000001407EEC90\n')
+    h=h.replace('    explicit Settings(struct EntryArray** ppEntries);\n','    explicit Settings(struct EntryArray** ppEntries);   // 0x000000014077DB70\n')
     if 'return NumberSettings(2, tValue);' in h or 'return NumberSettings(0, tValue);' in h:
         c=re.search(r'    ~NumberSettings\(\);[^\n]*\n',h).group(0)
         H=''.join('        tHandler%s.pObject = 0;\n        tHandler%s.pfnCall = 0;\n'%(x,x) for x in ('08','18','28','38'))
@@ -731,7 +731,7 @@ def shl(x,S):
     return r+x[j:]
 def vec(t,T):
     out=''; ap=''
-    for S,Tn,n,c,ja in (('Vec3Settings','Vec3',3,0x140F07F10,'0000000140F07C20'),('Vec4Settings','Vec4',4,0x140F5D2B0,'0000000140F803B0')):
+    for S,Tn,n,c,ja in (('Vec3Settings','Vec3',3,0x140E83BE0,'0000000140E838F0'),('Vec4Settings','Vec4',4,0x140ED8F80,'0000000140EFC080')):
         if S not in T: continue
         body=t[t.index('// Registers the class with'):]
         f='int' if re.search(r'\b%s\(\d+\)'%Tn,body) else 'float'
@@ -743,26 +743,26 @@ def vec(t,T):
         if n==3: w="""    // The settings of the first, joined with others.
     Vec3Settings With(const Settings& tOther) const;
 """
-        else: w="""    Vec4Settings(const Vec4Settings& tOther);   // 0x0000000140F801A0
+        else: w="""    Vec4Settings(const Vec4Settings& tOther);   // 0x0000000140EFBE70
     // These settings joined with others, as a new object.
     Vec4Settings With(const Settings& tOther) const
     {
         Vec4Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 """
         x=VEC%dict(n=n,T=Tn,f=f,ctor=ctor,E='Entries%d'%n,S=S,c=c,w=w)
-        x=re.sub(r'struct Settings_(140F803B0|140F07C20);\nvoid[^\n]*\n',lambda m:m.group(0) if m.group(1)==ja[-9:] else '',x)
+        x=re.sub(r'struct Settings_(140EFC080|140E838F0);\nvoid[^\n]*\n',lambda m:m.group(0) if m.group(1)==ja[-9:] else '',x)
         if n==4 and '.With(' not in ''.join(re.findall(r'Apply\(Vec4Settings.*',body)): x=x.replace(w,'')
         out+=x
         ap+="""    // Joins the settings of a member of %d numbers with this one's.
     MemberInfo* Apply(const struct %s& tSettings);
 """%(n,S)
-        if n==3 and '.With(' in ''.join(re.findall(r'Apply\(Vec3Settings.*',body)): out+="""Vec3Settings sub_0000000140F07000(const Vec3Settings& tFirst, const Settings& tSecond);   // 0x0000000140F07000
+        if n==3 and '.With(' in ''.join(re.findall(r'Apply\(Vec3Settings.*',body)): out+="""Vec3Settings sub_0000000140E82CD0(const Vec3Settings& tFirst, const Settings& tSecond);   // 0x0000000140E82CD0
 inline Vec3Settings Vec3Settings::With(const Settings& tOther) const
 {
-    return sub_0000000140F07000(*this, tOther);
+    return sub_0000000140E82CD0(*this, tOther);
 }
 
 """
@@ -774,7 +774,7 @@ inline Vec3Settings Vec3Settings::With(const Settings& tOther) const
 
 """%(S,ja,ja[-9:],ja[-9:])
         for g in sorted(set(re.findall(r'\b%s\(\d, g_(\w{16})\)'%S,body))): out+='extern const %s g_%s;   // 0x%s\n'%(Tn,g,g)
-        if 'sub_0000000140EDB560' in body and 'float sub_0000000140EDB560' not in out: out+='float sub_0000000140EDB560();   // 0x0000000140EDB560\n'
+        if 'sub_0000000140E57290' in body and 'float sub_0000000140E57290' not in out: out+='float sub_0000000140E57290();   // 0x0000000140E57290\n'
         if 'PlusInfinity' in body and 'PlusInfinity' not in out: out+="""inline float PlusInfinity()
 {
     return _mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0x7F800000)));
@@ -792,19 +792,19 @@ inline Vec3Settings Vec3Settings::With(const Settings& tOther) const
     {
         tStart = tStartIn;
         nFlags = 4;""")
-        if 'sub_0000000140F07000(const' in o3:
-            o3=o3.replace("Vec3Settings sub_0000000140F07000(const Vec3Settings& tFirst, const Settings& tSecond);   // 0x0000000140F07000\n","""// The settings of a member joined with others, as a new object.
-// 0x0000000140F07000
-static __declspec(noinline) Vec3Settings sub_0000000140F07000(const Vec3Settings& tFirst, const Settings& tSecond)
+        if 'sub_0000000140E82CD0(const' in o3:
+            o3=o3.replace("Vec3Settings sub_0000000140E82CD0(const Vec3Settings& tFirst, const Settings& tSecond);   // 0x0000000140E82CD0\n","""// The settings of a member joined with others, as a new object.
+// 0x0000000140E82CD0
+static __declspec(noinline) Vec3Settings sub_0000000140E82CD0(const Vec3Settings& tFirst, const Settings& tSecond)
 {
     Vec3Settings tResult(tFirst);
-    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);
+    sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tSecond);
     return tResult;
 }
 
 """)
             o3=o3.replace("    Vec3Settings();   //","    __forceinline Vec3Settings(const Vec3Settings& tOther)\n        : Settings(tOther), tRange(tOther.tRange), tStart(tOther.tStart), tEntries(tOther.tEntries)\n    {\n    }\n    Vec3Settings();   //",1)
-            h=h.replace("    __forceinline ~Entries3()","    Entries3(const Entries3& tOther);   // 0x0000000140F07730\n    __forceinline ~Entries3()")
+            h=h.replace("    __forceinline ~Entries3()","    Entries3(const Entries3& tOther);   // 0x0000000140E83400\n    __forceinline ~Entries3()")
             a='Handler(const Handler& tOther) { pfnCall'; assert a in t; t=t.replace(a,'Handler(const Handler& tOther) : pObject(0), pfnCall(0) { pfnCall')
             t=t.replace('    Settings(const Settings& tOther)\n','    __forceinline Settings(const Settings& tOther)\n',1)
         i=t.index('// Registers the class with'); t=t[:i]+t[i:].replace('Vec3Settings(2, ','Vec3Settings('); out=h+o3
@@ -834,7 +834,7 @@ def builder(va,verbose=0):
             if re.search(r'(?<!\w)Settings\(\d',q): T.add('nk')
             for h in re.findall(r'\(Handler(\w\w)\*\)',q): T.add('H'+h)
             T|={v for v in('Vec3Settings','Vec4Settings','PinSettings','TextSettings') if v in q}
-            for f in re.findall(r'sub_(\w{16})',q.replace('sub_0000000140EDB560','')):
+            for f in re.findall(r'sub_(\w{16})',q.replace('sub_0000000140E57290','')):
                 if int(f,16) not in F: F.append(int(f,16))
             if re.match(r'(?<!\w)Settings.*With\((Number|Int|Switch)',q): T.add('fro')
         if l: M[n]=l
@@ -854,7 +854,7 @@ def builder(va,verbose=0):
             return t
         M2={n:[swapfirst(x) if b.fr and (b.fr is True or n in b.fr) else x for x in l] for n,l in M.items()}
         t=mk(va,M2,ks,F,opt=o,w=w,sws='SwitchSettings' in T)
-        t=re.sub(r'Apply\(ApplyHere ','ApplyHere(',t); t=re.sub(r'Apply\(Call ','sub_0000000140F072E0(',t)
+        t=re.sub(r'Apply\(ApplyHere ','ApplyHere(',t); t=re.sub(r'Apply\(Call ','sub_0000000140E82FB0(',t)
         if 'SwitchSettings' in T: t=aps(t)
         if T&{'NumberSettings','IntSettings'}:
             t=num(t,'int' if 'NumberSettings' not in T else 'float')
@@ -870,7 +870,7 @@ def builder(va,verbose=0):
         for h in ('18','28','38'):
             if 'H'+h in T:
                 m=re.search(r'    explicit Settings\(void\* pfnCall\).*?\n    \}\n',t,re.S).group(0)
-                t=t.replace(m,m+m.replace('void* pfnCall','struct Handler%s* pfnCall'%h).replace('tHandler08.Set(sub_00000001403264A0(0), pfnCall)','tHandler%s.Set(sub_00000001403264A0(0), (void*)pfnCall)'%h),1)
+                t=t.replace(m,m+m.replace('void* pfnCall','struct Handler%s* pfnCall'%h).replace('tHandler08.Set(sub_00000001402DCFB0(0), pfnCall)','tHandler%s.Set(sub_00000001402DCFB0(0), (void*)pfnCall)'%h),1)
         if 'here' in T: t=here(t,b.hv)
         if b.nk:
             t=re.sub(r'(    explicit Settings\(int n\)) : nFlags\(8\)\n    \{\n(.*?)        n50 = n;\n(.*?)    \}\n',lambda m: m.group(1)+(' : nFlags(0)' if b.nk<3 else ' : nFlags(8)')+'\n    {\n'+m.group(2)+(m.group(3) if b.nk!=2 else '')+('        n50 = 0;\n' if b.nk==4 else '')+'        n50 = n;\n'+(m.group(3) if b.nk==2 else '')+('        nFlags = 8;\n' if b.nk<3 else '')+'    }\n',t,flags=re.S)
@@ -893,7 +893,7 @@ def builder(va,verbose=0):
         if 'TextSettings' in T: t=text(t)
         if va in VISF: t=visible(t)
         if 'TextSettings' in T and 'TextSettings("' not in t:
-            t=re.sub(r'Text sub_00000001407E4900\(const char\* szText\);[^\n]*\ninline Text::Text\(const char\* szText\)\n\{.*?\n\}\n\n','',t,flags=re.S)
+            t=re.sub(r'Text sub_00000001407737E0\(const char\* szText\);[^\n]*\ninline Text::Text\(const char\* szText\)\n\{.*?\n\}\n\n','',t,flags=re.S)
             t=t.replace('    explicit Text(const char* szText);\n','').replace('    explicit TextSettings(const char* szStart) : TextSettings(Text(szStart)) {}\n','')
         if va in DTF: t=dtors(t)
         if '.Out(' in t: t=outj(t)
@@ -901,7 +901,7 @@ def builder(va,verbose=0):
         elif 'NumberStart(' in t or 'NumberLowest(' in t: t=starts(t)
         if 'Vec3Settings' in T:
             t='\n'.join(shl(l,'Vec3Settings') if 'Apply(Vec3Settings(' in l else l for l in t.split('\n'))
-            t=t.replace('Vec3Settings sub_0000000140F07000(const','Vec3Settings operator<<(const')
+            t=t.replace('Vec3Settings sub_0000000140E82CD0(const','Vec3Settings operator<<(const')
             t=re.sub(r'inline Vec3Settings Vec3Settings::With.*?\n}\n\n','',t,flags=re.S).replace("    // The settings of the first, joined with others.\n    Vec3Settings With(const Settings& tOther) const;\n",'')
         if not b.al: t=t.replace('struct alignas(16) ','struct ')
         if 'struct TraitsA8' in t and va in A8INL: t=re.sub(r'struct TraitsA8\n\{.*?\n\};\n',lambda m:A8,t,flags=re.S); t=re.sub(r'(struct Member3 : Member3Base\n\{\n    )Traits80 ',r'\1Traits90 ',t); t=re.sub(r'// A member.s settings when it keeps two strings\.\nstruct Traits80\n\{.*?\n\};\n','',t,flags=re.S)

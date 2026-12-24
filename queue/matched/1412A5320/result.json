@@ -1,58 +1,24 @@
 {
  "status": "MATCHED",
  "va": "0x00000001412A5320",
- "target": "Message_1412A5320::SerializeWithCachedSizesToArray",
+ "target": "sub_00000001412A5320",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteBoolToArray, google::protobuf::internal::?A0x897c9edd::Inline_WriteStringToArray, google::protobuf::internal::?A0x897c9edd::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x897c9edd::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x897c9edd::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x897c9edd::WireFormatLite_WriteDoubleToArray, Message_1412A5320::has_field1, Message_1412A5320::field1, Message_1412A5320::has_field2, Message_1412A5320::field2, Message_1412A5320::has_field3, Message_1412A5320::field3, Message_1412A5320::has_field4, Message_1412A5320::field4, Message_1412A5320::has_field5, Message_1412A5320::field5, Message_1412A5320::has_field6, Message_1412A5320::field6, Message_1412A5320::has_field7, Message_1412A5320::field7, Message_1412A5320::has_field8, Message_1412A5320::field8, Message_1412A5320::unknown_fields"
+  "bodies not compared (no marker and not used by the target): operator new, OwnedPair::OwnedPair, PairCapture::PairCapture"
  ],
  "functions_verified": [
-  "0x0000000140711FE0",
-  "0x0000000140713C40",
-  "0x0000000140A6B9B0",
-  "0x0000000140A6BAE0",
-  "0x0000000140A6C790",
   "0x00000001412A5320"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [
-  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
- ],
  "imports": {},
- "source_sha256": "fe4a31b4700b60df93b7a7ec4d5d80e6e721a1aa7c727b8fcc264edf96275846",
+ "source_sha256": "4c29a57d82cfcc58cc9f4325090a96fb3086f6ea766b8e2f45575599cae7ad69",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 18:40:03",
+ "time": "2026-12-12 22:37:57",
  "contributor": "claude",
- "chat": "2r-8osc",
- "attempts": 2,
- "history": [
-  {
-   "chat": "2r-8osc",
-   "contributor": "claude",
-   "claimed": "2026-12-22 01:02:31Z",
-   "released": "2026-12-22 01:03:15Z",
-   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no caller of 0x1412A5320 shows what its message is",
-   "compiles": 5,
-   "distance": 1354,
-   "last_problem": "sub_00000001412A5320: ours is 3 bytes, the original is 357",
-   "best": true
-  }
- ],
+ "chat": "2r-lym7",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 02:44:51",
- "reworks": [
-  {
-   "contributor": "claude",
-   "chat": "2r-9zy1",
-   "verified": "2026-12-23T21:34:17Z",
-   "verifier": "claude",
-   "what": [
-    "prototype its callers use"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-13 00:44:10"
 }

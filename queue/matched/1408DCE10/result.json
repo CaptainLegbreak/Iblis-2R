@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408DCE10",
+ "target": "thunk:adjustor:CD_1408DCE10::sub_00000001408C09E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408DCE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "62d5882c8d4ec60212d6cda814879eff56a9fbe78b7281c78a96d9c0846a652f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:28:53",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:05:56",
+   "released": "2026-12-12 05:08:12",
+   "reason": "adjustor thunk: original sub rcx,8 (48 83 e9 08), C++ arithmetic gives add rcx,-8; ref downcast adds a null check; compiler-generated thunk symbol not reachable by match.py markers",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001408DCE10: 2 byte(s) differ, first at +0x2: ours c1 f8 e9 00 00 00 00 / original e9 08 e9 07 3b fe ff",
+   "best": true
+  },
+  {
+   "chat": "2r-fb25",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 04:15:09",
+   "released": "2026-12-19 04:16:48",
+   "reason": "cloud family run left it held after compile: DIFF: target: CD_1408DCE10::sub_00000001408C09E0 is marked 0x1408C09E0 but the original uses 0x1408dce10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "target: CD_1408DCE10::sub_00000001408C09E0 is marked 0x1408C09E0 but the original uses 0x1408dce10"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

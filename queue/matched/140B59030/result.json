@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B59030",
+ "target": "SErrReportNamedResourceLeak",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B59030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x49",
+   "callee": "0x0000000140B59590",
+   "name": "SRegLoadValue",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0x3f",
+   "callee": "0x0000000140B59590",
+   "name": "SRegLoadValue",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "271561610bb40b659b04c568083f936bd97d2f1516c82526d82b2f9f85c880a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 17:41:20",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:41:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:32Z",
+   "verifier": "claude",
+   "what": [
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

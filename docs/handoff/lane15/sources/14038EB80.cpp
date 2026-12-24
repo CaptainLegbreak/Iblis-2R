@@ -61,15 +61,15 @@ struct D2QuestDataStrc
 
 typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-struct Owner_14030DF30;struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30*,Unit_14030DF30*); // 0x000000014030DF30
-void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x000000014027F320
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x0000000140378CE0
-void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x0000000140367AF0
+struct Owner_1402C4E80;struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
+void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x0000000140238380
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
+void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x000000014031BB80
 
-int Status(D2GameStrc*,D2UnitStrc*,void*); // 0x000000014038D2D0
+int Status(D2GameStrc*,D2UnitStrc*,void*); // 0x0000000140341EB0
 // iblis: differs called back through QUESTUNITITERATE, which passes a third argument; the recorded function doesn't read it
-int Update(D2GameStrc*,D2UnitStrc*,void*); // 0x000000014038D8F0
+int Update(D2GameStrc*,D2UnitStrc*,void*); // 0x00000001403424D0
 // iblis: differs called back through QUESTUNITITERATE, which passes a third argument; the recorded function doesn't read it
 inline void Cycle(D2QuestDataStrc* q,unsigned char state){q->nState=state;SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,Status);}
 // Returns the head of the unit hash bucket for a unit type and GUID (128 buckets per type), or null for an unknown
@@ -86,8 +86,8 @@ struct HashGame
 };
 
 __declspec(noinline)
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, HashGame* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, HashGame* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -106,7 +106,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, HashGame* pGame, unsigne
 }
 
 struct D2UnitStrc{int type;int cls;int id;char pad[0x14C];D2UnitStrc* next;};
-inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* game,int type,int id){D2_ASSERT(game);auto bucket=sub_0000000140377260(type,(HashGame*)game,(unsigned)id);if(bucket)for(auto unit=*bucket;unit;unit=unit->next)if(unit->id==id)return unit;return nullptr;}
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* game,int type,int id){D2_ASSERT(game);auto bucket=sub_000000014032BC10(type,(HashGame*)game,(unsigned)id);if(bucket)for(auto unit=*bucket;unit;unit=unit->next)if(unit->id==id)return unit;return nullptr;}
 struct Game;
 struct QuickUnit {
     int type;
@@ -127,8 +127,8 @@ struct QuickEvent {
 };
 
 __declspec(noinline)
-// 0x000000014036AF00
-static void sub_000000014036AF00(QuickQuest* quest, QuickEvent* event)
+// 0x000000014031FB10
+static void sub_000000014031FB10(QuickQuest* quest, QuickEvent* event)
 {
     if (quest->players.playerCount <= 0) return;
     int id = !event->player ? -1 : event->player->id;
@@ -148,20 +148,20 @@ found:
     --list->playerCount;
 }
 // The quest-record bit test (QUESTRECORD_GetQuestState), inlined by LTCG: its arguments are read before its assert.
-inline int QUESTRECORD_GetQuestState_14038EB80(unsigned char** pQuestFlags, int nQuest, int nState)
+inline int QUESTRECORD_GetQuestState_1403437B0(unsigned char** pQuestFlags, int nQuest, int nState)
 {
     D2_ASSERT(pQuestFlags);
     return ((*pQuestFlags)[((long long)(int)((nQuest << 4) + nState)) >> 3] >> (((nQuest << 4) + nState) & 7)) & 1;
 }
 
-// 0x000000014038EB80
+// 0x00000001403437B0
 void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     D2Act5Quest5Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
     const int nNewLevel = pQuestArg->nNewLevel;
     if (pQuestArg->nOldLevel == 109)
     {
-        sub_000000014036AF00((QuickQuest*)pQuestData,(QuickEvent*)pQuestArg);
+        sub_000000014031FB10((QuickQuest*)pQuestData,(QuickEvent*)pQuestArg);
         if (!pQuestData->bNotIntro)
         {
             return;
@@ -171,8 +171,8 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         {
             D2UnitStrc* pPlayer = pQuestArg->pPlayer;
             D2GameStrc* pGame = pQuestArg->pGame;
-            unsigned char** pQuestFlags = (unsigned char**)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
-            if (QUESTRECORD_GetQuestState_14038EB80(pQuestFlags, pQuestData->nQuest, 0))
+            unsigned char** pQuestFlags = (unsigned char**)sub_00000001402C4E80((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
+            if (QUESTRECORD_GetQuestState_1403437B0(pQuestFlags, pQuestData->nQuest, 0))
             {
                 return;
             }

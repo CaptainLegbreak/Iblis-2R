@@ -303,8 +303,8 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
                                      bool (*is_valid)(int),
                                      RepeatedField<int>* value);
 
-  static bool ReadString(input, string* value);   // 0x0000000140A7CB80
-  static bool ReadBytes (input, string* value);   // 0x0000000140A7CC30
+  static bool ReadString(input, string* value);   // 0x0000000140A02E70
+  static bool ReadBytes (input, string* value);   // 0x0000000140A02F20
 
   static inline bool ReadGroup  (field_number, input, MessageLite* value);
   static inline bool ReadMessage(input, MessageLite* value);
@@ -346,19 +346,19 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static void WriteUInt64  (field_number, uint64 value, output);
   static void WriteSInt32  (field_number,  int32 value, output);
   static void WriteSInt64  (field_number,  int64 value, output);
-  static void WriteFixed32 (field_number, uint32 value, output);   // 0x0000000140A7C490
+  static void WriteFixed32 (field_number, uint32 value, output);   // 0x0000000140A02780
   static void WriteFixed64 (field_number, uint64 value, output);
   static void WriteSFixed32(field_number,  int32 value, output);
   static void WriteSFixed64(field_number,  int64 value, output);
-  static void WriteFloat   (field_number,  float value, output);   // 0x0000000140A7C520
+  static void WriteFloat   (field_number,  float value, output);   // 0x0000000140A02810
   static void WriteDouble  (field_number, double value, output);
   static void WriteBool    (field_number,   bool value, output);
   static void WriteEnum    (field_number,    int value, output);
 
-  static void WriteString(field_number, const string& value, output);   // 0x0000000140A7C5C0
-  static void WriteBytes (field_number, const string& value, output);   // 0x0000000140A7C8A0
-  static void WriteStringMaybeAliased(field_number, const string& value, output);   // 0x0000000140A7C730
-  static void WriteBytesMaybeAliased(field_number, const string& value, output);   // 0x0000000140A7CA10
+  static void WriteString(field_number, const string& value, output);   // 0x0000000140A028B0
+  static void WriteBytes (field_number, const string& value, output);   // 0x0000000140A02B90
+  static void WriteStringMaybeAliased(field_number, const string& value, output);   // 0x0000000140A02A20
+  static void WriteBytesMaybeAliased(field_number, const string& value, output);   // 0x0000000140A02D00
 
   static void WriteGroup(
     field_number, const MessageLite& value, output);
@@ -409,9 +409,9 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static inline uint8* WriteInt64ToArray(
     field_number, int64 value, output) INL;
   IBLIS_KEPT uint8* WriteUInt32ToArray(
-    field_number, uint32 value, output) INL;   // 0x0000000140719C70
+    field_number, uint32 value, output) INL;   // 0x00000001406A9F70
   IBLIS_KEPT uint8* WriteUInt64ToArray(
-    field_number, uint64 value, output) INL;   // 0x0000000140711FE0
+    field_number, uint64 value, output) INL;   // 0x00000001406A22E0
   static inline uint8* WriteSInt32ToArray(
     field_number, int32 value, output) INL;
   static inline uint8* WriteSInt64ToArray(
@@ -429,14 +429,14 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
   static inline uint8* WriteDoubleToArray(
     field_number, double value, output) INL;
   IBLIS_KEPT uint8* WriteBoolToArray(
-    field_number, bool value, output) INL;   // 0x000000014071CC80
+    field_number, bool value, output) INL;   // 0x00000001406ACF80
   static inline uint8* WriteEnumToArray(
     field_number, int value, output) INL;
 
   IBLIS_KEPT uint8* WriteStringToArray(
-    field_number, const string& value, output) INL;   // 0x0000000140713C40
+    field_number, const string& value, output) INL;   // 0x00000001406A3F40
   static inline uint8* WriteBytesToArray(
-    field_number, const string& value, output) INL;   // 0x0000000140713C40
+    field_number, const string& value, output) INL;   // 0x00000001406A3F40
 
   static inline uint8* WriteGroupToArray(
       field_number, const MessageLite& value, output) INL;

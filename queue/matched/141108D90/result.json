@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141108D90",
+ "target": "Message_141108D90::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141108D90::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_141108D90::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406ACF80",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141108D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "28e753aa1885d0709c339190082fa0a1f87683ea08e50e53b17bbc329190374b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:42:48",
+ "contributor": "claude",
+ "chat": "2r-m2s5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:06:00",
+   "released": "2026-12-13 08:12:35",
+   "reason": "the running output pointer and this stay in volatile registers across the field writers, which needs link-time knowledge of the callees",
+   "compiles": 1,
+   "distance": 1072,
+   "last_problem": "sub_0000000141108D90: ours is 28 bytes, the original is 100",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_141108D90::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

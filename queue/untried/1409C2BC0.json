@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 05:03:22Z",
+  "reason": "sibling of 0x1409C2B20 (other kind constant); see its release: the message is the verified OverrideRecord_1409ED820 {nA, nB, nC=0x0B, nOriginal=0x80, nValue=0x80, nF=-1} pushed into the Queue_1409BDE50 at owner+0x38 through an inline helper taking the record by value (work/1409C2B20 has the best for"
+ }
+]

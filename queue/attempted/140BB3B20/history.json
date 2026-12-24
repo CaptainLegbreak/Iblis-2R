@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:57:32Z",
+  "released": "2026-12-22 03:07:52Z",
+  "reason": "same two differences as 0x140BB3C90 (its assignment is inlined here) plus the register order of the member initialisation at +0x0D; match 0x140BB3C90 first",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "Record_140BB3C90::Record_140BB3C90: ours is 374 bytes, the original is 367",
+  "best": true
+ }
+]

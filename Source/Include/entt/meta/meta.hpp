@@ -155,7 +155,7 @@ private:
 
 
 // D2R: the operations of a meta_any whose type is no pointer-like and no container (a folded empty function)
-// 0x000000014005F410 instance:meta_any::basic_vtable<*>
+// 0x0000000140063C80 instance:meta_any::basic_vtable<*>
 
 /*! @brief Opaque wrapper for values of any type. */
 class meta_any {

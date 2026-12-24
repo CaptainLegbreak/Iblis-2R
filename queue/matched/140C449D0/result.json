@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C449D0",
+ "target": "sub_0000000140C449D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, operator new, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, CompareText, Entry_140C449D0::~Entry_140C449D0, Entry_140C449D0::Entry_140C449D0, Map_140C449D0::Node::Node, Map_140C449D0::FindLink, Map_140C449D0::Allocate, Map_140C449D0::Map_140C449D0, UEntry_140C449D0::?$initializer_list::?$initializer_list, UEntry_140C449D0::?$initializer_list::begin, UEntry_140C449D0::?$initializer_list::end"
+ ],
+ "functions_verified": [
+  "0x0000000140C449D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1dc",
+   "callee": "0x0000000140C473F0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x2fd",
+   "callee": "0x0000000140C473F0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x19",
+  "gave the guard read at +0x28 the registers of the original",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b929d485470d03b314f2841e87d06c5b96ce65ffd6a429d2189f551a365be8bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:14:23",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:20:41"
+}

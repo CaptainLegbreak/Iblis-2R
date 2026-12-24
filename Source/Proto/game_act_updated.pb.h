@@ -76,27 +76,27 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ActUpdated_ActSessionDetails* New() const;   // 0x0000000140726120
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407264D0
+  ActUpdated_ActSessionDetails* New() const;   // 0x00000001406B6420
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406B67D0
   void CopyFrom(const ActUpdated_ActSessionDetails& from);
   void MergeFrom(const ActUpdated_ActSessionDetails& from);
   void Clear();   // 0x0000000140726190
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140726470
+  int ByteSize() const;   // 0x00000001406B6770
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140726200
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406B6500
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140726360
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140726400
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406B6660
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406B6700
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140726780
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406B6A80
 
   // nested types ----------------------------------------------------
 
@@ -134,14 +134,14 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static ActUpdated_ActSessionDetails* default_instance_;   // 0x0000000141DDCD78
+  static ActUpdated_ActSessionDetails* default_instance_;   // 0x0000000141CEDB70
 };
 // -------------------------------------------------------------------
 
 class ActUpdated : public ::google::protobuf::Message {
  public:
   ActUpdated();
-  virtual ~ActUpdated();   // 0x0000000140726810
+  virtual ~ActUpdated();   // 0x00000001406B6B10
 
   ActUpdated(const ActUpdated& from);
 
@@ -165,27 +165,27 @@ class ActUpdated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ActUpdated* New() const;   // 0x00000001407268C0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407276D0
+  ActUpdated* New() const;   // 0x00000001406B6BC0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406B79D0
   void CopyFrom(const ActUpdated& from);
   void MergeFrom(const ActUpdated& from);
-  void Clear();   // 0x0000000140726950
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406B6C50
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140727440
+  int ByteSize() const;   // 0x00000001406B7740
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140726AA0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406B6DA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140726E60
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140727250
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406B7160
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406B7550
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140727A90
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406B7D90
 
   // nested types ----------------------------------------------------
 
@@ -198,7 +198,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -207,7 +207,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_act_session_details();
   static const int kActSessionDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails& act_session_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x0000000140078720
+  ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x000000014006E7E0
   inline ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* release_act_session_details();
   inline void set_allocated_act_session_details(::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* act_session_details);
 
@@ -228,7 +228,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B1F60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -237,7 +237,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B2000
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -246,7 +246,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B20A0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -255,7 +255,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -290,7 +290,7 @@ class ActUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fact_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static ActUpdated* default_instance_;   // 0x0000000141DDCD80
+  static ActUpdated* default_instance_;   // 0x0000000141CEDB68
 };
 // ===================================================================
 
@@ -369,7 +369,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ActUpdated::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_ActUpdated_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ActUpdated::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -412,7 +412,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.act_session_details)
   return act_session_details_ != NULL ? *act_session_details_ : *default_instance_->act_session_details_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_act_session_details   // retail also has this accessor at 0x0000000140078720
+#ifndef IBLIS_KEPT_ActUpdated_act_session_details   // retail also has this accessor at 0x000000014006E7E0
 inline ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* ActUpdated::mutable_act_session_details() {
   set_has_act_session_details();
   if (act_session_details_ == NULL) act_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails;
@@ -485,7 +485,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& ActUpdated::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_inventory_state   // retail also has this accessor at 0x0000000140721C60
+#ifndef IBLIS_KEPT_ActUpdated_inventory_state   // retail also has this accessor at 0x00000001406B1F60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* ActUpdated::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -528,7 +528,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& ActUpdated::skil
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_skill_state   // retail also has this accessor at 0x0000000140721D00
+#ifndef IBLIS_KEPT_ActUpdated_skill_state   // retail also has this accessor at 0x00000001406B2000
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* ActUpdated::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -571,7 +571,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& ActUpdated
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_character_details   // retail also has this accessor at 0x0000000140721DA0
+#ifndef IBLIS_KEPT_ActUpdated_character_details   // retail also has this accessor at 0x00000001406B20A0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* ActUpdated::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -614,7 +614,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ActUpdated::gam
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ActUpdated.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_ActUpdated_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_ActUpdated_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ActUpdated::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

@@ -1,36 +1,41 @@
-// bgs::protocol::friends::v2::client::AcceptInvitationRequest::mutable_options, as protoc wrote it in friends_service.pb.h
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_KEPT_AcceptInvitationRequest_options
-#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
-#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+// Allocates a 0x58-byte object through the default allocator and constructs it, or returns null when the allocation fails.
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-IBLIS_SHCTOR void bgs::protocol::friends::v2::client::AcceptInvitationOptions::SharedCtor() {
-  _cached_size_ = 0;
-  level_ = 0u;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
+struct sub_000000014123ABB0_Msg;
+sub_000000014123ABB0_Msg* sub_000000014123ABB0(sub_000000014123ABB0_Msg* m);   // 0x000000014123ABB0
 
-IBLIS_CTOR bgs::protocol::friends::v2::client::AcceptInvitationOptions::AcceptInvitationOptions()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.AcceptInvitationOptions)
-}
-
-IBLIS_SHDTOR void bgs::protocol::friends::v2::client::AcceptInvitationOptions::SharedDtor() {
-  if (this != default_instance_) {
-  }
-}
-
-IBLIS_DTOR bgs::protocol::friends::v2::client::AcceptInvitationOptions::~AcceptInvitationOptions() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.AcceptInvitationOptions)
-  SharedDtor();
+// Installs the default allocator on first use (inlined into each caller).
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
 }
 
 // 0x000000014123AEA0
-::bgs::protocol::friends::v2::client::AcceptInvitationOptions* bgs::protocol::friends::v2::client::AcceptInvitationRequest::mutable_options() {
-  set_has_options();
-  if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::AcceptInvitationOptions;
-  // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.AcceptInvitationRequest.options)
-  return options_;
+void* sub_000000014123AEA0()
+{
+    void* pMemory = GetAllocator()->Alloc(0x58, 16);
+    if (pMemory)
+    {
+        return ((void*)sub_000000014123ABB0((sub_000000014123ABB0_Msg*)pMemory));
+    }
+    return 0;
 }

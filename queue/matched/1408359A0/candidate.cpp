@@ -1,117 +1,134 @@
-// EnTT meta: meta_any::try_cast for one type (the type behind 0x14082D3B0), ported from 0x1405A4790 (chat 2r-cx7a):
-// this one inlines the type index static and reads the object with any-op 4.
-struct StringView_1408359A0
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
     const char* szData;
     unsigned long long nLength;
 };
-struct TypeInfo_1408359A0
+struct TypeInfo_1404D9D30
 {
     unsigned int nIndex;            // 0x00
     unsigned int nId;               // 0x04
-    StringView_1408359A0 tName;     // 0x08
-    TypeInfo_1408359A0() : nIndex(0), nId(0), tName() {}
-    TypeInfo_1408359A0(unsigned int nIndexIn, unsigned int nIdIn, StringView_1408359A0 tNameIn)
-        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
-    bool operator==(const TypeInfo_1408359A0& other) const { return nId == other.nId; }
+    StringView_1404D9D30 tName;     // 0x08
 };
-extern int g_0000000141F6C978;   // 0x0000000141F6C978
-int sub_00000001405D0B60();   // 0x00000001405D0B60
 
-// type_seq<Type>: the type's index from the shared counter, taken on first use.
-__forceinline unsigned int GetTypeIndex_1408359A0()
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    static int s_nIndex = g_0000000141F6C978++;
-    return s_nIndex;
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA7E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA7E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6A90;
+Object_1404D6A90* sub_00000001404D6A90();   // 0x00000001404D6A90
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
 }
 
-// type_id<Type>(): its index, its id and an empty name.
-__forceinline TypeInfo_1408359A0 GetTypeInfo_1408359A0()
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_1408359A0
 {
-    const unsigned int nIndex = GetTypeIndex_1408359A0();
-    const unsigned int nId = sub_00000001405D0B60();
-    return TypeInfo_1408359A0(nIndex, nId, StringView_1408359A0{});
-}
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
 
-struct Object_14082D3B0;
-Object_14082D3B0* sub_000000014082D3B0();   // 0x000000014082D3B0
-
-// The meta type node as this function reads it: its type info first.
-struct TypeNode_1408359A0
-{
-    TypeInfo_1408359A0 tInfo;       // 0x00
-};
-
-struct Info_1405EDE80;
-struct Link_1405EDE80;
-Link_1405EDE80* sub_00000001405EDE80(Info_1405EDE80* pTarget, Info_1405EDE80* pInfo);   // 0x00000001405EDE80
-
-// A base link: its cast function at +0x18.
-struct BaseNode_1408359A0
-{
-    void* pUnk00;                   // 0x00
-    void* pNext;                    // 0x08
-    void* pfnType;                  // 0x10
-    const void* (*pfnCast)(const void* pInstance);   // 0x18
-};
-
-enum AnyOperation_1408359A0
-{
-    ANY_OP_GET = 4,
-    ANY_OP_TYPE = 8,
-};
-
-struct Any_1408359A0;
-typedef const void* (*AnyVtable_1408359A0)(int nOp, const Any_1408359A0* pAny, void* pOther);
-
-// meta_any: the type-erased storage with its operation table first, then the meta type node.
-struct Any_1408359A0
-{
-    AnyVtable_1408359A0 pfnVtable;  // 0x00
-    char aStorage[0x18];            // 0x08
-    TypeNode_1408359A0* pNode;      // 0x20
-
-    TypeInfo_1408359A0 Type() const
+    struct MoveTag {};
+    __forceinline explicit BasicAny_1408359A0(MoveTag)
     {
-        TypeInfo_1408359A0 tInfo;
-        pfnVtable(ANY_OP_TYPE, this, &tInfo);
-        return tInfo;
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
     }
-    const void* Data() const
+    __forceinline BasicAny_1408359A0()
     {
-        AnyVtable_1408359A0 pfn = pfnVtable;
-        return pfn(ANY_OP_GET, this, nullptr);
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_1408359A0(const float& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA7E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) float(tValue);
     }
 };
 
-// The find_if predicate: it captures the type info by value.
-struct IsBase_1408359A0
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_1408359A0
 {
-    TypeInfo_1408359A0 tInfo;
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_1408359A0(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const float& tValue)
+        : BasicAny_1408359A0(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6A90())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_1408359A0(BasicAny_1408359A0::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
 };
-inline BaseNode_1408359A0* FindBase_1408359A0(const IsBase_1408359A0& tPredicate, TypeNode_1408359A0* pNode)
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1408359A0
 {
-    return reinterpret_cast<BaseNode_1408359A0*>(sub_00000001405EDE80(
-        reinterpret_cast<Info_1405EDE80*>(const_cast<IsBase_1408359A0*>(&tPredicate)), reinterpret_cast<Info_1405EDE80*>(pNode)));
-}
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_14084A6F0;
+const void* sub_000000014084A6F0(const Any_14084A6F0* pAny);   // 0x000000014084A6F0
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_1408359A0
+{
+    char aUnknown00[0xD4];
+    float tMember;
+};
 
 // 0x00000001408359A0
-const void* sub_00000001408359A0(const Any_1408359A0* pAny)
+MetaAny_1404D9D30 sub_00000001408359A0(MetaHandle_1408359A0 tInstance)
 {
-    if (pAny->pNode)
-    {
-        const TypeInfo_1408359A0 tInfo = ((TypeNode_1408359A0*)sub_000000014082D3B0())->tInfo;
-        if (pAny->pNode->tInfo == tInfo)
-        {
-            const TypeInfo_1408359A0 tStored = pAny->Type();
-            return tStored == GetTypeInfo_1408359A0() ? pAny->Data() : nullptr;
-        }
-        BaseNode_1408359A0* pBase = FindBase_1408359A0(IsBase_1408359A0{ tInfo }, pAny->pNode);
-        if (pBase)
-        {
-            const void* (*pfnCast)(const void*) = pBase->pfnCast;
-            return pfnCast(pAny->Data());
-        }
-    }
-    return nullptr;
+    const Class_1408359A0* pClass = (const Class_1408359A0*)sub_000000014084A6F0(reinterpret_cast<const Any_14084A6F0*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

@@ -3,35 +3,39 @@
  "va": "0x00000001408C8640",
  "target": "sub_00000001408C8640",
  "problems": [
-  "bodies not compared (no marker and not used by the target): TypeInfo_1408C8640::TypeInfo_1408C8640"
+  "bodies not compared (no marker and not used by the target): SharedRef_1408C8640::SharedRef_1408C8640, SharedRef_1408C8640::~SharedRef_1408C8640"
  ],
  "functions_verified": [
   "0x00000001408C8640"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "edb55dabb51dcede1397eac701b3bd920cc828429c4ffc586828d2326e42bb06",
+ "source_sha256": "a50486da25b47af6713cbc769852ac0c932b1797a62cf57672b478dd2493a70f",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-14 18:19:13",
- "contributor": "claude-cloud-c5",
- "chat": "2r-c5e3",
+ "opt": null,
+ "time": "2026-12-22 09:19:33",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-15 22:41:07",
- "reworks": [
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:27:27Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:07:46",
+   "released": "2026-12-13 07:11:03",
+   "reason": "the original tests the object pointer for null a second time after the lock inc (test rbx,rbx; je) before the release; ours folds that test away. Tried a plain local, a holder class with ctor/dtor, a copy-constructed holder and exchange-add for the increment (adds 1 byte)",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_00000001408C8640: ours is 93 bytes, the original is 92",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54"
 }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 06:02:01Z",
+  "released": "2026-12-21 06:09:01Z",
+  "reason": "reads 18 LE words from bytes+1 (fields 4-7 reordered when the flag is set); field order matches but the original precomputes bytes+0x11/+0x13/+0x15 into stack slots and pushes rdi/r14/r15 it never uses (418 vs our 337), so the real source probably passes those pointers to an inlined helper",
+  "compiles": 2,
+  "distance": 1081,
+  "last_problem": "sub_00000001414B6A90: ours is 337 bytes, the original is 418",
+  "best": true
+ }
+]

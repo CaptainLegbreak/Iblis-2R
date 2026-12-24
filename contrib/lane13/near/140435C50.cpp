@@ -11,10 +11,10 @@ struct D2QuestArgStrc { D2GameStrc* pGame; char unk0x08[0x10]; D2UnitStrc* pPlay
 struct D2Act4Quest1Strc { char unk0x00[4]; int nCount; };
 struct D2QuestDataStrc { char unk0x00[0x2C]; D2Act4Quest1Strc ex; };
 
-void sub_0000000140366FF0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
-struct Unit_14027D6D0;
-void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-D2ItemStrc* sub_000000014032D450(D2InventoryStrc* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+struct Unit_140236970;
+void* sub_0000000140236970(Unit_140236970* pUnit);   // 0x0000000140236970
+D2ItemStrc* sub_00000001402E4180(D2InventoryStrc* pInventory, int dwCode, unsigned char nSlot);   // 0x00000001402E4180
 
 inline D2PlayerDataStrc* PlayerData(D2UnitStrc* pUnit)
 {
@@ -26,8 +26,8 @@ inline D2PlayerDataStrc* PlayerData(D2UnitStrc* pUnit)
 
 // For each difficulty where the quest record is flagged, takes away the Hellforge Hammer and the Mephisto soulstone;
 // then counts one more if the player still has a hammer.
-// 0x0000000140435C50
-void sub_0000000140435C50(D2QuestDataStrc* pQuest, D2QuestArgStrc* pArgs)
+// 0x00000001403E9FC0
+void sub_00000001403E9FC0(D2QuestDataStrc* pQuest, D2QuestArgStrc* pArgs)
 {
     D2Act4Quest1Strc* pQuestDataEx = &pQuest->ex;
 
@@ -41,14 +41,14 @@ void sub_0000000140435C50(D2QuestDataStrc* pQuest, D2QuestArgStrc* pArgs)
         {
             tEvent.unk0x01 = 1;
             tEvent.unk0x00 = (unsigned char)i;
-            sub_0000000140366FF0(pArgs->pGame, pArgs->pPlayer, 0x20686668, &tEvent);
+            sub_000000014031BC90(pArgs->pGame, pArgs->pPlayer, 0x20686668, &tEvent);
             tEvent2.unk0x01 = 1;
             tEvent2.unk0x00 = (unsigned char)i;
-            sub_0000000140366FF0(pArgs->pGame, pArgs->pPlayer, 0x2073736D, &tEvent2);
+            sub_000000014031BC90(pArgs->pGame, pArgs->pPlayer, 0x2073736D, &tEvent2);
         }
     }
     unsigned char nDifficulty = pArgs->pGame->nDifficulty;
-    D2InventoryStrc* pInventory = (D2InventoryStrc*)sub_000000014027D6D0((Unit_14027D6D0*)pArgs->pPlayer);
-    if (sub_000000014032D450(pInventory, 0x20686668, nDifficulty))
+    D2InventoryStrc* pInventory = (D2InventoryStrc*)sub_0000000140236970((Unit_140236970*)pArgs->pPlayer);
+    if (sub_00000001402E4180(pInventory, 0x20686668, nDifficulty))
         ++pQuestDataEx->nCount;
 }

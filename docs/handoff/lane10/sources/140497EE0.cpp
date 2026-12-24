@@ -71,13 +71,13 @@ struct D2AiTickParamStrc
 };
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x000000014042C430
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-void sub_000000014042C720(Game* game, Unit* unit, int delay);   // 0x000000014042C720
-struct Game_14049DED0;
-struct Unit_14049DED0;
-struct AiData_14049DED0;
-void sub_0000000140441530(Game_14049DED0* pGame, Unit_14049DED0* pUnit, AiData_14049DED0* pAiControl, int nAiState);   // 0x0000000140441530
+int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+void sub_00000001403D4950(Game* game, Unit* unit, int delay);   // 0x00000001403D4950
+struct Game_1404525D0;
+struct Unit_1404525D0;
+struct AiData_1404525D0;
+void sub_00000001403F5EB0(Game_1404525D0* pGame, Unit_1404525D0* pUnit, AiData_1404525D0* pAiControl, int nAiState);   // 0x00000001403F5EB0
 inline D2UnitStrc* GetTargetUnit(D2PathStrc* pPath)
 {
     if (!pPath)
@@ -102,30 +102,30 @@ struct AiCommand
     AiCommand* pNext;                       // 0x20
     void* unk0x28;                          // 0x28
 };
-AiCommand* sub_0000000140339B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCommand);   // 0x0000000140339B40
+AiCommand* sub_00000001402EF0E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCommand);   // 0x00000001402EF0E0
 
 // AI think: told to, the monster casts its skill at what its path leads to and waits 30 frames; otherwise it goes back to
 // its earlier state.
-// 0x0000000140497EE0
-void sub_0000000140497EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+// 0x000000014044C600
+void sub_000000014044C600(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
-    AiCommand* pCommand = sub_0000000140339B40(pGame, pUnit, 10);
+    AiCommand* pCommand = sub_00000001402EF0E0(pGame, pUnit, 10);
     D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
     if (pCommand->bDone)
     {
         D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
         if (pMonStatsTxt->nSkill1 >= 0)
         {
-            sub_0000000140378760(pGame, pUnit);
+            sub_000000014032D070(pGame, pUnit);
             D2_ASSERT(pUnit);
             UseSkill((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->nSkill1Mode, pMonStatsTxt->nSkill1, (Unit*)GetPathTarget(pUnit), 0, 0, 0);
-            sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 30);
+            sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 30);
             pCommand->bDone = 0;
             return;
         }
     }
     const int nSaved = pAiControl->dwAiParam[2];
-    sub_0000000140441530((Game_14049DED0*)pGame, (Unit_14049DED0*)pUnit, (AiData_14049DED0*)pAiControl, *(int*)pAiControl);
+    sub_00000001403F5EB0((Game_1404525D0*)pGame, (Unit_1404525D0*)pUnit, (AiData_1404525D0*)pAiControl, *(int*)pAiControl);
     pAiControl->dwAiParam[2] = nSaved;
-    sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 1);
+    sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 1);
 }

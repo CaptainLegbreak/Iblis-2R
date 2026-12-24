@@ -2,49 +2,37 @@
  "status": "MATCHED",
  "va": "0x0000000140178A30",
  "target": "sub_0000000140178A30",
- "problems": [
-  "bodies not compared (no marker and not used by the target): TableIndex_140178A30"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140178A30"
  ],
  "restored": [],
- "ltcg": [
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "6fe8b74cd268b73889687f695d10cd08c43167c371fbdbfa0078e0276fb4ca3a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:03:18",
+ "contributor": "claude-cloud",
+ "chat": "2r-t1d5",
+ "attempts": 1,
+ "history": [
   {
-   "at": "+0xfc",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:35:45",
+   "released": "2026-12-13 07:36:26",
+   "reason": "type-id accessor: static int s = counter++ (g_141E7D6F4). Original drops the _tls_index load (TLS index 0 under LTCG) and puts the init block inline after jle; a plain compile loads _tls_index and moves the block out of line, 105 vs 96 bytes",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "sub_0000000140178A30: ours is 105 bytes, the original is 96",
+   "best": true
   }
  ],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [],
- "imports": {},
- "source_sha256": "c3db64e3e5521d1978f3c015dee37bec648676318b1836ec93a5f8f87e9deff8",
- "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "time": "2026-12-22 23:40:14",
- "contributor": "claude-lane10",
- "chat": "2r-l10m",
- "attempts": 1,
- "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 23:41:05",
- "reworks": [
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:03:17Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-13 10:32:44"
 }

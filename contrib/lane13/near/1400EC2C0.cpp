@@ -1,14 +1,14 @@
-// From the verified 0x1400EC250 unit.
-struct Entry_1400EC250
+// From the verified 0x1400D4A90 unit.
+struct Entry_1400D4A90
 {
     char aUnk00[0x4];
     int nId;            // 0x04
 };
 
-struct Vec2_1400EC2C0 { float x, y; };
+struct Vec2_1400D4B00 { float x, y; };
 
 
-struct Info_1400EC2C0
+struct Info_1400D4B00
 {
     unsigned short n0;              // 0x00
     unsigned short nWidth16;        // 0x02
@@ -19,60 +19,60 @@ struct Info_1400EC2C0
     unsigned int nHeight;           // 0x14
 };
 
-struct Target_1400EC2C0
+struct Target_1400D4B00
 {
     int nKind;                      // 0x00
     char unk0x04[0x34];
     void* pInfo;                    // 0x38
 };
 
-static __forceinline unsigned int Width_1400EC2C0(const Target_1400EC2C0* pTarget)
+static __forceinline unsigned int Width_1400D4B00(const Target_1400D4B00* pTarget)
 {
     switch (pTarget->nKind)
     {
     case 2:
     case 4:
     case 5:
-        return ((const Info_1400EC2C0*)pTarget->pInfo)->nWidth;
+        return ((const Info_1400D4B00*)pTarget->pInfo)->nWidth;
     default:
     {
-        const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
+        const Info_1400D4B00* pInfo = (const Info_1400D4B00*)pTarget->pInfo;
         return pInfo ? pInfo->nWidth16 : 0;
     }
     }
 }
 
-static __forceinline unsigned int Height_1400EC2C0(const Target_1400EC2C0* pTarget)
+static __forceinline unsigned int Height_1400D4B00(const Target_1400D4B00* pTarget)
 {
     switch (pTarget->nKind)
     {
     case 2:
     case 4:
     case 5:
-        return ((const Info_1400EC2C0*)pTarget->pInfo)->nHeight;
+        return ((const Info_1400D4B00*)pTarget->pInfo)->nHeight;
     default:
     {
-        const Info_1400EC2C0* pInfo = (const Info_1400EC2C0*)pTarget->pInfo;
+        const Info_1400D4B00* pInfo = (const Info_1400D4B00*)pTarget->pInfo;
         return pInfo ? pInfo->nHeight16 : 0;
     }
     }
 }
 
-int sub_00000001400EC670(void* pOwner, Entry_1400EC250* pEntry);   // 0x00000001400EC670
-float sub_00000001400EC3D0(void* pOwner, Entry_1400EC250* pEntry, Vec2_1400EC2C0* pSize, int nValue, int nId);   // 0x00000001400EC3D0
+int sub_00000001400D4EB0(void* pOwner, Entry_1400D4A90* pEntry);   // 0x00000001400D4EB0
+float sub_00000001400D4C10(void* pOwner, Entry_1400D4A90* pEntry, Vec2_1400D4B00* pSize, int nValue, int nId);   // 0x00000001400D4C10
 
-// 0x00000001400EC2C0
-float sub_00000001400EC2C0(void* pOwner, Entry_1400EC250* pEntry, void* pTarget, int nId)
+// 0x00000001400D4B00
+float sub_00000001400D4B00(void* pOwner, Entry_1400D4A90* pEntry, void* pTarget, int nId)
 {
-    const Target_1400EC2C0* pTyped = (const Target_1400EC2C0*)pTarget;
-    Vec2_1400EC2C0 tSize;
+    const Target_1400D4B00* pTyped = (const Target_1400D4B00*)pTarget;
+    Vec2_1400D4B00 tSize;
     switch (pTyped->nKind)
     {
     case 2:
     case 4:
     case 5:
-        tSize.x = (float)Width_1400EC2C0(pTyped);
-        tSize.y = (float)Height_1400EC2C0(pTyped);
+        tSize.x = (float)Width_1400D4B00(pTyped);
+        tSize.y = (float)Height_1400D4B00(pTyped);
         break;
     default:
         if (const int* pFixed = (const int*)pTyped->pInfo)
@@ -82,5 +82,5 @@ float sub_00000001400EC2C0(void* pOwner, Entry_1400EC250* pEntry, void* pTarget,
         }
         break;
     }
-    return sub_00000001400EC3D0(pOwner, pEntry, &tSize, sub_00000001400EC670( nullptr, pEntry), nId);
+    return sub_00000001400D4C10(pOwner, pEntry, &tSize, sub_00000001400D4EB0( nullptr, pEntry), nId);
 }

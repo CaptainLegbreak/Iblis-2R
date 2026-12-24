@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141045AC0",
+ "target": "sub_0000000141045AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate_141045AC0"
+ ],
+ "functions_verified": [
+  "0x0000000141045AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b3a858c26f069d567210fc55ff4b0bac240b338ff1b18ba8be92093bb0f6f4b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:25:14",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

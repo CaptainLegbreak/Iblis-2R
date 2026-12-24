@@ -1,8 +1,10 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C06F40",
- "target": "sub_0000000140C06F40",
- "problems": [],
+ "target": "Message_140C06F40::MutableChild",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Construct"
+ ],
  "functions_verified": [
   "0x0000000140C06F40"
  ],
@@ -10,14 +12,37 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "6eee460120e85d9e240b551464b579ee04623ad10b714abe2fe51e4d597c6155",
+ "source_sha256": "a8bba73cd2898fe777eed60cb1dca173d91d4460ef9b630e4958e8365bb80fb0",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 00:29:11",
- "contributor": "esk",
- "chat": "2r-lanes0406-esk",
+ "time": "2026-12-19 21:28:33",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:02:52Z",
+   "verifier": "claude",
+   "what": [
+    "cstring",
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

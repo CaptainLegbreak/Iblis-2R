@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:44:59Z",
+  "reason": "needs the large item-drop struct and three open callees (0x140265040, 0x1402E2660, 0x1402E7500); no time left in this batch"
+ }
+]

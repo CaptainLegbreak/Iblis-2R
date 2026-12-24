@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410897F0",
+ "target": "sub_00000001410897F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_1410897F0"
+ ],
+ "functions_verified": [
+  "0x00000001410897F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f227a437106c418d153fab2556b9996cde48c6f531ac547622ff9495182fc761",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:23:21",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 13:19:02",
+   "released": "2026-12-13 13:22:24",
+   "reason": "6-byte held-value vptr/lea scheduling diff (family of 14108B200); leads in NOTES",
+   "compiles": 13,
+   "distance": 6,
+   "last_problem": "sub_00000001410897F0+0x81: Payload_1412F4B00::Payload_1412F4B00 has no address marker; the original uses 0x14007e0e0. Declare it with a trailing \"// 0x000000014007e0e0\"",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

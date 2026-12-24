@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140968BA0",
+ "target": "sub_0000000140968BA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140968BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1b5553019e1a1e202998f50cb50fd665458f332b1fe7fac3fce0ba7a6eafe8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:32:47",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:59:03",
+   "released": "2026-12-12 23:05:07",
+   "reason": "zero register shared with the store; loop-exit return differs",
+   "compiles": 14,
+   "distance": 36,
+   "last_problem": "sub_0000000140968BA0: ours ends after 59 bytes, but the original continues (next byte 33)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:35"
+}

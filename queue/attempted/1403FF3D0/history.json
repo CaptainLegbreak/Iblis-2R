@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:56:01",
+  "released": "2026-12-18 20:02:25",
+  "reason": "4 source probes617raw610norm\u2192616raw609norm(native610), manyGame/Skill/RNG/packedsetter operand/CFGdifferences not1Bhit. Truehighfirstprimary RNG helped1B; packcommute/exactexpression inert. Full source/best/notes retained.",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_00000001403FF3D0: ours is 616 bytes, the original is 610",
+  "best": true
+ }
+]

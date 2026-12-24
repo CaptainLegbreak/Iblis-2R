@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401A9C90",
+ "target": "sub_00000001401A9C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScrollOfInifussPanel_00000001401A9C90::ScrollOfInifussPanel_00000001401A9C90, ScrollOfInifussPanel_00000001401A9C90::~ScrollOfInifussPanel_00000001401A9C90"
+ ],
+ "functions_verified": [
+  "0x00000001401A9C90",
+  "0x0000000141523830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "60a43c89939f721d6c134e5b3fbfa051014b2214048669484e133e1904a11744",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:05:48",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

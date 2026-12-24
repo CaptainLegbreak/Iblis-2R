@@ -14,7 +14,7 @@ struct ItemPosition
     D2PathPointStrc tPoint;                 // 0x08
     int nBodyLoc;                           // 0x0C
 
-    // On the cursor (0x14028A520).
+    // On the cursor (0x140243430).
     ItemPosition()
     {
         nMode = 4;
@@ -53,17 +53,17 @@ struct D2GameStrc
     D2UnitStrc* pMissileList[128];          // 0x3230
 };
 
-bool sub_0000000140321300(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition* pTo, int* pItemIds, size_t nItems);   // 0x0000000140321300
+bool sub_00000001402D7E10(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition* pTo, int* pItemIds, size_t nItems);   // 0x00000001402D7E10
 // iblis: differs the same object under the type this unit uses
-void sub_00000001403923A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, int nMode, int nPage, int nBodyLoc, D2PathPointStrc tPosition);   // 0x00000001403923A0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+void sub_0000000140347120(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, int nMode, int nPage, int nBodyLoc, D2PathPointStrc tPosition);   // 0x0000000140347120
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
-int sub_000000014033C780(void* pUnused, D2UnitStrc* pActor, D2UnitStrc* pTarget, int nMode, bool bFlag);   // 0x000000014033C780
-bool sub_0000000140321BF0(D2UnitStrc* pUnit, void* pArg2, ItemPosition* pPosition, void* pArg4, int* pItemIds, unsigned long long nArg6, unsigned long long nItems, bool bArg8);   // 0x0000000140321BF0
-bool sub_000000014031A990(D2UnitStrc* pUnit, ItemPosition* pPosition, int* pItemIds, int nItems, bool bArg5);   // 0x000000014031A990
+int sub_00000001402F1B50(void* pUnused, D2UnitStrc* pActor, D2UnitStrc* pTarget, int nMode, bool bFlag);   // 0x00000001402F1B50
+bool sub_00000001402D8700(D2UnitStrc* pUnit, void* pArg2, ItemPosition* pPosition, void* pArg4, int* pItemIds, unsigned long long nArg6, unsigned long long nItems, bool bArg8);   // 0x00000001402D8700
+bool sub_00000001402D13C0(D2UnitStrc* pUnit, ItemPosition* pPosition, int* pItemIds, int nItems, bool bArg5);   // 0x00000001402D13C0
 
 // Its body in view (non-original): the link knew that it leaves r8 and r9 alone.
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)   // 0x0000000140377260
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)   // 0x000000014032BC10
 {
     switch (nUnitType)
     {
@@ -84,7 +84,7 @@ static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2G
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -129,11 +129,11 @@ inline void SUNIT_SetUpdate(D2UnitStrc* pUnit)
 
 inline void SUNIT_MoveItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, const ItemPosition& tTo)
 {
-    sub_00000001403923A0(pGame, pUnit, pItem, nArg4, nArg5, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tPoint);
+    sub_0000000140347120(pGame, pUnit, pItem, nArg4, nArg5, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tPoint);
 }
 
 #pragma pack(push, 1)
-struct Packet_1403439C0
+struct Packet_1402F8760
 {
     unsigned char nId;                      // 0x00
     int nItemId;                            // 0x01
@@ -151,14 +151,14 @@ inline D2PathPointStrc MakePoint(unsigned int nPoint)
 }
 
 // Client packet: takes an item from another player's stash (page 4) onto the cursor.
-// 0x00000001403439C0
-int sub_00000001403439C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_1403439C0* pPacket, int nSize)
+// 0x00000001402F8760
+int sub_00000001402F8760(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_1402F8760* pPacket, int nSize)
 {
-    D2_ASSERT(nSize == sizeof(Packet_1403439C0));
-    Packet_1403439C0 tPacket;
+    D2_ASSERT(nSize == sizeof(Packet_1402F8760));
+    Packet_1402F8760 tPacket;
     memcpy(&tPacket, pPacket, nSize);
     D2UnitStrc* pOwner = SUNIT_GetServerUnit(pGame, 0, tPacket.nOwnerId);
-    switch (sub_000000014033C780(nullptr /* never read; the original value isn't known */, pPlayer, pOwner, 0xFF, false))
+    switch (sub_00000001402F1B50(nullptr /* never read; the original value isn't known */, pPlayer, pOwner, 0xFF, false))
     {
     case 1:
     case 4:
@@ -174,11 +174,11 @@ int sub_00000001403439C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
         tFrom.tPoint = tPoint;
         tFrom.nBodyLoc = 0;
         ItemPosition tTo;
-        if (!sub_0000000140321BF0(pOwner, nullptr, &tFrom, nullptr, &nItemId, 0, 1, false))
+        if (!sub_00000001402D8700(pOwner, nullptr, &tFrom, nullptr, &nItemId, 0, 1, false))
             return 1;
-        if (!sub_000000014031A990(pPlayer, &tTo, &nItemId, 1, false))
+        if (!sub_00000001402D13C0(pPlayer, &tTo, &nItemId, 1, false))
         {
-            D2_ASSERT(sub_000000014031A990(pOwner, &tFrom, &nItemId, 1, false));
+            D2_ASSERT(sub_00000001402D13C0(pOwner, &tFrom, &nItemId, 1, false));
             return 1;
         }
 
@@ -187,9 +187,9 @@ int sub_00000001403439C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
         SUNIT_MoveItem(pGame, pOwner, pItem, 0x20, 4, tFrom);
         ITEMS_SetPrevPage(pItem, 0);
         SUNIT_MoveItem(pGame, pPlayer, pItem, 0, 0x100000, tTo);
-        sub_00000001402AA2B0(pPlayer);
+        sub_0000000140262540(pPlayer);
         SUNIT_SetUpdate(pPlayer);
-        sub_00000001402AA2B0(pOwner);
+        sub_0000000140262540(pOwner);
         SUNIT_SetUpdate(pOwner);
         return 0;
     }

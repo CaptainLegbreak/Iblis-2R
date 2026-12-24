@@ -19,27 +19,27 @@ struct D2GameStrc
     char p00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct Triple_1402E2DC0
+struct Triple_140298E50
 {
     double a;                               // 0x00
     double b;                               // 0x08
     double c;                               // 0x10
 };
-int sub_000000014027F560(D2UnitStrc* pUnit, unsigned char nForm, int bFlag);   // 0x000000014027F560
-void sub_00000001402E2DC0(unsigned char nVersion, unsigned int nId, void* pUnused, Triple_1402E2DC0* pOut);   // 0x00000001402E2DC0
-struct Tables_14031F070
+int sub_00000001402385C0(D2UnitStrc* pUnit, unsigned char nForm, int bFlag);   // 0x00000001402385C0
+void sub_0000000140298E50(unsigned char nVersion, unsigned int nId, void* pUnused, Triple_140298E50* pOut);   // 0x0000000140298E50
+struct Tables_1402D55B0
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_14031F070* pDataTables;
+    Tables_1402D55B0* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
-__forceinline Tables_14031F070* GetTables(unsigned char nVersion)
+__forceinline Tables_1402D55B0* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -107,18 +107,18 @@ __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 
 // What a caller keeps to look up the size of a player's shape 3: nothing when the unit is no player, is dead or is in
 // state 186.
-struct Lookup_14031F070
+struct Lookup_1402D55B0
 {
     D2UnitStrc** ppUnit;                    // 0x00
     D2GameStrc** ppGame;                    // 0x08
 
-    Triple_1402E2DC0 Get();
+    Triple_140298E50 Get();
 };
 
-// 0x000000014031F070
-Triple_1402E2DC0 Lookup_14031F070::Get()
+// 0x00000001402D55B0
+Triple_140298E50 Lookup_1402D55B0::Get()
 {
-    Triple_1402E2DC0 tResult = {};
+    Triple_140298E50 tResult = {};
     {{D2UnitStrc* pUnit = *ppUnit;||D2UnitStrc*& pUnit = *ppUnit;}}
     {{if (!IsPlayer(pUnit))
         return tResult;
@@ -131,11 +131,11 @@ Triple_1402E2DC0 Lookup_14031F070::Get()
     {||if (!IsPlayer(pUnit) || CheckState(pUnit, 186)) return tResult;
     if (!CheckState(pUnit, 7))
     {}}
-    {{const int nId = sub_000000014027F560(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
-    sub_00000001402E2DC0((*ppGame)->nItemsTxtVersion, nId, *ppGame, &tResult);||const int nId = sub_000000014027F560(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
+    {{const int nId = sub_00000001402385C0(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
+    sub_0000000140298E50((*ppGame)->nItemsTxtVersion, nId, *ppGame, &tResult);||const int nId = sub_00000001402385C0(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
     D2GameStrc* pGame = *ppGame;
-    sub_00000001402E2DC0(pGame->nItemsTxtVersion, nId, pGame, &tResult);||const int nId = sub_000000014027F560(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
-    sub_00000001402E2DC0((*ppGame)->nItemsTxtVersion, nId, nullptr, &tResult);}}
+    sub_0000000140298E50(pGame->nItemsTxtVersion, nId, pGame, &tResult);||const int nId = sub_00000001402385C0(pUnit, 3, (*ppGame)->nItemsTxtVersion != 1);
+    sub_0000000140298E50((*ppGame)->nItemsTxtVersion, nId, nullptr, &tResult);}}
     }
     return tResult;
 }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:47:31",
+  "released": "2026-12-18 18:01:03",
+  "reason": "True SkillItem1276 plus complete SUnitEvent277 Register. Baseline381/native384 lacks native cachedpackedDWORD/extraNV. Single labelled volatile ownincoming parameter snapshot adds cache but393 with swapped roles. Actual placementnew addsnullguard; directvalueassignment381; explicit11B packedheaderzero388. Need modern event constructor/handle boundary, not ABI change. Restored original381; all variants preserved.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_000000014037DA60: ours is 388 bytes, the original is 384",
+  "best": true
+ }
+]

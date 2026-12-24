@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AB6800",
+ "target": "sub_0000000140AB6800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MoveConstruct"
+ ],
+ "functions_verified": [
+  "0x0000000140AB6800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc2deea7a862efcf9ee24ca8b759f83cba638f8b330a08bba65fbf355a1e9934",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:37:58",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

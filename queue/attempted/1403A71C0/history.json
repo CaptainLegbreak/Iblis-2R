@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:20:42",
+  "released": "2026-12-18 19:24:58",
+  "reason": "5 source probes: primary777/native752; paired real two-draw range classification751 but many register/CFG differences (not one byte hit); first-draw snapshot739. Full source/notes retained, no padding/flags.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001403A71C0: ours is 739 bytes, the original is 752",
+  "best": true
+ }
+]

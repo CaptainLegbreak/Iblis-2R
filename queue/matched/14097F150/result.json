@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014097F150",
+ "target": "sub_000000014097F150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): skip_comment, skip_spaces, skip_string"
+ ],
+ "functions_verified": [
+  "0x000000014097F150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b39dde3ca41fee13fd300ad517f9810afa6f7da2aa0cfc3da8ad0c782570d6b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:36:33",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:48:43",
+   "released": "2026-12-20 22:51:01",
+   "reason": "session time cutoff: not attempted",
+   "compiles": 3,
+   "distance": 1369,
+   "last_problem": "sub_000000014097F150: ours is 3 bytes, the original is 372",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 21:23:34",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\_verify\\14097F150\\candidate.cpp(13): fatal error C1083: Cannot open include file: '/home/claude/scripts/ft/psskip.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

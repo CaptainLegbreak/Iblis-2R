@@ -1,57 +1,39 @@
-// bgs::protocol::whisper::v1::Whisper::New, as protoc wrote it in whisper_types.pb.cc
+// bgs::protocol::authentication::v2::client::GenerateAuthTokenResponse::New, as protoc wrote it in authentication_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
 #define IBLIS_KEPT_EMPTY_STRING
 #define IBLIS_LOCAL
-#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/authentication_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace whisper {
-namespace v1 {
+namespace authentication {
+namespace v2 {
+namespace client {
 // written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static Whisper* Whisper_default_instance_;   // 0x0000000141E0FE40
-}  // namespace v1
-}  // namespace whisper
+static GenerateAuthTokenResponse* GenerateAuthTokenResponse_default_instance_;   // 0x0000000141D21128
+}  // namespace client
+}  // namespace v2
+}  // namespace authentication
 }  // namespace protocol
 }  // namespace bgs
 
-IBLIS_SHCTOR void bgs::protocol::whisper::v1::Whisper::SharedCtor() {
+IBLIS_SHCTOR void bgs::protocol::authentication::v2::client::GenerateAuthTokenResponse::SharedCtor() {
   ::google::protobuf::internal::GetEmptyString();
   _cached_size_ = 0;
-  sender_id_ = NULL;
-  recipient_id_ = NULL;
-  content_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  creation_time_ = GOOGLE_ULONGLONG(0);
-  program_ = 0u;
-  message_id_ = NULL;
+  auth_token_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
   ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-IBLIS_CTOR bgs::protocol::whisper::v1::Whisper::Whisper()
+IBLIS_CTOR bgs::protocol::authentication::v2::client::GenerateAuthTokenResponse::GenerateAuthTokenResponse()
   : ::google::protobuf::Message() {
   SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.whisper.v1.Whisper)
-}
-
-IBLIS_SHDTOR void bgs::protocol::whisper::v1::Whisper::SharedDtor() {
-  if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete content_;
-  }
-  if (this != Whisper_default_instance_) {
-    delete sender_id_;
-    delete recipient_id_;
-    delete message_id_;
-  }
-}
-
-IBLIS_DTOR bgs::protocol::whisper::v1::Whisper::~Whisper() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.whisper.v1.Whisper)
-  SharedDtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.authentication.v2.client.GenerateAuthTokenResponse)
 }
 
 // 0x0000000141203150
-bgs::protocol::whisper::v1::Whisper* bgs::protocol::whisper::v1::Whisper::New() const {
-  return new Whisper;
+bgs::protocol::authentication::v2::client::GenerateAuthTokenResponse* bgs::protocol::authentication::v2::client::GenerateAuthTokenResponse::New() const {
+  return new GenerateAuthTokenResponse;
 }

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014058A390",
+ "target": "Object_14058A390::~Object_14058A390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, SharedPtr_140078490::~SharedPtr_140078490, Owned_14058A390::~Owned_14058A390"
+ ],
+ "functions_verified": [
+  "0x000000014058A390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "645f62bd4587f8440da7cf12891a944e2b4d1be81b44492b750506f082b1b3bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:15:25",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

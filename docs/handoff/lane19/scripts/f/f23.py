@@ -20,7 +20,7 @@ struct D2ActiveRoomStrc
     char unk0x00[0x18];
     D2DrlgRoomStrc* data;                   // 0x18
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 '''
 TOWN='''inline int DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
 {
@@ -194,9 +194,9 @@ for st in ST:
     for e in R[:3]:
         for rt in ('unsigned int','int'):
             SL.append('inline unsigned int SEED_Roll(D2SeedStrc* pSeed)\n{\n'+e+st+'    return (unsigned int)nSeed;\n}\ninline '+rt+' SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)\n{\n    if (nMax <= 0)\n        return 0;\n    if ((nMax - 1) & nMax)\n        return SEED_Roll(pSeed) % (unsigned int)nMax;\n    return SEED_Roll(pSeed) & (nMax - 1);\n}\n')
-if not W or '1404B7880' in W:
+if not W or '14046BC70' in W:
     aip.Q['room']=ROOM
-    F('1404B7880','A town fighter: outside town attacks or walks to a target it finds, by its third AI parameters; otherwise strolls near where it stands.',[''],'''
+    F('14046BC70','A town fighter: outside town attacks or walks to a target it finds, by its third AI parameters; otherwise strolls near where it stands.',[''],'''
     if (!pUnit || pUnit->mode != 1)
     {
         AITACTICS_IdleInNeutralMode(pGame, pUnit, 5);
@@ -206,7 +206,7 @@ if not W or '1404B7880' in W:
     {
         int nDistance;
         int bInMeleeRange;
-        D2UnitStrc* pTarget = sub_0000000140414D20(pGame, pUnit, pAiTickParam->pAiControl, &nDistance, &bInMeleeRange, nDifficulty);
+        D2UnitStrc* pTarget = sub_00000001403BC8A0(pGame, pUnit, pAiTickParam->pAiControl, &nDistance, &bInMeleeRange, nDifficulty);
 @TT@''',axes=dict(TT=TT,SL=SL,PS=['    D2SeedStrc* pSeed = &pUnit->pSeed;\n','    D2SeedStrc* const pSeed = &pUnit->pSeed;\n'],LAST=RF,R80=RF,R30=RF,LO=[LOC['N'],LOC['N']+LOC['M']],IF=IF,AT=['''if (pUnit->dwFlags & 0x200)
                     {
                         const int nMode = @MS@->wAiParam[2][nDifficulty];
@@ -282,7 +282,7 @@ if not W or '1404B7880' in W:
                         return;
                     }
                     AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);'''],MS=['pMonStatsTxt','pAiTickParam->pMonstatsTxt']),okx=lambda c:(c['MS']==1)==(c['LO']==0) and c['LO']==0 and c['IF']==0 and c['TT']==0 and c['PS']==0 and c['SL'] in (0,6) and c['R80']==c['R30']==c['LAST']==0,
- rp=[0,2,4,9,14],extra='@SL@inline int AI_RollPercentage2(D2UnitStrc* pUnit)\n{\n    return SEED_Roll(&pUnit->pSeed) % 100;\n}\n'+TOWN+FREE+'D2UnitStrc* sub_0000000140414D20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x0000000140414D20\n',needs='event game attack walkf useskill mode walkclose')
+ rp=[0,2,4,9,14],extra='@SL@inline int AI_RollPercentage2(D2UnitStrc* pUnit)\n{\n    return SEED_Roll(&pUnit->pSeed) % 100;\n}\n'+TOWN+FREE+'D2UnitStrc* sub_00000001403BC8A0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x00000001403BC8A0\n',needs='event game attack walkf useskill mode walkclose')
 RLB=[]
 for a in ('    D2_ASSERT(pUnit);\n',''):
     for st in ST:
@@ -305,7 +305,7 @@ inline D2UnitStrc* UNITS_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
 @OW@
 }
-void sub_000000014023CB20(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);   // 0x000000014023CB20
+void sub_00000001401F79B0(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);   // 0x00000001401F79B0
 struct RemovedIdentity
 {
     int nUnitType;
@@ -313,15 +313,15 @@ struct RemovedIdentity
 };
 inline void RecordRemoved(D2ActiveRoomStrc* pRoom, RemovedIdentity tIdentity)
 {
-    sub_000000014023CB20(pRoom, tIdentity.nUnitType, tIdentity.nUnitId);
+    sub_00000001401F79B0(pRoom, tIdentity.nUnitType, tIdentity.nUnitId);
 }
-void sub_000000014027E980(D2UnitStrc* pUnit);   // 0x000000014027E980
-void sub_00000001402AA400(D2UnitStrc* pUnit);   // 0x00000001402AA400
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
+void sub_0000000140237A30(D2UnitStrc* pUnit);   // 0x0000000140237A30
+void sub_0000000140262690(D2UnitStrc* pUnit);   // 0x0000000140262690
+void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 @RL@'''
-if not W or '140492F80' in W:
+if not W or '1404476B0' in W:
     aip.Q['unit']=aip.Q['unit'].replace('    char unk0x90[0x100 - 0x90];','    char unk0x90[0xE8 - 0x90];\n    int dwOwnerType;                        // 0xE8\n    int dwOwnerGUID;                        // 0xEC\n    char unk0xF0[0x100 - 0xF0];')
-    F('140492F80','A summoned monster that dies with its owner or when its time is up; until then it attacks beside its target at a chance or stalls.',[''],'''
+    F('1404476B0','A summoned monster that dies with its owner or when its time is up; until then it attacks beside its target at a chance or stalls.',[''],'''
     D2UnitStrc* pOwner = UNITS_GetOwner(pGame, pUnit);
     if (!pOwner || UNITS_IsDead(pOwner))
     {
@@ -334,8 +334,8 @@ if not W or '140492F80' in W:
     {
         EVENT_FreeThinkEvents(pGame, pUnit);
 @CB@
-        sub_000000014027E980(pUnit);
-        sub_00000001402AA400(pUnit);
+        sub_0000000140237A30(pUnit);
+        sub_0000000140262690(pUnit);
         Remove(pGame, pUnit);
         return;
     }
@@ -407,6 +407,6 @@ if not W or '140492F80' in W:
     }'''],CB=['''        RecordRemoved(UNITS_GetRoom(pUnit), RemovedIdentity { pUnit->dwUnitType, pUnit->dwUnitId });''','''        const RemovedIdentity tIdentity = { pUnit->dwUnitType, pUnit->dwUnitId };
         RecordRemoved(UNITS_GetRoom(pUnit), tIdentity);''','''        const int nUnitId = pUnit->dwUnitId;
         const int nUnitType = pUnit->dwUnitType;
-        sub_000000014023CB20(UNITS_GetRoom(pUnit), nUnitType, nUnitId);''','''        const int nUnitType = pUnit->dwUnitType;
+        sub_00000001401F79B0(UNITS_GetRoom(pUnit), nUnitType, nUnitId);''','''        const int nUnitType = pUnit->dwUnitType;
         const int nUnitId = pUnit->dwUnitId;
-        sub_000000014023CB20(UNITS_GetRoom(pUnit), nUnitType, nUnitId);'''],IF=IF[:1],RL=RLB,OW=['    if (!pUnit || !(pUnit->secondaryFlags & 0x400))\n        return nullptr;\n    return sub_00000001403772D0(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);']),extra=DEADX+FREE,needs='event game attack mode server kill room',limit=1600)
+        sub_00000001401F79B0(UNITS_GetRoom(pUnit), nUnitType, nUnitId);'''],IF=IF[:1],RL=RLB,OW=['    if (!pUnit || !(pUnit->secondaryFlags & 0x400))\n        return nullptr;\n    return sub_000000014032BC80(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);']),extra=DEADX+FREE,needs='event game attack mode server kill room',limit=1600)

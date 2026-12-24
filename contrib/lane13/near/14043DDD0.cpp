@@ -43,18 +43,18 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-int sub_00000001402CA820(D2BitBufferStrc* pQuestFlags, int nQuest, int nState);   // 0x00000001402CA820
+int sub_0000000140281330(D2BitBufferStrc* pQuestFlags, int nQuest, int nState);   // 0x0000000140281330
 // iblis: differs takes the game's quest flag buffer
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
-void sub_000000014036AF00(D2QuestDataStrc* pQuestData);   // 0x000000014036AF00
+void sub_000000014031FB10(D2QuestDataStrc* pQuestData);   // 0x000000014031FB10
 // iblis: differs called with only the quest record
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
+void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
-void sub_000000014043DD50();   // 0x000000014043DD50
-int sub_000000014043D940(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043D940
+void sub_00000001403F2460();   // 0x00000001403F2460
+int sub_00000001403F2050(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403F2050
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -64,23 +64,23 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 }
 
 // Quest message handler: on option 0x52 past the intro, starts init step 1 with its callback. On message 0x4B, runs
-// sub_000000014036AF00 and, at init step 2 or 3, unless the player has the quest's state 0 or 4, moves below-3 states to
-// state 2, logs state 4 or 5 from the game's quest 17 state 13, and runs sub_000000014043D940 on every player.
-// 0x000000014043DDD0
-void sub_000000014043DDD0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+// sub_000000014031FB10 and, at init step 2 or 3, unless the player has the quest's state 0 or 4, moves below-3 states to
+// state 2, logs state 4 or 5 from the game's quest 17 state 13, and runs sub_00000001403F2050 on every player.
+// 0x00000001403F24E0
+void sub_00000001403F24E0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     const int nMessage = pQuestArg->nMessage;
     if (pQuestArg->nOption == 0x52 && pQuestData->bNotIntro && !pQuestData->nInitNo)
     {
         pQuestData->nInitNo = 1;
-        pQuestData->p280 = (void*)sub_000000014043DD50;
+        pQuestData->p280 = (void*)sub_00000001403F2460;
     }
     if (nMessage != 0x4B)
         return;
-    sub_000000014036AF00(pQuestData);
+    sub_000000014031FB10(pQuestData);
     if (pQuestData->nInitNo != 2 && pQuestData->nInitNo != 3)
         return;
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
     const int nQuest = pQuestData->nQuest;
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0) || QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 4))
@@ -92,7 +92,7 @@ void sub_000000014043DDD0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     }
     D2QuestInfoStrc* pQuestControl = pQuestArg->pGame->pQuestControl;
     D2_ASSERT(pQuestControl->bPickedSet);
-    if (sub_00000001402CA820(pQuestControl->pQuestFlags, 17, 13) == 1) { QUESTS_StateDebug(pQuestData, 4);SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014043D940); return; }
+    if (sub_0000000140281330(pQuestControl->pQuestFlags, 17, 13) == 1) { QUESTS_StateDebug(pQuestData, 4);SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403F2050); return; }
 QUESTS_StateDebug(pQuestData, 5);
-SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014043D940);
+SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403F2050);
 }

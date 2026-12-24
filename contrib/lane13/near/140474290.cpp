@@ -83,7 +83,7 @@ struct D2RoomPositionStrc
 };
 struct D2AuraCallbackStrc;
 typedef int (*AuraCallback)(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);
-void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
+void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403612D0
 // keeps the nearest id above the last one, and the smallest one for when there is none above
 struct NextTarget
 {
@@ -97,22 +97,22 @@ struct NextTarget
     NextTarget(unsigned int nLast) : pNext(nullptr), nNextId(0xFFFFFFFF), pFirst(nullptr), nFirstId(0xFFFFFFFF), nLastId(nLast), nSeen(0) {}
 };
 struct Record_1401B7560;
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-struct Object_1402019A0;
-int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-int sub_0000000140282B00(D2UnitStrc* pUnit);   // 0x0000000140282B00
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-struct Context_1403AE280;
-struct Item_1403AE280;
-int sub_00000001403AE280(Context_1403AE280* pContext, Item_1403AE280* pUnit);   // 0x00000001403AE280
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+struct Object_1401B5340;
+int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+int sub_000000014023BB60(D2UnitStrc* pUnit);   // 0x000000014023BB60
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+struct Context_140362570;
+struct Item_140362570;
+int sub_0000000140362570(Context_140362570* pContext, Item_140362570* pUnit);   // 0x0000000140362570
 
-int sub_0000000140283680(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x0000000140283680
-D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nType, int nId);   // 0x00000001403772D0
+int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nId);   // 0x000000014032BC80
 
 inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
@@ -130,14 +130,14 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, c
     tPosition.nY = nY;
     // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
     // passed isn't known, 0 and 1 are what the solved callers of the same helper use
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, 0, 1);
+    sub_00000001403612D0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, 0, 1);
 }
 
 // Finds the next target around the unit after the last one.
 inline D2UnitStrc* SKILLS_FindNextTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, int nRange, unsigned int dwFilter, unsigned int nLast)
 {
     NextTarget tNext(nLast);
-    SKILLS_FindTargetsAtPosition(pGame, pUnit, 0, 0, nRange, dwFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, D2UnitStrc*)>(sub_00000001403AE280), &tNext, 0);
+    SKILLS_FindTargetsAtPosition(pGame, pUnit, 0, 0, nRange, dwFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, D2UnitStrc*)>(sub_0000000140362570), &tNext, 0);
     if (!tNext.pNext)
         tNext.pNext = tNext.pFirst;
     return tNext.pNext;
@@ -145,19 +145,19 @@ inline D2UnitStrc* SKILLS_FindNextTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, i
 
 // Gives the skill's target: the unit's own when it is in reach, the one kept in the skill, or the next one around.
 // Keeps the choice in the skill.
-// 0x0000000140474290
-D2UnitStrc* sub_0000000140474290(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill)
+// 0x0000000140428BC0
+D2UnitStrc* sub_0000000140428BC0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 {
     if (!pSkill)
         return nullptr;
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
-    if (pTarget && !sub_0000000140283680(pUnit, pTarget, pUnit->dwUnitType == 1 ? 3 : 1, nullptr))
+    if (pTarget && !sub_000000014023C6E0(pUnit, pTarget, pUnit->dwUnitType == 1 ? 3 : 1, nullptr))
         pTarget = nullptr;
     if (!pTarget && pSkill->nTargetType != 6)
-        pTarget = sub_00000001403772D0(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
+        pTarget = sub_000000014032BC80(pGame, pSkill->nTargetType, pSkill->nTargetGUID);
     if (!pTarget)
     {
-        const int nReach = sub_0000000140282B00(pUnit) + 4;
+        const int nReach = sub_000000014023BB60(pUnit) + 4;
         pTarget = SKILLS_FindNextTarget(pGame, pUnit, nReach, 0x10A783, 0xFFFFFFFF);
     }
     if (pTarget)

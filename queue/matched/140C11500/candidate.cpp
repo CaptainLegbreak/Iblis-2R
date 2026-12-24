@@ -1,0 +1,58 @@
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
+
+struct Entry_0000000140C11500
+
+{
+
+    char pad0[0x80];
+
+    int nState;                     // 0x80
+
+    char padRest[0x4];
+
+};
+
+struct Array_0000000140C11500
+
+{
+
+    Entry_0000000140C11500* pData;
+
+    unsigned long long nCapacity;
+
+};
+
+struct Pool_0000000140C11500
+
+{
+
+    void* p0;
+
+    Array_0000000140C11500 tEntries;
+
+    char pad18[0x90];
+
+    unsigned long long nCurrent;
+
+    char padIndex[0x8];
+
+    _RTL_SRWLOCK tLock;
+
+};
+
+void Resize(Array_0000000140C11500* pArray, unsigned long long nCount);   // 0x0000000140065A10
+// iblis: differs the local pool array type
+
+// Under the pool's lock, makes sure the entry array exists and tells whether the current entry is in state 2.
+// 0x0000000140C11500
+bool sub_0000000140C11500(Pool_0000000140C11500* pPool)
+{
+    AcquireSRWLockExclusive(&pPool->tLock);
+    if (!pPool->tEntries.nCapacity)
+        Resize(&pPool->tEntries, 1);
+    bool bResult = pPool->tEntries.pData[pPool->nCurrent].nState == 2;
+    ReleaseSRWLockExclusive(&pPool->tLock);
+    return bResult;
+}

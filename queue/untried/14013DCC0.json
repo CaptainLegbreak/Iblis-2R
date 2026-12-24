@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l40k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:08:58Z",
-  "reason": "D2R rewrote it (roster walk over g_0000000141ED4900 with an optional out-parameter, UTF-8 strings with inline strlen and sprintf); Codex's Unicode body is a weak start"
- }
-]

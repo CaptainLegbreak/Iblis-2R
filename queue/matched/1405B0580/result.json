@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405B0580",
+ "target": "Named_1405B0580::Named_1405B0580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashText"
+ ],
+ "functions_verified": [
+  "0x00000001405B0580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c1fc3c608022b5b43f332cf4aa6cd6b35dcb56b0c248369ded92f222053b501c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:00:32",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

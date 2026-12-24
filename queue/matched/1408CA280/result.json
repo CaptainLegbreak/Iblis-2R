@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408CA280",
+ "target": "Object_1408CA280::sub_00000001408CA280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_1408C61C0, Ref_1408CA280::Release, Ref_1408CA280::operator=, Ref_1408CA280::Reset"
+ ],
+ "functions_verified": [
+  "0x00000001408CA280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 5 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "65a2b6261741a2ac64f18ef27eb0aefc4a30e839088cef0d07006faeece59812",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 16:42:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:48:38"
+}

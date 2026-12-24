@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BBD20",
+ "target": "sub_00000001401BBD20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathX, PathY, X, Y, Path, SetDirection"
+ ],
+ "functions_verified": [
+  "0x00000001401BBD20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x240",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7a42654bd62f4826cbd44cf98c317eef1d680639cc9f2f8c34ad19350a4b1d2a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:32:13",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 20:45:28",
+   "released": "2026-12-19 20:47:24",
+   "reason": "Complete primary1530 four-input port; actual full152B descriptor/path guards. Two bodies593 then592normalized/native592;38LCS groups broad NV/home/coordinate snapshot phase, nativelevel/missile stack vsoursR12/R13. No single-byte claim.",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_00000001401BBD20: ours is 606 bytes, the original is 592",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

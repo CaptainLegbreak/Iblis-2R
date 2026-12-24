@@ -82,8 +82,8 @@ static __forceinline void MinStream(int* pDest, const int* pA, const int* pB, un
 
 // Writes the smaller of each pair of integers of two streams of nCount integers. pB's stream steps by nStepB (-1 for twelve integers,
 // 0 for the same twelve again); bUniform says that all of its integers are the same.
-// 0x0000000140ED1D10
-void sub_0000000140ED1D10(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform)
+// 0x0000000140E4DA40
+void sub_0000000140E4DA40(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform)
 {
     MinStream(pDest, pA, pB, nCount, nStepB, bUniform);
 }

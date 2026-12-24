@@ -1,55 +1,14 @@
-struct Storage_00000001405DC7C0;
-struct Storage_1405DC7C0;
-void* sub_00000001405DC7C0(int nOp, Storage_1405DC7C0* pSrc, void* pDst);   // 0x00000001405DC7C0
-
-int sub_00000001405DF800();   // 0x00000001405DF800
-
-struct Name_1405D4A50
-{
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1405D4A50() : pData(nullptr), nSize(0) {}
-};
-struct Info_1405D4A50
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405D4A50 tName;                          // 0x08
-
-    Info_1405D4A50(int nSignature, int nType, Name_1405D4A50 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1405D4A50
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
-};
-
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
+typedef void(*FreeHook_1406FD790)(void*);
+extern FreeHook_1406FD790 g_0000000141E09438; // 0x0000000141E09438
+void Release(void*); // 0x00000001405D3C30
+// iblis: differs Native call passes the owned object pointer in RCX; existing void() declarations omit the observed parameter.
+inline void FreeMemory_1405D4A50(void* memory){auto release=g_0000000141E09438;if(release)release(memory);else sub_0000000140B3AC60()->Free(memory);}
+struct Block_1405D4A50{char unknown[0x100];void* data;};
+struct Object_1405D4A50{Block_1405D4A50* block;char unknown[0x2A0-8];void* first;void* second;};
+// Inferred owned block/data cleanup and two trailing resource slots; canonical observed one-argument free hook.
 // 0x00000001405D4A50
-void* sub_00000001405D4A50(int nOp, Storage_1405D4A50* pSrc, void* pDst)
-{
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405D4A50*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001405D4A50 : (void*)&sub_00000001405DC7C0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405D4A50*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 4:
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405D4A50*>(pDst) = Info_1405D4A50(sub_00000001405DF800(), sub_00000001405DF800(), Name_1405D4A50());
-        return nullptr;
-    }
-    }
-    return nullptr;
-}
+void sub_00000001405D4A50(Object_1405D4A50* self){if(self->block){FreeMemory_1405D4A50(self->block->data);FreeMemory_1405D4A50(self->block);self->block=nullptr;}if(self->first)Release(self->first);self->second=nullptr;self->first=nullptr;}
+
+

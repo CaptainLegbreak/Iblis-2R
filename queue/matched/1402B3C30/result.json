@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402B3C30",
+ "target": "DRLGROOMTILE_LoadDT1FilesForRoom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetLevelTypesTxtRecord"
+ ],
+ "functions_verified": [
+  "0x00000001402B3C30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x162",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "f3142046fbd9d8983c75dfb3ae2c59198ca17aa4c11bb0c04098c09f60bfd94b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 17:43:34",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:30:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

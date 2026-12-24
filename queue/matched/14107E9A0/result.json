@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107E9A0",
+ "target": "sub_000000014107E9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_140489730::~Buffer_140489730, ??_GBuffer_140489730@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014107E9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fcbdc41c2fd4c25ed04b48d2ff850008cb2ee47b336d9f3d191bd9b1694393e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:42:14",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:52:55",
+   "released": "2026-12-14 07:58:57",
+   "reason": "null-check knowledge: deleting destructor keeps the null test only under LTCG",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_000000014107E9A0: ours is 124 bytes, the original is 129",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

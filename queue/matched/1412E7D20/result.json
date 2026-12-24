@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E7D20",
+ "target": "sub_00000001412E7D20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1412E7D20::Text_1412E7D20, Text_1412E7D20::~Text_1412E7D20, Key_1412E7D20::Key_1412E7D20, Key_1412E7D20::~Key_1412E7D20, Value_1412E7D20::Value_1412E7D20, Value_1412E7D20::~Value_1412E7D20, Pair_1412E7D20::Pair_1412E7D20, Pair_1412E7D20::~Pair_1412E7D20, Iterator_1412E7D20::operator++, Iterator_1412E7D20::operator*, Iterator_1412E7D20::operator!=, Predicate_1412E7D20::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001412E7D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8076b22bf274b191891efd3aa790a80e5be11c2605285de2573eb0cc237b3b0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:17:25",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:30:45"
+}

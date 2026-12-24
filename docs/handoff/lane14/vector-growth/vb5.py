@@ -21,7 +21,7 @@ template <int nBytes, unsigned long long N> struct InPlaceArray
 '''
 def rec(E,fields,pre=IP): return pre+f'struct {E}\n{{\n{fields}}};\n'
 if __name__=='__main__':
-    g('1405AD760','Record_1405BB9A0',rec('Record_1405BB9A0','''    unsigned int nEntity = 0xFFFFF;      // 0x00
+    g('14053EE30','Record_14054CED0',rec('Record_14054CED0','''    unsigned int nEntity = 0xFFFFF;      // 0x00
     void* pOwned;                        // 0x08
     int nFirst;                          // 0x10
     int nCount = 0;                      // 0x14
@@ -30,12 +30,12 @@ if __name__=='__main__':
     void* pLast = nullptr;               // 0x28
     void* pValue = nullptr;              // 0x30
     InPlaceArray<0x80, 8> tItems;        // 0x38
-'''),arg='n',copyr='inline',umove='1405BB9A0',change='1405A2F60',construct=('1405C5D20','c'))
-    g('140603F60','Record_1405D1380',rec('Record_1405D1380','''    InPlaceArray<0x680, 8> tItems;       // 0x000
+'''),arg='n',copyr='inline',umove='14054CED0',change='140534630',construct=('140557170','c'))
+    g('140595090','Record_1405627D0',rec('Record_1405627D0','''    InPlaceArray<0x680, 8> tItems;       // 0x000
     void* pNext;                         // 0x698
-'''),arg='n',copyr='inline',umove='1405D1380',change='1405D12F0',drange='1405974B0',construct=('1405C6B50','c'))
-    g('140604110','Record_1405D0E60',rec('Record_1405D0E60','''    InPlaceArray<0x48, 4> tItems;        // 0x00
+'''),arg='n',copyr='inline',umove='1405627D0',change='140562740',drange='140528B80',construct=('140557FA0','c'))
+    g('140595240','Record_1405622B0',rec('Record_1405622B0','''    InPlaceArray<0x48, 4> tItems;        // 0x00
     void* pNext;                         // 0x60
     unsigned int nHash = 0x811C9DC5;     // 0x68
     int nCount;                          // 0x6C
-'''),arg='n',copyr='inline',umove='1405D0E60',change='1405D0DD0',drange='1405971E0',construct=('1405C77F0','c'))
+'''),arg='n',copyr='inline',umove='1405622B0',change='140562220',drange='1405288B0',construct=('140558C40','c'))

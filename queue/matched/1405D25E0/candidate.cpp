@@ -1,51 +1,66 @@
-int sub_0000000140599EB0();   // 0x0000000140599EB0
-
-struct Name_1405D25E0
+struct Index_1404C7FE0
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1405D25E0() : pData(nullptr), nSize(0) {}
-};
-struct Info_1405D25E0
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405D25E0 tName;                   // 0x08
-
-    Info_1405D25E0(int nSignature, int nType, Name_1405D25E0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1405D25E0
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    char unk0x00[0x08];
+    unsigned int** pPagesBegin;   // 0x08
+    unsigned int** pPagesEnd;     // 0x10
 };
 
-// The manager of a type-erased callable that keeps its functor pointer in place: copies or moves it (0, 1),
-// compares the tag (3), hands out the functor (5), installs itself with the functor (6, 7) and describes the
-// type (8). Other operations do nothing.
+struct Pool_1404C7FE0
+{
+    char unk0x00[0x20];
+    Index_1404C7FE0* pIndex;      // 0x20
+};
+
+struct Registry_1404C7FE0
+{
+    Pool_1404C7FE0* pPoolsBegin;  // 0x00
+    Pool_1404C7FE0* pPoolsEnd;    // 0x08
+};
+
+void* sub_000000014066B4D0();   // 0x000000014066B4D0
+
+int sub_000000014054AE00();   // 0x000000014054AE00
+bool sub_00000001406F1DE0(void* pHandle);   // 0x00000001406F1DE0
+struct Value_1406F28A0;
+const Value_1406F28A0* sub_00000001406F28A0(unsigned long long nHandle);   // 0x00000001406F28A0
+
+struct Ref_1405D25E0
+{
+    void* pHandle;                // 0x00
+};
+
+inline unsigned int GetEntity_1405D25E0(Ref_1405D25E0* pRef)
+{
+    unsigned int nEntity = 0xFFFFF;
+    if (sub_00000001406F1DE0(pRef->pHandle))
+        nEntity = *((unsigned int*)sub_00000001406F28A0((unsigned long long)pRef->pHandle));
+    return nEntity;
+}
+
+inline bool Has_1405D25E0(Registry_1404C7FE0* pRegistry, unsigned int nHandle)
+{
+    unsigned long long nType = (unsigned int)sub_000000014054AE00();
+    if (nType < (unsigned long long)(pRegistry->pPoolsEnd - pRegistry->pPoolsBegin))
+    {
+        Index_1404C7FE0* pIndex = pRegistry->pPoolsBegin[nType].pIndex;
+        if (pIndex)
+        {
+            const unsigned long long nPage = (nHandle >> 8) & 0xFFF;
+            if (nPage < (unsigned long long)(pIndex->pPagesEnd - pIndex->pPagesBegin))
+            {
+                const unsigned int* pSlots = pIndex->pPagesBegin[nPage];
+                if (pSlots && (pSlots[nHandle & 0xFF] & 0xFFFFF) != 0xFFFFF)
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+
+// Returns whether the referenced entity (none when the reference is dead) lacks the component 0x14054AE00 numbers.
 // 0x00000001405D25E0
-void* sub_00000001405D25E0(int nOp, Storage_1405D25E0* pSrc, void* pDst)
+bool sub_00000001405D25E0(Ref_1405D25E0* pRef)
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405D25E0*>(pDst)->pfManager = (void*)&sub_00000001405D25E0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405D25E0*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return *static_cast<int*>(pSrc->pFunctor) == *static_cast<int*>(pDst) ? pDst : nullptr;
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405D25E0*>(pDst) = Info_1405D25E0(sub_0000000140599EB0(), sub_0000000140599EB0(), Name_1405D25E0());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    Registry_1404C7FE0* pRegistry = static_cast<Registry_1404C7FE0*>(sub_000000014066B4D0());
+    return !Has_1405D25E0(pRegistry, GetEntity_1405D25E0(pRef));
 }

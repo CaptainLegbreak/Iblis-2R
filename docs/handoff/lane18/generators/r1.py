@@ -1,6 +1,6 @@
 from atom import w
 import itertools
-FAM={'14010CF60':(0xae27289007417be3,8),'14010D3B0':(0x25d52ef20e4035f9,4),'140D08CA0':(0x92ad9be696113006,12)}
+FAM={'1400EDBA0':(0xae27289007417be3,8),'1400EDFF0':(0x25d52ef20e4035f9,4),'140C86810':(0x92ad9be696113006,12)}
 def src(v,key,size,it3,par,findform,main,dt=0):
     X='_'+v
     third=("    Node%s** ppEnd;                   // 0x10\n"%X if it3 else "")
@@ -26,21 +26,21 @@ def src(v,key,size,it3,par,findform,main,dt=0):
     MAIN=[f'''    Iterator{X} it = tMap.Find(nKey);
     if (!it.pNode)
     {{
-        tMap.Emplace(nKey, Owned_1400F9010(new (Allocate(sizeof(Buffer{X}))) Buffer{X}()));
+        tMap.Emplace(nKey, Owned_1400DD120(new (Allocate(sizeof(Buffer{X}))) Buffer{X}()));
         it = tMap.Find(nKey);
     }}
     Buffer{X}* pBuffer = (Buffer{X}*)it.pNode->tValue.p;
 ''',f'''    Node{X}* pNode = tMap.Find(nKey).pNode;
     if (!pNode)
     {{
-        tMap.Emplace(nKey, Owned_1400F9010(new (Allocate(sizeof(Buffer{X}))) Buffer{X}()));
+        tMap.Emplace(nKey, Owned_1400DD120(new (Allocate(sizeof(Buffer{X}))) Buffer{X}()));
         pNode = tMap.Find(nKey).pNode;
     }}
     Buffer{X}* pBuffer = (Buffer{X}*)pNode->tValue.p;
 '''][main]
-    P=["void* pUnused, ","unsigned long long nUnused, ","Owned_1400F9010 tValue, "][par]
+    P=["void* pUnused, ","unsigned long long nUnused, ","Owned_1400DD120 tValue, "][par]
     body=MAIN
-    if par==2: body=MAIN.replace("tMap.Emplace(nKey, Owned_1400F9010(new (Allocate(sizeof(Buffer%s))) Buffer%s()));"%(X,X),"tValue.p = new (Allocate(sizeof(Buffer%s))) Buffer%s(); tMap.Emplace(nKey, static_cast<Owned_1400F9010&&>(tValue));"%(X,X))
+    if par==2: body=MAIN.replace("tMap.Emplace(nKey, Owned_1400DD120(new (Allocate(sizeof(Buffer%s))) Buffer%s()));"%(X,X),"tValue.p = new (Allocate(sizeof(Buffer%s))) Buffer%s(); tMap.Emplace(nKey, static_cast<Owned_1400DD120&&>(tValue));"%(X,X))
     return f'''#include <new>
 struct IAllocator
 {{
@@ -54,10 +54,10 @@ struct DefaultAllocator
 {{
     const void* pVtbl;
 }};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+extern char g_0000000141998D18[];   // 0x0000000141998D18
 
 // The default allocator, which is installed on first use.
 inline IAllocator* GetAllocator()
@@ -65,7 +65,7 @@ inline IAllocator* GetAllocator()
     IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {{
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         pAllocator = (IAllocator*)&g_DefaultAllocator;
         g_pAllocator = pAllocator;
     }}
@@ -73,8 +73,8 @@ inline IAllocator* GetAllocator()
 }}
 inline void* Allocate(unsigned long long nSize) {{ return GetAllocator()->Alloc(nSize, 0x10); }}
 
-struct Buffer_1406577E0;
-void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
+struct Buffer_1405E7EA0;
+void sub_00000001405E7EA0(Buffer_1405E7EA0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001405E7EA0
 // The bytes of one component.
 struct Buffer{X}
 {{
@@ -88,22 +88,22 @@ struct Buffer{X}
     {{
         // the allocator is declared opaque so the virtual call is not devirtualized
         if (pData)
-            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<IAllocator*>(g_0000000141998D18)->Free(pData);
     }}
     void Set(const void* pSource, unsigned long long nSize)
     {{
         bDefault = false;
-        sub_00000001406577E0((Buffer_1406577E0*)this, pSource, nSize);
+        sub_00000001405E7EA0((Buffer_1405E7EA0*)this, pSource, nSize);
     }}
 }};
-struct Object_1400F9010;
+struct Object_1400DD120;
 // Owns its object.
-struct Owned_1400F9010
+struct Owned_1400DD120
 {{
-    Object_1400F9010* p;
+    Object_1400DD120* p;
 
-    explicit Owned_1400F9010(void* pObject) : p((Object_1400F9010*)pObject) {{}}
-    ~Owned_1400F9010()
+    explicit Owned_1400DD120(void* pObject) : p((Object_1400DD120*)pObject) {{}}
+    ~Owned_1400DD120()
     {{
         Buffer{X}* pBuffer = (Buffer{X}*)p;
         if (pBuffer)
@@ -117,7 +117,7 @@ struct Node{X}
 {{
     Node{X}* pNext;                   // 0x00
     unsigned long long nKey;                // 0x08
-    Owned_1400F9010 tValue;                 // 0x10
+    Owned_1400DD120 tValue;                 // 0x10
 }};
 struct Iterator{X}
 {{
@@ -126,7 +126,7 @@ struct Iterator{X}
 {third}
     {ic}
 }};
-struct InsertResult_1400F9010
+struct InsertResult_1400DD120
 {{
     Node{X}* pNode;                   // 0x00
     Node{X}** ppBucket;               // 0x08
@@ -154,14 +154,14 @@ inline Node{X}** FindLink(Node{X}** ppLink, unsigned long long nKey)
     }}
     return ppLink;
 }}
-struct IdObjectMap_1400F9010
+struct IdObjectMap_1400DD120
 {{
     unsigned long long nBucketCount;        // 0x00
     Node{X}** ppBuckets;              // 0x08
     unsigned long long nSize;               // 0x10
     float fMaxLoadFactor;                   // 0x18
 
-    InsertResult_1400F9010 Emplace(const unsigned long long& key, Owned_1400F9010&& value);   // 0x00000001400F9010
+    InsertResult_1400DD120 Emplace(const unsigned long long& key, Owned_1400DD120&& value);   // 0x00000001400DD120
     Iterator{X} Find(const unsigned long long& nKey)
     {{
 {FIND}    }}
@@ -169,12 +169,12 @@ struct IdObjectMap_1400F9010
 
 // Sets the bytes of one component, whose type is known by the number below, and adds it when it is missing.
 // 0x0000000{v}
-void sub_0000000{v}(IdObjectMap_1400F9010& tMap, {P}const void* pSource)
+void sub_0000000{v}(IdObjectMap_1400DD120& tMap, {P}const void* pSource)
 {{
     const unsigned long long nKey = 0x{key:016X};
 {body}    pBuffer->Set(pSource, {size});
 }}
 '''
 if __name__=='__main__':
-    v='14010CF60'; k,z=FAM[v]
+    v='1400EDBA0'; k,z=FAM[v]
     for i,p,f,m in itertools.product((0,1),(0,2),(0,1),(0,1)): w(v,f'a{i}{p}{f}{m}',src(v,k,z,i,p,f,m))

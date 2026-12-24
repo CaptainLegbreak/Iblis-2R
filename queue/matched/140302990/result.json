@@ -2,38 +2,41 @@
  "status": "MATCHED",
  "va": "0x0000000140302990",
  "target": "sub_0000000140302990",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ItemPosition::ItemPosition, SUNIT_GetServerUnit, ITEMS_SetItemFlag, UNITS_SetUpdateFlag, SUNIT_SetUpdate, SUNIT_MoveItem, MakePoint"
+ ],
  "functions_verified": [
-  "0x0000000140302990"
+  "0x0000000140302990",
+  "0x000000014032BC10"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x2ab",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
  "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
+ "standin": [],
  "imports": {},
- "source_sha256": "d62e10acb9ef09538993892178ea13dd31a4f99ac446ee023d465bcbc04cef18",
+ "source_sha256": "4854792d9a6c8f764a12bc8582972f1f2d578699c2f02ebe172fd46959d21ebf",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 23:05:56",
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:52:11",
  "contributor": "claude",
- "chat": "2r-l18v",
- "attempts": 1,
- "history": [
-  {
-   "chat": "2r-mkh0",
-   "contributor": "esk",
-   "claimed": "2026-12-16 21:55:50",
-   "released": "2026-12-16 22:03:15",
-   "reason": "162/158B: compiler chooses first-field table IV, original final-field cursor avoids LEA before signed bound; nine source/anchor/loop probes flat; canonical table restored.",
-   "compiles": 10,
-   "distance": 1004,
-   "last_problem": "sub_0000000140302990: ours is 162 bytes, the original is 158",
-   "best": true
-  }
- ],
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 23:16:23"
+ "verified": "2026-12-24 02:59:27"
 }

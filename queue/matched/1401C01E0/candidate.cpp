@@ -1,7 +1,0 @@
-void* sub_00000001401BFEB0();   // 0x00000001401BFEB0
-
-// 0x00000001401C01E0
-int sub_00000001401C01E0()
-{
-    return sub_00000001401BFEB0() != nullptr;
-}

@@ -347,8 +347,8 @@ typedef struct compiler_common {
 } compiler_common;
 #define PRIVATE_DATA(cc) (common->private_data_ptrs[(cc) - common->start])
 
-#define is_accelerated_repeat sub_00000001412ECFF0
-BOOL sub_00000001412ECFF0(pcre_uchar *cc);   // 0x00000001412ECFF0
+#define is_accelerated_repeat sub_0000000141268650
+BOOL sub_0000000141268650(pcre_uchar *cc);   // 0x0000000141268650
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
 
 static pcre_uchar *bracketend(pcre_uchar *cc)
@@ -364,7 +364,7 @@ return cc;
 // taken and it has two calls: its own (0x00000001412ED210), which passes `private_data_start` on unchanged, and one in
 // _pcre_jit_compile (0x0000000141308D4A), which passes &private_data_size, its own local. set_private_data_ptrs got that address
 // before and returned; no copy of it is kept.
-// 0x00000001412ED100
+// 0x0000000141268760
 void detect_fast_fail(compiler_common *common, pcre_uchar *cc, int * __restrict private_data_start, sljit_s32 depth)
 {
   pcre_uchar *next_alt;

@@ -1,0 +1,45 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:43:22",
+  "released": "2026-12-11 18:44:35",
+  "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init store merging (tried layouts, ctors, pack, flags, real LTCG); see NOTES.md",
+  "compiles": 1,
+  "distance": 2324,
+  "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 3 bytes, the original is 1327",
+  "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 16:29:08",
+  "released": "2026-12-14 16:30:22",
+  "reason": "large data-table loader: needs the D2R x64 sgtDataTables layout first (no DATATBLS loader matched yet); draft does not compile",
+  "compiles": 1,
+  "distance": 2324,
+  "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 3 bytes, the original is 1327"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:50:06",
+  "released": "2026-12-19 03:58:02",
+  "reason": "First complete modern two-stage source1349normalized/1327; actual40B callbacks and72B matched Resize, string result/key homes not reused like retail. Two source probes; precise layout+fullsource retained.",
+  "compiles": 2,
+  "distance": 1029,
+  "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 1356 bytes, the original is 1327",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 06:08:43",
+  "released": "2026-12-19 06:23:59",
+  "reason": "New plain32Field/typed40callback1335norm, actual StringView+typed72Brecord1331/native1327. Separate input/returned destructionviews1318butframe2A8/native298, not2Bnear. Full ctorvisibility1300notparity discarded; C++17/prvalueinert. Correct32Bresult/source preserved.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadRareSuffix_PrefixTxt: ours is 1325 bytes, the original is 1327",
+  "best": true
+ }
+]

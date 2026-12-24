@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B82110",
+ "target": "stbi__process_gif_raster",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__skip"
+ ],
+ "functions_verified": [
+  "0x0000000140B81FF0",
+  "0x0000000140B82110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d17a992342b5541de125d1e18173acda6d1fa6ae7b95e19dd0482186f1b94e74",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:08:11",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

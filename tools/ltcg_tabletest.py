@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks for the dropped-argument pass on a function with jump tables (tools/ltcg.py strip()). Run after any change to that pass.
 
-0x1412F9680 (PCRE's compile_simple_assertion_matchingpath) has a jump table and a byte table behind its code, whose bytes don't decode as
-instructions, and calls 0x1412EC570 twice, whose fourth argument the reviewed table drops.
+0x141274A50 (PCRE's compile_simple_assertion_matchingpath) has a jump table and a byte table behind its code, whose bytes don't decode as
+instructions, and calls 0x141267BD0 twice, whose fourth argument the reviewed table drops.
 1. EQUAL with a constant passed there, and exactly those two setups removed.
 2. Must fail: the same source with one other constant in it.
 3. Must fail: the entries of the jump table are compared, not skipped. One is made to point at another case.
@@ -15,10 +15,10 @@ sys.path.insert(0, HERE)
 from common import *
 import ltcg, match
 
-VA = '0x00000001412F9680'
+VA = '0x0000000141274A50'
 img, tmp, fails = Image(settings()['image']), tempfile.mkdtemp(prefix='iblis-table-test-'), []
-source = open(os.path.join(HERE, 'ltcg_tests', 'table_1412F9680.cpp')).read()
-call = 'sub_00000001412EC570(compiler, (op), (dst), (dstw), (type))'
+source = open(os.path.join(HERE, 'ltcg_tests', 'table_141274A50.cpp')).read()
+call = 'sub_0000000141267BD0(compiler, (op), (dst), (dstw), (type))'
 assert source.count(call) == 1
 source = source.replace(call, call.replace('(dstw)', '0x100'))
 
@@ -31,7 +31,7 @@ def run(text, name='t.cpp'):
 
 try:
     p, r = run(source)
-    if r['status'] != 'EQUAL' or [(x['callee'], x['argument'], x['removed']) for x in r['ltcg']] != [('0x00000001412EC570', 4, 'mov r9d, 0x100')] * 2:
+    if r['status'] != 'EQUAL' or [(x['callee'], x['argument'], x['removed']) for x in r['ltcg']] != [('0x0000000141267BD0', 4, 'mov r9d, 0x100')] * 2:
         fails.append('1: %s %s %s' % (r['status'], r.get('ltcg'), r['problems'][:2]))
     obj, (defs, refs) = Obj(p[:-4] + '.obj'), markers(p)
 

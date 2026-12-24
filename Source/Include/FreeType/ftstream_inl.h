@@ -9,7 +9,7 @@ static __forceinline FT_Error FT_Stream_ExtractFrame(FT_Stream stream, FT_ULong 
 {
     FT_Error error;
 
-    error = sub_00000001409D96F0(stream, count);
+    error = sub_0000000140966AE0(stream, count);
     if (!error)
     {
         *pbytes = (FT_Byte*)stream->cursor;
@@ -34,5 +34,5 @@ static __forceinline void FT_Stream_ExitFrame(FT_Stream stream)
     stream->cursor = 0;
     stream->limit = 0;
 }
-#define FT_FRAME_ENTER(size) FT_SET_ERROR(sub_00000001409D96F0(stream, (FT_ULong)(size)))
+#define FT_FRAME_ENTER(size) FT_SET_ERROR(sub_0000000140966AE0(stream, (FT_ULong)(size)))
 #define FT_FRAME_EXIT() FT_Stream_ExitFrame(stream)

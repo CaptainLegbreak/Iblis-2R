@@ -2,30 +2,25 @@
  "status": "MATCHED",
  "va": "0x00000001405C4A10",
  "target": "sub_00000001405C4A10",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_1405C4A10::~MetaHandle_1405C4A10"
+ ],
  "functions_verified": [
   "0x00000001405C4A10"
  ],
  "restored": [],
- "source_sha256": "ee7a295b94bc9601e78326373db24017d9bafe8b12c37e9a48fc52a2afacff39",
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c832114456290990355afdf9d961e31f7016891be41d4c5712d7ba2e08efb851",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-11 15:01:24",
+ "std": "c++17",
+ "time": "2026-12-20 13:42:32",
  "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:30:20",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
 }

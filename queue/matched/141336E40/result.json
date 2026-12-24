@@ -1,0 +1,80 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141336E40",
+ "target": "protobuf_AddDesc_141336E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Constructed_14133D380::operator new, Constructed_14133EFB0::operator new, Object_141340D00::operator new, Object_141341760::operator new, Object_141341CF0::operator new, Object_1413426D0::operator new, LiteString_141336E40::LiteString_141336E40, Object1_141336E40::Object1_141336E40, Object1_141336E40::operator new, Object2_141336E40::Object2_141336E40, Object2_141336E40::operator new, Object3_141336E40::Object3_141336E40, Object3_141336E40::operator new, Object4_141336E40::Object4_141336E40, Object4_141336E40::operator new, Object5_141336E40::Object5_141336E40, Object5_141336E40::operator new, Object6_141336E40::Object6_141336E40, Object6_141336E40::operator new, Object7_141336E40::Object7_141336E40, Object7_141336E40::operator new, Object8_141336E40::Object8_141336E40, Object8_141336E40::operator new, Object11_141336E40::Object11_141336E40, Object11_141336E40::operator new, Object12_141336E40::Object12_141336E40, Object12_141336E40::operator new, Object13_141336E40::Object13_141336E40, Object13_141336E40::operator new, Object14_141336E40::Object14_141336E40, Object14_141336E40::operator new, Object15_141336E40::Object15_141336E40, Object15_141336E40::operator new, Links1_141336E40::InitAsDefaultInstance, Links2_141336E40::InitAsDefaultInstance, Links3_141336E40::InitAsDefaultInstance, Links4_141336E40::InitAsDefaultInstance, Links5_141336E40::InitAsDefaultInstance, Links6_141336E40::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141336E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b9f87b641269ee97d38531c29734484430448c645c337605249dcbb7025aeaed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:56:34",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:03:05",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous5.cpp"
+  }
+ ]
+}

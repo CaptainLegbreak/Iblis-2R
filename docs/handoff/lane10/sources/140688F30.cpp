@@ -34,7 +34,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x0000000140667940
+// 0x00000001405F8000
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -47,7 +47,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 }
 
-__forceinline D2UIRectStrc RectOf_140688F30(const D2UIWidgetStrc* pWidget)
+__forceinline D2UIRectStrc RectOf_140619540(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -57,9 +57,9 @@ __forceinline D2UIRectStrc RectOf_140688F30(const D2UIWidgetStrc* pWidget)
     return pWidget->tRect;
 }
 
-void sub_00000001406B5CA0(D2UIWidgetStrc* pTrack);   // 0x00000001406B5CA0
+void sub_00000001406464F0(D2UIWidgetStrc* pTrack);   // 0x00000001406464F0
 
-struct ScrollBar_140688F30 : D2UIWidgetStrc
+struct ScrollBar_140619540 : D2UIWidgetStrc
 {
     char _unk0x80[0x5C8 - 0x80];
     bool bHorizontal;                                  // +0x5C8
@@ -72,20 +72,20 @@ struct ScrollBar_140688F30 : D2UIWidgetStrc
     void Layout();
 };
 
-// 0x0000000140688F30
-void ScrollBar_140688F30::Layout()
+// 0x0000000140619540
+void ScrollBar_140619540::Layout()
 {
     D2UIWidgetStrc* pFirst = pFirstArrow;
     if (bHorizontal)
-        pFirst->tRect.tPosition = D2UIPointStrc(-RectOf_140688F30(pFirst).tSize.nX, 0);
+        pFirst->tRect.tPosition = D2UIPointStrc(-RectOf_140619540(pFirst).tSize.nX, 0);
     else
-        pFirst->tRect.tPosition = D2UIPointStrc(0, -RectOf_140688F30(pFirst).tSize.nY);
-    const D2UIRectStrc tSelf = RectOf_140688F30(this);
+        pFirst->tRect.tPosition = D2UIPointStrc(0, -RectOf_140619540(pFirst).tSize.nY);
+    const D2UIRectStrc tSelf = RectOf_140619540(this);
     D2UIWidgetStrc* pSecond = pSecondArrow;
     if (bHorizontal)
-        pSecond->tRect.tPosition = D2UIPointStrc(RectOf_140688F30(pSecond).tSize.nX, 0);
+        pSecond->tRect.tPosition = D2UIPointStrc(RectOf_140619540(pSecond).tSize.nX, 0);
     else
         pSecond->tRect.tPosition = D2UIPointStrc(0, tSelf.tSize.nY);
     pTrack->tRect.tSize = tSelf.tSize;
-    sub_00000001406B5CA0(pTrack);
+    sub_00000001406464F0(pTrack);
 }

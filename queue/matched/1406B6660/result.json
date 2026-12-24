@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B6660",
+ "target": "sub_00000001406B6660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasBit_1406B6660"
+ ],
+ "functions_verified": [
+  "0x00000001406B6660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f3cb9d4cf84618d964797f4bc6bccaadeacbcf69d82bea2b930da98b5f544755",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:26:54",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42"
+}

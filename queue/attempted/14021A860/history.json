@@ -1,0 +1,53 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:06:35",
+  "released": "2026-12-11 18:13:47",
+  "reason": "close: only pTbl (D2BinFieldStrc) init differs: original stores each zero qword separately (r15), ours merges adjacent zero pairs into movdqa xmm stores (21 B shorter); vector ctor, functor {vtbl g_14163BF10,&vec,pad[2]} and frame now match; see NOTES.md",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 568 bytes, the original is 582",
+  "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-12 21:54:44",
+  "released": "2026-12-12 21:56:59",
+  "reason": "frame now 0xF0 (vector member ctor + 0x20 functor, see NOTES); left: pTbl zero qwords merged into movdqa by us (5 init forms tried), and tRecords/tMoved slots swapped (-0x59/-0x41) whatever the declaration order",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 568 bytes, the original is 582"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 12:57:49",
+  "released": "2026-12-17 13:01:34",
+  "reason": "Four guarded compiles: 584 raw / 577 normalized vs582; new scalar initialization and semantic constructor/boundary probes inert. No invented callback tail. See NOTES.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 584 bytes, the original is 582"
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:37:31",
+  "released": "2026-12-19 04:42:33",
+  "reason": "Fresh actual40B typedcallback/plain schema561/native582; actual StringView/lookup boundaries579.100frame vsnativeF0 and row/result/string homes do not reuse. Seven bounded compiles; cleanup-order-invalid dtorvariant discarded; all source notes retained.",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 586 bytes, the original is 582"
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:25:38",
+  "released": "2026-12-19 05:31:43",
+  "reason": "Rejectinherited8BFindoutput: actualResult32. Correct32Bprobes565(F0/ref),580(100/byvalue),607(prvalue), notexact; fullfaithfulbaselineinNOTES, no unsafehistoricalbest endorsement.",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "DATATBLS_LoadLowQualityItemsTxt: ours is 614 bytes, the original is 582"
+ }
+]

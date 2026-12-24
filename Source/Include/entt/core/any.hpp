@@ -43,7 +43,7 @@ class any {
 
     // D2R: basic_vtable<void>, an empty any's operations. Only declared: where its body is known, the compiler tests for it
     // before each indirect call, which the retail build does not (the linker folded it with other empty functions).
-    static const void * void_vtable(const operation op, const any &from, const void *to);   // 0x0000000140087430
+    static const void * void_vtable(const operation op, const any &from, const void *to);   // 0x0000000140078600
 
     template<typename Type>
     static const void * basic_vtable([[maybe_unused]] const operation op, [[maybe_unused]] const any &from, [[maybe_unused]] const void *to) {
@@ -285,7 +285,7 @@ public:
      * @param lhs A valid any object.
      * @param rhs A valid any object.
      */
-    // 0x00000001401AE050
+    // 0x0000000140170700
     friend __declspec(noinline) void swap(any &lhs, any &rhs) {   // D2R: out of line in the retail build
         any tmp{};
         lhs.vtable(operation::MOVE, lhs, &tmp);

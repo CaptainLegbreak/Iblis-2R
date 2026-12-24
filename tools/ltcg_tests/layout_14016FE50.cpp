@@ -1,26 +1,26 @@
 // A comparison with captured state.
-struct Compare_14016FE50
+struct Compare_140141910
 {
 
 };
-bool sub_000000014016F830(const Compare_14016FE50& tLess, const long long& a, const long long& b);   // 0x000000014016F830
+bool sub_0000000140141120(const Compare_140141910& tLess, const long long& a, const long long& b);   // 0x0000000140141120
 
 // The middle one of three values by the given comparison.
-// 0x000000014016FE50
-const long long& sub_000000014016FE50(const long long& a, const long long& b, const long long& c)
+// 0x0000000140141910
+const long long& sub_0000000140141910(const long long& a, const long long& b, const long long& c)
 {
-    Compare_14016FE50 tLess;
-    if (sub_000000014016F830(tLess, a, b))
+    Compare_140141910 tLess;
+    if (sub_0000000140141120(tLess, a, b))
     {
-        if (sub_000000014016F830(tLess, b, c))
+        if (sub_0000000140141120(tLess, b, c))
             return b;
-        if (sub_000000014016F830(tLess, a, c))
+        if (sub_0000000140141120(tLess, a, c))
             return c;
         return a;
     }
-    if (sub_000000014016F830(tLess, a, c))
+    if (sub_0000000140141120(tLess, a, c))
         return a;
-    if (sub_000000014016F830(tLess, b, c))
+    if (sub_0000000140141120(tLess, b, c))
         return c;
     return b;
 }

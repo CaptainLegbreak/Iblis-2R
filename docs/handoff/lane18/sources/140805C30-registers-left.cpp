@@ -2,8 +2,8 @@
 
 // Fills nCount groups of three words with the pattern's three words: twelve words at a time once the place to write is aligned,
 // then four, then one. The long runs go past the cache.
-// 0x0000000140805C30
-void sub_0000000140805C30(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount)
+// 0x0000000140794B10
+void sub_0000000140794B10(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount)
 {
     unsigned int* pEnd = pDest + nCount * 3;
     unsigned int* pTailEnd = pEnd;

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401436F0",
+ "target": "sub_00000001401436F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_1401436F0, Text32_1401436F0::Text32_1401436F0, Text32_1401436F0::~Text32_1401436F0"
+ ],
+ "functions_verified": [
+  "0x00000001401436F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "538cfe95ccd6adad50aae8dba689fa14d045727d85969e64364d5ab487b9b3c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:57:08",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "claimed": "2026-12-22T11:03:30Z",
+   "released": "2026-12-22T11:25:00Z",
+   "reason": "EQUAL bytes (0 diffs over all 279 bytes); match.py stops at 219 because .pdata chain parent order is 1401435C0->140171E62->140171E3B; see NOTES.md",
+   "compiles": 1,
+   "distance": 1060,
+   "last_problem": "sub_00000001401436F0: ours is 280 bytes, the original is 220",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

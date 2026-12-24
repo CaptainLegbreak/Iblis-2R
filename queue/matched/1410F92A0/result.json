@@ -1,71 +1,38 @@
 {
  "status": "MATCHED",
  "va": "0x00000001410F92A0",
- "target": "Client_1410F92A0::Start",
+ "target": "Object_1410F92A0::SerializeWithCachedSizes",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Slot_14008F8C0::Get, AllocPayload_14008F8C0, Payload_1413832F0::Storage::Storage, Payload_1413832F0::Storage::~Storage, Payload_1413832F0::Storage::Release, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Payload_1413832F0::Clear, CallableBase_1410F92A0::CallableBase_1410F92A0, Metadata_1410F92A0::Metadata_1410F92A0, Metadata_1410F92A0::~Metadata_1410F92A0, Message_1410F92A0::Message_1410F92A0, Message_1410F92A0::Message_1410F92A0, Message_1410F92A0::~Message_1410F92A0, Placeholder_1410F92A0::Placeholder_1410F92A0, Bound3_1410F92A0::Bound3_1410F92A0, Bound3_1410F92A0::Bound3_1410F92A0, Bound3_1410F92A0::~Bound3_1410F92A0, Bound0_1410F92A0::Bound0_1410F92A0, Bound0_1410F92A0::Bound0_1410F92A0, Bound0_1410F92A0::~Bound0_1410F92A0, Binder_1410F92A0::Binder_1410F92A0, Binder_1410F92A0::Binder_1410F92A0, Binder_1410F92A0::~Binder_1410F92A0, Message_0000000141175800::CopyFrom, ?0UBinder_1410F92A0, ?0P8Owner_1410F8E40"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtended, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteInt32, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteBool, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, Object_1410F92A0::field_18_size, Object_1410F92A0::field_18, Object_1410F92A0::has_field_38, Object_1410F92A0::field_38, Object_1410F92A0::has_field_30, Object_1410F92A0::field_30, Object_1410F92A0::has_field_3c, Object_1410F92A0::field_3c, Object_1410F92A0::has_field_40, Object_1410F92A0::field_40, Object_1410F92A0::has_field_48, Object_1410F92A0::field_48, Object_1410F92A0::has_field_50, Object_1410F92A0::field_50, Object_1410F92A0::has_field_51, Object_1410F92A0::field_51, Object_1410F92A0::has_field_52, Object_1410F92A0::field_52, Object_1410F92A0::has_field_54, Object_1410F92A0::field_54, Object_1410F92A0::has_field_58, Object_1410F92A0::field_58, Object_1410F92A0::has_field_53, Object_1410F92A0::field_53, Object_1410F92A0::has_field_64, Object_1410F92A0::field_64, Object_1410F92A0::has_field_65, Object_1410F92A0::field_65, Object_1410F92A0::has_field_60, Object_1410F92A0::field_60, Object_1410F92A0::has_field_68, Object_1410F92A0::field_68, Object_1410F92A0::has_field_70, Object_1410F92A0::field_70, Object_1410F92A0::has_field_66, Object_1410F92A0::field_66, Object_1410F92A0::has_field_78, Object_1410F92A0::field_78, Object_1410F92A0::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, Get, cast"
  ],
  "functions_verified": [
   "0x00000001410F92A0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "20ba998258f20ecb78c61f5431978d83df5673a321853264200b60ef166dd7b7",
+ "source_sha256": "7278f0b48988c96660beb1783d4a255fc61bfb89581a048ae660bc1e4d96bd3f",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 12:11:30",
- "contributor": "claude",
- "chat": "2r-cl12",
- "attempts": 1,
+ "time": "2026-12-22 01:52:05",
+ "contributor": "claude-cloud",
+ "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 12:37:12",
+ "verified": "2026-12-22 01:57:09",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T00:49:41Z",
+   "verified": "2026-12-22T13:07:09Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:10:24Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous3.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T08:39:16Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous4.cpp"
   }
  ]
 }

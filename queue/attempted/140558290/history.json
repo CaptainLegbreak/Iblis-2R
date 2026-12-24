@@ -1,0 +1,34 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 03:12:05Z",
+  "released": "2026-12-22 03:13:07Z",
+  "reason": "heap manager; held type copy/destroy still to write",
+  "compiles": 1,
+  "distance": 1092,
+  "last_problem": "sub_0000000140558290: ours is 412 bytes, the original is 504",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 03:44:52Z",
+  "released": "2026-12-22 03:46:27Z",
+  "reason": "string-held heap manager, 3 bytes: one register in the compare",
+  "compiles": 4,
+  "distance": 3,
+  "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89",
+  "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:52:53Z",
+  "released": "2026-12-22 11:57:08Z",
+  "reason": "string-held EnTT heap manager, still one register (3 B) in the string compare: game loads pSrc->pValue into rax, ours into rcx. Also tried: one function-scope pValue, void* instance with static_cast, Equal(const void*, const void*), const reference parameter, friend operator==, std:c++17, 650 random small edits",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89"
+ }
+]

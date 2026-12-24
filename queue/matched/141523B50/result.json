@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141523B50",
+ "target": "sub_0000000141523B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141523B50::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141523B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6bf942e530b055d8c7a6ea7fa5f4d9addbe694312f7c1240e1ed206bd1a1bdcc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:00:36",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:43:47",
+   "released": "2026-12-12 22:45:59",
+   "reason": "open cmp/jl free family",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141523B50: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:06:29",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

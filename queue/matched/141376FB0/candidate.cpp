@@ -1,15 +1,18 @@
-// Accessor shape read from the disassembly.
+// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
+extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
+extern void* g_000000014171E648[];   // 0x000000014171E648
 
-void sub_0000000141374A50(void* a0);   // 0x0000000141374A50
-
-struct sub_0000000141376FB0_Object
+struct Callable
 {
-    char unk0x00[0x8];
-    void* pInner;    // +0x8
+    void** pVtbl;
+    void* pCapture;
 };
 
 // 0x0000000141376FB0
-void sub_0000000141376FB0(sub_0000000141376FB0_Object* pObject)
+Callable* sub_0000000141376FB0(const Callable* pThis, Callable* pWhere)
 {
-    sub_0000000141374A50(pObject->pInner);
+    pWhere->pVtbl = g_000000014162B7F8;
+    pWhere->pCapture = pThis->pCapture;
+    pWhere->pVtbl = g_000000014171E648;
+    return pWhere;
 }

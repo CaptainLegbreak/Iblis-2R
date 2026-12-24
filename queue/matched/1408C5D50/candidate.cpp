@@ -1,15 +1,14 @@
-#include <cstring>
-extern void**g_0000000141D0CEA0; // 0x0000000141D0CEA0
-using Free_8C5D50=void(*)(void*,void*);
-struct Array_8B5800{int*data;unsigned long long size;unsigned long long capacity:63;unsigned long long notOwned:1;int storage[300];};
-Array_8B5800* sub_00000001408B5800(Array_8B5800*,const Array_8B5800*); // 0x00000001408B5800
-struct Snapshot{float matrix[16];Array_8B5800 array;~Snapshot(){if(*reinterpret_cast<const long long*>(reinterpret_cast<const char*>(&array)+16)>=0&&array.data)((Free_8C5D50)g_0000000141D0CEA0[4])(&g_0000000141D0CEA0,array.data);}};
-struct Object{void* vptr;float matrix[16];Array_8B5800 array;};struct Other{Object* p;};
-struct Query_1408B3A40;
-struct Result_1408B3A40;
-bool sub_00000001408B3A40(const Query_1408B3A40* pQuery, Result_1408B3A40* pResult);   // 0x00000001408B3A40
-// non-original: signed full capacity-word view tests the canonical ownership high bit without materializing a64-bit mask.
-// Inferred immutable matrix/inline-array snapshot comparison; canonical300-int inline capacity proven in8B5800.
-// 0x00000001408C5D50
-bool sub_00000001408C5D50(const Object* self,const Other* other){Snapshot snapshot;std::memcpy(snapshot.matrix,self->matrix,64);sub_00000001408B5800(&snapshot.array,&self->array);return sub_00000001408B3A40((const Query_1408B3A40*)&snapshot, (Result_1408B3A40*)(reinterpret_cast<const char*>(other->p)+0x40));}
+struct Unk1408C5D50
+{
+    char unk0x00[0x4E4];
+    int n4E4;                               // 0x4E4
+};
 
+void sub_0000000140E64C50(void* pDst, void* pSrc, int* pValue);   // 0x0000000140E64C50
+
+// 0x00000001408C5D50
+void sub_00000001408C5D50(Unk1408C5D50* pThis, void* pUnused, char* pTarget, char* pSource)
+{
+    int nValue = pThis->n4E4;
+    sub_0000000140E64C50(pTarget + 0x10, pSource + 0x10, &nValue);
+}

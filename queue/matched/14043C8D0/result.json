@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014043C8D0",
+ "target": "sub_000000014043C8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Roll"
+ ],
+ "functions_verified": [
+  "0x000000014043C8D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x90",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "03365f22256ede0b05b735d8d79485f64629a8a5a6fe7f4842bd94b0fd87171a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:45:42",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

@@ -1,102 +1,90 @@
-// iblis: std:c++17
-#include <atomic>
-#include <new>
-
-struct IAllocator_415AEB00
+// Returns a function-local static type descriptor, built on first use: its type info and then its fields, two of
+// which point back at this accessor. Written by contrib/families/typedesc.py.
+struct StringView_1407BBF40
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+    const char* szData;
+    unsigned long long nLength;
 
-struct sub_0000000140069E80_Object
-{
-    virtual void Destroy(int nFlags);
+    StringView_1407BBF40() : szData(nullptr), nLength(0) {}
 };
 
-union Tagged14005F1C0
+struct TypeInfo_1407BBF40
 {
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1407BBF40 tName;     // 0x08
 
-    sub_0000000140069E80_Object* Get()
+    TypeInfo_1407BBF40(unsigned int nIndexIn, unsigned int nIdIn, StringView_1407BBF40 tNameIn)
+        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
+};
+
+int sub_000000014052CF00();   // 0x000000014052CF00
+
+// The type's info: its index and id (both from the shared counter, taken once) and an empty name.
+__forceinline TypeInfo_1407BBF40 GetTypeInfo_1407BBF40()
+{
+    const unsigned int nIndex = sub_000000014052CF00();
+    const unsigned int nId = sub_000000014052CF00();
+    return TypeInfo_1407BBF40(nIndex, nId, StringView_1407BBF40());
+}
+int sub_0000000140078600();   // 0x0000000140078600
+
+struct Object_1407BBF40;
+Object_1407BBF40* sub_00000001407BBF40();
+
+typedef int (*Callback_1407BBF40)();
+typedef Object_1407BBF40* (*Accessor_1407BBF40)();
+
+struct Object_1407BBF40
+{
+    TypeInfo_1407BBF40 typeInfo;            // 0x00
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    unsigned long long n30;                 // 0x30
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    short n44;                              // 0x44
+    unsigned long long n48;                 // 0x48
+    Callback_1407BBF40 pfn50;               // 0x50
+    Accessor_1407BBF40 pfn58;               // 0x58
+    Accessor_1407BBF40 pfn60;               // 0x60
+    unsigned long long n68;                 // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    unsigned long long n90;                 // 0x90
+
+    __forceinline Object_1407BBF40()
+        : typeInfo(GetTypeInfo_1407BBF40())
     {
-        return bHeap ? (sub_0000000140069E80_Object*)(nValue & ~1ull) : (sub_0000000140069E80_Object*)this;
+        n18 = 0;
+        p20 = nullptr;
+        p28 = nullptr;
+        n30 = 0x60;
+        n38 = 0;
+        n3C = 0x10000;
+        n40 = 0x0;
+        n44 = 0;
+        n48 = 0;
+        pfn50 = sub_0000000140078600;
+        pfn58 = sub_00000001407BBF40;
+        pfn60 = sub_00000001407BBF40;
+        n68 = 0;
+        p70 = nullptr;
+        p78 = nullptr;
+        p80 = nullptr;
+        p88 = nullptr;
+        n90 = 0;
     }
 };
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-unsigned long long* sub_00000001405C1200(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001405C1200
-unsigned long long* sub_000000014057C900(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014057C900
-// iblis: differs the same object seen through this vector element
 
-// A callable kept in place or on the heap; the value 1 means empty.
-struct Entry_1407BBF40
-{
-    Tagged14005F1C0 tSlot;                  // 0x00
-    char ab08[0x40];                        // 0x08
-
-    Entry_1407BBF40(Entry_1407BBF40&& tOther) 
-    {
-        tSlot.nValue = 1;
-        sub_00000001405C1200(&tSlot.nValue, &tOther.tSlot.nValue);
-    }
-    Entry_1407BBF40(const Entry_1407BBF40& tOther) { sub_000000014057C900(&tSlot.nValue, &tOther.tSlot.nValue); }
-    ~Entry_1407BBF40()
-    {
-        if (sub_0000000140069E80_Object* pHeld = tSlot.Get())
-        {
-            pHeld->Destroy(0);
-            sub_000000014005F1C0(&tSlot);
-        }
-    }
-};
-
-struct Vector_1407BBF40
-{
-    Entry_1407BBF40* pData;                         // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
-
-    __forceinline void Reserve(unsigned long long nRequired)
-    {
-        if (nRequired > nCapacity)
-        {
-            unsigned long long nNew = nCapacity + nCapacity / 2;
-            if (nNew < nRequired)
-                nNew = nRequired;
-            nCapacity = nNew;
-            Entry_1407BBF40* pNew = (Entry_1407BBF40*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_1407BBF40), 0x10);
-            Entry_1407BBF40* pOut = pNew;
-            Entry_1407BBF40* pEnd = pData + nSize;
-            for (Entry_1407BBF40* p = pData; p != pEnd; ++pOut, ++p)
-                new (pOut) Entry_1407BBF40(static_cast<Entry_1407BBF40&&>(*p));
-            pEnd = pData + nSize;
-            for (Entry_1407BBF40* p = pData; p != pEnd; ++p)
-                p->~Entry_1407BBF40();
-            if (!bNotOwned)
-            {
-                void* pMemory = pData;
-                sub_0000000140BB4BD0()->Free(pMemory);
-            }
-            pData = pNew;
-            bNotOwned = 0;
-        }
-    }
-    Entry_1407BBF40& EmplaceBack(const Entry_1407BBF40& tValue);
-};
-
-// Appends an element and returns it.
 // 0x00000001407BBF40
-Entry_1407BBF40& Vector_1407BBF40::EmplaceBack(const Entry_1407BBF40& tValue)
+Object_1407BBF40* sub_00000001407BBF40()
 {
-    if (nSize == nCapacity)
-        Reserve(nCapacity + 1);
-    Entry_1407BBF40* pTo = pData + nSize;
-    new (pTo) Entry_1407BBF40(tValue);
-    ++nSize;
-    return *pTo;
+    static Object_1407BBF40 s_object;
+    return &s_object;
 }

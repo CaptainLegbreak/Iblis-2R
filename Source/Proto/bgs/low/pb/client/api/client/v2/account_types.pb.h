@@ -70,27 +70,27 @@ class Identity : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Identity* New() const;   // 0x00000001412AC040
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412AC460
+  Identity* New() const;   // 0x00000001412274F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141227910
   void CopyFrom(const Identity& from);
   void MergeFrom(const Identity& from);
-  void Clear();   // 0x00000001412AC0B0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141227560
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412AC3E0
+  int ByteSize() const;   // 0x0000000141227890
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412AC140
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412275F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412AC270
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412AC360
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141227720
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141227810
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412AC730
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141227BE0
 
   // nested types ----------------------------------------------------
 
@@ -130,7 +130,7 @@ class Identity : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Identity* default_instance_;   // 0x0000000141E104C0
+  static Identity* default_instance_;   // 0x0000000141D21298
 };
 // ===================================================================
 

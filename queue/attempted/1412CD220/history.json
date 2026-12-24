@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-13 11:18:01",
+  "released": "2026-12-13 11:22:50",
+  "reason": "std::basic_ios::clear (STL, exceptions off): retail keeps the message in rdx across the call to 1412C71E0 (LTCG); see NOTES.md",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "sub_00000001412CD220: ours is 115 bytes, the original is 103",
+  "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:06:31Z",
+  "released": "2026-12-22 13:09:49Z",
+  "reason": "2r-fr7q: rdx part solved: 0x1412C71E0 in an anonymous namespace as noinline (out-pointer form) keeps the message in rdx; best in work. Left 10 bytes: frame 0x68 vs 0x58 (a 40-byte failure local gets padded to 48; a 32-byte one gives 0x58) and 'xor r8d,r8d; mov eax,4' order. Basic_ios/ios_base split and ternary flips made it worse.",
+  "compiles": 13,
+  "distance": 8,
+  "last_problem": "sub_00000001412CD220: 10 byte(s) differ, first at +0x3: ours 68 45 33 c0 b8 04 00 00 / original 58 b8 04 00 00 00 45 33",
+  "best": true
+ }
+]

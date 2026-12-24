@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140064450",
+ "target": "sub_0000000140064450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140064450::EnsureSlots"
+ ],
+ "functions_verified": [
+  "0x0000000140064450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edd5d4c5826b63c6f59e29c0dcd63cf40878f7665bd7a2dbc41cd29fb0f129a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:16:13",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:12:32"
+}

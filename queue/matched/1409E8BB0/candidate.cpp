@@ -1,89 +1,283 @@
-typedef unsigned char FT_Byte;
-typedef unsigned char FT_Bool;
-typedef unsigned int FT_UInt;
-typedef unsigned int FT_UInt32;
-typedef unsigned long FT_ULong;
-typedef long FT_Long;
-typedef int FT_Error;
+// Binds constant buffers for the compute stage: each binding's buffer is uploaded first (its static buffer when it
+// has no CPU copy), then set through CSSetConstantBuffers; with the 11.1 context the bindings' first-constant and
+// constant-count ranges are uploaded into the shared buffer and set through CSSetConstantBuffers1.
+struct ID3D11Buffer_1409E8BB0;
 
-#define FT_BYTE_(p, i) (((const FT_Byte*)(p))[(i)])
-#define FT_BYTE_U16(p, i, s) ((unsigned short)(FT_BYTE_(p, i)) << (s))
-#define FT_BYTE_U32(p, i, s) ((FT_UInt32)(FT_BYTE_(p, i)) << (s))
-#define FT_PEEK_SHORT(p) ((short)(FT_BYTE_U16(p, 0, 8) | FT_BYTE_U16(p, 1, 0)))
-#define FT_PEEK_USHORT(p) ((unsigned short)(FT_BYTE_U16(p, 0, 8) | FT_BYTE_U16(p, 1, 0)))
-#define FT_PEEK_ULONG(p) ((FT_UInt32)(FT_BYTE_U32(p, 0, 24) | FT_BYTE_U32(p, 1, 16) | FT_BYTE_U32(p, 2, 8) | FT_BYTE_U32(p, 3, 0)))
-#define FT_NEXT_SHORT(buffer) ((short)(buffer += 2, FT_PEEK_SHORT(buffer - 2)))
-#define FT_NEXT_USHORT(buffer) ((unsigned short)(buffer += 2, FT_PEEK_USHORT(buffer - 2)))
-#define FT_NEXT_ULONG(buffer) ((unsigned long)(buffer += 4, FT_PEEK_ULONG(buffer - 4)))
-
-
-// FreeType FT_FaceRec, up to num_glyphs
-struct FT_FaceRec_FT
+struct UploadBuffer_1409E8BB0
 {
-    FT_Long num_faces;                      // 0x00
-    FT_Long face_index;                     // 0x04
-    FT_Long face_flags;                     // 0x08
-    FT_Long style_flags;                    // 0x0C
-    FT_Long num_glyphs;                     // 0x10
-};
-// FreeType TT_CMapRec: FT_CMapRec (charmap, clazz), then the table data
-struct TT_CMapRec_FT
-{
-    FT_FaceRec_FT* face;                    // 0x00
-    int encoding;                           // 0x08
-    unsigned short platform_id;             // 0x0C
-    unsigned short encoding_id;             // 0x0E
-    void* clazz;                            // 0x10
-    FT_Byte* data;                          // 0x18
-    int flags;                              // 0x20
-};
-// FreeType TT_CMap12Rec (also used for format 13)
-struct TT_CMap12Rec_FT
-{
-    TT_CMapRec_FT cmap;                     // 0x00
-    FT_Bool valid;                          // 0x28
-    FT_ULong cur_charcode;                  // 0x2C
-    FT_UInt cur_gindex;                     // 0x30
-    FT_ULong cur_group;                     // 0x34
-    FT_ULong num_groups;                    // 0x38
-};
-typedef int FT_Int;
-// FreeType TT_FaceRec, only the cmap table fields
-struct TT_FaceRec_FT
-{
-    FT_FaceRec_FT root;                     // 0x000
-    char unk0x014[0x290 - 0x14];
-    FT_Byte* cmap_table;                    // 0x290
-    FT_ULong cmap_size;                     // 0x298
-};
-// FreeType TT_CMap4Rec
-struct TT_CMap4Rec_FT
-{
-    TT_CMapRec_FT cmap;                     // 0x00
-    FT_UInt32 cur_charcode;                 // 0x28
-    FT_UInt cur_gindex;                     // 0x2C
-    FT_UInt num_ranges;                     // 0x30
-    FT_UInt cur_range;                      // 0x34
-    FT_UInt cur_start;                      // 0x38
-    FT_UInt cur_end;                        // 0x3C
-    FT_Int cur_delta;                       // 0x40
-    FT_Byte* cur_values;                    // 0x48
+    char unk0x00[0x08];
+    ID3D11Buffer_1409E8BB0* pStatic;            // 0x08
+    char unk0x10[0x18 - 0x10];
+    char* pData;                                // 0x18
 };
 
-typedef TT_CMap4Rec_FT* TT_CMap4;
+struct ID3D11DeviceContext_1409E8BB0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void CSSetConstantBuffers(unsigned int nStartSlot, unsigned int nNumBuffers, ID3D11Buffer_1409E8BB0* const* ppBuffers);   // slot 71
+};
 
-// FreeType tt_cmap4_init (ttcmap.c)
+struct ID3D11DeviceContext1_1409E8BB0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual void Slot91();
+    virtual void Slot92();
+    virtual void Slot93();
+    virtual void Slot94();
+    virtual void Slot95();
+    virtual void Slot96();
+    virtual void Slot97();
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void Slot100();
+    virtual void Slot101();
+    virtual void Slot102();
+    virtual void Slot103();
+    virtual void Slot104();
+    virtual void Slot105();
+    virtual void Slot106();
+    virtual void Slot107();
+    virtual void Slot108();
+    virtual void Slot109();
+    virtual void Slot110();
+    virtual void Slot111();
+    virtual void Slot112();
+    virtual void Slot113();
+    virtual void Slot114();
+    virtual void Slot115();
+    virtual void Slot116();
+    virtual void Slot117();
+    virtual void Slot118();
+    virtual void Slot119();
+    virtual void Slot120();
+    virtual void Slot121();
+    virtual void Slot122();
+    virtual void Slot123();
+    virtual void CSSetConstantBuffers1(unsigned int nStartSlot, unsigned int nNumBuffers, ID3D11Buffer_1409E8BB0* const* ppBuffers,
+        const unsigned int* pFirstConstant, const unsigned int* pNumConstants);   // slot 124
+};
+
+struct CmdQueue_1409E8BB0
+{
+    char unk0x00[0x20];
+    ID3D11DeviceContext_1409E8BB0* pContext;    // 0x20
+    ID3D11DeviceContext1_1409E8BB0* pContext1;  // 0x28
+
+    ID3D11Buffer_1409E8BB0* Upload(UploadBuffer_1409E8BB0* pBuffer, unsigned int nSlot, unsigned int nOffset, unsigned int nSize);   // 0x00000001409E4940
+    ID3D11Buffer_1409E8BB0* UploadConstants(UploadBuffer_1409E8BB0* pBuffer, unsigned int nKey, unsigned int nOffset, unsigned int nSize);   // 0x00000001409E4B70
+};
+
+struct Binding_1409E8BB0
+{
+    UploadBuffer_1409E8BB0* pBuffer;            // 0x00
+    unsigned int nOffset;                       // 0x08: in 16-byte constants
+    unsigned int nSize;                         // 0x0C: in 16-byte constants
+};
+
+template <void (ID3D11DeviceContext_1409E8BB0::*pfnSet)(unsigned int, unsigned int, ID3D11Buffer_1409E8BB0* const*),
+          void (ID3D11DeviceContext1_1409E8BB0::*pfnSet1)(unsigned int, unsigned int, ID3D11Buffer_1409E8BB0* const*, const unsigned int*, const unsigned int*)>
+void SetConstantBuffers_1409E8BB0(const bool* pUse11_1, CmdQueue_1409E8BB0* pQueue, unsigned int nStartSlot, unsigned int nCount, const Binding_1409E8BB0* pBindings)
+{
+    if (!*pUse11_1)
+    {
+        ID3D11Buffer_1409E8BB0* apBuffers[14];
+        for (unsigned int i = 0; i < nCount; ++i)
+        {
+            const Binding_1409E8BB0& tBinding = pBindings[i];
+            ID3D11Buffer_1409E8BB0* pResult = nullptr;
+            if (UploadBuffer_1409E8BB0* pBuffer = tBinding.pBuffer)
+            {
+                pResult = pBuffer->pStatic;
+                if (pBuffer->pData)
+                {
+                    unsigned int nSize = tBinding.nSize << 4;
+                    unsigned int nKey = ((nSize | 0x7000000) >> 4) | ((nStartSlot + i) << 16);
+                    pResult = pQueue->UploadConstants(pBuffer, nKey, tBinding.nOffset << 4, nSize);
+                }
+            }
+            apBuffers[i] = pResult;
+        }
+        (pQueue->pContext->*pfnSet)(nStartSlot, nCount, apBuffers);
+    }
+    else
+    {
+        ID3D11Buffer_1409E8BB0* apBuffers[14];
+        unsigned int anFirst[14];
+        unsigned int anCount[14];
+        for (unsigned int i = 0; i < nCount; ++i)
+        {
+            const Binding_1409E8BB0& tBinding = pBindings[i];
+            apBuffers[i] = pQueue->Upload(tBinding.pBuffer, 4, tBinding.nOffset << 4, tBinding.nSize << 4);
+            anFirst[i] = tBinding.nOffset;
+            anCount[i] = tBinding.nSize;
+        }
+        (pQueue->pContext1->*pfnSet1)(nStartSlot, nCount, apBuffers, anFirst, anCount);
+    }
+}
+
 // 0x00000001409E8BB0
-FT_Error sub_00000001409E8BB0(TT_CMap4 cmap, FT_Byte* table)
+void sub_00000001409E8BB0(const bool* pUse11_1, CmdQueue_1409E8BB0* pQueue, unsigned int nStartSlot, unsigned int nCount, const Binding_1409E8BB0* pBindings)
 {
-    FT_Byte* p;
-
-    cmap->cmap.data = table;
-
-    p = table + 6;
-    cmap->num_ranges = FT_PEEK_USHORT(p) >> 1;
-    cmap->cur_charcode = (FT_UInt32)0xFFFFFFFFUL;
-    cmap->cur_gindex = 0;
-
-    return 0;
+    SetConstantBuffers_1409E8BB0<&ID3D11DeviceContext_1409E8BB0::CSSetConstantBuffers, &ID3D11DeviceContext1_1409E8BB0::CSSetConstantBuffers1>(
+        pUse11_1, pQueue, nStartSlot, nCount, pBindings);
 }

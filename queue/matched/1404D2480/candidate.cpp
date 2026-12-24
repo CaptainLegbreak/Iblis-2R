@@ -1,109 +1,54 @@
-struct WidgetType
+struct Storage_00000001404D32E0;
+void* sub_00000001404D32E0(int nOp, Storage_00000001404D32E0* pSrc, void* pDst);   // 0x00000001404D32E0
+
+int sub_00000001404D39A0();   // 0x00000001404D39A0
+
+struct Name_1404D2480
 {
-    unsigned char reserved[16];
-    WidgetType* parent;   // 0x10
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+
+    Name_1404D2480() : pData(nullptr), nSize(0) {}
+};
+struct Info_1404D2480
+{
+    int nTypeId;                            // 0x00
+    int nSignatureId;                       // 0x04
+    Name_1404D2480 tName;                          // 0x08
+
+    Info_1404D2480(int nSignature, int nType, Name_1404D2480 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
+};
+struct Storage_1404D2480
+{
+    void* pfManager;                        // 0x00
+    void* pFunctor;                         // 0x08
 };
 
-struct Widget
-{
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual WidgetType* type() = 0;   // 0x58
-};
-
-struct Character_140C02A10
-{
-    char pad0[0x120];
-    unsigned char nClass;                   // 0x120
-    char pad121[0x140 - 0x121];
-    char aAppearance[0xDF0 - 0x140];        // 0x140
-    unsigned char aActs[3];                 // 0xDF0
-    unsigned char nAct;                     // 0xDF3
-};
-
-struct PlayerWidget_1404D2480 : Widget
-{
-    char pad08[0xE98 - 0x08];
-    bool bReady;                            // 0xE98
-
-    void sub_00000001404E0DA0(int nClass, void* pAppearance, float fScale);   // 0x00000001404E0DA0
-};
-
-struct ClassScale_1404D2480
-{
-    int nClass;
-    float fScale;
-};
-
-struct D2Object140D33A80Strc;
-struct Entry_0000000140667550;
-struct Object_0000000140667550;
-Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
-struct EnumType_000000014014D5A0;
-EnumType_000000014014D5A0* sub_00000001404E0450();   // 0x00000001404E0450
-Character_140C02A10* sub_00000001404C9460();   // 0x00000001404C9460
-// iblis: differs the getter never reads rcx (it writes ecx first, at 0x1404C9460), and this caller passes nothing
-void sub_00000001404E1E80();   // 0x00000001404E1E80
-void sub_00000001404CA030(unsigned int nAct);   // 0x00000001404CA030
-
-struct Screen_1404D2480
-{
-    char pad0[0x188];
-    ClassScale_1404D2480 aScales[8];        // 0x188
-    int nScales;                            // 0x1C8
-
-    void ShowPlayer();
-};
-
-// Shows the selected character on the screen's player widget (scaled for its class), or an empty one.
+// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
+// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
 // 0x00000001404D2480
-void Screen_1404D2480::ShowPlayer()
+void* sub_00000001404D2480(int nOp, Storage_1404D2480* pSrc, void* pDst)
 {
-    Widget* pChild = (Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)this), "Player"));
-    if (!pChild)
-        return;
-    WidgetType* pExpected = (WidgetType*)sub_00000001404E0450();
-    WidgetType* pType = pChild->type();
-    for (; pType; pType = pType->parent)
+    switch (nOp)
     {
-        if (pType == pExpected)
-            break;
-    }
-    if (!pType)
-        return;
-    PlayerWidget_1404D2480* pPlayer = static_cast<PlayerWidget_1404D2480*>(pChild);
-    unsigned int nAct;
-    if (Character_140C02A10* pCharacter = sub_00000001404C9460())
+    case 6:
+    case 7:
+        static_cast<Storage_1404D2480*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001404D2480 : (void*)&sub_00000001404D32E0;
+        // fall through
+    case 0:
+    case 1:
+        static_cast<Storage_1404D2480*>(pDst)->pFunctor = pSrc->pFunctor;
+        return nullptr;
+    case 3:
+        return pSrc->pFunctor == pDst ? pDst : nullptr;
+    case 4:
+    case 5:
+        return pSrc->pFunctor;
+    case 8:
     {
-        float fScale = 1.0f;
-        for (int i = 0; i < nScales; ++i)
-        {
-            if (aScales[i].nClass == pCharacter->nClass)
-            {
-                fScale = aScales[i].fScale;
-                break;
-            }
-        }
-        pPlayer->sub_00000001404E0DA0(pCharacter->nClass, pCharacter->aAppearance, fScale);
-        sub_00000001404E1E80();
-        pPlayer->bReady = true;
-        nAct = pCharacter->aActs[pCharacter->nAct];
+        *static_cast<Info_1404D2480*>(pDst) = Info_1404D2480(sub_00000001404D39A0(), sub_00000001404D39A0(), Name_1404D2480());
+        return nullptr;
     }
-    else
-    {
-        pPlayer->sub_00000001404E0DA0(8, nullptr, 0.0f);
-        sub_00000001404E1E80();
-        pPlayer->bReady = true;
-        nAct = 0;
     }
-    sub_00000001404CA030(nAct);
+    return nullptr;
 }

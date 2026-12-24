@@ -3,7 +3,7 @@ import re,itertools
 def rep(s,a,b,c=-1):
     assert a in s,a[:80]
     return s.replace(a,b,c)
-v='14111B920'; s=open(f'{W}{v}/nb.cpp').read()
+v='141097270'; s=open(f'{W}{v}/nb.cpp').read()
 s=re.sub(r'extern "C" void _ReadWriteBarrier\(void\);\n|#pragma intrinsic\(_ReadWriteBarrier\)\n','',s)
 i=s.index('        if (++ppBucket < ppEnd)\n'); j=s.index('    void Next()'); 
 L='for (int nOnce = 1; nOnce; --nOnce) {}\n'

@@ -65,10 +65,10 @@ struct D2JumpArgsStrc
     int nY;                                 // 0x1C
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
-void sub_000000014028BBE0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, D2ActiveRoomStrc* pHintRoom);   // 0x000000014028BBE0
-void sub_000000014026B2A0(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, void* pArg3, int nArg4);   // 0x000000014026B2A0
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+void sub_0000000140244BB0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, D2ActiveRoomStrc* pHintRoom);   // 0x0000000140244BB0
+void sub_0000000140224420(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit, void* pArg3, int nArg4);   // 0x0000000140224420
 
 inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
 {
@@ -117,12 +117,12 @@ inline void PATH_CenterPosition(D2DynamicPathStrc* pPath)
     D2PathPointStrc tPoint;
     tPoint.dwPrecisionX = (pPath->nCurrent.dwPrecisionX & 0xFFFF0000) + 0x8000;
     tPoint.dwPrecisionY = (pPath->nCurrent.dwPrecisionY & 0xFFFF0000) + 0x8000;
-    sub_000000014028BBE0(pPath, tPoint, nullptr);
+    sub_0000000140244BB0(pPath, tPoint, nullptr);
 }
 
 // Pushes a unit on to the point as far again past the given one, unless that is in town. 0 when it can't.
-// 0x00000001404739D0
-int sub_00000001404739D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2JumpArgsStrc* pArgs, int nX, int nY)
+// 0x0000000140428300
+int sub_0000000140428300(D2GameStrc* pGame, D2UnitStrc* pUnit, D2JumpArgsStrc* pArgs, int nX, int nY)
 {
     if (!pArgs)
         return 0;
@@ -142,13 +142,13 @@ int sub_00000001404739D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2JumpArgsStrc* p
     pPath->nDist = 5;
     pPath->nStepNum = 0;
     pPath->pTargetUnit = nullptr;
-    if (DUNGEON_IsRoomInTown(sub_000000014029DA80(UNITS_GetRoom(pUnit), nTargetX, nTargetY)))
+    if (DUNGEON_IsRoomInTown(sub_0000000140255D60(UNITS_GetRoom(pUnit), nTargetX, nTargetY)))
         return 0;
     pPath->wTargetX = nTargetX;
     pPath->wTargetY = nTargetY;
     pPath->pTargetUnit = nullptr;
     PATH_SetTypeKnockback(pPath);
     pPath->nDistMax = 5;
-    sub_000000014026B2A0(pPath, pUnit, nullptr, 1);
+    sub_0000000140224420(pPath, pUnit, nullptr, 1);
     return 1;
 }

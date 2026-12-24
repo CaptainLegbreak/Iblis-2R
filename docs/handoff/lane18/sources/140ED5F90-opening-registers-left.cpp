@@ -11,7 +11,7 @@ struct TypeTraits
     int nScalarType;
     int nVectorBase;
 };
-extern const TypeTraits g_000000014165B140[];   // 0x000000014165B140
+extern const TypeTraits g_00000001415793A0[];   // 0x00000001415793A0
 
 // Names one register: its index, which file it is in, and its type.
 struct Register
@@ -139,8 +139,8 @@ static __forceinline unsigned int CountOf(const Registers* pRegisters, int nFile
 }
 
 // Runs the instruction that repeats one value over all components of a vector, for each particle of the page.
-// 0x0000000140ED5F90
-void sub_0000000140ED5F90(const Machine* pMachine, const SplatInstruction* pInstruction)
+// 0x0000000140E51CC0
+void sub_0000000140E51CC0(const Machine* pMachine, const SplatInstruction* pInstruction)
 {
             const unsigned int nSrcFile = FileOf(pInstruction->tSrc.nBits);
             const unsigned int nDstFile = FileOf(pInstruction->tDst.nBits);
@@ -151,7 +151,7 @@ void sub_0000000140ED5F90(const Machine* pMachine, const SplatInstruction* pInst
             const unsigned int nSrcIndex = IndexOf(pInstruction->tSrc.nBits);
             float* const* ppSrc = pRegisters->apFiles[nSrcFile];
             const float* pSrc = ppSrc[nSrcIndex];
-    switch (g_000000014165B140[nType].nComponents)
+    switch (g_00000001415793A0[nType].nComponents)
     {
     case 2:
         Splat2(pDst, pSrc, nCount);

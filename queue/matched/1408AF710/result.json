@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AF710",
+ "target": "sub_00000001408AF710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedArray_1408AF710::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001408AF710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d7fd7597fb1dc3e3bced2205ccbea3d4cce62c225a511d1dc72dc0433cb5c594",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 23:03:57",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

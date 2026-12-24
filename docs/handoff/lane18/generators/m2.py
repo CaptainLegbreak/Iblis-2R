@@ -1,7 +1,7 @@
 from atom import w
 import itertools,re
 W='/home/claude/iblis-2r/work/'
-v='1402F61F0'
+v='1402AE3E0'
 s=open(W+v+'/a0.cpp').read()
 i=s.index("    int nIteration = pLevel"); j=s.index("    D2CoordStrc* pCoord = &")
 R0="pLevelLinkData->nRand[0]"; R1="pLevelLinkData->nRand[1]"; IT="pLevelLinkData->nIteration"

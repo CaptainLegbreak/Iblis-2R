@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140255E50",
+ "target": "sub_0000000140255E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Rows::Rows, Callback::Functor::Functor, Callback::Callback, FreeVector, Minimum, GetGroup"
+ ],
+ "functions_verified": [
+  "0x0000000140255E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2d7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7fb708b7927d80dc7290b2222c59f1578da754a1272793d5eb7a693a684ba45c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 06:38:30",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 05:40:07",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

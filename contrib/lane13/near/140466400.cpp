@@ -37,9 +37,9 @@ struct IAllocator_415AEB00
     virtual void sub_18();
     virtual void Free(void* pMemory);       // 0x20
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct Params_1403AEB70
+struct Params_140362E60
 {
     int nType;                              // 0x00
     int n04;                                // 0x04
@@ -66,7 +66,7 @@ struct UnitList
     ~UnitList()
     {
         if (nCapacity >= 0)
-            sub_0000000140BB4BD0()->Free(pData);
+            sub_0000000140B3AC60()->Free(pData);
     }
 
     D2UnitStrc** begin()
@@ -80,22 +80,22 @@ struct UnitList
     }
 };
 
-struct Event_1403AEB70
+struct Event_140362E60
 {
     UnitList aUnits;                        // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x18
     void* p20;                              // 0x20
-    Params_1403AEB70* pParams;              // 0x28
+    Params_140362E60* pParams;              // 0x28
     int n30;                                // 0x30
     int nFirst;                             // 0x34
     int nSecond;                            // 0x38
     int nThird;                             // 0x3C
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001402DFEC0(unsigned char nQueue, Event_1403AEB70* pEvent);   // 0x00000001402DFEC0
-int sub_0000000140284550(D2UnitStrc* pUnit);   // 0x0000000140284550
-int sub_0000000140379B10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bCheckHostile);   // 0x0000000140379B10
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_0000000140295F50(unsigned char nQueue, Event_140362E60* pEvent);   // 0x0000000140295F50
+int sub_000000014023D560(D2UnitStrc* pUnit);   // 0x000000014023D560
+int sub_000000014032E420(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bCheckHostile);   // 0x000000014032E420
 
 inline int UNITS_GetXPosition(const D2UnitStrc* pUnit)
 {
@@ -128,19 +128,19 @@ inline int UNITS_GetYPosition(const D2UnitStrc* pUnit)
 }
 
 // The first unit in range that a unit may attack, or null.
-// 0x0000000140466400
-D2UnitStrc* sub_0000000140466400(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nRange)
+// 0x000000014041ACA0
+D2UnitStrc* sub_000000014041ACA0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nRange)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     const int nX = UNITS_GetXPosition(pUnit);
     const int nY = UNITS_GetYPosition(pUnit);
-    Params_1403AEB70 tParams{};
+    Params_140362E60 tParams{};
     tParams.nType = 0x1002;
     tParams.pUnit = pUnit;
     tParams.nFirst = nX;
     tParams.nSecond = nY;
     tParams.nThird = nRange;
-    Event_1403AEB70 tSearch{};
+    Event_140362E60 tSearch{};
     tSearch.pRoom = pRoom;
     
     tSearch.n30 = 0;
@@ -149,10 +149,10 @@ tSearch.p20 = nullptr;
     tSearch.nFirst = nX;
     tSearch.nSecond = nY;
     tSearch.nThird = nRange;
-    sub_00000001402DFEC0(pGame->nItemsTxtVersion, &tSearch);
+    sub_0000000140295F50(pGame->nItemsTxtVersion, &tSearch);
     for (D2UnitStrc* pTarget : tSearch.aUnits)
     {
-        if (sub_0000000140284550(pTarget)) { if (sub_0000000140379B10(pGame, pUnit, pTarget, true)) return pTarget; }
+        if (sub_000000014023D560(pTarget)) { if (sub_000000014032E420(pGame, pUnit, pTarget, true)) return pTarget; }
     }
     return nullptr;
 }

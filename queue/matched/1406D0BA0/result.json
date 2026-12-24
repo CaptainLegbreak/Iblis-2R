@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406D0BA0",
+ "target": "Message_1406D0BA0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x3713ffcd::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406D0BA0_38::has_field_20, Message_1406D0BA0_38::field_20, Message_1406D0BA0_38::has_field_18, Message_1406D0BA0_38::field_18, Message_1406D0BA0_38::unknown_fields, Message_1406D0BA0_38::ByteSize, Message_1406D0BA0::has_field_18, Message_1406D0BA0::field_18, Message_1406D0BA0::has_field_20, Message_1406D0BA0::field_20, Message_1406D0BA0::has_bit2, Message_1406D0BA0::has_bit3, Message_1406D0BA0::has_bit4, Message_1406D0BA0::has_field_2c, Message_1406D0BA0::field_2c, Message_1406D0BA0::has_field_30, Message_1406D0BA0::field_30, Message_1406D0BA0::has_bit7, Message_1406D0BA0::has_field_38, Message_1406D0BA0::field_38, Message_1406D0BA0::has_field_40, Message_1406D0BA0::field_40, Message_1406D0BA0::has_field_44, Message_1406D0BA0::field_44, Message_1406D0BA0::has_field_50, Message_1406D0BA0::field_50, Message_1406D0BA0::has_field_48, Message_1406D0BA0::field_48, Message_1406D0BA0::has_field_54, Message_1406D0BA0::field_54, Message_1406D0BA0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406D0BA0",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e51c7063279262c5e92a2d5c9e4d7621df4cd2504c786340688a77087e73a11",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:07:43",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-16 21:30:39",
+   "released": "2026-12-16 21:46:13",
+   "reason": "Target bytes identical (326/326 instructions); blocked only on the middleware helper 0x1409F32A0 the unit must define for LTCG register allocation: its body matches except rsi/rdi swapped throughout. Needs match.py to accept an uncompared IPRA stub (see NOTES.md).",
+   "compiles": 11,
+   "distance": 31,
+   "last_problem": "sub_00000001409F32A0: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

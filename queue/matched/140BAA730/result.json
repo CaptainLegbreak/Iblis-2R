@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BAA730",
+ "target": "Loader_140BAA730::sub_0000000140BAA730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Value_140BAA730::Value_140BAA730, Value_140BAA730::operator new, RefCount_140BAA730::Release, Owner_140BAA730::Owner_140BAA730, Owner_140BAA730::operator new, Pointer_140BAA730::Pointer_140BAA730, Pointer_140BAA730::~Pointer_140BAA730, Pointer_140BAA730::Swap, Pointer_140BAA730::Reset"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000140BAA730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1add237d616bbd8f8856b4e58c5a00e19d22eaab498b429c74c431fa1e3332e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:20:24",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

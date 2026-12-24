@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140845620",
+ "target": "Owner_140845620::sub_0000000140845620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140845620::~String_140845620, Shared_140845620::~Shared_140845620, Record_140845620::~Record_140845620, swap, move"
+ ],
+ "functions_verified": [
+  "0x0000000140845620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "030b12036e5169b7d77da5852f601f8566da9b5467d8337d4e92aed292214387",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:00:28",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:03:05"
+}

@@ -70,12 +70,12 @@ struct Style_140377340
     unsigned char nThird;                   // 0x06
 };
 
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* stats, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-D2MonStatsTxt* sub_000000014006CAE0(unsigned char nVersion, int nClassId);   // 0x000000014006CAE0
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* stats, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
+D2MonStatsTxt* sub_00000001400670E0(unsigned char nVersion, int nClassId);   // 0x00000001400670E0
 // iblis: differs the MonStats record with the fields that this function reads
-void sub_00000001402B13B0(unsigned char nVersion, int nClassId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* pStats, int a8);   // 0x00000001402B13B0
-D2UnitStrc* sub_00000001403AF750(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x00000001403AF750
+void sub_0000000140269640(unsigned char nVersion, int nClassId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* pStats, int a8);   // 0x0000000140269640
+D2UnitStrc* sub_0000000140363A40(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x0000000140363A40
 
 struct Block_140377340
 {
@@ -144,7 +144,7 @@ struct IAllocator_415AEB00
     const IAllocator_415AEB00VTable* pVTable;
 };
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
+IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140B3AC60
 
 struct DamageCallbackObject
 {
@@ -184,10 +184,10 @@ struct DamageCallbackStorage
 };
 
 struct Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0*);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0*);   // 0x000000014005EF70
 inline void DamageCallbackStorage::Reset()
 {
-    sub_000000014005F1C0((Tagged14005F1C0*)this);
+    sub_000000014005EF70((Tagged14005F1C0*)this);
 }
 
 struct DamageListEntry { int words[3]; };
@@ -258,7 +258,7 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 // Its arguments 6 to 8 are never read there; the original's values aren't known, so 0 stands for them.
-void sub_000000014039C890(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x000000014039C890
+void sub_0000000140351370(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x0000000140351370
 
 union D2SeedValue
 {
@@ -309,10 +309,10 @@ inline int STATLIST_GetUnitStat(D2UnitStrc* pUnit, int nStat, unsigned short nLa
     StatList* pStats = pUnit->stats;
     if (!pStats)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, nStat);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStats, (nStat << 16) + nLayer, pRecord);
+    return sub_000000014020BB70(pStats, (nStat << 16) + nLayer, pRecord);
 }
 
 inline int UNITS_GetX(D2UnitStrc* pUnit)
@@ -355,7 +355,7 @@ inline int GAME_GetNextCastId(D2GameStrc* pGame)
 // 0x00000001403DB160
 void sub_00000001403DB160(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique)
 {
-    const D2MonStatsTxt* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, static_cast<short>(UNITS_GetClassId(pUnit)));
+    const D2MonStatsTxt* pMonStats = sub_00000001400670E0(pGame->nItemsTxtVersion, static_cast<short>(UNITS_GetClassId(pUnit)));
     const Style_140377340 tStyle = sub_0000000140377340(pGame, pUnit);
     const unsigned char nFirst = tStyle.nFirst;
     const int nColdLength = pMonStats->nSkillParams[0][nFirst];
@@ -363,7 +363,7 @@ void sub_00000001403DB160(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
     D2MonStatsInitStrc tStats = {};
     const int nDifficulty = nFirst;
     const int nLevel = STATLIST_GetUnitStat(pUnit, 12, 0);
-    sub_00000001402B13B0(pGame->nItemsTxtVersion, UNITS_GetClassId(pUnit), nGameType, nDifficulty, nLevel, 8, &tStats, 0);
+    sub_0000000140269640(pGame->nItemsTxtVersion, UNITS_GetClassId(pUnit), nGameType, nDifficulty, nLevel, 8, &tStats, 0);
 
     const int nRoll = SEED_RollLimitedRandomNumber(UNITS_GetSeed(pUnit), tStats.nA1MaxD - tStats.nA1MinD);
     const int nDamage = (nRoll + tStats.nA1MinD) << 8;
@@ -376,22 +376,22 @@ void sub_00000001403DB160(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
     if (nColdLength == 1)
     {
         tDamage.dwFireDamage = nDamage;
-        pMissile = sub_00000001403AF750(pGame, 427, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
+        pMissile = sub_0000000140363A40(pGame, 427, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
     }
     else if (nColdLength >= 2)
     {
         tDamage.dwColdDamage = nDamage;
         tDamage.dwColdLen = nColdLength;
-        pMissile = sub_00000001403AF750(pGame, 428, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
+        pMissile = sub_0000000140363A40(pGame, 428, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
     }
     else
     {
-        pMissile = sub_00000001403AF750(pGame, 426, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
+        pMissile = sub_0000000140363A40(pGame, 426, pUnit, 0, 1, nCastId, 0, 0, UNITS_GetX(pUnit), UNITS_GetY(pUnit), 1);
     }
 
     const int nX = UNITS_GetX(pUnit);
     const int nY = UNITS_GetY(pUnit);
     if (pMissile)
-        // 0x14039C890 never reads its seventh to ninth arguments; the values the original passed are not known
-        sub_000000014039C890(pGame, pMissile, nX, nY, pMonStats->nSkillParams[3][nDifficulty], &tDamage, 0, 0, 0, 0x581);
+        // 0x140351370 never reads its seventh to ninth arguments; the values the original passed are not known
+        sub_0000000140351370(pGame, pMissile, nX, nY, pMonStats->nSkillParams[3][nDifficulty], &tDamage, 0, 0, 0, 0x581);
 }

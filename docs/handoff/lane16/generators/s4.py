@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0,'/root/s/tx'); import s2
-V='1407E4430'
+V='140773310'
 A='            Index_%s tIndex = { (int)nIndex };\n            return tIndex;\n'%V; B='    Index_%s tIndex = { (int)nIndex };\n    return tIndex;\n'%V
 def gen():
     seen=set()
@@ -18,5 +18,5 @@ def gen():
     {
 '''.replace('X',V)+''.join('    '+l+'\n' for l in find.split('\n') if l)+'        return false;\n    }\n'
             t=s[:a]+'    unsigned int nIndex;\n    if (!Find(tEntry, nIndex))\n    {\n        pSlots[nIndex] = tEntry;\n        ++nCount;\n    }\n'+(B if r==0 else '    return { (int)nIndex };\n')+'}\n'
-            t=t.replace('\n    Index_%s sub_00000001407E4430('%V,m+'\n    Index_%s sub_00000001407E4430('%V,1)
+            t=t.replace('\n    Index_%s sub_0000000140773310('%V,m+'\n    Index_%s sub_0000000140773310('%V,1)
             yield k+'f%d'%r,t

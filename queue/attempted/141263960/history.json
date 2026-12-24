@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 22:00:23",
+  "released": "2026-12-19 22:06:47",
+  "reason": "sljit generate_code (x86-64, jump types from 2, executable_offset set to 0). Body is right instruction for instruction; blocked by IPRA: the image keeps the jump type in r9 across the get_jump_code 0x141263740 call in the inlined far-jump code (cmp r9d,0x19 after the call), where we must keep it in ebp, and its frame is 0x10 larger. 645 vs 649. Source in work/141263960.",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000141263960: ours is 645 bytes, the original is 649",
+  "best": true
+ }
+]

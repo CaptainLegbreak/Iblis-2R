@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:35:15Z",
+  "released": "2026-12-23 19:39:51Z",
+  "reason": "as 0x1408531A0",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "_Emplace_reallocate+0xe8: Element_140852DD0::Element_140852DD0 is marked 0x140854430 but the original uses 0x140845c60"
+ }
+]

@@ -90,27 +90,27 @@ class MouseClick : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MouseClick* New() const;   // 0x0000000140743E90
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407447F0
+  MouseClick* New() const;   // 0x00000001406D4190
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D4AF0
   void CopyFrom(const MouseClick& from);
   void MergeFrom(const MouseClick& from);
-  void Clear();   // 0x0000000140743F10
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D4210
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407445C0
+  int ByteSize() const;   // 0x00000001406D48C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140743FA0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D42A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140744280
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140744440
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D4580
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D4740
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140744B20
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D4E20
 
   // nested types ----------------------------------------------------
 
@@ -145,7 +145,7 @@ class MouseClick : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -214,7 +214,7 @@ class MouseClick : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fmouse_5fclick_2eproto();
 
   void InitAsDefaultInstance();
-  static MouseClick* default_instance_;   // 0x0000000141DDCE30
+  static MouseClick* default_instance_;   // 0x0000000141CEDC20
 };
 // ===================================================================
 
@@ -241,7 +241,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& MouseClick::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.MouseClick.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_MouseClick_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_MouseClick_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* MouseClick::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

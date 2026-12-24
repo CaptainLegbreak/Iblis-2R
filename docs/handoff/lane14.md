@@ -10,13 +10,13 @@ guard of every function-local static, are then read as `mov rax, gs:[0x58]; mov 
 don't have it, and `tools/pgo.py` rewrites the read afterwards. Where the guard stands in a loop, or the instructions around it moved, it can't.
 
 Tested in a private copy with one line added to "flags" in build/config.json (nothing shared was changed):
-- all 1,315 recorded functions with a guard: 1,303 give the same result as before, 12 change from EQUAL to DIFF (14053B590 140552310 1405527D0 140552BD0 14058C790 14058EA00 140591AE0 140591D10
-  1406707C0 14086E560 14086FB00 140870000). So a line per unit fits better than a flag for the whole project. Results and exact commands: `application-switch/README.md`.
+- all 1,315 recorded functions with a guard: 1,303 give the same result as before, 12 change from EQUAL to DIFF (1404CCCF0 1404E3A60 1404E3F20 1404E4320 14051DDC0 140520030 140523150 140523380
+  140600F10 14086E560 14086FB00 1407FEDC0). So a line per unit fits better than a flag for the whole project. Results and exact commands: `application-switch/README.md`.
 - the 38 lookup tables of section 2: all 38 EQUAL with the tools now on main, so they don't need the combined pass 0b6fbe3ef1.
-- 0x1400E3490 and 0x140132DA0: EQUAL (`application-switch/`). Both use the written-out guard of ruling 1.
-- apart from those, equal bytes with the sources on the board, which need cleaning first: 0x140CBAAA0 and 0x140F7CAA0 (declarations that disagree with recorded ones), 0x140D4D250 (a volatile write
-  in the target), 0x141287E90 (a barrier in its own helper). Details in `application-switch/README.md`.
-- 0x140FA3050, 0x140FA3100, 0x140FA31B0, 0x140FB9CE0: two bytes left (section 3).
+- 0x1400CBE80 and 0x140111680: EQUAL (`application-switch/`). Both use the written-out guard of ruling 1.
+- apart from those, equal bytes with the sources on the board, which need cleaning first: 0x140C3F850 and 0x140EF8770 (declarations that disagree with recorded ones), 0x140CC94D0 (a volatile write
+  in the target), 0x141203340 (a barrier in its own helper). Details in `application-switch/README.md`.
+- 0x140F1ED20, 0x140F1EDD0, 0x140F1EE80, 0x140F35A10: two bytes left (section 3).
 
 Status: reported to the coordinator at 08:57 UTC. **It needs the verifier's review and the coordinator's decision. Submit nothing that needs it before
 you have the commit.** The coordinator's plan (08:59 UTC): lane 24 puts it on a branch, for the whole project only if every recorded unit stays equal (12 don't), otherwise as a line per unit; the new verifier reviews; the coordinator decides.
@@ -26,17 +26,17 @@ To repeat it: copy tools/ to a private root, link the rest, add `"/GA",` after `
 ## 2. Ready, waiting for a tool change: 38 lookup tables, 37 KB
 
 `static-maps/VA.cpp`, one per function, with the agreed labels. Generators and notes: `static-maps/README.md`.
-140185AE0 140185DE0 1401861A0 1401C8D50 1401EF0D0 1404D63E0 1404E00F0 1406651A0 140668F70 14066FD20
-1406702C0 140693540 140693940 140693DA0 140694260 1406946C0 140694B80 140694F90 140695380 140695850
-140695B70 140695EC0 1406962B0 1406965D0 140696900 140696C20 140696F20 140697270 140697640 140697960
-1406BA250 1406BA5A0 1406BE460 140CBE550 140CBFB30 140CDD430 140CFA210 140D04B10
+140151210 140151510 1401518D0 140186930 1401ACA00 140489C90 140493910 1405F5860 1405F9630 140600470
+140600A10 1406239B0 140623DB0 140624210 1406246D0 140624B30 140624FF0 140625400 1406257F0 140625CC0
+140625FE0 140626330 140626720 140626A40 140626D70 140627090 140627390 1406276E0 140627AB0 140627DD0
+14064AAA0 14064ADF0 14064ECB0 140C43370 140C449D0 140C5CD20 140C773F0 140C82780
 What they wait on, either one is enough:
 - the combined pass 0b6fbe3ef1 on branch lane15-dropped-then-guard (match.py runs its dropped-argument pass and then its guard pass). Project notes say it was accepted at 08:58 UTC and
   lane 15 merges it, so main gets a new commit: ask the coordinator which one, or
 - /GA from section 1.
 When the coordinator names the commit: claim at most 7, run the logged match, check EQUAL and `"build": "unit"`, submit, next 7. All 38 unused arguments they
-need are in the table already. 0x14066FD20's declaration of 0x14205FEF8 was settled today (BlzHashTable, as 0x1415B6E30 records it).
-The 39th of the family, 0x140065C80 (890 bytes), also looks a name up; not written yet.
+need are in the table already. 0x140600470's declaration of 0x141F70AE8 was settled today (BlzHashTable, as 0x1415286B0 records it).
+The 39th of the family, 0x140060D80 (890 bytes), also looks a name up; not written yet.
 The objects' destructors: each label names its address; match those that aren't recorded.
 
 ### The coordinator's rulings on form (they apply to more than these 38)
@@ -48,40 +48,40 @@ The objects' destructors: each label names its address; match those that aren't 
 
 Later rulings, 08:50 UTC Dec 23:
 - **Alignment added to a recorded type**: allowed when the object's address is a multiple of 16 and the original's code depends on it. Say both in a comment and keep the recorded
-  declaration with its marker below it: `extern __declspec(align(16)) void* g;` then `extern void* g;   // 0x...`. (0x14009A450)
+  declaration with its marker below it: `extern __declspec(align(16)) void* g;` then `extern void* g;   // 0x...`. (0x140089D50)
 - **Second name for a base's vtable that the link folded with another**: allowed when the image loads the same address twice. Mark it as inferred, say that the link folded two identical
-  tables, and let both names resolve to that address. (0x1406DC3E0)
-- **0x140544FD0 stays out**: equal only with the object's full type, which disagrees with its recorded declaration. A verified declaration wins, or the function stays out.
+  tables, and let both names resolve to that address. (0x14066C7B0)
+- **0x1404D6780 stays out**: equal only with the object's full type, which disagrees with its recorded declaration. A verified declaration wins, or the function stays out.
 - If submit.py or the verifier refuses one of these, don't work around it, report what it said.
 
 ## 3. Close, with the exact difference
 
 First use of something (`first-use/README.md`, sources there):
-- The 19 open functions that have the allocator getter 0x140BB4BD0 built in (guard 0x142093228): 1400E3490 and 140132DA0 solved (section 1). Next: 140CA0F80(235) 140136FB0(308) 140B2BC00(427)
-  140B2BA50(429) 140103FA0(460) 14023A5D0(480) 140CA1180(524, never tried) 1401368B0(577) 14023A030(621) 140CA3D80(630) 14139A590(814) 1402E8A80(845) 1400825D0(846) 140CA4000(1322) 1403323B0(2004)
-  1402E7CD0(3117). `scripts/v/al.py` holds the ready-made getter: replace the call or the `static` in the best source by its `GetAllocator()` and compare with /GA.
-- 140B2B9C0 (129): the original has `call [rax+20h]; nop`, so it's a noexcept destructor compiled with `// iblis: eh:sc`. An earlier try (queue/attempted) has it equal except that nop, counted as loop padding,
+- The 19 open functions that have the allocator getter 0x140B3AC60 built in (guard 0x141FA3C10): 1400CBE80 and 140111680 solved (section 1). Next: 140C25470(235) 140114C80(308) 140AB1B60(427)
+  140AB19B0(429) 1400E7B80(460) 1401F5920(480) 140C25670(524, never tried) 140114580(577) 1401F5380(621) 140C28270(630) 14130B730(814) 1402A0C70(845) 140076120(846) 140C284F0(1322) 1402E9170(2004)
+  14029FEC0(3117). `scripts/v/al.py` holds the ready-made getter: replace the call or the `static` in the best source by its `GetAllocator()` and compare with /GA.
+- 140AB1920 (129): the original has `call [rax+20h]; nop`, so it's a noexcept destructor compiled with `// iblis: eh:sc`. An earlier try (queue/attempted) has it equal except that nop, counted as loop padding,
   and $ip2state, not moved with the code. /GA should remove both; mine with eh:sc is still 7 bytes too long.
-- 140FA3050 140FA3100 140FA31B0 140FB9CE0 (174 each, PopcornFX setters): with /GA only `mov rdx,[rax+30h]; mov rdx,[rdx+rbx*8]` against rax for the first load. Tried: a local for the class, the list, the property,
+- 140F1ED20 140F1EDD0 140F1EE80 140F35A10 (174 each, PopcornFX setters): with /GA only `mov rdx,[rax+30h]; mov rdx,[rdx+rbx*8]` against rax for the first load. Tried: a local for the class, the list, the property,
   references, an array class with operator[].
-- 1406DB100 (232): one `movdqa [slot], xmm1` one instruction later than the original. 140324790 and six look-alikes (140324AE0 1403240D0 140324430 140324E30 140325190 1413730A0): the old count of the shared pointer
+- 14066B4D0 (232): one `movdqa [slot], xmm1` one instruction later than the original. 1402DB2A0 and six look-alikes (1402DB5F0 1402DABE0 1402DAF40 1402DB940 1402DBCA0 1412E43D0): the old count of the shared pointer
   is loaded three instructions too early. Move, swap, exchange and std::shared_ptr forms don't change it.
-- 1401F0DC0: bytes equal, 6 unwind entries against 5. Run it with /GA.
+- 1401AE690: bytes equal, 6 unwind entries against 5. Run it with /GA.
 - About 200 more open functions have a guard: `scripts/v/groups.py` lists look-alikes.
 
 Growing arrays (`vector-growth/close/README.md`: 19 with sources, most are one swapped address operand or register pair). 73 of the family are in.
-Not written yet: 14090AD20 1405B5870 1401B4990 1405394F0 14053CC70 14057C680 1407104D0 and callers of 0x1401B4B70 that don't use 0x1406DC3E0.
-Group 27 (140183680 and 11 look-alikes, 537 bytes each): right length, the second lookup passes (r9, rdx, r8) for (r8, rdx, r9). `group27/`.
-Solved helper beside the caller: 140B38100 141065080 140CBA590 140B4DF90 140C512D0 140ABA270 140D06130 1401CA790 came closer; not tried by search: 1407EECD0 140A34B20 1406D92A0 140D1CA20 14081FC70 140445E10.
-Fresh ones closest to a solved function: 140325CF0 140449360 1405BFA10 14124C140 140D356E0 1411CF930 14129FAA0 14127B780 140283C20 14119A180 141350FC0 140F96B20 1410BFC40 140F7BCE0 140C95110.
-Others with notes in queue/attempted: 14133AD40, 140FDFE20/140FD4420/140FE2640, 1404CD4F0, 14064B1F0, 1412931B0/141294F00, 140912E60, 1404395B0, 14016FDA0/1403EBE00, 14101A420, 1411BB770, 140A36900, 1413529D0/14132BD70,
-141315AF0/1413147B0/141314AE0 (rdi and r12 swapped, frame 0x10 larger), 141028590/141028730.
-Biggest property table: 140699510 (34,930 bytes); the generator fails on it.
+Not written yet: 140899700 140546DA0 140177040 1404CAC50 1404CE3D0 14050DC70 1406A07D0 and callers of 0x140177220 that don't use 0x14066C7B0.
+Group 27 (14014ED20 and 11 look-alikes, 537 bytes each): right length, the second lookup passes (r9, rdx, r8) for (r8, rdx, r9). `group27/`.
+Solved helper beside the caller: 140ABE140 140FE0DB0 140C3F350 140AD4030 140BD5E90 140A40480 140D06130 140188380 came closer; not tried by search: 14077DBB0 140A34B20 140669670 140C99E10 1407AEB50 1403FA800.
+Fresh ones closest to a solved function: 1402DC800 1403FDD50 140550FA0 1411C77A0 140CB2750 14114B160 14121AF50 1411F6C80 14023CC80 141115AC0 1412CFB20 140F127F0 14103B970 140EF79B0 140C197E0.
+Others with notes in queue/attempted: 1412B4290, 140F5BB50/140F50150/140F5E370, 1404810C0, 1405DBA40, 14120E660/1412103B0, 1408A1840, 1403EDB00, 140141860/140393830, 140F96150, 1411370B0, 1409C3C10, 1412C7330/1412A57C0,
+14128F580/14128E230/14128E560 (rdi and r12 swapped, frame 0x10 larger), 140FA42C0/140FA4460.
+Biggest property table: 140629980 (34,930 bytes); the generator fails on it.
 
 ## 4. Waiting for others
-- 140604870: equal except loop padding after removed arguments: lane 15's 2552f8b42e (branch lane15-loop-padding), accepted at 08:58 UTC and being merged too.
+- 1405959A0: equal except loop padding after removed arguments: lane 15's 2552f8b42e (branch lane15-loop-padding), accepted at 08:58 UTC and being merged too.
 - Seven functions with a jump out of reach (`/mnt/project-files/d2r/lane14/jump-reach/`): lane 13 or its successor submits them.
-- 14083A250: equal once argument 0 of 0x140835860 is on the unused list. Both call sites leave rcx unset and the body overwrites it. The verifier checks every call site first.
+- 1407C9090: equal once argument 0 of 0x1407C46A0 is on the unused list. Both call sites leave rcx unset and the body overwrites it. The verifier checks every call site first.
 
 ## 5. Not ours
 Library code, leave alone: bgs-sdk (0x141129000 up), Botan (42 functions in `/mnt/project-files/d2r/lane14/botan-like.txt`), curl, ICU, FMOD, libvpx, the protobuf runtime. submit.py refuses `middleware` marks:

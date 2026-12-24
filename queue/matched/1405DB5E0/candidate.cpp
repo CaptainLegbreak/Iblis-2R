@@ -1,50 +1,25 @@
-int sub_00000001405E0040();   // 0x00000001405E0040
-
-struct Name_1405DB5E0
+// Asks the source for the value of a key, clearing its pending flag first; writes the value (0 on failure) when asked.
+struct sub_00000001405DB5E0_Source
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
+    virtual void Slot0();
+    virtual bool Read(void* pKey, unsigned long long* pnValue);
 
-    Name_1405DB5E0() : pData(nullptr), nSize(0) {}
-};
-struct Info_1405DB5E0
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405DB5E0 tName;                          // 0x08
-
-    Info_1405DB5E0(int nSignature, int nType, Name_1405DB5E0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1405DB5E0
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    char unk0x08[0x128];   // +0x008
+    bool bPending;         // +0x130
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+struct sub_00000001405DB5E0_Reader
+{
+    sub_00000001405DB5E0_Source* pSource;   // +0x00
+};
+
 // 0x00000001405DB5E0
-void* sub_00000001405DB5E0(int nOp, Storage_1405DB5E0* pSrc, void* pDst)
+void sub_00000001405DB5E0(sub_00000001405DB5E0_Reader* pReader, void* pKey, unsigned int nDefault, int* pnValue)
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405DB5E0*>(pDst)->pfManager = (void*)&sub_00000001405DB5E0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405DB5E0*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405DB5E0*>(pDst) = Info_1405DB5E0(sub_00000001405E0040(), sub_00000001405E0040(), Name_1405DB5E0());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    sub_00000001405DB5E0_Source* pSource = pReader->pSource;
+    unsigned long long nValue = nDefault;
+    pSource->bPending = false;
+    unsigned long long nResult = pSource->Read(pKey, &nValue) ? nValue : 0;
+    if (pnValue)
+        *pnValue = (int)nResult;
 }

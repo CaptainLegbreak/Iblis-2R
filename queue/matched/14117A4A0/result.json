@@ -1,13 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x000000014117A4A0",
- "target": "Message_14117A5C0::SerializeWithCachedSizesToArray",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0xecfefd71::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteBoolToArray, google::protobuf::internal::?A0xecfefd71::Inline_WriteStringToArray, google::protobuf::internal::?A0xecfefd71::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xecfefd71::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xecfefd71::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xecfefd71::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xecfefd71::WireFormatLite_WriteDoubleToArray, Message_14117A5C0::has_field_18, Message_14117A5C0::field_18, Message_14117A5C0::has_field_19, Message_14117A5C0::field_19, Message_14117A5C0::has_field_1a, Message_14117A5C0::field_1a, Message_14117A5C0::has_field_1b, Message_14117A5C0::field_1b, Message_14117A5C0::has_field_1c, Message_14117A5C0::field_1c, Message_14117A5C0::has_field_1d, Message_14117A5C0::field_1d, Message_14117A5C0::has_field_1e, Message_14117A5C0::field_1e, Message_14117A5C0::has_field_1f, Message_14117A5C0::field_1f, Message_14117A5C0::unknown_fields"
- ],
+ "target": "sub_000000014117A4A0",
+ "problems": [],
  "functions_verified": [
-  "0x000000014071CC80",
-  "0x0000000140A6B9B0",
   "0x000000014117A4A0"
  ],
  "restored": [],
@@ -15,27 +11,67 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "a050e2bfe08daaddb2cfed53e899a9213fe4451563f76f3d860c3c53811eef02",
+ "source_sha256": "d3cda75249d807479c7071c596f16fbf8e6fb84efc45c6f17f9ca20c01828ad5",
  "cl": "19.28.29924",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-21 15:31:13",
+ "time": "2026-12-21 23:43:52",
  "contributor": "claude",
- "chat": "2r-9zy1",
+ "chat": "2r-fam2",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:44:02",
+ "verified": "2026-12-21 23:46:45",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "rename",
    "chat": null,
-   "verified": "2026-12-23T21:33:31Z",
+   "verified": "2026-12-22T20:44:01Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:33:56Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous5.cpp"
   }
  ]
 }

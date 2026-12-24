@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for what the dropped stack argument pass (tools/stackargs.py) takes in C. Run after any change to it.
 
-0x1413010C0 (PCRE) passes `stacksize - framesize` for the fifth argument of 0x1412EDC90, init_frame, a C function that never reads it.
+0x14127C440 (PCRE) passes `stacksize - framesize` for the fifth argument of 0x1412692F0, init_frame, a C function that never reads it.
 The test puts that entry in the reviewed table for itself.
 1. EQUAL, and the result says that the call was compiled without the argument.
 2. Must fail: the same source with 1 added to init_frame's fourth argument, which is read; with the call of init_frame left out; and
@@ -17,9 +17,9 @@ sys.path.insert(0, HERE)
 from common import *
 import ltcg, match, stackargs
 
-VA, CALLEE = '0x00000001413010C0', 0x1412EDC90
+VA, CALLEE = '0x000000014127C440', 0x1412692F0
 img, tmp, fails = Image(settings()['image']), tempfile.mkdtemp(prefix='iblis-stackargs-c-'), []
-source = open(os.path.join(HERE, 'ltcg_tests', 'stack_1413010C0.cpp')).read()
+source = open(os.path.join(HERE, 'ltcg_tests', 'stack_14127C440.cpp')).read()
 table, reviewed = ltcg.table, ltcg.reviewed
 with_entry = (lambda partial=False: {**table(partial), CALLEE: dict(dropped=[4])},
               lambda: {**reviewed(), CALLEE: {4}})

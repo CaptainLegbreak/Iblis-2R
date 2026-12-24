@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141386E20",
+ "target": "Message_141386E20::~Message_141386E20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::~ProtoString_14132B2C0, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, SmallString_141357060::~SmallString_141357060, Base_141357060::~Base_141357060"
+ ],
+ "functions_verified": [
+  "0x0000000141386E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9f990829ddb0d98dce16ddb064dd5c8ae3129f20080fb408b68fdfe9463a3fc3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 15:10:22",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fc46",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 15:04:54",
+   "released": "2026-12-19 23:06:55",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:12:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

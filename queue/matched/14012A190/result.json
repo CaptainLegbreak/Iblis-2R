@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012A190",
+ "target": "sub_000000014012A190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Modifier, ModifierMask"
+ ],
+ "functions_verified": [
+  "0x000000014012A190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5c7d7d7e24bc2c14f1381258c3b26999386842ea5ec575a9dd94cc2ef67c719",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:44:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

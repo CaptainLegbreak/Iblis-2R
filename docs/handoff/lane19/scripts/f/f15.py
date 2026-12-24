@@ -14,7 +14,7 @@ Q['event']+='''struct UnitEvent
     char unk0x01[0x38 - 0x01];
     UnitEvent* pNext;                       // 0x38
 };
-void sub_0000000140335020(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x0000000140335020
+void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
 '''
 H_BITS=H_STATE[:H_STATE.index('__forceinline int STATES_CheckState')]
 FREE='''inline void EVENT_FreeThinkEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
@@ -26,7 +26,7 @@ FREE='''inline void EVENT_FreeThinkEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
     {
         UnitEvent* pNext = pEvent->pNext;
         if (pEvent->type == 2)
-            sub_0000000140335020(pGame, pEvent);
+            sub_00000001402EB5B0(pGame, pEvent);
         pEvent = pNext;
     }
 }
@@ -89,12 +89,12 @@ F('1404A90B0','AITHINK_Fn076_EvilHole: opens when its target comes near and then
                 }
             }
         }
-        sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(1));
+        sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(1));
         return;
     }
     AITACTICS_ChangeModeAndTargetCoordinates(pGame, pUnit, 0, 0, 0);
-''',extra=SPAWN+'''void MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pUnit, int* pMonsterId, int* pX, int* pY, int* pSpawnMode, int nZero, int (*pfnGetClass)(D2UnitStrc*));   // 0x0000000140298160
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
+''',extra=SPAWN+'''void MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pUnit, int* pMonsterId, int* pX, int* pY, int* pSpawnMode, int nZero, int (*pfnGetClass)(D2UnitStrc*));   // 0x0000000140250500
+void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
 // iblis: differs its third parameter is unused, and the callers in this build leave r8 unset
 '''+FREE,needs='room mode event states tables attack attackxy wait2 assert game',PRE=(H_BITS,H_ENABLE0,H_ENABLE),limit=1000,axes=dict(IF=['inline','__forceinline'],SA=SA[:40],GR=GR,MO=['    int nMode = 0;\n    if (pUnit)\n        nMode = pUnit->mode;'],DV=['int nSpawnMode;\n            int nMonsterId;\n            int nX;\n            int nY;','int nX;\n            int nY;\n            int nMonsterId;\n            int nSpawnMode;']))
 Q['unitxy']=Q['unitxy'].replace('inline int CLIENTS','__forceinline int CLIENTS')
@@ -102,15 +102,15 @@ SETPOS='''inline void UNITS_SetTargetPosition(D2UnitStrc* pUnit, int nX, int nY)
 {
 @TP@
 }
-extern const unsigned char g_0000000141728C80[256];   // 0x0000000141728C80
+extern const unsigned char g_000000014163C870[256];   // 0x000000014163C870
 extern const int g_0000000141734050[8][8];   // 0x0000000141734050
-inline int Next(int nLast, int nDirection) { return g_0000000141734050[g_0000000141728C80[nDirection] % 8][nLast % 8]; }
+inline int Next(int nLast, int nDirection) { return g_0000000141734050[g_000000014163C870[nDirection] % 8][nLast % 8]; }
 inline int Next2(unsigned long long nTo, int nLast) { return g_0000000141734050[nTo % 8][nLast % 8]; }
 inline int Next3(int nFrom, int nTo) { return g_0000000141734050[nTo][nFrom]; }
 struct TurretOffset { int nX, nY; };
 extern const TurretOffset g_0000000141734170[8];   // 0x0000000141734170
-void sub_000000014027EC60(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014027EC60
-unsigned char sub_0000000140281230(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140281230
+void sub_0000000140237D10(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140237D10
+unsigned char sub_000000014023A290(D2UnitStrc* pUnit, int nX, int nY);   // 0x000000014023A290
 '''
 Q['unit']=Q['unit'].replace('''    char unk0x08[0x70 - 0x08];
     struct D2UnitStrc* pTargetUnit; ''','''    char unk0x08[0x10 - 0x08];
@@ -139,13 +139,13 @@ F('1404AADE0','AITHINK_Fn094_DesertTurret: sweeps its fire over the eight direct
         return;
     }
     @XY@
-    const int nDirection = sub_0000000140281230(pUnit, nTargetX, nTargetY);
+    const int nDirection = sub_000000014023A290(pUnit, nTargetX, nTargetY);
     @IX@
     @SP@
     @OF@
-    sub_000000014027EC60(pUnit, pTarget);
-    if (pMonStatsTxt->nSkill[0] >= 0 && sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, nX, nY)
-        && sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, @XY2@))
+    sub_0000000140237D10(pUnit, pTarget);
+    if (pMonStatsTxt->nSkill[0] >= 0 && sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, nX, nY)
+        && sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, @XY2@))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], nullptr, nX, nY);
         UNITS_SetTargetPosition(pUnit, nX, nY);
@@ -190,7 +190,7 @@ F('1404AADE0','AITHINK_Fn094_DesertTurret: sweeps its fire over the eight direct
     const int nTargetY = CLIENTS_GetUnitY(pTarget);
     int nX = CLIENTS_GetUnitX(pUnit);
     int nY = CLIENTS_GetUnitY(pUnit);'''],
- IX=['const unsigned long long nRow = 8 * (g_0000000141728C80[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'unsigned long long nRow = g_0000000141728C80[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'unsigned long long nRow = g_0000000141728C80[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (unsigned long long)(g_0000000141728C80[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const unsigned long long nTo = (unsigned long long)g_0000000141728C80[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const unsigned long long nTo = (unsigned long long)(g_0000000141728C80[nDirection] & 7) << 3;\n    const unsigned long long nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const long long nRow = 8 * (g_0000000141728C80[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'long long nRow = g_0000000141728C80[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'long long nRow = g_0000000141728C80[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (long long)(g_0000000141728C80[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const long long nTo = (long long)g_0000000141728C80[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const long long nTo = (long long)(g_0000000141728C80[nDirection] & 7) << 3;\n    const long long nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const int nRow = 8 * (g_0000000141728C80[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'int nRow = g_0000000141728C80[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'int nRow = g_0000000141728C80[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (int)(g_0000000141728C80[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const int nTo = (int)g_0000000141728C80[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const int nTo = (int)(g_0000000141728C80[nDirection] & 7) << 3;\n    const int nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const unsigned int nRow = 8 * (g_0000000141728C80[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'unsigned int nRow = g_0000000141728C80[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'unsigned int nRow = g_0000000141728C80[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (unsigned int)(g_0000000141728C80[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const unsigned int nTo = (unsigned int)g_0000000141728C80[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const unsigned int nTo = (unsigned int)(g_0000000141728C80[nDirection] & 7) << 3;\n    const unsigned int nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'pAiControl->dwAiParam[2] = Next(pAiControl->dwAiParam[2], nDirection);', 'pAiControl->dwAiParam[2] = Next2(g_0000000141728C80[nDirection], pAiControl->dwAiParam[2]);', 'pAiControl->dwAiParam[2] = Next3(pAiControl->dwAiParam[2] % 8, g_0000000141728C80[nDirection] % 8);'],
+ IX=['const unsigned long long nRow = 8 * (g_000000014163C870[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'unsigned long long nRow = g_000000014163C870[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'unsigned long long nRow = g_000000014163C870[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (unsigned long long)(g_000000014163C870[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const unsigned long long nTo = (unsigned long long)g_000000014163C870[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const unsigned long long nTo = (unsigned long long)(g_000000014163C870[nDirection] & 7) << 3;\n    const unsigned long long nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const long long nRow = 8 * (g_000000014163C870[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'long long nRow = g_000000014163C870[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'long long nRow = g_000000014163C870[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (long long)(g_000000014163C870[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const long long nTo = (long long)g_000000014163C870[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const long long nTo = (long long)(g_000000014163C870[nDirection] & 7) << 3;\n    const long long nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const int nRow = 8 * (g_000000014163C870[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'int nRow = g_000000014163C870[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'int nRow = g_000000014163C870[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (int)(g_000000014163C870[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const int nTo = (int)g_000000014163C870[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const int nTo = (int)(g_000000014163C870[nDirection] & 7) << 3;\n    const int nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'const unsigned int nRow = 8 * (g_000000014163C870[nDirection] & 7);\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'unsigned int nRow = g_000000014163C870[nDirection] % 8;\n    nRow *= 8;\n    nRow += pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow];', 'unsigned int nRow = g_000000014163C870[nDirection] % 8;\n    nRow <<= 3;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nRow + pAiControl->dwAiParam[2] % 8];', 'const int* pRow = &g_0000000141734050[0][8 * (unsigned int)(g_000000014163C870[nDirection] % 8)];\n    pAiControl->dwAiParam[2] = pRow[pAiControl->dwAiParam[2] % 8];', 'const unsigned int nTo = (unsigned int)g_000000014163C870[nDirection] * 8 & 56;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nTo + pAiControl->dwAiParam[2] % 8];', 'const unsigned int nTo = (unsigned int)(g_000000014163C870[nDirection] & 7) << 3;\n    const unsigned int nFrom = pAiControl->dwAiParam[2] % 8;\n    pAiControl->dwAiParam[2] = g_0000000141734050[0][nFrom + nTo];', 'pAiControl->dwAiParam[2] = Next(pAiControl->dwAiParam[2], nDirection);', 'pAiControl->dwAiParam[2] = Next2(g_000000014163C870[nDirection], pAiControl->dwAiParam[2]);', 'pAiControl->dwAiParam[2] = Next3(pAiControl->dwAiParam[2] % 8, g_000000014163C870[nDirection] % 8);'],
  SP=['const int nSpread = PARAM(4);','int nSpread = PARAM(4);\n    nSpread += 0;'][:1],
  OF=['const int nX = nUnitX + nSpread * g_0000000141734170[pAiControl->dwAiParam[2]].nX;\n    const int nY = nUnitY + nSpread * g_0000000141734170[pAiControl->dwAiParam[2]].nY;','nX += nSpread * g_0000000141734170[pAiControl->dwAiParam[2]].nX;\n    nY += nSpread * g_0000000141734170[pAiControl->dwAiParam[2]].nY;'],
  XY2=['CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)'],

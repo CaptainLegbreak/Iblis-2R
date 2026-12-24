@@ -1,0 +1,23 @@
+// bgs::protocol::Invitation::GetMetadata, as protoc wrote it in invitation_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/invitation_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* Invitation_descriptor_;   // 0x0000000141E78A60
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Invitation_reflection_;   // 0x0000000141E78A50
+void protobuf_AssignDescriptorsOnce();   // 0x000000014121F820
+}  // namespace protocol
+}  // namespace bgs
+
+// 0x0000000141220CD0
+::google::protobuf::Metadata bgs::protocol::Invitation::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Invitation_descriptor_;
+  metadata.reflection = Invitation_reflection_;
+  return metadata;
+}

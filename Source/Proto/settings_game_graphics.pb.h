@@ -68,27 +68,27 @@ class GraphicsSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GraphicsSettings* New() const;   // 0x000000014074D5A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014074F160
+  GraphicsSettings* New() const;   // 0x00000001406DD8A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406DF460
   void CopyFrom(const GraphicsSettings& from);
   void MergeFrom(const GraphicsSettings& from);
-  void Clear();   // 0x000000014074D640
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DD940
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074EA10
+  int ByteSize() const;   // 0x00000001406DED10
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074D700
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DDA00
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074E160
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074E620
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DE460
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DE920
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014074F6C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406DF9C0
 
   // nested types ----------------------------------------------------
 
@@ -386,7 +386,7 @@ class GraphicsSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fgraphics_2eproto();
 
   void InitAsDefaultInstance();
-  static GraphicsSettings* default_instance_;   // 0x0000000141DDCE68
+  static GraphicsSettings* default_instance_;   // 0x0000000141CEDC58
 };
 // ===================================================================
 

@@ -1,29 +1,49 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140959DC0",
- "target": "MakeView_140959DC0::operator()",
- "problems": [
-  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, entt::W4entity::?$basic_view::candidate, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$vector::size, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEBU?$sigh_storage_mixin::?$_Tuple_val::?$_Tuple_val, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, entt::W4entity::?$basic_view::?$basic_view, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, get, get, get, get, get, get, get, min, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::?$initializer_list, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::begin, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::end, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, forward, forward, forward, forward, forward, forward, forward, ?0U_Exact_args_t, forward, forward, ?0U_Exact_args_t, _Pass_fn, _Min_element_unchecked, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?RV?$basic_sparse_set, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEBU?$sigh_storage_mixin, ?0PEBU?$sigh_storage_mixin"
- ],
+ "target": "sub_0000000140959DC0",
+ "problems": [],
  "functions_verified": [
   "0x0000000140959DC0"
  ],
  "restored": [],
- "ltcg": [],
- "ltcg_unreviewed": [],
+ "ltcg": [
+  {
+   "at": "+0x2a",
+   "callee": "0x0000000140959F10",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x30]",
+   "bytes": "488d4c2430"
+  }
+ ],
  "pgo": [],
- "homeslot": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8, rsi home +0x18 -> +0x10; 4 instruction(s), 2 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "2968526eeaa110e10b2e828c02f686514c2811bbafb573ee42bfa26e288018e1",
+ "source_sha256": "2d086117f449424bbed117266238486ae3dfc03aaf673ca6cce97c8fa5298cec",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++17",
+ "std": "c++14",
  "opt": null,
- "time": "2026-12-22 13:45:17",
+ "time": "2026-12-21 22:37:13",
  "contributor": "claude",
- "chat": "2r-m15k",
+ "chat": "2r-cx7a",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:14:39",
+   "released": "2026-12-13 13:18:11",
+   "reason": "Pointer-array release (as 0x14050F960) but the per-item callee 0x140959F10 gets the item in rdx with rcx never set: LTCG dropped its first argument. Needs a build/ltcg_dropped_args.json entry for arg 1 of 0x140959F10 (lane 4 owns that file; user decides entries).",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_0000000140959DC0: 2 byte(s) differ, first at +0x24: ours 0b 48 85 c9 74 05 e8 00 / original 13 48 85 d2 74 05 e8 21",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-22 13:46:28"
+ "verified": "2026-12-22 06:43:48"
 }

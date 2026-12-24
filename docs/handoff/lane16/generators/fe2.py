@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/root/s/eq'); from fmt import *; import ovl
-VAA='140FE2730'
-D1,B1,D5,D6='14061D930','1408B6BB0','14061D950','1408B6BD0'
+VAA='140F5E460'
+D1,B1,D5,D6='1405ADFD0','140845730','1405ADFF0','140845750'
 def src(view='a',mode='tmp',cont='idx',endf='tern'):
     n=[0]
     def L(ind,u1,f1,u2,f2,fmt,name,**k):
@@ -11,18 +11,18 @@ def src(view='a',mode='tmp',cont='idx',endf='tern'):
 bool sub_0000000%s()
 {
     bool bLinked = true;
-    const TextView_141083170 tScope("samplerAnimPath", 15);
+    const TextView_140FFEEA0 tScope("samplerAnimPath", 15);
     for (unsigned int nWay = 0; nWay < 2; ++nWay)
     {
-        const char* szEnd = nWay ? "_pCtxI" : g_00000001415F6C40;
-        Binding_141083170 tBinding;
+        const char* szEnd = nWay ? "_pCtxI" : g_0000000141568C30;
+        Binding_140FFEEA0 tBinding;
 '''%(VAA,VAA)
     b+='        for (int i = 0; i < 2; ++i)\n        {\n'
     b+=L(12,D1,R+'[i].pIndexed',B1,R+'[i].pPlain','%s_float%s',R+'[i].tName.pText')
     b+=L(12,D5,R+'[i].pIntIndexed',D1,R+'[i].pIntPlain','%s_float_int%s',R+'[i].tName.pText')
     b+='        }\n'
-    b+=L(8,D1,'@140FE3CF0:@',B1,'@140FE4150:@','%s_float%s',R+'[2].tName.pText')
-    b+=L(8,D5,'@140FE4800:@',D1,'@140FE4C70:@','%s_float_int%s',R+'[2].tName.pText')
+    b+=L(8,D1,'@140F5FA20:@',B1,'@140F5FE80:@','%s_float%s',R+'[2].tName.pText')
+    b+=L(8,D5,'@140F60530:@',D1,'@140F609A0:@','%s_float_int%s',R+'[2].tName.pText')
     R='g_0000000141D26DE0'
     b+='        for (int i = 0; i < 4; ++i)\n        {\n'
     b+=L(12,D5,R+'[i].pIndexed',D1,R+'[i].pPlain','%s_float3_float%s',R+'[i].tName.pText')

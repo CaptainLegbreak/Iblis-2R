@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408C9F90",
- "target": "sub_00000001408C9F90",
+ "target": "Object_1408CB1F0::~Object_1408CB1F0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1408C9F90::Name_1408C9F90, Info_1408C9F90::Info_1408C9F90"
+  "bodies not compared (no marker and not used by the target): Free_1408C5EA0"
  ],
  "functions_verified": [
   "0x00000001408C9F90"
@@ -11,27 +11,28 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "cab7eda1040519ef5234e9114eb50cb8a666a0efd9b816651ef450cfa855f530",
+ "source_sha256": "18308242f152d2e7f48acd2e5c375b9a3e3dc70360485fc08a5f93cb3e5dbdb2",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 07:30:11",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb61",
+ "time": "2026-12-21 14:52:18",
+ "contributor": "claude",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
- "reworks": [
+ "history": [
   {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:33:57Z",
-   "verifier": "claude",
-   "what": [
-    "protos"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:40:59Z",
+   "released": "2026-12-21 22:43:33Z",
+   "reason": "object destructor: port of 0x1408C5EA0 did not match: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\1408C9F90\\candidate.cpp(51): error C2588: '::~Object_1408CB1F0': illegal global destructor",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1408C9F90\\candidate.cpp(51): error C2588: '::~Object_1408CB1F0': illegal global destructor"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
 }

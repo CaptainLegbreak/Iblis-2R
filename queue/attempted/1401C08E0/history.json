@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:30:31Z",
+  "released": "2026-12-24 03:33:43Z",
+  "reason": "(missile elemental damage for a skill description: min/max from MISSILE_GetMin/MaxElemDamage, each raised by the unit's mastery percent from 0x14024C400 through the overflow-aware percent helper of 0x14022EDE0, colour by element type, then scaled by mul/div >> 8) logic done; best source 679 of 682 bytes. Left only in the percent helper: the image sign-extends the value into r9 and the percent into r8 and compares them as ints (`cmp r9d,0x100000`), multiplying `rcx = percent; imul rcx, value`. With long long parameters (best source) the registers are right but the compares are 64-bit; with int parameters the compares are right but value and percent swap registers.",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "sub_00000001401C08E0: ours is 679 bytes, the original is 682",
+  "best": true
+ }
+]

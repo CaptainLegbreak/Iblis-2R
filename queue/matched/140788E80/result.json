@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140788E80",
+ "target": "sub_0000000140788E80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_14077DAE0::Array_14077DAE0, Array_14077DAE0::~Array_14077DAE0, Array_14077DAE0::Assign, Array_14077DAE0::CopyFrom, Mask4_14078A2A0::Mask4_14078A2A0, Mask4_14078A2A0::IsZero, Z::P6A_NPEAX::?$Callback_140788E80::IsSet, P6A_NPEAXPEBUArray_14077DAE0::?$Callback_140788E80::IsSet, P6A_NPEAXPEBUArray_14077DAE0::?$Callback_140788E80::IsSet, Validate, ?RPEBUArray_14077DAE0, ?RPEBUArray_14077DAE0, ?R$$V"
+ ],
+ "functions_verified": [
+  "0x0000000140788E80",
+  "0x000000014078A2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "de0de948222ecc44bb5bc5c2ebdd6309f86034636d411b3e9ef28f7d0151fae2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:17:19",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:55:24",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

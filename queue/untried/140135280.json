@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:06:36Z",
+  "reason": "window code with Win32 imports (GetWindowLongPtrW and an unnamed import) and two open callees (0x1400A62C0, 0x1405F4080)."
+ }
+]

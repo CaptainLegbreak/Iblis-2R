@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409BA920",
+ "target": "CopyCmdListImpl_00000001409BA920::End",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409BA920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f323d2984d94a8a1b3441c4c4f64f7320b6737df9e8c3479225ac38aa8da311a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:25:37",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 05:00:23",
+   "released": "2026-12-16 14:01:21",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

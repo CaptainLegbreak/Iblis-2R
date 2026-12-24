@@ -3,9 +3,9 @@
 
 #include <stdlib.h>
 
-bool sub_00000001412C4660();   // 0x00000001412C4660
+bool sub_000000014123FB10();   // 0x000000014123FB10
 
-struct Sha1_1414D0A30
+struct Sha1_141442400
 {
     union
     {
@@ -21,16 +21,16 @@ struct Sha1_1414D0A30
     unsigned char aBuffer[0x40];   // 0x24
 };
 
-typedef void (*Sha1Update_1414D0A30)(Sha1_1414D0A30* pContext, const void* pData, unsigned long long nSize);
-extern Sha1Update_1414D0A30 const g_0000000141716768[];   // 0x0000000141716768
-extern const unsigned char g_00000001416D30D0[];   // 0x00000001416D30D0
+typedef void (*Sha1Update_141442400)(Sha1_141442400* pContext, const void* pData, unsigned long long nSize);
+extern Sha1Update_141442400 const g_000000014162AA28[];   // 0x000000014162AA28
+extern const unsigned char g_00000001415EB1B0[];   // 0x00000001415EB1B0
 
-// 0x00000001414D0A30
-void sub_00000001414D0A30(unsigned int* pDigest, const void* pData, unsigned long long nSize)
+// 0x0000000141442400
+void sub_0000000141442400(unsigned int* pDigest, const void* pData, unsigned long long nSize)
 {
-    Sha1_1414D0A30 tContext;
+    Sha1_141442400 tContext;
     tContext.nHeader = 0xFFFFFFFFFFFFFFFFull;
-    int nImpl = sub_00000001412C4660() != false ? 1 : 0;
+    int nImpl = sub_000000014123FB10() != false ? 1 : 0;
     tContext.nBitCount = 0;
     tContext.aState[0] = 0x67452301;
     tContext.aState[1] = 0xEFCDAB89;
@@ -38,11 +38,11 @@ void sub_00000001414D0A30(unsigned int* pDigest, const void* pData, unsigned lon
     tContext.aState[2] = 0x98BADCFE;
     tContext.nImpl = nImpl;
     tContext.aState[4] = 0xC3D2E1F0;
-    g_0000000141716768[nImpl](&tContext, pData, nSize);
+    g_000000014162AA28[nImpl](&tContext, pData, nSize);
     unsigned long long nBitCount = tContext.nBitCount;
     unsigned long long nLength = _byteswap_uint64(nBitCount);
-    g_0000000141716768[tContext.nImpl](&tContext, g_00000001416D30D0, ((0xFFFFFFFFFFFFFFF7ull - (nBitCount >> 3)) & 0x3F) + 1);
-    g_0000000141716768[tContext.nImpl](&tContext, &nLength, 8);
+    g_000000014162AA28[tContext.nImpl](&tContext, g_00000001415EB1B0, ((0xFFFFFFFFFFFFFFF7ull - (nBitCount >> 3)) & 0x3F) + 1);
+    g_000000014162AA28[tContext.nImpl](&tContext, &nLength, 8);
     for (int i = 0; i < 5; ++i)
         pDigest[i] = _byteswap_ulong(tContext.aState[i]);
 }

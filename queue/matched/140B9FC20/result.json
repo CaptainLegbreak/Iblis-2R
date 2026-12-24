@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9FC20",
+ "target": "Queue_140B9FC20::Push",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_140B9FC20::operator=, Tagged_140B9FC20::operator==, Load, CompareExchange, Store, Node_140B9FC20::Value, Queue_140B9FC20::Link"
+ ],
+ "functions_verified": [
+  "0x0000000140B9FC20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82f214e4e06c089e735f0e8953ff6ddb8e3df77e2e71b095f6abe8f428f54b66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:38",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

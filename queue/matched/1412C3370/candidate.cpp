@@ -1,20 +1,90 @@
-// bgs::protocol::UnsignedIntRange::MergeFrom, as protoc wrote it in range.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/global_extensions/range.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
-#include "google/protobuf/generated_ltcg.h"
+// Blizzard chained hash rehash for unsigned 64-bit keys at node offset 0x10.
+using Size = unsigned long long;
+
+struct DamageAllocator;
+
+struct DamageAllocatorVTable
+{
+    void (*pfUnk00)();
+    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
+    void (*pfUnk10)();
+    void (*pfUnk18)();
+    void (*pfFree)(DamageAllocator* pAllocator, void* pMemory);
+};
+
+struct DamageAllocator
+{
+    const DamageAllocatorVTable* pVTable;
+};
+
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct U64HashNode_1412C3370
+{
+    U64HashNode_1412C3370* pNext;                   // +0x00
+    unsigned long long nKey;                        // +0x08
+};
+
+struct U64HashTable_1412C3370
+{
+    unsigned long long nBucketCount;                // +0x00
+    U64HashNode_1412C3370** ppBuckets;              // +0x08
+    unsigned long long nSize;                       // +0x10
+    float fMaxLoadFactor;                           // +0x18
+};
+
+static __forceinline unsigned long long HashKey(unsigned long long nKey)
+{
+    unsigned long long h = nKey;
+    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
+    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
+    return h ^ (h >> 33);
+}
 
 // 0x00000001412C3370
-#line 376 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\range.pb.cc"
-void bgs::protocol::UnsignedIntRange::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const UnsignedIntRange* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const UnsignedIntRange*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
-  }
+void sub_00000001412C3370(U64HashTable_1412C3370* pMap, unsigned long long nRequested)
+{
+    const float fSize = (float)pMap->nSize;
+    unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
+    if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
+        ++nMinimum;
+    if (nMinimum < nRequested)
+        nMinimum = nRequested;
+
+    unsigned long long nBuckets = 8;
+    while (nBuckets < nMinimum)
+        nBuckets += nBuckets;
+
+    if (nBuckets == pMap->nBucketCount && pMap->ppBuckets)
+        return;
+
+    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+    void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
+    U64HashNode_1412C3370** ppNewBuckets = static_cast<U64HashNode_1412C3370**>(pfAlloc(pAllocator, nBuckets * sizeof(U64HashNode_1412C3370*), 16));
+    for (unsigned long long i = 0; i < nBuckets; ++i)
+        ppNewBuckets[i] = nullptr;
+
+    if (pMap->ppBuckets)
+    {
+        for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
+        {
+            U64HashNode_1412C3370* pNode = pMap->ppBuckets[i];
+            while (pNode)
+            {
+                const unsigned long long nHash = HashKey(pNode->nKey);
+                U64HashNode_1412C3370** ppBucket = &ppNewBuckets[nHash & (nBuckets - 1)];
+                U64HashNode_1412C3370* pNext = pNode->pNext;
+                pNode->pNext = *ppBucket;
+                *ppBucket = pNode;
+                pNode = pNext;
+            }
+        }
+    }
+
+    U64HashNode_1412C3370** ppOldBuckets = pMap->ppBuckets;
+    DamageAllocator* pFreeAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+    pFreeAllocator->pVTable->pfFree(pFreeAllocator, ppOldBuckets);
+    pMap->ppBuckets = ppNewBuckets;
+    pMap->nBucketCount = nBuckets;
 }

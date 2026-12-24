@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141175800",
- "target": "Message_0000000141175800::MergeFrom",
+ "target": "sub_0000000141175800",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, Message_0000000141175800::set_18, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
   "0x0000000141175800"
@@ -12,36 +12,37 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "972d103d6204e401a09b8d48b276cccf3bd7f5dc26cb355ed9f298c73989c72f",
+ "source_sha256": "0c875e64882fa736875604a5ee84397f27be2d8e65302a932c638f9406063377",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 09:42:04",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx28",
+ "time": "2026-12-14 00:04:51",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "history": [
+  {
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-13 16:21:06",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T00:55:46Z",
+   "verified": "2026-12-22T13:02:07Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T08:39:16Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

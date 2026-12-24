@@ -69,27 +69,27 @@ class EmbedImage : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  EmbedImage* New() const;   // 0x00000001412A8C20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A9190
+  EmbedImage* New() const;   // 0x00000001412240D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141224640
   void CopyFrom(const EmbedImage& from);
   void MergeFrom(const EmbedImage& from);
-  void Clear();   // 0x00000001412A8CB0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141224160
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412A9080
+  int ByteSize() const;   // 0x0000000141224530
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412A8D40
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412241F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A8F40
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A8FF0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412243F0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412244A0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A94F0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412249A0
 
   // nested types ----------------------------------------------------
 
@@ -142,7 +142,7 @@ class EmbedImage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static EmbedImage* default_instance_;   // 0x0000000141E104B0
+  static EmbedImage* default_instance_;   // 0x0000000141D21288
 };
 // -------------------------------------------------------------------
 
@@ -173,27 +173,27 @@ class Provider : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Provider* New() const;   // 0x00000001412A9610
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A9690
+  Provider* New() const;   // 0x0000000141224AC0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141224B40
   void CopyFrom(const Provider& from);
   void MergeFrom(const Provider& from);
-  void Clear();   // 0x000000014074C810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DCB10
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074CAC0
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074C8A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074CA20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074CA70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DCD20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DCD70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A99C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141224E70
 
   // nested types ----------------------------------------------------
 
@@ -226,7 +226,7 @@ class Provider : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Provider* default_instance_;   // 0x0000000141E104A8
+  static Provider* default_instance_;   // 0x0000000141D21278
 };
 // -------------------------------------------------------------------
 
@@ -257,27 +257,27 @@ class EmbedHTML : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  EmbedHTML* New() const;   // 0x00000001412A9AE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A9B70
+  EmbedHTML* New() const;   // 0x0000000141224F90
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141225020
   void CopyFrom(const EmbedHTML& from);
   void MergeFrom(const EmbedHTML& from);
-  void Clear();   // 0x00000001412A8CB0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141224160
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412A9080
+  int ByteSize() const;   // 0x0000000141224530
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412A8D40
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412241F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A8F40
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A8FF0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412243F0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412244A0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A9ED0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141225380
 
   // nested types ----------------------------------------------------
 
@@ -330,7 +330,7 @@ class EmbedHTML : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static EmbedHTML* default_instance_;   // 0x0000000141E104B8
+  static EmbedHTML* default_instance_;   // 0x0000000141D21290
 };
 // -------------------------------------------------------------------
 
@@ -361,27 +361,27 @@ class EmbedInfo : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  EmbedInfo* New() const;   // 0x00000001412AA170
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412AB280
+  EmbedInfo* New() const;   // 0x0000000141225620
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141226730
   void CopyFrom(const EmbedInfo& from);
   void MergeFrom(const EmbedInfo& from);
-  void Clear();   // 0x00000001412AA220
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001412256D0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412AAFE0
+  int ByteSize() const;   // 0x0000000141226490
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412AA480
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141225930
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412AAB00
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412AAD40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141225FB0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412261F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
-  void SharedDtor();   // 0x00000001412A9F80
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SharedDtor();   // 0x0000000141225430
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412AB7B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141226C60
 
   // nested types ----------------------------------------------------
 
@@ -428,7 +428,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_thumbnail();
   static const int kThumbnailFieldNumber = 4;
   inline const ::bgs::protocol::EmbedImage& thumbnail() const;
-  ::bgs::protocol::EmbedImage* mutable_thumbnail();   // 0x00000001412A7D90
+  ::bgs::protocol::EmbedImage* mutable_thumbnail();   // 0x0000000141223240
   inline ::bgs::protocol::EmbedImage* release_thumbnail();
   inline void set_allocated_thumbnail(::bgs::protocol::EmbedImage* thumbnail);
 
@@ -437,7 +437,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_provider();
   static const int kProviderFieldNumber = 5;
   inline const ::bgs::protocol::Provider& provider() const;
-  ::bgs::protocol::Provider* mutable_provider();   // 0x00000001412A7E50
+  ::bgs::protocol::Provider* mutable_provider();   // 0x0000000141223300
   inline ::bgs::protocol::Provider* release_provider();
   inline void set_allocated_provider(::bgs::protocol::Provider* provider);
 
@@ -458,7 +458,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_html();
   static const int kHtmlFieldNumber = 8;
   inline const ::bgs::protocol::EmbedHTML& html() const;
-  ::bgs::protocol::EmbedHTML* mutable_html();   // 0x00000001412A7F00
+  ::bgs::protocol::EmbedHTML* mutable_html();   // 0x00000001412233B0
   inline ::bgs::protocol::EmbedHTML* release_html();
   inline void set_allocated_html(::bgs::protocol::EmbedHTML* html);
 
@@ -495,7 +495,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fembed_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static EmbedInfo* default_instance_;   // 0x0000000141E104A0
+  static EmbedInfo* default_instance_;   // 0x0000000141D21280
 };
 // ===================================================================
 
@@ -1086,7 +1086,7 @@ inline const ::bgs::protocol::EmbedImage& EmbedInfo::thumbnail() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.thumbnail)
   return thumbnail_ != NULL ? *thumbnail_ : *default_instance_->thumbnail_;
 }
-#ifndef IBLIS_KEPT_EmbedInfo_thumbnail   // retail also has this accessor at 0x00000001412A7D90
+#ifndef IBLIS_KEPT_EmbedInfo_thumbnail   // retail also has this accessor at 0x0000000141223240
 inline ::bgs::protocol::EmbedImage* EmbedInfo::mutable_thumbnail() {
   set_has_thumbnail();
   if (thumbnail_ == NULL) thumbnail_ = new ::bgs::protocol::EmbedImage;
@@ -1129,7 +1129,7 @@ inline const ::bgs::protocol::Provider& EmbedInfo::provider() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.provider)
   return provider_ != NULL ? *provider_ : *default_instance_->provider_;
 }
-#ifndef IBLIS_KEPT_EmbedInfo_provider   // retail also has this accessor at 0x00000001412A7E50
+#ifndef IBLIS_KEPT_EmbedInfo_provider   // retail also has this accessor at 0x0000000141223300
 inline ::bgs::protocol::Provider* EmbedInfo::mutable_provider() {
   set_has_provider();
   if (provider_ == NULL) provider_ = new ::bgs::protocol::Provider;
@@ -1248,7 +1248,7 @@ inline const ::bgs::protocol::EmbedHTML& EmbedInfo::html() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.html)
   return html_ != NULL ? *html_ : *default_instance_->html_;
 }
-#ifndef IBLIS_KEPT_EmbedInfo_html   // retail also has this accessor at 0x00000001412A7F00
+#ifndef IBLIS_KEPT_EmbedInfo_html   // retail also has this accessor at 0x00000001412233B0
 inline ::bgs::protocol::EmbedHTML* EmbedInfo::mutable_html() {
   set_has_html();
   if (html_ == NULL) html_ = new ::bgs::protocol::EmbedHTML;

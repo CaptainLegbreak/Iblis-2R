@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C0F50",
+ "target": "sub_00000001401C0F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1401A9400::StringView_1401A9400, Localize_1401C11B0, D2LANG_GetStringFromTblIndex"
+ ],
+ "functions_verified": [
+  "0x00000001401C0F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a74fbf8e3f019fd9be8a26cb29e0961865a559d27a8034a2ab51c5e3e50ae50a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:34:33",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:35:30"
+}

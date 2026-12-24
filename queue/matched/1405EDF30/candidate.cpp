@@ -1,8 +1,19 @@
-void sub_00000001405EBFE0(void* pArg0, void* pArg1, int nValue);   // 0x00000001405EBFE0
+// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
+// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
 
-// Forwards to 0x1405EBFE0 with the value argument 3 points to.
-// 0x00000001405EDF30
-void sub_00000001405EDF30(void* pArg0, void* pArg1, const int* pValue)
+struct Object_1405F5EB0
 {
-    sub_00000001405EBFE0(pArg0, pArg1, *pValue);
-}
+    virtual ~Object_1405F5EB0();   // 0x00000001405F5EB0
+};
+
+struct Object_1405EDF30 : Object_1405F5EB0
+{
+    Object_1405EDF30();
+    ~Object_1405EDF30() override {}
+};
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_1405EDF30::Object_1405EDF30() {}
+
+// 0x00000001405EDF30 thunk vdtor:Object_1405EDF30

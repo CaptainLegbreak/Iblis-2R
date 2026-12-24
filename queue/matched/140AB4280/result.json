@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AB4280",
+ "target": "sub_0000000140AB4280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TaggedBuffer_140AB4280::~TaggedBuffer_140AB4280, Buffer_140AB4280::~Buffer_140AB4280, Entry_140AB4280::~Entry_140AB4280, ??_GEntry_140AB4280@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140AB4280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "385bebcc048b4305841b24f8204e2a3b4db24622404a00c746064c7944aa7e39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:56:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 9,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

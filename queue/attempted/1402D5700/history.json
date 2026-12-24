@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:15:00",
+  "released": "2026-12-17 10:22:47",
+  "reason": "279/native289: unitRCX vsnativeR9 changesmaskEAX/ECX, nearrejectbranchsize andMOVRCX,R9callsetup. Realprivate190Bvalidator+170Blookup independentlyEQUAL; nofakeclobbers.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "sub_00000001402D5700: ours is 279 bytes, the original is 289",
+  "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "not improved: the unit pointer stays in r9 in the original",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_00000001402D5700: ours is 279 bytes, the original is 289"
+ }
+]

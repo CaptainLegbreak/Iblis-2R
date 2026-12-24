@@ -12,7 +12,7 @@ def info(v):
         if 'rip' in i.op_str:
             d=i.address+i.size+[p for p in op if p.type==3][0].mem.disp
             if d not in rips: rips.append(d)
-        if i.mnemonic=='mov' and op[0].type==X.X86_OP_MEM and op[0].mem.base in (X.X86_REG_RSP,X.X86_REG_RBP) and not any(c==0x14156e12c for c in calls):
+        if i.mnemonic=='mov' and op[0].type==X.X86_OP_MEM and op[0].mem.base in (X.X86_REG_RSP,X.X86_REG_RBP) and not any(c==0x1414dfaec for c in calls):
             off=op[0].mem.disp+(0x100 if op[0].mem.base==X.X86_REG_RBP else 0)
             if 0x60<=off<0x150: st[off]=op[1].imm if op[1].type==X.X86_OP_IMM else reg.get(i.reg_name(op[1].reg))
         if i.mnemonic=='call' and op[0].type==X.X86_OP_IMM: calls.append(op[0].imm)
@@ -38,12 +38,12 @@ struct IAllocator_415AEB00
 {{
     AllocatorVtbl_{v}* pVtbl;         // 0x00
 }};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001414E2EA0
 #pragma function(memcpy)
 __forceinline void* Allocate_{v}(unsigned long long nSize)
 {{
-    IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+    IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
     void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = pAllocator->pVtbl->pfnAllocate;
     return pfnAllocate(pAllocator, nSize, 16);
 }}
@@ -119,10 +119,10 @@ struct RulesArray_{v}
     }}
 }};
 
-struct SharedVector_1402A3A60;
-void sub_00000001402A3A60(SharedVector_1402A3A60* pVector);   // 0x00000001402A3A60
-void Array_140326280(void* pTo, const void* pFrom);   // 0x0000000140326280
-void sub_0000000140327030(void* pTo, void* pFrom);   // 0x0000000140327030
+struct SharedVector_14025BD10;
+void sub_000000014025BD10(SharedVector_14025BD10* pVector);   // 0x000000014025BD10
+void Array_1402DCD90(void* pTo, const void* pFrom);   // 0x00000001402DCD90
+void sub_00000001402DDB40(void* pTo, void* pFrom);   // 0x00000001402DDB40
 
 struct MatcherArray_{v}
 {{
@@ -139,12 +139,12 @@ struct MatcherArray_{v}
         nCount = nNew;
         nCapacity = nNew & 0x7FFFFFFFFFFFFFFF;
     }}
-    __forceinline MatcherArray_{v}(const MatcherArray_{v}& t) {{ Array_140326280(this, &t); }}
-    __forceinline ~MatcherArray_{v}() {{ sub_00000001402A3A60(reinterpret_cast<SharedVector_1402A3A60*>(this)); }}
+    __forceinline MatcherArray_{v}(const MatcherArray_{v}& t) {{ Array_1402DCD90(this, &t); }}
+    __forceinline ~MatcherArray_{v}() {{ sub_000000014025BD10(reinterpret_cast<SharedVector_14025BD10*>(this)); }}
 }};
 
-extern const void* const g_0000000141717548;   // 0x0000000141717548
-extern const void* const g_0000000141732038;   // 0x0000000141732038
+extern const void* const g_000000014162B7F8;   // 0x000000014162B7F8
+extern const void* const g_00000001416459D0;   // 0x00000001416459D0
 struct NameCheck_{v}
 {{
     const void* pVtbl;                      // 0x00
@@ -160,9 +160,9 @@ struct NameCheck_{v}
     }}
     {{
         MatcherArray_{v} aCopy(aMatchers);
-        g_{h%obj}.pVtbl = &g_0000000141717548;
-        sub_0000000140327030(&g_{h%obj}.aMatchers, &aCopy);
-        g_{h%obj}.pVtbl = &g_0000000141732038;
+        g_{h%obj}.pVtbl = &g_000000014162B7F8;
+        sub_00000001402DDB40(&g_{h%obj}.aMatchers, &aCopy);
+        g_{h%obj}.pVtbl = &g_00000001416459D0;
     }}
     return &g_{h%obj};
 '''
@@ -178,12 +178,12 @@ NameCheck_{v}* sub_{h%int(v,16)}()
     a='g_'+h%arr
     d=f'''
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
+extern "C" void _Init_thread_header(int* pGuard);   // 0x00000001414DFC8C
 namespace crt
 {{
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+void _Init_thread_footer(int* pGuard);   // 0x00000001414DFC2C
 }}
-extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
+extern "C" int atexit(void (*pfn)());   // 0x00000001414DFAEC
 void sub_{h%ax}();   // 0x{h%ax}
 extern int g_{h%g};   // 0x{h%g}
 extern RulesArray_{v} {a};   // 0x{h%arr}

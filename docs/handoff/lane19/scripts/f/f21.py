@@ -13,11 +13,11 @@ PCB='''struct D2PlayerCountBonusStrc
     int nPlayerCount;                       // 0x10
     D2PlayerCountBonusStrc() {}
 };
-void sub_00000001403AB170(D2GameStrc* pGame, D2PlayerCountBonusStrc* pPlayerCountBonus, D2ActiveRoomStrc* pRoom, D2UnitStrc* pUnit);   // 0x00000001403AB170
+void sub_000000014035F3C0(D2GameStrc* pGame, D2PlayerCountBonusStrc* pPlayerCountBonus, D2ActiveRoomStrc* pRoom, D2UnitStrc* pUnit);   // 0x000000014035F3C0
 '''
 RUN3='''inline void AITACTICS_RunToTargetUnitWithSteps(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps)
 {
-    sub_000000014042C800(pGame, pUnit, pTarget, 15, 0, 0, nSteps, 0);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 15, 0, 0, nSteps, 0);
 }
 '''
 RB=[]
@@ -66,14 +66,14 @@ TL=['''    {
             nSteps = 1;
             nFlags = 7;
         }
-        sub_000000014042C800(pGame, pUnit, pTarget, nMode, 0, 0, nSteps, nFlags);
+        sub_00000001403D4A30(pGame, pUnit, pTarget, nMode, 0, 0, nSteps, nFlags);
         return;
     }
     IDLE(PARAM(1));''','''    {
         const bool bRun = AI_RollPercentage(pUnit) < PARAM(4);
         if (bRun)
             AITACTICS_SetAiParam(pUnit, 13, PARAM(3), 0);
-        sub_000000014042C800(pGame, pUnit, pTarget, bRun ? 15 : 2, 0, 0, bRun ? 3 : 1, bRun ? 0 : 7);
+        sub_00000001403D4A30(pGame, pUnit, pTarget, bRun ? 15 : 2, 0, 0, bRun ? 3 : 1, bRun ? 0 : 7);
         return;
     }
     IDLE(PARAM(1));''','''    {
@@ -89,11 +89,11 @@ TL=['''    {
         return;
     }
     IDLE(PARAM(1));''']
-if not W or '140496970' in W:
+if not W or '14044B090' in W:
     aip.Q['room']+=PCB
-    F('140496970','AITHINK_Fn010_CorruptRogue: runs up when its target is far off, attacks beside it, otherwise runs or walks up at a chance, or stalls.',['DCTAMN','DCTANM','ADCTMN','DCTMNA','DCTNMA'],'''
+    F('14044B090','AITHINK_Fn010_CorruptRogue: runs up when its target is far off, attacks beside it, otherwise runs or walks up at a chance, or stalls.',['DCTAMN','DCTANM','ADCTMN','DCTMNA','DCTNMA'],'''
     D2PlayerCountBonusStrc tPlayerCountBonus;
-    sub_00000001403AB170(pGame, &tPlayerCountBonus, UNITS_GetRoom(pUnit), pUnit);
+    sub_000000014035F3C0(pGame, &tPlayerCountBonus, UNITS_GetRoom(pUnit), pUnit);
 
     if (nDistance > 20 - 3 * tPlayerCountBonus.nDifficulty)
     {
@@ -108,7 +108,7 @@ PQ=''
 for n,a,e in (('','','R'),('A','    D2_ASSERT(pUnit);\n','R')):
     PQ+='inline int AI_RollPct'+n+'(D2UnitStrc* pUnit)\n{\n'+a+(R[0]+ST[0]).replace('pSeed->','pUnit->pSeed.')+'    return (unsigned int)nSeed % 100;\n}\n'
 PQ+='inline int AI_RollPct2(D2UnitStrc* pUnit)\n{\n    D2_ASSERT(pUnit);\n    return AI_RollSeed(&pUnit->pSeed) % 100;\n}\ninline int AI_RollPct3(D2UnitStrc* pUnit)\n{\n    D2_ASSERT(pUnit);\n    return SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100);\n}\n'
-F('140494BE0','Beside its target attacks one of two ways or steps up to it at a chance, else stalls; away from it runs up, faster the less life it has.',['TAMN','ATMN','TANM','TMN','TMAN','TNM'],'''
+F('140449300','Beside its target attacks one of two ways or steps up to it at a chance, else stalls; away from it runs up, faster the less life it has.',['TAMN','ATMN','TANM','TMN','TMAN','TNM'],'''
     if (pAiTickParam->bCombat)
     {
         if (AI_RollPercentage(pUnit) < PARAM(2))
@@ -128,13 +128,13 @@ F('140494BE0','Beside its target attacks one of two ways or steps up to it at a 
     AITACTICS_SetAiParam(pUnit, 0, nVelocity, 0);
     AITACTICS_SetAiParam(pUnit, 13, 0, 0);
     AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
-''',axes=dict(Q2=QQ,Q3=QQ,M1=['AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, @Q2@ < PARAM(3) ? 4 : 5, pTarget);','if (@Q2@ < PARAM(3))\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);\n            else\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);'],V=['''    int nLife = sub_0000000140281450(pUnit);
+''',axes=dict(Q2=QQ,Q3=QQ,M1=['AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, @Q2@ < PARAM(3) ? 4 : 5, pTarget);','if (@Q2@ < PARAM(3))\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);\n            else\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);'],V=['''    int nLife = sub_000000014023A4B0(pUnit);
     if (nLife < 40)
         nLife = 40;
     else if (nLife > 100)
         nLife = 100;
-    const int nVelocity = 100 - nLife;''','''    const int nLife = sub_0000000140281450(pUnit);
-    const int nVelocity = 100 - (nLife < 40 ? 40 : nLife > 100 ? 100 : nLife);''','''    int nLife = sub_0000000140281450(pUnit);
+    const int nVelocity = 100 - nLife;''','''    const int nLife = sub_000000014023A4B0(pUnit);
+    const int nVelocity = 100 - (nLife < 40 ? 40 : nLife > 100 ? 100 : nLife);''','''    int nLife = sub_000000014023A4B0(pUnit);
     if (nLife >= 40)
     {
         if (nLife > 100)

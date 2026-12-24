@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140536040",
+ "target": "Storage_140536040::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Component_140536040::Component_140536040, Component_140536040::Component_140536040, UComponent_140536040::?$vector::push_back, UComponent_140536040::?$vector::back, UComponent_140536040::?$vector::_Orphan_range, UComponent_140536040::?$vector::_Getal, UComponent_140536040::V?$allocator::?$_Compressed_pair::_Get_first, move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct"
+ ],
+ "functions_verified": [
+  "0x000000014050ED80",
+  "0x0000000140536040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aef3b16f0835a9a5cf264bf2b61bf6995db4aca50b1a1ff2c4040079dfcfd1e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 06:00:59",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

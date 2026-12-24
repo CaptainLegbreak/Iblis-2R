@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141229DF0",
+ "target": "Message_141229EC0::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x62873b78::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteBoolToArray, google::protobuf::internal::?A0x62873b78::Inline_WriteStringToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x62873b78::WireFormatLite_WriteDoubleToArray, Message_141229EC0::has_field_18, Message_141229EC0::field_18, Message_141229EC0::field_20_size, Message_141229EC0::field_20, Message_141229EC0::has_field_38, Message_141229EC0::field_38, Message_141229EC0::unknown_fields, VMessage_14122AB00::?$RepeatedPtrField::size, VMessage_14122AB00::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x0000000141229DF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014122AA30",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "af30f185c2a8a3c4061d21c953508afd13b646e1d95869aa387e3a14cd62d700",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:21:47",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3s9",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:45:55",
+   "released": "2026-12-16 15:46:43",
+   "reason": "unlisted LTCG dropped rcx (field number) for callee 0x14122AA30 at +0x5B; not in build/ltcg_dropped_args.json",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "Message_141229DF0::Serialize: ours is 214 bytes, the original is 205",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -4,14 +4,14 @@ struct TargetData
     int nTargetId;                          // 0x1D8
     int nTargetType;                        // 0x1DC
 };
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, int nLayer);   // 0x0000000140254410
-int sub_000000014045D090(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x000000014045D090
-void sub_000000014045C8F0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x000000014045C8F0
-void sub_000000014028FEF0(void* pUnit, int nSkill, int nLevel, int nArg4, int nArg5);   // 0x000000014028FEF0
+void sub_000000014020E5D0(D2UnitStrc* pUnit, int nStat, int nValue, int nLayer);   // 0x000000014020E5D0
+int sub_00000001404118E0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x00000001404118E0
+void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void sub_0000000140248F70(void* pUnit, int nSkill, int nLevel, int nArg4, int nArg5);   // 0x0000000140248F70
 
 inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
@@ -64,15 +64,15 @@ inline void SetTypeJ(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataJ(pU
 inline void SetBothA(D2UnitStrc* pUnit, int nId, int nType) { SetIdA(pUnit, nId); SetTypeA(pUnit, nType); }
 
 // Makes the skill's pet beside the unit, gives it the skill's levels and sets it on the unit's target.
-// 0x00000001404665B0
-int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+// 0x000000014041AE50
+int sub_000000014041AE50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
 {
-    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill);
+    Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkill);
     if (pSkillsTxt)
     {
         int nMode;
         // the fourth argument is never read, and the link removed it
-        const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, -1, &nMode, nullptr, nullptr);
+        const int nMonster = sub_000000014036AB50(pUnit, 0, nSkill, -1, &nMode, nullptr, nullptr);
         if (nMonster < 0)
             return 0;
         const int nSigned = static_cast<signed char>(pSkillsTxt->nPetType);
@@ -94,24 +94,24 @@ int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         tArg.nAiState = 0;
         tArg.nMode = nMode;
         tArg.nPetType = nPetType;
-        tArg.nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
-        D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
+        tArg.nPetMax = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
+        D2UnitStrc* pPet = sub_00000001403690A0(pGame, &tArg);
         if (!pPet)
             return 0;
         pPet->dwFlagEx &= ~4;
-        sub_0000000140254410(pPet, 74, 0, 0);
-        const int nCalc = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
-        sub_000000014045D090(pGame, pUnit, pPet, nCalc < 1 ? 1 : nCalc, nLevel);
-        sub_000000014045C8F0(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
+        sub_000000014020E5D0(pPet, 74, 0, 0);
+        const int nCalc = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
+        sub_00000001404118E0(pGame, pUnit, pPet, nCalc < 1 ? 1 : nCalc, nLevel);
+        sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
         D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
         if (pTarget)
         {
             {{SetIdA||SetIdB||SetIdC||SetIdD||SetIdE||SetIdF||SetIdG||SetIdH||SetIdI||SetIdJ}}(pUnit, {{IdOf0||IdOf1}}(pTarget));
             {{SetTypeA||SetTypeB||SetTypeC||SetTypeD||SetTypeE||SetTypeF||SetTypeG||SetTypeH||SetTypeI||SetTypeJ}}(pUnit, TypeOf1(pTarget));
         }
-        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nMonster);
+        Record_1400670E0* pMonStats = sub_00000001400670E0(pGame->nItemsTxtVersion, nMonster);
         if (pMonStats)
-            sub_000000014028FEF0(pPet, pMonStats->n1C4, nLevel, 0, 1);
+            sub_0000000140248F70(pPet, pMonStats->n1C4, nLevel, 0, 1);
         return 1;
     }
     return 0;

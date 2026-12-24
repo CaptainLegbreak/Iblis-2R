@@ -1,0 +1,32 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 06:24:16Z",
+  "reason": "recompiled the earlier best: same register/scheduling difference its notes describe; no new idea from lane 4"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:16:16Z",
+  "reason": "std::exception deleting destructor; needs the real <exception> class (see 0x140A9F060), set aside"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:19:26Z",
+  "reason": "not attempted by 2r-6yyw: register-choice or dropped-argument blocker as noted"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-22 11:31:19Z",
+  "reason": "only ran contrib/asmclimb.py on the best source; no match"
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:34:31Z",
+  "reason": "std::exception deleting destructor; needs the real exception class, as the earlier note says."
+ }
+]

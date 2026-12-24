@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-16 23:59:50
-
-Authenticated documented original compatibility runner; recovered pages excluded. Three bounded compiles182/176/176 vs159. Complete verified99BB90 body internal static noinline preservesR9 across sample call correctly. Original also preserves outputR10 across unresolved claimedBCBEF0 transform call and has no GS cookie; opaque declaration needsRBX plus GS frame. Neither peer owns that callee, no source available. Need its real full optimizable body, likely also proves stack-safe writes. Inferred render/Vec4 interfaces explicitly labelled; multiplier referenced at native RIP-relative global141822720 rather than guessing a value. Matrix/vector identities unproved. No prototype/ABI alterations to pretend register preservation; no tools or flags changed.

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CE8C0",
+ "target": "Socket_1412CE8C0::Close",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, $00$0JIJGIA::_JU?$ratio::?$duration::count, ?0_J$0A, $00$0DLJKMKAA::_JU?$ratio::?$duration::count, $00$0DLJKMKAA::_JU?$ratio::?$duration::operator-=, ?0_J$0A, $00$0DOI::_JU?$ratio::?$duration::count, GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Now_1412CE8C0, ?0_JU?$ratio, NowMilliseconds_1412CE8C0, duration_cast, Record_1412CE8C0::Record_1412CE8C0, Record_1412CE8C0::~Record_1412CE8C0, Record_1412CE8C0::SetName, Record_1412CE8C0::SetTime, duration_cast, ?0_J$0A"
+ ],
+ "functions_verified": [
+  "0x00000001412CE8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ecbe2613ba0dcc4fc740234bfeaca63f7a62a38ad67ac776da728ad33e92016c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:54:58",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

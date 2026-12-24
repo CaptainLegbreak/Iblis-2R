@@ -7,45 +7,31 @@
   "0x0000000141548480"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "1cc3aede5cac2df3384c71fc0f773bbc39e9ae9d19e91c3038157f67172ef489",
+ "source_sha256": "0557a6a99d93f1403ddb7ec21ef9f1e3be5e771ab75595552e08993a2384028b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 02:28:10",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb24",
+ "time": "2026-12-11 15:46:43",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-12 06:19:58",
-   "released": "2026-12-12 06:20:32",
-   "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "sub_0000000141548480: ours ends after 3 bytes, but the original continues (next byte 08)"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 02:09:43",
+ "verified": "2026-12-13 01:37:26",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-23T05:41:11Z",
+   "verified": "2026-12-23T01:31:33Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   },
   {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T06:14:25Z",
+   "verified": "2026-12-23T05:44:16Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"

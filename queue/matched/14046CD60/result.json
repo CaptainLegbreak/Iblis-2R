@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046CD60",
+ "target": "sub_000000014046CD60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetInfo_14046CAD0, sub_000000014046CAD0"
+ ],
+ "functions_verified": [
+  "0x000000014046CAD0",
+  "0x000000014046CD60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5ddd34c1f150e7a72d6362114cdbadaf61ee08293a2c5d162f44e4405bf2417",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:12:17",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 18:38:45",
+   "released": "2026-12-15 18:46:36",
+   "reason": "Original keeps an argument in r11 across a call (callee-aware register allocation); a standalone unit can't reproduce it, parked per the r10/r11 lesson; body in NOTES",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_000000014046CD60: ours is 136 bytes, the original is 146",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12"
+}

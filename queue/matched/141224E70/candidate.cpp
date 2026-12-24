@@ -1,19 +1,23 @@
-// bgs::protocol::resources::v1::GetTitleIconsResponse::~GetTitleIconsResponse, as protoc wrote it in resource_service.pb.cc
+// bgs::protocol::Provider::GetMetadata, as protoc wrote it in embed_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/resource_service.pb.h"
+#include "bgs/low/pb/client/embed_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-IBLIS_SHDTOR void bgs::protocol::resources::v1::GetTitleIconsResponse::SharedDtor() {
-  if (this != default_instance_) {
-  }
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* Provider_descriptor_;   // 0x0000000141E78AC0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Provider_reflection_;   // 0x0000000141E78AD0
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141223930
+}  // namespace protocol
+}  // namespace bgs
+
+// 0x0000000141224E70
+::google::protobuf::Metadata bgs::protocol::Provider::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Provider_descriptor_;
+  metadata.reflection = Provider_reflection_;
+  return metadata;
 }
-
-IBLIS_DTOR bgs::protocol::resources::v1::GetTitleIconsResponse::~GetTitleIconsResponse() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.resources.v1.GetTitleIconsResponse)
-  SharedDtor();
-}
-
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-bgs::protocol::resources::v1::GetTitleIconsResponse::GetTitleIconsResponse() {}
-
-// 0x0000000141224E70 thunk vdtor:bgs::protocol::resources::v1::GetTitleIconsResponse

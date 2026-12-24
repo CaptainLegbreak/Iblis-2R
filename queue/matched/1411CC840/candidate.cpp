@@ -1,136 +1,33 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::notification::v1::UnsubscribeRequest::~UnsubscribeRequest, as protoc wrote it in notification_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/notification_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14118F2C0 : public ::google::protobuf::Message
-{
-};
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static UnsubscribeRequest* UnsubscribeRequest_default_instance_;   // 0x0000000141D20F00
+}  // namespace v1
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
 
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14118F2C0>(int field_number, const Message_14118F2C0& value, uint8* target);   // 0x000000014118EFD0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411CCA30 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_38() const { return field_38_; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14118F2C0& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline const Message_14118F2C0& field_20(int index) const { return field_20_.Get(index); }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_40() const { return *field_40_; }
-    inline int field_48_size() const { return field_48_.size(); }
-    inline ::google::protobuf::uint32 field_48(int index) const { return field_48_.Get(index); }
-    inline bool has_field_3c() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline ::google::protobuf::uint32 field_3c() const { return field_3c_; }
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline const ::google::protobuf::string& field_58() const { return *field_58_; }
-    inline bool has_field_60() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline const ::google::protobuf::string& field_60() const { return *field_60_; }
-    inline bool has_field_68() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline const ::google::protobuf::string& field_68() const { return *field_68_; }
-    inline bool has_field_78() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline bool field_78() const { return field_78_; }
-    inline bool has_field_70() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline const ::google::protobuf::string& field_70() const { return *field_70_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1411CCA30* default_instance_;   // 0x0000000141E0FBA0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118F2C0* field_18_;   // 0x18
-    ::google::protobuf::RepeatedPtrField< Message_14118F2C0 > field_20_;   // 0x20
-    ::google::protobuf::uint32 field_38_;   // 0x38
-    ::google::protobuf::uint32 field_3c_;   // 0x3C
-    ::google::protobuf::string* field_40_;   // 0x40
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field_48_;   // 0x48
-    ::google::protobuf::string* field_58_;   // 0x58
-    ::google::protobuf::string* field_60_;   // 0x60
-    ::google::protobuf::string* field_68_;   // 0x68
-    ::google::protobuf::string* field_70_;   // 0x70
-    bool field_78_;   // 0x78
-};
-
-// 0x00000001411CC840
-::google::protobuf::uint8* Message_1411CCA30::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // optional uint32 field_38 = 1;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt32ToArray(1, this->field_38(), target);
+IBLIS_SHDTOR void bgs::protocol::notification::v1::UnsubscribeRequest::SharedDtor() {
+  if (this != UnsubscribeRequest_default_instance_) {
+    delete subscription_;
   }
-
-  // optional .Message_14118F2C0 field_18 = 2;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        2, this->field_18(), target);
-  }
-
-  // repeated .Message_14118F2C0 field_20 = 3;
-  for (int i = 0; i < this->field_20_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        3, this->field_20(i), target);
-  }
-
-  // optional string field_40 = 4;
-  if (has_field_40()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(4, this->field_40(), target);
-  }
-
-  // repeated uint32 field_48 = 5;
-  for (int i = 0; i < this->field_48_size(); i++) {
-    target = ::google::protobuf::internal::Inline_WriteUInt32ToArray(5, this->field_48(i), target);
-  }
-
-  // optional uint32 field_3c = 6;
-  if (has_field_3c()) {
-    target = ::google::protobuf::internal::Inline_WriteUInt32ToArray(6, this->field_3c(), target);
-  }
-
-  // optional string field_58 = 7;
-  if (has_field_58()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(7, this->field_58(), target);
-  }
-
-  // optional string field_60 = 8;
-  if (has_field_60()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(8, this->field_60(), target);
-  }
-
-  // optional string field_68 = 9;
-  if (has_field_68()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(9, this->field_68(), target);
-  }
-
-  // optional bool field_78 = 10;
-  if (has_field_78()) {
-    target = ::google::protobuf::internal::Inline_WriteBoolToArray(10, this->field_78(), target);
-  }
-
-  // optional string field_70 = 11;
-  if (has_field_70()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(11, this->field_70(), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  return target;
 }
+
+IBLIS_DTOR bgs::protocol::notification::v1::UnsubscribeRequest::~UnsubscribeRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v1.UnsubscribeRequest)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::notification::v1::UnsubscribeRequest::UnsubscribeRequest() {}
+
+// 0x00000001411CC840 thunk vdtor:bgs::protocol::notification::v1::UnsubscribeRequest

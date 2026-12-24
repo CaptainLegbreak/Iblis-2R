@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014148C400",
+ "target": "sub_000000014148C400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14148C400::HasValue, Message_14148C400::HasName"
+ ],
+ "functions_verified": [
+  "0x000000014148C400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "633114a27997e33c49fad7940b43203f9da357feed690e17eeaffdad18dcf9f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:40:12",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-16 00:11:02"
+}

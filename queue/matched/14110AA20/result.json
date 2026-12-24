@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110AA20",
+ "target": "sub_000000014110AA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14110AA20::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian64ToArray, Message_14110AA20::HasBit, Message_14110AA20::Serialize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F2A80",
+  "0x000000014110AA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "60be9e2eeee02095219a0675a78dd7330a02efe97815a897323c5fbcc2537438",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:30:29",
+ "contributor": "claude",
+ "chat": "2r-m3s3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,13 +1,13 @@
 import sys; pass
-HEAD0='''typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+HEAD0='''typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 inline void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 
@@ -28,8 +28,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -38,7 +38,7 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
 %(EED)s// An index that starts out as none.
 struct Guid
@@ -61,7 +61,7 @@ struct MemberInfo
     const char* szCategory;             // 0x38
 
     __forceinline MemberInfo(%(KA)s, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), %(KI)s, pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_0000000141645A60), %(KI)s, pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
@@ -90,11 +90,11 @@ KV['st2']=dict(KV['st'],KS=KV['st']['KS'].replace(' : nValue(nKind) { if (bList)
 KV['st3']=dict(KV['st'],KS=KV['st']['KS'].replace(' : nValue(nKind) { if (bList) nValue |= 0x80000000; }',' { if (bList) nValue = nKind | 0x80000000; else nValue = nKind; }'))
 import os
 KN=os.environ.get('KN','plain')
-EEDB=open(__import__('os').path.abspath(__file__).rsplit('/contrib/',1)[0]+'/queue/matched/1407EED70/candidate.cpp').read().replace('// 0x00000001407EED70\nvoid sub','// 0x00000001407EED70\nstatic __declspec(noinline) void sub').rstrip()+'\n\n'
+EEDB=open(__import__('os').path.abspath(__file__).rsplit('/contrib/',1)[0]+'/queue/matched/14077DC50/candidate.cpp').read().replace('// 0x000000014077DC50\nvoid sub','// 0x000000014077DC50\nstatic __declspec(noinline) void sub').rstrip()+'\n\n'
 APL='''    // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
     {
-        sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);
+        sub_000000014077DC50((Settings_14077DC50*)((char*)this + 0x40), (const Settings_14077DC50*)&tSettings);
         return this;
     }
 
@@ -102,7 +102,7 @@ APL='''    // Joins the settings with the member's own.
 ACT='''    // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
-        pVtbl = g_00000001417320E0;
+        pVtbl = g_0000000141645A60;
         pValue = pValueIn;
         SetKind(nKindIn, bList);
         szName = szNameIn;
@@ -176,17 +176,17 @@ struct Storage
 SLOT='''struct Slot
 {
     long long nValue;                   // 0x00
-    Slot();   // 0x00000001407E3970
+    Slot();   // 0x0000000140772850
 };
 
 '''
-SLOT_='''void* sub_00000001407E3970(void* pValue); // 0x00000001407E3970
+SLOT_='''void* sub_0000000140772850(void* pValue); // 0x0000000140772850
 // iblis: differs called as a plain function on the raw slot; its definition is a constructor, which returns its object
 
 struct Slot
 {
     void* pValue;                       // 0x00
-    Slot() { sub_00000001407E3970(this); }
+    Slot() { sub_0000000140772850(this); }
 };
 
 '''
@@ -223,7 +223,7 @@ struct Traits88
 };
 
 '''%(TR,INI)}
-for _s,_n,_z,_c in(('E0','TraitsA0','0x50',0x140F07F10),('E8','TraitsA8','0x58',0x140F5D2B0)):
+for _s,_n,_z,_c in(('E0','TraitsA0','0x50',0x140E83BE0),('E8','TraitsA8','0x58',0x140ED8F80)):
     TRA[_s]='''// A member's settings when its value is %s numbers.
 struct %s
 {
@@ -299,7 +299,7 @@ struct %(n)s : %(n)sBase
 };
 
 '''%dict(n=name,t=t,k=kind if KN!='plain' or follow else (kind.split(',')[0] if 'false' in kind else '(int)0x800000%02X'%int(kind.split(',')[0],0)),v=vt,e='&g_%016X'%extra if extra else '0')
-OUT={'IntMember':('0xA0',0x1407EA550,'aUnk28'),'StringMember':('0xA8',0x1407EA4E0,'')}
+OUT={'IntMember':('0xA0',0x140779430,'aUnk28'),'StringMember':('0xA8',0x1407793C0,'')}
 def ext(n):
     z,a,_=OUT[n]
     # full size C8/D0, base is 0x40
@@ -341,7 +341,7 @@ SC={'none':'    Settings() : nFlags(0), p48(0), n50(0)\n    {\n'+zr(['08','18','
 'kind':'    static Settings Kind(int n)\n    {\n        Settings tResult;\n        tResult.n50 = n;\n        tResult.nFlags = 8;\n        return tResult;\n    }\n'}
 def SETB(*k): return SET%{'C':''.join(SC[x]+'\n' for x in k)}
 INC='#include <emmintrin.h>\n'
-V3264='void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0\n'
+V3264='void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0\n'
 H8='''struct Handler
 {
     void* pObject;                      // 0x00
@@ -360,7 +360,7 @@ SC['on']='''    // Tells pfnCall of the changes; the object it is called on is n
         const __m128i tNone38 = {};
         _mm_storeu_si128((__m128i*)&tHandler38, tNone38);
         _mm_storeu_si128((__m128i*)&szCaption, tNone38);
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
+        tHandler08.Set(sub_00000001402DCFB0(0), pfnCall);
     }
 '''
 SC['cpy']='''    // The settings of a handler, copied and then joined with others.
@@ -374,7 +374,7 @@ SC['cpy']='''    // The settings of a handler, copied and then joined with other
         n50 = 0;
         const __m128i tNone58 = {};
         _mm_storeu_si128((__m128i*)&szCaption, tNone58);
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 '''
 SK='''    void SetKind(int nKindIn, bool bList)

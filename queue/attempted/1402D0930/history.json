@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:55:52Z",
+  "released": "2026-12-24 03:07:04Z",
+  "reason": "7 bytes: rdx/[rsp+20] setup order before 0x1403122E0; also needs 0x1402D4390 arg 0 and 0x1403122E0 arg 2 reviewed; see NOTES",
+  "compiles": 19,
+  "distance": 1005,
+  "last_problem": "sub_00000001402D0930: ours is 457 bytes, the original is 452",
+  "best": true
+ }
+]

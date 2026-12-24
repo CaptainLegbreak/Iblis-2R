@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141527D90",
+ "target": "sub_0000000141527D90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141527D90::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141527D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6476ab6a37329af54d09514f13dd7617363607f49fceb8d79e767f5f3e2df12b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:05:25",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:54:30",
+   "released": "2026-12-12 22:55:24",
+   "reason": "open cmp/jl string-free family (lessons); same 63 B vs 58 unreachable rbx restore as its siblings",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141527D90: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:05:52",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

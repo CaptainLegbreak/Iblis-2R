@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059B620",
+ "target": "entt::internal::getter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, std::D::DU?$char_traits::?$basic_string_view::?$basic_string_view, entt::type_info::type_info, entt::type_info::type_info, entt::type_info::operator==, entt::any::any, entt::any::~any, entt::any::type, entt::any::data, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::~meta_handle, entt::meta_handle::operator->, entt::internal::Umeta_base_node::?$meta_range::?$meta_range, entt::internal::Umeta_base_node::?$meta_range::begin, entt::internal::Umeta_base_node::?$meta_range::end, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::range_iterator, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator++, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator==, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator!=, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator->, entt::internal::Umeta_base_node::?$meta_range::range_iterator::operator*, Value_14059B620::operator new, vtable_of, move, move, move, try_cast, invoke, ?RAEBUValue_14059B620, forward, ?0AEBUValue_14059B620, any_cast, <lambda_9f57a140754457bc5f30c0fc8f393728>::<lambda_9f57a140754457bc5f30c0fc8f393728>, ?0UValue_14059B620, type_id, ?RUmeta_base_node, ?0UValue_14059B620, UType_14059B620::?$type_hash::value, UType_14059B620::?$type_name::value, vtable_of, type_name"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x00000001404DA400",
+  "0x000000014059B620",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f25c699f8f208113a87ad07bf78055596101c1afa0fcd09327f2265bea80d908",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 18:20:47",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35"
+}

@@ -1,72 +1,36 @@
-template <class T> struct OneMember { T v; };
-struct Entry_1409B7610
+void sub_00000001409A4740(char* pIndex, void* pKey);   // 0x00000001409A4740
+// iblis: differs the callee reads only rcx and rdx; the 4-arg form comes from a forwarding thunk and two verified units call it with 2 args
+
+struct sub_00000001409B7610_Item
 {
-    unsigned int nKey;      // 0x00
-    unsigned char bFlag;    // 0x04
-    unsigned char pad05[0x23];
+    char aUnk00[0x18];
+    void* pFirstKey;                        // 0x18
+    char aUnk20[8];
+    void* pSecondKey;                       // 0x28
 };
 
-struct Table_1409B7610
+class sub_00000001409B7610_Sink
 {
-    unsigned char pad00[0x30];
-    Entry_1409B7610* pEntries;   // 0x30
-    unsigned int nCount;         // 0x38
+public:
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual void Release(sub_00000001409B7610_Item* pItem);   // +0x20
 };
 
-static inline Entry_1409B7610* FindEntry(unsigned int nKey, Table_1409B7610* pTable)
+struct sub_00000001409B7610_Context
 {
-    for (unsigned int i = 0; i < pTable->nCount; ++i)
-    {
-        if (nKey == pTable->pEntries[i].nKey)
-        {
-            return &pTable->pEntries[i];
-        }
-    }
-    return nullptr;
-}
-
-struct Arg1_1409B7610
-{
-    unsigned char pad00[0x20];
-    Table_1409B7610* pTable;   // 0x20
+    char aUnk00[0x10];
+    sub_00000001409B7610_Sink* pSink;       // 0x10
 };
-
-struct Obj_1409B7610
-{
-    virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
-    virtual void VFunc18();
-    virtual void VFunc20();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38(Arg1_1409B7610* pArg1, void* pArg2);
-
-    unsigned char pad08[0x8C];
-    bool bFlag94;   // 0x94
-};
-
-extern unsigned int g_0000000141E53498;   // 0x0000000141E53498
-void sub_00000001409B3B70(Obj_1409B7610* pThis, Arg1_1409B7610* pArg1, void* pArg2);   // 0x00000001409B3B70
 
 // 0x00000001409B7610
-void sub_00000001409B7610(Obj_1409B7610* pThis, Arg1_1409B7610* pArg1, void* pArg2)
+void sub_00000001409B7610(sub_00000001409B7610_Context* pThis, sub_00000001409B7610_Item* pItem)
 {
-    sub_00000001409B3B70(pThis, pArg1, pArg2);
-    pThis->VFunc38(pArg1, pArg2);
-    OneMember<unsigned int> nKey = { g_0000000141E53498 };
-    Table_1409B7610* pTable = pArg1->pTable;
-    Entry_1409B7610* pEntry = nullptr;
-    for (unsigned int i = 0; i < pTable->nCount; ++i)
-    {
-        Entry_1409B7610* pCur = &pTable->pEntries[i];
-        if (nKey.v == pCur->nKey)
-        {
-            pEntry = pCur;
-            break;
-        }
-    }
-    Entry_1409B7610* const& pFound = pEntry;
-    pThis->bFlag94 = (pFound && pFound->bFlag != 0);
-    pThis->VFunc20();
+    if (!pItem)
+        return;
+    sub_00000001409A4740(reinterpret_cast<char*>(pThis) + 0x8D8, pItem->pFirstKey);
+    sub_00000001409A4740(reinterpret_cast<char*>(pThis) + 0x9D8, pItem->pSecondKey);
+    pThis->pSink->Release(pItem);
 }

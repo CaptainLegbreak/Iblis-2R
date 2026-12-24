@@ -3,9 +3,9 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='1404665B0'; s=open(f'{W}{v}/a0.cpp').read()
+v='14041AE50'; s=open(f'{W}{v}/a0.cpp').read()
 s=rep(s,"{ return pUnit ? pUnit->dwOwnerGUID : -1; }","\n{\n    int nId = -1;\n    if (pUnit)\n        nId = pUnit->dwOwnerGUID;\n    return nId;\n}")
-s=rep(s,"(void* pUnit, int nSkill, unsigned char nLevel, unsigned char nFlag, int nUnused);   // 0x000000014028FEF0\n","(void* pUnit, int nSkill, int nLevel, int nFlag, int nUnused);   // 0x000000014028FEF0\n// iblis: differs the level is passed on as the whole number here\n")
+s=rep(s,"(void* pUnit, int nSkill, unsigned char nLevel, unsigned char nFlag, int nUnused);   // 0x0000000140248F70\n","(void* pUnit, int nSkill, int nLevel, int nFlag, int nUnused);   // 0x0000000140248F70\n// iblis: differs the level is passed on as the whole number here\n")
 G="""    if (!pPath)
         return nullptr;
     return pPath->pTarget != pUnit ? pPath->pTarget : nullptr;
@@ -33,10 +33,10 @@ XV=[X,"            const int nTargetId = pTarget->id;\n            SetTargetId(p
 ST='''inline void SetTarget(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 {
     if (pTarget->id != -1 && pUnit->dwUnitType == 0 && pUnit->pData)
-        ((PlayerData_1404665B0*)pUnit->pData)->nTargetId = pTarget->id;
+        ((PlayerData_14041AE50*)pUnit->pData)->nTargetId = pTarget->id;
     const int nType = pTarget->dwUnitType;
     if (pUnit->dwUnitType == 0 && pUnit->pData)
-        ((PlayerData_1404665B0*)pUnit->pData)->nTargetType = nType;
+        ((PlayerData_14041AE50*)pUnit->pData)->nTargetType = nType;
 }
 
 '''

@@ -1,59 +1,22 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store a copy of the value's cast, a string, in the member. Both arguments are taken by value and destroyed here.
-// iblis: std:c++17
-struct StringView_140548580
+#include "D2R/Allocator.h"
+
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
+extern "C" long _InterlockedIncrement(long volatile* pAddend);
+#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange, _InterlockedIncrement)
+
+typedef struct _RTL_CRITICAL_SECTION
 {
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140548580
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
-};
-
-struct MetaAny_140548580;
-
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
-{
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
-};
-
-enum AnyOperation_140548580
-{
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
-};
-
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
-    {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
-    }
-};
-
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140587E50
-{
-    MetaAny_140548580 tAny;
-};
+    void* DebugInfo;
+    long LockCount;
+    long RecursionCount;
+    void* OwningThread;
+    void* LockSemaphore;
+    unsigned long long SpinCount;
+} CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern CRITICAL_SECTION g_0000000141D3A148;   // 0x0000000141D3A148
 
 struct IAllocator_415AEB00
 {
@@ -63,61 +26,244 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-// Blizzard's string: the capacity's top bit is set while the text is in the buffer.
-struct String_140088E90
+// The reference counts of a shared object.
+class __declspec(novtable) RefCount
 {
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned long long nCapacity;   // 0x10
+public:
+    RefCount() : nUses(1), nWeaks(1) {}
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
+    virtual int GetDeleter() = 0;
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
 
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
-};
-struct String_140237810;
-struct StringView_140237810;
-String_140237810* sub_0000000140237810(String_140237810* pString, const StringView_140237810* pSource);   // 0x0000000140237810
+    long volatile nUses;    // 0x08
+    long volatile nWeaks;   // 0x0C
 
-struct StringCopy_140587E50 : String_140088E90
-{
-    char aBuffer[0x48];             // 0x18
-
-    __forceinline explicit StringCopy_140587E50(const void* pSource)
+    bool IncrementIfNonZero()
     {
-        sub_0000000140237810((String_140237810*)this, (const StringView_140237810*)pSource);
-    }
-    __forceinline ~StringCopy_140587E50()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
+        long nCount = nUses;
+        while (nCount != 0)
         {
-            char* pText = pData;
-            sub_0000000140BB4BD0()->Free(pText);
+            long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            if (nOld == nCount)
+                return true;
+            nCount = nOld;
+        }
+        return false;
+    }
+    void AddWeak() { _InterlockedExchangeAdd(&nWeaks, 1); }
+    void ReleaseWeak()
+    {
+        if (_InterlockedExchangeAdd(&nWeaks, -1) == 1)
+            DeleteThis();
+    }
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            long nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+            if (nLeft - 1 == 0)
+                DeleteThis();
         }
     }
 };
 
-struct Any_1405A4AB0;
-const void* sub_00000001405A4AB0(const Any_1405A4AB0* pAny);   // 0x00000001405A4AB0
-struct MetaAny_1405A42D0;
-bool sub_00000001405A42D0(MetaAny_1405A42D0* pAny);   // 0x00000001405A42D0
-struct Any_1405BCDD0;
-const void* sub_00000001405BCDD0(const Any_1405BCDD0* pAny);   // 0x00000001405BCDD0
-
-// The class as this setter sees it: the member at 0x0.
-struct Class_140587E50
+template <class T> struct SharedRef
 {
-    String_140088E90 tMember;       // 0x0
+    T* pObject;            // 0x00
+    RefCount* pRefCount;   // 0x08
+
+    SharedRef() : pObject(nullptr), pRefCount(nullptr) {}
+    SharedRef(T* p, RefCount* c) : pObject(p), pRefCount(c) {}
+    SharedRef(const SharedRef& o) : pObject(o.pObject), pRefCount(o.pRefCount)
+    {
+        if (pRefCount && !pRefCount->IncrementIfNonZero())
+            pObject = nullptr;
+    }
+    SharedRef(SharedRef&& o) : pObject(o.pObject), pRefCount(o.pRefCount)
+    {
+        o.pObject = nullptr;
+        o.pRefCount = nullptr;
+    }
+    ~SharedRef()
+    {
+        if (pRefCount)
+            pRefCount->Release();
+    }
+    void Swap(SharedRef& o)
+    {
+        T* p = pObject;
+        pObject = o.pObject;
+        o.pObject = p;
+        RefCount* c = pRefCount;
+        pRefCount = o.pRefCount;
+        o.pRefCount = c;
+    }
+    SharedRef& operator=(SharedRef&& o)
+    {
+        SharedRef t(static_cast<SharedRef&&>(o));
+        Swap(t);
+        return *this;
+    }
+};
+template <class T> struct WeakRef
+{
+    T* pObject;            // 0x00
+    RefCount* pRefCount;   // 0x08
+
+    WeakRef() : pObject(nullptr), pRefCount(nullptr) {}
+    WeakRef(T* p, RefCount* c) : pObject(p), pRefCount(c)
+    {
+        if (pRefCount)
+            pRefCount->AddWeak();
+    }
+    explicit WeakRef(const SharedRef<T>& o) : pObject(o.pObject), pRefCount(o.pRefCount)
+    {
+        if (pRefCount)
+            pRefCount->AddWeak();
+    }
+    ~WeakRef()
+    {
+        if (pRefCount)
+            pRefCount->ReleaseWeak();
+    }
+    WeakRef& operator=(const SharedRef<T>& o)
+    {
+        WeakRef(o).Swap(*this);
+        return *this;
+    }
+    void Swap(WeakRef& o)
+    {
+        T* p = pObject;
+        pObject = o.pObject;
+        o.pObject = p;
+        RefCount* c = pRefCount;
+        pRefCount = o.pRefCount;
+        o.pRefCount = c;
+    }
 };
 
-// 0x0000000140587E50
-bool sub_0000000140587E50(MetaHandle_140587E50 tInstance, MetaAny_140548580 tValue)
+// The path of a resource.
+struct Path
 {
-    Class_140587E50* pClass = (Class_140587E50*)sub_00000001405A4AB0(reinterpret_cast<const Any_1405A4AB0*>(&tInstance.tAny));
-    if (pClass && sub_00000001405A42D0(reinterpret_cast<MetaAny_1405A42D0*>(&tValue)))
+    explicit Path(const char* pText);   // 0x0000000140064800
+    ~Path()
     {
-        StringCopy_140587E50 tCopy(sub_00000001405BCDD0(reinterpret_cast<const Any_1405BCDD0*>(&tValue)));
-        pClass->tMember.MoveFrom(tCopy);
-        return true;
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
     }
-    return false;
+
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+    char aBuffer[0xA8];             // 0x18
+};
+
+struct ResourceBase
+{
+    explicit ResourceBase(const char* pPath);   // 0x000000014066C9D0
+    virtual void* DeletingDestructor(unsigned int nFlags);
+
+    char _pad08[0x128 - 0x08];
+    bool b128;          // 0x128
+    bool bRequested;    // 0x129
+    char _pad12A[0x158 - 0x12A];
+};
+template <class T> struct EnableShared
+{
+    WeakRef<T> tSelf;   // 0x158
+};
+// A vector with room for its first elements in place; the capacity's top bit marks that room.
+template <class T, int N> struct InlineVector
+{
+    T* pData;                       // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+    alignas(8) char aBuffer[N * sizeof(T)];    // 0x18
+
+    InlineVector() : pData((T*)aBuffer), nSize(0), nCapacity(0x8000000000000000ull | N) {}
+};
+struct Resource : ResourceBase, EnableShared<Resource>   // vtable 0x000000014164E520
+{
+    __forceinline explicit Resource(const char* pPath) : ResourceBase(pPath) {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140583010
+
+    char _pad168[8];
+    InlineVector<int, 9> tValues;   // 0x170
+    bool bParsed = false;           // 0x1B0
+};
+// The counts with the resource in place.
+struct ResourceBlock : RefCount   // vtable 0x0000000141645AF8
+{
+    __forceinline explicit ResourceBlock(const char* pPath) : tResource(pPath) {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    int GetDeleter() override;    // 0x0000000140078600
+    void Destroy() override;      // 0x00000001400785F0
+    void DeleteThis() override;   // 0x00000001400785D0
+
+    Resource tResource;   // 0x10
+};
+
+SharedRef<Resource> sub_00000001404C6E90(const char* pPath);   // 0x00000001404C6E90
+// The loaded resources by path; the map is a single static object.
+struct ResourceMap;
+WeakRef<Resource>& sub_000000014054C350(ResourceMap* pMap, const Path& tPath);   // 0x000000014054C350
+extern ResourceMap g_0000000141BBFD00;   // 0x0000000141BBFD00
+
+struct LoadRequest
+{
+    ~LoadRequest();   // 0x0000000140061370
+
+    const char* pPath;       // 0x00
+    char _pad08[0xE0];
+};
+struct LoadResult
+{
+    LoadResult(const SharedRef<Resource>& t, bool b) : tResource(t), bLoaded(b) {}
+
+    SharedRef<Resource> tResource;   // 0x00
+    bool bLoaded;                    // 0x10, it was there already
+};
+struct ScopedLock
+{
+    explicit ScopedLock(CRITICAL_SECTION* p) : pLock(p) { EnterCriticalSection(pLock); }
+    ~ScopedLock() { LeaveCriticalSection(pLock); }
+    CRITICAL_SECTION* pLock;
+};
+
+__forceinline SharedRef<Resource> MakeResource(const char* pPath)
+{
+    void* const pMemory = GetAllocator()->Allocate(sizeof(ResourceBlock), 16);
+    ResourceBlock* const pBlock = !pMemory ? nullptr : new (pMemory) ResourceBlock(pPath);
+    Resource* const pResource = &pBlock->tResource;
+    EnableShared<Resource>* const pShared = pResource;
+    if (pShared)
+        WeakRef<Resource>(pResource, pBlock).Swap(pShared->tSelf);
+    return SharedRef<Resource>(pResource, pBlock);
+}
+
+// Gives the resource for a request, making it and entering it in the map when it is not loaded yet.
+// 0x0000000140587E50
+LoadResult sub_0000000140587E50(LoadRequest tRequest)
+{
+    SharedRef<Resource> tResource;
+    ScopedLock tLock(&g_0000000141D3A148);
+    tResource = sub_00000001404C6E90(tRequest.pPath);
+    const bool bLoaded = tResource.pObject != nullptr;
+    if (!tResource.pObject)
+    {
+        tResource = MakeResource(tRequest.pPath);
+        {
+            const Path tPath(tRequest.pPath);
+            sub_000000014054C350(&g_0000000141BBFD00, tPath) = tResource;
+        }
+        tResource.pObject->bRequested = true;
+    }
+    return LoadResult(tResource, bLoaded);
 }

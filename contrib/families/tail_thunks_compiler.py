@@ -8,7 +8,7 @@ import tail_thunks
 from familylib import image, functions, taken, short, full, fn_name
 
 NOT_TARGETS = ('middleware', 'protected', 'missing', 'reconstructed')
-SKIP = {'1415AAAD0'}
+SKIP = {'14151C410'}
 
 
 def _parse(v, ln):

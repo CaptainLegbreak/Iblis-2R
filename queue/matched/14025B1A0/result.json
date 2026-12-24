@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014025B1A0",
+ "target": "sub_000000014025B1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, RefCount_14025B1A0::AddUse, RefCount_14025B1A0::Release, Shared_14025B1A0::Shared_14025B1A0, Shared_14025B1A0::~Shared_14025B1A0, String_14025B1A0::String_14025B1A0, String_14025B1A0::~String_14025B1A0, Captures_14025B1A0::Captures_14025B1A0, Captures_14025B1A0::~Captures_14025B1A0, Lambda_14025B1A0::Lambda_14025B1A0, Lambda_14025B1A0::~Lambda_14025B1A0, Holder_14025B1A0::Holder_14025B1A0, move, Storage_14025B1A0::Storage_14025B1A0, Storage_14025B1A0::Set, Job_14025B1A0::Job_14025B1A0, Job_14025B1A0::Set, JobPointer_14025B1A0::JobPointer_14025B1A0, JobPointer_14025B1A0::~JobPointer_14025B1A0, Submit"
+ ],
+ "functions_verified": [
+  "0x000000014025B1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "de5b8070d82b6637f12aa95afa02fb327c07989ebfc15db1f30e6eeb626466a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:43:23",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:26:51",
+  "released": "2026-12-17 07:31:13",
+  "reason": "Four probes:192/native196, memorytypeCMP vsnativeMOV EAX+CMP twice; RBXsave shrinkwrap afterinventory vsnativebeforeUI. First/Page helpers and explicit callback-refreshedtype inert; labelledmemcmp changeslayout butrelocation offsetmismatch. Protectedresolver staysopaqueexternal.",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_00000001401E3EB0+0x23: sub_0000000140C088E0 is marked 0x140c088e0 but the original uses 0x17846f320",
+  "best": true
+ }
+]

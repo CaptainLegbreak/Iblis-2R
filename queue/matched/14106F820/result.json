@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014106F820",
+ "target": "ValueVector_14106F820::ValueVector_14106F820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Value_1410690F0::Value_1410690F0, Value_1410690F0::SharedCtor, ValueVector_14106F820::Assign, CopyRange_14106F820"
+ ],
+ "functions_verified": [
+  "0x000000014106F820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "270e3a250ce7589d85575401b0982a08f1d9f511e8dae2a9461e6e153ea1a6ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:00:08",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:37:55",
+   "released": "2026-12-20 01:45:23",
+   "reason": "all but loop regs match (std:c++17; has_bits and cached as two dword stores). Original holds Allocate result in rbx from the call (saved in prologue) and walks elements unbiased; ours shrink-wraps rbx and biases it by +0x10. Tried for/while, dest ptr, inline helper, vtbl member forms, ctor+MergeFrom split.",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "sub_000000014106F820+0x5a: sub_0000000140B3AC60 is marked 0x140b3ac60 but the original uses 0x13112879d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:02:22"
+}

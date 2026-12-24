@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:35:43",
+  "released": "2026-12-12 06:37:37",
+  "reason": "not a game target: Microsoft C++ runtime (ctype<wchar_t>::do_is forwarding to _Getwctypes), runtime range 0x141540000-0x1415AFFFF missed by library identity; one compile",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001414D6310+0x17: _Getwctypes has no address marker; the original uses 0x1414df5f8. Declare it with a trailing \"// 0x00000001414df5f8\""
+ }
+]

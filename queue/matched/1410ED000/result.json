@@ -3,7 +3,7 @@
  "va": "0x00000001410ED000",
  "target": "sub_00000001410ED000",
  "problems": [
-  "bodies not compared (no marker and not used by the target): CopyBound_1410ED000"
+  "bodies not compared (no marker and not used by the target): GetAllocator_00000001410ED000, Helper_00000001410ED000::Helper_00000001410ED000, operator new"
  ],
  "functions_verified": [
   "0x00000001410ED000"
@@ -12,26 +12,36 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "d715a19c66737f563a9a0901249bf381dd9bdbdfc106f73357913784d99a224a",
+ "source_sha256": "35d0f07727bc09661ce8b7678c74b77176b589cf48ffa5295b0617cb37c04e8a",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:48:05",
- "contributor": "claude-cloud7",
- "chat": "2r-l7c7",
- "attempts": 1,
+ "time": "2026-12-14 13:26:57",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:51:23",
+ "verified": "2026-12-15 23:10:41",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T00:49:41Z",
+   "verified": "2026-12-22T21:35:00Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

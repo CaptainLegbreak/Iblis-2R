@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406E4A00",
+ "target": "sub_00000001406E4A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1406E4A00::Object_1406E4A00, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001406E4A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e4d4a3ed347f9a4164c308fd7b6c4bea915220a753fb5e19b77424b19d95f5d3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:33:37",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:04:46",
+   "released": "2026-12-13 10:10:49",
+   "reason": "matches except the null return: original returns zero via xor ecx,ecx; mov eax,ecx; see NOTES.md",
+   "compiles": 14,
+   "distance": 1002,
+   "last_problem": "sub_00000001406E4A00: ours is 97 bytes, the original is 101",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

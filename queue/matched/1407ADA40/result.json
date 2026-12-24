@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407ADA40",
+ "target": "sub_00000001407ADA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_1407ADA40::AddRef, Shared_1407ADA40::Release"
+ ],
+ "functions_verified": [
+  "0x00000001407ADA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f80cb7f484e1729921e10c64601d8bf52964aac9116cee3261bc5efea61ddbab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:16:08",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:22:52"
+}

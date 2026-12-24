@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:54:34",
+  "released": "2026-12-16 20:58:37",
+  "reason": "Ordinary157B lookup fails relocation order at +1E: data before count; key delayed past empty check and matched record reused. Cached range/key/helper probes flat; volatile diagnostics rejected. Real lookup types needed.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001405DB9A0+0x1e: g_0000000141996CF0 is marked 0x141996cf0 but the original uses 0x141996cf8",
+  "best": true
+ }
+]

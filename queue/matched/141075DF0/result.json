@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141075DF0",
+ "target": "Owner_141075DF0::sub_0000000141075DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_141075DF0::Get, BoundArgs_141075DF0::BoundArgs_141075DF0, Bound_141075DF0::Bound_141075DF0, Bound_141075DF0::Bound_141075DF0, Impl_141075DF0::Impl_141075DF0, Function_141075DF0::Function_141075DF0, Function_141075DF0::Function_141075DF0, Function_141075DF0::~Function_141075DF0, Function_141075DF0::Get, Function_141075DF0::Reset, ScopedConnection_141075DF0::ScopedConnection_141075DF0, ScopedConnection_141075DF0::~ScopedConnection_141075DF0, HashKey_140B95090"
+ ],
+ "functions_verified": [
+  "0x0000000140B95090",
+  "0x0000000141075DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "43b4997402d426bf6dee022a2f6547957f2032eb7539f55d1d8a278ca1a2dfaf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:23:24",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:43:24",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

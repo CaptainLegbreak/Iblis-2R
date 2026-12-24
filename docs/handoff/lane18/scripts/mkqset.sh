@@ -33,9 +33,9 @@ struct D2BitBufferStrc
     uint8_t* pBuffer;                       // 0x00
 };
 
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
+struct Owner_1402C4E80;
+struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -55,7 +55,7 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 // 0x0000000$VA
 int sub_0000000$VA(Game* game, Unit* player)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)game, (Unit_14030DF30*)player);
+    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)game, (Unit_1402C4E80*)player);
     D2_ASSERT(pQuestFlags);
 
     if ($COND)

@@ -1,8 +1,0 @@
-void sub_0000000141539280(void* pArg);   // 0x0000000141539280
-
-// Forwards to 0x141539280 with a null argument.
-// 0x0000000141539270
-void sub_0000000141539270()
-{
-    sub_0000000141539280(nullptr);
-}

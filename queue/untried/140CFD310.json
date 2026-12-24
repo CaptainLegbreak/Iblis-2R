@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 05:59:26Z",
+  "reason": "same family as 140CFB620 (handle lookup + out-pointer getter returning codes through one variable in ecx); blocked the same way, see work/140CFB620/NOTES.md"
+ }
+]

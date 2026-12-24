@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:00:57",
+  "released": "2026-12-17 02:04:34",
+  "reason": "Normalized160/161B near: explicit left nullresult restoresSETE/rightLEA, but returnepilogue placement and arg5MOVimm vsnativeMOVEAX/store differ. Commonselect151, bool152. Actual33E4C0 body missing; no normalizationmasking.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001402F3940: ours is 174 bytes, the original is 161",
+  "best": true
+ }
+]

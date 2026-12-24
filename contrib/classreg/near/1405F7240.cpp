@@ -17,7 +17,7 @@ typedef struct _RTL_CRITICAL_SECTION
 } CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern CRITICAL_SECTION g_0000000141E293C8;   // 0x0000000141E293C8
+extern CRITICAL_SECTION g_0000000141D3A148;   // 0x0000000141D3A148
 
 struct IAllocator_415AEB00
 {
@@ -27,7 +27,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // The reference counts of a shared object.
 class __declspec(novtable) RefCount
@@ -150,13 +150,13 @@ template <class T> struct WeakRef
 // The path of a resource.
 struct Path
 {
-    explicit Path(const char* pText);   // 0x0000000140069D50
+    explicit Path(const char* pText);   // 0x0000000140064800
     ~Path()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
             char* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            sub_0000000140B3AC60()->Free(pOld);
         }
     }
 
@@ -168,7 +168,7 @@ struct Path
 
 struct ResourceBase
 {
-    explicit ResourceBase(const char* pPath);   // 0x00000001406DC600
+    explicit ResourceBase(const char* pPath);   // 0x000000014066C9D0
     virtual void* DeletingDestructor(unsigned int nFlags);
 
     char _pad08[0x128 - 0x08];
@@ -225,10 +225,10 @@ struct Bounds
         _mm_storeu_ps(aMaximum, _mm_setr_ps(-3.4028234663852886e+38f, -3.4028234663852886e+38f, -3.4028234663852886e+38f, 1.0f));
     }
 };
-struct Resource : ResourceBase, EnableShared<Resource>   // vtable 0x0000000141748368
+struct Resource : ResourceBase, EnableShared<Resource>   // vtable 0x000000014165B798
 {
     __forceinline explicit Resource(const char* pPath) : ResourceBase(pPath) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140702070
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140692440
 
     Name tName;                               // 0x168
     InlineVector<Record<0xC0>, 16> tFirst;    // 0x220
@@ -238,26 +238,26 @@ struct Resource : ResourceBase, EnableShared<Resource>   // vtable 0x00000001417
     Bounds tBounds;                           // 0x1150
 };
 // The counts with the resource in place.
-struct ResourceBlock : RefCount   // vtable 0x00000001417320F0
+struct ResourceBlock : RefCount   // vtable 0x0000000141645AF8
 {
     __forceinline explicit ResourceBlock(const char* pPath) : tResource(pPath) {}
     void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
-    int GetDeleter() override;    // 0x0000000140087430
-    void Destroy() override;      // 0x0000000140087420
-    void DeleteThis() override;   // 0x0000000140087400
+    int GetDeleter() override;    // 0x0000000140078600
+    void Destroy() override;      // 0x00000001400785F0
+    void DeleteThis() override;   // 0x00000001400785D0
 
     Resource tResource;   // 0x10
 };
 
-SharedRef<Resource> sub_0000000140535730(const char* pPath);   // 0x0000000140535730
+SharedRef<Resource> sub_00000001404C6E90(const char* pPath);   // 0x00000001404C6E90
 // The loaded resources by path; the map is a single static object.
 struct ResourceMap;
-WeakRef<Resource>& sub_00000001405BAE20(ResourceMap* pMap, const Path& tPath);   // 0x00000001405BAE20
+WeakRef<Resource>& sub_000000014054C350(ResourceMap* pMap, const Path& tPath);   // 0x000000014054C350
 extern ResourceMap g_0000000141BBFD00;   // 0x0000000141BBFD00
 
 struct LoadRequest
 {
-    ~LoadRequest();   // 0x0000000140066270
+    ~LoadRequest();   // 0x0000000140061370
 
     const char* pPath;       // 0x00
     char _pad08[0xE0];
@@ -288,19 +288,19 @@ __forceinline SharedRef<Resource> MakeResource(const char* pPath)
 }
 
 // Gives the resource for a request, making it and entering it in the map when it is not loaded yet.
-// 0x00000001405F7240
-LoadResult sub_00000001405F7240(LoadRequest tRequest)
+// 0x00000001405883E0
+LoadResult sub_00000001405883E0(LoadRequest tRequest)
 {
     SharedRef<Resource> tResource;
-    ScopedLock tLock(&g_0000000141E293C8);
-    tResource = sub_0000000140535730(tRequest.pPath);
+    ScopedLock tLock(&g_0000000141D3A148);
+    tResource = sub_00000001404C6E90(tRequest.pPath);
     const bool bLoaded = tResource.pObject != nullptr;
     if (!tResource.pObject)
     {
         tResource = MakeResource(tRequest.pPath);
         {
             const Path tPath(tRequest.pPath);
-            sub_00000001405BAE20(&g_0000000141BBFD00, tPath) = tResource;
+            sub_000000014054C350(&g_0000000141BBFD00, tPath) = tResource;
         }
         tResource.pObject->bRequested = true;
     }

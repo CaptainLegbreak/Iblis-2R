@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140120330",
+ "target": "sub_0000000140120330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallCallback_140120330::SmallCallback_140120330, SmallCallback_140120330::~SmallCallback_140120330, Argument_140120330::Argument_140120330, Argument_140120330::~Argument_140120330"
+ ],
+ "functions_verified": [
+  "0x0000000140120330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d57643feaf963d493d493e5ff21060bab18445074f161f3d76498bdfbd00dbd3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:37:04",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:51:40Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

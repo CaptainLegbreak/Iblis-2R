@@ -3,7 +3,7 @@
 
   ltcg_unwindtest.py
 
-0x1405E89F0 saves two registers late, after a setup of an argument 0x1405EABA0 never reads. (The test takes that argument
+0x140579E40 saves two registers late, after a setup of an argument 0x14057C000 never reads. (The test takes that argument
 as reviewed by itself, whatever the table says.)
 1. With the setup taken out, the code and the whole unwind record equal the original's: EQUAL.
 2. Must fail: the codes left where they were.
@@ -17,7 +17,7 @@ from common import *
 import ltcg
 import match
 
-VA, CALLEE = 0x1405E89F0, 0x1405EABA0
+VA, CALLEE = 0x140579E40, 0x14057C000
 SRC = os.path.join(HERE, 'ltcg_tests', 'unwind_%X.cpp' % VA)
 img = Image(settings()['image'])
 table, reviewed, move = ltcg.table, ltcg.reviewed, ltcg._move_unwind_codes

@@ -31,39 +31,39 @@ struct D2ActiveRoomStrc
     D2SeedStrc tSeed;                       // 0xA0
 };
 struct D2UnitStrc;
-struct MonPlace_1403619E0
+struct MonPlace_1403165B0
 {
     char p00[0x14];
     int nFirst;                             // 0x14
     int nCount;                             // 0x18
     char p1C[0x70];
 };
-struct DataTables_1403619E0
+struct DataTables_1403165B0
 {
     char p0000[0x100];
-    MonPlace_1403619E0* pPlaces;         // 0x0100
+    MonPlace_1403165B0* pPlaces;         // 0x0100
     int nPlaces;                            // 0x0108
     char p010C[0xF8C];
     short* pPlaceMonsters;                  // 0x1098
 };
-struct DataTablesSlot_1403619E0
+struct DataTablesSlot_1403165B0
 {
-    DataTables_1403619E0* pTables;       // 0x00
+    DataTables_1403165B0* pTables;       // 0x00
     void* pUnused;                          // 0x08
 };
-extern DataTablesSlot_1403619E0 g_aDataTables[];   // 0x0000000141E14C40
+extern DataTablesSlot_1403165B0 g_aDataTables[];   // 0x0000000141D259C0
 // iblis: differs the same records under the type names this unit uses
-struct SpawnStats_1403619E0
+struct SpawnStats_1403165B0
 {
     char p000[0x2D0];
     int nSpawned;                           // 0x2D0
 };
-struct SpawnArea_1403619E0
+struct SpawnArea_1403165B0
 {
     char p00[0xD];
     unsigned char nPlace;                   // 0x0D
 };
-struct SpawnArgs_140430680
+struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -79,16 +79,16 @@ struct SpawnArgs_140430680
     int n34;                                // 0x34
     void* pExtra = nullptr;                 // 0x38
 };
-D2UnitStrc* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
-void sub_0000000140436870(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x0000000140436870
+D2UnitStrc* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EABE0
 
-inline DataTables_1403619E0* GetTables(unsigned char nVersion)
+inline DataTables_1403165B0* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pTables;
 }
 
-inline MonPlace_1403619E0* GetPlace(DataTables_1403619E0* pTables, int nPlace)
+inline MonPlace_1403165B0* GetPlace(DataTables_1403165B0* pTables, int nPlace)
 {
     if (nPlace >= pTables->nPlaces)
         return nullptr;
@@ -181,7 +181,7 @@ inline void GetCoords(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords)
 }
 inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned short nFlags)
 {
-    SpawnArgs_140430680 tArgs;
+    SpawnArgs_1403E4640 tArgs;
     tArgs.n20 = 0;
     tArgs.nClassId = nClassId;
     tArgs.nMode = nMode;
@@ -196,10 +196,10 @@ inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int 
 }
 
 // Puts one monster of the area's group at a random free place of the room.
-// 0x00000001403619E0
-void sub_00000001403619E0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, SpawnStats_1403619E0* pStats, SpawnArea_1403619E0* pArea)
+// 0x00000001403165B0
+void sub_00000001403165B0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, SpawnStats_1403165B0* pStats, SpawnArea_1403165B0* pArea)
 {
-    DataTables_1403619E0* pTables = GetTables(pGame->nItemsTxtVersion);
+    DataTables_1403165B0* pTables = GetTables(pGame->nItemsTxtVersion);
     const unsigned char nPlace = pArea->nPlace;
     if (nPlace >= pTables->nPlaces)
         return;
@@ -219,7 +219,7 @@ void sub_00000001403619E0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, SpawnStats
     {
         const int nX = RollLimited(pSeed, nWidth) + nLeft;
         const int nY = RollLimited(pSeed, nHeight) + nTop;
-        SpawnArgs_140430680 tArgs;
+        SpawnArgs_1403E4640 tArgs;
 {{q:            tArgs.n20 = 0;
             tArgs.nClassId = nMonster;
             tArgs.nMode = 1;
@@ -326,7 +326,7 @@ void sub_00000001403619E0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, SpawnStats
 }}            D2UnitStrc* pMonster = Spawn(&tArgs);
             if (pMonster)
             {
-                sub_0000000140436870(pGame, pMonster, nullptr, 8);
+                sub_00000001403EABE0(pGame, pMonster, nullptr, 8);
                 pStats->nSpawned++;
             }
             return;

@@ -2,45 +2,21 @@
  "status": "MATCHED",
  "va": "0x000000014023FEC0",
  "target": "sub_000000014023FEC0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014023FEC0"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0xfb4",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
- "pgo": [],
+ "ltcg": [],
  "imports": {},
- "source_sha256": "3be34c1f98b3b064199e72f1ec11fb18fae35eea809f4e69e901be09bda025c5",
+ "source_sha256": "5e8b9032b13199e505ebf51ba8a0786e2968f06e1ba59427a24ad7f3412d87dd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 05:07:43",
- "contributor": "esk",
- "chat": "2r-lanes0709-esk",
+ "time": "2026-12-12 10:29:34",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 04:23:12",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:56:28Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
 }

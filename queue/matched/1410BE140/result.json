@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410BE140",
+ "target": "Value_1410BEAC0::FindMember",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_1410BEAC0::ShortString::GetLength, Value_1410BEAC0::Value_1410BEAC0, Value_1410BEAC0::SetStringRaw, Value_1410BEAC0::GetStringPointer, Value_1410BEAC0::SetStringPointer, Value_1410BEAC0::GetMembersPointer, Value_1410BEAC0::GetString, Value_1410BEAC0::GetStringLength, Value_1410BEAC0::MemberBegin, Value_1410BEAC0::MemberEnd, Value_1410BEAC0::StringEqual, Value_1410BEAC0::FindMemberByValue, StrLen"
+ ],
+ "functions_verified": [
+  "0x00000001410BE140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "683111c84ef8f51a9c0b2d96b7b90c8f780e373d9a547430cccab0bd7c8e50d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:06",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

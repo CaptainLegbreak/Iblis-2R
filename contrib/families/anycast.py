@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""EnTT meta_any::try_cast<Type>, one instance per type (0x1405A4B90 and its 124 kin, all 219 bytes).
+"""EnTT meta_any::try_cast<Type>, one instance per type (0x140536260 and its 124 kin, all 219 bytes).
 
   python -I contrib/families/anycast.py scan                 list the open members (VA)
   python -I contrib/families/anycast.py gen 0xVA             print the candidate for one member
   contrib/families/run.sh anycast <chat id> contrib/families/anycast_slices/lane<N>.txt   (one lane's slice)
 
 Each member calls the type's node accessor (static descriptor), its type-id function twice (index, id), and one of
-two base finders (0x140548C50 or 0x1405EDE80); the any's operation numbers (type, data) come from the code. The
+two base finders (0x1404DA400 or 0x1404DA400); the any's operation numbers (type, data) come from the code. The
 generated source compares equal as is: run tools/match.py 0xVA and submit.
 
 What made it match (docs/MATCHING_LESSONS.md has the general rules):
@@ -132,7 +132,7 @@ const void* sub_@VA16@(const Any_@VA@* pAny)
 '''
 
 SIZE = 219
-TEMPLATE_VA = 0x1405A4B90
+TEMPLATE_VA = 0x140536260
 
 
 def proto(v):

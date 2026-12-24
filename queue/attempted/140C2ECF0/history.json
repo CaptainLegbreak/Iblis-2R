@@ -1,13 +1,12 @@
 [
  {
-  "chat": "2r-l7c7",
-  "contributor": "claude-cloud7",
-  "claimed": "2026-12-19 23:12:44",
-  "released": "2026-12-19 23:22:42",
-  "reason": "branch shapes in the second half; notes in NOTES.md",
-  "compiles": 10,
-  "distance": 1009,
-  "last_problem": "sub_0000000140C2ECF0: ours is 196 bytes, the original is 210",
-  "best": true
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "2 sub_0000000140C2ECF0: ours is 435 bytes, the original is 368 bodies not compared (no marker and not used by the target): String_140C2ECF0::Init, Construct_140C2",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_0000000140C2ECF0: ours is 435 bytes, the original is 368 bodies not compared (no marker and not used by the target): String_140C2ECF0::Init, Construct_140C2"
  }
 ]

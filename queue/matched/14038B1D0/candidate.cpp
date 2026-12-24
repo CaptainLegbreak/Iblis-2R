@@ -1,35 +1,11 @@
+struct Game_14032D230;
 struct Unit;
-struct Quest {
-    int id;
-    unsigned char reserved[254];
-    bool found;
-    unsigned char padding[525];
-    Quest* next;
-};
-struct QuestList {
-    Quest* first;
-};
-struct Game {
-    unsigned char reserved[260];
-    unsigned char difficulty;
-    unsigned char padding[8403];
-    QuestList* quests;
-};
-void* GetPlayerData(Unit*); // 0x14027D6D0
-struct Inventory;
-Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
+void sub_000000014032D230(Game_14032D230* pGame, Unit* pUnit, int nMode);   // 0x000000014032D230
+struct Arg { void* a; void* b; };
 
-// 0x14038B1D0
-void sub_000000014038B1D0(Game* game, Unit* player)
+// 0x000000014038B1D0
+int sub_000000014038B1D0(void* p, Arg* arg)
 {
-    unsigned char difficulty = game->difficulty;
-    void* data = GetPlayerData(player);
-    if (((void*)ITEMS_FindQuestItemInInventory((Inventory*)data, 543515497, difficulty))) {
-        Quest* quest = game->quests ? game->quests->first : nullptr;
-        while (quest && quest->id != 33)
-            quest = quest->next;
-        if (quest)
-            quest->found = true;
-    }
-
+    sub_000000014032D230((Game_14032D230*)p, (Unit*)arg->b, 10);
+    return 1;
 }

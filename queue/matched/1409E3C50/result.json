@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409E3C50",
+ "target": "SlotTable_1409E3C50::SetValues",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E3C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a7a297dff7d283daf9aa4fed95f49f30719ab7dd1e7d64f72cc3c9cf4c7a8c7b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:53:39",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:54:47"
+}

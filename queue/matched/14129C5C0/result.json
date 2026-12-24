@@ -1,35 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x000000014129C5C0",
- "target": "Message_000000014129C5C0::MergeFrom",
+ "target": "Registry_14129C5C0::sub_000000014129C5C0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, TryAddRef, Function_14129C5C0::Get, Function_14129C5C0::operator(), ParseFunction_14129C5C0::Get, ParseFunction_14129C5C0::operator(), Shared_14129C5C0::Shared_14129C5C0, Shared_14129C5C0::Shared_14129C5C0, Shared_14129C5C0::Shared_14129C5C0, Shared_14129C5C0::~Shared_14129C5C0, Shared_14129C5C0::Swap, Shared_14129C5C0::Assign, Shared_14129C5C0::Assign, Bound_14129FD70::Bound_14129FD70, Bound_14129FD70::Get, Bound_14129FD70::~Bound_14129FD70, Text_14129FD70::Text_14129FD70, Text_14129FD70::~Text_14129FD70, std::_K$07::?$_Atomic_storage::?$_Atomic_storage, std::_K$07::?$_Atomic_integral::?$_Atomic_integral, std::_K::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::_K::?$atomic::?$atomic, std::_K::?$atomic::?$atomic, VarArray_14129C5C0::Push"
  ],
  "functions_verified": [
-  "0x000000014129C5C0"
+  "0x00000001405DB460",
+  "0x000000014129C5C0",
+  "0x000000014129FD70"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "f3ac262d3175735eb4f558c393857ed70064de5709cbd68588ca2312d76a71d9",
+ "source_sha256": "61dad4fb24c03e434da3d57d8cc753d28c43689949163679eca0fb547c9bbab3",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-19 09:05:32",
- "contributor": "freebuff-cloud",
- "chat": "2r-fc18",
+ "opt": null,
+ "time": "2026-12-22 09:46:30",
+ "contributor": "claude",
+ "chat": "2r-pty9",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 02:33:46",
+ "verified": "2026-12-22 10:01:39",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T13:16:16Z",
+   "verified": "2026-12-23T01:08:04Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   }

@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141067620",
+ "target": "Owner_141067620::sub_0000000141067620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, AllocFrom, FunctionImplBase::FunctionImplBase, Slot_141067620::Get, BoundArgs_141067620::BoundArgs_141067620, Bound_141067620::Bound_141067620, Bound_141067620::Bound_141067620, Holder_141067620::Holder_141067620, Impl1_141067620::Impl1_141067620, Impl2_141067620::Impl2_141067620, Function_141067620::~Function_141067620, Function_141067620::Get, Function_141067620::Reset, CallableInfo_1410EB8F0C::CallableInfo_1410EB8F0C, Callback_141067620::Get, Callback_141067620::Callback_141067620, Handler_141067620::Handler_141067620, Handler_141067620::operator new, ?0UImpl1_141067620, Subscribe_141067620, ?0UImpl2_141067620, Subscribe_141067620"
+ ],
+ "functions_verified": [
+  "0x0000000141067620"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x186",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x303",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4aa070fac890576729ce06c5dd0a023ce1ad8d3a35804cff6564b47a79dcdfff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:06:43",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:47:49Z",
+  "released": "2026-12-24 04:52:16Z",
+  "reason": "Full primary kick/parameter/ratio/text hierarchy three bodies1148->1156->1152/native1152; final27 stack-home operand bytes only, stock equiv refuses15/15, no EQUAL; preserve actual8source slots/initialized output staging, no layout forcing",
+  "compiles": 5,
+  "distance": 27,
+  "last_problem": "SKILLDESC_DrawKickDamage: 27 byte(s) differ, first at +0x26: ours 78 48 8b 84 24 e8 00 00 / original 70 48 8b 84 24 e8 00 00",
+  "best": true
+ }
+]

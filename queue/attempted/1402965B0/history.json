@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 02:23:36Z",
+  "released": "2026-12-22 02:31:46Z",
+  "reason": "monster per-mode frame value (MonStats2 frame ids -> datatables +0x218 table; act 2 overrides for base id 0 and 170 from 0x14156FE70/0x14156FEF0). Draft in work/ has the logic; the original keeps __ImageBase in r12 for all three global arrays ([r12+idx*8+rva]) and reads the frame id before the version, ours keeps &g_aDataTables in r12 and addresses the override tables rip-relative (459 vs 441 B). Sized extern arrays, const variants and an inline lookup helper did not change it",
+  "compiles": 8,
+  "distance": 1018,
+  "last_problem": "sub_00000001402965B0: ours is 459 bytes, the original is 441",
+  "best": true
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140789F10",
+ "target": "sub_0000000140789F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mask3_140789F10::Any, LessThan"
+ ],
+ "functions_verified": [
+  "0x0000000140789F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "88af2d78f814b9e0181fcc5372da866f726f6babd6e70578d980b34c5339902a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:20:38",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

@@ -106,7 +106,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -120,9 +120,9 @@ struct D2PotionCodesStrc
 };
 extern const D2PotionCodesStrc g_aFindPotionCodes[15];   // 0x000000014164E460
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
-D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x0000000140212520
+D2SkillsTxt* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 
 inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
@@ -145,20 +145,20 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 
 inline int SKILLS_GetParam1(D2GameStrc* pGame, int nSkillId)
 {
-    D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    D2SkillsTxt* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
     return pSkillsTxt ? pSkillsTxt->nParam1 : 0;
 }
 
 inline int SKILLS_GetParam2(D2GameStrc* pGame, int nSkillId)
 {
-    D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    D2SkillsTxt* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
     if (!(pSkillsTxt)) { return 0; } else { return pSkillsTxt->nParam2; }
 }
 
 // The monster class that a summoning skill brings here: by difficulty and act, one of three kinds by the skill's two
 // chances. 0 where there is none.
-// 0x000000014046EFE0
-int sub_000000014046EFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId)
+// 0x0000000140423860
+int sub_0000000140423860(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)

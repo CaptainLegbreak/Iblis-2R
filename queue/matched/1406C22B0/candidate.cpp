@@ -1,18 +1,11 @@
-// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141745F60[];   // 0x0000000141745F60
+// Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::~ItemChronicleAdded, as protoc wrote it in item_chronicle_added.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "item_chronicle_added.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Callable
-{
-    void** pVtbl;
-    void* pCapture;
-};
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::ItemChronicleAdded() {}
 
-// 0x00000001406C22B0
-Callable* sub_00000001406C22B0(const Callable* pThis, Callable* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pCapture = pThis->pCapture;
-    pWhere->pVtbl = g_0000000141745F60;
-    return pWhere;
-}
+// 0x00000001406C22B0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded

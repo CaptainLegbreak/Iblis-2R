@@ -1,24 +1,99 @@
-#include "D2R/Allocator.h"
-extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
-extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
-struct SmallArray_00000001407ECC80;
-void sub_0000000140F0A650(SmallArray_00000001407ECC80* pArray);   // 0x0000000140F0A650
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
-extern char g_000000014171B3F0[];   // 0x000000014171B3F0
+#include <cstring>
 
-// Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
-// asked to.
-// 0x0000000140EDE340
-void* sub_0000000140EDE340(void* pObject, unsigned int nFlags)
+struct Entry_140EDE340
 {
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417AFCB8;
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject) + 0x18) = vt_DerivedSecond_140FBD990;
-    sub_0000000140F0A650((SmallArray_00000001407ECC80*)(reinterpret_cast<char*>(pObject) + 0x30));
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject) + 0x18) = g_00000001417320E0;
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014171B3F0;
-    if (nFlags & 1)
+    char aUnknown00[0x30];
+    const char* szName;                     // 0x30
+};
+struct EntryView_140EDE340
+{
+    Entry_140EDE340** pData;             // 0x00
+    unsigned int nCount;                    // 0x08
+
+    EntryView_140EDE340(const EntryView_140EDE340& t) : pData(t.pData), nCount(t.nCount) {}
+    Entry_140EDE340* operator[](unsigned int nIndex) const { return pData[nIndex]; }
+};
+struct Registry_140EDE340
+{
+    char aUnknown00[0x1C];
+    unsigned int nFirst;                    // 0x1C
+    EntryView_140EDE340 tEntries;        // 0x20
+};
+struct Index_140EDE340
+{
+    unsigned int nValue;
+    Index_140EDE340(unsigned int n) : nValue(n) {}
+};
+extern Registry_140EDE340* g_0000000141D1FB60;   // 0x0000000141D1FB60
+// iblis: differs the earlier declaration only holds the 64 bits; this function reads the registry behind them
+extern int g_0000000141C48F60;   // 0x0000000141C48F60
+
+struct Class_140EDE340
+{
+    char aUnknown00[0x30];
+    void** ppProperties;                    // 0x30
+};
+struct Object_140EDE340
+{
+    virtual void Vf0();
+    virtual void Vf1();
+    virtual void Vf2();
+    virtual void Vf3();
+    virtual void Vf4();
+    virtual Class_140EDE340* GetClass();    // 0x28
+
+    bool SetByIndex(unsigned int nIndex, const void* pValue);
+    bool SetConnectedPins(const void* pValue);
+};
+unsigned char sub_00000001407854A0(Object_140EDE340* pObject, void* pProperty, const void* pValue);   // 0x00000001407854A0
+// iblis: differs the callee leaves its result in al and this function tests it; the pointers are named for this property
+
+inline bool Object_140EDE340::SetByIndex(unsigned int nIndex, const void* pValue)
+{
+    void* pProperty = GetClass()->ppProperties[nIndex];
+    return sub_00000001407854A0(this, pProperty, pValue) != 0;
+}
+
+__forceinline unsigned int Length_140EDE340(const char* sz)
+{
+    unsigned long long n = static_cast<unsigned long long>(-1);
+    do
+        ++n;
+    while (sz[n]);
+    return static_cast<unsigned int>(n);
+}
+__forceinline bool Same_140EDE340(const char* szFirst, unsigned int nFirst, const char* szSecond, unsigned int nSecond)
+{
+    if (nFirst != nSecond)
+        return false;
+    const int nOrder = memcmp(szFirst, szSecond, nSecond);
+    return nOrder == 0;
+}
+__forceinline Index_140EDE340 Find_140EDE340(EntryView_140EDE340 tEntries, const char* szName, unsigned int nLength)
+{
+    const EntryView_140EDE340& tView = tEntries;
+    for (unsigned int nIndex = 0; nIndex < tView.nCount; ++nIndex)
     {
-        GetAllocator()->Free(pObject);
+        const Entry_140EDE340* pEntry = tView[nIndex];
+        if (pEntry->szName)
+        {
+            if (Same_140EDE340(szName, nLength, pEntry->szName, Length_140EDE340(pEntry->szName)))
+                return nIndex;
+        }
     }
-    return pObject;
+    return g_0000000141C48F60;
+}
+// 0x0000000140F37990's lookup, inlined here: the registry's first index plus the name's place, or the invalid one when it isn't there.
+__forceinline unsigned int Lookup_140EDE340(const char* szName, unsigned int nLength)
+{
+    const Registry_140EDE340* pRegistry = g_0000000141D1FB60;
+    return pRegistry->nFirst + Find_140EDE340(pRegistry->tEntries, szName, nLength).nValue;
+}
+
+// Sets the property "ConnectedPins", whose index is looked up the first time.
+// 0x0000000140EDE340
+bool Object_140EDE340::SetConnectedPins(const void* pValue)
+{
+    static const unsigned int s_nIndex = Lookup_140EDE340("ConnectedPins", 13);
+    return SetByIndex(s_nIndex, pValue);
 }

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140179760",
+ "target": "sub_0000000140179760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, Clamp, TWEEN_UpdateValue, Min, Max"
+ ],
+ "functions_verified": [
+  "0x00000001401796B0",
+  "0x0000000140179760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1f534bad18901e97fce834f54d8476fa02b26fd79469020bc07e935cbb348792",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:58:09",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:19:13Z",
+   "released": "2026-12-22 19:23:31Z",
+   "reason": "Logic complete, 374 vs 384, candidate in work/140179760 (g1.cpp std::clamp version). Tween update: once per frame (g_141DEF188 vs g_141C81450) the step = TIME_GetNanoseconds() - g_141C81458, capped at 1e8 ns, goes to g_141C81460. If tween+0x20 != frame and total +0x18 != 0: current +0x10 += step, store the frame, t = sub_1401796B0(tween) (Ease), value +0x24 = clamp((1-t)*from + to*t, min(from,to), max(from,to)) with from +8 and to +0xC. When t == 1, switch loop +4: 1 resets current; 2 and 3 call this function again and tail-call sub_1401798E0(tween, false/true). Left: (1) the original selects max then min by pointer (cmovbe/cmova of &from/&to), loads *min, spills v to the stack and does the final hi/v pick through a pointer, the std::clamp shape with reference results; ours folds to values. A volatile pointer pick as in 1401796B0 gets the stack spill but not the order. (2) In the inline time function the original zeroes edx before mov r8, and keeps delta in rdx with the 1e8 constant in rcx.",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_0000000140179760: ours is 374 bytes, the original is 384",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

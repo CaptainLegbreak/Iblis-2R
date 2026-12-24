@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:13:29",
+  "released": "2026-12-17 04:17:11",
+  "reason": "Closest162/native164, broader mask/capacitybyte GPR +iterator branch/storephase differs, notonly2bytes. Aggregate169; explicit iteratorctor/nullreturn162; physicalout-entry169. Three groundedprobes, nofakecalleecontracts. Best162source/NOTES retained; actual64860/69FB0 bodiesunknown.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001400845E0: ours is 169 bytes, the original is 164",
+  "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:01:46Z",
+  "released": "2026-12-22 11:03:24Z",
+  "reason": "with the 0x140064A60 index passed as 0 (dropped entry), MSVC still hoists count*8 and the mask above the hash call and keeps two more saved registers; the original computes both after the call (LTCG). No better than the earlier best",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "Map_1400845E0::Find: ours is 156 bytes, the original is 164"
+ }
+]

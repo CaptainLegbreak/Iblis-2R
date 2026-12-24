@@ -10,24 +10,35 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "d0be2b92d5a0d9af646a013fc22c55e8b7f9cf5fd2608117560051ce67bd6a29",
+ "source_sha256": "818ae1dd150310615a852ecdfdc3784e852f7df50ab2b993682deeb7a5c8d1a2",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 14:17:49",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-13 16:45:19",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:44:10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
  "verified": "2026-12-15 23:46:38",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T01:08:04Z",
+   "verified": "2026-12-19T22:38:01Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
   }

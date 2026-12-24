@@ -16,7 +16,7 @@ from common import *
 
 DUMP_BASE = 0x7FF62C4C0000
 MSG = {}      # the image's pointers in .rdata carry the dump's base
-PURECALL = 0x14156F44C
+PURECALL = 0x1414E0E0C
 MARK = re.compile(r'^.*\b(\w+)\s*(?:\[\s*\])?\s*;\s*//\s*0x([0-9A-Fa-f]{16})', re.M)
 FUNC = re.compile(r'^\s*[\w:<>*&\s]+?\b(\w+)\s*\(([^)]*)\)\s*;\s*//\s*0x([0-9A-Fa-f]{16})', re.M)
 
@@ -36,7 +36,7 @@ def vtable_slots(img, va, upto):
 def parse(v):
     """(vtable VA, base destructor VA or None, class name) for a simple hand-written deleting destructor, or None."""
     text = open(os.path.join(Q, 'matched', v, 'candidate.cpp'), errors='replace').read()
-    if 'Base_14176C5F0' in text and os.path.exists(os.path.join(Q, 'matched', v, 'previous1.cpp')):
+    if 'Base_14167F0C8' in text and os.path.exists(os.path.join(Q, 'matched', v, 'previous1.cpp')):
         text = open(os.path.join(Q, 'matched', v, 'previous1.cpp'), errors='replace').read()   # as protobuf
     if 'thunk vdtor' in text or 'nFlags & 4' in text or 'nFlags' not in text:
         return None
@@ -105,16 +105,16 @@ def unit_outofline(v, dtor, name):
         '%s::%s() {}' % (name, name), '', '// %s thunk vdtor:%s' % (va_key(int(v, 16)), name), ''])
 
 
-MESSAGE_LITE_VT = 0x14176C5F0
-UNKNOWN_FIELD_SET_DTOR = 0x140A7CCF0
+MESSAGE_LITE_VT = 0x14167F0C8
+UNKNOWN_FIELD_SET_DTOR = 0x140A02FE0
 # protobuf 2.5/2.6 generated message: slot -> (declaration, default address in Message or None if always generated)
 PB_SLOTS = {
-    1: ('::std::string GetTypeName() const', 0x140A69840),
+    1: ('::std::string GetTypeName() const', 0x1409EFB30),
     2: ('%s* New() const', None),
     3: ('void Clear()', None),
     4: ('bool IsInitialized() const', None),
-    5: ('::std::string InitializationErrorString() const', 0x140A698A0),
-    6: ('void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)', 0x140A69660),
+    5: ('::std::string InitializationErrorString() const', 0x1409EFB90),
+    6: ('void CheckTypeAndMergeFrom(const ::google::protobuf::MessageLite& from)', 0x1409EF950),
     7: ('bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)', None),
     8: ('int ByteSize() const', None),
     9: ('void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const', None),
@@ -122,10 +122,10 @@ PB_SLOTS = {
     11: ('int GetCachedSize() const', None),
     12: ('void CopyFrom(const ::google::protobuf::Message& from)', None),
     13: ('void MergeFrom(const ::google::protobuf::Message& from)', None),
-    14: ('void DiscardUnknownFields()', 0x140A69960),
-    15: ('int SpaceUsed() const', 0x140A69B70),
+    14: ('void DiscardUnknownFields()', 0x1409EFC50),
+    15: ('int SpaceUsed() const', 0x1409EFE60),
     16: ('void SetCachedSize(int size) const', None),
-    17: ('const ::google::protobuf::Reflection* GetReflection() const', 0x140711E60),
+    17: ('const ::google::protobuf::Reflection* GetReflection() const', 0x1406A2160),
     18: ('::google::protobuf::Metadata GetMetadata() const', None),
 }
 

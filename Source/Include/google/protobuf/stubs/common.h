@@ -35,7 +35,7 @@
 #ifndef GOOGLE_PROTOBUF_COMMON_H__
 #define GOOGLE_PROTOBUF_COMMON_H__
 
-// D2R: Blizzard built protobuf for release: its asserts (GetEmptyStringAlreadyInited's, 0x14071D830) are not there
+// D2R: Blizzard built protobuf for release: its asserts (GetEmptyStringAlreadyInited's, 0x1406ADB30) are not there
 #ifndef NDEBUG
 #define NDEBUG
 #endif
@@ -693,7 +693,7 @@ class LIBPROTOBUF_EXPORT LogMessage {
     : level_(level), filename_(filename), line_(line) {}
   ~LogMessage() {}
 
-  LogMessage& operator<<(const ::String_140035890& value);
+  LogMessage& operator<<(const ::String_1400357E0& value);
   inline LogMessage& operator<<(const char* value) { message_.append(value, strlen(value)); return *this; }
   LogMessage& operator<<(char value);
   LogMessage& operator<<(int value);
@@ -709,7 +709,7 @@ class LIBPROTOBUF_EXPORT LogMessage {
   LogLevel level_;
   const char* filename_;
   int line_;
-  ::String_140035890 message_;
+  ::String_1400357E0 message_;
 };
 
 // Used to make the entire "LOG(BLAH) << etc." expression have a void return
@@ -1222,11 +1222,11 @@ class LIBPROTOBUF_EXPORT MutexLockMaybe {
 
 #ifdef IBLIS_GENERATED
 // log_handler_, the silencer's count and the mutex of common.cc
-typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_140035890& message);
-extern LogHandlerInternal* log_handler_;   // 0x0000000141D0CF58
-extern int log_silencer_count_;   // 0x0000000141DEAF70
-extern Mutex* log_silencer_count_mutex_;   // 0x0000000141F25B98
-void InitLogSilencerCountOnce();   // 0x0000000140A6BF50
+typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_1400357E0& message);
+extern LogHandlerInternal* log_handler_;   // 0x0000000141C1E0A8
+extern int log_silencer_count_;   // 0x0000000141CFBD50
+extern Mutex* log_silencer_count_mutex_;   // 0x0000000141E36928
+void InitLogSilencerCountOnce();   // 0x00000001409F2240
 
 inline void LogMessage::Finish() {
   bool suppress = false;
@@ -1264,7 +1264,7 @@ namespace internal {
 
 // Checks if the buffer contains structurally-valid UTF-8.  Implemented in
 // structurally_valid.cc.
-LIBPROTOBUF_EXPORT bool IsStructurallyValidUTF8(const char* buf, int len);   // 0x0000000140A93B50
+LIBPROTOBUF_EXPORT bool IsStructurallyValidUTF8(const char* buf, int len);   // 0x0000000140A19E20
 
 }  // namespace internal
 
@@ -1313,7 +1313,7 @@ class FatalException : public std::exception {
  private:
   const char* filename_;
   const int line_;
-  const ::String_140035890 message_;
+  const ::String_1400357E0 message_;
 };
 #endif
 
@@ -1322,9 +1322,9 @@ class FatalException : public std::exception {
 using namespace std;  // Don't do this at home, kids.
 
 // D2R: Blizzard built protobuf with its own string class in place of std::string: generated code reads a
-// string field's text and length at +0 and +8 (0x1411AC9B0). The one change to this file as protobuf v2.6.1
+// string field's text and length at +0 and +8 (0x1411282F0). The one change to this file as protobuf v2.6.1
 // publishes it; a name declared here hides std::string from the using-directive above.
-typedef ::String_140035890 string;
+typedef ::String_1400357E0 string;
 
 }  // namespace protobuf
 }  // namespace google

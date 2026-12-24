@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014117CCB0",
+ "target": "Message_14117CCB0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x087c7268::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406A88E0::has_bit0, Message_1406A88E0::unknown_fields, Message_1406A88E0::ByteSize, Message_14117CCB0::has_field_18, Message_14117CCB0::field_18, Message_14117CCB0::has_field_20, Message_14117CCB0::field_20, Message_14117CCB0::has_field_28, Message_14117CCB0::field_28, Message_14117CCB0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001406A88E0",
+  "0x000000014117CCB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e81f349d59f95bb2cf0ffbb6dba564c81544cc0f9c17dd8c8959c0ba864cf3d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:19:39",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:05:44",
+   "released": "2026-12-17 04:08:33",
+   "reason": "166/163B faithfulopaque uses RDIowner/RBXtotal, nativeR11/R10 preserved through118E530 twice andA6BCC0/A6CFB0. Full118E530 bodyunknown; peerconfirmed673BUnknownSize still31diff gate. One baseline only, knownnegative family not repeated, no fakeclobbers.",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_000000014117CCB0: ours is 166 bytes, the original is 163",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

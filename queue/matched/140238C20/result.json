@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140238C20",
+ "target": "sub_0000000140238C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, MonsterFlag"
+ ],
+ "functions_verified": [
+  "0x0000000140238C20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xed",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x113",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1b83fcaf727173cfc19e91e11b30e593fd4161322659dc208de25dc5453a81d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:54:37",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

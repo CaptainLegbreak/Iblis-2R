@@ -19,7 +19,7 @@ while true; do
     if ! python3 -c "import sys; sys.path.insert(0, 'tools'); from workqueue import open_functions; sys.exit(0 if open_functions({}) else 1)"; then
         echo "queue empty: stopping"; break
     fi
-    PROMPT="You are a contributor to the Iblis-2R decompilation repo (Diablo II Resurrected build 95032), chat id ${CHAT}.
+    PROMPT="You are a contributor to the Iblis-2R decompilation repo (Diablo II Resurrected build 91923), chat id ${CHAT}.
 Read AGENTS.md and your notes in docs/notes/ (claim.py prints them). Then loop: run 'python tools/grind.py --chat ${CHAT}',
 do exactly the command on its NEXT: line, run grind again. You claim at most 7 functions at a time, give each a real
 attempt (compiles are unlimited, use --scratch freely), then submit it if EQUAL or release it with a precise reason

@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140635040",
- "target": "sub_0000000140635040",
+ "target": "EnumType_1405F6E20::sub_0000000140635040",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_140635040::~MetaHandle_140635040"
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::Release, NameMap_1405F6E20::Find, NameMap_1405F6E20::End"
  ],
  "functions_verified": [
   "0x0000000140635040"
@@ -13,14 +13,36 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "920257f2130dcebd9e3fa4084243f08d2efac09849c152f7a849215929f4fb13",
+ "source_sha256": "5df23d54d443a71b42dcf86b3d50539951435ea4d9e0077bbccd2522b36bf56c",
  "cl": "19.28.29924",
  "std": "c++17",
- "time": "2026-12-20 13:42:41",
+ "time": "2026-12-21 14:20:26",
  "contributor": "claude",
  "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 17:03:05"
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:15:45Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

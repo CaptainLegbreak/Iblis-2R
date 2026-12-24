@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:30:18",
+  "released": "2026-12-19 23:36:18",
+  "reason": "Map operator[]: logic and layout match (std <new> placement new removes the null check). Left: the original never sets rcx for 0x1404CB310 (its first parameter is unused; an LTCG dropped-arg entry for arg 0 would remove our mov rcx), and register choice: original keeps key in r14, hash constant in rbx, bucket in r15 and saves rdi only on the insert path. Tried hash helper on the string, while loop, rvalue-ref signature, inlined insert helper.",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_0000000141460340: ours is 316 bytes, the original is 323",
+  "best": true
+ }
+]

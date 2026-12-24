@@ -1,0 +1,1 @@
+Natural destructor of four String40 members and one owned hash map between the second/third string. Canonical Map_140084B00 and real095510 destroy helper. Reverse member destruction reproduces original frees, EQUAL157B first candidate. Guarded documented original image; recovered pages excluded.

@@ -1,48 +1,93 @@
+// Chained hash table rehash for a map with an out-of-line byte key; copied from verified rehash 0x140CE0550.
+using Size = unsigned long long;
 
-#include <intrin.h>
+struct DamageAllocator;
 
-class RefCount_0000000140847080
+struct DamageAllocatorVTable
 {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Destroy();
-    virtual void DeleteThis();
-
-    long volatile nUses;    // 0x08
-    long volatile nWeaks;   // 0x0C
+    void (*pfUnk00)();
+    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
+    void (*pfUnk10)();
+    void (*pfUnk18)();
+    void (*pfFree)(DamageAllocator* pAllocator, void* pMemory);
 };
 
-#pragma pack(push, 4)
-struct Entry_1401ADEB0
+struct DamageAllocator
 {
-    void* pObject;                         // 0x00
-    RefCount_0000000140847080* pRefCount;  // 0x08
-    int n10;                               // 0x10
-    void* p14;                             // 0x14
-    double f1C;                            // 0x1C
-    int n24;                               // 0x24
-    int n28;                               // 0x28
-    int n2C;                               // 0x2C
-    int n30;                               // 0x30
+    const DamageAllocatorVTable* pVTable;
+};
 
-    ~Entry_1401ADEB0()
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct BlzHashNode
+{
+    BlzHashNode* pNext;                              // +0x00
+    const void* pKey;                                // +0x08
+    unsigned long long nKeyLength;                   // +0x10
+};
+
+struct BlzHashTable
+{
+    unsigned long long nBucketCount;                 // +0x00
+    BlzHashNode** ppBuckets;                         // +0x08
+    unsigned long long nSize;                        // +0x10
+    float fMaxLoadFactor;                            // +0x18
+};
+
+unsigned long long sub_000000014005F960(const void* pKey, unsigned long long nKeyLength);   // 0x000000014005F960
+
+extern char g_0000000141E9DB40[];   // 0x141E9DB40
+
+// Rehashes the global map at 0x141E9DB40.
+// 0x1401ADEB0
+void sub_1401ADEB0(BlzHashTable* pUnused, unsigned long long nRequested)
+{
+    BlzHashTable* pMap = reinterpret_cast<BlzHashTable*>(g_0000000141E9DB40);
+    const float fSize = (float)pMap->nSize;
+    unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
+    if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
+        ++nMinimum;
+    if (nMinimum < nRequested)
+        nMinimum = nRequested;
+
+    unsigned long long nBuckets = 8;
+    while (nBuckets < nMinimum)
+        nBuckets += nBuckets;
+
+    if (nBuckets == pMap->nBucketCount && pMap->ppBuckets)
+        return;
+
+    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+    void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
+    BlzHashNode** ppNewBuckets = static_cast<BlzHashNode**>(pfAlloc(pAllocator, nBuckets * sizeof(BlzHashNode*), 16));
+    for (unsigned long long i = 0; i < nBuckets; ++i)
+        ppNewBuckets[i] = nullptr;
+
+    if (pMap->ppBuckets)
     {
-        RefCount_0000000140847080* pCount = pRefCount;
-        if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
+        for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
         {
-            pCount->Destroy();
-            if (_InterlockedExchangeAdd(&pCount->nWeaks, -1) == 1)
-                pCount->DeleteThis();
+            BlzHashNode* pNode = pMap->ppBuckets[i];
+            if (pNode)
+            {
+                const unsigned long long nMask = nBuckets - 1;
+                while (pNode)
+                {
+                    const unsigned long long nHash = sub_000000014005F960(pNode->pKey, pNode->nKeyLength);
+                    BlzHashNode* pNext = pNode->pNext;
+                    const unsigned long long nIndex = nHash & nMask;
+                    pNode->pNext = ppNewBuckets[nIndex];
+                    ppNewBuckets[nIndex] = pNode;
+                    pNode = pNext;
+                }
+            }
         }
     }
-};
-#pragma pack(pop)
 
-// Destroys a range of entries, dropping each one's shared reference.
-// 0x00000001401ADEB0
-void sub_00000001401ADEB0(Entry_1401ADEB0* pFirst, Entry_1401ADEB0* pLast)
-{
-    for (; pFirst != pLast; ++pFirst)
-        pFirst->~Entry_1401ADEB0();
+    BlzHashNode** ppOldBuckets = pMap->ppBuckets;
+    DamageAllocator* pFreeAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+    pFreeAllocator->pVTable->pfFree(pFreeAllocator, ppOldBuckets);
+    pMap->ppBuckets = ppNewBuckets;
+    pMap->nBucketCount = nBuckets;
 }

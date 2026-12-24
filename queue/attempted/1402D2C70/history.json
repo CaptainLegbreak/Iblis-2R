@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:30:40Z",
+  "released": "2026-12-24 02:01:29Z",
+  "reason": "block order around the page and body location getters, two early copies of the 0x1402D4970 call, and cmp [unit],0 against a register kept zero",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_00000001402D2C70: ours is 458 bytes, the original is 469",
+  "best": true
+ }
+]

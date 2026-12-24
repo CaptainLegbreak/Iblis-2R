@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409E9B8C",
+ "target": "thunk:vcall:C_1409E9B8C",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E9B8C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c5d630ba3545075887b91088ffcf617e1d1a1c85189695cd932ce1638ae5ee8b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:13:25",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:41:24",
+   "released": "2026-12-11 19:41:47",
+   "reason": "compiler-generated vcall thunk (??_9); markers cannot name it; see NOTES.md",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_00000001409E9B8C: 4 byte(s) differ, first at +0x3: ours 48 ff 60 50 / original ff 60 50 cc",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141179450",
+ "target": "Message_141179540::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteInt32ToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteBoolToArray, google::protobuf::internal::?A0xbb2ad5b5::Inline_WriteStringToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xbb2ad5b5::WireFormatLite_WriteDoubleToArray, Message_141179540::has_field_18, Message_141179540::field_18, Message_141179540::has_field_20, Message_141179540::field_20, Message_141179540::has_field_28, Message_141179540::field_28, Message_141179540::has_field_30, Message_141179540::field_30, Message_141179540::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x00000001409F2A80",
+  "0x0000000141179450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fcfe5f56a1741bc9a143ccf294da38d16dfc757952c77be4212d6faac2129f44",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:36:11",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 00:37:10Z",
+   "released": "2026-12-22 00:37:53Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no default instance for the member at 0x28",
+   "compiles": 5,
+   "distance": 1227,
+   "last_problem": "sub_0000000141179450: ours is 3 bytes, the original is 230",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

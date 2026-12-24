@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141339510",
+ "target": "Message_141339510::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, Inner_141339510::Clear, Message_141339510::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141339510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2c2fd58aaa8af472cfc16e19b05f04035dacb980ae25097bde521d00951e19a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:53:51",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:11:31"
+}

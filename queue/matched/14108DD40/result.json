@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108DD40",
+ "target": "Session_14108DD40::Subscribe",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14007FF80::Get, Slot_14007FF80::Clear, Binder_14108DD40::Binder_14108DD40, Binder_14108DD40::Binder_14108DD40, CallableBase_14108DD40::CallableBase_14108DD40, Payload_14108DD40::Payload_14108DD40, Payload_14108DD40::~Payload_14108DD40, Element_14106FEC0::Element_14106FEC0, Element_14106FEC0::~Element_14106FEC0, Callable_141093BF0::Callable_141093BF0, Callable_141093CB0::Callable_141093CB0, Callable_141093CF0::Callable_141093CF0, Callable_141094070::Callable_141094070, UCallable_141093BF0::?$Handler_14108DD40::?$Handler_14108DD40, UCallable_141093BF0::?$Handler_14108DD40::~?$Handler_14108DD40, UCallable_141093CB0::?$Handler_14108DD40::?$Handler_14108DD40, UCallable_141093CB0::?$Handler_14108DD40::~?$Handler_14108DD40, UCallable_141093CF0::?$Handler_14108DD40::?$Handler_14108DD40, UCallable_141093CF0::?$Handler_14108DD40::~?$Handler_14108DD40, UCallable_141094070::?$Handler_14108DD40::?$Handler_14108DD40, UCallable_141094070::?$Handler_14108DD40::~?$Handler_14108DD40"
+ ],
+ "functions_verified": [
+  "0x000000014108DD40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e0fef039b88969e50ba3e1869820f9bf9d3a173cadb66af48b373440f16752f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:08:13",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49"
+}

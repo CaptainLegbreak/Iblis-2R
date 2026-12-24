@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "callee_1405F7C10::?A0x27e89fff::sub_00000001405F7C10: 2 byte(s) differ, first at +0xd: ours 50 48 8b 41 58 4d 8d 14 / original 58 48 8b 41 60 4d 8d 14 bodies no",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: callee_1405F7C10::?A0x27e89fff::sub_00000001405F7C10: 2 byte(s) differ, first at +0xd: ours 50 48 8b 41 58 4d 8d 14 / original 58 48 8b 41 60 4d 8d 14 bodies no"
+ }
+]

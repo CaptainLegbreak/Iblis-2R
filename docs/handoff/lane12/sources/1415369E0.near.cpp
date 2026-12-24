@@ -16,16 +16,16 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
@@ -81,59 +81,59 @@ enum CommentPlacement
 
 #define JSON_ASSERT_UNREACHABLE
 
-struct Handler_141536560
+struct Handler_1414A7F20
 {
-    virtual ~Handler_141536560();
+    virtual ~Handler_1414A7F20();
     virtual char* makeMemberName(const char* memberName);                      // 0x08
     virtual void releaseMemberName(char* memberName);                          // 0x10
     virtual char* duplicateStringValue(const char* value, unsigned int length = 0xFFFFFFFF);   // 0x18
     virtual void releaseStringValue(char* value);                              // 0x20
 };
-Handler_141536560** sub_0000000141536450();   // 0x0000000141536450
-inline Handler_141536560* valueAllocator() { return *sub_0000000141536450(); }
+Handler_1414A7F20** sub_00000001414A7E10();   // 0x00000001414A7E10
+inline Handler_1414A7F20* valueAllocator() { return *sub_00000001414A7E10(); }
 
-struct Comment_1415364E0;
-void sub_00000001415364E0(Comment_1415364E0* pThis, const char* pText);   // 0x00000001415364E0
+struct Comment_1414A7EA0;
+void sub_00000001414A7EA0(Comment_1414A7EA0* pThis, const char* pText);   // 0x00000001414A7EA0
 
-struct Comment_1415364E0
+struct Comment_1414A7EA0
 {
     char* comment_;                    // 0x00
 
-    Comment_1415364E0();   // 0x00000001407E3970
-    ~Comment_1415364E0();   // 0x00000001415364B0
-    void setComment(const char* text) { sub_00000001415364E0(this, text); }
+    Comment_1414A7EA0();   // 0x0000000140772850
+    ~Comment_1414A7EA0();   // 0x00000001414A7E70
+    void setComment(const char* text) { sub_00000001414A7EA0(this, text); }
 };
-typedef Comment_1415364E0 CommentInfo;
+typedef Comment_1414A7EA0 CommentInfo;
 
-struct Node_141537AD0;
-void sub_0000000141537AD0(void* pTree, void* pAllocator, Node_141537AD0* pNode) noexcept;   // 0x0000000141537AD0
-void sub_00000001407C3A90(void* pMemory, unsigned long long nBytes) noexcept;   // 0x00000001407C3A90
+struct Node_1414A9490;
+void sub_00000001414A9490(void* pTree, void* pAllocator, Node_1414A9490* pNode) noexcept;   // 0x00000001414A9490
+void sub_0000000140752EC0(void* pMemory, unsigned long long nBytes) noexcept;   // 0x0000000140752EC0
 
-struct Node_141537AD0
+struct Node_1414A9490
 {
-    Node_141537AD0* pLeft;             // 0x00
-    Node_141537AD0* pParent;           // 0x08
-    Node_141537AD0* pRight;            // 0x10
+    Node_1414A9490* pLeft;             // 0x00
+    Node_1414A9490* pParent;           // 0x08
+    Node_1414A9490* pRight;            // 0x10
     char unk0x18[0x30];
 };
 
 // std::map<CZString, Value>, whose clean-up the game calls through shared copies.
 struct ObjectValues
 {
-    Node_141537AD0* pHead;             // 0x00
+    Node_1414A9490* pHead;             // 0x00
     unsigned long long nSize;          // 0x08
 
     ~ObjectValues()
     {
-        sub_0000000141537AD0(this, this, pHead->pParent);
-        sub_00000001407C3A90(pHead, sizeof(Node_141537AD0));
+        sub_00000001414A9490(this, this, pHead->pParent);
+        sub_0000000140752EC0(pHead, sizeof(Node_1414A9490));
     }
 };
 
-class JsonValue_14136C180
+class JsonValue_1412DD920
 {
 public:
-    ~JsonValue_14136C180();   // 0x00000001415369E0
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
 
 private:
     union ValueHolder
@@ -150,8 +150,8 @@ private:
     CommentInfo* comments_;    // 0x10
 };
 
-// 0x00000001415369E0
-JsonValue_14136C180::~JsonValue_14136C180()
+// 0x00000001414A83A0
+JsonValue_1412DD920::~JsonValue_1412DD920()
 {
    switch (type_)
    {

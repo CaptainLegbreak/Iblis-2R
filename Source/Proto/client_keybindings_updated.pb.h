@@ -71,27 +71,27 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  KeybindingsUpdated_KeybindingCommand* New() const;   // 0x0000000140738400
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140738AE0
+  KeybindingsUpdated_KeybindingCommand* New() const;   // 0x00000001406C8700
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406C8DE0
   void CopyFrom(const KeybindingsUpdated_KeybindingCommand& from);
   void MergeFrom(const KeybindingsUpdated_KeybindingCommand& from);
-  void Clear();   // 0x0000000140738490
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406C8790
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140738980
+  int ByteSize() const;   // 0x00000001406C8C80
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140738550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406C8850
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140738810
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407388E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406C8B10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406C8BE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140738EB0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406C91B0
 
   // nested types ----------------------------------------------------
 
@@ -159,7 +159,7 @@ class KeybindingsUpdated_KeybindingCommand : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated_KeybindingCommand* default_instance_;   // 0x0000000141DDCDE8
+  static KeybindingsUpdated_KeybindingCommand* default_instance_;   // 0x0000000141CEDBD0
 };
 // -------------------------------------------------------------------
 
@@ -190,27 +190,27 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  KeybindingsUpdated* New() const;   // 0x0000000140738F80
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407396E0
+  KeybindingsUpdated* New() const;   // 0x00000001406C9280
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406C99E0
   void CopyFrom(const KeybindingsUpdated& from);
   void MergeFrom(const KeybindingsUpdated& from);
-  void Clear();   // 0x0000000140739000
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406C9300
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407395C0
+  int ByteSize() const;   // 0x00000001406C98C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407390B0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406C93B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407392E0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140739450
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406C95E0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406C9750
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140739AD0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406C9DD0
 
   // nested types ----------------------------------------------------
 
@@ -223,7 +223,7 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -255,7 +255,7 @@ class KeybindingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fkeybindings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static KeybindingsUpdated* default_instance_;   // 0x0000000141DDCDE0
+  static KeybindingsUpdated* default_instance_;   // 0x0000000141CEDBD8
 };
 // ===================================================================
 
@@ -486,7 +486,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& KeybindingsUpdated
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_KeybindingsUpdated_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_KeybindingsUpdated_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* KeybindingsUpdated::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

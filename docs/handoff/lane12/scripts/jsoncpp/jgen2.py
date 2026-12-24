@@ -29,16 +29,16 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
@@ -47,8 +47,8 @@ inline IAllocator* GetAllocator()
 // The game's operator new, inlined everywhere by link-time code generation.
 inline void* __cdecl operator new(size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
 inline void* __cdecl operator new[](size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
-void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405B4DA0
-void __cdecl operator delete[](void* pMemory) noexcept;   // 0x00000001405B4DA0
+void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405462D0
+void __cdecl operator delete[](void* pMemory) noexcept;   // 0x00000001405462D0
 
 '''
 ENUM='''enum ValueType
@@ -74,30 +74,30 @@ enum CommentPlacement
 #define JSON_ASSERT_UNREACHABLE
 
 '''
-ALLOC='''struct Handler_141536560
+ALLOC='''struct Handler_1414A7F20
 {
-    virtual ~Handler_141536560();
+    virtual ~Handler_1414A7F20();
     virtual char* makeMemberName(const char* memberName);                      // 0x08
     virtual void releaseMemberName(char* memberName);                          // 0x10
     virtual char* duplicateStringValue(const char* value, unsigned int length = 0xFFFFFFFF);   // 0x18
     virtual void releaseStringValue(char* value);                              // 0x20
 };
-Handler_141536560** sub_0000000141536450();   // 0x0000000141536450
-inline Handler_141536560* valueAllocator() { return *sub_0000000141536450(); }
+Handler_1414A7F20** sub_00000001414A7E10();   // 0x00000001414A7E10
+inline Handler_1414A7F20* valueAllocator() { return *sub_00000001414A7E10(); }
 
 '''
-COMM='''struct Comment_1415364E0
+COMM='''struct Comment_1414A7EA0
 {
     char* comment_;                    // 0x00
 
-    Comment_1415364E0() : comment_(0) {}
-    ~Comment_1415364E0();   // 0x00000001415364B0
-    void setComment(const char* text) { sub_00000001415364E0(this, text); }
+    Comment_1414A7EA0() : comment_(0) {}
+    ~Comment_1414A7EA0();   // 0x00000001414A7E70
+    void setComment(const char* text) { sub_00000001414A7EA0(this, text); }
 };
-typedef Comment_1415364E0 CommentInfo;
+typedef Comment_1414A7EA0 CommentInfo;
 
 '''
-CLS='''class JsonValue_14136C180
+CLS='''class JsonValue_1412DD920
 {
 public:
 %s
@@ -126,8 +126,8 @@ public:
         duplicate,
         duplicateOnCopy
     };
-    CZString(const CZString& other);   // 0x0000000141536560
-    ~CZString();   // 0x00000001415365D0
+    CZString(const CZString& other);   // 0x00000001414A7F20
+    ~CZString();   // 0x00000001414A7F90
     bool operator<(const CZString& other) const
     {
         if (cstr_)
@@ -139,32 +139,32 @@ public:
     int index_;                        // 0x08
 };
 
-class JsonValue_14136C180;
-typedef std::map<CZString, JsonValue_14136C180> ObjectValues;
+class JsonValue_1412DD920;
+typedef std::map<CZString, JsonValue_1412DD920> ObjectValues;
 
 '''
 def put(va,name,inc,parts,decl,body):
     d='/home/claude/iblis-2r/work/'+va; os.makedirs(d,exist_ok=True)
-    body=re.sub(r'\bValue::Value\(','JsonValue_14136C180::JsonValue_14136C180(',body); body=body.replace('Value::~Value(','JsonValue_14136C180::~JsonValue_14136C180(').replace('Value::setComment','JsonValue_14136C180::setComment')
-    body=re.sub(r'\bconst Value\b','const JsonValue_14136C180',body)
+    body=re.sub(r'\bValue::Value\(','JsonValue_1412DD920::JsonValue_1412DD920(',body); body=body.replace('Value::~Value(','JsonValue_1412DD920::~JsonValue_1412DD920(').replace('Value::setComment','JsonValue_1412DD920::setComment')
+    body=re.sub(r'\bconst Value\b','const JsonValue_1412DD920',body)
     h,b_=body.split('{',1); h=re.sub(r'\s+',' ',h).strip(); body=h+'\n{'+b_
     s=HEAD%(name,inc)+''.join(parts)+CLS%decl+'// 0x%016X\n'%int(va,16)+body.replace('( ','(').replace(' )',')')
     open(d+'/candidate.cpp','w').write(s)
-COM2='''struct Comment_1415364E0;
-void sub_00000001415364E0(Comment_1415364E0* pThis, const char* pText);   // 0x00000001415364E0
+COM2='''struct Comment_1414A7EA0;
+void sub_00000001414A7EA0(Comment_1414A7EA0* pThis, const char* pText);   // 0x00000001414A7EA0
 
 '''
-put('141536600','Value(ValueType)','#include <cstring>\n#include <map>\n',[ENUM,CZ,'struct CommentInfo;\n\n'],'''    JsonValue_14136C180(ValueType type);   // 0x0000000141536600
-    ~JsonValue_14136C180();   // 0x00000001415369E0
+put('1414A7FC0','Value(ValueType)','#include <cstring>\n#include <map>\n',[ENUM,CZ,'struct CommentInfo;\n\n'],'''    JsonValue_1412DD920(ValueType type);   // 0x00000001414A7FC0
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
 ''',noint(fn('Value::Value( ValueType type )')))
-put('141536730','Value(const Value&)','#include <cstring>\n#include <map>\n',[ENUM,CZ,ALLOC,COM2,COMM],'''    JsonValue_14136C180(const JsonValue_14136C180& other);
-    ~JsonValue_14136C180();   // 0x00000001415369E0
+put('1414A80F0','Value(const Value&)','#include <cstring>\n#include <map>\n',[ENUM,CZ,ALLOC,COM2,COMM],'''    JsonValue_1412DD920(const JsonValue_1412DD920& other);
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
 ''',noint(fn('Value::Value( const Value &other )')))
-put('1415377D0','setComment','#include <string>\n',[ENUM,ALLOC,COM2,COMM,'class ObjectValues;\n\n'],'''    __forceinline void setCommentText(const char* comment, CommentPlacement placement)
+put('1414A9190','setComment','#include <string>\n',[ENUM,ALLOC,COM2,COMM,'class ObjectValues;\n\n'],'''    __forceinline void setCommentText(const char* comment, CommentPlacement placement)
     {
         if (!comments_)
             comments_ = new CommentInfo[numberOfCommentPlacement];
         comments_[placement].setComment(comment);
     }
-    void setComment(const std::string& comment, CommentPlacement placement);   // 0x00000001415377D0
+    void setComment(const std::string& comment, CommentPlacement placement);   // 0x00000001414A9190
 ''','void\n'+noint(fn('Value::setComment( const std::string')).replace('   setComment(','   setCommentText('))

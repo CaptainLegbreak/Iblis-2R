@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:23:55Z",
+  "released": "2026-12-21 05:27:52Z",
+  "reason": "new, 198 vs 197 B: a quad index writer (twelve 16-bit indices per group written as six 32-bit pairs from the pattern at 0x1415E6FB0, each group six vertices on). Six running pair accumulators started from the pattern plus base give the original's loop exactly; left is the setup: the original reuses the base-pair register (ebx) as the first accumulator and needs only rbx/rdi saves, ours keeps a separate register and saves rsi/rdi/rbx. Reusing the base variable as the first accumulator in source makes it worse (190 B, accumulators turned into differences).",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "IndexWriter_140E98030::Fill: ours is 198 bytes, the original is 197",
+  "best": true
+ }
+]

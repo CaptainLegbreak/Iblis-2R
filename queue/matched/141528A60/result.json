@@ -1,10 +1,8 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141528A60",
- "target": "Message_0000000141528A60::MergeFrom",
- "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_0000000141528A60::has_38, Message_0000000141528A60::has_3c, Message_0000000141528A60::has_40, Message_0000000141528A60::has_44, Message_0000000141528A60::set_38, Message_0000000141528A60::set_3c, Message_0000000141528A60::set_40, Message_0000000141528A60::set_44, ?6$0CC"
- ],
+ "target": "sub_0000000141528A60",
+ "problems": [],
  "functions_verified": [
   "0x0000000141528A60"
  ],
@@ -12,48 +10,25 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "8e140ad718ba360050f99802aa8c8a479c946321cc6fea81e62c6258c1d6f874",
+ "source_sha256": "f8ab0a0f8d2d58f5e8ec2d4e6696e34b16e90a15bbacf0d32c46bd888b0a97e7",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 10:38:16",
- "contributor": "freebuff-cloud",
- "chat": "2r-fs03",
+ "time": "2026-12-13 11:31:24",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-gy08",
-   "contributor": "freebuff-cloud",
-   "claimed": "2026-12-19 10:16:18",
-   "released": "2026-12-19 10:18:20",
-   "reason": "cloud family run left it held after compile: DIFF: Message_0000000141528A60::MergeFrom: ours is 415 bytes, the original is 429",
-   "compiles": 2,
-   "distance": 1014,
-   "last_problem": "Message_0000000141528A60::MergeFrom: ours is 415 bytes, the original is 429",
-   "best": true
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:58:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-19 02:39:24",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T01:25:03Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T08:44:21Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-16 00:11:02"
 }

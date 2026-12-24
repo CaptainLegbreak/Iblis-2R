@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 18:57:07",
+  "released": "2026-12-18 19:11:18",
+  "reason": "IMPORTANT old8arg796source incompleteABI/disqualified. Real oldfile/line formals restored: full10args823/native790 and correctB0 frame. Actual primary proves unused debugformals, stockdropmap lacks3ACFE0; fullargs retained, honest final archived",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "MISSMODE_SrvHit20_LightningFury: ours is 823 bytes, the original is 790",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:04:48Z",
+  "released": "2026-12-24 03:15:21Z",
+  "reason": "whole logic in place with the dropped arguments of 0x1403612D0; registers only: the original hoists a zero into esi and shares it with the y position, ours doesn't (NOTES.md)",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "MISSMODE_SrvHit20_LightningFury: ours is 798 bytes, the original is 790"
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-iale",
+  "contributor": "claude",
+  "claimed": "2026-12-21 11:52:58Z",
+  "released": "2026-12-21 11:57:43Z",
+  "reason": "DIFF, best C++ in each folder. 14051DA10 410/327 at +0x00 (48/40), survey ends before release. 140B863D0 and 140B86940 661/663 at +0x04 (57/56). 140B86670 707/708 at +0x03 (55/41). Stack frames 16 bytes short in entry converters. See individual NOTES.",
+  "compiles": 4,
+  "distance": 1083,
+  "last_problem": "sub_000000014051DA10: ours is 410 bytes, the original is 327",
+  "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:55:55Z",
+  "released": "2026-12-22 13:00:33Z",
+  "reason": "near miss, see notes",
+  "compiles": 2,
+  "distance": 134,
+  "last_problem": "sub_000000014051DA10: 134 byte(s) differ, first at +0x4e: ours f2 0f 10 03 44 8b 53 08 / original 48 8b 8c 24 90 00 00 00",
+  "best": true
+ }
+]

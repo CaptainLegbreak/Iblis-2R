@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:30:33Z",
+  "reason": "a destructor with a string stream member (virtual base at +0xA0) that calls 0x1410C4680 twice without setting rcx; 0x1410C4680 argument 0 is only in ltcg_proved_args.json, not the reviewed table (requested Dec 22 by 2r-cl12 in MATCHING_LESSONS.md), so it can't be equal yet"
+ }
+]

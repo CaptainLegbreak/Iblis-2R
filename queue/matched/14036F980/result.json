@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014036F980",
+ "target": "sub_000000014036F980",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014036F980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f6c3c87f28bb2e1214c8c1881cb7c1a21e3a4e687a0f7b11ffb34bc60fc7ccf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 01:38:21",
+ "contributor": "claude",
+ "chat": "2r-big1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:39:59",
+   "released": "2026-12-19 20:40:16",
+   "reason": "Ported from its shape twin 0x1410FED50 (same instructions); result DIFF: sub_000000014036F980: ours is 117 bytes, the original is 116",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_000000014036F980: ours is 117 bytes, the original is 116",
+   "best": true
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:14:03Z",
+   "released": "2026-12-21 07:22:35Z",
+   "reason": "candidate source is for the allocator factory shape, not this VA: original is 116-byte SRW-lock list walk using g_141D264C8/g_141D26430 and sub_140B4DDE0; needs new source from disassembly",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_000000014036F980: ours is 117 bytes, the original is 116"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 01:48:50"
+}

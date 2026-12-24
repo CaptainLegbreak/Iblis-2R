@@ -23,9 +23,9 @@ CMD='''@IFC@ AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
 }
 '''
 CMDX=dict(IFC=['__forceinline'])
-FARTGT='''void sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x000000014042D400
+FARTGT='''void sub_00000001403D5630(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x00000001403D5630
 '''
-WKX=['AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithParams(pGame, pUnit, pCmdTarget, 13, 50, 0);', 'AITACTICS_WalkToTargetWithParams2(pGame, pUnit, pCmdTarget, 0, 13, 50, 0);', 'AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                sub_000000014042C800(pGame, pUnit, pCmdTarget, 2, 0, 0, 1, 0);', 'AITACTICS_WalkUnit(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithSpeedF(pGame, pUnit, pCmdTarget, 50);']
+WKX=['AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithParams(pGame, pUnit, pCmdTarget, 13, 50, 0);', 'AITACTICS_WalkToTargetWithParams2(pGame, pUnit, pCmdTarget, 0, 13, 50, 0);', 'AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                sub_00000001403D4A30(pGame, pUnit, pCmdTarget, 2, 0, 0, 1, 0);', 'AITACTICS_WalkUnit(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithSpeedF(pGame, pUnit, pCmdTarget, 50);']
 WKH='''inline void AITACTICS_WalkToTargetWithParams(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nVelocity, int nNewDistance)
 {
     AITACTICS_SetAiParam(pUnit, nPathType, nVelocity, nNewDistance);
@@ -34,20 +34,20 @@ WKH='''inline void AITACTICS_WalkToTargetWithParams(D2GameStrc* pGame, D2UnitStr
 __forceinline void AITACTICS_WalkToTargetWithParams2(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags, int nPathType, int nVelocity, int nNewDistance)
 {
     AITACTICS_SetAiParam(pUnit, nPathType, nVelocity, nNewDistance);
-    sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 inline int AITACTICS_WalkUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
 {
     if (!pTarget)
         return 0;
     AITACTICS_SetAiParam(pUnit, 13, 50, 0);
-    return sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    return sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 __forceinline void AITACTICS_WalkToTargetWithSpeedF(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nVelocity)
 {
     D2UnitStrc* pTo = pTarget;
     AITACTICS_SetAiParam(pUnit, 13, nVelocity, 0);
-    sub_000000014042C800(pGame, pUnit, pTo, 2, 0, 0, 1, 0);
+    sub_00000001403D4A30(pGame, pUnit, pTo, 2, 0, 0, 1, 0);
 }
 '''
 F('1404ABAA0','AITHINK_Fn096_FetishBlowgun: obeys an order to shoot or follow; else shoots for a while, strolls, and backs off when its target is close.',['ZDTAMKN','ZDTANMK','ZDTAMNK','KDZTAMN','DZTAMNK','DZTAMKN'],'''
@@ -57,41 +57,41 @@ F('1404ABAA0','AITHINK_Fn096_FetishBlowgun: obeys an order to shoot or follow; e
         @CT@
         if (pCommand->nCommand == 1)
         {
-            @CU@pCmdTarget = sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+            @CU@pCmdTarget = sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
             if (pCmdTarget)
             {
                 pAiControl->dwAiParam[0] = 0;
                 pAiControl->dwAiParam[1] = 0;
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pCmdTarget);
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
                 return;
             }
         }
         if (pCommand->nCommand == 10)
         {
-            @CU@pCmdTarget = sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+            @CU@pCmdTarget = sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
             if (pCmdTarget)
             {
                 pAiControl->dwAiParam[0] = 0;
                 pAiControl->dwAiParam[1] = 0;
                 @WK@
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
                 return;
             }
         }
-        sub_0000000140339930(pGame, pUnit);
+        sub_00000001402EEED0(pGame, pUnit);
     }
     if (!bCombat && nDistance > PARAM(0))
     {
         AITACTICS_SetAiParam(pUnit, 0, 50, 0);
-        sub_000000014042D400(pGame, pUnit, pTarget, 6, 0);
+        sub_00000001403D5630(pGame, pUnit, pTarget, 6, 0);
         return;
     }
     if ((bCombat || nDistance < 6) && CH(1))
         pAiControl->dwAiParam[0] = 2;
     @SC@
     @SD@
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &@SV@, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &@SV@, nullptr);
     switch (pAiControl->dwAiParam[0])
     {
     case 0:
@@ -140,8 +140,8 @@ DEAD='''inline int SUNIT_IsDead(D2UnitStrc* pUnit)
 {
 @DE@
 }
-int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402CADB0
-int sub_0000000140283680(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x0000000140283680
+int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402818C0
+int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 '''
 DE=['''    if (pUnit->dwUnitType == 0)
         return pUnit->mode == 0 || pUnit->mode == 17;
@@ -182,7 +182,7 @@ F('1404ACB20','Fights the target it was ordered to for as long as the order hold
 ''',extra=CMD+DEAD,axes=dict(BO=['int bOrdered = 0;','int bOrdered;\n    bOrdered = 0;'],CB=['''        D2UnitStrc* pOrder;
         if (pCommand->nCommand == 1 && pCommand->nKind > pGame->frame)
         {
-            pOrder = sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+            pOrder = sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
             if (pOrder && !(pOrder->dwFlags & 0x10000) && !SUNIT_IsDead(pOrder))
             {
                 bOrdered = 1;
@@ -190,23 +190,23 @@ F('1404ACB20','Fights the target it was ordered to for as long as the order hold
                 {
                     pTarget = pOrder;
                     UNITS_GetDistanceToOtherUnit(pUnit, pOrder);
-                    bCombat = sub_0000000140283680(pUnit, pOrder, 0, nullptr);
+                    bCombat = sub_000000014023C6E0(pUnit, pOrder, 0, nullptr);
                 }
             }
             else
             {
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
             }
         }
         else
         {
-            sub_0000000140339930(pGame, pUnit);
+            sub_00000001402EEED0(pGame, pUnit);
         }''','''        if (pCommand->nCommand == 1 && pGame->frame < pCommand->nKind)
         {
-            D2UnitStrc* pOrder = sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+            D2UnitStrc* pOrder = sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
             if (!pOrder || pOrder->dwFlags & 0x10000 || SUNIT_IsDead(pOrder))
             {
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
             }
             else
             {
@@ -215,13 +215,13 @@ F('1404ACB20','Fights the target it was ordered to for as long as the order hold
                 {
                     pTarget = pOrder;
                     UNITS_GetDistanceToOtherUnit(pUnit, pTarget);
-                    bCombat = sub_0000000140283680(pUnit, pTarget, 0, nullptr);
+                    bCombat = sub_000000014023C6E0(pUnit, pTarget, 0, nullptr);
                 }
             }
         }
         else
         {
-            sub_0000000140339930(pGame, pUnit);
+            sub_00000001402EEED0(pGame, pUnit);
         }'''],O1=['bOrdered || CH(0)'],AT=['            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, CH(1) ? 5 : 4, pTarget);','''            if (CH(1))
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
             else

@@ -1,58 +1,26 @@
 {
  "status": "MATCHED",
  "va": "0x00000001405C0370",
- "target": "_Emplace_reallocate",
+ "target": "sub_00000001405C0370",
  "problems": [
-  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Inner_14051EDB0::Inner_14051EDB0, Inner_14051EDB0::~Inner_14051EDB0, Element_1405C0FD0::~Element_1405C0FD0, Element_1405C0FD0::Element_1405C0FD0, Element_1405C0FD0::Element_1405C0FD0, ??_GElement_1405C0FD0@@QEAAPEAXI@Z, UElement_1405C0FD0::?$allocator::allocate, UElement_1405C0FD0::?$allocator::deallocate, UElement_1405C0FD0::?$allocator::max_size, UElement_1405C0FD0::V?$allocator::?$_Normal_allocator_traits::max_size, UElement_1405C0FD0::?$vector::max_size, UElement_1405C0FD0::?$vector::capacity, UElement_1405C0FD0::?$vector::_Umove, UElement_1405C0FD0::?$vector::_Umove_if_noexcept, UElement_1405C0FD0::?$vector::_Destroy, UElement_1405C0FD0::?$vector::_Calculate_growth, UElement_1405C0FD0::?$vector::_Change_array, UElement_1405C0FD0::?$vector::_Getal, UElement_1405C0FD0::?$vector::_Getal, UElement_1405C0FD0::V?$allocator::?$_Compressed_pair::_Get_first, UElement_1405C0FD0::V?$allocator::?$_Compressed_pair::_Get_first, UElement_1405C0FD0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UElement_1405C0FD0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UElement_1405C0FD0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, _Unfancy, forward, construct, forward, construct, destroy, min"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_1405C0370::~MetaHandle_1405C0370"
  ],
  "functions_verified": [
   "0x00000001405C0370"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x15d",
-   "callee": "0x00000001405C0FD0",
-   "name": "",
-   "argument": 1,
-   "removed": "xor ecx, ecx",
-   "bytes": "33c9"
-  },
-  {
-   "at": "+0x16f",
-   "callee": "0x00000001405C0FD0",
-   "name": "",
-   "argument": 1,
-   "removed": "xor ecx, ecx",
-   "bytes": "33c9"
-  }
- ],
- "ltcg_unreviewed": [],
+ "ltcg": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "ca9536f6f98b761d197fdd07dddc566fae3ed0ba22dbd541a36915dd4b16776b",
+ "source_sha256": "bbf450caca95dedaa12cd123106d263c5dfd98753ba58c672ca4a3ef59ce0798",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++17",
- "opt": null,
- "time": "2026-12-22 23:26:10",
- "contributor": "claude-cloud-l14",
- "chat": "2r-l14a",
+ "time": "2026-12-20 13:17:05",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 23:28:19",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:12:48Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
 }

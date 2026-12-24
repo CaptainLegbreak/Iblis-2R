@@ -1,30 +1,40 @@
-union __declspec(intrin_type) __declspec(align(16)) __m128
+// Refills a 256-sample wavetable from a generator (values between -1 and 1), copies it into the second half and
+// repeats the first sample after both halves so lookups can wrap.
+#include <string.h>
+
+struct SampleSpan_140F32A20
 {
-    float m128_f32[4];
+    float* pSamples;                        // 0x00
+    int nCount;                             // 0x08
+
+    SampleSpan_140F32A20(float* p, int n) : pSamples(p), nCount(n) {}
 };
 
-extern "C" __m128 _mm_loadu_ps(const float* pValues);
-extern "C" void _mm_storeu_ps(float* pValues, __m128 vValue);
-extern "C" __m128 _mm_mul_ps(__m128 vLeft, __m128 vRight);
-extern "C" __m128 _mm_add_ps(__m128 vLeft, __m128 vRight);
-
-struct D2Vector4Strc
+struct Generator_140F32A20
 {
-    float f[4];
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Fill(const SampleSpan_140F32A20& tSpan, float fMin, float fMax);
+};
 
-    D2Vector4Strc() {}
-    D2Vector4Strc(__m128 v) { _mm_storeu_ps(f, v); }
-    __m128 Load() const { return _mm_loadu_ps(f); }
+struct Wavetable_140F32A20
+{
+    char unk0x00[8];
+    float* pTable;                          // 0x08
 
-    D2Vector4Strc operator*(const D2Vector4Strc& tOther) const { return D2Vector4Strc(_mm_mul_ps(Load(), tOther.Load())); }
-    D2Vector4Strc operator+(const D2Vector4Strc& tOther) const { return D2Vector4Strc(_mm_add_ps(Load(), tOther.Load())); }
-
-    D2Vector4Strc MultiplyAdd(const D2Vector4Strc& tScale, const D2Vector4Strc& tOffset) const;
+    void Refill(Generator_140F32A20* pGenerator);
 };
 
 // 0x0000000140F32A20
-D2Vector4Strc D2Vector4Strc::MultiplyAdd(const D2Vector4Strc& tScale, const D2Vector4Strc& tOffset) const
+void Wavetable_140F32A20::Refill(Generator_140F32A20* pGenerator)
 {
-    D2Vector4Strc vThis = *this;
-    return vThis * tScale + tOffset;
+    if (pGenerator)
+        pGenerator->Fill(SampleSpan_140F32A20(pTable, 256), -1.0f, 1.0f);
+    memcpy(pTable + 256, pTable, 256 * sizeof(float));
+    pTable[512] = pTable[0];
 }

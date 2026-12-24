@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 06:48:39",
+  "released": "2026-12-17 06:50:37",
+  "reason": "same size; the control block's vtable lea is hoisted above the use-count store, and the second swap's load moves above the first swap's store; retail likely uses a real ref-count class with virtuals",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "sub_0000000140CDC010+0x52: g_00000001416B57B0 is marked 0x1416b57b0 but the original uses 0x140d602c7"
+ }
+]

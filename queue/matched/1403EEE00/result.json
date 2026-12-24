@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EEE00",
+ "target": "sub_00000001403EEE00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x00000001403EEE00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7d9d35c1f4ae844bb758e65bbc9a6aa23a91772165e921db725171a4c1222e6a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:36:43",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:03:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

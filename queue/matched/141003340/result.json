@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141003340",
+ "target": "sub_0000000141003340",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141003340"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18",
+   "callee": "0x0000000141005670",
+   "name": "",
+   "argument": 8,
+   "removed": "mov byte ptr [rsp + 0x38], 0",
+   "bytes": "c644243800"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "37b0cdf4726175f650bd67859e37fd93556e07d4a69a17fa0244ce5356ce9279",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:40:03",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:06:36",
+   "released": "2026-12-12 23:08:54",
+   "reason": "LTCG dropped the store of the callee's unused 8th (stack) argument; not reproducible without LTCG",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141003340: ours is 69 bytes, the original is 64",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28"
+}

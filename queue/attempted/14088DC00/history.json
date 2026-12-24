@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 22:32:38",
+  "released": "2026-12-19 22:37:24",
+  "reason": "Holder constructor for the singleton at g_141FA24F0, reached from thread-safe static guards whose callers pass no this (LTCG made it a constant). Candidate is full length (456 B) and right in shape: allocate through the default allocator, new-expression with null check, memset, lock, two member-array loops, two small-buffer string entries. 93 bytes differ: the original saves rbp/rsi/rdi one slot higher (rcx home left free, as if a this parameter was there) and the register choice and store order follow from that. An unused or returned parameter does not reproduce it.",
+  "compiles": 9,
+  "distance": 93,
+  "last_problem": "sub_000000014088DC00: 93 byte(s) differ, first at +0x4f: ours 30 33 d2 48 89 74 24 38 / original 38 33 d2 48 89 74 24 40",
+  "best": true
+ }
+]

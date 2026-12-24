@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411FC800",
+ "target": "sub_00000001411FC800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411FC800::Object_1411FC800, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411FC800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "095d3b47ef2fc84d8a6d2640b6d3e7dde661724b531cca318e89e96b653be62a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:44:39",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 13:48:23",
+   "released": "2026-12-13 13:48:51",
+   "reason": "alloc-and-construct null-return family (larger variant): passed over until the family is decided",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "sub_00000001411FC800: ours is 98 bytes, the original is 109",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:16Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

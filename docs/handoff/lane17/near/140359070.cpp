@@ -51,15 +51,15 @@ struct D2UnitStrc
     char p0C[0x14C];
     D2UnitStrc* pListNext;                  // 0x158
 };
-void sub_0000000140357DC0(Holder* pHolder);   // 0x0000000140357DC0
-void* sub_00000001403C3C30(D2UnitStrc* pUnit, int nArg);   // 0x00000001403C3C30
-void sub_00000001403BEB30(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg3, int nArg4, int nArg5, Point16 tArg6, Guid tArg7, int nArg8, bool bArg9, bool bArg10, bool bArg11);   // 0x00000001403BEB30
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+void sub_000000014030CBA0(Holder* pHolder);   // 0x000000014030CBA0
+void* sub_0000000140377F60(D2UnitStrc* pUnit, int nArg);   // 0x0000000140377F60
+void sub_0000000140372E40(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg3, int nArg4, int nArg5, Point16 tArg6, Guid tArg7, int nArg8, bool bArg9, bool bArg10, bool bArg11);   // 0x0000000140372E40
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -80,7 +80,7 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -93,13 +93,13 @@ struct GoldGuard
 {
     Holder t;
     GoldGuard(D2UnitStrc*& pUnit) { t.ppUnit = &pUnit; t.bChanged = true; }
-    ~GoldGuard() { sub_0000000140357DC0(&t); }
+    ~GoldGuard() { sub_000000014030CBA0(&t); }
 };
 
 inline Guid GetGuid(Request& r) { return r.tGuid; }
 
-// 0x0000000140359070
-void sub_0000000140359070(Request* pRequest, const bool* pbValid)
+// 0x000000014030DDD0
+void sub_000000014030DDD0(Request* pRequest, const bool* pbValid)
 {
     const bool bValid = *pbValid;
     D2UnitStrc* pUnit = FindUnit(pRequest->pGame, 0, pRequest->nUnitId);
@@ -110,7 +110,7 @@ void sub_0000000140359070(Request* pRequest, const bool* pbValid)
     {
         Guid tGuid; memcpy(&tGuid, &pRequest->tGuid, 16); const Point16 tA = {pRequest->n25, pRequest->n27}; const unsigned int n2D = pRequest->n2D; const unsigned char n2F = pRequest->n2F; const int n1D = pRequest->n1D; const int n21 = pRequest->n21; const int n19 = pRequest->n19;
         tGuard.t.bChanged = false;
-        void* pArg3 = sub_00000001403C3C30(pUnit, n21);
-        sub_00000001403BEB30(pRequest->pGame, pUnit, pArg3, n1D, n2D < 5 ? n2D : 0xFF, tA, tGuid, n19, n2F & 1, (n2F >> 1) & 1, true);
+        void* pArg3 = sub_0000000140377F60(pUnit, n21);
+        sub_0000000140372E40(pRequest->pGame, pUnit, pArg3, n1D, n2D < 5 ? n2D : 0xFF, tA, tGuid, n19, n2F & 1, (n2F >> 1) & 1, true);
     }
 }

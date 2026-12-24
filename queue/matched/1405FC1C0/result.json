@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405FC1C0",
+ "target": "sub_00000001405FC1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpriteMode_1405FC1C0, FirstBitOrdinal_1405FC1C0, SpriteHolder_1405FC1C0::IsPresent, SpriteHolder_1405FC1C0::GetDimensions"
+ ],
+ "functions_verified": [
+  "0x00000001405FC1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8bfae2542f94566b5a0befa5df3092c388f88cd78b0aadf4a0a80628f440bd94",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:20:44",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:16:10Z",
+   "verifier": "claude",
+   "what": [
+    "type Object_1405FC1C0 -> sub_00000001405FC700_Panel"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

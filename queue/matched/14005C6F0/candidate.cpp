@@ -1,9 +1,21 @@
-struct Instance_141536450;
-Instance_141536450* sub_0000000141536450();   // 0x0000000141536450
+// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-// Forwards to 0x141536450.
+struct InitNode
+{
+    void (*pfnInit)();
+    InitNode* pNext;
+};
+void protobuf_AddDesc_telemetry_envelope_2eproto();   // 0x000000014149DA50
+extern InitNode g_0000000141DCF2A0;   // 0x0000000141DCF2A0
+extern InitNode* g_0000000141CFBD60;   // 0x0000000141CFBD60
+
+// Dynamic initializer of a static list node: sets its callback and appends it to the global list.
 // 0x000000014005C6F0
 void sub_000000014005C6F0()
 {
-    sub_0000000141536450();
+    g_0000000141DCF2A0.pfnInit = protobuf_AddDesc_telemetry_envelope_2eproto;
+    InitNode** ppLink = &g_0000000141CFBD60;
+    while (*ppLink)
+        ppLink = &(*ppLink)->pNext;
+    *ppLink = &g_0000000141DCF2A0;
 }

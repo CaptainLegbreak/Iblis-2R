@@ -3,7 +3,7 @@
  "va": "0x00000001405D4A50",
  "target": "sub_00000001405D4A50",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1405D4A50::Name_1405D4A50, Info_1405D4A50::Info_1405D4A50"
+  "bodies not compared (no marker and not used by the target): FreeMemory_1405D4A50"
  ],
  "functions_verified": [
   "0x00000001405D4A50"
@@ -12,26 +12,36 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "463c64de4e5c1c306ec6f8894c2dfe038e446ab564b9a9f417f7fb3bdd6882e6",
+ "source_sha256": "5eb46210d585889d3ab7591582aab59975ee0a3d8adf1e2ab394246d268ad1eb",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 07:26:20",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb51",
+ "time": "2026-12-17 03:00:35",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
  "attempts": 1,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16",
+ "verified": "2026-12-19 10:07:40",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-19T22:13:33Z",
+   "verified": "2026-12-22T21:13:51Z",
    "verifier": "claude",
    "what": [
-    "protos"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

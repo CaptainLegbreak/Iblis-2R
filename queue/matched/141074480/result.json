@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141074480",
+ "target": "sub_0000000141074480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_141074480::UnknownFieldSet_141074480, UnknownFieldSet_141074480::~UnknownFieldSet_141074480, EntityId_141074480::EntityId_141074480, EntityId_141074480::~EntityId_141074480, EntityId_141074480::set_high, EntityId_141074480::set_low, Owner_141074480::Iterator::operator!=, Owner_141074480::Iterator::operator++, Owner_141074480::Iterator::operator*, Owner_141074480::begin, Owner_141074480::end, FindId"
+ ],
+ "functions_verified": [
+  "0x0000000141074480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d39d387a71bc83a3d64b103513a1cb44f533d0f12caa51eed2811392337ebf16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:12:53",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 00:49:58",
+   "released": "2026-12-20 00:56:45",
+   "reason": "LTCG: unused rsi save and post-loop end()/lock recompute that our CSE removes",
+   "compiles": 4,
+   "distance": 1013,
+   "last_problem": "sub_0000000141074480: ours is 199 bytes, the original is 212",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

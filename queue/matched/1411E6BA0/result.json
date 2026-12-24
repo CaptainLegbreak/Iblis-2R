@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E6BA0",
+ "target": "Message_1411E6BA0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411E6BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ca71726f1d0ca625e22ec33f82bf34e58053a83b5bae221d573e7c0bdf024dac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:16:45",
+ "contributor": "claude",
+ "chat": "2r-c11k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:00:50",
+   "released": "2026-12-14 08:02:12",
+   "reason": "protobuf Clear family: the known residue is the shrink-wrapped save slot ([rsp+0x38] in the original, 0x30 ours); see the notes on 1406DCB10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001411E6BA0+0x1b: g_0000000141CFBD30 is marked 0x141cfbd30 but the original uses 0x1600ebad3"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

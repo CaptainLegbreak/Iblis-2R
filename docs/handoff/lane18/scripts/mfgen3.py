@@ -5,7 +5,7 @@ import sys,re,os,json
 0; os.chdir(_R)
 from mfseg import parse,F,rd
 REG=json.load(open('build/registry.json'))
-_t=open('queue/matched/1413E8110/candidate.cpp').read()
+_t=open('queue/matched/1413596C0/candidate.cpp').read()
 HEAD=_t[_t.index('struct CRITICAL_SECTION;'):_t.index('struct IAllocator\n')].rstrip()+'\n\n'
 ALLOC=_t[_t.index('struct IAllocator\n'):_t.index('struct ProtoString_Typed')]
 STR='''struct ProtoString_Typed
@@ -16,7 +16,7 @@ STR='''struct ProtoString_Typed
     char aBuffer[16];
     void Append(const ProtoString_Typed& from)
     {
-        sub_000000014005F130(this, from.pData, from.nSize);
+        sub_000000014005EEE0(this, from.pData, from.nSize);
     }
 };
 
@@ -75,8 +75,8 @@ def insegs(I,A,j,t,f):
             e=next((k for k in range(q+2,len(I)) if I[k].mnemonic=='jl' and int(I[k].op_str,16)<I[k].address and I[k-1].mnemonic=='cmp'),None)
             if e is None: continue
             c=[int(i.op_str,16) for i in I[q:e] if i.mnemonic=='call' and i.op_str.startswith('0x')]
-            if 0x140a692e0 not in c: continue
-            c=c[c.index(0x140a692e0)+1:]
+            if 0x1409ef5d0 not in c: continue
+            c=c[c.index(0x1409ef5d0)+1:]
             if len(c)!=2: raise Bail('inlined repeated: calls %s'%[hex(x) for x in c])
             out.append((min(L[a][2],L[b][2]),e+1,L[a][1],c[0],c[1]))
     return out
@@ -93,7 +93,7 @@ def gen(v):
             z=cstr(i.address+i.size+(1 if m[1]=='+' else -1)*int(m[2],16))
             if z.endswith('.pb.cc'): file=z
     if not file: raise Bail('file')
-    chkn=sum(1 for i in I if i.mnemonic=='call' and i.op_str=='0x140a6bf50')
+    chkn=sum(1 for i in I if i.mnemonic=='call' and i.op_str=='0x1409f2240')
     segs=insegs(I,A,j,t,f)
     if chkn!=1+len(segs): raise Bail('several checks %d %d'%(chkn,len(segs)))
     skip={k for s in segs for k in range(s[0],s[1])}
@@ -165,20 +165,20 @@ def gen(v):
             a=int(o,16) if o.startswith('0x') else None
             if a is None: allocs+=1; continue
             rc,rd_,r8=regs.get('rcx'),regs.get('rdx'),regs.get('r8')
-            if a in(0x140bb4bd0,0x14156deb0,0x14157aa18): 
-                if a==0x14156deb0: break
+            if a in(0x140b3ac60,0x1414df870,0x1414e816c): 
+                if a==0x1414df870: break
                 continue
-            if a==0x140069e00:   # string assign: the value came from from's field
+            if a==0x1400648b0:   # string assign: the value came from from's field
                 s=fields[-1]
                 if s[0]!='?': raise Bail('string without bit')
                 src=[x for x in loads]; 
                 off=next((r[1] for r in list(regs.values()) if r[0]=='F*' and r[2]=='qword'),None)
                 fields[-1]=['string',None,s[2],None]; fields[-1][1]=lastq; regs={}; continue
             if rc and rc[0]=='T&' and rd_ and rd_[0]=='F&' and rc[1]==rd_[1]:
-                if a==0x140a7cde0 and rc[1]==8: tail='meta'
-                elif a==0x140a7cde0: raise Bail('metadata at %x'%rc[1])
+                if a==0x140a030d0 and rc[1]==8: tail='meta'
+                elif a==0x140a030d0: raise Bail('metadata at %x'%rc[1])
                 else: (reps if not fields else fields).append(['rep',rc[1],None,a])
-            elif a==0x14005f130 and rc and rc[0]=='T&' and rc[1]==8 and rd_==('F*',8,'qword'): tail='str'
+            elif a==0x14005eee0 and rc and rc[0]=='T&' and rc[1]==8 and rd_==('F*',8,'qword'): tail='str'
             elif rc==('T',) and rd_ and rd_[0]=='F*' and rd_[2]=='qword': fields.append(['set',rd_[1],None,a])
             elif rc==('T',) and (not rd_ or True) and msgmut is None: msgmut=a; regs={}; lastq=None; continue
             elif msgmut is not None:
@@ -245,7 +245,7 @@ def emit(v):
     for k,off,_,a in reps:
         if k=='repin':
             R='RepeatedField_%X_%X'%(v,off); add,mrg=a; mem.append((off,0x18,'%s f_%X;'%(R,off))); body.append('    f_%X.MergeFrom(from.f_%X);'%(off,off))
-            rs=g.call(0x140a692e0,['this','current_size_ + other.current_size_'])
+            rs=g.call(0x1409ef5d0,['this','current_size_ + other.current_size_'])
             e=REG['functions'].get('0x%016X'%add); ad=g.call(add,['this'],ret='void*')
             e=REG['functions'].get('0x%016X'%mrg); T=None
             if e and e['proto'] and '::' in e['name']:
@@ -287,18 +287,18 @@ struct %s
             mem.append((off,sz.get(a,a),'%s %s;'%(size[a],nm)))
             helpers.append('    void set_%X(%s value) { has_bits[%d] |= 0x%Xu; %s = value; }'%(off,size[a],b//32,1<<b%32,nm)); st_='set_%X(from.%s);'%(off,nm)
         elif k=='string':
-            mem.append((off,8,'ProtoString_1413B9650* %s;'%nm))
-            helpers.append("""    void set_%X(ProtoString_1413B9650* pValue)
+            mem.append((off,8,'ProtoString_14132B2C0* %s;'%nm))
+            helpers.append("""    void set_%X(ProtoString_14132B2C0* pValue)
     {
         has_bits[%d] |= 0x%Xu;
-        if (%s == g_0000000141DEAF58)
+        if (%s == g_0000000141CFBD30)
         {
-            %s = new (GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10)) ProtoString_1413B9650();
+            %s = new (GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10)) ProtoString_14132B2C0();
         }
-        ProtoString_1413B9650* pString = %s;
+        ProtoString_14132B2C0* pString = %s;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            sub_00000001400648B0(pString, pValue->pData, pValue->nSize);
         }
     }"""%(off,b//32,1<<b%32,nm,nm,nm)); st_='set_%X(from.%s);'%(off,nm)
         elif k=='set':
@@ -323,7 +323,7 @@ struct %s
         if c in ch: body.append('    if (from.has_bits[%d] & 0x%Xu)\n    {'%(c//4,masks.get(c,0xff<<8*(c%4)))); ind='        '
         for off,st_ in out[c]: body.append('%sif (from.has_%X())\n%s{\n%s    %s\n%s}'%(ind,off,ind,ind,st_,ind))
         if c in ch: body.append('    }')
-    if tail=='meta': body.append('    '+g.call(0x140a7cde0,['&internal_metadata','&from.internal_metadata'])+';')
+    if tail=='meta': body.append('    '+g.call(0x140a030d0,['&internal_metadata','&from.internal_metadata'])+';')
     else: body.append('    field_8.Append(from.field_8);')
     if nw==1: helpers=[x.replace('has_bits[0]','has_bits') for x in helpers]; body=[x.replace('has_bits[0]','has_bits') for x in body]
     mem.sort(); s='struct %s\n{\n'%C; at=0; seen=set()
@@ -348,8 +348,8 @@ struct %s
     h+='\n'.join(dc)+'\n\n'
     if dfs or any(x[0]=='repin' for x in reps): h='// iblis: std:c++17\n'+h   # the sub-message is fetched before the argument is read
     s=h+incls+s+'// protobuf\'s generated MergeFrom: takes every field that is set in the other message.\n// 0x%s\nvoid %s::MergeFrom(const %s& from)\n{\n#line %d "%s"\n    GOOGLE_CHECK_NE(&from, this);\n%s\n}\n'%(n,C,C,ln,file.replace('\\','\\\\'),'\n'.join(body))
-    s=s.replace('g_0000000141F2E6B8','g_DefaultAllocator').replace('g_0000000141F2E780','g_pAllocator')
-    s=re.sub(r'(struct ProtoString_1413B9650\s*\{\s*char\* pData;\s*unsigned long long nSize;\s*)unsigned long long nCapacity;',r'\1unsigned long long nCapacity : 63;\n    unsigned long long bInline : 1;             // set: pData is the local buffer',s)
+    s=s.replace('g_0000000141E3F448','g_DefaultAllocator').replace('g_0000000141E3F510','g_pAllocator')
+    s=re.sub(r'(struct ProtoString_14132B2C0\s*\{\s*char\* pData;\s*unsigned long long nSize;\s*)unsigned long long nCapacity;',r'\1unsigned long long nCapacity : 63;\n    unsigned long long bInline : 1;             // set: pData is the local buffer',s)
     s=re.sub(r'(pData = aInline;\s*)nCapacity = 0x800000000000000FULL;',r'\1nCapacity = 15;\n        bInline = 1;',s)
     k=s.index('struct ProtoString_ProtoMerge'); e=s.index('struct LogMessage_ProtoMerge')
     if segs3(v):

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409805F0",
+ "target": "sub_00000001409805F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): skip_comment, skip_spaces, ps_parser_skip_spaces"
+ ],
+ "functions_verified": [
+  "0x00000001409805F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5e19d3abec2447c5fb7ceed05d22b41ddebc5bd1684d081af5c6b1e43c579f5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:43:50",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 11:10:40",
+   "released": "2026-12-14 11:12:30",
+   "reason": "register allocation: byte and reader/out copies land in different registers",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_00000001409805F0: ours is 126 bytes, the original is 132",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

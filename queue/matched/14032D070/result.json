@@ -1,0 +1,91 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032D070",
+ "target": "sub_000000014032D070",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014032D070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b32d62281100cd9903af27242df2e7c1e5fb5d9ed8c869152c3f007f32c2762",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:19:05",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:20:20",
+   "released": "2026-12-17 11:20:52",
+   "reason": "image bytes are all zero here (zeroed page the survey missed)",
+   "compiles": 1,
+   "distance": 1227,
+   "last_problem": "sub_000000014032D070: ours is 3 bytes, the original is 230",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:46:22",
+   "released": "2026-12-18 20:54:43",
+   "reason": "Full primary ordinary body234/native230; stock removal4 reporter setupLEAs retains raw near game-null JZ6B vsnative short2B, exact operational flow. All4 asserts retained; no workaround.",
+   "compiles": 1,
+   "distance": 1032,
+   "last_problem": "sub_000000014032D070: ours is 262 bytes, the original is 230",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 00:42:23",
+   "released": "2026-12-19 00:45:36",
+   "reason": "Complete verified private lookup-chain source probe reproduced234/native230; stock reports internal helpers not used/compared, no visibility/parity claim; retained four assertions and all arguments.",
+   "compiles": 2,
+   "distance": 1032,
+   "last_problem": "sub_000000014032D070: ours is 262 bytes, the original is 230"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35"
+}

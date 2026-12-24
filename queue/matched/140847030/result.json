@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140847030",
+ "target": "Sink_140847030::Disconnect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Iterator_base0::_Adopt, Delegate_140847030::Delegate_140847030, Delegate_140847030::operator==, VDelegate_140847030::?$vector::erase, VDelegate_140847030::?$vector::begin, VDelegate_140847030::?$vector::end, VDelegate_140847030::?$vector::_Destroy, VDelegate_140847030::?$vector::_Orphan_range, VDelegate_140847030::?$vector::_Getal, VDelegate_140847030::V?$allocator::?$_Compressed_pair::_Get_first, VDelegate_140847030::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::?$_Vector_const_iterator, VDelegate_140847030::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::_Seek_to, VDelegate_140847030::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::_Unwrapped, VDelegate_140847030::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::?$_Vector_iterator, move, remove, addressof, _Move_unchecked, _Destroy_range, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Find_unchecked, _Seek_wrapped, _Copy_memmove, _Unfancy, _Find_unchecked1, forward, _Refancy"
+ ],
+ "functions_verified": [
+  "0x0000000140847030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e274d07b6ff71f724c572e459c2b113fab99b6714bb369f16564421af22b50f",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:43:34",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:03:28",
+   "released": "2026-12-16 10:08:51",
+   "reason": "Unregister: vector<{pfn,ctx}>::erase(remove_if(pfn==own callback at VA+0xA0 && !ctx)). Hand-written find_if/remove_if/erase (no STL headers here) is byte-exact except one register: the callback address goes to r8, retail uses rcx (7 bytes). Tried struct/value/template/lambda captures, operator== remove, statement orders. Same fix should apply to all six 8B8270..8B85E0 siblings.",
+   "compiles": 1,
+   "distance": 7,
+   "last_problem": "sub_0000000140847030: 7 byte(s) differ, first at +0xe: ours 4c 8d 05 00 00 00 00 48 / original 48 8d 0d 8b 00 00 00 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:53:54"
+}

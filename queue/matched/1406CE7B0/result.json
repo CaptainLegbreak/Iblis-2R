@@ -7,13 +7,26 @@
   "0x00000001406CE7B0"
  ],
  "restored": [],
- "source_sha256": "d8dc9f25c9bbece6b4bad496261565d3215994570c89e0ab5907f2dc6cf4da72",
+ "imports": {},
+ "source_sha256": "1ebc1d0070c62ac34e0c0a8fb26f79eb16d006a41c4b11aa5c1287ef4cdf5a5c",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:02:05",
+ "time": "2026-12-11 15:37:58",
  "contributor": "claude",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:30:20"
+ "verified": "2026-12-11 18:30:20",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:28Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

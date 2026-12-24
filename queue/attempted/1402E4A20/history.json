@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:37:36Z",
+  "released": "2026-12-24 02:40:33Z",
+  "reason": "Full C8 item-drop population, all4retailasserts/60-byte bounded names;3source bodies1021/1008/1009normalized vs1004. Literal Data/CheckFlag and switch/strlen source corrections retained; broad nullable/helper/save phases remain, equiv refuses13/11instructions.",
+  "compiles": 3,
+  "distance": 1032,
+  "last_problem": "sub_00000001402E4A20: ours is 1037 bytes, the original is 1004",
+  "best": true
+ }
+]

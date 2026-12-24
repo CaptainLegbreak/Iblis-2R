@@ -3,43 +3,27 @@
  "va": "0x0000000140674730",
  "target": "sub_0000000140674730",
  "problems": [
-  "bodies not compared (no marker and not used by the target): RectangleWidget_0000000140674730::RectangleWidget_0000000140674730, RectangleWidget_0000000140674730::~RectangleWidget_0000000140674730"
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, move, Arg4_140674B10::Arg4_140674B10, invoke, vtable_of, move, move, move, cast, cast, cast, cast, ?RPEAUArg1_140674B10, forward, forward, forward, forward, invoke, ?0AEAUResult_140674B10, forward, ?0UResult_140674B10, ?0UResult_140674B10, vtable_of"
  ],
  "functions_verified": [
-  "0x0000000140674730",
-  "0x00000001415B6E70"
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x0000000140674730"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0xf",
-  "added the TLS slot to the epoch's offset at +0x15",
-  "moved the static guard's initialiser inline at +0x29 (284 bytes)",
-  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
- ],
+ "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "9485873ca70a9ae0f2f6366ccc45630ec861ca392c6b95956e429b3745fe7128",
+ "source_sha256": "97ca2ca720a6168490af65c1ee3ca7b9b6fbe630dd5337dd8717602594c3b09c",
  "cl": "19.28.29924",
- "std": "c++14",
+ "std": "c++17",
  "opt": null,
- "time": "2026-12-21 20:26:06",
- "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 1,
+ "time": "2026-12-22 02:39:02",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 05:16:53",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:15:45Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 02:44:51"
 }

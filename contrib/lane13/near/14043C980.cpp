@@ -1,6 +1,6 @@
 // iblis: std:c++17
 #include "D2Assert.h"
-// 0x000000014043C980  Source/D2Game/Quests/a3q4.cpp
+// 0x00000001403F0F80  Source/D2Game/Quests/a3q4.cpp
 // Adapted from Iblis-Codex ACT3Q4_Callback11_ScrollMessage (1.14d, Source/D2Game/Quests/a3q4.cpp) and D2MOO (MIT):
 // the Golden Bird's messages: Cain (527, 531), Alkor (534 takes the golden bird, 538 hands out the potion of life)
 // and Meshif (529 trades the jade figurine for the golden bird).
@@ -95,26 +95,26 @@ typedef void(*PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void*
 struct D2BitBufferStrc{unsigned char* data;};
 struct QuestControl{char gap[12];int valid;D2BitBufferStrc* flags;};
 struct D2UnitStrc{int type;int cls;int id;int mode;D2PlayerDataStrc* player;char p18[0xC0];void* inventory;};
-struct Owner_14030DF30;struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30*,Unit_14030DF30*); // 0x000000014030DF30
-void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x0000000140367AF0
-void sub_000000014036B620(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x000000014036B620
-void* GetPlayerData(D2UnitStrc*); // 0x000000014027D6D0
-D2UnitStrc* FindItem(void*,unsigned,unsigned char); // 0x000000014032D450
-void sub_0000000140366FF0(D2GameStrc*,D2UnitStrc*,unsigned,const D2OptionalBoolStrc&); // 0x0000000140366FF0
-D2UnitStrc* sub_0000000140369690(D2GameStrc*,D2UnitStrc*,unsigned,int,int,int); // 0x0000000140369690
-void ResetFlags(D2BitBufferStrc*,int); // 0x00000001402CA880
-unsigned short PartyId(void*,D2UnitStrc*); // 0x000000014037E960
-void PartyIterate(D2GameStrc*,unsigned short,PartyCallbackFunction,void*); // 0x000000014037E200
-void PartyCallback(D2GameStrc*,D2UnitStrc*,void*); // 0x000000014043C8E0
-void Deactivate(D2QuestDataStrc*,D2QuestArgStrc*); // 0x000000014043C690
+struct Owner_1402C4E80;struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
+void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x000000014031BB80
+void sub_0000000140320230(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x0000000140320230
+void* GetPlayerData(D2UnitStrc*); // 0x0000000140236970
+D2UnitStrc* FindItem(void*,unsigned,unsigned char); // 0x00000001402E4180
+void sub_000000014031BC90(D2GameStrc*,D2UnitStrc*,unsigned,const D2OptionalBoolStrc&); // 0x000000014031BC90
+D2UnitStrc* sub_000000014031E2A0(D2GameStrc*,D2UnitStrc*,unsigned,int,int,int); // 0x000000014031E2A0
+void ResetFlags(D2BitBufferStrc*,int); // 0x0000000140281390
+unsigned short PartyId(void*,D2UnitStrc*); // 0x00000001403330E0
+void PartyIterate(D2GameStrc*,unsigned short,PartyCallbackFunction,void*); // 0x0000000140332B40
+void PartyCallback(D2GameStrc*,D2UnitStrc*,void*); // 0x00000001403F0EE0
+void Deactivate(D2QuestDataStrc*,D2QuestArgStrc*); // 0x00000001403F0C90
 struct D2ClientStrc;
-void SendFlags(D2ClientStrc*,int,unsigned char,int,D2BitBufferStrc*); // 0x000000014035E2F0
+void SendFlags(D2ClientStrc*,int,unsigned char,int,D2BitBufferStrc*); // 0x00000001403130A0
 // Existing known helper remains opaque; no packet construction or networking implementation is reproduced.
 template<int State> inline bool Get(D2BitBufferStrc* p){D2_ASSERT(p);return(p->data[(320+State)/8]&(1<<((320+State)%8)))!=0;}
 template<int State> inline void Set(D2BitBufferStrc* p){D2_ASSERT(p);p->data[(320+State)/8]|=1<<((320+State)%8);}
 template<int State> inline void Clear(D2BitBufferStrc* p){D2_ASSERT(p);p->data[(320+State)/8]&=~(1<<((320+State)%8));}
-inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* g,D2UnitStrc* p){return(D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)g,(Unit_14030DF30*)p);}
+inline D2BitBufferStrc* PLAYER_GetQuestFlags(D2GameStrc* g,D2UnitStrc* p){return(D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)g,(Unit_1402C4E80*)p);}
 inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* g,D2UnitStrc* p,unsigned tag){auto difficulty=g->nDifficulty;auto inv=GetPlayerData(p);return FindItem(inv,tag,difficulty);}
 inline void ACT3Q4_UpdatePartyQuestState(D2GameStrc* g,D2UnitStrc* p){unsigned short id=0xFFFF;if(p&&p->inventory&&p->type==0)id=PartyId(p->inventory,p);if(id!=0xFFFF)PartyIterate(g,id,PartyCallback,nullptr);}
 inline D2ClientStrc* GetClient(D2UnitStrc* p){if(!p||p->type!=0)return nullptr;return *(D2ClientStrc**)((char*)p->player+0xF0);}
@@ -122,7 +122,7 @@ inline void UpdateFlags(D2GameStrc* g,D2UnitStrc* p){auto f=PLAYER_GetQuestFlags
 inline unsigned int UNITS_GetUnitId(D2UnitStrc* p,const char*,int) { unsigned int nId = -1; if (p) nId = p->id; return nId; }
 inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* list,int id){if(list->count>=32)return;for(int i=0;i<list->count;++i){if(list->nPlayerGUIDs[i]==id)return;}list->nPlayerGUIDs[list->count]=id;++list->count;}
 inline void GlobalState(D2GameStrc* g){auto c=g->control;D2_ASSERT(c->valid);Set<13>(c->flags);}
-// 0x000000014043C980
+// 0x00000001403F0F80
 void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     D2Act3Quest4Strc* pQuestDataEx = &pQuestData->tAct3Quest4;
@@ -145,7 +145,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 pQuestDataEx->bTalkedToCainOnce = 1;
                 pQuestData->pfCallback[2] = Deactivate;
             }
-            sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
+            sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
             pQuestDataEx->nCurrentQuestFlag = 2;
             ACT3Q4_UpdatePartyQuestState(pQuestArg->pGame, pQuestArg->pPlayer);
         }
@@ -153,7 +153,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         {
             Set<4>(pQuestFlags);
             pQuestDataEx->bTalkedToCainTwice = 1;
-            sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
+            sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
             pQuestDataEx->nCurrentQuestFlag = 4;
             ACT3Q4_UpdatePartyQuestState(pQuestArg->pGame,pQuestArg->pPlayer);
         }
@@ -166,7 +166,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 && !Get<1>(pQuestFlags)
                 && !Get<0>(pQuestFlags))
             {
-                sub_0000000140366FF0(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', D2OptionalBoolStrc());
+                sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', D2OptionalBoolStrc());
                 --pQuestDataEx->nGoldenBirdsInGame;
                 if (pQuestData->bNotIntro && pQuestData->fState != 4)
                 {
@@ -187,8 +187,8 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 if (Get<1>(pQuestFlags))
                 {
                     Clear<1>(pQuestFlags);
-                    sub_0000000140366FF0(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', D2OptionalBoolStrc());
-                    sub_0000000140366FF0(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j', D2OptionalBoolStrc());
+                    sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', D2OptionalBoolStrc());
+                    sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j', D2OptionalBoolStrc());
                     Set<0>(pQuestFlags);
                     Set<13>(pQuestFlags);
                     ResetFlags(pQuestFlags,pQuestData->nQuestFilter);
@@ -198,7 +198,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                         QUESTS_StateDebug(pQuestData,5);
                     }
 
-                    sub_0000000140369690(pQuestArg->pGame, pQuestArg->pPlayer, ' zyx', 0, 2, 1);
+                    sub_000000014031E2A0(pQuestArg->pGame, pQuestArg->pPlayer, ' zyx', 0, 2, 1);
                     UpdateFlags(pQuestArg->pGame,pQuestArg->pPlayer);
                     QUESTS_AddPlayerGUID(&pQuestData->tQuestPlayerGUIDs, UNITS_GetUnitId(pQuestArg->pPlayer, "D2Game\\src\\Quests\\a3q4.cpp", 513));
                 }
@@ -218,9 +218,9 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j'))
             {
                 pQuestData->pfCallback[2] = Deactivate;
-                sub_0000000140366FF0(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j', D2OptionalBoolStrc());
+                sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j', D2OptionalBoolStrc());
                 --pQuestDataEx->nGoldenBirdsInGame;
-                if (sub_0000000140369690(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', 0, 2, 1))
+                if (sub_000000014031E2A0(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', 0, 2, 1))
                 {
                     ++pQuestDataEx->nGoldenBirdsInGame;
                     QUESTS_StateDebug(pQuestData,3);

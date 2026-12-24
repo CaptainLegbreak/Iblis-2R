@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EEFC70",
+ "target": "Object_140EEFC70::Object_140EEFC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140EEFC70::Registered_140EEFC70"
+ ],
+ "functions_verified": [
+  "0x0000000140EEFC70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014077DE40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a672ba76f7bf739c67492bcb51843b25a9d5c87b2adb36f9182c20ee8b93ae0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:03:10",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:38:51",
+   "released": "2026-12-17 10:50:00",
+   "reason": "Bounded provider169B2homebytes; channel160/169 expiration/materialization phases; or7EEF60 private142Bexact stillignored-formalsetup callerblocker; fullNOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000140EEFC70+0x5a: sub_000000014077DE40 is marked 0x14077de40 but the original uses 0xcc403f85"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:05:22",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

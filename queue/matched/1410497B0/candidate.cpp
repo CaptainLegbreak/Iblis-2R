@@ -1,9 +1,19 @@
-// Written by port/autogen.py from the disassembly.
-
-extern long long g_0000000141E0F1D8;   // 0x0000000141E0F1D8
+struct UIntArray_1410497B0
+{
+    unsigned int* pData;                    // 0x00
+    unsigned int nCount;                    // 0x08
+};
 
 // 0x00000001410497B0
-long long sub_00000001410497B0()
+unsigned int sub_00000001410497B0(UIntArray_1410497B0* pSource, UIntArray_1410497B0* pTarget, int nBit)
 {
-    return g_0000000141E0F1D8;
+    unsigned int nFound = 0;
+    const unsigned int nMask = 1 << (nBit + 24);
+    for (unsigned int i = 0; i < pSource->nCount; ++i)
+    {
+        const unsigned int nValue = pSource->pData[i];
+        if (nValue & nMask)
+            pTarget->pData[nFound++] = nValue;
+    }
+    return nFound;
 }

@@ -24,8 +24,8 @@ def fx(b):
     return b[0].replace('// One reflected member.',KD+'// One reflected member.').replace('    int nKind;                          // 0x08\n','    Kind tKind;                         // 0x08\n'),b[1]
 B={v:fx(base(v)) for v in TG}
 F='VT K v t c i n cat'.split()
-IN=dict(VT='pVtbl(g_00000001417320E0)',v='pValue(pValueIn)',t='pTraits(pTraitsIn)',c='pClass(pClassIn)',i='tIndex(-1)',n='szName(szNameIn)',cat='szCategory(pClassIn ? pClassIn->szCategory : 0)',K='tKind(nKindIn)')
-ST=dict(VT='pVtbl = g_00000001417320E0;',K='tKind.nValue = nKindIn;',v='pValue = pValueIn;',t='pTraits = pTraitsIn;',c='pClass = pClassIn;',i='tIndex.nValue = -1;',n='szName = szNameIn;',cat='szCategory = pClassIn ? pClassIn->szCategory : 0;')
+IN=dict(VT='pVtbl(g_0000000141645A60)',v='pValue(pValueIn)',t='pTraits(pTraitsIn)',c='pClass(pClassIn)',i='tIndex(-1)',n='szName(szNameIn)',cat='szCategory(pClassIn ? pClassIn->szCategory : 0)',K='tKind(nKindIn)')
+ST=dict(VT='pVtbl = g_0000000141645A60;',K='tKind.nValue = nKindIn;',v='pValue = pValueIn;',t='pTraits = pTraitsIn;',c='pClass = pClassIn;',i='tIndex.nValue = -1;',n='szName = szNameIn;',cat='szCategory = pClassIn ? pClassIn->szCategory : 0;')
 SV=dict(K=['tKind.nValue = nKindIn;','tKind.Set(nKindIn, false);'],i=['tIndex.nValue = -1;','tIndex = Guid(-1);'])
 def build(sp):
     ini,order,kv,iv=sp; out={}

@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140219660",
+ "target": "DATATBLS_LoadQualityItemsTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x0000000140219660"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x466",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa112447151a83edfbbf0827645cc8e6f72920e826f29b544e23bb4f840c204d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:38:43",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 18:17:23",
+   "released": "2026-12-11 18:19:17",
+   "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init (original separate scalar stores; tried __int64/int offset, pad, NSDMI, ctor); see NOTES.md",
+   "compiles": 1,
+   "distance": 2146,
+   "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 3 bytes, the original is 1149",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:53:36",
+   "released": "2026-12-13 23:53:54",
+   "reason": "claimed by mistake (large DATATBLS loader, known D2BinFieldStrc init blocker); not attempted",
+   "compiles": 1,
+   "distance": 2146,
+   "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 3 bytes, the original is 1149"
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 03:32:48",
+   "released": "2026-12-19 03:43:55",
+   "reason": "Supported40B callback fixesframe320 and normalized1149/1149; scalar schema name/type scheduling remains. Complete source+bounded probes in NOTES; no check/flags changes.",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "DATATBLS_LoadQualityItemsTxt: ours is 1159 bytes, the original is 1149",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

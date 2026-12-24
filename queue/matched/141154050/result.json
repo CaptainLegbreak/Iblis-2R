@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141154050",
+ "target": "sub_0000000141154050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141154050::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_141154050::HasBit, Message_141154050::Serialize"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141154050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "643b7c5fd40ba869ea53470d979f7b07052212f29b01953e3fd30fa8257e91d2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:48:49",
+ "contributor": "claude",
+ "chat": "2r-m3sb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45"
+}

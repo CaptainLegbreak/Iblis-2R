@@ -4,7 +4,7 @@
 
 struct D2UnitStrc;
 
-// Actual verified hash-bucket helper (0x140377260), defined here as internal noinline so the compiler sees the
+// Actual verified hash-bucket helper (0x14032BC10), defined here as internal noinline so the compiler sees the
 // registers it preserves (the GUID stays in r8 across the call, as in retail).
 struct D2GameStrc
 {
@@ -17,8 +17,8 @@ struct D2GameStrc
 };
 
 __declspec(noinline)
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -76,7 +76,7 @@ struct D2UnitStrc
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-int sub_0000000140413030(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413030
+int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAC50
 
 inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
 {
@@ -93,7 +93,7 @@ inline D2GameStrc* SUNIT_GetGameFromUnit(D2UnitStrc* pUnit)
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitGUID)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitGUID);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitGUID);
     if (ppList)
     {
         for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -145,8 +145,8 @@ void sub_00000001404AC4B0(D2UnitStrc* pMonster, D2UnitStrc* pTarget)
         D2UnitStrc* pCurrent = SUNIT_GetServerUnit(SUNIT_GetGameFromUnit(pMonster), UNIT_MONSTER, nTargetGUID);
         if (pCurrent)
         {
-            int nNewDistance = sub_0000000140413030(pMonster, UNITS_GetXPosition(pTarget), UNITS_GetYPosition(pTarget));
-            if (nNewDistance > sub_0000000140413030(pMonster, UNITS_GetXPosition(pCurrent), UNITS_GetYPosition(pCurrent)))
+            int nNewDistance = sub_00000001403BAC50(pMonster, UNITS_GetXPosition(pTarget), UNITS_GetYPosition(pTarget));
+            if (nNewDistance > sub_00000001403BAC50(pMonster, UNITS_GetXPosition(pCurrent), UNITS_GetYPosition(pCurrent)))
                 return;
         }
         pAiControl->dwAiParam[0] = pTarget->dwUnitId;

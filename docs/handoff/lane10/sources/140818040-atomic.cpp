@@ -1,9 +1,9 @@
 #include <atomic>
-struct Tag_140818040 {};
-inline void* operator new(unsigned long long, void* pPlace, Tag_140818040) noexcept { return pPlace; }
+struct Tag_1407A6F20 {};
+inline void* operator new(unsigned long long, void* pPlace, Tag_1407A6F20) noexcept { return pPlace; }
 extern "C" int __cdecl memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
 
-struct StringData_1407E6080
+struct StringData_140774F60
 {
     void* pVtbl;                // 0x00
     std::atomic<int> nRefs;        // 0x08
@@ -22,9 +22,9 @@ struct StringData_1407E6080
     }
 };
 
-struct String_1407E6080
+struct String_140774F60
 {
-    StringData_1407E6080* pData;
+    StringData_140774F60* pData;
 
     char* GetText()
     {
@@ -37,13 +37,13 @@ struct String_1407E6080
     }
 };
 
-struct StringView_1407E6080
+struct StringView_140774F60
 {
     const char* pText;          // 0x00
     unsigned int nLength;       // 0x08
 };
 
-static __forceinline bool Same(String_1407E6080* pString, const StringView_1407E6080* pView)
+static __forceinline bool Same(String_140774F60* pString, const StringView_140774F60* pView)
 {
     unsigned int nLength = pView->nLength;
     if (nLength && !pString->IsEmpty())
@@ -59,13 +59,13 @@ static __forceinline bool Same(String_1407E6080* pString, const StringView_1407E
     return bEmpty == bViewEmpty;
 }
 
-typedef void (*Free_0000000140614050)(void*, int);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_00000001405A5060)(void*, int);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs the default free function takes the memory and flags of the free hook, as 496 matched units declare it
 
 // The block of a counted text: flags with the length, then the text in place, or a pointer to it when the top flag is set.
-struct Text_140818040
+struct Text_1407A6F20
 {
     virtual void Destroy(int nFlags);
     std::atomic<int> nRefs;                    // 0x08
@@ -81,39 +81,39 @@ struct Text_140818040
     unsigned int Length() const { return nFlags & 0x3FFFFFFF; }
 };
 
-struct String_140818040
+struct String_1407A6F20
 {
-    Text_140818040* pText;                  // 0x00
+    Text_1407A6F20* pText;                  // 0x00
 };
 
-struct Index_140818040
+struct Index_1407A6F20
 {
     unsigned int nValue;                    // 0x00
-    Index_140818040() {}
-    Index_140818040(unsigned int n) : nValue(n) {}
+    Index_1407A6F20() {}
+    Index_1407A6F20(unsigned int n) : nValue(n) {}
 };
-struct Invalid_140818040
+struct Invalid_1407A6F20
 {
     unsigned int nValue;                    // 0x00
 };
-extern Invalid_140818040 g_0000000141D38140;   // 0x0000000141D38140
+extern Invalid_1407A6F20 g_0000000141C48F60;   // 0x0000000141C48F60
 // iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
-struct View_140818040
+struct View_1407A6F20
 {
     const char* pData;                      // 0x00
     unsigned int nLength;                   // 0x08
 };
 
 // A piece of text and the block that holds it.
-struct Name_140818040
+struct Name_1407A6F20
 {
-    View_140818040 tView;                   // 0x00
-    Text_140818040* pOwner;                 // 0x10
+    View_1407A6F20 tView;                   // 0x00
+    Text_1407A6F20* pOwner;                 // 0x10
 
-    Name_140818040(const String_140818040& tText)
+    Name_1407A6F20(const String_1407A6F20& tText)
     {
-        Text_140818040* pText = tText.pText;
+        Text_1407A6F20* pText = tText.pText;
         if (pText)
         {
             tView.nLength = pText->Length();
@@ -129,44 +129,44 @@ struct Name_140818040
             pOwner = pText;
         }
     }
-    Name_140818040(Name_140818040&& t) : tView(t.tView), pOwner(t.pOwner) { t.pOwner = nullptr; }
-    ~Name_140818040()
+    Name_1407A6F20(Name_1407A6F20&& t) : tView(t.tView), pOwner(t.pOwner) { t.pOwner = nullptr; }
+    ~Name_1407A6F20()
     {
         if (pOwner && pOwner->nRefs-- == 1)
         {
-            Text_140818040* pOld = pOwner;
+            Text_1407A6F20* pOld = pOwner;
             pOld->Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pOld, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pOld, 0);
             else
-                sub_00000001407E3030(pOld, 0);
+                sub_0000000140771F10(pOld, 0);
         }
     }
 };
 
-static __declspec(noinline) bool sub_00000001407E6080(const String_140818040* pName, const Name_140818040* pKey){ return Same((String_1407E6080*)pName,(StringView_1407E6080*)pKey);}
+static __declspec(noinline) bool sub_0000000140774F60(const String_1407A6F20* pName, const Name_1407A6F20* pKey){ return Same((String_140774F60*)pName,(StringView_140774F60*)pKey);}
 
-struct Names_140818040
+struct Names_1407A6F20
 {
-    Name_140818040* pData;                  // 0x00
+    Name_1407A6F20* pData;                  // 0x00
     unsigned int nSize;                     // 0x08
     unsigned int nCapacity;                 // 0x0C
 
-    bool sub_00000001407EFEA0(unsigned int nCapacity);   // 0x00000001407EFEA0
+    bool sub_000000014077ED80(unsigned int nCapacity);   // 0x000000014077ED80
 
-    Index_140818040 Find(const String_140818040& tName) const
+    Index_1407A6F20 Find(const String_1407A6F20& tName) const
     {
         const unsigned int n = nSize;
-        const unsigned int nNone = g_0000000141D38140.nValue;
+        const unsigned int nNone = g_0000000141C48F60.nValue;
         for (unsigned int i = 0; i < n; ++i)
         {
-            if (sub_00000001407E6080(&tName, &pData[i]))
+            if (sub_0000000140774F60(&tName, &pData[i]))
                 return i;
         }
         return nNone;
     }
 
-    unsigned int Push(Name_140818040&& tName)
+    unsigned int Push(Name_1407A6F20&& tName)
     {
         unsigned int nIndex = nSize;
         unsigned int nNewSize = nIndex + 1;
@@ -179,32 +179,32 @@ struct Names_140818040
             {
                 nGrow = nNewSize + 8 + (nNewSize >> 1);
                 if (nGrow < nNewSize)
-                    return g_0000000141D38140.nValue;
+                    return g_0000000141C48F60.nValue;
             }
-            if (!sub_00000001407EFEA0(nGrow))
-                return g_0000000141D38140.nValue;
+            if (!sub_000000014077ED80(nGrow))
+                return g_0000000141C48F60.nValue;
         }
-        Name_140818040* pSlot = &pData[nIndex];
+        Name_1407A6F20* pSlot = &pData[nIndex];
         nSize = nNewSize;
-        new (pSlot, Tag_140818040()) Name_140818040(static_cast<Name_140818040&&>(tName));
+        new (pSlot, Tag_1407A6F20()) Name_1407A6F20(static_cast<Name_1407A6F20&&>(tName));
         return nIndex;
     }
 };
 
-struct Table_140818040
+struct Table_1407A6F20
 {
     void* pUnknown;                         // 0x00
-    Names_140818040 tNames;                 // 0x08
+    Names_1407A6F20 tNames;                 // 0x08
 
-    Index_140818040 sub_0000000140818040(const String_140818040& tName);
+    Index_1407A6F20 sub_00000001407A6F20(const String_1407A6F20& tName);
 };
 
 // Gives the index of a name in the table; a name that is not there yet is added at the end.
-// 0x0000000140818040
-Index_140818040 Table_140818040::sub_0000000140818040(const String_140818040& tName)
+// 0x00000001407A6F20
+Index_1407A6F20 Table_1407A6F20::sub_00000001407A6F20(const String_1407A6F20& tName)
 {
-    Index_140818040 tIndex = tNames.Find(tName);
-    if (tIndex.nValue == g_0000000141D38140.nValue)
-        tIndex = tNames.Push(Name_140818040(tName));
+    Index_1407A6F20 tIndex = tNames.Find(tName);
+    if (tIndex.nValue == g_0000000141C48F60.nValue)
+        tIndex = tNames.Push(Name_1407A6F20(tName));
     return tIndex;
 }

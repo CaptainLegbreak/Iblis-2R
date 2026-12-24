@@ -1,0 +1,78 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141124590",
+ "target": "Message_1406D3100::sub_0000000141124590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::sub_0000000141124590, Message_1406D3100::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141124590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1777288a04b35b72199efc88544cb63510636eb87d5659f90cfd5de68778b7de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 13:40:18",
+ "contributor": "freebuff-cloud",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c22q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:47:09",
+   "released": "2026-12-19 03:47:32",
+   "reason": "clone_port from twin 0x00000001406D3100: DIFF:   Message_1406D3100::sub_0000000141124590+0x20: Clear is marked 0x141123e20 but the original uses 0x1411186d0   bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Message_1406D3100::sub_0000000141124590+0x20: Clear is marked 0x141123e20 but the original uses 0x1411186d0",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:41:43",
+   "released": "2026-12-19 20:42:29",
+   "reason": "Ported from its shape twin 0x1406D3100 (same instructions); result INCONSISTENT:",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2r-fc43",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 13:34:51",
+   "released": "2026-12-19 21:36:21",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:01Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

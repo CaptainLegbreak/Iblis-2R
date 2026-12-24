@@ -34,7 +34,7 @@ def go(f,lo,hi):
     return M[::-1],O
 if __name__=='__main__':
     r={}
-    for f,lo,hi in(('pcre_compile',0x1412CC3E0,0x1412D6900),('pcre_exec',0x1412D6900,0x1412E55A0),('pcre_study',0x1412E55A0,0x1412E6EC0),('pcre_xclass',0x1412E6EC0,0x1412E75C0),('pcre_newline',0x1412E75C0,0x1412E78C0),('pcre_valid_utf8',0x1412E78C0,0x1412E7CB0),('pcre_jit_compile',0x1412E7CB0,0x14130ABD0)):
+    for f,lo,hi in(('pcre_compile',0x141247890,0x141251DB0),('pcre_exec',0x141251DB0,0x141260A50),('pcre_study',0x141260A50,0x141262370),('pcre_xclass',0x141262370,0x141262A70),('pcre_newline',0x141262A70,0x141262D70),('pcre_valid_utf8',0x141262D70,0x141263160),('pcre_jit_compile',0x141263160,0x14130ABD0)):
         M,O=go(f,lo,hi)
         for n,v,s in M: print(f,'%X'%v,n,O[n][0] if n in O else '-',C.IM[v][0],s); r[n]=(v,f)
     pickle.dump(r,open('/root/pcre/map.pkl','wb'))

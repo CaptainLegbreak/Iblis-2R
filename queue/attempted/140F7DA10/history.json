@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:41:11Z",
+  "released": "2026-12-22 09:56:22Z",
+  "reason": "1049 of 1049 bytes, same instructions: the three sums are xmm8/7/9 in the original and 8/9/7 in ours, the same rotation as in 0x140F7DE30 and 0x140F7C630. See NOTES.md",
+  "compiles": 456,
+  "distance": 1001,
+  "last_problem": "data __xmm@00000000414cb021423f697941fb53f8 would sit at 0x18200a0ac, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:47:18Z",
+  "released": "2026-12-22 11:06:11Z",
+  "reason": "the xmm rotation of the three sums is left, as in the notes. New here: contrib/asmclimb.py, 1,200 rewrites with barriers: no step toward xmm8/7/9.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140F7DA10: ours is 1050 bytes, the original is 1049"
+ }
+]

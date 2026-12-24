@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-19 22:02:48",
+  "released": "2026-12-19 22:06:17",
+  "reason": "frame/home-slot only: counter local in rcx home vs frame; see NOTES.md",
+  "compiles": 4,
+  "distance": 22,
+  "last_problem": "Owner_1406555E0::SetRunning: 22 byte(s) differ, first at +0x4: ours 10 48 89 74 24 18 57 48 / original 18 48 89 74 24 20 57 48",
+  "best": true
+ }
+]

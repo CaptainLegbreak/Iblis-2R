@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E79900",
+ "target": "CallbackList_140E79900::Call",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadGuard_140782640::~ReadGuard_140782640, Callback_140E79900::Callback_140E79900, SmallArray_000000014077BB60::IsHeap, SmallArray_000000014077BB60::Data, Clear_140E79900, SmallArray_140782800::SmallArray_140782800, SmallArray_140782800::~SmallArray_140782800, SmallArray_140782800::IsHeap, SmallArray_140782800::Capacity, SmallArray_140782800::Reserve, Iterator_140E79900::Iterator_140E79900, Iterator_140E79900::~Iterator_140E79900"
+ ],
+ "functions_verified": [
+  "0x0000000140E79900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2ac2e7064fce0df54942ce8f487d4e739a0f5023ab778740e23fef0f5becab03",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:22:13",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

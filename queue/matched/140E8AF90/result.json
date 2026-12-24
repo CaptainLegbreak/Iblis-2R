@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E8AF90",
+ "target": "sub_0000000140E8AF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Reallocate, Delegate_140E8AF90::Delegate_140E8AF90, Index_140E8AF90::Index_140E8AF90, Array_140E8AF90::SetCapacity, Array_140E8AF90::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140E8AF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd6574c1da84cb8b6774366b2d63845951c3dd4ba4fa7026d1eb5e31f8fbda65",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:58:33",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:01:54"
+}

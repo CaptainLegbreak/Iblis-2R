@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E80B0",
+ "target": "sub_00000001404E80B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Sparse_140698650::SparseRef, Sparse_140698650::Contains"
+ ],
+ "functions_verified": [
+  "0x00000001404E80B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f66f9f7327519f5417f668bc840dd00d9b83295c5819ed331e002b4263217547",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:01:03",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 17:50:39",
+   "released": "2026-12-14 17:54:00",
+   "reason": "double slot read and register choice in a handle-table lookup; best DIFF 22",
+   "compiles": 15,
+   "distance": 83,
+   "last_problem": "sub_00000001404E80B0: ours is 135 bytes, the original is 139",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

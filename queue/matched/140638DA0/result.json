@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140638DA0",
+ "target": "EnumType_140638DA0::GetValues",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1401254E0::PushBack, Iterator_140638DA0::SkipEmpty, Iterator_140638DA0::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140638DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb91ccfb25a843306744153577ce6fd76cdc3a7bf843f628592b1b6dd272eff0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:41:30",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

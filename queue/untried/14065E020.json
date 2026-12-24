@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:29:05Z",
+  "reason": "calls the open 0x14009F9C0 and 0x140B3C160; not attempted in this batch."
+ }
+]

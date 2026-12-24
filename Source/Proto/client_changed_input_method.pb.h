@@ -72,27 +72,27 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChangedInputMethod_InputMethodUsage* New() const;   // 0x0000000140745510
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140745CA0
+  ChangedInputMethod_InputMethodUsage* New() const;   // 0x00000001406D5810
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D5FA0
   void CopyFrom(const ChangedInputMethod_InputMethodUsage& from);
   void MergeFrom(const ChangedInputMethod_InputMethodUsage& from);
-  void Clear();   // 0x00000001407455B0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D58B0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140745B40
+  int ByteSize() const;   // 0x00000001406D5E40
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140745690
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D5990
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140745980
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140745A60
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D5C80
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D5D60
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140746070
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D6370
 
   // nested types ----------------------------------------------------
 
@@ -167,7 +167,7 @@ class ChangedInputMethod_InputMethodUsage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod_InputMethodUsage* default_instance_;   // 0x0000000141DDCE40
+  static ChangedInputMethod_InputMethodUsage* default_instance_;   // 0x0000000141CEDC30
 };
 // -------------------------------------------------------------------
 
@@ -198,27 +198,27 @@ class ChangedInputMethod : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChangedInputMethod* New() const;   // 0x0000000140746160
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140746A90
+  ChangedInputMethod* New() const;   // 0x00000001406D6460
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D6D90
   void CopyFrom(const ChangedInputMethod& from);
   void MergeFrom(const ChangedInputMethod& from);
-  void Clear();   // 0x00000001407461D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D64D0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140746920
+  int ByteSize() const;   // 0x00000001406D6C20
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140746350
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D6650
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407465B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140746780
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D68B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D6A80
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140746DB0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D70B0
 
   // nested types ----------------------------------------------------
 
@@ -231,7 +231,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -240,7 +240,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_input_method_usage();
   static const int kInputMethodUsageFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage& input_method_usage() const;
-  ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* mutable_input_method_usage();   // 0x000000014068BB60
+  ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* mutable_input_method_usage();   // 0x000000014061C170
   inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* release_input_method_usage();
   inline void set_allocated_input_method_usage(::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* input_method_usage);
 
@@ -249,7 +249,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001404E5770
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140499030
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -274,7 +274,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fchanged_5finput_5fmethod_2eproto();
 
   void InitAsDefaultInstance();
-  static ChangedInputMethod* default_instance_;   // 0x0000000141DDCE38
+  static ChangedInputMethod* default_instance_;   // 0x0000000141CEDC28
 };
 // ===================================================================
 
@@ -535,7 +535,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ChangedInputMethod
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ChangedInputMethod::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -578,7 +578,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMeth
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.input_method_usage)
   return input_method_usage_ != NULL ? *input_method_usage_ : *default_instance_->input_method_usage_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_input_method_usage)   // retail keeps this accessor at 0x000000014068BB60
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_input_method_usage)   // retail keeps this accessor at 0x000000014061C170
 inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* ChangedInputMethod::mutable_input_method_usage() {
   set_has_input_method_usage();
   if (input_method_usage_ == NULL) input_method_usage_ = new ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage;
@@ -621,7 +621,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ChangedInputMet
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_game_context)   // retail keeps this accessor at 0x00000001404E5770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_game_context)   // retail keeps this accessor at 0x0000000140499030
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ChangedInputMethod::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

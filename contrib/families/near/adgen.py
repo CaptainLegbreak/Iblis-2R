@@ -6,8 +6,8 @@ import sys,re,os,json
 from nport import dis,F
 from img import rd
 from mfgen import HEAD,REG,cstr,Bail
-_t=open('queue/matched/1413E8110/candidate.cpp').read()
-ALLOC=_t[_t.index('struct IAllocator\n'):_t.index('struct ProtoString_1413B9650\n')]
+_t=open('queue/matched/1413596C0/candidate.cpp').read()
+ALLOC=_t[_t.index('struct IAllocator\n'):_t.index('struct ProtoString_14132B2C0\n')]
 HD=HEAD.replace('#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))\n','')
 def R(i):
     m=re.search(r'\[rip ([+-]) (0x[0-9a-f]+)\]',i.op_str); return m and i.address+i.size+(1 if m[1]=='+' else -1)*int(m[2],16)
@@ -15,7 +15,7 @@ def name(a):
     e=REG['functions'].get('0x%016X'%a); return e['name'] if e and '::' not in e['name'] else 'sub_%016X'%a
 def gen(v):
     I=dis(v,F[v]); A={i.address:k for k,i in enumerate(I)}
-    chk=[(cstr(R(i)),k) for k,i in enumerate(I) if i.mnemonic=='lea' and R(i) and 0x1415dc000<=R(i)<0x141d00000 and rd(R(i),12)==b'CHECK failed']
+    chk=[(cstr(R(i)),k) for k,i in enumerate(I) if i.mnemonic=='lea' and R(i) and 0x14154e000<=R(i)<0x141d00000 and rd(R(i),12)==b'CHECK failed']
     if len(chk)!=2: raise Bail('checks %d'%len(chk))
     file=next(cstr(R(i)) for i in I if i.mnemonic=='lea' and R(i) and cstr(R(i)).endswith('.pb.cc') and '\\' in cstr(R(i)))
     lines=[int(m[1],16) for i in I if i.mnemonic=='mov' and (m:=re.fullmatch(r'dword ptr \[rbp - 0x40\], (0x[0-9a-f]+)',i.op_str))]
@@ -30,15 +30,15 @@ def gen(v):
         elif mn=='mov' and re.fullmatch(r'edx, 0x[0-9a-f]+',o): reg['rdx']=('I',int(o.split(',')[1],16))
         elif mn=='call' and o.startswith('0x'):
             a=int(o,16)
-            if a==0x14156deb0: break
-            if a==0x140a808c0: ev.append(('file',reg['rcx'][1],reg['rdx'][1]))
-            elif a==0x140a69d80: ev.append(('fac',))
-            elif a==0x140a69e20: ev.append(('types',reg['rdx'][1],reg['r8'][1]))
-            elif a==0x140a6c280: ev.append(('shut',reg['rcx'][1]))
+            if a==0x1414df870: break
+            if a==0x140a06b30: ev.append(('file',reg['rcx'][1],reg['rdx'][1]))
+            elif a==0x1409f0070: ev.append(('fac',))
+            elif a==0x1409f0110: ev.append(('types',reg['rdx'][1],reg['r8'][1]))
+            elif a==0x1409f2570: ev.append(('shut',reg['rcx'][1]))
             elif not ev or ev[-1][0]=='dep': ev.append(('dep',a))
             else: raise Bail('call %x at +%x'%(a,i.address-v))
             reg={}
-        elif mn=='mov' and R(i) and o.startswith('rcx, qword') and R(i)==0x141f2e780:   # new Message
+        elif mn=='mov' and R(i) and o.startswith('rcx, qword') and R(i)==0x141e3f510:   # new Message
             z=q
             while not (I[z].mnemonic=='call' and I[z].op_str.startswith('qword')): z+=1
             size=next(int(m[1],16) for y in I[q:z] if (m:=re.fullmatch(r'edx, (0x[0-9a-f]+)',y.op_str)))

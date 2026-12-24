@@ -3,7 +3,7 @@ import re
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='140B489D0'; s=open(f'{W}{v}/a0.cpp').read()
+v='140ACEA70'; s=open(f'{W}{v}/a0.cpp').read()
 a=s.index(f"struct Value_{v}"); b=s.index(f"struct Entry_{v}")
 def put(n,vd,ini,e=None):
     t=s[:a]+vd.replace("VV",v)+s[b:]
@@ -13,7 +13,7 @@ C1="\n    Value_VV() : p00(nullptr), n08(0), n0C(0) {}\n"
 put('b0',F.replace("CT",C1),"pEntry->tValue = Value_VV();"); put('b1',F.replace("CT",C1),"new (&pEntry->tValue) Value_VV();")
 put('b2',F.replace("CT",""),"pEntry->tValue.p00 = nullptr;\n    pEntry->tValue.n08 = 0;\n    pEntry->tValue.n0C = 0;")
 put('b3',F.replace("CT","\n    Value_VV() { p00 = nullptr; n08 = 0; n0C = 0; }\n"),"new (&pEntry->tValue) Value_VV();")
-v='140B46140'; s=open(f'{W}{v}/a0.cpp').read()
+v='140ACC180'; s=open(f'{W}{v}/a0.cpp').read()
 a=s.index(f"struct Value_{v}"); b=s.index(f"struct Entry_{v}")
 F="struct Value_VV\n{\n    void* p00;                              // 0x00\n    unsigned int n08;                       // 0x08\n    bool b0C;                               // 0x0C\nCT};\n"
 C="\n    Value_VV() : p00(nullptr), n08(0), b0C(false) {}\n"

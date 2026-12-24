@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:50:05Z",
+  "released": "2026-12-22 22:04:04Z",
+  "reason": "one instruction placed elsewhere: at +0x16D the original has mov rcx, rsi before the store of the callback's zero (mov [rbp+0xE8], rax), ours after it, because our unit still schedules the dropped rdx of 0x140397910",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit_FreezeInArea: ours is 747 bytes, the original is 744",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:24:31Z",
+  "reason": "one pair of instructions in the other order: the setup of 0x140397910's dropped argument 1 still counts when our compiler schedules; needs a left-out pass that also takes callees with stack arguments, see NOTES",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit_FreezeInArea: ours is 747 bytes, the original is 744"
+ }
+]

@@ -9,7 +9,7 @@ def gen():
        '    unsigned int n = p->nLength & 0x3FFFFFFF;\n    for (int i = n - nNew; i > 1; --i)\n        pText[--n] = 0;\n',
        '    int n = p->nLength & 0x3FFFFFFF;\n    while (n - nNew > 1)\n    {\n        --n;\n        pText[(unsigned int)n] = 0;\n    }\n']
     HW='''// The characters of a shared text to write to.
-__forceinline char* Write_1407E4D20(Shared_0000000140614050* p)
+__forceinline char* Write_140773C00(Shared_00000001405A5060* p)
 {
     if (!p)
         return nullptr;
@@ -34,4 +34,4 @@ __forceinline char* Write_1407E4D20(Shared_0000000140614050* p)
     return pText;
 ''')]
     for (li,l),(wi,w) in itertools.product(enumerate(L),enumerate(W)):
-        yield '%d%d'%(li,wi),b[:i]+w+body[:k]+l+body[e:]+b[j:].replace('*Data_1407E4D20(pText->pShared) = 0','*Write_1407E4D20(pText->pShared) = 0')
+        yield '%d%d'%(li,wi),b[:i]+w+body[:k]+l+body[e:]+b[j:].replace('*Data_140773C00(pText->pShared) = 0','*Write_140773C00(pText->pShared) = 0')

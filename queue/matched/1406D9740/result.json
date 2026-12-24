@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406D9740",
+ "target": "Message_1406D9740::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1406D9740::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1406D9740::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001406A9F70",
+  "0x00000001406D9740",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f5972bf78cce22b4d6fbe3bd042cfee2ac2a7f71fcd94d34f44502ceca56748b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:48:15",
+ "contributor": "claude",
+ "chat": "2r-m3sb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:23:11Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

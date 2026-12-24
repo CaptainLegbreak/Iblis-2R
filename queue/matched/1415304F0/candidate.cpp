@@ -1,36 +1,29 @@
-extern "C" unsigned long long strlen(const char* sz);
-void* sub_00000001407C3660(void* p, const char* sz, unsigned long long nLength);   // 0x00000001407C3660
-// iblis: differs the engine string is laid out locally here; same this pointer, text and length
-
-struct String_00000001415304F0
+// The compiler's atexit destructor of a global buffer: frees the storage through the default allocator when
+// its capacity is non-negative.
+struct IAllocator_415AEB00
 {
-    char aBuffer[16];               // 0x00
-    unsigned long long nSize;       // 0x10
-    unsigned long long nCapacity;   // 0x18
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern void* g_0000000141C2DAF8;   // 0x0000000141C2DAF8
+extern long long g_0000000141C2DB08;   // 0x0000000141C2DB08
 
-// Formats a signed number as decimal text into a new string.
 // 0x00000001415304F0
-String_00000001415304F0* sub_00000001415304F0(String_00000001415304F0* pResult, int nValue)
+void sub_00000001415304F0()
 {
-    // the original keeps the result pointer in a 16-byte stack slot (an unwind guard), as 0x1415305B0 does
-    String_00000001415304F0* volatile apGuard[2];
-    apGuard[0] = pResult;
-    char aDigits[24];
-    char* pNext = &aDigits[23];
-    *pNext = 0;
-    bool bNegative = nValue < 0;
-    unsigned int nMagnitude = bNegative ? 0 - (unsigned int)nValue : (unsigned int)nValue;
-    do
+    struct Guard
     {
-        *--pNext = (char)('0' + nMagnitude % 10);
-        nMagnitude /= 10;
-    } while (nMagnitude != 0);
-    if (bNegative)
-        *--pNext = '-';
-    pResult->nSize = 0;
-    pResult->nCapacity = 15;
-    pResult->aBuffer[0] = 0;
-    sub_00000001407C3660(pResult, pNext, strlen(pNext));
-    return pResult;
+        ~Guard()
+        {
+            if (g_0000000141C2DB08 >= 0)
+            {
+                void* pData = g_0000000141C2DAF8;
+                sub_0000000140B3AC60()->Free(pData);
+            }
+        }
+    } tGuard;
 }

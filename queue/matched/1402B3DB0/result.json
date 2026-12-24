@@ -1,90 +1,25 @@
 {
  "status": "MATCHED",
  "va": "0x00000001402B3DB0",
- "target": "DATATBLS_LoadMonUModTxt",
+ "target": "sub_00000001402B3DB0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+  "bodies not compared (no marker and not used by the target): Buffer_1402B3DB0::Release"
  ],
  "functions_verified": [
   "0x00000001402B3DB0"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x417",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
+ "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "75f97cee86684658713f0b9a78bf7d6ea19d0c6bffc4cb6c2b6dc45423e36807",
+ "source_sha256": "e11f4b8af38b20817baf00b58fdb083a89988ec3e172d6d159fac8d1c96a23c7",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 04:48:53",
- "contributor": "esk",
- "chat": "2r-lanes0709-esk",
- "attempts": 1,
- "history": [
-  {
-   "chat": "2r-cl1",
-   "contributor": "claude",
-   "claimed": "2026-12-11 18:17:23",
-   "released": "2026-12-11 18:19:10",
-   "reason": "DATATBLS loader frame as 0x140261760; blocked on D2BinFieldStrc init (original separate scalar stores; tried __int64/int offset, pad, NSDMI, ctor); see NOTES.md",
-   "compiles": 1,
-   "distance": 2067,
-   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 3 bytes, the original is 1070",
-   "best": true
-  },
-  {
-   "chat": "2r-fr7q",
-   "contributor": "claude",
-   "claimed": "2026-12-13 08:07:54",
-   "released": "2026-12-13 08:08:36",
-   "reason": "recompiled the previous best only (no new progress this pass); see the earlier note in ATTEMPTS.md for what blocks it",
-   "compiles": 1,
-   "distance": 2067,
-   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 3 bytes, the original is 1070"
-  },
-  {
-   "chat": "2r-mkh0",
-   "contributor": "esk",
-   "claimed": "2026-12-17 13:07:43",
-   "released": "2026-12-17 13:10:58",
-   "reason": "Handoff PARK. Full gameplay modifier table replaces empty starter;2scratch compiles baseline1028/scalar1040normalized vs1070. Better scalar source retained; no EQUAL. NOTES/source checkpointed.",
-   "compiles": 2,
-   "distance": 1023,
-   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 1047 bytes, the original is 1070",
-   "best": true
-  },
-  {
-   "chat": "2r-lanes0406-esk",
-   "contributor": "esk",
-   "claimed": "2026-12-19 04:08:02",
-   "released": "2026-12-19 04:09:37",
-   "reason": "Fresh full paired source/proven40B callback and vector lifetime packet: plain1058/native1070; selected-qualified schema1070 but scheduling differs. Three bounded source probes, clean full source restored; no EQUAL.",
-   "compiles": 5,
-   "distance": 1005,
-   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 1077 bytes, the original is 1070",
-   "best": true
-  }
- ],
+ "time": "2026-12-14 12:01:13",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 03:57:28",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:56:28Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 21:57:11"
 }

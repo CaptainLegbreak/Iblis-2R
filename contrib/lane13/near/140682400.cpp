@@ -8,30 +8,30 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 
-struct View_1404C50D0
+struct View_140479150
 {
     const char* pData;
     unsigned long long nSize;
 };
-unsigned long long sub_00000001404C50D0(View_1404C50D0 tText);   // 0x00000001404C50D0
+unsigned long long sub_0000000140479150(View_140479150 tText);   // 0x0000000140479150
 
-struct String_140035890
+struct String_1400357E0
 {
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 
-    ~String_140035890()
+    ~String_1400357E0()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
             void* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
+            sub_0000000140B3AC60()->Free(p);
         }
     }
 };
@@ -51,13 +51,13 @@ inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* 
 }
 
 template <class T>
-inline const T& Min_140682400(const T& a, const T& b)
+inline const T& Min_140612A50(const T& a, const T& b)
 {
     return b < a ? b : a;
 }
 
 // A text widget.
-class Label_140682400
+class Label_140612A50
 {
 public:
     virtual void Slot00();
@@ -84,29 +84,29 @@ public:
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual String_140035890* GetText(String_140035890* pOut);   // 0xC0
+    virtual String_1400357E0* GetText(String_1400357E0* pOut);   // 0xC0
     virtual void Refresh();                                       // 0xC8
 
     char pad08[0x558 - 8];
-    String_140035890 tText;                 // 0x558
+    String_1400357E0 tText;                 // 0x558
     unsigned long long nMaxWidth;           // 0x580
 
-    void sub_0000000140682400(const View_1404C50D0* pText);
+    void sub_0000000140612A50(const View_140479150* pText);
 };
 
 // Sets the label's text when it changed, refreshes it, and caps the width to that of the new text.
-// 0x0000000140682400
-void Label_140682400::sub_0000000140682400(const View_1404C50D0* pText)
+// 0x0000000140612A50
+void Label_140612A50::sub_0000000140612A50(const View_140479150* pText)
 {
     if ((unsigned int)tText.nSize == (unsigned int)pText->nSize)
     {
     }
     switch (CompareText(tText.pData, tText.nSize, pText->pData, pText->nSize)) { case 0: { return; } }
-    sub_0000000140069E00(&tText, pText->pData, pText->nSize);
+    sub_00000001400648B0(&tText, pText->pData, pText->nSize);
     Refresh();
-    String_140035890 tShown;
-    String_140035890* pShown = GetText(&tShown);
-    View_1404C50D0 tView = { pShown->pData, pShown->nSize };
-    unsigned long long nWidth = sub_00000001404C50D0(tView);
-    nMaxWidth = Min_140682400(nMaxWidth, nWidth);
+    String_1400357E0 tShown;
+    String_1400357E0* pShown = GetText(&tShown);
+    View_140479150 tView = { pShown->pData, pShown->nSize };
+    unsigned long long nWidth = sub_0000000140479150(tView);
+    nMaxWidth = Min_140612A50(nMaxWidth, nWidth);
 }

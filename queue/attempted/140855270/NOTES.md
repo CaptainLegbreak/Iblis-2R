@@ -1,13 +1,11 @@
 
-## 2r-8hy5 (claude), 2026-12-22 07:30:32Z
+## 2r-cl07 (claude), 2026-12-22 07:44:38Z
 
-# 140855270 — constructor: keep the owner, take room for the source's 24-byte elements and copy them in two parts
+# 0x140855270 notes (2r-cl07, Dec 22)
 
-Best: 282 vs 276 (/home/claude/scripts/855270.py; candidate.cpp in work/).
-- The source span is copied as a 16-byte unit first (movups/psrldq) when written as a local copy of the by-value span.
-- Element counts are signed byte differences / 24 (imul 0x2AAA...AB, sar 2, sign fix), not pointer differences
-  (those give the exact-division form).
-- sub_1408C1CD0(&storage, &room, storage.pData, count) returns a {begin,end} room; std::copy of the first
-  (end-begin) elements to begin, then the rest to end, through memcpy.
-Remaining: the original keeps the 0x2AAA... constant in r15 (pushed) where ours uses rbp, and after the call loads
-room.end into rcx / room.begin into r9 (ours r9/r10), reloading room.end after the first copy.
+Copy constructor of an engine array of 0x98-byte elements: it zeroes {data, size, capacity}. If the source range is non-empty it allocates exactly count * 0x98 from g_141C1DCD0 (align 8) and sets data and capacity (top bit clear). It copy-constructs the range with sub_14085AB20(first, last, dest), sets the size and returns this.
+
+candidate.cpp (a real constructor with member init plus an inline InitRange(first, last) helper; the helper gives the original's registers rbp/rsi/rdi) is 2 bytes long. Left over:
+- The original keeps the zero register alive into the allocator call (`lea r8d, [rcx+8]` for the alignment) and stores the three zeros after `mov rbx, rcx`; ours zeroes first and uses `mov r8d, 8`.
+- The original stores the size once after the if; ours duplicates it into both paths.
+- The end pointer is computed early into rbp in the original.

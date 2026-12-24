@@ -44,9 +44,9 @@ struct D2QuestDataStrc
     D2QuestGUIDStrc tPlayerGUIDs;           // 0x1E8
 };
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void sub_000000014031AB20(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x000000014031AB20
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -63,12 +63,12 @@ inline int QUESTS_CheckPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nGUID) { const lo
 // Quest 13 NPC text: starts the target's scroll text chain at index 1 once the player has state 1, at index 2 when
 // the player is on the quest's player list, or otherwise (quest past its intro and started, with state 13 whenever
 // state 0 is set or the quest is past init step 1) at the index for the quest's init step (-1, 0, 1, 2).
-// 0x000000014040F660
-void sub_000000014040F660(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+// 0x00000001403B7060
+void sub_00000001403B7060(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     static const int gnTextIndices[] = { -1, 0, 1, 2 };
 
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
     const int nNpcId = UNITS_GetClassId(pQuestArg->pTarget);
     D2_ASSERT(pQuestFlags);
 
@@ -97,5 +97,5 @@ void sub_000000014040F660(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (nIndex == -1 || (unsigned int)nIndex >= 4)
             return;
     }
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
+    sub_000000014031AB20(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
 }

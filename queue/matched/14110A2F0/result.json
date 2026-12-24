@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110A2F0",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x65f0f9b8::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110A2F0::has_bit0, Message_14110A2F0::has_bit1, Message_14110A2F0::unknown_fields, Message_14110A2F0::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110A2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c1fce574d91b805afd597c86435a2718a6968534de3ce1cf74fecd8603718067",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:14:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:53:40",
+   "released": "2026-12-17 01:56:06",
+   "reason": "173/160 B: native R8 total/R9 self across runtimeA6CFB0 vs canonical opaqueclobber RBX/RDI+saves. Need actual unknown-field Size helper body/clobber evidence; no fake preserves.",
+   "compiles": 1,
+   "distance": 1013,
+   "last_problem": "sub_000000014110A2F0: ours is 173 bytes, the original is 160",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:49:45",
+   "released": "2026-12-17 03:02:18",
+   "reason": "Bounded source-mechanism probes exhausted: individual NOTES document 9694E0 223/221 cursor roles; 7E8080 200/221 tail-merged epilogue; 118E8A0 caller160 blocked by private Size helper673/31 parity. Retain exact helper evidence without bypass.",
+   "compiles": 8,
+   "distance": 31,
+   "last_problem": "?A0x052a38ff::UnknownFieldsSize: 31 byte(s) differ, first at +0x2: ours 57 41 57 48 83 ec 20 33 / original 56 41 57 48 83 ec 20 33",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

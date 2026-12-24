@@ -1,7 +1,4 @@
-// Resizes an array of 16-bit values: erases the tail, or grows (by half again, at least to the size) and zero-fills
-// the new values.
-#include <string.h>
-struct IAllocator_415AEB00
+struct IAllocator
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -9,26 +6,105 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-struct Array { unsigned short* data; unsigned long long size; unsigned long long capacity:63; unsigned long long notOwned:1; };
-inline void Reserve_140BB4FB0(Array* self, unsigned long long required)
+struct DefaultAllocator
 {
- if(required>self->capacity) {
-  auto capacity=(self->capacity>>1)+self->capacity;
-  if(capacity<required) capacity=required;
-  self->capacity=capacity;
-  auto data=static_cast<unsigned short*>(sub_0000000140BB4BD0()->Allocate(capacity*2,16));
-  auto out=data;
-  for(auto p=self->data,end=p+self->size;p!=end;++p,++out) *out=*p;
-  if(!self->notOwned) {
-   auto old=self->data;
-   sub_0000000140BB4BD0()->Free(old);
-  }
-  self->data=data;
-  self->notOwned=0;
- }
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
 }
-inline void Erase_140BB4FB0(Array* self,unsigned short* first,unsigned short* last){if(first!=last){auto end=self->data+self->size;auto count=end-last;memcpy(first,last,count*sizeof(unsigned short));self->size=first+count-self->data;}}
-inline void Construct_140BB4FB0(unsigned short* first,unsigned short* last){memset(first,0,(last-first)*sizeof(unsigned short));}
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+// Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
+struct String_1400357E0
+{
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+    char* pData;                                // 0x00
+    unsigned long long nSize;                   // 0x08
+    unsigned long long nCapacity;               // 0x10
+    char aBuffer[16];                           // 0x18
+
+    String_1400357E0()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000Full;
+        pData[0] = 0;
+    }
+    ~String_1400357E0()
+    {
+        if ((long long)nCapacity >= 0)
+        {
+            char* pText = pData;
+            sub_0000000140B3AC60()->Free(pText);
+        }
+    }
+    void* operator new(unsigned long long nSize) throw() { return GetAllocator()->Allocate(nSize, 16); }
+    void operator delete(void* pMemory) { GetAllocator()->Free(pMemory); }
+    String_1400357E0& operator=(const String_1400357E0& tOther)
+    {
+        if (this != &tOther)
+            ((String_1400357E0*)this)->assign(tOther.pData, tOther.nSize);
+        return *this;
+    }
+};
+
+inline String_1400357E0* Build() { String_1400357E0* p = new String_1400357E0; return p; }
+inline String_1400357E0* Init(void* m) { String_1400357E0* p = (String_1400357E0*)m; p->nSize = 0; p->pData = p->aBuffer; p->nCapacity = 0x800000000000000Full; p->aBuffer[0] = 0; return p; }
+struct Message_140BB4FB0
+{
+    char pad00[0x18];
+    String_1400357E0* pText;                    // 0x18
+    int nCase;                                  // 0x20
+
+    void ClearValue()
+    {
+        switch (nCase)
+        {
+        case 4:
+            delete pText;
+            break;
+        case 5:
+            delete pText;
+            break;
+        }
+    }
+    void SetText(const String_1400357E0& tText) __restrict;
+};
+
+// Sets the oneof's text field.
 // 0x0000000140BB4FB0
-void sub_0000000140BB4FB0(Array* self,unsigned long long size){if(size<self->size)Erase_140BB4FB0(self,self->data+size,self->data+self->size);else if(size>self->size){Reserve_140BB4FB0(self,size);Construct_140BB4FB0(self->data+self->size,self->data+size);self->size=size;}}
+void Message_140BB4FB0::SetText(const String_1400357E0& tText) __restrict
+{
+    if (nCase != 4)
+    {
+        ClearValue();
+        nCase = 4;
+        String_1400357E0* p = new String_1400357E0;
+        // non-original: keeps the text complete before it is stored, as the original has it with a restricted this
+        _ReadWriteBarrier();
+        pText = p;
+    }
+    *pText = tText;
+}

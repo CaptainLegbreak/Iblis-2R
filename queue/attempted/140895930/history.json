@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato"
+ }
+]

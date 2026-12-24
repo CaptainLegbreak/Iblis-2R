@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014060EC50",
+ "target": "sub_000000014060EC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Widget_14060EC50::Widget_14060EC50"
+ ],
+ "functions_verified": [
+  "0x000000014060EC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "496d2bb1b038646775a5885282cf4466b831afbed24b2a53eeb513bddccb3dd4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:25:52",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 from atom import w,W
-for v in ('1408C46A0','1408C42D0','1406FE9D0'):
+for v in ('1408531A0','140852DD0','14068EDA0'):
     T='Element_'+v
     s=open(f'{W}{v}/a0.cpp').read()
     a=s.index("template<> __forceinline %s* std::vector<%s>::_Umove("%(T,T))

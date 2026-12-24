@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032BC80",
+ "target": "sub_000000014032BC80",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x000000014032BC80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa0cb7f75c48104fcabac4a4f76e22208f139016d9adf66ce01e2994b382b70b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 23:48:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:23:07",
+   "released": "2026-12-13 11:25:03",
+   "reason": "LTCG: retail keeps r8d live across the call to 0x14032BC10; logic identical",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_000000014032BC80: ours is 116 bytes, the original is 104",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:49:42",
+   "released": "2026-12-16 20:52:45",
+   "reason": "Corrected stale two-arg decl: verified377260 takes type/game/GUID; GUID forwarded inR8D. Still normalized109 vs104 due LTCG GUID preservation. No false ABI omission or clobber steering. NOTES retain canonical audit.",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_000000014032BC80: ours is 116 bytes, the original is 104"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

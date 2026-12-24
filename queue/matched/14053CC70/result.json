@@ -1,41 +1,53 @@
 {
  "status": "MATCHED",
  "va": "0x000000014053CC70",
- "target": "resize",
+ "target": "Registry_14053CC70::Assure",
  "problems": [
-  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, std::_Container_base0::_Orphan_all, entt::W4entity::$$BY0A::?$default_delete::operator(), entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::allocate, entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::deallocate, entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::max_size, entt::W4entity::$$BY0A::?$unique_ptr::~?$unique_ptr, entt::W4entity::$$BY0A::?$unique_ptr::get_deleter, entt::W4entity::$$BY0A::?$unique_ptr::release, entt::W4entity::$$BY0A::U?$default_delete::?$_Compressed_pair::_Get_first, ??_G?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEAAPEAXI@Z, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Normal_allocator_traits::max_size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::max_size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Ufill, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Umove_if_noexcept1, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Umove_if_noexcept, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Destroy, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Calculate_growth, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Change_array, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Orphan_range, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Getal, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Getal, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Compressed_pair::_Get_first, _Resize_reallocate, _Resize, min, _Destroy_range, _Unfancy, destroy, ?0U?$default_delete, _Uninitialized_value_construct_n, _Uninitialized_move, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Get_unwrapped, move, _Emplace_back, construct, forward, construct, ?0U?$default_delete, forward, ?0U?$default_delete, ?0$$V, exchange, forward"
+  "bodies not compared (no marker and not used by the target): operator new, Vector_14053CC70::ZeroV, Vector_14053CC70::Zero, SparseSet_14053CC70::SparseSet_14053CC70, Pool_14053CC70::Pool_14053CC70, Allocate_14053CC70, StorageVtable_14053CC70::StorageVtable_14053CC70, PolyStorage_14053CC70::GetVtable, PolyStorage_14053CC70::PolyStorage_14053CC70, PolyStorage_14053CC70::~PolyStorage_14053CC70, PolyStorage_14053CC70::operator=, PoolData_14053CC70::Reset, PoolVector_140173C70::size"
  ],
  "functions_verified": [
   "0x000000014053CC70"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
- "pgo": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x12d",
+  "moved the static guard's initialiser inline at +0x153 (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x128): the index load LTCG folded held them"
+ ],
  "homeslot": [],
  "imports": {},
- "source_sha256": "3844ca4d0984db24ee0b3644c57728c99979c25d920ebf0933306e287999b1c0",
+ "source_sha256": "52c7027cbb820c9da212df603a5ab41d76651c9141d503031226e56f9a1c42d1",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
+ "std": "c++14",
  "opt": null,
- "time": "2026-12-23 00:08:41",
- "contributor": "claude-cloud-l14",
- "chat": "2r-l14a",
+ "time": "2026-12-21 17:26:43",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 00:10:29",
+ "verified": "2026-12-22 02:39:35",
  "reworks": [
   {
    "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-23T10:10:26Z",
+   "verified": "2026-12-23T00:07:23Z",
    "verifier": "claude",
    "what": [
     "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -1,0 +1,1 @@
+140EF79B0 vs matched 140EFA650: matched Object constructor copy = 313 vs 361 bytes (311 after LTCG). Exact diff: target has one embedded Object at +0x160, zero fields +0x150..+0x294, vtable 0x1416C5C90, and handler callback 0x140EF8280; matched has two embedded Objects at +0x158/+0x1D8, different offsets/globals and callback 0x140EFAB00. Released.

@@ -2,25 +2,43 @@
  "status": "MATCHED",
  "va": "0x00000001408916A0",
  "target": "sub_00000001408916A0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, BasicAny_1408916A0::BasicAny_1408916A0, BasicAny_1408916A0::BasicAny_1408916A0, BasicAny_1408916A0::BasicAny_1408916A0, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::~MetaAny_140548580, Swap_140548580, Swap_140548580, MetaHandle_1408916A0::~MetaHandle_1408916A0"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001408916A0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "aa1bd6c4d97e4333764c017c73e3fc1892aa03da3b028f96beef646ff482b7bb",
+ "source_sha256": "21f8d91ac577cc8eed9883e35ef7cc9d4e8e676d4b1e4bfcff3eea79e9ad7624",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-21 04:46:00",
+ "std": "c++14",
+ "time": "2026-12-13 00:34:31",
  "contributor": "claude",
- "chat": "2r-6yyw",
+ "chat": "2r-uct3",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:39:00"
+ "verified": "2026-12-13 00:56:25",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

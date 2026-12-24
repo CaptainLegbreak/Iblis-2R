@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:06:57",
+  "released": "2026-12-19 23:30:06",
+  "reason": "Lock-guard version, same instructions except: original saves rbx first in prologue, not-found path releases inline, and our call to 0x140875F20 loads rcx from an uninitialized local. LTCG dropped arg 0 of 0x140875F20 (unused out param); a dropped-arg entry for it would remove the rcx load. Tried bool result, split returns, guard and manual Release.",
+  "compiles": 6,
+  "distance": 1014,
+  "last_problem": "sub_0000000140874970: ours is 547 bytes, the original is 561",
+  "best": true
+ }
+]

@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120ECE0",
+ "target": "sub_000000014120ECE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Repeated_14120ECE0::Repeated_14120ECE0, CachedSize_14120ECE0::CachedSize_14120ECE0, Msg_14120ECE0::Msg_14120ECE0"
+ ],
+ "functions_verified": [
+  "0x000000014120ECE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "47f684c3dcdc2b3e9b5eb2a18ac759426e6e75f494c24f4ee659aa881a684ead",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:15:26",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 14:08:30",
+   "released": "2026-12-14 14:14:14",
+   "reason": "one instruction scheduled differently (mov rax,rdi between the two body stores); everything else matches (see NOTES.md)",
+   "compiles": 14,
+   "distance": 6,
+   "last_problem": "sub_000000014120ECE0: 6 byte(s) differ, first at +0x6b: ours 8b c7 48 89 5f 10 48 89 / original 89 5f 10 48 8b c7 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

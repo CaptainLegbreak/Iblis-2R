@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B1810",
+ "target": "sub_00000001411B1810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411B1810::UnknownFieldSet_1411B1810, Repeated_1411B1810_20::Repeated_1411B1810_20, Repeated_1411B1810_40::Repeated_1411B1810_40, Repeated_1411B1810_58::Repeated_1411B1810_58, Repeated_1411B1810_70::Repeated_1411B1810_70, Message_1411B1810::Message_1411B1810, Message_1411B1810::SharedCtor, Message_1411B1810::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411B1810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "781fb815beb839816c9739b43b481436588e75024e4505632cf97db6383d1161",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:28:02",
+ "contributor": "claude-cloud-c2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-16 04:27:13",
+   "released": "2026-12-16 13:27:37",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

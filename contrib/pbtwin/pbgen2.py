@@ -1,4 +1,4 @@
-# usage: pbgen2.py VA acc1 reader1 acc2 reader2  -> work/VA/candidate.cpp from twin 0x14125B530's shape
+# usage: pbgen2.py VA acc1 reader1 acc2 reader2  -> work/VA/candidate.cpp from twin 0x1411D6B90's shape
 import json,re,sys
 r=json.load(open('build/registry.json'))['functions']
 va=sys.argv[1]; pairs=[(sys.argv[2],sys.argv[3]),(sys.argv[4],sys.argv[5])]
@@ -30,7 +30,7 @@ for acc,rd in pairs:
         if x not in seen: seen.add(x); decls.append(x)
     calls.append(call)
 src=f'''// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it, two optional
-// message fields (the shape of the verified 0x14125B530).
+// message fields (the shape of the verified 0x1411D6B90).
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"

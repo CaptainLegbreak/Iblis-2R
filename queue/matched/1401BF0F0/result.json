@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BF0F0",
+ "target": "SKILLDESC_CltDoMissileFanA",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables"
+ ],
+ "functions_verified": [
+  "0x00000001401BF0F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "df8447e07335d1b71acb712169612c6aaf299bef010b7160e7cd614575e21eb8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 16:18:52",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:19:34"
+}

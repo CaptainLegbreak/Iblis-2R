@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FBDF80",
+ "target": "sub_0000000140FBDF80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FBDF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "030a7cfff6136de5999df2a0b18280b6b3f8b5b445f588040b02a036ae6204f5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:23:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 08:28:15",
+   "released": "2026-12-15 08:29:51",
+   "reason": "same body, but original saves rbx/rsi at [rsp+0x10]/[rsp+0x18] with rsi never used (LTCG-removed code?) and loads +0xD0 after the vptr stores; ours hoists it; see NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000140FBDF80+0x19: g_00000001416CE9A0 is marked 0x1416ce9a0 but the original uses 0x18905abb5"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:27:11",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

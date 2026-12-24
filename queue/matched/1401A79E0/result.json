@@ -8,16 +8,37 @@
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "08e3937ed128dda3488c34dab0270c6c7ea0bc11e52168de912a0e53480ffea1",
+ "source_sha256": "b6ebd3b71c306bae4e0ed3146b928f1986da55e51813f46a20d6ecaaba3023bd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 11:55:44",
- "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
+ "time": "2026-12-12 10:55:31",
+ "contributor": "Codex",
+ "chat": "2r-ij91",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 21:29:08"
+ "verified": "2026-12-12 23:25:57",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

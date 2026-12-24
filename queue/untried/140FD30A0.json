@@ -1,0 +1,62 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 04:28:38Z",
+  "reason": "keeps r10 across an open callee (register technique, lane 7 range)"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:48:09Z",
+  "reason": "LTCG: unused saved rdi and result kept in r10 across the call to 0x140FF7D50 (same class as 0x141040A00)."
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 13:36:41Z",
+  "reason": "in the PopcornFX range (0x140771CE0-0x140820000 / 0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:34:31Z",
+  "reason": "still waits for 0x140FF7D50's verified body, as the earlier note says."
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 19:27:18Z",
+  "reason": "Not retried: the earlier note still holds. Its callee 0x140FF7D50 (973 B) is still open, and the remaining r10 result register needs that callee's body in the unit."
+ },
+ {
+  "chat": "2r-cko0",
+  "contributor": "claude",
+  "time": "2026-12-22 19:35:50Z",
+  "reason": "claimed by mistake"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-22 19:56:44Z",
+  "reason": "taking never-tried functions instead"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-23 00:50:16Z",
+  "reason": "not started in this batch, waits for 0x140FF7D50 to be matched"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-23 20:06:32Z",
+  "reason": "waits for 0x140FF7D50, as its notes say"
+ },
+ {
+  "chat": "2r-l5ja",
+  "contributor": "review",
+  "time": "2026-12-23 20:32:16Z",
+  "reason": "claimed by mistake during a repo review, never compiled"
+ }
+]

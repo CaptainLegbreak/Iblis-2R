@@ -1,39 +1,40 @@
-struct Size_1402202F0
+struct IAllocator_415AEB00
 {
-    int nX;     // 0x00
-    int nY;     // 0x04
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+
+// A 0x144-byte element.
+struct Element_1402202F0
+{
+    unsigned int aWords[81];
 };
 
-inline Size_1402202F0 operator-(const Size_1402202F0& tLeft, const Size_1402202F0& tRight)
+// The array's storage, count and capacity.
+struct Array_1402202F0
 {
-    Size_1402202F0 tResult;
-    tResult.nX = tLeft.nX - tRight.nX;
-    tResult.nY = tLeft.nY - tRight.nY;
-    return tResult;
-}
-
-inline Size_1402202F0 operator+(const Size_1402202F0& tLeft, int nValue)
-{
-    Size_1402202F0 tResult;
-    tResult.nX = tLeft.nX + nValue;
-    tResult.nY = tLeft.nY + nValue;
-    return tResult;
-}
-
-class Area_1402202F0
-{
-public:
-    unsigned char pad000[0x628];
-    Size_1402202F0 tEnd;    // 0x628
-
-    Size_1402202F0 sub_0000000140223650();   // 0x0000000140223650
-    Size_1402202F0 sub_00000001402202F0();
+    Element_1402202F0* pData;   // 0x00
+    long long nSize;           // 0x08
+    long long nCapacity;       // 0x10
 };
 
-// Inclusive extent from the origin to the far corner.
+// Copies every element out to pDest, then frees the storage and forgets it.
 // 0x00000001402202F0
-Size_1402202F0 Area_1402202F0::sub_00000001402202F0()
+void sub_00000001402202F0(Array_1402202F0* pArray, Element_1402202F0* pDest)
 {
-    Size_1402202F0 tOrigin = sub_0000000140223650();
-    return tEnd - tOrigin + 1;
+    for (Element_1402202F0* pElement = pArray->pData, *pEnd = pArray->pData + pArray->nSize; pElement != pEnd; ++pElement)
+    {
+        *pDest++ = *pElement;
+    }
+    if (pArray->nCapacity >= 0)
+    {
+        void* pData = pArray->pData;
+        sub_0000000140B3AC60()->Free(pData);
+        pArray->pData = nullptr;
+    }
 }

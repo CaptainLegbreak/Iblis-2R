@@ -1,54 +1,49 @@
-// Clears the global array g_00000001420BDB88: frees each 0x30-byte entry's array storage at +0x08 (unless that array
-// does not own it) and sets the count to zero.
-struct IAllocator_415AEB00
+#include "D2R/Allocator.h"
+struct Callable_140C05750
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void Destroy(bool bFree) = 0;
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Array_140C05750
+union Tagged14005F1C0
 {
-    void* pData;                                // 0x00
-    unsigned long long nCount;                  // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
-    ~Array_140C05750()
+// A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.
+struct Function_140C05750
+{
+    unsigned long long nWord;
+    unsigned long long nCapture;
+    ~Function_140C05750()
     {
-        if (!bNotOwned)
+        Callable_140C05750* pTarget = ((Tagged14005F1C0*)this)->bHeap ? (Callable_140C05750*)(nWord & ~1ull) : (Callable_140C05750*)this;
+        if (pTarget)
         {
-            void* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            pTarget->Destroy(false);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
         }
     }
 };
 
-struct Entry_140C05750
+struct Object_140C05750
 {
-    void* p00;                                  // 0x00
-    Array_140C05750 tArray;                     // 0x08
-    char aData[0x10];                           // 0x20
+    char aHeader[0x10];                     // 0x00
+    Function_140C05750 tCallback;           // 0x10
 };
 
-struct List_140C05750
-{
-    Entry_140C05750* pData;                     // 0x00
-    unsigned long long nCount;                  // 0x08
-};
-
-static List_140C05750 g_00000001420BDB88;   // 0x00000001420BDB88
-
+// Scalar deleting destructor (compiler-made in the original): destroys the callback, then frees the object through
+// the default allocator when bit 0 of the flags is set.
 // 0x0000000140C05750
-void sub_0000000140C05750()
+Object_140C05750* sub_0000000140C05750(Object_140C05750* pObject, unsigned int nFlags)
 {
-    Entry_140C05750* pEnd = g_00000001420BDB88.pData + g_00000001420BDB88.nCount;
-    for (Entry_140C05750* p = g_00000001420BDB88.pData; p != pEnd; ++p)
+    pObject->tCallback.~Function_140C05750();
+    if (nFlags & 1)
     {
-        p->~Entry_140C05750();
+        IAllocator* pAllocator = GetAllocator();
+        if (pObject)
+            pAllocator->Free(pObject);
     }
-    g_00000001420BDB88.nCount = 0;
+    return pObject;
 }

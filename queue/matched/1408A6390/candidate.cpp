@@ -1,81 +1,89 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
 // iblis: std:c++17
-struct StringView_140548580
+// adds an empty element at the end
+#include <new>
+struct IMemory_1408A6390
 {
-    const char* szData;
-    unsigned long long nLength;
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct TypeInfo_140548580
+extern void** g_0000000141C1DCD0;   // 0x0000000141C1DCD0
+
+struct Slots_1408A6390
 {
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
-};
+    void** pItems;                          // 0x00
+    unsigned long long nCount;              // 0x08
+    unsigned long long nRoom;               // 0x10, top bit: the room inside
+    void* aRoom[4];                         // 0x18
 
-struct MetaAny_140548580;
-
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
-{
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
-};
-
-enum AnyOperation_140548580
-{
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
-};
-
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
+    __forceinline Slots_1408A6390()
     {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+        nCount = 0;
+        pItems = aRoom;
+        *reinterpret_cast<unsigned long long*>(&pItems + 2) = 0x8000000000000004;
     }
+    __forceinline Slots_1408A6390(Slots_1408A6390&& t) { sub_00000001408A7960(&t); }
+    void sub_00000001408A7960(Slots_1408A6390* pOther);   // 0x00000001408A7960
 };
-
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1408A6390
+struct Item_1408A6390
 {
-    MetaAny_140548580 tAny;
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    bool b08;                               // 0x08
+    Slots_1408A6390 tSlots;                         // 0x10
+    int n48;                                // 0x48
 };
+void sub_00000001408846E0(Item_1408A6390* pFirst, Item_1408A6390* pLast);   // 0x00000001408846E0
+// iblis: differs the same function, seen through the types this unit names
 
-struct Any_1408BBB10;
-const void* sub_00000001408BBB10(const Any_1408BBB10* pAny);   // 0x00000001408BBB10
-bool sub_0000000140548580(MetaAny_140548580* pAny);   // 0x0000000140548580
-struct Any_140548CE0;
-const void* sub_0000000140548CE0(const Any_140548CE0* pAny);   // 0x0000000140548CE0
-
-// The class as this setter sees it: the member at 0xc8.
-struct Class_1408A6390
+struct Vector_1408A6390
 {
-    char aUnknown00[0xc8];
-    int tMember;
+    Item_1408A6390* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+
+    static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
+    {
+        return !nBytes ? nullptr : reinterpret_cast<IMemory_1408A6390*>((IMemory_1408A6390**)&g_0000000141C1DCD0)->Allocate(nBytes, nAlignment);
+    }
+    static __forceinline void MoveRange(Item_1408A6390* p, Item_1408A6390* pEnd, Item_1408A6390* pTo)
+    {
+        for (; p != pEnd; ++p, ++pTo)
+            new (pTo) Item_1408A6390(static_cast<Item_1408A6390&&>(*p));
+    }
+    __forceinline void Reserve(unsigned long long nWanted)
+    {
+        if (nWanted > nCapacity)
+        {
+            unsigned long long nNew = nCapacity + nCapacity / 2;
+            if (nNew < nWanted)
+                nNew = nWanted;
+            nCapacity = nNew;
+            Item_1408A6390* const pNew = static_cast<Item_1408A6390*>(Allocate(nNew * sizeof(Item_1408A6390), 8));
+            MoveRange(pData, pData + nSize, pNew);
+            sub_00000001408846E0(pData, pData + nSize);
+            if (!bNotOwned && pData)
+            {
+                void* const pMemory = pData;
+                reinterpret_cast<IMemory_1408A6390*>((IMemory_1408A6390**)&g_0000000141C1DCD0)->Free(pMemory);
+            }
+            pData = pNew;
+            bNotOwned = 0;
+        }
+    }
+    Item_1408A6390* Add();
 };
 
 // 0x00000001408A6390
-bool sub_00000001408A6390(MetaHandle_1408A6390 tInstance, MetaAny_140548580 tValue)
+Item_1408A6390* Vector_1408A6390::Add()
 {
-    Class_1408A6390* pClass = (Class_1408A6390*)sub_00000001408BBB10(reinterpret_cast<const Any_1408BBB10*>(&tInstance.tAny));
-    if (pClass && sub_0000000140548580(&tValue))
-    {
-        pClass->tMember = *static_cast<const int*>(sub_0000000140548CE0(reinterpret_cast<const Any_140548CE0*>(&tValue)));
-        return true;
-    }
-    return false;
+    if (nSize == nCapacity)
+        Reserve(nCapacity + 1);
+    Item_1408A6390* const pTo = pData + nSize;
+    new (pTo) Item_1408A6390();
+    ++nSize;
+    return pTo;
 }

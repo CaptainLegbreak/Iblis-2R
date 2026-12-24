@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140683650",
+ "target": "sub_0000000140683650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, String_140683650::String_140683650, String_140683650::~String_140683650, Component_140683650::~Component_140683650, Component_140683650::Component_140683650, UComponent_140683650::?$vector::push_back, UComponent_140683650::?$vector::operator[], UComponent_140683650::?$vector::back, UComponent_140683650::?$vector::_Orphan_range, UComponent_140683650::?$vector::_Getal, UComponent_140683650::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonObject_140675930::JsonObject_140675930, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_140683650, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, UComponent_140683650::?$reference_wrapper::get, ?0AEAUComponent_140683650, ?0UComponent_140683650, emplace_back, forward, _Emplace_back_with_unused_capacity, construct, addressof, ?0AEAUComponent_140683650, forward, ?0AEAUComponent_140683650, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140170700",
+  "0x0000000140683650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f3132c322fa639cefb3dbdfd46c7dfb437dadcb44477a70e5114c6f093dab0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:30:20",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:31:38Z",
+   "released": "2026-12-22 11:37:47Z",
+   "reason": "546 against 545 bytes: the empty component's zeroes, see NOTES",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_0000000140683650: ours is 546 bytes, the original is 545",
+   "best": true
+  },
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:28:12Z",
+   "released": "2026-12-22 22:19:38Z",
+   "reason": "equal with meta_any::operator= forced inline in the EnTT header (one word, waits for the go-ahead); source and explanation in NOTES.md, lane 15 submits it then",
+   "compiles": 1,
+   "distance": 1089,
+   "last_problem": "sub_0000000140683650: ours is 456 bytes, the original is 545"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

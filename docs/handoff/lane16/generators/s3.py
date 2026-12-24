@@ -1,4 +1,4 @@
-S=open('/tmp/b44.cpp').read(); V='1407E4430'
+S=open('/tmp/b44.cpp').read(); V='140773310'
 A='            Index_%s tIndex = { (int)nIndex };\n            return tIndex;\n'%V; B='    Index_%s tIndex = { (int)nIndex };\n    return tIndex;\n'%V
 assert A in S and B in S
 def gen():

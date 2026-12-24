@@ -1,14 +1,14 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); from has import H
-V='1407F0B30'
+V='14077FA10'
 SH='''#include <atomic>
 
-typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 // Something counted: the original changes the count with lock inc and lock xadd on [p+8].
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     std::atomic<int> nRefs;                 // 0x08
@@ -20,15 +20,15 @@ struct Shared_0000000140614050
         if (nRefs-- == 1)
         {
             Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(this, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(this, 0);
             else
-                sub_00000001407E3030(this, 0);
+                sub_0000000140771F10(this, 0);
         }
     }
 };
 // The characters of a shared text, after their count and length.
-struct Name_@ : Shared_0000000140614050
+struct Name_@ : Shared_00000001405A5060
 {
     int nLength;                            // 0x10: the length in 30 bits, and the top bit says that the characters are elsewhere
     char aPad14[0xC];
@@ -37,10 +37,10 @@ struct Name_@ : Shared_0000000140614050
 '''.replace('@',V)+H(V,'Name_'+V,tx='p->aText')+'''
 struct Ref_@
 {
-    Shared_0000000140614050* p;             // 0x00
+    Shared_00000001405A5060* p;             // 0x00
 
     __forceinline Ref_@() : p(nullptr) {}
-    __forceinline explicit Ref_@(Shared_0000000140614050* pNew) : p(pNew)
+    __forceinline explicit Ref_@(Shared_00000001405A5060* pNew) : p(pNew)
     {
         if (p)
             p->AddRef();
@@ -55,12 +55,12 @@ struct Ref_@
         if (p)
             p->Release();
     }
-    void sub_00000001407E5090(const char* szPath, unsigned int nLength);   // 0x00000001407E5090
+    void sub_0000000140773F70(const char* szPath, unsigned int nLength);   // 0x0000000140773F70
 };
 struct Node_@
 {
     char unk0x00[0x18];
-    Shared_0000000140614050* pRef;          // 0x18
+    Shared_00000001405A5060* pRef;          // 0x18
 };
 // A name, below a node or on its own.
 struct Path_@
@@ -84,7 +84,7 @@ APP='''        if (HasText_@(tPath.pName))
             const char* pText = tPath.pName->aText;
             if (tPath.pName->nLength < 0)
                 pText = *(const char* const*)pText;
-            tRef.sub_00000001407E5090(pText, nLength);
+            tRef.sub_0000000140773F70(pText, nLength);
         }
 '''
 MK={'val':'''// The whole path of a name.

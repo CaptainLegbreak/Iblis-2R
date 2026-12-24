@@ -1,57 +1,31 @@
-struct sub_0000000140069E80_Object
+// Asks a type-erased holder for its type; when it holds the expected type, takes the object and passes it on.
+struct TypeInfo_1408563B0
 {
-    virtual void Destroy(int nFlags);
+    int n0 = 0;
+    int nTypeId = 0;   // 0x04
+    struct { void* p0; void* p8; } tData{};   // 0x08
 };
 
-union Tagged14005F1C0
+struct Holder_1408563B0
 {
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
-
-    sub_0000000140069E80_Object* Get()
-    {
-        return bHeap ? (sub_0000000140069E80_Object*)(nValue & ~1ull) : (sub_0000000140069E80_Object*)this;
-    }
+    void* (*pfnHandler)(int nOp, Holder_1408563B0* pHolder, void* pOut);
 };
 
-void sub_000000014005F1C0(Tagged14005F1C0* pSlot);   // 0x000000014005F1C0
+int sub_000000014085B580();   // 0x000000014085B580
+struct D2EventDispatcher;
+void sub_0000000140177610(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x0000000140177610
 
-// Destroys the object a tagged slot holds (inline, or on the heap when the low bit is set), then hands the slot to 0x14005F1C0.
-inline void DestroySlot_1408563B0(Tagged14005F1C0* pSlot)
-{
-    if (sub_0000000140069E80_Object* pObject = pSlot->Get())
-    {
-        pObject->Destroy(0);
-        sub_000000014005F1C0(pSlot);
-    }
-}
-
-struct Element_14088B5F0;
-
-struct Array_14088B5F0
-{
-    Element_14088B5F0* pData;                   // 0x00
-    unsigned long long nCount;                  // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
-};
-
-void sub_000000014088B5F0(Array_14088B5F0* pArray);   // 0x000000014088B5F0
-
-struct Owner_1408563B0
-{
-    Array_14088B5F0 items;                      // 0x000
-    char unk0x018[0x348 - 0x18];
-    Tagged14005F1C0 slotB;            // 0x348
-    char unk0x350[0x370 - 0x350];
-    Tagged14005F1C0 slotA;            // 0x370
-};
-
-// Destroys the two tagged slots, then the array at the start.
 // 0x00000001408563B0
-void sub_00000001408563B0(Owner_1408563B0* pOwner)
+void sub_00000001408563B0(Holder_1408563B0* pHolder, void* pArg1, void* pArg2, void* pArg3)
 {
-    DestroySlot_1408563B0(&pOwner->slotA);
-    DestroySlot_1408563B0(&pOwner->slotB);
-    sub_000000014088B5F0(&pOwner->items);
+    void* pObject = nullptr;
+    TypeInfo_1408563B0 tInfo;
+    pHolder->pfnHandler(8, pHolder, &tInfo);
+    sub_000000014085B580();
+    if (tInfo.nTypeId == sub_000000014085B580())
+    {
+        void* (*pfnHandler)(int, Holder_1408563B0*, void*) = pHolder->pfnHandler;
+        pObject = pfnHandler(4, pHolder, nullptr);
+    }
+    sub_0000000140177610((D2EventDispatcher*)pObject, pArg1, (const int*)pArg2, (const int*)pArg3);
 }

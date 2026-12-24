@@ -1,82 +1,89 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
 // iblis: std:c++17
-struct StringView_140548580
+#include <cstdint>
+
+#include <cstring>
+
+struct IAllocator_415AEB00
 {
-    const char* szData;
-    unsigned long long nLength;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct TypeInfo_140548580
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+
+// Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
+struct String_1400357E0
 {
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
-};
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+    char aBuffer[16];               // 0x18
 
-struct MetaAny_140548580;
-
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
-{
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
-};
-
-enum AnyOperation_140548580
-{
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
-};
-
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
+    String_1400357E0(const char* szText)
     {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+        sub_000000014005CDB0(this, szText, *szText ? strlen(szText) : 0);
+    }
+    // the destructor: frees the text it was given, unless it is the string's own buffer
+    __forceinline void Release(char* pText)
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+            sub_0000000140B3AC60()->Free(pText);
     }
 };
 
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140635040
+// A node of the engine's string-keyed hash map; this map's nodes hold an enum value after the key.
+struct Node_140C2E2D0;
+struct EnumNode_1405F6E20
 {
-    MetaAny_140548580 tAny;
+    EnumNode_1405F6E20* pNext;      // 0x00
+    char aKey[0x28];                // 0x08
+    int nValue;                     // 0x30
 };
 
-struct Any_14063A670;
-const void* sub_000000014063A670(const Any_14063A670* pAny);   // 0x000000014063A670
-struct MetaAny_140548760;
-bool sub_0000000140548760(MetaAny_140548760* pAny);   // 0x0000000140548760
-struct Any_140548E50;
-const void* sub_0000000140548E50(const Any_140548E50* pAny);   // 0x0000000140548E50
+uint64_t sub_000000014005F960(const void* key, uint64_t len);   // 0x000000014005F960
+struct String_140C2E2D0;
+Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
 
-// The class as this setter sees it: the member at 0x8.
-struct Class_140635040
+// The hash map from an enum's names to its values.
+struct Map_14064ADF0
 {
-    char aUnknown00[0x8];
-    unsigned char tMember;
+    unsigned long long nBucketCount;    // 0x00
+    Node_140C2E2D0** ppBuckets;         // 0x08
+    unsigned long long nCount;          // 0x10
+
+    // The node under tKey, or null.
+    EnumNode_1405F6E20* Find(const String_1400357E0& tKey)
+    {
+        Node_140C2E2D0** ppNode = ppBuckets;
+        if (ppNode)
+        {
+            unsigned long long nIndex = sub_000000014005F960((const void*)tKey.pData, tKey.nSize) & (nBucketCount - 1);
+            ppNode = (Node_140C2E2D0**)*sub_0000000140064A60(nIndex, &ppNode[nIndex], reinterpret_cast<const String_140C2E2D0*>(&tKey));
+        }
+        return (EnumNode_1405F6E20*)ppNode;
+    }
+    EnumNode_1405F6E20* End() { return nullptr; }
+};
+Map_14064ADF0* sub_000000014064ADF0();   // 0x000000014064ADF0
+
+struct EnumType_1405F6E20
+{
+    int sub_0000000140635040(const char* szName);
 };
 
+// The enum value named szName, or 0 when there is none.
 // 0x0000000140635040
-bool sub_0000000140635040(MetaHandle_140635040 tInstance, MetaAny_140548580 tValue)
+int EnumType_1405F6E20::sub_0000000140635040(const char* szName)
 {
-    Class_140635040* pClass = (Class_140635040*)sub_000000014063A670(reinterpret_cast<const Any_14063A670*>(&tInstance.tAny));
-    if (pClass && sub_0000000140548760(reinterpret_cast<MetaAny_140548760*>(&tValue)))
-    {
-        pClass->tMember = *static_cast<const unsigned char*>(sub_0000000140548E50(reinterpret_cast<const Any_140548E50*>(&tValue)));
-        return true;
-    }
-    return false;
+    Map_14064ADF0* pMap = sub_000000014064ADF0();
+    String_1400357E0 tKey(szName);
+    char* pText = tKey.pData;
+    EnumNode_1405F6E20* pNode = pMap->Find(tKey);
+    tKey.Release(pText);
+    return pNode != sub_000000014064ADF0()->End() ? pNode->nValue : 0;
 }

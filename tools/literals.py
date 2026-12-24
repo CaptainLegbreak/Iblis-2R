@@ -3,7 +3,7 @@
 
   literals.py [--jobs N] [--limit N] [--commit]
 
-`extern const char g_000000014171767C[];   // 0x000000014171767C` declares what was a literal in Blizzard's source. Where the
+`extern const char g_000000014162B91C[];   // 0x000000014162B91C` declares what was a literal in Blizzard's source. Where the
 image has a NUL-terminated printable text in read-only data there, the declaration goes and every use becomes the text.
 The compiler pools it like the original did, and match.py compares it at the address the code refers to. A unit is kept only
 if it is still EQUAL (or disagrees with the tree no more than before); the replaced source stays as previous<n>.cpp."""

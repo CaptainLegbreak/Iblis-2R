@@ -2,33 +2,33 @@
  "status": "MATCHED",
  "va": "0x0000000140BA6430",
  "target": "sub_0000000140BA6430",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalInt_140BA6430::OptionalInt_140BA6430, Bound_140BA6430::Bound_140BA6430, operator new"
+ ],
  "functions_verified": [
   "0x0000000140BA6430"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "64f7ec78a76883524091f31507e3518a7349babc8c56afd185fb861a46f13c7e",
+ "source_sha256": "394adb499138dc87bb3b43bdcca0babc2f4e70ec37d2ec87843a0a65023f81c8",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 01:24:37",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-13 00:55:42",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 01:25:31",
+ "verified": "2026-12-13 00:58:41",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T05:37:02Z",
+   "verified": "2026-12-19T22:43:57Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "new"
    ],
    "replaced": "previous1.cpp"
   }

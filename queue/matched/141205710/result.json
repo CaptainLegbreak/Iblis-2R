@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141205710",
+ "target": "Object_141204DA0::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::internal::?A0x8f8633f4::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x8f8633f4::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x8f8633f4::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x8f8633f4::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x8f8633f4::Inline_WriteBoolToArray, google::protobuf::internal::?A0x8f8633f4::Inline_WriteStringToArray, google::protobuf::internal::?A0x8f8633f4::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x8f8633f4::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x8f8633f4::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x8f8633f4::WireFormatLite_WriteDoubleToArray, Object_141204DA0::has_field_18, Object_141204DA0::field_18, Object_141204DA0::field_20_size, Object_141204DA0::field_20, Object_141204DA0::has_field_38, Object_141204DA0::field_38, Object_141204DA0::has_field_40, Object_141204DA0::field_40, Object_141204DA0::has_field_48, Object_141204DA0::field_48, Object_141204DA0::has_field_50, Object_141204DA0::field_50, Object_141204DA0::unknown_fields, VMessage_1411FDCC0::?$RepeatedPtrField::size, VMessage_1411FDCC0::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141205710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47",
+   "callee": "0x00000001411FDC10",
+   "name": "sub_00000001411FDC10",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "6d1ef6a4e27c13b9d2fd85d31c2fdf8ef7dfd3f81b1c22ddd244918ce53c24b2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:51:10",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:54:04",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

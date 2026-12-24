@@ -1,68 +1,67 @@
-// RepeatedPtrField<bgs::protocol::channel::v2::PublicChannelType>::Add, from google/protobuf/repeated_field.h
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_KEPT_EMPTY_STRING
-#define IBLIS_LOCAL
-#include "google/protobuf/repeated_field.h"
-namespace bgs { namespace protocol { namespace channel { namespace v2 { class PublicChannelType; }}}}
-namespace google {
-namespace protobuf {
-template <> ::bgs::protocol::channel::v2::PublicChannelType* RepeatedPtrField< ::bgs::protocol::channel::v2::PublicChannelType>::Add();   // 0x00000001411F8970
-}  // namespace protobuf
-}  // namespace google
+#include "D2R/Allocator.h"
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
+struct ProtoString_14132B2C0
+{
+    char* pData;   // 0x00
+    long long nSize;   // 0x08
+    long long nCapacity;   // 0x10
 
-namespace bgs {
-namespace protocol {
-namespace channel {
-namespace v2 {
-// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static PublicChannelType* PublicChannelType_default_instance_;   // 0x0000000141E0F998
-}  // namespace v2
-}  // namespace channel
-}  // namespace protocol
-}  // namespace bgs
+    ~ProtoString_14132B2C0()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
+    }
 
-IBLIS_SHCTOR void bgs::protocol::channel::v2::PublicChannelType::SharedCtor() {
-  ::google::protobuf::internal::GetEmptyString();
-  _cached_size_ = 0;
-  type_ = NULL;
-  name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  identity_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
+    static void operator delete(void* pMemory)
+    {
+        GetAllocator()->Free(pMemory);
+    }
+};
 
-IBLIS_CTOR bgs::protocol::channel::v2::PublicChannelType::PublicChannelType()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.PublicChannelType)
-}
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
 
-IBLIS_SHDTOR void bgs::protocol::channel::v2::PublicChannelType::SharedDtor() {
-  if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete name_;
-  }
-  if (identity_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete identity_;
-  }
-  if (this != PublicChannelType_default_instance_) {
-    delete type_;
-  }
-}
+// A generated message with 6 string fields.
+struct Message_1411F8970
+{
+    char aPad00[0x18];   // 0x00
+    ProtoString_14132B2C0* pString18;   // 0x18
+    ProtoString_14132B2C0* pString20;   // 0x20
+    ProtoString_14132B2C0* pString28;   // 0x28
+    ProtoString_14132B2C0* pString30;   // 0x30
+    ProtoString_14132B2C0* pString38;   // 0x38
+    ProtoString_14132B2C0* pString40;   // 0x40
 
-IBLIS_DTOR bgs::protocol::channel::v2::PublicChannelType::~PublicChannelType() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.PublicChannelType)
-  SharedDtor();
-}
+    void SharedDtor();
+};
 
-namespace google {
-namespace protobuf {
-
+// Frees the strings of its own that the message holds.
 // 0x00000001411F8970
-template <> ::bgs::protocol::channel::v2::PublicChannelType* RepeatedPtrField< ::bgs::protocol::channel::v2::PublicChannelType>::Add() {
-  return RepeatedPtrFieldBase::Add<TypeHandler>();
+void Message_1411F8970::SharedDtor()
+{
+    if (pString18 != g_0000000141CFBD30)
+        delete pString18;
+    if (pString20 != g_0000000141CFBD30)
+        delete pString20;
+    if (pString28 != g_0000000141CFBD30)
+        delete pString28;
+    if (pString30 != g_0000000141CFBD30)
+        delete pString30;
+    if (pString38 != g_0000000141CFBD30)
+        delete pString38;
+    if (pString40 != g_0000000141CFBD30)
+        delete pString40;
 }
-
-}  // namespace protobuf
-}  // namespace google

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412FB3E0",
+ "target": "Owner_1412FB3E0::Register",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, MakeString, Callback_1412FB3E0::Callback_1412FB3E0, Callback_1412FB3E0::~Callback_1412FB3E0, Guard_1412FB3E0::Guard_1412FB3E0, Guard_1412FB3E0::~Guard_1412FB3E0"
+ ],
+ "functions_verified": [
+  "0x00000001412FB3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06c70d2650f6c0207a0133d2567a6f9a0275e51ba7b8e6899c45562676b6b477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:46:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:47:37"
+}

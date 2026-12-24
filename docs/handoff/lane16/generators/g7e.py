@@ -21,53 +21,53 @@ def gen():
     LP=['''        int nValue = pTable->pSlots[nSlot];
         if (nValue < 0)
         {
-            if (nValue != g_0000000141D38274)
+            if (nValue != g_0000000141C49094)
                 return @N@;
         }
-        else if (sub_00000001407E6080(g_0000000141DE8030->Get(nValue), tKey))
+        else if (sub_0000000140774F60(g_0000000141CF8E20->Get(nValue), tKey))
             return nSlot;
 ''','''        const int& nValue = pTable->pSlots[nSlot];
         if (nValue < 0)
         {
-            if (nValue != g_0000000141D38274)
+            if (nValue != g_0000000141C49094)
                 return @N@;
         }
-        else if (sub_00000001407E6080(g_0000000141DE8030->Get(nValue), tKey))
+        else if (sub_0000000140774F60(g_0000000141CF8E20->Get(nValue), tKey))
             return nSlot;
-''','''        if (IsUsed_1407E7160(pTable->pSlots[nSlot]))
+''','''        if (IsUsed_140776040(pTable->pSlots[nSlot]))
         {
-            if (sub_00000001407E6080(g_0000000141DE8030->Get(pTable->pSlots[nSlot]), tKey))
+            if (sub_0000000140774F60(g_0000000141CF8E20->Get(pTable->pSlots[nSlot]), tKey))
                 return nSlot;
         }
-        else if (pTable->pSlots[nSlot] != g_0000000141D38274)
+        else if (pTable->pSlots[nSlot] != g_0000000141C49094)
             return @N@;
 ''']
     ST=['        ++nProbe;\n        nSlot = (nSlot + nProbe) & nMask;\n','        nSlot = (nSlot + ++nProbe) & nMask;\n','        nSlot += ++nProbe;\n        nSlot &= nMask;\n']
-    EN=['''    if (nSlot != (@T@)g_0000000141D38140)
+    EN=['''    if (nSlot != (@T@)g_0000000141C48F60)
         return &pTable->pSlots[nSlot];
-    return &g_0000000141D38270;
-''','''    return nSlot != (@T@)g_0000000141D38140 ? &pTable->pSlots[nSlot] : &g_0000000141D38270;
-''','''    return nSlot == (@T@)g_0000000141D38140 ? &g_0000000141D38270 : &pTable->pSlots[nSlot];
-''','''    const int& nFound = nSlot != (@T@)g_0000000141D38140 ? pTable->pSlots[nSlot] : g_0000000141D38270;
+    return &g_0000000141C49090;
+''','''    return nSlot != (@T@)g_0000000141C48F60 ? &pTable->pSlots[nSlot] : &g_0000000141C49090;
+''','''    return nSlot == (@T@)g_0000000141C48F60 ? &g_0000000141C49090 : &pTable->pSlots[nSlot];
+''','''    const int& nFound = nSlot != (@T@)g_0000000141C48F60 ? pTable->pSlots[nSlot] : g_0000000141C49090;
     return (int*)&nFound;
 ''']
     for (ci,c),(ti,(t1,t2)),(li,l),(si,st),(ei,e) in itertools.product(enumerate(CAP),enumerate(TY[:3]),enumerate(LP),enumerate(ST),enumerate(EN)):
-        N='g_0000000141D38140'
-        F='''__forceinline bool IsUsed_1407E7160(int n) { return n >= 0; }
+        N='g_0000000141C48F60'
+        F='''__forceinline bool IsUsed_140776040(int n) { return n >= 0; }
 
 // Finds the slot, or the number that stands for none.
-__forceinline %s FindSlot_1407E7160(const Table_1407E7160* pTable, const TextView_1407E6080& tKey)
+__forceinline %s FindSlot_140776040(const Table_140776040* pTable, const TextView_140774F60& tKey)
 {
-%s    %s nSlot = sub_00000001407E73C0(tKey.pText, tKey.nLength, tKey.nLength) & nMask;
+%s    %s nSlot = sub_00000001407762A0(tKey.pText, tKey.nLength, tKey.nLength) & nMask;
     for (%s nProbe = 0;;)
     {
 %s%s    }
 }
 
-// 0x00000001407E7160
-int* sub_00000001407E7160(Table_1407E7160* pTable, TextView_1407E6080* pKey)
+// 0x0000000140776040
+int* sub_0000000140776040(Table_140776040* pTable, TextView_140774F60* pKey)
 {
-    %s nSlot = FindSlot_1407E7160(pTable, *pKey);
+    %s nSlot = FindSlot_140776040(pTable, *pKey);
 %s}
 '''%(t1,c,t2,t2,l,st,t1,e.replace('@T@',t1))
         yield '%d%d%d%d%d'%(ci,ti,li,si,ei),H+F.replace('@N@',N)

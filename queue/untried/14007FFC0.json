@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l32k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:22:11Z",
-  "reason": "the loop body is anti-tamper code (64-bit key constants, an xor-rotated pointer from g_141D68208/g_141E11670, a self-call trick), and two callees (0x14006F110, 0x1400782B0) are open."
- }
-]

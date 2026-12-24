@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 06:01:48Z",
+  "reason": "D2 unit/item helper (type 4 owner, mode-7 item data at +0x34, 14008A1A0 lookup) writing words into an array, with two asserts; not started for time"
+ }
+]

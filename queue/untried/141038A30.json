@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l7c7",
-  "contributor": "claude-cloud7",
-  "time": "2026-12-22 00:34:08Z",
-  "reason": "callee 0x141005740 is still open; the image keeps xmm1 and r11 across it, so the r8-r11 technique has to wait for it"
- }
-]

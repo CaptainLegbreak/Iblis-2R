@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F4C6B0",
+ "target": "sub_0000000140F4C6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140F4C6B0::Value_140F4C6B0"
+ ],
+ "functions_verified": [
+  "0x0000000140F4C6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42d06e9aad06c1b18647dcdd4b4a5cc6c24a834f4e8b0dbf14033093594498e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:42:03",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:00:38",
+   "released": "2026-12-13 08:03:34",
+   "reason": "typed-value wrapper: same bytes and size with two by-value Variant args built in place (user-declared copy ctor); only store scheduling differs (original copies the value payload before zeroing the default's payload, ours zeroes first). Tried 12 forms on 140F4C6B0: ctor statement orders, init lists, union zeroing, zero-payload ctor, const& params",
+   "compiles": 12,
+   "distance": 56,
+   "last_problem": "sub_0000000140F4C6B0: 75 byte(s) differ, first at +0x7: ours 33 c0 4c 8b d2 49 89 43 / original 48 8b 01 4c 8b d2 c7 44",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

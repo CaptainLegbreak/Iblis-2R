@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014047F580",
+ "target": "Reader_14047FDE0::sub_000000014047F580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cursor_140479FA0::Peek, Cursor_140479FA0::Take, Cursor_140479FA0::Tell, Input_14047F580::Peek, Input_14047F580::Take, Input_14047F580::Tell, Result_14047FDE0::Set, Reader_14047FDE0::ParseNull, Reader_14047FDE0::ParseTrue, Reader_14047FDE0::ParseFalse, Reader_14047FDE0::SetError, Push_14047F580, Consume_14047F580"
+ ],
+ "functions_verified": [
+  "0x000000014047F580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c8d78f0a49ac3c170fdc6ac84b038ffd3d048826e9052cfb04b3591b4348e67c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:05:42",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:05:56Z",
+   "released": "2026-12-22 07:08:01Z",
+   "reason": "near miss 786 vs 774 (best source logged): rapidjson ParseValue (switch on Peek with jump table; null/true/false parsed inline and pushed as values flags 0/0x0A/9; string/object/array/number tail calls). Peek must be a ternary with == (gives xor eax,eax); error 3 stores code before offset (use _ReadWriteBarrier). Only difference left: in each of null/true/false the copy 'mov rcx, r9' for the first Consume lands at the join after the Take in the original but in both predecessors in ours (3 x 4 bytes)",
+   "compiles": 8,
+   "distance": 1012,
+   "last_problem": "Reader_14047FDE0::sub_000000014047F580: ours is 786 bytes, the original is 774",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

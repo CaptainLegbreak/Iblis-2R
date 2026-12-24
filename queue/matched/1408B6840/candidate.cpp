@@ -1,70 +1,36 @@
-struct IAllocator_415AEB00
+struct Pool_14057EDC0
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct String_1402A5050
-{
-    char* pData;                                // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
-    char aBuffer[0x9B];                         // 0x18
-
-    String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
-    ~String_1402A5050()
-    {
-        if (!bNotOwned)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
+    char pad0[0x30];
+    unsigned int* pSlots;   // 0x30
+    unsigned int* pSlotsEnd;   // 0x38
+    char pad40[0x60 - 0x40];
+    unsigned int nFree;     // 0x60
 };
 
-// A record holding three names, eight ints and five flags.
-struct Record_1408B72A0
+struct sub_00000001408B6840_Object
 {
-    String_1402A5050 aNames0;                  // 0x000
-    String_1402A5050 aNames1;                  // 0x0B8
-    String_1402A5050 aNames2;                  // 0x170
-    int n228;                                   // 0x228
-    int n22C;                                   // 0x22C
-    int n230;                                   // 0x230
-    int n234;                                   // 0x234
-    int n238;                                   // 0x238
-    int n23C;                                   // 0x23C
-    int n240;                                   // 0x240
-    int n244;                                   // 0x244
-    bool b248;                                  // 0x248
-    bool b249;                                  // 0x249
-    bool b24A;                                  // 0x24A
-    bool b24B;                                  // 0x24B
-    bool b24C;                                  // 0x24C
-
-    Record_1408B72A0(Record_1408B72A0&& o);   // 0x00000001408B72A0
-    Record_1408B72A0& operator=(Record_1408B72A0&& o);   // 0x00000001408B7410
-    // iblis: differs the verified unit spells this move assignment as a constructor of a type named after the address
+    char pad00[0x18];
+    unsigned int nHandle;                   // 0x18
 };
 
-struct Table_1408B6840
-{
-    char a00[0x38];
-    Record_1408B72A0* pRecords;         // 0x38
-};
+void* sub_000000014066B4D0();   // 0x000000014066B4D0
+void sub_00000001404C5100(void* pPool, int nHandle);   // 0x00000001404C5100
 
-// Swaps two records of the table.
+// Frees the object's handle in the pool if the handle is still live (in range and its slot still holds it).
 // 0x00000001408B6840
-void sub_00000001408B6840(Table_1408B6840* pTable, unsigned long long nFirst, unsigned long long nSecond)
+void sub_00000001408B6840(void* pThis, sub_00000001408B6840_Object* pObject)
 {
-    Record_1408B72A0& tFirst = pTable->pRecords[nFirst];
-    Record_1408B72A0& tSecond = pTable->pRecords[nSecond];
-    Record_1408B72A0 tTemp(static_cast<Record_1408B72A0&&>(tFirst));
-    tFirst = static_cast<Record_1408B72A0&&>(tSecond);
-    tSecond = static_cast<Record_1408B72A0&&>(tTemp);
+    Pool_14057EDC0* pPool = (Pool_14057EDC0*)sub_000000014066B4D0();
+    unsigned int nHandle = pObject->nHandle;
+    unsigned long long nSlot = nHandle & 0xFFFFF;
+    [&]() -> void
+    {
+        if (nSlot < (unsigned long long)(pPool->pSlotsEnd - pPool->pSlots) && pPool->pSlots[nSlot] == nHandle)
+        {
+            sub_00000001404C5100(pPool, nHandle);
+            unsigned int nIndex = nHandle & 0xFFFFF;
+            pPool->pSlots[nIndex] = ((nHandle & 0xFFF00000) + 0x100000) | pPool->nFree;
+            pPool->nFree = nIndex;
+        }
+    }();
 }

@@ -7,13 +7,29 @@
   "0x00000001400371B0"
  ],
  "restored": [],
- "source_sha256": "62b66141cdc635cfff8136a8aadd5837829483f0db30906718fc7f55a3844e58",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d07695179eebd6061967aaf42ff10bc3897f41e523ee479b2111b96225ac4ac2",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:35:41",
- "contributor": "claude",
- "attempts": 2,
+ "time": "2026-12-16 20:45:03",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:19:37"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:33:56Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,63 +1,82 @@
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417FF078[];   // 0x00000001417FF078
-// The derived inner vtable is folded with the base one in retail.
-extern const char g_00000001417FF078_Derived[];   // 0x00000001417FF078
-extern void* g_00000001417FF410[];   // 0x00000001417FF410
+// A callable slot: 1 alone is empty.
+struct Payload_1412F4B00
+{
+    unsigned long long nValue;              // 0x00
+    char aStorage[0x20];                    // 0x08
+};
+struct EmptyPayload_141326950 : Payload_1412F4B00
+{
+    __forceinline EmptyPayload_141326950() : Payload_1412F4B00() { nValue = 1; }
+};
 
-struct String_141409340
+// Blizzard's string, empty in its inline buffer.
+struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char szBuffer[16];                      // 0x18
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[16];                       // 0x18
+    __forceinline String_1400357E0()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0xF;
+        bNotOwned = 1;
+        aBuffer[0] = 0;
+    }
 };
 
-struct Inner_141409340
+struct Object_141326F00;
+struct ITarget_141326950
 {
-    void** pVtbl;                           // 0x00
-    String_141409340 tText;                 // 0x08
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
+    virtual void Slot0();
+    virtual void Send(Object_141326F00* pRequest);
+};
+struct Object_1413250D0;
 
-    void MergeFrom(const Inner_141409340* pFrom);   // 0x0000000141409340
+struct Shared_141326950
+{
+    void* pObject;
+    void* pShared;
+    __forceinline Shared_141326950() : pObject(nullptr), pShared(nullptr) {}
 };
 
-struct Source_141372B90
+// A request: its number, its type's id and its callbacks.
+struct Request_141326950
 {
-    void* pContext;                         // 0x00
-    void* pOwner;                           // 0x08
-    Inner_141409340 tInner;                 // 0x10
-};
-struct Event_141372B90
-{
-    void** pVTable;                         // 0x00
-    void* pContext;                         // 0x08
-    void* pOwner;                           // 0x10
-    Inner_141409340 tInner;                 // 0x18
+    int nState;                             // 0x00
+    int nId;                                // 0x04
+    unsigned int nTypeId;                   // 0x08
+    void* pTarget;                          // 0x10
+    EmptyPayload_141326950 tCallback18;     // 0x18
+    EmptyPayload_141326950 tCallback40;     // 0x40
+    String_1400357E0 tString68;             // 0x68
+    String_1400357E0 tString90;             // 0x90
+    EmptyPayload_141326950 tCallbackB8;     // 0xB8
+    Shared_141326950 tOwner;                // 0xE0
+
+    __forceinline Request_141326950(int n, void* p) : nState(0), nId(n), nTypeId(0x72C4D55F), pTarget(p) {}
 };
 
-// Copy-constructs the inner value: base vtable, empty text, then the derived vtable.
-__forceinline void CopyInner_141372B90(Inner_141409340* pTo, const Inner_141409340* pFrom)
-{
-    pTo->pVtbl = (void**)g_00000001417FF078;
-    pTo->tText.pData = pTo->tText.szBuffer;
-    pTo->tText.nSize = 0;
-    pTo->tText.nCapacity = 0x800000000000000fULL;
-    pTo->tText.pData[0] = 0;
-    pTo->p30 = nullptr;
-    pTo->p38 = nullptr;
-    pTo->MergeFrom(pFrom);
-    pTo->pVtbl = (void**)g_00000001417FF078_Derived;
-}
+void sub_0000000141375980(Object_141326F00* pThis, Payload_1412F4B00& tHandler);   // 0x0000000141375980
+void sub_00000001413250D0(Object_1413250D0* pThis);   // 0x00000001413250D0
 
-// Constructor from the source: copies two pointers and the inner value, then sets the final vtable.
+struct Client_141326950
+{
+    void* pVtbl;                            // 0x00
+    int nId;                                // 0x08
+    ITarget_141326950* pChannel;            // 0x10
+
+    void sub_0000000141372B90(void* pTarget, Payload_1412F4B00& tHandler);
+};
+
+// Sends a request about pTarget whose answer goes to tHandler.
 // 0x0000000141372B90
-Event_141372B90* sub_0000000141372B90(Event_141372B90* pEvent, const Source_141372B90* pSource)
+void Client_141326950::sub_0000000141372B90(void* pTarget, Payload_1412F4B00& tHandler)
 {
-    pEvent->pVTable = g_0000000141717548;
-    pEvent->pContext = pSource->pContext;
-    pEvent->pOwner = pSource->pOwner;
-    CopyInner_141372B90(&pEvent->tInner, &pSource->tInner);
-    pEvent->pVTable = g_00000001417FF410;
-    return pEvent;
+    Request_141326950 tRequest(nId, pTarget);
+    sub_0000000141375980((Object_141326F00*)&tRequest, tHandler);
+    pChannel->Send((Object_141326F00*)&tRequest);
+    sub_00000001413250D0((Object_1413250D0*)&tRequest);
 }

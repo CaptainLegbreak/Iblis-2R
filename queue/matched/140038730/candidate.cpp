@@ -1,14 +1,15 @@
-// Written by port/gen2.py from the disassembly.
+// Ported by tools/clone_port.py from the verified 0x000000014002EB30 (sub_000000014002EB30): the same code once relocations are masked.
+extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B6590();   // 0x00000001415B6590
-extern String_140035890 g_0000000141A87E90;   // 0x0000000141A87E90
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK* pLock);
+
+extern _RTL_SRWLOCK g_0000000141D39D58; // 0x0000000141D39D58
+void sub_0000000141527EF0(); // 0x0000000141527EF0
 
 // 0x0000000140038730
-void sub_0000000140038730()
+int sub_0000000140038730()
 {
-    sub_000000014005CDA0(&g_0000000141A87E90, "Lobby", 5);
-    atexit(sub_00000001415B6590);
+    InitializeSRWLock(&g_0000000141D39D58);
+    return atexit(sub_0000000141527EF0);
 }

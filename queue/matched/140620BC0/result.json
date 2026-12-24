@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140620BC0",
+ "target": "sub_0000000140620BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_14049CEC0::~Member08_14049CEC0, Base_14049CEC0::~Base_14049CEC0, Message_14049CEC0::~Message_14049CEC0, ??_GMessage_14049CEC0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140620BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4765b1d0ff2b70adcbb2f2328982c87719873ffaa7ab6e74b0c230ef1324f344",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:25:20",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:56:41",
+   "released": "2026-12-16 13:58:26",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:51:40",
+   "released": "2026-12-17 01:21:34",
+   "reason": "Shape twin of an already matched function; the source ported from that twin compiles but does not match yet (byte differences or tree declaration names to fix). Handed back because matching was stopped.",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:07:57",
+   "released": "2026-12-19 03:08:08",
+   "reason": "clone_port from twin 0x000000014049CEC0: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:10: global g_0000000141CEDC28 is declared void* here but Deletable_00000001406D52A0* by its declarations in",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

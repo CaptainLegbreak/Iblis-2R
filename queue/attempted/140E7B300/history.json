@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-19 22:42:06",
+  "released": "2026-12-19 22:48:47",
+  "reason": "original keeps the inner loop rolled like 0x140FCA160; ours unrolls; best.cpp and notes kept",
+  "compiles": 1,
+  "distance": 1142,
+  "last_problem": "Matrix4_140E7B300::operator*: ours is 348 bytes, the original is 206",
+  "best": true
+ }
+]

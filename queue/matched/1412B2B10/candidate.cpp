@@ -1,297 +1,137 @@
 // iblis: std:c++17
-struct CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(noreturn) void __cdecl abort();
-
-struct IAllocator_415AEB00
+#include <atomic>
+#include <new>
+// A string with its own storage.
+struct String_1400357E0
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    long long nCapacity;                    // 0x10
+    char aBuffer[0x10];                     // 0x18
+
+    __forceinline String_1400357E0(const char* pText, unsigned long long nLength) { sub_000000014005CDB0(this, pText, nLength); }
+    static void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+};
+struct StringView
+{
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-struct String_140035890
+struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+// Text with its own storage; the top bit of the capacity says that it is not owned.
+struct Text_141311330
 {
-    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
-};
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[0x10];                     // 0x18
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
+    __forceinline Text_141311330() : pData(aBuffer), nCapacity(15), bNotOwned(1) { nSize = 0; pData[0] = 0; }
+    __forceinline Text_141311330(const char* pText, unsigned long long nLength) { String_1400357E0::sub_000000014005CDB0((String_1400357E0*)this, pText, nLength); }
+    __forceinline Text_141311330(const Text_141311330& other) { String_1400357E0::sub_000000014005CDB0((String_1400357E0*)this, other.pData, other.nSize); }
+    ~Text_141311330()
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
-
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
-
-struct ProtobufMutex_ProtoMerge
-{
-    CRITICAL_SECTION* pInternal;
-
-    void Lock()
-    {
-        EnterCriticalSection(pInternal);
-    }
-
-    void Unlock()
-    {
-        LeaveCriticalSection(pInternal);
-    }
-};
-
-struct ProtobufMutexLock_ProtoMerge
-{
-    ProtobufMutex_ProtoMerge* pMutex;
-
-    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
-        : pMutex(pMutex_)
-    {
-        pMutex->Lock();
-    }
-
-    ~ProtobufMutexLock_ProtoMerge()
-    {
-        pMutex->Unlock();
-    }
-};
-
-struct ProtoString_ProtoMerge
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    ProtoString_ProtoMerge()
-    {
-        nSize = 0;
-        pData = aBuffer;
-        nCapacity = 0x800000000000000full;
-        *pData = 0;
-    }
-
-    ~ProtoString_ProtoMerge()
-    {
-        if ((long long)nCapacity >= 0)
+        if (!bNotOwned)
         {
-            char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            char* pBuffer = pData;
+            sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
 };
 
-struct LogMessage_ProtoMerge
+extern "C" int __cdecl memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
+unsigned long long sub_000000014005F960(const void* pKey, unsigned long long nKeyLength);   // 0x000000014005F960
+struct Set_140077F70;
+void sub_0000000140077F70(Set_140077F70* pMap, unsigned long long nRequested);   // 0x0000000140077F70
+bool sub_0000000140077410(Set_140077F70* pHash);   // 0x0000000140077410
+struct IAllocator { virtual void Slot0(); virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment); };
+struct Pair_1412B2B10
 {
-    int level_;
-    const char* filename_;
-    int line_;
-    ProtoString_ProtoMerge message_;
-
-    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
-        : level_(nLevel), filename_(szFile), line_(nLine)
-    {
-    }
-
-    ~LogMessage_ProtoMerge()
-    {
-    }
-
-    template <unsigned int N>
-    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
-    {
-        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
-        return *this;
-    }
-
-    void Finish();
+    Text_141311330 tKey;                    // 0x00
+    Text_141311330 tValue;                  // 0x28
 };
-
-struct LogFinisher_ProtoMerge
+struct Node_1412B2B10
 {
-    void operator=(LogMessage_ProtoMerge& tMessage)
-    {
-        tMessage.Finish();
-    }
+    Node_1412B2B10* pNext;                            // 0x00
+    Pair_1412B2B10 tPair;                             // 0x08
+
+    __forceinline Node_1412B2B10(const Pair_1412B2B10& t) : pNext(nullptr), tPair(t) {}
 };
-
-typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
-                                           const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
-
-inline void LogMessage_ProtoMerge::Finish()
+struct Iterator
 {
-    bool suppress = false;
+    Node_1412B2B10* pNode;                            // 0x00
+    Node_1412B2B10** ppBucket;                        // 0x08
+    Node_1412B2B10** ppEnd;                           // 0x10
 
-    if (level_ != 3)
-    {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
-    }
+    __forceinline Iterator(Node_1412B2B10* p, Node_1412B2B10** pp, Node_1412B2B10** ppLast) : pNode(p), ppBucket(pp), ppEnd(ppLast) {}
+};
+struct Inserted
+{
+    Iterator tWhere;                        // 0x00
+    bool bNew;                              // 0x18
 
-    if (!suppress)
+    __forceinline Inserted(const Iterator& t, const bool& b) : tWhere(t), bNew(b) {}
+};
+__forceinline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+{
+    unsigned long long nCompare = nLeft;
+    if (nRight < nLeft)
+        nCompare = nRight;
+    if (nCompare)
     {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
+        int nResult = memcmp(pLeft, pRight, nCompare);
+        if (nResult)
+            return nResult;
     }
-
-    if (level_ == 3)
-    {
-        abort();
-    }
+    return (int)(nLeft - nRight);
 }
-
-#include <cstddef>
-#define GOOGLE_CHECK(EXPRESSION) \
-    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-// google::protobuf (2.6): descriptors and the generated messages' reflection.
-struct Descriptor_140712050
+__forceinline Node_1412B2B10** FindLink(Node_1412B2B10** ppLink, const Text_141311330& tKey)
 {
-    char unk0x00[0x50];
-    const Descriptor_140712050* nested_types_;      // 0x50
-    char unk0x58[0x30];
-
-    const Descriptor_140712050* nested_type(int nIndex) const { return nested_types_ + nIndex; }
-};
-struct FileDescriptor_140712050
-{
-    char unk0x00[0x50];
-    const Descriptor_140712050* message_types_;     // 0x50
-
-    const Descriptor_140712050* message_type(int nIndex) const { return message_types_ + nIndex; }
-};
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-
-struct ProtoName_140712050
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    template <unsigned int N>
-    __forceinline ProtoName_140712050(const char (&szText)[N])
+    Node_1412B2B10* pNode = *ppLink;
+    if (pNode)
     {
-        sub_000000014005CDA0((String_140035890*)this, szText, N - 1);
-    }
-    __forceinline ~ProtoName_140712050()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
+        unsigned long long nSize = tKey.nSize;
+        const char* pData = tKey.pData;
+        do
         {
-            char* pText = pData;
-            sub_0000000140BB4BD0()->Free(pText);
-        }
+            if (CompareText(pData, nSize, pNode->tPair.tKey.pData, pNode->tPair.tKey.nSize) == 0)
+                break;
+            ppLink = &pNode->pNext;
+            pNode = pNode->pNext;
+        } while (pNode);
     }
-};
-
-struct DescriptorPool_140712050
-{
-    static const DescriptorPool_140712050* const& generated_pool();
-    const FileDescriptor_140712050* FindFileByName(const ProtoName_140712050& tName) const;   // 0x0000000140A80A00
-};
-void sub_0000000140A80830();   // 0x0000000140A80830
-extern const DescriptorPool_140712050* g_0000000141F25BB0;   // 0x0000000141F25BB0
-__forceinline const DescriptorPool_140712050* const& DescriptorPool_140712050::generated_pool()
-{
-    sub_0000000140A80830();
-    return g_0000000141F25BB0;
+    return ppLink;
 }
-// MessageFactory::generated_factory()
-void* sub_0000000140A69D80();   // 0x0000000140A69D80
-
-struct Message_140712050;
-extern void* g_000000014176BFB8[];   // 0x000000014176BFB8
-
-struct GeneratedMessageReflection_140712050
+struct Texts_1412B2B10
 {
-    void** pVtbl;                                   // 0x00
-    const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
-    const void* default_oneof_instance_;            // 0x18
-    const int* offsets_;                            // 0x20
-    int has_bits_offset_;                           // 0x28
-    int oneof_case_offset_;                         // 0x2C
-    int unknown_fields_offset_;                     // 0x30
-    int extensions_offset_;                         // 0x34
-    int object_size_;                               // 0x38
-    const DescriptorPool_140712050* descriptor_pool_;   // 0x40
-    void* message_factory_;                         // 0x48
+    unsigned long long nBuckets;            // 0x00
+    Node_1412B2B10** ppBuckets;                       // 0x08
+    unsigned long long nSize;               // 0x10
 
-    __forceinline GeneratedMessageReflection_140712050(const Descriptor_140712050* const& descriptor, Message_140712050* const& default_instance,
-                                         const int offsets[], int has_bits_offset, int unknown_fields_offset, int extensions_offset,
-                                         const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
-    {
-        descriptor_ = descriptor;
-        default_instance_ = default_instance;
-        const DescriptorPool_140712050* p = descriptor_pool;
-        pVtbl = g_000000014176BFB8;
-        offsets_ = offsets;
-        has_bits_offset_ = has_bits_offset;
-        unknown_fields_offset_ = unknown_fields_offset;
-        extensions_offset_ = extensions_offset;
-        object_size_ = object_size;
-        descriptor_pool_ = p == nullptr ? DescriptorPool_140712050::generated_pool() : p;
-        message_factory_ = factory;
-    }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline Node_1412B2B10** BucketOf(unsigned long long nHash) const { return &ppBuckets[(nBuckets - 1) & nHash]; }
+    Inserted Insert(const Pair_1412B2B10& tPair);
 };
+inline void* operator_new_16(unsigned long long nSize) { return ((IAllocator*)sub_0000000140B3AC60())->Allocate(nSize, 16); }
 
-// protobuf_AddDesc of the file.
-void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();   // 0x00000001412B2FE0
-// the messages' descriptors, reflections, default instances and field offsets
-namespace google { namespace protobuf { class Descriptor; } }
-extern const ::google::protobuf::Descriptor* Role_descriptor_;   // 0x0000000141F67DC8
-struct Deletable_00000001412B2F70;
-extern Deletable_00000001412B2F70* g_0000000141E104E8;   // 0x0000000141E104E8
-extern const int g_00000001417F39C0[];   // 0x00000001417F39C0
-namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
-extern const ::google::protobuf::internal::GeneratedMessageReflection* Role_reflection_;   // 0x0000000141F67DE8
-extern const ::google::protobuf::Descriptor* RoleState_descriptor_;   // 0x0000000141F67DE0
-extern void* RoleState_reflection_;   // 0x0000000141F67DD8
-extern Deletable_00000001412B2F70* RoleState_default_instance_;   // 0x0000000141E104F0
-extern const int g_00000001417F39A0[];   // 0x00000001417F39A0
-
-// protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
+// Adds a text under a name that isn't there yet. The result says where it is, and whether it is new.
 // 0x00000001412B2B10
-void sub_00000001412B2B10()
+Inserted Texts_1412B2B10::Insert(const Pair_1412B2B10& tPair)
 {
-    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();
-    const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/role_types.proto"));
-#line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\role_types.pb.cc"
-    GOOGLE_CHECK(file != NULL);
-    Role_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
-    GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)Role_descriptor_, (Message_140712050* const&)g_0000000141E104E8, (const int*)g_00000001417F39C0, 0x10, 0x8, -1,
-        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x88);
-    void* pDescriptor1 = (void*)file->message_type(1);
-    Role_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
-    RoleState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
-    RoleState_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)RoleState_descriptor_, (Message_140712050* const&)RoleState_default_instance_, (const int*)g_00000001417F39A0, 0x10, 0x8, -1,
-        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x88);
+    const unsigned long long nHash = sub_000000014005F960(tPair.tKey.pData, tPair.tKey.nSize);
+    if (!ppBuckets)
+        sub_0000000140077F70((Set_140077F70*)this, nBuckets);
+    Node_1412B2B10** ppBucket = BucketOf(nHash);
+    Node_1412B2B10** const ppLink = FindLink(ppBucket, tPair.tKey);
+    if (*ppLink)
+        return Inserted(Iterator(*ppLink, ppBucket, ppBuckets + nBuckets), false);
+    Node_1412B2B10* const pNew = new (operator_new_16(sizeof(Node_1412B2B10))) Node_1412B2B10(tPair);
+    *ppLink = pNew;
+    ++nSize;
+    if (sub_0000000140077410((Set_140077F70*)this))
+        ppBucket = BucketOf(nHash);
+    return Inserted(Iterator(pNew, ppBucket, ppBuckets + nBuckets), true);
 }

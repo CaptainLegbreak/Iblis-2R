@@ -1,31 +1,89 @@
-// Blizzard::Telemetry::FileOptions::~FileOptions, as protoc wrote it in telemetry_extensions.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "telemetry_extensions.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-namespace Blizzard {
-namespace Telemetry {
-// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static FileOptions* FileOptions_default_instance_;   // 0x0000000141DEA160
-}  // namespace Telemetry
-}  // namespace Blizzard
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-IBLIS_SHDTOR void Blizzard::Telemetry::FileOptions::SharedDtor() {
-  if (telemetry_message_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-    delete telemetry_message_;
-  }
-  if (this != FileOptions_default_instance_) {
-  }
+// A shared control block: strong and weak counts; slot 2 destroys the object, slot 3 frees the block.
+struct RefCount_1408196A0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    long nUses;    // 0x08
+    long nWeaks;   // 0x0C
+
+    // Drops a strong reference: the last one destroys the object, then drops the weak reference it held.
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            if (_InterlockedExchangeAdd(&nWeaks, -1) == 1)
+            {
+                DeleteThis();
+            }
+        }
+    }
+};
+
+// A shared pointer: the object and its control block.
+struct Shared_1408196A0
+{
+    void* pObject;          // 0x00
+    RefCount_1408196A0* pRefCount;  // 0x08
+
+    ~Shared_1408196A0()
+    {
+        if (pRefCount)
+        {
+            pRefCount->Release();
+        }
+    }
+};
+
+// A hash node: the chain link, then the entry.
+struct Node_1408196A0
+{
+    Node_1408196A0* pNext;   // 0x00
+    char aPad08[0x20];
+    Shared_1408196A0 tShared28;   // 0x28
+};
+
+// A chained hash table: its bucket count and bucket array.
+struct Map_1408196A0
+{
+    unsigned long long nBuckets;   // 0x00
+    Node_1408196A0** ppBuckets;      // 0x08
+};
+
+// Destroys and frees every node, then frees the bucket array and forgets it.
+// 0x00000001408196A0
+void sub_00000001408196A0(Map_1408196A0* pMap)
+{
+    if (pMap->ppBuckets != nullptr)
+    {
+        for (unsigned long long nBucket = 0; nBucket < pMap->nBuckets; ++nBucket)
+        {
+            for (Node_1408196A0* pNode = pMap->ppBuckets[nBucket]; pNode != nullptr; )
+            {
+                Node_1408196A0* pNext = pNode->pNext;
+                pNode->~Node_1408196A0();
+                sub_0000000140B3AC60()->Free(pNode);
+                pNode = pNext;
+            }
+        }
+        void* pBuckets = pMap->ppBuckets;
+        sub_0000000140B3AC60()->Free(pBuckets);
+        pMap->ppBuckets = nullptr;
+    }
 }
-
-IBLIS_DTOR Blizzard::Telemetry::FileOptions::~FileOptions() {
-  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.FileOptions)
-  SharedDtor();
-}
-
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Blizzard::Telemetry::FileOptions::FileOptions() {}
-
-// 0x00000001408196A0 thunk vdtor:Blizzard::Telemetry::FileOptions

@@ -39,13 +39,13 @@ F('14049FC90','AITHINK_Fn037_SkeletonBow: shoots back at once when it is hit; ot
 @MN@
     if (AIUTIL_IsGettingHit(pUnit))
     {
-        if (D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr))
+        if (D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);
             return;
         }
     }
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
     if (pSeen && nDistance < 20)
     {
         if (AI_RollPercentage(pUnit) < PARAM(0))
@@ -63,7 +63,7 @@ F('14049FC90','AITHINK_Fn037_SkeletonBow: shoots back at once when it is hit; ot
     }
     if (AI_RollPercentage(pUnit) < PARAM(2))
     {
-        sub_000000014042D620(pGame, pUnit, pTarget, 2, PARAM(3), PARAM(4));
+        sub_00000001403D5850(pGame, pUnit, pTarget, 2, PARAM(3), PARAM(4));
         return;
     }
     IDLE(20);

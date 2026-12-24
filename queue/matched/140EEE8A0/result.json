@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EEE8A0",
+ "target": "Object_140EEE8A0::Object_140EEE8A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EEE8A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014077DE40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "659cd4d3988eac01a2e286fb8aeb11eec4c59431f8c0264c8e4fe7f3b5af2397",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:31:22",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:42:31",
+   "released": "2026-12-16 22:46:04",
+   "reason": "160/158B exact initialization tail after volatile scalar/vptr views; only extraXORECX for verified unused first7EEF60formal. New empty caller adapters failed and discarded; real prototype restored.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "Object_140EEE8A0::Object_140EEE8A0: ours is 160 bytes, the original is 158",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

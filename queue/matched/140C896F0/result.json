@@ -2,44 +2,27 @@
  "status": "MATCHED",
  "va": "0x0000000140C896F0",
  "target": "sub_0000000140C896F0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_140C896F0"
+ ],
  "functions_verified": [
   "0x0000000140C896F0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "b280c9f578523e9a76f6d559d6e78d84960e6a5a1c1c8c822bcc7d9710937a45",
+ "source_sha256": "e93ff2cacc217dbc3f376e7a27c477cdf762e722555f91746df38f763479fb9e",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 09:05:08",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
+ "opt": null,
+ "time": "2026-12-21 23:23:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:27:48Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-22 07:29:27"
 }

@@ -1,60 +1,60 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); from has import H
-S=open('/root/s/tx/orig_140F3D0C0.cpp').read()
+S=open('/root/s/tx/orig_140EB8D90.cpp').read()
 S=S.replace('extern "C" void _ReadWriteBarrier();\n#pragma intrinsic(_ReadWriteBarrier)\n','').replace('extern "C" long _InterlockedDecrement(long volatile* pAddend);\n#pragma intrinsic(_InterlockedDecrement)\n','')
-a=S.index("// A shared string's body"); b=S.index('struct Name_140F3D0C0')
+a=S.index("// A shared string's body"); b=S.index('struct Name_140EB8D90')
 S=S[:a]+'''// A shared text, after its count and length.
-struct Text_140F3D0C0 : Shared_0000000140614050
+struct Text_140EB8D90 : Shared_00000001405A5060
 {
     int nLength;                            // 0x10: the top bit says that the characters are elsewhere
     char aPad14[0xC];
     char aText[8];                          // 0x20: the characters, or the address of them
 };
-'''+H('140F3D0C0','Text_140F3D0C0',tx='p->aText')+S[b:]
-S=S.replace('    const char* Get() const { return pShared ? ((Text_140F3D0C0*)pShared)->Get() : 0; }\n    bool IsEmpty() const { const char* pText = Get(); return !pText || !*pText; }\n','    bool HasText() const { return HasText_140F3D0C0((const Text_140F3D0C0*)pShared); }\n')
-i=S.index('        Name_140F3D0C0 tName;\n'); T=S[i:]; S0=S[:i]
-B=['''        Map_140F3D0C0::Iterator it = pThis->tEntries.Begin();
-        Name_140F3D0C0 tName;
+'''+H('140EB8D90','Text_140EB8D90',tx='p->aText')+S[b:]
+S=S.replace('    const char* Get() const { return pShared ? ((Text_140EB8D90*)pShared)->Get() : 0; }\n    bool IsEmpty() const { const char* pText = Get(); return !pText || !*pText; }\n','    bool HasText() const { return HasText_140EB8D90((const Text_140EB8D90*)pShared); }\n')
+i=S.index('        Name_140EB8D90 tName;\n'); T=S[i:]; S0=S[:i]
+B=['''        Map_140EB8D90::Iterator it = pThis->tEntries.Begin();
+        Name_140EB8D90 tName;
         for (; !it.AtEnd(); it.Next())
         {
             if (tResource.pShared == it.pNode->pResource)
             {
-                sub_000000014061D0E0(&tName, it.pNode->pName);
+                sub_00000001405AD780(&tName, it.pNode->pName);
                 --it.pNode->nUses;
                 if (tName.HasText() && it.pNode->nUses == 0)
-                    sub_0000000140F3DB20(&pThis->tEntries, &tName);
+                    sub_0000000140EB97F0(&pThis->tEntries, &tName);
                 break;
             }
         }
     }
 }
-''','''        Map_140F3D0C0::Iterator it = pThis->tEntries.Begin();
-        Name_140F3D0C0 tName;
+''','''        Map_140EB8D90::Iterator it = pThis->tEntries.Begin();
+        Name_140EB8D90 tName;
         for (; !it.AtEnd(); it.Next())
         {
-            Node_140F3D0C0* pNode = it.pNode;
+            Node_140EB8D90* pNode = it.pNode;
             if (tResource.pShared == pNode->pResource)
             {
-                sub_000000014061D0E0(&tName, pNode->pName);
+                sub_00000001405AD780(&tName, pNode->pName);
                 pNode->nUses--;
                 if (tName.HasText() && !pNode->nUses)
-                    sub_0000000140F3DB20(&pThis->tEntries, &tName);
+                    sub_0000000140EB97F0(&pThis->tEntries, &tName);
                 break;
             }
         }
     }
 }
-''','''        Map_140F3D0C0::Iterator it = pThis->tEntries.Begin();
-        Name_140F3D0C0 tName;
+''','''        Map_140EB8D90::Iterator it = pThis->tEntries.Begin();
+        Name_140EB8D90 tName;
         while (!it.AtEnd())
         {
             if (tResource.pShared == it.pNode->pResource)
             {
-                sub_000000014061D0E0(&tName, it.pNode->pName);
+                sub_00000001405AD780(&tName, it.pNode->pName);
                 --it.pNode->nUses;
                 if (tName.HasText())
                 {
                     if (it.pNode->nUses == 0)
-                        sub_0000000140F3DB20(&pThis->tEntries, &tName);
+                        sub_0000000140EB97F0(&pThis->tEntries, &tName);
                 }
                 break;
             }

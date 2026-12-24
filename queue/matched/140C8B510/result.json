@@ -2,7 +2,9 @@
  "status": "MATCHED",
  "va": "0x0000000140C8B510",
  "target": "sub_0000000140C8B510",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
  "functions_verified": [
   "0x0000000140C8B510"
  ],
@@ -10,24 +12,35 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "0115cb202c2cecf9d203a1433c91bdc61022619aca8a87b10e603217750f94d5",
+ "source_sha256": "f5ef3f98b708441f28df65f4c13822e3e46cb9f1af66f3d991ca716b316d3a77",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:47:17",
- "contributor": "claude-cloud-l2",
- "chat": "2r-s48u",
+ "time": "2026-12-13 23:48:02",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:02:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11",
+ "verified": "2026-12-15 22:59:59",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
+   "verified": "2026-12-19T22:19:04Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
   }

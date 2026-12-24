@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A6760",
+ "target": "Message_1406A6760::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xf739dd09::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406A6760_18::has_field_18, Message_1406A6760_18::field_18, Message_1406A6760_18::has_field_20, Message_1406A6760_18::field_20, Message_1406A6760_18::has_field_28, Message_1406A6760_18::field_28, Message_1406A6760_18::unknown_fields, Message_1406A6760_18::ByteSize, MessageSizeNoVirtual, MessageSizeNoVirtual, MessageSizeNoVirtual, MessageSizeNoVirtual, MessageSizeNoVirtual, MessageSizeNoVirtual, MessageSizeNoVirtual, Message_1406A6760::has_field_18, Message_1406A6760::field_18, Message_1406A6760::has_field_20, Message_1406A6760::field_20, Message_1406A6760::has_field_28, Message_1406A6760::field_28, Message_1406A6760::has_field_30, Message_1406A6760::field_30, Message_1406A6760::has_field_38, Message_1406A6760::field_38, Message_1406A6760::has_field_40, Message_1406A6760::field_40, Message_1406A6760::has_field_48, Message_1406A6760::field_48, Message_1406A6760::has_field_50, Message_1406A6760::field_50, Message_1406A6760::has_field_58, Message_1406A6760::field_58, Message_1406A6760::has_field_60, Message_1406A6760::field_60, Message_1406A6760::has_field_68, Message_1406A6760::field_68, Message_1406A6760::has_field_70, Message_1406A6760::field_70, Message_1406A6760::has_field_78, Message_1406A6760::field_78, Message_1406A6760::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A6760",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83664150e7306e7d19b272495f9644476f8fff6c9cce6762ae1d6a02662374e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:07:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

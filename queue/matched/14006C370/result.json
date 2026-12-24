@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C370",
+ "target": "sub_000000014006C370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathGetX_14006C370, PathGetY_14006C370, GetX_14006C370, GetY_14006C370, GetHeightContext_14006C370"
+ ],
+ "functions_verified": [
+  "0x000000014006C370"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x107",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6429fa0f7c22a979fe8b6cd6426dc66cd8651b2c9eae727cef548bd3dd9f2750",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 12:23:39",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

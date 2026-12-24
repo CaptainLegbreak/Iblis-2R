@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x000000014123F1F0",
- "target": "Message_14123F1F0::Serialize",
+ "target": "sub_000000014123F1F0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Metadata_14123F1F0::HasFields, RepeatedPtrFieldBase::size, WriteUInt64ToArray, USub_14123F1F0::?$RepeatedPtrField::Get, Message_14123F1F0::unknown_fields, Message_14123F1F0::has_value, Message_14123F1F0::items_size, Message_14123F1F0::items, Get"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoName_1406A2350::~ProtoName_1406A2350, DescriptorPool_1406A2350::generated_pool, ?0$0DC, ?6$0BN"
  ],
  "functions_verified": [
   "0x000000014123F1F0"
@@ -11,27 +11,48 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "8e1dae0330adb6b6809b8c2831c080a4ef51310a14653619a3a7b0283e9705d0",
+ "source_sha256": "9534c15fa4ede18714e33bd0bcb7eceb204382fef9cb8f984acfcdb6f1757dd0",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-16 13:07:54",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:34:13",
  "contributor": "claude",
- "chat": "2r-s01k",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:33:46",
+ "verified": "2026-12-22 00:48:38",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T13:14:54Z",
+   "verified": "2026-12-22T21:44:27Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

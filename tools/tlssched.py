@@ -15,7 +15,7 @@ image's order, and refuses everything that is not exactly that:
 
   * only in a function whose _tls_index load tools/pgo.py folded, and only a run that holds the gs:[0x58] read or a
     guard's read of the thread's epoch (the load whose value is compared with the static's $TSS guard next), or that lies
-    wholly between those two, where the index load stood (0x140B58480, 0x140650700: a saved parameter there trades places
+    wholly between those two, where the index load stood (0x140ADE520, 0x1405E0E30: a saved parameter there trades places
     with the epoch's offset or with another saved parameter);
   * the run is straight-line code of at most RUN instructions: no call, no branch, no branch target inside it;
   * both sides have the same instructions, byte for byte (relocated fields aside, which are compared afterwards at the

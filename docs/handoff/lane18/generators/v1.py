@@ -1,7 +1,7 @@
 from atom import w,W
-s=open('/home/claude/iblis-2r/queue/matched/1408BF550/candidate.cpp').read()
+s=open('/home/claude/iblis-2r/queue/matched/14084E050/candidate.cpp').read()
 a=s.index("struct IAllocator_415AEB00\n"); b=s.index("// The standard allocator with")
-F={'1408C46A0':(0x148,'1408B7500','1408C5750','1405A1CA0'),'1408C42D0':(None,'1408B70E0','1408C5930','1408B7170'),'1406FE9D0':(None,'1401B01C0','1406FC850','1401B0260')}
+F={'1408531A0':(0x148,'140846080','140854250','140533370'),'140852DD0':(None,'140845C60','140854430','140845CF0'),'14068EDA0':(None,'140172870','14068CC20','140172910')}
 import subprocess,re
 for v,(n,mv,cp,dt) in F.items():
     k=subprocess.run(['bash','/home/claude/scripts/k.sh',v],capture_output=True,text=True).stdout
@@ -18,4 +18,4 @@ struct {T}
 }};
 
 '''
-    w(v,'a0',(s[:a]+e+s[b:]).replace('Inner_14051EDB0',T).replace('00000001408BF550',f'{int(v,16):016X}'))
+    w(v,'a0',(s[:a]+e+s[b:]).replace('Inner_1404B0A80',T).replace('000000014084E050',f'{int(v,16):016X}'))

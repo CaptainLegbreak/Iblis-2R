@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411B4920",
- "target": "sub_00000001411B4920",
+ "target": "Message_1411B4CB0::SerializeWithCachedSizes",
  "problems": [
-  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_1411B4CB0::field_18_size, Message_1411B4CB0::field_18, Message_1411B4CB0::field_30_size, Message_1411B4CB0::field_30, Message_1411B4CB0::has_field_48, Message_1411B4CB0::field_48, Message_1411B4CB0::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get, Get, cast"
  ],
  "functions_verified": [
   "0x00000001411B4920"
@@ -13,36 +13,27 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "da8cc5f1b1e6cb12630d953c3a10687170c34338f27e0d2b90405ce54e35c9d4",
+ "source_sha256": "49e79825569ea2ba14bd1accce778b8225be0019152abef85b581767e3a94b00",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 01:23:34",
+ "opt": null,
+ "time": "2026-12-21 17:54:37",
  "contributor": "claude",
- "chat": "2r-w4hk",
+ "chat": "2r-8osc",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 03:59:18",
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T21:35:00Z",
+   "verified": "2026-12-22T13:14:54Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "protohelpers",
-   "chat": null,
-   "verified": "2026-12-24T02:02:29Z",
-   "verifier": "claude",
-   "what": [
-    "protobuf's own source"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

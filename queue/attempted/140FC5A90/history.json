@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:53:33",
+  "released": "2026-12-17 11:58:29",
+  "reason": "Three real finite mask mechanisms: float bit tests match, final masks SETA/DEC and saved inputRDX differ from native branch masks/AL. Mask class228 worse, Any helper inert. Missing callee stays opaque, no bypass.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140FC5A90+0x81: sub_000000014102FE00 is marked 0x14102fe00 but the original uses 0x147a7886a"
+ }
+]

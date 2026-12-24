@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): String_1413051A0::St",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): String_1413051A0::St"
+ }
+]

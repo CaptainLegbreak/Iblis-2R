@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140981680",
+ "target": "sub_0000000140981680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PS_Conv_EexecDecode"
+ ],
+ "functions_verified": [
+  "0x0000000140981680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c8a72637106856bff05dc5a5d8f6c31e6e0ac1e4536034ecd8735624cc2c079",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:41:56",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:25:43",
+   "released": "2026-12-13 07:28:42",
+   "reason": "the 16-bit running key is kept in 32-bit registers with a movzx each step in the original; ours drops the truncation or uses 16-bit operations",
+   "compiles": 13,
+   "distance": 125,
+   "last_problem": "sub_0000000140981680: ours ends after 91 bytes, but the original continues (next byte 72)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

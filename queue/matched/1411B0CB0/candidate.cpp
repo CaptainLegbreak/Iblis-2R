@@ -1,20 +1,107 @@
-// bgs::protocol::leaderboard::v1::client::GetRanksResponse::MergeFrom, as protoc wrote it in leaderboard_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
-#include "google/protobuf/generated_ltcg.h"
+// iblis: std:c++17
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message; when the service answers, hands the reply to this object's callback, then destroys it.
+void sub_0000000140A02FE0(void* pMetadata);   // 0x0000000140A02FE0
+
+struct Owned_1411B0CB0
+{
+    virtual void Destroy(unsigned int nFlags);
+};
+
+extern char g_00000001416ED0E0[];   // 0x00000001416ED0E0
+// The message type's default instance, which owns nothing.
+struct Message_141171590;
+extern Message_141171590* default_instance_;   // 0x0000000141D20AC0
+
+// The reply message, built empty on the stack.
+struct Message_141171590
+{
+    const void* pVtbl;                      // 0x00
+    void* pMetadata;                        // 0x08
+    unsigned int aHasBits[1];               // 0x10
+    int nCachedSize;                        // 0x14
+    Owned_1411B0CB0* pFirst;                // 0x18
+    Owned_1411B0CB0* pSecond;               // 0x20
+    Owned_1411B0CB0* pThird;                // 0x28
+    unsigned long long n30;                 // 0x30
+    int n38;                                // 0x38
+
+    Message_141171590() : pVtbl(g_00000001416ED0E0), pMetadata(nullptr), aHasBits(), nCachedSize(0)
+    {
+        pFirst = nullptr;
+        pSecond = nullptr;
+        pThird = nullptr;
+        n30 = 0;
+        n38 = 0;
+    }
+    ~Message_141171590()
+    {
+        pVtbl = g_00000001416ED0E0;
+        if (this != default_instance_)
+        {
+            if (pFirst)
+                pFirst->Destroy(1);
+            if (pSecond)
+                pSecond->Destroy(1);
+            if (pThird)
+                pThird->Destroy(1);
+        }
+        sub_0000000140A02FE0(&pMetadata);
+    }
+};
+
+struct Service_1411B0CB0
+{
+    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Message_141171590* pReply);   // slot 5
+};
+struct EventSinkHolder
+{
+    Service_1411B0CB0* pSink;
+};
+extern EventSinkHolder g_0000000141DCD1E8;   // 0x0000000141DCD1E8
+
+inline Service_1411B0CB0* GetService() { return g_0000000141DCD1E8.pSink; }
+
+struct ICallable_1411B0CB0
+{
+    virtual void Slot0();
+    virtual void Invoke(Message_141171590* pReply);
+};
+
+// A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
+struct Function_1411B0CB0
+{
+    union
+    {
+        unsigned long long nStorage;        // 0x00
+        unsigned char bOnHeap : 1;          // 0x00
+    };
+
+    ICallable_1411B0CB0* Get() { return bOnHeap ? (ICallable_1411B0CB0*)(nStorage & ~1ull) : (ICallable_1411B0CB0*)this; }
+};
+
+struct Request_1411B0CB0
+{
+    int nKind;                              // 0x00
+    char _unk0x04[0x14];
+    void* pData;                            // 0x18
+};
+
+struct Client_1411B0CB0
+{
+    char _unk0x00[8];
+    int nFirst;                             // 0x08
+    int nSecond;                            // 0x0C
+    Function_1411B0CB0 tCallback;           // 0x10
+
+    void sub_00000001411B0CB0(Request_1411B0CB0* pRequest);
+};
 
 // 0x00000001411B0CB0
-#line 1019 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\leaderboard_service.pb.cc"
-void bgs::protocol::leaderboard::v1::client::GetRanksResponse::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const GetRanksResponse* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const GetRanksResponse*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
-  }
+void Client_1411B0CB0::sub_00000001411B0CB0(Request_1411B0CB0* pRequest)
+{
+    Message_141171590 tReply;
+    if (GetService()->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
+        tCallback.Get()->Invoke(&tReply);
 }

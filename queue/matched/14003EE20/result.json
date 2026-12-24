@@ -7,13 +7,18 @@
   "0x000000014003EE20"
  ],
  "restored": [],
- "source_sha256": "8a0c16023cc8ccd27965873430781d307c38b63e7372ccc02cc720d26b000224",
+ "ltcg": [],
+ "imports": {
+  "CreateSemaphoreExW": "0x000000014154E5D0"
+ },
+ "source_sha256": "8ca62b721381e50c8156040f5732e2383deb4632672ad48360aed3aa2ac1da74",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:36:24",
+ "time": "2026-12-13 07:32:47",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-7a4c",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:19:37"
+ "verified": "2026-12-13 08:31:38"
 }

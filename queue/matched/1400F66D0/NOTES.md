@@ -1,0 +1,1 @@
+C++17 without the body of 0x14028D750 gives everything but xor r8d,r8d at +0xA8..: argument 2 (r8) of 0x1400F64D0. Its only call site is this one, which leaves r8 unset, and the callee writes r8 before it reads it. EQUAL once 0x1400F64D0 argument 2 is in build/ltcg_dropped_args.json; nothing else to do.

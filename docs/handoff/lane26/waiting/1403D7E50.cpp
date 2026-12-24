@@ -54,7 +54,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pTables;              // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 struct D2MonStatsInitStrc
 {
     int nMinHP;                             // 0x00
@@ -81,10 +81,10 @@ struct Style_140377340
     unsigned char nThird;                   // 0x06
 };
 
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* stats, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-void sub_00000001402B13B0(unsigned char nVersion, int nClassId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* pStats, int a8);   // 0x00000001402B13B0
-D2UnitStrc* sub_00000001403AF750(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x00000001403AF750
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* stats, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
+void sub_0000000140269640(unsigned char nVersion, int nClassId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* pStats, int a8);   // 0x0000000140269640
+D2UnitStrc* sub_0000000140363A40(D2GameStrc* pGame, int nMissileId, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nX, int nY, int nTargetX, int nTargetY, int nFlags);   // 0x0000000140363A40
 
 struct Block_140377340
 {
@@ -153,7 +153,7 @@ struct IAllocator_415AEB00
     const IAllocator_415AEB00VTable* pVTable;
 };
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
+IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140B3AC60
 
 struct DamageCallbackObject
 {
@@ -193,10 +193,10 @@ struct DamageCallbackStorage
 };
 
 struct Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0*);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0*);   // 0x000000014005EF70
 inline void DamageCallbackStorage::Reset()
 {
-    sub_000000014005F1C0((Tagged14005F1C0*)this);
+    sub_000000014005EF70((Tagged14005F1C0*)this);
 }
 
 struct DamageListEntry { int words[3]; };
@@ -267,7 +267,7 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 // Its arguments 6 to 8 are never read there; the original's values aren't known, so 0 stands for them.
-void sub_000000014039C890(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x000000014039C890
+void sub_0000000140351370(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRadius, D2DamageStrc* pDamage, int a7, int a8, int a9, int nFlags);   // 0x0000000140351370
 
 union D2SeedValue
 {
@@ -318,10 +318,10 @@ inline int STATLIST_GetUnitStat(D2UnitStrc* pUnit, int nStat, unsigned short nLa
     StatList* pStats = pUnit->stats;
     if (!pStats)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, nStat);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStats, (nStat << 16) + nLayer, pRecord);
+    return sub_000000014020BB70(pStats, (nStat << 16) + nLayer, pRecord);
 }
 
 inline int UNITS_GetX(D2UnitStrc* pUnit)
@@ -396,12 +396,12 @@ __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 
 // A unique monster modifier (corpse explosion): throws an explosion missile and damages everything near the monster with a share
 // of its largest life for its level, by the difficulty's two explosion percentages.
-// 0x00000001403D7E50
-void sub_00000001403D7E50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique)
+// 0x00000001403DB6C0
+void sub_00000001403DB6C0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique)
 {
     const int nX = UNITS_GetX(pUnit);
     const int nY = UNITS_GetY(pUnit);
-    D2UnitStrc* pMissile = sub_00000001403AF750(pGame, 117, pUnit, 0, 1, GAME_GetNextCastId(pGame), 0, 0, nX, nY, 1);
+    D2UnitStrc* pMissile = sub_0000000140363A40(pGame, 117, pUnit, 0, 1, GAME_GetNextCastId(pGame), 0, 0, nX, nY, 1);
     if (!pMissile)
         return;
 
@@ -410,7 +410,7 @@ void sub_00000001403D7E50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
     D2MonStatsInitStrc tStats = {};
     const int nLevel = STATLIST_GetUnitStat(pUnit, 12, 0);
     const int nDifficulty = tStyle.nFirst;
-    sub_00000001402B13B0(pGame->nItemsTxtVersion, pUnit->dwClassId, nGameType, nDifficulty, nLevel, 1, &tStats, 0);
+    sub_0000000140269640(pGame->nItemsTxtVersion, pUnit->dwClassId, nGameType, nDifficulty, nLevel, 1, &tStats, 0);
 
     D2DifficultyLevelsTxt* pDifficulty = DATATBLS_GetDifficultyLevelsTxtRecord(pGame->nItemsTxtVersion, nDifficulty);
     if (!pDifficulty)
@@ -422,6 +422,6 @@ void sub_00000001403D7E50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int b
     D2DamageStrc tDamage;
     tDamage.nTickCount = nDamage << 6;
     tDamage.dwFireDamage = nDamage << 6;
-    // 0x14039C890 never reads its seventh to ninth arguments; the values the original passed are not known
-    sub_000000014039C890(pGame, pMissile, nX, nY, nDifficulty + 4, &tDamage, 0, 0, 0, 0x581);
+    // 0x140351370 never reads its seventh to ninth arguments; the values the original passed are not known
+    sub_0000000140351370(pGame, pMissile, nX, nY, nDifficulty + 4, &tDamage, 0, 0, 0, 0x581);
 }

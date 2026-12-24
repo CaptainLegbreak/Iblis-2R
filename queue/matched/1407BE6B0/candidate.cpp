@@ -1,0 +1,81 @@
+// Ported by tools/clone_port.py from the verified 0x00000001404D7200 (sub_00000001404D7200): the same code once relocations are masked.
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1406878C0
+{
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1406878C0
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1406878C0 tName;     // 0x08
+};
+
+struct MetaAny_1406878C0;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1406878C0
+{
+    TypeInfo_1406878C0 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1406878C0
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
+};
+
+typedef void* (*AnyVtable_1406878C0)(int nOp, const MetaAny_1406878C0* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1406878C0
+{
+    AnyVtable_1406878C0 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1406878C0* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1406878C0()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1404D7200
+{
+    MetaAny_1406878C0 tAny;
+};
+
+struct Any_1407C4C00;
+const void* sub_00000001407C4C00(const Any_1407C4C00* pAny);   // 0x00000001407C4C00
+bool sub_00000001406878C0(MetaAny_1406878C0* pAny);   // 0x00000001406878C0
+struct Any_14068A210;
+const void* sub_000000014068A210(const Any_14068A210* pAny);   // 0x000000014068A210
+
+// The class as this setter sees it: the member at 0x0.
+struct Class_1404D7200
+{
+    int tMember;
+};
+
+// 0x00000001407BE6B0
+bool sub_00000001407BE6B0(MetaHandle_1404D7200 tInstance, MetaAny_1406878C0 tValue)
+{
+    Class_1404D7200* pClass = (Class_1404D7200*)sub_00000001407C4C00(reinterpret_cast<const Any_1407C4C00*>(&tInstance.tAny));
+    if (pClass && sub_00000001406878C0(&tValue))
+    {
+        pClass->tMember = *static_cast<const int*>(sub_000000014068A210(reinterpret_cast<const Any_14068A210*>(&tValue)));
+        return true;
+    }
+    return false;
+}

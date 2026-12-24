@@ -1,19 +1,29 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140FAEC80",
- "target": "sub_0000000140FAEC80",
- "problems": [],
+ "target": "Sink_140FAEC80::Flush",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Span_140FAEC80::Span_140FAEC80, Input_140FAEC80::Input_140FAEC80, Vec_140FAEC80::operator*, Vec_140FAEC80::operator+=, Find, Sample, Clear"
+ ],
  "functions_verified": [
   "0x0000000140FAEC80"
  ],
  "restored": [],
- "source_sha256": "fb5cab0185e62778f0f01a1855e05306e40dd58f89e8d6e959b8c5832e30c6f4",
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cef5b135485313f4735afeb83a6c5829785648ad6f2517324b5a59e320228043",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-11 14:24:18",
+ "opt": null,
+ "time": "2026-12-23 14:21:30",
  "contributor": "claude",
- "attempts": 1,
+ "chat": "2r-l27b",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26"
+ "verified": "2026-12-23 16:03:14"
 }

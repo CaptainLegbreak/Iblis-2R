@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014040E690",
+ "target": "sub_000000014040E690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Target, Town"
+ ],
+ "functions_verified": [
+  "0x000000014040E690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xfa",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d1c63822f9e5afd9485d90e19227bd6b434fc9a20eb3024acc2fd81426e742a7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 21:18:39",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B78690",
+ "target": "stbi__process_frame_header",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad2sizes_valid, stbi__mad3sizes_valid, stbi__malloc_mad2, stbi__malloc_mad3"
+ ],
+ "functions_verified": [
+  "0x0000000140B78690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d3b3d5478b18c7075c52b2dbe231579ac26cfdb5b36db35ee7cc8dec7800186d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:53:42",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

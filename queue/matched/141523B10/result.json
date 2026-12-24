@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141523B10",
+ "target": "sub_0000000141523B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141523B10::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141523B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "32d695e0c35c3110331499cb00dba2d800de08b37a4e8e67bff37abc0fded733",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:00:28",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:45:40",
+   "released": "2026-12-12 22:47:54",
+   "reason": "open string-buffer destructor family (cmp cap,0; jl): 45/63 B vs 58 B",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x0000000141523B10\" line directly above the definition of the function"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:06:29",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EC2E60",
+ "target": "Pool_140EC2E60::Pool_140EC2E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Lock_140EC2E60::Lock_140EC2E60, FreeList_140EC2E60::FreeList_140EC2E60, Entry_140EC2E60::Entry_140EC2E60"
+ ],
+ "functions_verified": [
+  "0x0000000140EC2E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f393ae1b44377abb008f0201c83ea5068f08604db46922b05caae95812bb3279",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:11:58",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

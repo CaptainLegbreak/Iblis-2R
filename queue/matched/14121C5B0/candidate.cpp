@@ -1,20 +1,51 @@
-// The virtual copy of a callable: base vtable, captured state, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417DFBE0[];   // 0x00000001417DFBE0
-
-struct Callable_000000014121C5B0
-{
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    void* pField_8;
-    void* pField_10;
-};
+// bgs::protocol::session::v1::SessionState::Clear, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014121C5B0
-Callable_000000014121C5B0* sub_000000014121C5B0(const Callable_000000014121C5B0* pThis, Callable_000000014121C5B0* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pField_8 = pThis->pField_8;
-    pWhere->pField_10 = pThis->pField_10;
-    pWhere->pVtbl = g_00000001417DFBE0;
-    return pWhere;
+void bgs::protocol::session::v1::SessionState::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<SessionState*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(last_tick_time_, create_time_);
+    ZR_(parental_controls_active_, has_benefactor_);
+    if (has_handle()) {
+      if (handle_ != NULL) handle_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_client_address()) {
+      if (client_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        client_address_->clear();
+      }
+    }
+    if (has_location()) {
+      if (location_ != NULL) location_->::bgs::protocol::account::v1::GameSessionLocation::Clear();
+    }
+  }
+  if (_has_bits_[8 / 32] & 7936) {
+    ZR_(deductible_, igr_paid_);
+    if (has_igr_id()) {
+      if (igr_id_ != NULL) igr_id_->::bgs::protocol::account::v1::IgrId::Clear();
+    }
+    expire_time_ms_ = GOOGLE_ULONGLONG(0);
+    if (has_mac_address()) {
+      if (mac_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        mac_address_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -3,7 +3,7 @@
  "va": "0x0000000141203150",
  "target": "sub_0000000141203150",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_141203150::UnknownFieldSet_141203150, Repeated_141203150::Repeated_141203150, Message_141203150::Message_141203150, Message_141203150::SharedCtor, Message_141203150::operator new"
+  "bodies not compared (no marker and not used by the target): operator new, Msg_000000014114A840::Msg_000000014114A840"
  ],
  "functions_verified": [
   "0x0000000141203150"
@@ -11,41 +11,47 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "60711e5b9261d0bb9320fa10fc00d0cc037b7cc11de4cd24424b08d65e93f943",
+ "source_sha256": "b6d60c4979684e6b3e6e8cc72498b959a9c2784d4de86b3944825e6ed7d3ebb8",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 19:45:27",
+ "time": "2026-12-13 23:34:54",
  "contributor": "claude",
- "chat": "2r-cx7a",
+ "chat": "2r-bulk1",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-21 02:41:41Z",
-   "released": "2026-12-21 02:43:51Z",
-   "reason": "same class as 1411FE540; 11 bytes, register for the empty string",
-   "compiles": 6,
-   "distance": 11,
-   "last_problem": "sub_0000000141203150+0x74: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x184a979d8",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 04:12:36",
+ "verified": "2026-12-15 23:33:46",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
+   "verified": "2026-12-22T21:40:55Z",
    "verifier": "claude",
    "what": [
     "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
   },
   {
    "contributor": "protogen",
@@ -55,7 +61,7 @@
    "what": [
     "Blizzard's own generated source (Source/Proto)"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous4.cpp"
   }
  ]
 }

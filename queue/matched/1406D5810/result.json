@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406D5810",
+ "target": "sub_00000001406D5810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1406D5810::UnknownFieldSet_1406D5810, Repeated_1406D5810_30::Repeated_1406D5810_30, Message_1406D5810::Message_1406D5810, Message_1406D5810::SharedCtor, Message_1406D5810::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001406D5810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6cd628d5b8f552e5efba6d7bf3b3fc7c6d30bd62a44c9a098ee071fa714e3ae0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 16:11:58",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:07:08",
+   "released": "2026-12-16 21:10:15",
+   "reason": "157B/15diff empty-pointer RCX vs original RAX and early returnthis move. Cached empty pointer fixes164B baseline; SharedCtor and volatile diagnostics flat. Need original generated ctor context.",
+   "compiles": 4,
+   "distance": 15,
+   "last_problem": "sub_00000001406D5810: 15 byte(s) differ, first at +0x6c: ours 0d 00 00 00 00 48 8b c3 / original 05 d7 59 6a 01 48 89 7b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 16:57:48",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9CFA0",
+ "target": "KeyArray_140B9CFA0::sub_0000000140B9CFA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B9CFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "33f418148f99dfaad4a330c4ee3c646c1e0194e0658346f017b753049c62b621",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:50:58",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:52:49"
+}

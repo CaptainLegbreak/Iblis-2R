@@ -2,37 +2,43 @@
  "status": "MATCHED",
  "va": "0x00000001409D9AB0",
  "target": "sub_00000001409D9AB0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): FT_MSB"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001409D9AB0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "c71fe8f91cfeb5205133204ce9fde3d89f3576cbc812937e11f07328c4f33f03",
+ "source_sha256": "3143439f1e74bb04e15e56cf2b02426b2eec6b40ec4937299c0e25a60e1b3bf3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 04:16:05",
+ "time": "2026-12-12 22:51:07",
  "contributor": "claude",
- "chat": "2r-c9q2",
+ "chat": "2r-5d28",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-l4k9",
-   "contributor": "claude-cloud-l4",
-   "claimed": "2026-12-19 22:42:06",
-   "released": "2026-12-19 22:51:38",
-   "reason": "2 bytes short: x/y registers and the negated shift's register; best.cpp and notes kept",
-   "compiles": 7,
-   "distance": 1002,
-   "last_problem": "sub_00000001409D9AB0: ours is 212 bytes, the original is 218",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:23:35"
+ "verified": "2026-12-12 23:52:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

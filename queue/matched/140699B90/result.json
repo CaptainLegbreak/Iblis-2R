@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140699B90",
+ "target": "sub_0000000140699B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, Tag_140699B90::Set, Handle_140699B90::Handle_140699B90, Handle_140699B90::~Handle_140699B90, Handle_140699B90::operator=, construct, UComponent_140699B90::?$vector::operator[], UComponent_140699B90::?$vector::back, UComponent_140699B90::?$vector::_Orphan_range, UComponent_140699B90::?$vector::_Getal, UComponent_140699B90::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonValue_140675930::MemberEnd, JsonValue_140675930::GetString, JsonIterator_140699B90::JsonIterator_140699B90, JsonIterator_140699B90::operator->, JsonIterator_140699B90::operator!=, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::FindMember, JsonObject_140675930::MemberEnd, LoadRequest_140699B90::LoadRequest_140699B90, LoadRequest_140699B90::LoadRequest_140699B90, LoadRequest_140699B90::~LoadRequest_140699B90, Load, StoreM, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_140699B90, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, emplace_back, _Emplace_back_with_unused_capacity, UComponent_140699B90::?$reference_wrapper::get, ?0AEAUComponent_140699B90, ?0UComponent_140699B90, addressof, ?0AEAUComponent_140699B90, forward, ?0AEAUComponent_140699B90, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140170700",
+  "0x0000000140699B90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x64",
+   "callee": "0x000000014069AA30",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4eddc406541723e0d283575cb2d107795d2fb69d6a4ab040f85b96000819e7b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:08:35",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

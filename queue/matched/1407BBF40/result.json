@@ -1,27 +1,28 @@
 {
  "status": "MATCHED",
  "va": "0x00000001407BBF40",
- "target": "Vector_1407BBF40::EmplaceBack",
+ "target": "sub_00000001407BBF40",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Tagged14005F1C0::Get, Entry_1407BBF40::Entry_1407BBF40, Entry_1407BBF40::Entry_1407BBF40, Entry_1407BBF40::~Entry_1407BBF40, ??_GEntry_1407BBF40@@QEAAPEAXI@Z, Vector_1407BBF40::Reserve"
+  "bodies not compared (no marker and not used by the target): StringView_1407BBF40::StringView_1407BBF40, TypeInfo_1407BBF40::TypeInfo_1407BBF40, GetTypeInfo_1407BBF40, Object_1407BBF40::Object_1407BBF40"
  ],
  "functions_verified": [
   "0x00000001407BBF40"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
  "imports": {},
- "source_sha256": "60db8340ff563cccee454c04970d61ad9fdda13f9198000acac982563f483ac7",
+ "source_sha256": "e32784aa75f64c8af9fa831988041bb313adae9fa1214e0b7cdcc678744aea2d",
  "cl": "19.28.29924",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-22 04:58:04",
- "contributor": "claude",
- "chat": "2r-c104",
- "attempts": 2,
+ "std": "c++14",
+ "time": "2026-12-19 21:59:58",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 05:46:31"
+ "verified": "2026-12-19 22:12:15"
 }

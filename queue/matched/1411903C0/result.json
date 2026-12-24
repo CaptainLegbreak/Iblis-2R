@@ -1,14 +1,12 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411903C0",
- "target": "WireFormatLite::MessageSizeNoVirtual",
+ "target": "sub_00000001411903C0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x49bc7bcf::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1411903C0::unknown_fields, Message_1411903C0::ByteSize"
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_1411903C0::~Base_1411903C0, Message_1411903C0::~Message_1411903C0, ??_GMessage_1411903C0@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
+  "0x00000001405DB460",
   "0x00000001411903C0"
  ],
  "restored": [],
@@ -16,26 +14,39 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "9475971841c3742a71c56fae28ecc56712e9da662e6df38b45a53119fe9a2873",
+ "source_sha256": "228d200ecbf86a566af97d66a128194aa1a59ac9cb4436f00c3a12bd923d1eec",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 14:49:08",
+ "opt": null,
+ "time": "2026-12-21 17:03:17",
  "contributor": "claude",
- "chat": "2r-9zy1",
- "attempts": 1,
+ "chat": "2r-cx7a",
+ "attempts": 2,
  "history": [
   {
-   "chat": "2r-l7c7",
-   "contributor": "claude-cloud7",
-   "claimed": "2026-12-21 22:29:43Z",
-   "released": "2026-12-21 22:31:03Z",
-   "reason": "LTCG register family, see NOTES.md",
-   "compiles": 1,
-   "distance": 1267,
-   "last_problem": "sub_00000001411903C0: ours is 3 bytes, the original is 270",
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:00:24Z",
+   "released": "2026-12-22 01:00:51Z",
+   "reason": "logged match of a drafted family member failed (consistency or a race); source is in best.cpp",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27"
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,108 +1,77 @@
-// EnTT meta: meta_any::try_cast for one type (the type behind 0x1405797E0). Written by contrib/families/anycast.py.
-struct StringView_1406F6840
+#include <string.h>
+struct IAllocator_415AEB00
 {
-    const char* szData;
-    unsigned long long nLength;
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct TypeInfo_1406F6840
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_1406F6840 tName;     // 0x08
-    TypeInfo_1406F6840() : nIndex(0), nId(0), tName() {}
-    TypeInfo_1406F6840(unsigned int nIndexIn, unsigned int nIdIn, StringView_1406F6840 tNameIn)
-        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
-    bool operator==(const TypeInfo_1406F6840& other) const { return nId == other.nId; }
-};
-int sub_0000000140599DF0();   // 0x0000000140599DF0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-// type_id<Type>(): its index and id from the shared counter, and an empty name.
-__forceinline TypeInfo_1406F6840 GetTypeInfo_1406F6840()
+typedef void* (*AllocHook_1406FD840)(int nSize, int nAlign, const char* pName, int nLine, const char* pFile);
+extern AllocHook_1406FD840 g_0000000141E09430;   // 0x0000000141E09430
+typedef void (*FreeHook_1406FD790)(void* pMemory);
+extern FreeHook_1406FD790 g_0000000141E09438;   // 0x0000000141E09438
+
+typedef void* (__thiscall *AllocateFunction_1406F6840)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
+static inline void* AllocMemory(int nSize)
 {
-    const unsigned int nIndex = sub_0000000140599DF0();
-    const unsigned int nId = sub_0000000140599DF0();
-    return TypeInfo_1406F6840(nIndex, nId, StringView_1406F6840{});
+    if (g_0000000141E09430)
+        return g_0000000141E09430(nSize, 16, "", 0, "");
+    IAllocator_415AEB00* const pAllocator = sub_0000000140B3AC60();
+    const AllocateFunction_1406F6840 pfnAllocate = (*(AllocateFunction_1406F6840**)pAllocator)[1];
+    return pfnAllocate(pAllocator, nSize, 16);
+}
+static inline void FreeMemory(void* pMemory)
+{
+    if (g_0000000141E09438)
+        g_0000000141E09438(pMemory);
+    else
+        sub_0000000140B3AC60()->Free(pMemory);
 }
 
-struct Object_1405797E0;
-Object_1405797E0* sub_00000001405797E0();   // 0x00000001405797E0
-
-// The meta type node as this function reads it: its type info first.
-struct TypeNode_1406F6840
+struct Element_1406F6840
 {
-    TypeInfo_1406F6840 tInfo;       // 0x00
+    char unk0x00[0x24];
+    int nNext;                              // 0x24
+    char unk0x28[0x08];
 };
 
-struct Info_1405EDE80;
-struct Link_1405EDE80;
-Link_1405EDE80* sub_00000001405EDE80(Info_1405EDE80* pTarget, Info_1405EDE80* pInfo);   // 0x00000001405EDE80
+inline const int& Max(const int& a, const int& b) { return a > b ? a : b; }
 
-// A base link: its cast function at +0x18.
-struct BaseNode_1406F6840
+// An array whose free elements are linked by index; it grows by half.
+struct IdPool_1406F6840
 {
-    void* pUnk00;                   // 0x00
-    void* pNext;                    // 0x08
-    void* pfnType;                  // 0x10
-    const void* (*pfnCast)(const void* pInstance);   // 0x18
+    Element_1406F6840* pElements;           // 0x00
+    int nCount;                             // 0x08
+    int nCapacity;                          // 0x0C
+    int nEnd;                               // 0x10
+    int nFree;                              // 0x14
 };
 
-enum AnyOperation_1406F6840
-{
-    ANY_OP_GET = 4,
-    ANY_OP_TYPE = 8,
-};
-
-struct Any_1406F6840;
-typedef const void* (*AnyVtable_1406F6840)(int nOp, const Any_1406F6840* pAny, void* pOther);
-
-// meta_any: the type-erased storage with its operation table first, then the meta type node.
-struct Any_1406F6840
-{
-    AnyVtable_1406F6840 pfnVtable;  // 0x00
-    char aStorage[0x18];            // 0x08
-    TypeNode_1406F6840* pNode;      // 0x20
-
-    TypeInfo_1406F6840 Type() const
-    {
-        TypeInfo_1406F6840 tInfo;
-        pfnVtable(ANY_OP_TYPE, this, &tInfo);
-        return tInfo;
-    }
-    const void* Data() const
-    {
-        AnyVtable_1406F6840 pfn = pfnVtable;
-        return pfn(ANY_OP_GET, this, nullptr);
-    }
-};
-
-// The find_if predicate: it captures the type info by value.
-struct IsBase_1406F6840
-{
-    TypeInfo_1406F6840 tInfo;
-};
-inline BaseNode_1406F6840* FindBase_1406F6840(const IsBase_1406F6840& tPredicate, TypeNode_1406F6840* pNode)
-{
-    return reinterpret_cast<BaseNode_1406F6840*>(sub_00000001405EDE80(
-        reinterpret_cast<Info_1405EDE80*>(const_cast<IsBase_1406F6840*>(&tPredicate)), reinterpret_cast<Info_1405EDE80*>(pNode)));
-}
-
+// Takes an element from the free list, growing the array when none is left, and returns its index.
 // 0x00000001406F6840
-const void* sub_00000001406F6840(const Any_1406F6840* pAny)
+int sub_00000001406F6840(IdPool_1406F6840* pPool)
 {
-    if (pAny->pNode)
+    if (pPool->nFree == -1)
     {
-        const TypeInfo_1406F6840 tInfo = ((TypeNode_1406F6840*)sub_00000001405797E0())->tInfo;
-        if (pAny->pNode->tInfo == tInfo)
-        {
-            const TypeInfo_1406F6840 tStored = pAny->Type();
-            return tStored == GetTypeInfo_1406F6840() ? pAny->Data() : nullptr;
-        }
-        BaseNode_1406F6840* pBase = FindBase_1406F6840(IsBase_1406F6840{ tInfo }, pAny->pNode);
-        if (pBase)
-        {
-            const void* (*pfnCast)(const void*) = pBase->pfnCast;
-            return pfnCast(pAny->Data());
-        }
+        const int nCapacity = Max(2, pPool->nCapacity + pPool->nCapacity / 2);
+        Element_1406F6840* pElements = (Element_1406F6840*)AllocMemory(nCapacity * (int)sizeof(Element_1406F6840));
+        memset(pElements, 0, nCapacity * sizeof(Element_1406F6840));
+        memcpy(pElements, pPool->pElements, pPool->nCapacity * sizeof(Element_1406F6840));
+        pPool->nFree = pPool->nCapacity;
+        for (int i = pPool->nCapacity; i < nCapacity - 1; ++i)
+            pElements[i].nNext = i + 1;
+        pElements[nCapacity - 1].nNext = -1;
+        FreeMemory(pPool->pElements);
+        pPool->pElements = pElements;
+        pPool->nCapacity = nCapacity;
     }
-    return nullptr;
+    const int nIndex = pPool->nFree;
+    pPool->nFree = pPool->pElements[nIndex].nNext;
+    pPool->pElements[nIndex].nNext = nIndex;
+    ++pPool->nCount;
+    pPool->nEnd = Max(pPool->nEnd, nIndex + 1);
+    return nIndex;
 }

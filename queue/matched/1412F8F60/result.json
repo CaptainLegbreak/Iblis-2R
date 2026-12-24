@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F8F60",
+ "target": "Owner_1412F8F60::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VanishingLoop, Shared_1412F8F60::Shared_1412F8F60, Shared_1412F8F60::Shared_1412F8F60, Shared_1412F8F60::operator=, Shared_1412F8F60::~Shared_1412F8F60, Vector_1412F8F60::Allocate, Vector_1412F8F60::MoveRange, Vector_1412F8F60::Reserve, Vector_1412F8F60::PushBack, String_1412F8F60::String_1412F8F60, String_1412F8F60::String_1412F8F60, String_1412F8F60::operator=, String_1412F8F60::~String_1412F8F60, Object_1412F8F60::Object_1412F8F60, Object_1412F8F60::~Object_1412F8F60, Map_1412F8F60::Map_1412F8F60, Map_1412F8F60::~Map_1412F8F60, Map_1412F8F60::operator[], Counts_1412F8F60::Counts_1412F8F60, Block_1412F8F60::Block_1412F8F60, Pool, operator new, Make"
+ ],
+ "functions_verified": [
+  "0x00000001412F8F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24b208e91d8339ab0bd6058ab3d6626e64bdda3cad771351c342cc9126e94c72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:22:31",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:23:03",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:46:39Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
+}

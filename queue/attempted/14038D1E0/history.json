@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 13:07:12",
+  "released": "2026-12-17 13:09:36",
+  "reason": "182/native179: captured mode model preserves null-ID fallback but narrows DWORD read toWORD and usesAX,CXcompare; native AX,1. Flag row/mask roles differ.2probes.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_000000014038D1E0: ours is 182 bytes, the original is 179",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 23:31:56",
+  "released": "2026-12-18 23:38:20",
+  "reason": "Five fresh source probes;typedrecord+qualifiedDWORDcapture+literalcmp fixes oldmode/fallbackdefects,172/native179 onlyrowRAX/maskEDX vsnativeRDX/EAX selectedflag phase. See operational-near172;automatic181best hasRIPconstcmp. No fakeuses/padding.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014038D1E0: ours is 170 bytes, the original is 179",
+  "best": true
+ }
+]

@@ -1,6 +1,6 @@
 from atom import w,W
 import itertools
-v='140C39440'
+v='140BBE410'
 s=open(f'{W}{v}/a1.cpp').read()
 def rep(s,a,b):
     assert a in s,a

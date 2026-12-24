@@ -6,7 +6,7 @@ def info(v):
     neg=[int(m[1],16) for a,t in L for m in [re.match(r'lea r(?:8|9|dx), \[r\w+ - (0x[0-9a-f]+)\]$',t)] if m]
     return L,c,sz or neg
 
-SZ={'140709490':4,'1406F3660':0x60,'14089A030':0x30}
+SZ={'140699840':4,'140683A30':0x60,'140828C30':0x30}
 def gen(v):
     L,c,sz=info(v); assure,fn=c[0][1],c[1][1]; sz=sz[0] if sz else SZ[v]
     t=[x for a,x in L[:14]]

@@ -8,25 +8,30 @@
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "402fb767c44332d8208415dc3240063a3228c830ef5f6784b9cbfa5f183c35e9",
+ "source_sha256": "1f20dc01059a4c8b474a68e320e57f68d07cdc3ece44dd6b9c94026c32035e52",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-12 20:17:55",
- "contributor": "Codex",
- "chat": "2r-ij91",
- "attempts": 1,
+ "opt": null,
+ "time": "2026-12-22 09:31:24",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 06:34:31",
+ "verified": "2026-12-22 10:49:45",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
+   "verified": "2026-12-23T06:06:33Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   }

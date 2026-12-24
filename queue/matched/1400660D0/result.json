@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400660D0",
+ "target": "sub_00000001400660D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocPayload_14007FF80, Slot_14007FF80::Get"
+ ],
+ "functions_verified": [
+  "0x00000001400660D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "27903cb13b6011cebd853da6de9c8a5b85f13f929ee4202e5c55bf6deda3dffa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 17:23:16",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

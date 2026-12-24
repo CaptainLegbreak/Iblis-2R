@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407AA530",
+ "target": "Object_1407A9D30::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteBool, Object_1407A9D30::has_field_18, Object_1407A9D30::field_18, Object_1407A9D30::has_field_20, Object_1407A9D30::field_20, Object_1407A9D30::has_field_38, Object_1407A9D30::field_38, Object_1407A9D30::has_field_28, Object_1407A9D30::field_28, Object_1407A9D30::has_field_30, Object_1407A9D30::field_30, Object_1407A9D30::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001407AA530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f77372adad4a6a81ee61fc532472d511f4f1eac03159a7a670acec2f904b9fbe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:14:49",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

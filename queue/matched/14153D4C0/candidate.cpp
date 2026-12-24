@@ -1,13 +1,30 @@
-#include <stdarg.h>
-extern void sub_000000014153D2A0(void*, void*, void*, void*, int, va_list); // 0x000000014153D2A0
-extern unsigned int g_0000000141D3ADD8; // 0x0000000141D3ADD8
-// 0x000000014153D4C0
-void sub_000000014153D4C0(void* a, void* b, void* c, void* d, ...)
+// The compiler's atexit destructor of a global buffer: frees the storage through the default allocator when
+// its capacity is non-negative.
+struct IAllocator_415AEB00
 {
-    if (g_0000000141D3ADD8 >= 2) {
-        va_list args;
-        va_start(args, d);
-        sub_000000014153D2A0(a, b, c, d, 2, args);
-        va_end(args);
-    }
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+extern String_1400357E0 g_0000000141C313C0;   // 0x0000000141C313C0
+extern long long g_0000000141C313D0;   // 0x0000000141C313D0
+
+// 0x000000014153D4C0
+void sub_000000014153D4C0()
+{
+    struct Guard
+    {
+        ~Guard()
+        {
+            if (*reinterpret_cast<long long*>(&g_0000000141C313D0) >= 0)
+            {
+                void* pData = *reinterpret_cast<void**>(&g_0000000141C313C0);
+                sub_0000000140B3AC60()->Free(pData);
+            }
+        }
+    } tGuard;
 }

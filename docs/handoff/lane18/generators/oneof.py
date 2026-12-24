@@ -1,11 +1,11 @@
 from atom import w,W
-B=open('/home/claude/iblis-2r/queue/matched/14128D720/candidate.cpp').read()
-H=B[:B.index('// The message held by field 7')].replace('00000001417EEDF8','VTVT')
+B=open('/home/claude/iblis-2r/queue/matched/141208BD0/candidate.cpp').read()
+H=B[:B.index('// The message held by field 7')].replace('0000000141701860','VTVT')
 def mk(va,k,cases,vt,cls,un=0x18,oc=0x20):
     u=''.join(f'        Field{k}_{va}* pField{c};\n' if c==k else f'        Message_{va}* pField{c};\n' for c in cases)
     e=''.join(f'        kField{c} = {c},\n' for c in cases)
     sw=''.join(f"        case kField{c}:\n            delete {'(Message_%s*)'%va if c==k else ''}value_.pField{c};\n            break;\n" for c in cases)
-    return H.replace('14128D720',va).replace('VTVT','0000000'+vt).replace('field 7',f'field {k}')+f'''// The message held by field {k}, built empty.
+    return H.replace('141208BD0',va).replace('VTVT','0000000'+vt).replace('field 7',f'field {k}')+f'''// The message held by field {k}, built empty.
 struct Field{k}_{va}
 {{
 {cls.replace('CLS',f'Field{k}_{va}').replace('VT',f'g_0000000{vt}')}}};
@@ -97,7 +97,7 @@ D='''    const void* pVtbl;                  // 0x00
         nCase = 0;
     }
 '''
-i=B.index('    const void* pVtbl; '); C7=B[i:B.index('};\n',B.index('nValue = 0;',i))].replace('Field7_14128D720','CLS').replace('g_00000001417EEDF8','VT')
+i=B.index('    const void* pVtbl; '); C7=B[i:B.index('};\n',B.index('nValue = 0;',i))].replace('Field7_141208BD0','CLS').replace('g_0000000141701860','VT')
 E8=range(1,9)
-w('14128D160','a0',mk('14128D160',1,E8,'1417EF0F0',A)); w('14128D250','a0',mk('14128D250',2,E8,'1417EECC8',A)); w('14128D340','a0',mk('14128D340',3,E8,'1417EEE90',A))
-w('14128D540','a0',mk('14128D540',5,E8,'1417EF058',D)); w('14128DD80','a0',mk('14128DD80',7,range(3,9),'1417EEDF8',C7,0x28,0x30))
+w('141208610','a0',mk('141208610',1,E8,'141701AC0',A)); w('141208700','a0',mk('141208700',2,E8,'141701698',A)); w('1412087F0','a0',mk('1412087F0',3,E8,'1417017C8',A))
+w('1412089F0','a0',mk('1412089F0',5,E8,'141701A28',D)); w('141209230','a0',mk('141209230',7,range(3,9),'141701860',C7,0x28,0x30))

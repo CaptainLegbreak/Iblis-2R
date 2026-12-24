@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:27:05",
+  "released": "2026-12-18 19:30:32",
+  "reason": "3 source probes: genericRatio418/native426; shared64bit branch/outputEDX vsnativeR9 roles. Equivalentbranch inversion inert; widenedvalue349 removesnativebranches and discarded. Best418/source/notes retained.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001403A7AF0: ours is 349 bytes, the original is 426",
+  "best": true
+ }
+]

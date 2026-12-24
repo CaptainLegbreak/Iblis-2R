@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-s48u",
-  "contributor": "claude-cloud-l2",
-  "time": "2026-12-22 00:50:58Z",
-  "reason": "not started: builds a protobuf message on the stack (vtable 0x1417EE360), fills it through slot 5 of the global 0x141EBC5B8, hands it to slot 1 of a tagged pointer at this+0x10, then destroys it (sub-message delete unless default instance 0x141E10388, unknown fields 0x140A7CCF0); GS cookie"
- }
-]

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140666ED0",
+ "target": "sub_0000000140666ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate_140666ED0, CopyString_140666ED0"
+ ],
+ "functions_verified": [
+  "0x0000000140666ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "91eb14caed823464f9d7dab9f14614569598bf89f167a688cd777eb6e982d482",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:16:32",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17"
+}

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014094E330",
+ "target": "sub_000000014094E330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find_14094E330"
+ ],
+ "functions_verified": [
+  "0x000000014094E330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1fb63e0039eda659ba14190dc850938d0e24f57614c3566c960ad0b9b5ce3c87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:44:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:36:55",
+   "released": "2026-12-14 07:40:07",
+   "reason": "CSE: redundant end check after find kept in original (twin of 14093FB60)",
+   "compiles": 3,
+   "distance": 1012,
+   "last_problem": "sub_000000014094E330: ours is 117 bytes, the original is 129",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

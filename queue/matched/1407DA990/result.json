@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407DA990",
+ "target": "sub_00000001407DA990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407DA990"
+ ],
+ "functions_verified": [
+  "0x00000001407DA990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "51d40bc874b7e783be4ba5180ad298071f8f2c2cc8417638e375ca216b45ff83",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:04:13",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

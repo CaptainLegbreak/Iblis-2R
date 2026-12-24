@@ -1,16 +1,16 @@
 from atom import *
-v='140C00D70'
-s='#include <atomic>\n#include <string.h>\n'+f'''struct Registry_140C062C0;
-Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+v='140B86180'
+s='#include <atomic>\n#include <string.h>\n'+f'''struct Registry_140B8B7B0;
+Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 
 struct UnknownFields_{v}
 {{
     void* pFields;                          // 0x00
 
     UnknownFields_{v}() : pFields(nullptr) {{}}
-    ~UnknownFields_{v}();   // 0x0000000140A7CCF0
+    ~UnknownFields_{v}();   // 0x0000000140A02FE0
 }};
-extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
+extern void* g_00000001416DE220[];   // 0x00000001416DE220
 
 // A generated protobuf message: three numbers.
 struct Message_{v}
@@ -21,12 +21,12 @@ struct Message_{v}
     int nCachedSize;                        // 0x14
     unsigned int aFields[3];                // 0x18
 
-    __forceinline Message_{v}() : pVtbl(g_00000001417CBF80), nCachedSize(0)
+    __forceinline Message_{v}() : pVtbl(g_00000001416DE220), nCachedSize(0)
     {{
         memset(&nHasBits, 0, sizeof(nHasBits));
         memset(aFields, 0, sizeof(aFields));
     }}
-    __forceinline ~Message_{v}() {{ pVtbl = g_00000001417CBF80; }}
+    __forceinline ~Message_{v}() {{ pVtbl = g_00000001416DE220; }}
 }};
 
 // A string with a buffer of its own; the capacity's top bit marks that the buffer is in use.
@@ -58,7 +58,7 @@ struct Info_{v}
 struct Identity_{v};
 struct Store_{v}
 {{
-    void sub_0000000140C48110(const Identity_{v}* pIdentity, Info_{v}* pInfo);   // 0x0000000140C48110
+    void sub_0000000140BCCCE0(const Identity_{v}* pIdentity, Info_{v}* pInfo);   // 0x0000000140BCCCE0
 }};
 
 // The message that holds the identity; a message without one hands out the default instance's.
@@ -68,7 +68,7 @@ struct Holder_{v}
     Identity_{v}* pIdentity;          // 0x18
 
     const Identity_{v}* Get() const {{ return pIdentity ? pIdentity : default_instance_->pIdentity; }}
-    static Holder_{v}* default_instance_;   // 0x0000000141E0F938
+    static Holder_{v}* default_instance_;   // 0x0000000141D20718
 }};
 struct Session_{v}
 {{
@@ -88,19 +88,19 @@ struct Manager_{v}
 }};
 
 // Asks the running session for the account of its own player.
-// 0x0000000140C00D70
-Info_{v} sub_0000000140C00D70()
+// 0x0000000140B86180
+Info_{v} sub_0000000140B86180()
 {{
-    Manager_{v}* pManager = (Manager_{v}*)sub_0000000140C062C0();
+    Manager_{v}* pManager = (Manager_{v}*)sub_0000000140B8B7B0();
     Info_{v} tInfo;
     if (pManager->IsReady())
     {{
         Message_{v} tRequest;
-        pManager->pSession->tStore.sub_0000000140C48110(pManager->tHolder.Get(), &tInfo);
+        pManager->pSession->tStore.sub_0000000140BCCCE0(pManager->tHolder.Get(), &tInfo);
     }}
     return tInfo;
 }}
 '''
 w(v,'a0',s)
 w(v,'a1',s.replace("memset(&nHasBits, 0, sizeof(nHasBits));\n        memset(aFields, 0, sizeof(aFields));","memset(&nHasBits, 0, sizeof(nHasBits));\n        aFields[0] = 0;\n        aFields[1] = 0;\n        aFields[2] = 0;"))
-w(v,'a2',s.replace("pVtbl(g_00000001417CBF80), nCachedSize(0)\n    {\n        memset(&nHasBits, 0, sizeof(nHasBits));\n        memset(aFields, 0, sizeof(aFields));","pVtbl(g_00000001417CBF80)\n    {\n        memset(&nHasBits, 0, sizeof(nHasBits));\n        memset(&nCachedSize, 0, sizeof(nCachedSize) + sizeof(aFields));"))
+w(v,'a2',s.replace("pVtbl(g_00000001416DE220), nCachedSize(0)\n    {\n        memset(&nHasBits, 0, sizeof(nHasBits));\n        memset(aFields, 0, sizeof(aFields));","pVtbl(g_00000001416DE220)\n    {\n        memset(&nHasBits, 0, sizeof(nHasBits));\n        memset(&nCachedSize, 0, sizeof(nCachedSize) + sizeof(aFields));"))

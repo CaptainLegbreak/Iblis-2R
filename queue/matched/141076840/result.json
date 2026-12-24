@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141076840",
+ "target": "sub_0000000141076840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_141076840"
+ ],
+ "functions_verified": [
+  "0x0000000141076840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a33897af0915bb65ef9868c01c3956a08809802ef3f14e861d98e218a2af0cc1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:21:14",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 11:52:19",
+   "released": "2026-12-13 12:01:50",
+   "reason": "held value zero-init: tag stored before flags; only volatile fields reproduce it",
+   "compiles": 124,
+   "distance": 0,
+   "last_problem": "sub_0000000141076840: 9 byte(s) differ, first at +0x48: ours 89 41 10 c7 41 20 53 55 / original c7 41 20 53 55 6e 65 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:54:15"
+}

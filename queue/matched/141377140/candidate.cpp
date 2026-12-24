@@ -1,17 +1,16 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140C80FC0 (sub_0000000140C80FC0): the same code once relocations are masked.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417FF898[];   // 0x00000001417FF898
-void* String_000000014005D060(void* pTo, const void* pFrom);   // 0x000000014005D060
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-
-struct Object_141102690 { void** pVtable; void* pFirst; char aMember[8]; };
+struct IProvider
+{
+    virtual void Slot0();
+    virtual void Get(void* pOut);
+};
+void protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto();   // 0x0000000141377C90
+extern IProvider* g_0000000141D216B0;   // 0x0000000141D216B0
 
 // 0x0000000141377140
-Object_141102690* sub_0000000141377140(const Object_141102690* pThis, Object_141102690* pCopy)
+void* sub_0000000141377140(void* pThis, void* pOut)
 {
-    pCopy->pVtable = g_0000000141717548;
-    pCopy->pFirst = pThis->pFirst;
-    String_000000014005D060(pCopy->aMember, pThis->aMember);
-    pCopy->pVtable = g_00000001417FF898;
-    return pCopy;
+    if (!g_0000000141D216B0)
+        protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto();
+    g_0000000141D216B0->Get(pOut);
+    return pOut;
 }

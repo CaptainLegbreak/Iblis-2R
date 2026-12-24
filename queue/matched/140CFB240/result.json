@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CFB240",
+ "target": "sub_0000000140CFB240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NextSystem_140CFB240, FindEntry_140CFB240"
+ ],
+ "functions_verified": [
+  "0x0000000140CFB240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e2ce7d48d81baabb969b89316ceeb4253d77b9c7292d01dd97140a1a44bc5e41",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 08:40:25",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-21 11:58:09Z",
+   "released": "2026-12-21 12:00:10Z",
+   "reason": "202 bytes each. One byte differs at +0x19, 44 vs 4C. MSVC copies ECX into R9D where the original copies RCX into R9. A 64-bit handle swaps R9 and R10, differing in six bytes.",
+   "compiles": 17,
+   "distance": 1,
+   "last_problem": "sub_0000000140CFB240: 1 byte(s) differ, first at +0x19: ours 44 8b c9 45 85 db 74 3c / original 4c 8b c9 45 85 db 74 3c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 08:41:03"
+}

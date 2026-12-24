@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141285F10",
+ "target": "sub_0000000141285F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Instance_141285F10::Instance_141285F10"
+ ],
+ "functions_verified": [
+  "0x0000000141285F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (45 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94db1e5495c33359fe3cf1318d4d1a9fb64a47c8e596c4fef9722337e1489c71",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 18:10:48",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:42:21",
+   "released": "2026-12-13 06:37:23",
+   "reason": "thread-safe function-local static (_Init_thread_header/atexit); the static's guard and storage can't be placed at the original globals",
+   "compiles": 1,
+   "distance": 1086,
+   "last_problem": "sub_0000000141285F10: ours is 3 bytes, the original is 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16"
+}

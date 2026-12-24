@@ -1,0 +1,1 @@
+Twin unpack loops over two record layouts: same callees (1400B2F80/1400BA4F0/1400CF410/1400D8320/cookie/memcpy); 1400E19A0 advances rdx by 0x17 and reads +0xf/+0x11/+0x15/+6 dword/+0xb word/+0xd word/+0xa byte/+0x16 byte; 1400E1B00 advances by 0x16 and reads +0xe/+0x10/+0x14/+6 word/+9 byte/+0xa dword/+8 byte/+0x15 byte.

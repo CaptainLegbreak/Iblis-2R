@@ -1,7 +1,7 @@
 """Allocate-and-construct with the shared null return (229 functions): allocate on the default allocator, construct an
 object with a vtable and zeroed members in place, return it (or null when the allocation fails).
 
-    sub rsp,28h; <inline GetAllocator: g_141F2E780 set lazily to &g_141F2E6B8>; mov rax,[rcx]; mov edx,size;
+    sub rsp,28h; <inline GetAllocator: g_141E3F510 set lazily to &g_141E3F448>; mov rax,[rcx]; mov edx,size;
     lea/mov r8d,align; call [rax+8]; test rax,rax; je null; lea rcx,vtbl; mov [rax],rcx; xor ecx,ecx;
     mov [rax+off],rcx/ecx/cx/cl ...; add rsp,28h; ret
     null: xor ecx,ecx; mov eax,ecx; add rsp,28h; ret
@@ -10,18 +10,18 @@ The tail (`xor ecx,ecx; mov eax,ecx`, the object kept in rax) comes from source,
 `return new (GetAllocator()->Allocate(N, A)) T;` with a noexcept placement operator new and an inline constructor
 that stores in the original order, AND at least one member written as single bytes. With every member a dword or
 qword, MSVC keeps the object in rcx and adds `mov rax,rcx`. The verifier ruled the byte form true to source (most
-likely a bool or flag bytes Blizzard declared). Verified on 0x141227A80, 0x1411CDAB0, 0x1411D5970, 0x1412214A0,
-0x141281DB0, 0x1407575A0, 0x14071E290, 0x14120EA30.
+likely a bool or flag bytes Blizzard declared). Verified on 0x1411A3210, 0x1411492E0, 0x1411511A0, 0x14119CC30,
+0x1411FD260, 0x1406E78A0, 0x1406AE590, 0x14118A1F0.
 
 Forms, tried in order by `try` (a store is a zeroing `mov [rax+off],reg`):
-  a  dword stores and unaligned qword stores written as unsigned char members (0x141227A80, 0x1407575A0)
-  b  dword stores as unsigned char members, unaligned qwords as two unsigned ints (0x141281DB0)
-  c  every store a qword: the last one is unsigned char[8], cleared in a loop (0x14071E290)
+  a  dword stores and unaligned qword stores written as unsigned char members (0x1411A3210, 0x1406E78A0)
+  b  dword stores as unsigned char members, unaligned qwords as two unsigned ints (0x1411FD260)
+  c  every store a qword: the last one is unsigned char[8], cleared in a loop (0x1406AE590)
   e  only the lowest dword as unsigned chars, the other dwords and unaligned qwords as unsigned ints, so the bytes do
-     not merge with a neighbouring word store (0x140751140)
-  d  every store a qword: the last one is four unsigned chars and an unsigned int (0x1411BCAC0, a 0x20-byte object)
-  h  qword stores as two unsigned ints, dword stores as unsigned char members (0x1412904B0)
-Word and byte stores keep their own width (a real byte member already gives the tail: 0x14120EA30).
+     not merge with a neighbouring word store (0x1406E1440)
+  d  every store a qword: the last one is four unsigned chars and an unsigned int (0x141138400, a 0x20-byte object)
+  h  qword stores as two unsigned ints, dword stores as unsigned char members (0x14120B960)
+Word and byte stores keep their own width (a real byte member already gives the tail: 0x14118A1F0).
 
   python contrib/families/alloc_null.py scan              open VAs, one per line (for grind.py --list)
   python contrib/families/alloc_null.py gen VA [a|b|c|d|e|f|g|h]    the candidate source on stdout (default: first form that fits)
@@ -33,7 +33,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HEAD = bytes.fromhex('4883ec28488b0d')
 TAIL = bytes.fromhex('33c98bc14883c428c3')
-ALLOC = 0x141F2E780
+ALLOC = 0x141E3F510
 WIDTH = {'qword': 8, 'dword': 4, 'word': 2, 'byte': 1}
 TYPE = {8: 'unsigned long long', 4: 'unsigned int', 2: 'unsigned short', 1: 'unsigned char'}
 
@@ -173,14 +173,14 @@ def gen(va, p, form):
         '    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);',
         '    virtual void Slot2();', '    virtual void Slot3();', '    virtual void Free(void* pMemory);', '};',
         'struct DefaultAllocator', '{', '    const void* pVtbl;', '};',
-        'extern const char g_0000000141788AB8[];   // 0x0000000141788AB8',
-        'extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8',
-        'extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780',
+        'extern const char g_000000014169B820[];   // 0x000000014169B820',
+        'extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448',
+        'extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510',
         vtbl_decl(T), '',
         '// Installs the default allocator on first use.', 'inline IAllocator* GetAllocator()', '{',
-        '    if (!g_0000000141F2E780)', '    {', '        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;',
-        '        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);', '    }',
-        '    return g_0000000141F2E780;', '}', '',
+        '    if (!g_0000000141E3F510)', '    {', '        g_0000000141E3F448.pVtbl = g_000000014169B820;',
+        '        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);', '    }',
+        '    return g_0000000141E3F510;', '}', '',
         'struct Object_%s' % S, '{'] + decl + ['', '    Object_%s()' % S, '    {',
         '        pVtbl = g_%s;' % T] + body + ['    }', '};', '',
         'inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }', '',

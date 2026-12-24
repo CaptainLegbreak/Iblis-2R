@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:11:01",
+  "released": "2026-12-17 11:14:02",
+  "reason": "Three grounded source probes normalized212/207/203 vs210; native gameR9/typeECX, cold type arms and distinct SIMD zero registers differ. Actual reset/gates/48B modechange payload recovered.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014038C2C0+0x7f: sub_000000014038AF60 is marked 0x14038af60 but the original uses 0x180629562",
+  "best": true
+ }
+]

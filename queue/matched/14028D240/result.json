@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028D240",
+ "target": "sub_000000014028D240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SkillFormulaContext::BindOwner, SkillFormulaContext::BindOperands, SkillFormulaContext::SkillFormulaContext"
+ ],
+ "functions_verified": [
+  "0x000000014028D240"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xdf",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a37572eb3378ef63993e74b7c63cd141d210a3d5ce2c8aa1ef6fc7de835bf57b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:19:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

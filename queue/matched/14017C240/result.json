@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014017C240",
+ "target": "sub_000000014017C240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, UNITS_ClearFlags, ResetCollision_14017C240"
+ ],
+ "functions_verified": [
+  "0x000000014017C240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5afb548d81b56bb1b454d1df804b9da5d64ba6d2f589a59adde4b24a599d4279",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 15:14:20",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:46:39",
+   "released": "2026-12-16 20:51:12",
+   "reason": "153/157B coordinate helper allocation: unitR8/tempECX vs original unitR9/tempR8D. Actual PATH assertions, signed types, helper/guard forms tried. Need original source context.",
+   "compiles": 9,
+   "distance": 1004,
+   "last_problem": "sub_000000014017C240: ours is 153 bytes, the original is 157",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:22:00"
+}

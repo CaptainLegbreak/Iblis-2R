@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140677F60",
+ "target": "sub_0000000140677F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_140677F60::StringView_140677F60, TypeInfo_140677F60::TypeInfo_140677F60, GetTypeInfo_140677F60, Object_140677F60::Object_140677F60"
+ ],
+ "functions_verified": [
+  "0x0000000140677F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "3aba2ebf0234d005e5b71ad3ea32c5623c1ccac772222e54577d765ba2cdeaee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:01:42",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:05:42",
+   "released": "2026-12-17 08:11:53",
+   "reason": "Three probes,normalized270code region passes then unwind1entry vs3retail fails. PGO moves initializer/TLS but does not split deferredRBX chained pdata. Not fullEQUAL; no verifier edits. Exact-code source and private reviewpacket retained, root notified. See NOTES.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_0000000140677F60: 1 unwind entries on our side, 3 on the original",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

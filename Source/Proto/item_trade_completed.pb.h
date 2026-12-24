@@ -72,27 +72,27 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  TradeTransactionCompleted* New() const;   // 0x0000000140D7DDD0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D7E890
+  TradeTransactionCompleted* New() const;   // 0x0000000140CF9B00
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CFA5C0
   void CopyFrom(const TradeTransactionCompleted& from);
   void MergeFrom(const TradeTransactionCompleted& from);
-  void Clear();   // 0x0000000140D7DE60
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CF9B90
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D7E670
+  int ByteSize() const;   // 0x0000000140CFA3A0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D7DF10
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CF9C40
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D7E1E0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D7E4B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CF9F10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CFA1E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D7EBC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CFA8F0
 
   // nested types ----------------------------------------------------
 
@@ -103,7 +103,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -150,7 +150,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140C82400
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140C06AD0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -180,7 +180,7 @@ class TradeTransactionCompleted : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_item_5ftrade_5fcompleted_2eproto();
 
   void InitAsDefaultInstance();
-  static TradeTransactionCompleted* default_instance_;   // 0x0000000141DEB900
+  static TradeTransactionCompleted* default_instance_;   // 0x0000000141CFC6D0
 };
 // ===================================================================
 
@@ -207,7 +207,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& TradeTransactionCo
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.TradeTransactionCompleted.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_TradeTransactionCompleted_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_TradeTransactionCompleted_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* TradeTransactionCompleted::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -358,7 +358,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& TradeTransactio
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.TradeTransactionCompleted.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_TradeTransactionCompleted_game_context   // retail also has this accessor at 0x0000000140C82400
+#ifndef IBLIS_KEPT_TradeTransactionCompleted_game_context   // retail also has this accessor at 0x0000000140C06AD0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* TradeTransactionCompleted::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

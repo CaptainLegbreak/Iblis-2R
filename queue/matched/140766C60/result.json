@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140766C60",
+ "target": "sub_0000000140766C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_140766C60::Hash, Map_140766C60::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140766C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a261adbbc3184e6bc0b5d0b6259861e20c3e4b72a492d03c4dd3496635f5cf6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:22:19",
+ "contributor": "claude",
+ "chat": "2r-f15o",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

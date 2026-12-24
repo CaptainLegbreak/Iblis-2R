@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141216130",
+ "target": "Message_141216360::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xd0b96abd::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteBoolToArray, google::protobuf::internal::?A0xd0b96abd::Inline_WriteStringToArray, google::protobuf::internal::?A0xd0b96abd::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xd0b96abd::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xd0b96abd::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xd0b96abd::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xd0b96abd::WireFormatLite_WriteDoubleToArray, Message_14110AD10::has_field_18, Message_14110AD10::field_18, Message_14110AD10::has_field_20, Message_14110AD10::field_20, Message_14110AD10::unknown_fields, Message_14110AD10::SerializeWithCachedSizesToArray, Message_14110AD10::GetCachedSize, Message_141217790::GetCachedSize, WriteMessageNoVirtualToArray, Message_141219E90::has_field_18, Message_141219E90::field_18, Message_141219E90::has_field_28, Message_141219E90::field_28, Message_141219E90::has_field_20, Message_141219E90::field_20, Message_141219E90::unknown_fields, Message_141219E90::SerializeWithCachedSizesToArray, Message_141219E90::GetCachedSize, WriteMessageNoVirtualToArray, Message_14121A540::has_field_18, Message_14121A540::field_18, Message_14121A540::has_field_20, Message_14121A540::field_20, Message_14121A540::unknown_fields, Message_14121A540::SerializeWithCachedSizesToArray, Message_14121A540::GetCachedSize, Message_141218930::GetCachedSize, WriteMessageNoVirtualToArray, Message_141216360_20::has_field_18, Message_141216360_20::field_18, Message_141216360_20::has_field_20, Message_141216360_20::field_20, Message_141216360_20::unknown_fields, Message_141216360_20::SerializeWithCachedSizesToArray, Message_141216360_20::GetCachedSize, WriteMessageNoVirtualToArray, Message_141216360::has_field_18, Message_141216360::field_18, Message_141216360::field_20_size, Message_141216360::field_20, Message_141216360::unknown_fields, VMessage_141216360_20::?$RepeatedPtrField::size, VMessage_141216360_20::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001409F2A80",
+  "0x000000014110AA20",
+  "0x0000000141216130",
+  "0x000000014121A450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "347819f60924013ef2b2f8fd094c0e309a1f411cdf06eb4c8a24584fc2f8a189",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:38:26",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:15:07Z",
+   "released": "2026-12-22 01:16:59Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no default instance for the member at 0x18",
+   "compiles": 7,
+   "distance": 1,
+   "last_problem": "Message_141216130::SerializeWithCachedSizesToArray: 1 byte(s) differ, first at +0xc5: ours 14 81 f9 80 00 00 00 73 / original 3c 81 f9 80 00 00 00 73",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T21:34:17Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

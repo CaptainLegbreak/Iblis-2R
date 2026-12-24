@@ -20,7 +20,7 @@ struct Unit
     char unk0x00[0x28];
     D2SeedStrc pSeed;                       // 0x28
 };
-struct Event_1403C7F40
+struct Event_14037C2A0
 {
     void* pContext;                         // 0x00
     int nKind;                              // 0x08
@@ -35,12 +35,12 @@ struct SkillAndLevel
 };
 typedef int (*EventCallback)(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nArg7, int nArg8, void* pArg9);
 
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-int sub_0000000140254600(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254600
-struct Object_1402019A0;
-int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
-int sub_00000001403C7F40(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat);   // 0x00000001403C7F40
-int sub_00000001403C8020(D2GameStrc* pGame, Unit* pUnit, Unit* pTarget, Event_1403C7F40* pEvent);   // 0x00000001403C8020
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+int sub_000000014020E7C0(Unit* unit, int stat, unsigned short layer);   // 0x000000014020E7C0
+struct Object_1401B5340;
+int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+int sub_000000014037C2A0(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat);   // 0x000000014037C2A0
+int sub_000000014037C380(D2GameStrc* pGame, Unit* pUnit, Unit* pTarget, Event_14037C2A0* pEvent);   // 0x000000014037C380
 
 inline unsigned long long ITEMS_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -50,37 +50,37 @@ inline unsigned long long ITEMS_RollRandomNumber(D2SeedStrc* pSeed)
     return lSeed;
 }
 
-// 0x1403C7F40 with the kind and the amounts taken from the skill
+// 0x14037C2A0 with the kind and the amounts taken from the skill
 inline int SKILLS_RollEvent(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nSkillId, int nSkillLevel)
 {
     if (!pUnit || !pTarget)
         return 0;
-    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
     if (pSkillsTxt) { 
-    const int nChance = sub_0000000140254600(pUnit, nStat >> 16, (unsigned short)nStat);
+    const int nChance = sub_000000014020E7C0(pUnit, nStat >> 16, (unsigned short)nStat);
     if (nChance <= 0)
         return 0;
     if ((int)((unsigned int)ITEMS_RollRandomNumber(&pUnit->pSeed) % 100) >= nChance)
         return 0;
-    Event_1403C7F40 tEvent;
+    Event_14037C2A0 tEvent;
     tEvent.pContext = pContext;
     tEvent.bFlag = nType == 6;
     if (nType == 6)
-        tEvent.nKind = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->nCalc0x1AC, nSkillId, nSkillLevel);
+        tEvent.nKind = sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pSkillsTxt->nCalc0x1AC, nSkillId, nSkillLevel);
     else
-        tEvent.nKind = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->nCalc0x1A8, nSkillId, nSkillLevel);
-    tEvent.nMin = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->nCalc0x1B0, nSkillId, nSkillLevel);
+        tEvent.nKind = sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pSkillsTxt->nCalc0x1A8, nSkillId, nSkillLevel);
+    tEvent.nMin = sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pSkillsTxt->nCalc0x1B0, nSkillId, nSkillLevel);
     tEvent.nMax = tEvent.nMin;
-    // the callee reads neither of its first two arguments and the image sets neither: 0x1403C7F40 passes null and
+    // the callee reads neither of its first two arguments and the image sets neither: 0x14037C2A0 passes null and
     // its unit; what was passed here isn't known
-    return sub_00000001403C8020(nullptr, nullptr, pTarget, &tEvent); } return 0;
+    return sub_000000014037C380(nullptr, nullptr, pTarget, &tEvent); } return 0;
 }
 
-// Runs an event callback for a skill. The event of 0x1403C7F40 takes its kind and amounts from the skill instead.
-// 0x0000000140459340
-int sub_0000000140459340(const SkillAndLevel* pSkill, D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nArg7, int nArg8, void* pArg9, EventCallback pfCallback)
+// Runs an event callback for a skill. The event of 0x14037C2A0 takes its kind and amounts from the skill instead.
+// 0x000000014040DB30
+int sub_000000014040DB30(const SkillAndLevel* pSkill, D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nArg7, int nArg8, void* pArg9, EventCallback pfCallback)
 {
-    if (pfCallback == reinterpret_cast<EventCallback>(sub_00000001403C7F40))
+    if (pfCallback == reinterpret_cast<EventCallback>(sub_000000014037C2A0))
     {
         return SKILLS_RollEvent(pGame, nType, pUnit, pTarget, pContext, nStat, pSkill->nSkillId, pSkill->nSkillLevel);
     }

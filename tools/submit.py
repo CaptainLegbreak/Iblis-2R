@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Submit a matched function for verification.
 
-  submit.py 0x14027EBF0          your last match.py result must be EQUAL for the current source
+  submit.py 0x140237CA0          your last match.py result must be EQUAL for the current source
   submit.py VA VA ...            several in one commit: each is checked the same way; one that fails a check is
                                  reported and left out, the rest are submitted
 

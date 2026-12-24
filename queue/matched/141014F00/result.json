@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141014F00",
+ "target": "Registry_141014F00::Registry_141014F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140EB9A20, Shared_00000001405A5060::Shared_00000001405A5060, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140EB9A20::Data, Text_140EB9A20::Length, UText_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, UText_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, Name_140EB9A20::Data, Name_140EB9A20::Length, Name_140EB9A20::~Name_140EB9A20, Name_140EB9A20::Name_140EB9A20, UShared_00000001405A5060::?$Ref_140EB9A20::?$Ref_140EB9A20, UShared_00000001405A5060::?$Ref_140EB9A20::~?$Ref_140EB9A20, Value_140EB9A20::~Value_140EB9A20, Value_140EB9A20::Value_140EB9A20, Link_140EB9A20::Link_140EB9A20, NodeBase_140EB9A20::NodeBase_140EB9A20, Node_140EB9A20::Node_140EB9A20, Allocate_140EB9A20, Table_140EB9A20::Table_140EB9A20, Table_140EB9A20::Table_140EB9A20, Table_140EB9A20::~Table_140EB9A20, Table_140EB9A20::Rehash, HashOf_140EB9A20, Set_140EB9A20, InsertAfter_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::Assign, UNode_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, UNode_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, SpinGuard_141014F00::SpinGuard_141014F00, SpinGuard_141014F00::~SpinGuard_141014F00, Event_141014F00::Add, Lock_141014F00::Lock_141014F00, RegistryBase_141014F00::RegistryBase_141014F00, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x0000000140775150",
+  "0x000000014078C610",
+  "0x0000000140EB9A20",
+  "0x0000000141014F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a92373d3f4d4741f34ded152fb2d42f36b34afc7ab596da12638ebbae5739eb3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 03:52:17",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:26:48",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

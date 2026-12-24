@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140780070",
+ "target": "Files_140780070::sub_0000000140780070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, Data_140780070, HasText_140780070, Ref_140780070::Ref_140780070, Ref_140780070::~Ref_140780070, Whole_140780070::Whole_140780070, Whole_140780070::~Whole_140780070, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140780070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c79254b49667d9f4d1f4a98d6f4815cab052304d24074a10d2daecd0bf4197ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:07:19",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:26Z",
+   "released": "2026-12-22 21:39:15",
+   "reason": "Identical code except virtual call slot: 140780070 calls [rax+0x70], 140780210 calls [rax+0x80]; same callees 140771F10/140773F70 and all other instructions normalized-equal.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:41:30Z",
+   "released": "2026-12-23 00:44:22Z",
+   "reason": "one register: the first release after the call loads the vtable into r8 in the image, into rax here (xadd uses edx in both). Tried: temporaries and named names, nested helpers, int/uchar results, four release forms, fetch_sub, walk.py for a minute; everything else equal. Same base as 0x14077FC80",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Factory_140780070::ByKey: ours is 404 bytes, the original is 405",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

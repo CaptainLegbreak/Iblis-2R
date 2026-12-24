@@ -1,14 +1,19 @@
-struct sub_00000001409DA6D0Size
+// Copies the 16-byte value at +0x80 to the output.
+
+struct sub_00000001409DA6D0_Value
 {
-    int nWidth;
-    int nHeight;
+    void* pFirst;                   // +0x00
+    void* pSecond;                  // +0x08
 };
 
-void sub_00000001409D9E00(void* p, int nWidth, int nHeight);   // 0x00000001409D9E00
+struct sub_00000001409DA6D0_Object
+{
+    char unk0x00[0x80];
+    sub_00000001409DA6D0_Value value;   // +0x80
+};
 
 // 0x00000001409DA6D0
-int sub_00000001409DA6D0(const sub_00000001409DA6D0Size* pSize, void* p)
+void sub_00000001409DA6D0(const sub_00000001409DA6D0_Object* pObject, sub_00000001409DA6D0_Value* pOut)
 {
-    sub_00000001409D9E00(p, pSize->nWidth * 4, pSize->nHeight * 4);
-    return 0;
+    *pOut = pObject->value;
 }

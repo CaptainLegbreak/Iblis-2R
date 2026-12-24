@@ -1,54 +1,54 @@
-struct D2AllocatorStrc
+#include "D2Assert.h"
+
+typedef unsigned char uint8_t;
+
+struct Record_14026DF10
 {
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    short nKey;                             // 0x00
+    char pad2[0x10 - 0x2];
+    int nLevel;                             // 0x10
+    int nId;                                // 0x14
+    char pad18[0x150 - 0x18];
 };
 
-struct HeapInit_1407D0100;
-HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-struct IAllocator_415AEB00;
-extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
-
-struct ItemData_14026DF10
+struct RecordArray_14026DF10
 {
-    char aUnk00[0xD0];
-    void* pExtra;                   // 0xD0
+    Record_14026DF10* pData;                // 0x00
+    unsigned long long nCount;              // 0x08
+
+    Record_14026DF10* begin() { return pData; }
+    Record_14026DF10* end() { return pData + nCount; }
 };
 
-struct Unit
+struct D2DataTablesStrc
 {
-    int type;
-    unsigned char reserved[12];
-    ItemData_14026DF10* data;       // 0x10
+    char unk0x00[0x520];
+    RecordArray_14026DF10 tRecords;         // 0x558
 };
 
-void sub_0000000140284D40(Unit*); // 0x140284D40
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
 
-// Frees an item unit's data (and its extra block at +0xD0).
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
+
 // 0x000000014026DF10
-void sub_000000014026DF10(Unit* pUnit)
+Record_14026DF10* sub_000000014026DF10(uint8_t nVersion, int bHigh, int nId, int nLevel)
 {
-    if (pUnit && pUnit->type == 4)
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    D2DataTablesStrc* pTables = g_aDataTables[nVersion].pDataTables;
+    Record_14026DF10* pResult = nullptr;
+    short nKey = bHigh ? 100 : 0;
+    ++nLevel;
+    for (Record_14026DF10& tRecord : pTables->tRecords)
     {
-        sub_0000000140284D40(pUnit);
-        if (pUnit->type == 4)
+        if (tRecord.nId == nId && tRecord.nLevel == nLevel && tRecord.nKey == nKey)
         {
-            void* pExtra = pUnit->data->pExtra;
-            if (pExtra)
-            {
-                sub_00000001407D0100();
-                ((D2AllocatorStrc*)((char*)&allocator))->Free(pExtra);
-                pUnit->data->pExtra = nullptr;
-            }
-        }
-        ItemData_14026DF10* pData = pUnit->data;
-        if (pData)
-        {
-            sub_00000001407D0100();
-            ((D2AllocatorStrc*)((char*)&allocator))->Free(pData);
+            pResult = &tRecord;
+            break;
         }
     }
+    return pResult;
 }

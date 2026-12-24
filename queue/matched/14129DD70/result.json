@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014129DD70",
+ "target": "Registry_14129DD70::sub_000000014129DD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, TryAddRef, Function_14129DD70::Get, Function_14129DD70::operator(), ParseFunction_14129DD70::Get, ParseFunction_14129DD70::operator(), Shared_14129DD70::Shared_14129DD70, Shared_14129DD70::Shared_14129DD70, Shared_14129DD70::Shared_14129DD70, Shared_14129DD70::~Shared_14129DD70, Shared_14129DD70::Swap, Shared_14129DD70::Assign, Shared_14129DD70::Assign, Text_14129F3D0::Text_14129F3D0, Text_14129F3D0::~Text_14129F3D0, Bound_14129F3D0::Bound_14129F3D0, Bound_14129F3D0::Get, Bound_14129F3D0::~Bound_14129F3D0, Flags_14129F3D0::Flags_14129F3D0, Value_14129F3D0::Value_14129F3D0, Var_14129F3D0::Var_14129F3D0, Block_14129DD70::Block_14129DD70, VarArray_14129DD70::Push"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014129DD70",
+  "0x000000014129F3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bca0b87b70be8c311a41005e02e339fd89fca1a15a5e167aca4df83cbcade44e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:43:16",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

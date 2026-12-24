@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400F23C0",
+ "target": "sub_1400F23C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400F23C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dcbff837bdc6b5da81f8a97d4e44df65d0cc555c7bffd6b4026c4c340652eeaf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:26:42",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-twin1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 23:19:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-twin1",
+   "verified": "2026-12-23 09:21:58",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001400F23C0"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

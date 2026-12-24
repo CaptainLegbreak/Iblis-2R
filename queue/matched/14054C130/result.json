@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014054C130",
+ "target": "Object_14054C130::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14054C130::operator=, Payload_14054C130::operator=, Last_14054C130::operator=, Nested_14054C130::operator="
+ ],
+ "functions_verified": [
+  "0x000000014054C130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "54bd79cd44c54815e531f26314001a91fedc5a30dbd83c078660e88db769490a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:37:00",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:09:05",
+   "released": "2026-12-17 02:12:25",
+   "reason": "171/161B nestedassignment: originalsourceinnerRBX reusedforbuffer; oursRDI source plusdeferredRBX save/restore10B extra. Explicitbuffer/flagviewsnapshot inert. Need actualcopyhelper/aggregate source phase.",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "Object_14054C130::operator=: ours is 171 bytes, the original is 161",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:24:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

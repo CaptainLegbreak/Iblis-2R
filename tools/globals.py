@@ -3,9 +3,9 @@
 
   globals.py [--jobs N] [--limit N] [--commit]
 
-Many verified sources name a variable `extern char g_X[];` and convert it where it is used: `(String_140035890*)g_X`. Where
+Many verified sources name a variable `extern char g_X[];` and convert it where it is used: `(String_1400357E0*)g_X`. Where
 every conversion of a variable, in all units, is to one struct, the variable is that struct: its declaration becomes
-`extern String_140035890 g_X;` and its uses `&g_X`, in every unit that declares it. match.py judges each unit; a variable
+`extern String_1400357E0 g_X;` and its uses `&g_X`, in every unit that declares it. match.py judges each unit; a variable
 that any of its units can't take stays as it was everywhere, so one variable never gets two types."""
 import argparse, collections, json, os, re, shutil, sys, time
 from multiprocessing import Pool

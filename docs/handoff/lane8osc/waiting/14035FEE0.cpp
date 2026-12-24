@@ -30,7 +30,7 @@ struct D2UnitStrc
     char aPad030[8];
     Path* pPath;                            // 0x038
 };
-struct Linked_14006CB50
+struct Linked_140067150
 {
     char aPad00[6];
     unsigned char nFlags06;                 // 0x06
@@ -45,8 +45,8 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-struct SpawnArgs_140430680
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -62,11 +62,11 @@ struct SpawnArgs_140430680
     unsigned int dwUnknown;                 // 0x34
     void* p38;                              // 0x38
 };
-int sub_000000014035FAB0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pTile, int nMonsterId, int* pX, int* pY, int nFlags);   // 0x000000014035FAB0
-void* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
-Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex);   // 0x000000014006CB50
-void* sub_00000001403767C0(int nType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nAllocFlags, int nMode, int nArg9, void* pArg10);   // 0x00000001403767C0
-void* sub_0000000140430750(void* pGame, void* pCoordList, D2UnitStrc* pUnit, int nId, int nUnused, int nValue, unsigned short wFlags);   // 0x0000000140430750
+int sub_0000000140314850(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pTile, int nMonsterId, int* pX, int* pY, int nFlags);   // 0x0000000140314850
+void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
+void* sub_000000014032B170(int nType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nAllocFlags, int nMode, int nArg9, void* pArg10);   // 0x000000014032B170
+void* sub_00000001403E4710(void* pGame, void* pCoordList, D2UnitStrc* pUnit, int nId, int nUnused, int nValue, unsigned short wFlags);   // 0x00000001403E4710
 
 inline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
 {
@@ -81,7 +81,7 @@ inline short MONSTERS_ValidateId(unsigned char nVersion, int nId)
 }
 inline int MONSTERS_CheckFlag(unsigned char nVersion, int nId, int nFlag)
 {
-    Linked_14006CB50* const pRecord = sub_000000014006CB50(nVersion, nId);
+    Linked_140067150* const pRecord = sub_0000000140067150(nVersion, nId);
     if (!pRecord)
         return false;
     const int nFlags = pRecord->nFlags06;
@@ -132,18 +132,18 @@ inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 }
 
 // Spawns a monster in the room and nMin to nMax monsters in all around it.
-// 0x000000014035FEE0
-D2UnitStrc* sub_000000014035FEE0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoordList, int nMonsterId, unsigned char nMin, unsigned char nMax)
+// 0x0000000140314C30
+D2UnitStrc* sub_0000000140314C30(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoordList, int nMonsterId, unsigned char nMin, unsigned char nMax)
 {
     if (!nMin || !nMax || nMax < nMin)
         return nullptr;
 
     int nX;
     int nY;
-    if (!sub_000000014035FAB0(pGame, pRoom, pCoordList, nMonsterId, &nX, &nY, 1))
+    if (!sub_0000000140314850(pGame, pRoom, pCoordList, nMonsterId, &nX, &nY, 1))
         return nullptr;
 
-    SpawnArgs_140430680 tArgs;
+    SpawnArgs_1403E4640 tArgs;
     tArgs.n20 = 0;
     tArgs.n30 = 0x10;
     tArgs.nX = nX;
@@ -162,9 +162,9 @@ D2UnitStrc* sub_000000014035FEE0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, voi
     --nMin;
     --nMax;
     if (MONSTERS_CheckFlag(pGame->nVersion, nMonsterId, 4) && 0x210 == MONSTERS_ValidateId(pGame->nVersion, nMonsterId))
-        sub_00000001403767C0(2, 0x232, CLIENTS_GetUnitX(pMonster), CLIENTS_GetUnitY(pMonster), pGame, pRoom, 1, 0, 0, nullptr);
+        sub_000000014032B170(2, 0x232, CLIENTS_GetUnitX(pMonster), CLIENTS_GetUnitY(pMonster), pGame, pRoom, 1, 0, 0, nullptr);
 
     for (int nCount = nMin + SEED_RollLimitedRandomNumber(&pMonster->tSeed, nMax - nMin + 1); nCount > 0; --nCount)
-        sub_0000000140430750(pGame, pCoordList, pMonster, nMonsterId, 0, 3, 0x10);
+        sub_00000001403E4710(pGame, pCoordList, pMonster, nMonsterId, 0, 3, 0x10);
     return pMonster;
 }

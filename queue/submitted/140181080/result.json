@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140181080",
+ "target": "SKILLS_FireMissileAtTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): X, Y"
+ ],
+ "functions_verified": [
+  "0x0000000140181080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "68b6c7d065fd7a0223c7ae4747b65610ba4884b73510a2caaf67c2c901e29461",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:55:50",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": []
+}

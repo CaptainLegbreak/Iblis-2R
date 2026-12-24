@@ -1,52 +1,68 @@
-// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::presence::v1::FieldOperation>, from google/protobuf/wire_format_lite_inl.h
+// RepeatedPtrField<bgs::protocol::account::v1::SubscriberReference>::Add, from google/protobuf/repeated_field.h
 // The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/presence_types.pb.h"
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace account { namespace v1 { class SubscriberReference; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::account::v1::SubscriberReference* RepeatedPtrField< ::bgs::protocol::account::v1::SubscriberReference>::Add();   // 0x0000000141196C00
+}  // namespace protobuf
+}  // namespace google
+
+#include "bgs/low/pb/client/account_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/presence_types.ltcg.h"
 
-__forceinline int bgs::protocol::presence::v1::FieldOperation::ByteSize() const {
-  int total_size = 0;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SubscriberReference* SubscriberReference_default_instance_;   // 0x0000000141D20638
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // required .bgs.protocol.presence.v1.Field field = 1;
-    if (has_field()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field());
-    }
+IBLIS_SHCTOR void bgs::protocol::account::v1::SubscriberReference::SharedCtor() {
+  _cached_size_ = 0;
+  object_id_ = GOOGLE_ULONGLONG(0);
+  entity_id_ = NULL;
+  account_options_ = NULL;
+  account_tags_ = NULL;
+  game_account_options_ = NULL;
+  game_account_tags_ = NULL;
+  subscriber_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    // optional .bgs.protocol.presence.v1.FieldOperation.OperationType operation = 2 [default = SET];
-    if (has_operation()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::EnumSize(this->operation());
-    }
+IBLIS_CTOR bgs::protocol::account::v1::SubscriberReference::SubscriberReference()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.SubscriberReference)
+}
 
+IBLIS_SHDTOR void bgs::protocol::account::v1::SubscriberReference::SharedDtor() {
+  if (this != SubscriberReference_default_instance_) {
+    delete entity_id_;
+    delete account_options_;
+    delete account_tags_;
+    delete game_account_options_;
+    delete game_account_tags_;
   }
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
-  }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
+}
+
+IBLIS_DTOR bgs::protocol::account::v1::SubscriberReference::~SubscriberReference() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.SubscriberReference)
+  SharedDtor();
 }
 
 namespace google {
 namespace protobuf {
-namespace internal {
 
 // 0x0000000141196C00
-template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::presence::v1::FieldOperation>(
-    const ::bgs::protocol::presence::v1::FieldOperation& value) {
-  return LengthDelimitedSize(
-      value.::bgs::protocol::presence::v1::FieldOperation::ByteSize());
+template <> ::bgs::protocol::account::v1::SubscriberReference* RepeatedPtrField< ::bgs::protocol::account::v1::SubscriberReference>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
 
-}  // namespace internal
 }  // namespace protobuf
 }  // namespace google

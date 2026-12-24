@@ -1,64 +1,49 @@
-struct Node_1406A2F70
-{
-    Node_1406A2F70* pNext;                    // 0x00
-    const char* pName;                 // 0x08
-    char unk0x10[0x30 - 0x10];
-    int nId;                           // 0x30
-};
+// Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::ByteSize, as protoc wrote it in network_bgs_login_attempt.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "network_bgs_login_attempt.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Map_140D04B10
-{
-    unsigned long long nBuckets;       // 0x00
-    Node_1406A2F70** ppBuckets;               // 0x08
-};
-
-struct Iterator_1406A2F70
-{
-    Node_1406A2F70* pNode;
-    Node_1406A2F70** ppBucket;
-    Node_1406A2F70** ppEnd;
-
-    Iterator_1406A2F70(Map_140D04B10* pTable) : pNode(0), ppBucket(0), ppEnd(0)
-    {
-        if (pTable->ppBuckets)
-        {
-            ppBucket = pTable->ppBuckets;
-            ppEnd = pTable->ppBuckets + pTable->nBuckets;
-            pNode = *ppBucket;
-            if (pNode <= (Node_1406A2F70*)0)
-                SkipEmpty();
-        }
-    }
-
-    void SkipEmpty()
-    {
-        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-        {
-            pNode = *ppBucket;
-            if (pNode)
-                break;
-        }
-    }
-
-    void Next()
-    {
-        if (pNode > (Node_1406A2F70*)0)
-            pNode = pNode->pNext;
-        if (!pNode)
-            SkipEmpty();
-    }
-};
-
-Map_140D04B10* sub_0000000140D04B10();   // 0x0000000140D04B10
-
-// Returns the name of the table entry with the given id, or an empty string.
 // 0x00000001406A2F70
-const char* sub_00000001406A2F70(void* pUnused, int nId)
-{
-    for (Iterator_1406A2F70 it(sub_0000000140D04B10()); it.pNode; it.Next())
-    {
-        if (it.pNode->nId == nId)
-            return it.pNode->pName;
+int Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional uint64 attempt_duration_ms = 1;
+    if (has_attempt_duration_ms()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->attempt_duration_ms());
     }
-    return "";
+
+    // optional uint64 time_since_last_attempt_ms = 2;
+    if (has_time_since_last_attempt_ms()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->time_since_last_attempt_ms());
+    }
+
+    // optional uint64 error = 3;
+    if (has_error()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::UInt64Size(
+          this->error());
+    }
+
+    // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 4;
+    if (has_user_data()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->user_data());
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

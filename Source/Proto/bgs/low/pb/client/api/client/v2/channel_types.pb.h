@@ -94,27 +94,27 @@ class ChannelId : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelId* New() const;   // 0x000000014119CD20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119D1F0
+  ChannelId* New() const;   // 0x0000000141118660
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141118B30
   void CopyFrom(const ChannelId& from);
   void MergeFrom(const ChannelId& from);
-  void Clear();   // 0x000000014119CD90
-  bool IsInitialized() const;   // 0x000000014119D4D0
+  void Clear();   // 0x00000001411186D0
+  bool IsInitialized() const;   // 0x0000000141118E10
 
-  int ByteSize() const;   // 0x000000014119D130
+  int ByteSize() const;   // 0x0000000141118A70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119CE20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141118760
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119CF80
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119D090
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411188C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411189D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119D510
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141118E50
 
   // nested types ----------------------------------------------------
 
@@ -125,7 +125,7 @@ class ChannelId : public ::google::protobuf::Message {
   inline void clear_host();
   static const int kHostFieldNumber = 2;
   inline const ::bgs::protocol::ProcessId& host() const;
-  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141199C50
+  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141115590
   inline ::bgs::protocol::ProcessId* release_host();
   inline void set_allocated_host(::bgs::protocol::ProcessId* host);
 
@@ -164,7 +164,7 @@ class ChannelId : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelId* default_instance_;   // 0x0000000141E0F9B8
+  static ChannelId* default_instance_;   // 0x0000000141D207F0
 };
 // -------------------------------------------------------------------
 
@@ -195,27 +195,27 @@ class UniqueChannelType : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UniqueChannelType* New() const;   // 0x000000014119D630
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119DA00
+  UniqueChannelType* New() const;   // 0x0000000141118F70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141119340
   void CopyFrom(const UniqueChannelType& from);
   void MergeFrom(const UniqueChannelType& from);
-  void Clear();   // 0x000000014073EF30
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406CF230
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014119D960
+  int ByteSize() const;   // 0x00000001411192A0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119D6C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141119000
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119D880
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119D8F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411191C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141119230
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119DCB0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411195F0
 
   // nested types ----------------------------------------------------
 
@@ -258,14 +258,14 @@ class UniqueChannelType : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static UniqueChannelType* default_instance_;   // 0x0000000141E0FA00
+  static UniqueChannelType* default_instance_;   // 0x0000000141D20790
 };
 // -------------------------------------------------------------------
 
 class RoleAssignment : public ::google::protobuf::Message {
  public:
   RoleAssignment();
-  virtual ~RoleAssignment();   // 0x000000014119DD40
+  virtual ~RoleAssignment();   // 0x0000000141119680
 
   RoleAssignment(const RoleAssignment& from);
 
@@ -289,27 +289,27 @@ class RoleAssignment : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RoleAssignment* New() const;   // 0x000000014119DDC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119E2D0
+  RoleAssignment* New() const;   // 0x0000000141119700
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141119C10
   void CopyFrom(const RoleAssignment& from);
   void MergeFrom(const RoleAssignment& from);
-  void Clear();   // 0x000000014119DE30
-  bool IsInitialized() const;   // 0x000000014119E590
+  void Clear();   // 0x0000000141119770
+  bool IsInitialized() const;   // 0x0000000141119ED0
 
-  int ByteSize() const;   // 0x000000014119E1D0
+  int ByteSize() const;   // 0x0000000141119B10
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119DEB0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411197F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119DFE0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119E100
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141119920
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141119A40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119E5D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141119F10
 
   // nested types ----------------------------------------------------
 
@@ -320,7 +320,7 @@ class RoleAssignment : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000140BE5690
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -353,7 +353,7 @@ class RoleAssignment : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RoleAssignment* default_instance_;   // 0x0000000141E0F9C8
+  static RoleAssignment* default_instance_;   // 0x0000000141D20818
 };
 // -------------------------------------------------------------------
 
@@ -384,27 +384,27 @@ class AttributeAssignment : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AttributeAssignment* New() const;   // 0x000000014119E6A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119EB90
+  AttributeAssignment* New() const;   // 0x0000000141119FE0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111A4D0
   void CopyFrom(const AttributeAssignment& from);
   void MergeFrom(const AttributeAssignment& from);
-  void Clear();   // 0x000000014119E720
-  bool IsInitialized() const;   // 0x000000014119ECD0
+  void Clear();   // 0x000000014111A060
+  bool IsInitialized() const;   // 0x000000014111A610
 
-  int ByteSize() const;   // 0x000000014119EAF0
+  int ByteSize() const;   // 0x000000014111A430
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119E7A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111A0E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119E8D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119EA40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111A210
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111A380
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119ED10
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111A650
 
   // nested types ----------------------------------------------------
 
@@ -447,7 +447,7 @@ class AttributeAssignment : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AttributeAssignment* default_instance_;   // 0x0000000141E0F9D8
+  static AttributeAssignment* default_instance_;   // 0x0000000141D20808
 };
 // -------------------------------------------------------------------
 
@@ -478,27 +478,27 @@ class CreateMemberOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CreateMemberOptions* New() const;   // 0x000000014119EDE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119F250
+  CreateMemberOptions* New() const;   // 0x000000014111A720
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111AB90
   void CopyFrom(const CreateMemberOptions& from);
   void MergeFrom(const CreateMemberOptions& from);
-  void Clear();   // 0x000000014119E720
-  bool IsInitialized() const;   // 0x000000014119F510
+  void Clear();   // 0x000000014111A060
+  bool IsInitialized() const;   // 0x000000014111AE50
 
-  int ByteSize() const;   // 0x000000014119F1B0
+  int ByteSize() const;   // 0x000000014111AAF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119EE60
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111A7A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119EF90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119F100
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111A8D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111AA40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119F550
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111AE90
 
   // nested types ----------------------------------------------------
 
@@ -509,7 +509,7 @@ class CreateMemberOptions : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000140BE5690
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -541,14 +541,14 @@ class CreateMemberOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static CreateMemberOptions* default_instance_;   // 0x0000000141E0FA38
+  static CreateMemberOptions* default_instance_;   // 0x0000000141D207B8
 };
 // -------------------------------------------------------------------
 
 class Member : public ::google::protobuf::Message {
  public:
   Member();
-  virtual ~Member();   // 0x000000014119F5E0
+  virtual ~Member();   // 0x000000014111AF20
 
   Member(const Member& from);
 
@@ -572,27 +572,27 @@ class Member : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Member* New() const;   // 0x000000014119F740
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A0200
+  Member* New() const;   // 0x000000014111B080
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111BB40
   void CopyFrom(const Member& from);
   void MergeFrom(const Member& from);
-  void Clear();   // 0x000000014119F7F0
-  bool IsInitialized() const;   // 0x00000001411A0600
+  void Clear();   // 0x000000014111B130
+  bool IsInitialized() const;   // 0x000000014111BF40
 
-  int ByteSize() const;   // 0x00000001411A0010
+  int ByteSize() const;   // 0x000000014111B950
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119F8D0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111B210
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119FC80
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119FEA0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111B5C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111B7E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A0640
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111BF80
 
   // nested types ----------------------------------------------------
 
@@ -603,7 +603,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();   // 0x0000000140BE5690
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::GameAccountHandle* id);
 
@@ -689,13 +689,13 @@ class Member : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Member* default_instance_;   // 0x0000000141E0F9B0
+  static Member* default_instance_;   // 0x0000000141D207F8
 };
 // -------------------------------------------------------------------
 
 class CreateChannelOptions : public ::google::protobuf::Message {
  public:
-  CreateChannelOptions();   // 0x00000001411A0670
+  CreateChannelOptions();   // 0x000000014111BFB0
   virtual ~CreateChannelOptions();
 
   CreateChannelOptions(const CreateChannelOptions& from);
@@ -720,27 +720,27 @@ class CreateChannelOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CreateChannelOptions* New() const;   // 0x00000001411A0800
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A1130
+  CreateChannelOptions* New() const;   // 0x000000014111C140
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111CA70
   void CopyFrom(const CreateChannelOptions& from);
   void MergeFrom(const CreateChannelOptions& from);
-  void Clear();   // 0x00000001411A0860
-  bool IsInitialized() const;   // 0x00000001411A1450
+  void Clear();   // 0x000000014111C1A0
+  bool IsInitialized() const;   // 0x000000014111CD90
 
-  int ByteSize() const;   // 0x00000001411A0FD0
+  int ByteSize() const;   // 0x000000014111C910
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A0930
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111C270
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A0C60
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A0E90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111C5A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111C7D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A1490
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111CDD0
 
   // nested types ----------------------------------------------------
 
@@ -751,7 +751,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140BE5720
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -791,7 +791,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   inline void clear_member();
   static const int kMemberFieldNumber = 5;
   inline const ::bgs::protocol::channel::v2::CreateMemberOptions& member() const;
-  ::bgs::protocol::channel::v2::CreateMemberOptions* mutable_member();   // 0x0000000140C60BF0
+  ::bgs::protocol::channel::v2::CreateMemberOptions* mutable_member();   // 0x0000000140BE57E0
   inline ::bgs::protocol::channel::v2::CreateMemberOptions* release_member();
   inline void set_allocated_member(::bgs::protocol::channel::v2::CreateMemberOptions* member);
 
@@ -820,7 +820,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static CreateChannelOptions* default_instance_;   // 0x0000000141E0FA20
+  static CreateChannelOptions* default_instance_;   // 0x0000000141D207C0
 };
 // -------------------------------------------------------------------
 
@@ -851,27 +851,27 @@ class PublicChannelType : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PublicChannelType* New() const;   // 0x00000001411A1630
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A1CC0
+  PublicChannelType* New() const;   // 0x000000014111CF70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111D600
   void CopyFrom(const PublicChannelType& from);
   void MergeFrom(const PublicChannelType& from);
-  void Clear();   // 0x00000001411A16C0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014111D000
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411A1BB0
+  int ByteSize() const;   // 0x000000014111D4F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A1790
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111D0D0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A1A00
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A1B10
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111D340
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111D450
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A1E00
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111D740
 
   // nested types ----------------------------------------------------
 
@@ -882,7 +882,7 @@ class PublicChannelType : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140BE5720
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -931,7 +931,7 @@ class PublicChannelType : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static PublicChannelType* default_instance_;   // 0x0000000141E0F998
+  static PublicChannelType* default_instance_;   // 0x0000000141D207D8
 };
 // -------------------------------------------------------------------
 
@@ -962,27 +962,27 @@ class GetPublicChannelTypesOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetPublicChannelTypesOptions* New() const;   // 0x00000001411A1EC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A2210
+  GetPublicChannelTypesOptions* New() const;   // 0x000000014111D800
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111DB50
   void CopyFrom(const GetPublicChannelTypesOptions& from);
   void MergeFrom(const GetPublicChannelTypesOptions& from);
-  void Clear();   // 0x00000001411A1F30
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014111D870
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411A21B0
+  int ByteSize() const;   // 0x000000014111DAF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A1FB0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111D8F0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A2080
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A2150
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111D9C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111DA90
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A24C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111DE00
 
   // nested types ----------------------------------------------------
 
@@ -993,7 +993,7 @@ class GetPublicChannelTypesOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140BE5720
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1012,7 +1012,7 @@ class GetPublicChannelTypesOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GetPublicChannelTypesOptions* default_instance_;   // 0x0000000141E0FA30
+  static GetPublicChannelTypesOptions* default_instance_;   // 0x0000000141D207A8
 };
 // -------------------------------------------------------------------
 
@@ -1043,27 +1043,27 @@ class FindChannelOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FindChannelOptions* New() const;   // 0x00000001411A2610
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A2EC0
+  FindChannelOptions* New() const;   // 0x000000014111DF50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111E800
   void CopyFrom(const FindChannelOptions& from);
   void MergeFrom(const FindChannelOptions& from);
-  void Clear();   // 0x00000001411A26C0
-  bool IsInitialized() const;   // 0x00000001411A31C0
+  void Clear();   // 0x000000014111E000
+  bool IsInitialized() const;   // 0x000000014111EB00
 
-  int ByteSize() const;   // 0x00000001411A2D90
+  int ByteSize() const;   // 0x000000014111E6D0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A2780
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111E0C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A2A30
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A2C70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111E370
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111E5B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A3220
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111EB60
 
   // nested types ----------------------------------------------------
 
@@ -1074,7 +1074,7 @@ class FindChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140BE5720
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1144,7 +1144,7 @@ class FindChannelOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static FindChannelOptions* default_instance_;   // 0x0000000141E0FA08
+  static FindChannelOptions* default_instance_;   // 0x0000000141D20780
 };
 // -------------------------------------------------------------------
 
@@ -1175,27 +1175,27 @@ class SendMessageOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SendMessageOptions* New() const;   // 0x00000001411A3350
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A38C0
+  SendMessageOptions* New() const;   // 0x000000014111EC90
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111F200
   void CopyFrom(const SendMessageOptions& from);
   void MergeFrom(const SendMessageOptions& from);
-  void Clear();   // 0x00000001411A33F0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014111ED30
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411A37F0
+  int ByteSize() const;   // 0x000000014111F130
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A3480
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111EDC0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A3650
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A3750
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111EF90
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111F090
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A3B70
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111F4B0
 
   // nested types ----------------------------------------------------
 
@@ -1241,7 +1241,7 @@ class SendMessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SendMessageOptions* default_instance_;   // 0x0000000141E0FA10
+  static SendMessageOptions* default_instance_;   // 0x0000000141D207B0
 };
 // -------------------------------------------------------------------
 
@@ -1272,27 +1272,27 @@ class ChannelMessage : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelMessage* New() const;   // 0x00000001411A3CB0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A4440
+  ChannelMessage* New() const;   // 0x000000014111F5F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014111FD80
   void CopyFrom(const ChannelMessage& from);
   void MergeFrom(const ChannelMessage& from);
-  void Clear();   // 0x00000001411A3D50
-  bool IsInitialized() const;   // 0x00000001411A4580
+  void Clear();   // 0x000000014111F690
+  bool IsInitialized() const;   // 0x000000014111FEC0
 
-  int ByteSize() const;   // 0x00000001411A4330
+  int ByteSize() const;   // 0x000000014111FC70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A3E10
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014111F750
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A4090
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A4240
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014111F9D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014111FB80
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A45C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014111FF00
 
   // nested types ----------------------------------------------------
 
@@ -1303,7 +1303,7 @@ class ChannelMessage : public ::google::protobuf::Message {
   inline void clear_author_id();
   static const int kAuthorIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& author_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();   // 0x0000000140BE5690
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_author_id();
   inline void set_allocated_author_id(::bgs::protocol::account::v1::GameAccountHandle* author_id);
 
@@ -1360,13 +1360,13 @@ class ChannelMessage : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelMessage* default_instance_;   // 0x0000000141E0F9D0
+  static ChannelMessage* default_instance_;   // 0x0000000141D20810
 };
 // -------------------------------------------------------------------
 
 class PublicChannelState : public ::google::protobuf::Message {
  public:
-  PublicChannelState();   // 0x00000001411A45F0
+  PublicChannelState();   // 0x000000014111FF30
   virtual ~PublicChannelState();
 
   PublicChannelState(const PublicChannelState& from);
@@ -1391,27 +1391,27 @@ class PublicChannelState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PublicChannelState* New() const;   // 0x00000001411A4750
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A4E80
+  PublicChannelState* New() const;   // 0x0000000141120090
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411207C0
   void CopyFrom(const PublicChannelState& from);
   void MergeFrom(const PublicChannelState& from);
-  void Clear();   // 0x00000001411A47B0
-  bool IsInitialized() const;   // 0x00000001411A51E0
+  void Clear();   // 0x00000001411200F0
+  bool IsInitialized() const;   // 0x0000000141120B20
 
-  int ByteSize() const;   // 0x00000001411A4D80
+  int ByteSize() const;   // 0x00000001411206C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A4860
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411201A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A4AD0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A4C90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141120410
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411205D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A5240
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141120B80
 
   // nested types ----------------------------------------------------
 
@@ -1480,13 +1480,13 @@ class PublicChannelState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static PublicChannelState* default_instance_;   // 0x0000000141E0FA28
+  static PublicChannelState* default_instance_;   // 0x0000000141D207A0
 };
 // -------------------------------------------------------------------
 
 class Channel : public ::google::protobuf::Message {
  public:
-  Channel();   // 0x00000001411A5270
+  Channel();   // 0x0000000141120BB0
   virtual ~Channel();
 
   Channel(const Channel& from);
@@ -1516,27 +1516,27 @@ class Channel : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Channel* New() const;   // 0x00000001411A5470
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A66A0
+  Channel* New() const;   // 0x0000000141120DB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141121FE0
   void CopyFrom(const Channel& from);
   void MergeFrom(const Channel& from);
-  void Clear();   // 0x00000001411A54D0
-  bool IsInitialized() const;   // 0x00000001411A67E0
+  void Clear();   // 0x0000000141120E10
+  bool IsInitialized() const;   // 0x0000000141122120
 
-  int ByteSize() const;   // 0x00000001411A63F0
+  int ByteSize() const;   // 0x0000000141121D30
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A5690
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141120FD0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A5D30
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A6180
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141121670
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141121AC0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A68A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411221E0
 
   // nested types ----------------------------------------------------
 
@@ -1547,7 +1547,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000141103540
+  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x000000014107F180
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1556,7 +1556,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141199CE0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141115620
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1620,7 +1620,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_role_set();
   static const int kRoleSetFieldNumber = 8;
   inline const ::bgs::protocol::channel::ChannelRoleSet& role_set() const;
-  ::bgs::protocol::channel::ChannelRoleSet* mutable_role_set();   // 0x0000000141199DA0
+  ::bgs::protocol::channel::ChannelRoleSet* mutable_role_set();   // 0x00000001411156E0
   inline ::bgs::protocol::channel::ChannelRoleSet* release_role_set();
   inline void set_allocated_role_set(::bgs::protocol::channel::ChannelRoleSet* role_set);
 
@@ -1674,13 +1674,13 @@ class Channel : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Channel* default_instance_;   // 0x0000000141E0F9E0
+  static Channel* default_instance_;   // 0x0000000141D20770
 };
 // -------------------------------------------------------------------
 
 class ChannelDescription : public ::google::protobuf::Message {
  public:
-  ChannelDescription();   // 0x00000001411A68D0
+  ChannelDescription();   // 0x0000000141122210
   virtual ~ChannelDescription();
 
   ChannelDescription(const ChannelDescription& from);
@@ -1710,27 +1710,27 @@ class ChannelDescription : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelDescription* New() const;   // 0x00000001411A6A80
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A76A0
+  ChannelDescription* New() const;   // 0x00000001411223C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141122FE0
   void CopyFrom(const ChannelDescription& from);
   void MergeFrom(const ChannelDescription& from);
-  void Clear();   // 0x00000001411A6AE0
-  bool IsInitialized() const;   // 0x00000001411A7AA0
+  void Clear();   // 0x0000000141122420
+  bool IsInitialized() const;   // 0x00000001411233E0
 
-  int ByteSize() const;   // 0x00000001411A74D0
+  int ByteSize() const;   // 0x0000000141122E10
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A6BD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141122510
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A7080
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A7350
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411229C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141122C90
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A7B00
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141123440
 
   // nested types ----------------------------------------------------
 
@@ -1741,7 +1741,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000141103540
+  ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x000000014107F180
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1750,7 +1750,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141199CE0
+  ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141115620
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1840,7 +1840,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelDescription* default_instance_;   // 0x0000000141E0F9C0
+  static ChannelDescription* default_instance_;   // 0x0000000141D20800
 };
 // -------------------------------------------------------------------
 
@@ -1871,27 +1871,27 @@ class ChannelMembershipState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelMembershipState* New() const;   // 0x00000001411A7BC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A8200
+  ChannelMembershipState* New() const;   // 0x0000000141123500
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141123B40
   void CopyFrom(const ChannelMembershipState& from);
   void MergeFrom(const ChannelMembershipState& from);
-  void Clear();   // 0x00000001411A7C40
-  bool IsInitialized() const;   // 0x00000001411A8340
+  void Clear();   // 0x0000000141123580
+  bool IsInitialized() const;   // 0x0000000141123C80
 
-  int ByteSize() const;   // 0x00000001411A80D0
+  int ByteSize() const;   // 0x0000000141123A10
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A7CF0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123630
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A7E40
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A7FD0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141123780
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141123910
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A83D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141123D10
 
   // nested types ----------------------------------------------------
 
@@ -1935,7 +1935,7 @@ class ChannelMembershipState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelMembershipState* default_instance_;   // 0x0000000141E0F9F8
+  static ChannelMembershipState* default_instance_;   // 0x0000000141D20798
 };
 // -------------------------------------------------------------------
 
@@ -1966,27 +1966,27 @@ class ChannelSlot : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelSlot* New() const;   // 0x00000001411A8470
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A8840
+  ChannelSlot* New() const;   // 0x0000000141123DB0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141124180
   void CopyFrom(const ChannelSlot& from);
   void MergeFrom(const ChannelSlot& from);
-  void Clear();   // 0x00000001411A84E0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141123E20
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411A87F0
+  int ByteSize() const;   // 0x0000000141124130
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A8550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123E90
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A86D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A8780
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141124010
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411240C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A8AF0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141124430
 
   // nested types ----------------------------------------------------
 
@@ -2024,7 +2024,7 @@ class ChannelSlot : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelSlot* default_instance_;   // 0x0000000141E0F9F0
+  static ChannelSlot* default_instance_;   // 0x0000000141D20788
 };
 // -------------------------------------------------------------------
 
@@ -2055,27 +2055,27 @@ class SendInvitationOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SendInvitationOptions* New() const;   // 0x00000001411A8BE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A91C0
+  SendInvitationOptions* New() const;   // 0x0000000141124520
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141124B00
   void CopyFrom(const SendInvitationOptions& from);
   void MergeFrom(const SendInvitationOptions& from);
-  void Clear();   // 0x00000001411A8C50
-  bool IsInitialized() const;   // 0x00000001411A94E0
+  void Clear();   // 0x0000000141124590
+  bool IsInitialized() const;   // 0x0000000141124E20
 
-  int ByteSize() const;   // 0x00000001411A9100
+  int ByteSize() const;   // 0x0000000141124A40
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A8D00
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141124640
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A8E60
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A9030
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411247A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141124970
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A9550
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141124E90
 
   // nested types ----------------------------------------------------
 
@@ -2086,7 +2086,7 @@ class SendInvitationOptions : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000141103540
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014107F180
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -2095,7 +2095,7 @@ class SendInvitationOptions : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& target_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x0000000140C35770
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x0000000140BBA760
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::GameAccountHandle* target_id);
 
@@ -2104,7 +2104,7 @@ class SendInvitationOptions : public ::google::protobuf::Message {
   inline void clear_slot();
   static const int kSlotFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::ChannelSlot& slot() const;
-  ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();   // 0x00000001411035D0
+  ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();   // 0x000000014107F210
   inline ::bgs::protocol::channel::v2::ChannelSlot* release_slot();
   inline void set_allocated_slot(::bgs::protocol::channel::v2::ChannelSlot* slot);
 
@@ -2129,7 +2129,7 @@ class SendInvitationOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SendInvitationOptions* default_instance_;   // 0x0000000141E0FA40
+  static SendInvitationOptions* default_instance_;   // 0x0000000141D207D0
 };
 // -------------------------------------------------------------------
 
@@ -2160,27 +2160,27 @@ class MemberDescription : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MemberDescription* New() const;   // 0x00000001411A9690
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A9C70
+  MemberDescription* New() const;   // 0x0000000141124FD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411255B0
   void CopyFrom(const MemberDescription& from);
   void MergeFrom(const MemberDescription& from);
-  void Clear();   // 0x00000001411A9720
-  bool IsInitialized() const;   // 0x00000001411A9FE0
+  void Clear();   // 0x0000000141125060
+  bool IsInitialized() const;   // 0x0000000141125920
 
-  int ByteSize() const;   // 0x00000001411A9BA0
+  int ByteSize() const;   // 0x00000001411254E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A97D0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141125110
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A99F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A9B00
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141125330
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141125440
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411AA020
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141125960
 
   // nested types ----------------------------------------------------
 
@@ -2235,14 +2235,14 @@ class MemberDescription : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static MemberDescription* default_instance_;   // 0x0000000141E0F9A0
+  static MemberDescription* default_instance_;   // 0x0000000141D207E0
 };
 // -------------------------------------------------------------------
 
 class ChannelInvitation : public ::google::protobuf::Message {
  public:
   ChannelInvitation();
-  virtual ~ChannelInvitation();   // 0x00000001411AA0B0
+  virtual ~ChannelInvitation();   // 0x00000001411259F0
 
   ChannelInvitation(const ChannelInvitation& from);
 
@@ -2266,27 +2266,27 @@ class ChannelInvitation : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ChannelInvitation* New() const;   // 0x00000001411AA140
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411AAB80
+  ChannelInvitation* New() const;   // 0x0000000141125A80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411264C0
   void CopyFrom(const ChannelInvitation& from);
   void MergeFrom(const ChannelInvitation& from);
-  void Clear();   // 0x00000001411AA1C0
-  bool IsInitialized() const;   // 0x00000001411AAF70
+  void Clear();   // 0x0000000141125B00
+  bool IsInitialized() const;   // 0x00000001411268B0
 
-  int ByteSize() const;   // 0x00000001411AAA20
+  int ByteSize() const;   // 0x0000000141126360
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411AA2A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141125BE0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411AA5D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411AA8A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141125F10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411261E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411AB000
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141126940
 
   // nested types ----------------------------------------------------
 
@@ -2304,7 +2304,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_inviter();
   static const int kInviterFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::MemberDescription& inviter() const;
-  ::bgs::protocol::channel::v2::MemberDescription* mutable_inviter();   // 0x0000000141199F70
+  ::bgs::protocol::channel::v2::MemberDescription* mutable_inviter();   // 0x00000001411158B0
   inline ::bgs::protocol::channel::v2::MemberDescription* release_inviter();
   inline void set_allocated_inviter(::bgs::protocol::channel::v2::MemberDescription* inviter);
 
@@ -2313,7 +2313,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_invitee();
   static const int kInviteeFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::MemberDescription& invitee() const;
-  ::bgs::protocol::channel::v2::MemberDescription* mutable_invitee();   // 0x000000014119A030
+  ::bgs::protocol::channel::v2::MemberDescription* mutable_invitee();   // 0x0000000141115970
   inline ::bgs::protocol::channel::v2::MemberDescription* release_invitee();
   inline void set_allocated_invitee(::bgs::protocol::channel::v2::MemberDescription* invitee);
 
@@ -2331,7 +2331,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_slot();
   static const int kSlotFieldNumber = 5;
   inline const ::bgs::protocol::channel::v2::ChannelSlot& slot() const;
-  ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();   // 0x000000014119A0F0
+  ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();   // 0x0000000141115A30
   inline ::bgs::protocol::channel::v2::ChannelSlot* release_slot();
   inline void set_allocated_slot(::bgs::protocol::channel::v2::ChannelSlot* slot);
 
@@ -2382,7 +2382,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ChannelInvitation* default_instance_;   // 0x0000000141E0F9A8
+  static ChannelInvitation* default_instance_;   // 0x0000000141D207E8
 };
 // -------------------------------------------------------------------
 
@@ -2413,27 +2413,27 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SendSuggestionOptions* New() const;   // 0x00000001411AB0F0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411AB6D0
+  SendSuggestionOptions* New() const;   // 0x0000000141126A30
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141127010
   void CopyFrom(const SendSuggestionOptions& from);
   void MergeFrom(const SendSuggestionOptions& from);
-  void Clear();   // 0x00000001411AB160
-  bool IsInitialized() const;   // 0x00000001411AB810
+  void Clear();   // 0x0000000141126AA0
+  bool IsInitialized() const;   // 0x0000000141127150
 
-  int ByteSize() const;   // 0x00000001411AB610
+  int ByteSize() const;   // 0x0000000141126F50
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411AB210
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141126B50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411AB370
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411AB540
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141126CB0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141126E80
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411AB8A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411271E0
 
   // nested types ----------------------------------------------------
 
@@ -2444,7 +2444,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000141103540
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014107F180
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -2453,7 +2453,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& target_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x0000000140C35770
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_target_id();   // 0x0000000140BBA760
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::GameAccountHandle* target_id);
 
@@ -2462,7 +2462,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   inline void clear_approval_id();
   static const int kApprovalIdFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& approval_id() const;
-  ::bgs::protocol::account::v1::GameAccountHandle* mutable_approval_id();   // 0x0000000141103660
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_approval_id();   // 0x000000014107F2A0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_approval_id();
   inline void set_allocated_approval_id(::bgs::protocol::account::v1::GameAccountHandle* approval_id);
 
@@ -2487,7 +2487,7 @@ class SendSuggestionOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static SendSuggestionOptions* default_instance_;   // 0x0000000141E0FA18
+  static SendSuggestionOptions* default_instance_;   // 0x0000000141D207C8
 };
 // -------------------------------------------------------------------
 
@@ -2518,27 +2518,27 @@ class Suggestion : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Suggestion* New() const;   // 0x00000001411AB990
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411AC050
+  Suggestion* New() const;   // 0x00000001411272D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141127990
   void CopyFrom(const Suggestion& from);
   void MergeFrom(const Suggestion& from);
-  void Clear();   // 0x00000001411ABA10
-  bool IsInitialized() const;   // 0x00000001411AC380
+  void Clear();   // 0x0000000141127350
+  bool IsInitialized() const;   // 0x0000000141127CC0
 
-  int ByteSize() const;   // 0x00000001411ABF80
+  int ByteSize() const;   // 0x00000001411278C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411ABAD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141127410
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411ABC90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411ABE90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411275D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411277D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411AC410
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141127D50
 
   // nested types ----------------------------------------------------
 
@@ -2549,7 +2549,7 @@ class Suggestion : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x0000000141103540
+  ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x000000014107F180
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -2558,7 +2558,7 @@ class Suggestion : public ::google::protobuf::Message {
   inline void clear_suggester();
   static const int kSuggesterFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::MemberDescription& suggester() const;
-  ::bgs::protocol::channel::v2::MemberDescription* mutable_suggester();   // 0x0000000141199F70
+  ::bgs::protocol::channel::v2::MemberDescription* mutable_suggester();   // 0x00000001411158B0
   inline ::bgs::protocol::channel::v2::MemberDescription* release_suggester();
   inline void set_allocated_suggester(::bgs::protocol::channel::v2::MemberDescription* suggester);
 
@@ -2567,7 +2567,7 @@ class Suggestion : public ::google::protobuf::Message {
   inline void clear_suggestee();
   static const int kSuggesteeFieldNumber = 4;
   inline const ::bgs::protocol::channel::v2::MemberDescription& suggestee() const;
-  ::bgs::protocol::channel::v2::MemberDescription* mutable_suggestee();   // 0x000000014119A030
+  ::bgs::protocol::channel::v2::MemberDescription* mutable_suggestee();   // 0x0000000141115970
   inline ::bgs::protocol::channel::v2::MemberDescription* release_suggestee();
   inline void set_allocated_suggestee(::bgs::protocol::channel::v2::MemberDescription* suggestee);
 
@@ -2602,7 +2602,7 @@ class Suggestion : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Suggestion* default_instance_;   // 0x0000000141E0F9E8
+  static Suggestion* default_instance_;   // 0x0000000141D20778
 };
 // ===================================================================
 
@@ -2629,7 +2629,7 @@ inline const ::bgs::protocol::ProcessId& ChannelId::host() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelId.host)
   return host_ != NULL ? *host_ : *default_instance_->host_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChannelId_host)   // retail keeps this accessor at 0x0000000141199C50
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChannelId_host)   // retail keeps this accessor at 0x0000000141115590
 inline ::bgs::protocol::ProcessId* ChannelId::mutable_host() {
   set_has_host();
   if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;
@@ -2828,7 +2828,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& RoleAssignment::me
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.RoleAssignment.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
-#ifndef IBLIS_KEPT_RoleAssignment_member_id   // retail also has this accessor at 0x0000000140C60AA0
+#ifndef IBLIS_KEPT_RoleAssignment_member_id   // retail also has this accessor at 0x0000000140BE5690
 inline ::bgs::protocol::account::v1::GameAccountHandle* RoleAssignment::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -2980,7 +2980,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& CreateMemberOption
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateMemberOptions.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CreateMemberOptions_member_id)   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CreateMemberOptions_member_id)   // retail keeps this accessor at 0x0000000140BE5690
 inline ::bgs::protocol::account::v1::GameAccountHandle* CreateMemberOptions::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3057,7 +3057,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& Member::id() const
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Member.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
-#ifndef IBLIS_KEPT_Member_id   // retail also has this accessor at 0x0000000140C60AA0
+#ifndef IBLIS_KEPT_Member_id   // retail also has this accessor at 0x0000000140BE5690
 inline ::bgs::protocol::account::v1::GameAccountHandle* Member::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3340,7 +3340,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& CreateChannelOptio
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateChannelOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifndef IBLIS_KEPT_CreateChannelOptions_type   // retail also has this accessor at 0x0000000140C60B30
+#ifndef IBLIS_KEPT_CreateChannelOptions_type   // retail also has this accessor at 0x0000000140BE5720
 inline ::bgs::protocol::channel::v2::UniqueChannelType* CreateChannelOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -3514,7 +3514,7 @@ inline const ::bgs::protocol::channel::v2::CreateMemberOptions& CreateChannelOpt
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateChannelOptions.member)
   return member_ != NULL ? *member_ : *default_instance_->member_;
 }
-#ifndef IBLIS_KEPT_CreateChannelOptions_member   // retail also has this accessor at 0x0000000140C60BF0
+#ifndef IBLIS_KEPT_CreateChannelOptions_member   // retail also has this accessor at 0x0000000140BE57E0
 inline ::bgs::protocol::channel::v2::CreateMemberOptions* CreateChannelOptions::mutable_member() {
   set_has_member();
   if (member_ == NULL) member_ = new ::bgs::protocol::channel::v2::CreateMemberOptions;
@@ -3561,7 +3561,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& PublicChannelType:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.PublicChannelType.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifndef IBLIS_KEPT_PublicChannelType_type   // retail also has this accessor at 0x0000000140C60B30
+#ifndef IBLIS_KEPT_PublicChannelType_type   // retail also has this accessor at 0x0000000140BE5720
 inline ::bgs::protocol::channel::v2::UniqueChannelType* PublicChannelType::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -3760,7 +3760,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& GetPublicChannelTy
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.GetPublicChannelTypesOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetPublicChannelTypesOptions_type)   // retail keeps this accessor at 0x0000000140C60B30
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetPublicChannelTypesOptions_type)   // retail keeps this accessor at 0x0000000140BE5720
 inline ::bgs::protocol::channel::v2::UniqueChannelType* GetPublicChannelTypesOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -3807,7 +3807,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& FindChannelOptions
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.FindChannelOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifndef IBLIS_KEPT_FindChannelOptions_type   // retail also has this accessor at 0x0000000140C60B30
+#ifndef IBLIS_KEPT_FindChannelOptions_type   // retail also has this accessor at 0x0000000140BE5720
 inline ::bgs::protocol::channel::v2::UniqueChannelType* FindChannelOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -4124,7 +4124,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelMessage::au
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelMessage.author_id)
   return author_id_ != NULL ? *author_id_ : *default_instance_->author_id_;
 }
-#ifndef IBLIS_KEPT_ChannelMessage_author_id   // retail also has this accessor at 0x0000000140C60AA0
+#ifndef IBLIS_KEPT_ChannelMessage_author_id   // retail also has this accessor at 0x0000000140BE5690
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelMessage::mutable_author_id() {
   set_has_author_id();
   if (author_id_ == NULL) author_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -4465,7 +4465,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& Channel::id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
-#ifndef IBLIS_KEPT_Channel_id   // retail also has this accessor at 0x0000000141103540
+#ifndef IBLIS_KEPT_Channel_id   // retail also has this accessor at 0x000000014107F180
 inline ::bgs::protocol::channel::v2::ChannelId* Channel::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -4508,7 +4508,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& Channel::type() co
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifndef IBLIS_KEPT_Channel_type   // retail also has this accessor at 0x0000000141199CE0
+#ifndef IBLIS_KEPT_Channel_type   // retail also has this accessor at 0x0000000141115620
 inline ::bgs::protocol::channel::v2::UniqueChannelType* Channel::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -4742,7 +4742,7 @@ inline const ::bgs::protocol::channel::ChannelRoleSet& Channel::role_set() const
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.role_set)
   return role_set_ != NULL ? *role_set_ : *default_instance_->role_set_;
 }
-#ifndef IBLIS_KEPT_Channel_role_set   // retail also has this accessor at 0x0000000141199DA0
+#ifndef IBLIS_KEPT_Channel_role_set   // retail also has this accessor at 0x00000001411156E0
 inline ::bgs::protocol::channel::ChannelRoleSet* Channel::mutable_role_set() {
   set_has_role_set();
   if (role_set_ == NULL) role_set_ = new ::bgs::protocol::channel::ChannelRoleSet;
@@ -4841,7 +4841,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& ChannelDescription::id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelDescription.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
-#ifndef IBLIS_KEPT_ChannelDescription_id   // retail also has this accessor at 0x0000000141103540
+#ifndef IBLIS_KEPT_ChannelDescription_id   // retail also has this accessor at 0x000000014107F180
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelDescription::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -4884,7 +4884,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& ChannelDescription
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelDescription.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifndef IBLIS_KEPT_ChannelDescription_type   // retail also has this accessor at 0x0000000141199CE0
+#ifndef IBLIS_KEPT_ChannelDescription_type   // retail also has this accessor at 0x0000000141115620
 inline ::bgs::protocol::channel::v2::UniqueChannelType* ChannelDescription::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -5254,7 +5254,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& SendInvitationOptions::cha
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_channel_id)   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_channel_id)   // retail keeps this accessor at 0x000000014107F180
 inline ::bgs::protocol::channel::v2::ChannelId* SendInvitationOptions::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5297,7 +5297,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendInvitationOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_target_id)   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_target_id)   // retail keeps this accessor at 0x0000000140BBA760
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendInvitationOptions::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5340,7 +5340,7 @@ inline const ::bgs::protocol::channel::v2::ChannelSlot& SendInvitationOptions::s
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.slot)
   return slot_ != NULL ? *slot_ : *default_instance_->slot_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_slot)   // retail keeps this accessor at 0x00000001411035D0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_slot)   // retail keeps this accessor at 0x000000014107F210
 inline ::bgs::protocol::channel::v2::ChannelSlot* SendInvitationOptions::mutable_slot() {
   set_has_slot();
   if (slot_ == NULL) slot_ = new ::bgs::protocol::channel::v2::ChannelSlot;
@@ -5556,7 +5556,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& ChannelInvitation:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.inviter)
   return inviter_ != NULL ? *inviter_ : *default_instance_->inviter_;
 }
-#ifndef IBLIS_KEPT_ChannelInvitation_inviter   // retail also has this accessor at 0x0000000141199F70
+#ifndef IBLIS_KEPT_ChannelInvitation_inviter   // retail also has this accessor at 0x00000001411158B0
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::mutable_inviter() {
   set_has_inviter();
   if (inviter_ == NULL) inviter_ = new ::bgs::protocol::channel::v2::MemberDescription;
@@ -5599,7 +5599,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& ChannelInvitation:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.invitee)
   return invitee_ != NULL ? *invitee_ : *default_instance_->invitee_;
 }
-#ifndef IBLIS_KEPT_ChannelInvitation_invitee   // retail also has this accessor at 0x000000014119A030
+#ifndef IBLIS_KEPT_ChannelInvitation_invitee   // retail also has this accessor at 0x0000000141115970
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::mutable_invitee() {
   set_has_invitee();
   if (invitee_ == NULL) invitee_ = new ::bgs::protocol::channel::v2::MemberDescription;
@@ -5683,7 +5683,7 @@ inline const ::bgs::protocol::channel::v2::ChannelSlot& ChannelInvitation::slot(
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.slot)
   return slot_ != NULL ? *slot_ : *default_instance_->slot_;
 }
-#ifndef IBLIS_KEPT_ChannelInvitation_slot   // retail also has this accessor at 0x000000014119A0F0
+#ifndef IBLIS_KEPT_ChannelInvitation_slot   // retail also has this accessor at 0x0000000141115A30
 inline ::bgs::protocol::channel::v2::ChannelSlot* ChannelInvitation::mutable_slot() {
   set_has_slot();
   if (slot_ == NULL) slot_ = new ::bgs::protocol::channel::v2::ChannelSlot;
@@ -5778,7 +5778,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& SendSuggestionOptions::cha
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_channel_id)   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_channel_id)   // retail keeps this accessor at 0x000000014107F180
 inline ::bgs::protocol::channel::v2::ChannelId* SendSuggestionOptions::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5821,7 +5821,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendSuggestionOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_target_id)   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_target_id)   // retail keeps this accessor at 0x0000000140BBA760
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendSuggestionOptions::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5864,7 +5864,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendSuggestionOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.approval_id)
   return approval_id_ != NULL ? *approval_id_ : *default_instance_->approval_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_approval_id)   // retail keeps this accessor at 0x0000000141103660
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_approval_id)   // retail keeps this accessor at 0x000000014107F2A0
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendSuggestionOptions::mutable_approval_id() {
   set_has_approval_id();
   if (approval_id_ == NULL) approval_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5911,7 +5911,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& Suggestion::channel_id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_channel_id)   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_channel_id)   // retail keeps this accessor at 0x000000014107F180
 inline ::bgs::protocol::channel::v2::ChannelId* Suggestion::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5954,7 +5954,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& Suggestion::sugges
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.suggester)
   return suggester_ != NULL ? *suggester_ : *default_instance_->suggester_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggester)   // retail keeps this accessor at 0x0000000141199F70
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggester)   // retail keeps this accessor at 0x00000001411158B0
 inline ::bgs::protocol::channel::v2::MemberDescription* Suggestion::mutable_suggester() {
   set_has_suggester();
   if (suggester_ == NULL) suggester_ = new ::bgs::protocol::channel::v2::MemberDescription;
@@ -5997,7 +5997,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& Suggestion::sugges
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.suggestee)
   return suggestee_ != NULL ? *suggestee_ : *default_instance_->suggestee_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggestee)   // retail keeps this accessor at 0x000000014119A030
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggestee)   // retail keeps this accessor at 0x0000000141115970
 inline ::bgs::protocol::channel::v2::MemberDescription* Suggestion::mutable_suggestee() {
   set_has_suggestee();
   if (suggestee_ == NULL) suggestee_ = new ::bgs::protocol::channel::v2::MemberDescription;

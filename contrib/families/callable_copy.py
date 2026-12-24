@@ -1,4 +1,4 @@
-"""Virtual copy/move of a stored callable (std::function-style): base vtable 0x141717548, the captured members, then
+"""Virtual copy/move of a stored callable (std::function-style): base vtable 0x14162B7F8, the captured members, then
 the derived vtable. Handles plain member copies, block copies (movups runs), weak-reference copies (lock xadd [rep+0Ch]),
 lock-if-alive copies (cmpxchg loop on [rep+8]) and moves that zero the source with xor. Moves that zero with an
 immediate (`mov qword [rcx+o],0`) are left out: the original keeps the next load after the store, ours hoists it.
@@ -20,7 +20,7 @@ def generate(img, va, ln):
     ins = list(md.disasm(img.read(va - 0x140000000, ln), va))
     def fail(why): raise Unknown('%X: %s' % (va, why))
     def ripref(i): return i.address + i.size + i.operands[1].mem.disp
-    if not (ins[0].mnemonic == 'lea' and ripref(ins[0]) == 0x141717548 and ins[1].op_str == 'qword ptr [rdx], rax'): fail('head')
+    if not (ins[0].mnemonic == 'lea' and ripref(ins[0]) == 0x14162B7F8 and ins[1].op_str == 'qword ptr [rdx], rax'): fail('head')
     if not (ins[-1].mnemonic == 'ret' and ins[-2].op_str == 'rax, rdx' and ins[-3].op_str == 'qword ptr [rdx], rax' and ins[-4].mnemonic == 'lea'): fail('tail')
     derived = ripref(ins[-4])
     body = ins[2:-4]
@@ -88,7 +88,7 @@ def generate(img, va, ln):
                 'inline bool IncrementIfNonZero_%s(RefCount_%s* pRep)' % (full, full), '{', '    long nCount = pRep->nUses;', '    while (nCount != 0)', '    {',
                 '        long nOld = _InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount);', '        if (nOld == nCount)', '            return true;',
                 '        nCount = nOld;', '    }', '    return false;', '}', '']
-    out += ['extern void* g_0000000141717548[];   // 0x0000000141717548', 'extern void* g_%s[];   // 0x%s' % (D, D), '',
+    out += ['extern void* g_000000014162B7F8[];   // 0x000000014162B7F8', 'extern void* g_%s[];   // 0x%s' % (D, D), '',
             'struct Callable_%s' % full, '{', '    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place']
     pos = 8
     for off in sorted(fields):
@@ -104,7 +104,7 @@ def generate(img, va, ln):
     what = 'move' if moves else 'copy'
     out += ['// 0x%s' % full,
             'Callable_%s* sub_%s(%sCallable_%s* pThis, Callable_%s* pWhere)' % (full, full, '' if moves else 'const ', full, full), '{',
-            '    pWhere->pVtbl = g_0000000141717548;']
+            '    pWhere->pVtbl = g_000000014162B7F8;']
     for kind, off in stmts:
         n = name(off) if not isinstance(off, tuple) else None
         if kind == 'copy': out.append('    pWhere->%s = pThis->%s;' % (n, n))

@@ -21,5 +21,5 @@ for x in refs(T):
     for m in re.finditer(b'[\xff][\x15\x25]',b):
         if m.end()+4<=len(b):
             q=f[0]+m.end()+4+struct.unpack_from('<i',b,m.end())[0]
-            if 0x1415DC000<=q<0x1415DD300: im_.add(N.get(q,'%X'%q))
+            if 0x14154E000<=q<0x1415DD300: im_.add(N.get(q,'%X'%q))
     print('%X'%f[0],f[1],sorted(im_)[:12])

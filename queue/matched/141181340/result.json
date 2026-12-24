@@ -1,41 +1,47 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141181340",
- "target": "Message_141181340::ByteSize",
+ "target": "sub_0000000141181340",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x91bc4013::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_141181340::has_bit0, Message_141181340::has_bit1, Message_141181340::has_bit2, Message_141181340::has_bit3, Message_141181340::has_field_20, Message_141181340::field_20, Message_141181340::has_bit5, Message_141181340::has_field_48, Message_141181340::field_48, Message_141181340::has_field_40, Message_141181340::field_40, Message_141181340::field_28_size, Message_141181340::field_28, Message_141181340::unknown_fields, VMessage_14118FC60::?$RepeatedPtrField::size, VMessage_14118FC60::?$RepeatedPtrField::Get, Get, cast"
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Value_141181340::Value_141181340"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
   "0x0000000141181340"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "1d4fa8f433959b939461efc70f967f8ab8b4cf45038a02a620db5c7cd77084ce",
+ "source_sha256": "743b591f4af73ecb17b8a737053421fcfc73b107fd513bca5d4f707425a22edb",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 14:12:15",
+ "time": "2026-12-14 14:52:44",
  "contributor": "claude",
- "chat": "2r-9zy1",
- "attempts": 1,
+ "chat": "2r-8hy5",
+ "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27",
+ "verified": "2026-12-15 23:21:45",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T13:07:09Z",
+   "verified": "2026-12-22T21:37:55Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

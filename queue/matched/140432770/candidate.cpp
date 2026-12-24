@@ -1,73 +1,68 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-struct Event;
-struct Quest;
-struct Ref_1404317B0;
-struct State_140387020;
-struct State_1404317B0;
-struct D2QuestDataStrc;
-struct D2QuestArgStrc;
-struct QuestDialogChain;
-typedef void (*QuestCallback)(D2QuestDataStrc*, D2QuestArgStrc*);
+#include "D2Assert.h"
+// Sets a unit's state value with 0x1402554A0; for unit types 0, 1 and 3 whose version's data table has an entry
+// count above 0x55, also sets state 0x55 when the unit's record at +0x88 is negative at 0x1C and has flag 0x200000.
+// Then refreshes its skill states (0x140369C10) and finishes with 0x1403610A0.
+typedef unsigned char uint8_t;
 
-// The quest's own state, at 0x20 of the quest.
-struct QuestState_140432770
+struct D2DataTablesStrc
 {
-    char aUnk00[0x20 - 0x0];
-    double d20;                             // 0x20
+    char unk0x00[0x298];
+    int nFlagCount;                         // 0x2D0
 };
-
-struct D2QuestDataStrc
+struct D2DataTablesSlotStrc
 {
-    char unk0x00[0x12];
-    unsigned char bActive;                  // 0x12
-    unsigned char nState;                   // 0x13
-    unsigned char nInitNo;                  // 0x14
-    unsigned char nSeqId;                   // 0x15
-    char unk0x16[0x18 - 0x16];
-    int nQuestFilter;                       // 0x18
-    char unk0x1C[0x20 - 0x1C];
-    QuestState_140432770 tState;            // 0x20
-    char unk0x48[0x270 - 0x48];
-    QuestCallback apfCallbacks[15];         // 0x270
-    QuestDialogChain* dialogChains;        // 0x2E8
-    int nQuest;                             // 0x2F0
-    void* pfFilter;                         // 0x2F8
-    void* pfUnitFilter;                     // 0x300
-    void* pfnCallback;                      // 0x308
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
 };
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 
-void sub_0000000140386970(Quest* quest, Event* event);   // 0x0000000140386970
-bool sub_0000000140387020(State_140387020* pState);   // 0x0000000140387020
-bool sub_00000001404317B0(State_1404317B0* pState, unsigned short nSkillId, void* pUnused, Ref_1404317B0* pRef);   // 0x00000001404317B0
-void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140431950
-void sub_0000000140431D20(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140431D20
-void sub_0000000140432400(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140432400
-void sub_0000000140432550(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140432550
-void sub_0000000140432670(Quest* quest, Event* event);   // 0x0000000140432670
-void sub_00000001404326D0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x00000001404326D0
-extern QuestDialogChain g_00000001419F73C0;   // 0x00000001419F73C0
+struct Record_140432770
+{
+    char pad000[0x1C];
+    int n1C;                                // 0x1C
+    char pad020[0xAF8 - 0x20];
+    unsigned int dwFlags;                   // 0xB38
+};
+struct Unit
+{
+    int type;                             // 0x000
+    char pad004[0x88 - 0x04];
+    Record_140432770* stats;                // 0x088
+    char pad090[0x1BD - 0x90];
+    uint8_t tableIndex;                     // 0x1BD
+};
+inline bool IsType_140432770(Unit* pUnit)
+{
+    switch (pUnit->type)
+    {
+    case 0:
+    case 1:
+    case 3:
+        return true;
+    }
+    return false;
+}
+struct D2GameStrc;
+struct D2UnitStrc;
+void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0
+void sub_0000000140369C10(Unit* unit);   // 0x0000000140369C10
+void SKILLS_ClampVitalsAndUpdateAnimRate(Unit* pUnit);   // 0x00000001403610A0
 
-// Quest init (quest 25): clears the event callbacks and sets the ones it uses, then the dialog chains, the filters and
-// the quest's own state.
 // 0x0000000140432770
-void sub_0000000140432770(D2QuestDataStrc* pQuest)
+void sub_0000000140432770(D2GameStrc* pGame, Unit* pUnit, int nValue)
 {
-    memset(pQuest->apfCallbacks, 0, sizeof(pQuest->apfCallbacks));
-    pQuest->dialogChains = &g_00000001419F73C0;
-    pQuest->apfCallbacks[10] = (QuestCallback)sub_0000000140386970;
-    pQuest->apfCallbacks[3] = sub_0000000140432550;
-    pQuest->apfCallbacks[8] = sub_0000000140432400;
-    pQuest->apfCallbacks[0] = sub_0000000140431D20;
-    pQuest->apfCallbacks[2] = (QuestCallback)sub_0000000140432670;
-    pQuest->apfCallbacks[11] = ACT4Q1_Callback11_ScrollMessage;
-    pQuest->apfCallbacks[13] = sub_00000001404326D0;
-    pQuest->bActive = 1;
-    pQuest->nInitNo = 1;
-    pQuest->nSeqId = 4;
-    pQuest->nQuest = 25;
-    pQuest->pfFilter = nullptr;
-    pQuest->nQuestFilter = 24;
-    pQuest->pfUnitFilter = sub_00000001404317B0;
-    pQuest->tState = QuestState_140432770();
-    pQuest->pfnCallback = sub_0000000140387020;
+    sub_00000001402554A0((D2UnitStrc*)pUnit, nValue, 0);
+    if (pUnit && IsType_140432770(pUnit))
+    {
+        uint8_t nVersion = pUnit->tableIndex;
+        D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+        if (g_aDataTables[nVersion].pDataTables->nFlagCount > 0x55)
+        {
+            Record_140432770* pRecord = pUnit->stats;
+            if (pRecord && pRecord->n1C < 0 && (pRecord->dwFlags & 0x200000))
+                sub_00000001402554A0((D2UnitStrc*)pUnit, 0x55, 0);
+        }
+    }
+    sub_0000000140369C10(pUnit);
+    SKILLS_ClampVitalsAndUpdateAnimRate(pUnit);
 }

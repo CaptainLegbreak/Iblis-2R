@@ -12,7 +12,7 @@ FIND='''struct D2AiFindArgsStrc
 };
 '''
 F('1404AB780','AITHINK_Fn095_PantherJavelin: throws at a target within reach, and otherwise steps back, closes in or joins its kind.',['VTAMN','TVAMN','VTAmN','VtAMN','VtAmN','VTAMN'],'''
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
     if (nDistance < 8 && AI_RollPercentage(pUnit) < PARAM(3))
     {
         AITACTICS_WalkAwayFromTarget(pGame, pUnit, pTarget, 16, 1);
@@ -20,13 +20,13 @@ F('1404AB780','AITHINK_Fn095_PantherJavelin: throws at a target within reach, an
     }
     if (nDistance > PARAM(5) - 6 && AI_RollPercentage(pUnit) < PARAM(0))
     {
-        sub_000000014042D400(pGame, pUnit, pTarget, 4, 0);
+        sub_00000001403D5630(pGame, pUnit, pTarget, 4, 0);
         return;
     }
-@CD@''',extra=FIND+'''int sub_0000000140441280(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pSearch);   // 0x0000000140441280
+@CD@''',extra=FIND+'''int sub_00000001403F5C00(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pSearch);   // 0x00000001403F5C00
 // iblis: differs the fields read here
-void sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x000000014042D400
-''',seed=2,axes=dict(CD=['    if (pSeen && nDistance < pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (!pSeen || nDistance >= pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n        sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n        return;\n    }\n    if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n    {\n        AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n        return;\n    }\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (!pSeen || nDistance >= pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    else\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (pSeen && pMonStatsTxt->wAiParam[5][nDifficulty] > nDistance)\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    const int nReach = pMonStatsTxt->wAiParam[5][nDifficulty];\n    if (pSeen && nDistance < nReach)\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (pSeen)\n    {\n        const int nReach = pMonStatsTxt->wAiParam[5][nDifficulty];\n        if (nDistance < nReach)\n        {\n            if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n            {\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n                return;\n            }\n            goto lStall;\n        }\n    }\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_0000000140414A50(pGame, pUnit, &tArgs, &sub_0000000140441280, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\nlStall:\n    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n']))
+void sub_00000001403D5630(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x00000001403D5630
+''',seed=2,axes=dict(CD=['    if (pSeen && nDistance < pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (!pSeen || nDistance >= pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n        sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n        return;\n    }\n    if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n    {\n        AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n        return;\n    }\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (!pSeen || nDistance >= pMonStatsTxt->wAiParam[5][nDifficulty])\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    else\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (pSeen && pMonStatsTxt->wAiParam[5][nDifficulty] > nDistance)\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    const int nReach = pMonStatsTxt->wAiParam[5][nDifficulty];\n    if (pSeen && nDistance < nReach)\n    {\n        if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n        {\n            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n            return;\n        }\n    }\n    else\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n', '    if (pSeen)\n    {\n        const int nReach = pMonStatsTxt->wAiParam[5][nDifficulty];\n        if (nDistance < nReach)\n        {\n            if (AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])\n            {\n                AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pSeen);\n                return;\n            }\n            goto lStall;\n        }\n    }\n    {\n        D2AiFindArgsStrc tArgs;\n        tArgs.pResult = nullptr;\n        tArgs.nDistance = 0x7FFFFFFF;\n        sub_00000001403BC5D0(pGame, pUnit, &tArgs, &sub_00000001403F5C00, 1);\n        if (tArgs.pResult && tArgs.nDistance > pMonStatsTxt->wAiParam[2][nDifficulty])\n        {\n            AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, tArgs.pResult, 7);\n            return;\n        }\n    }\nlStall:\n    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[4][nDifficulty]);\n']))
 F('1404AC070','A roaming archer: strikes in combat, and otherwise shoots with its second skill, closes in or circles about its target.',['DCTAMN','DCTANM','TDCAMN','DTCAMN'],'''
     pUnit->dwFlags |= 0xE;
     if (bCombat)
@@ -39,7 +39,7 @@ F('1404AC070','A roaming archer: strikes in combat, and otherwise shoots with it
         IDLE(PARAM(1));
         return;
     }
-    if (pMonStatsTxt->nSkill[1] >= 0 && sub_00000001404134B0(pUnit, pTarget) && nDistance < PARAM(2) && nDistance > 5 && AI_RollPercentage(pUnit) < PARAM(3))
+    if (pMonStatsTxt->nSkill[1] >= 0 && sub_00000001403BB0D0(pUnit, pTarget) && nDistance < PARAM(2) && nDistance > 5 && AI_RollPercentage(pUnit) < PARAM(3))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[1], pMonStatsTxt->nSkill[1], pTarget, 0, 0);
         return;
@@ -51,12 +51,12 @@ F('1404AC070','A roaming archer: strikes in combat, and otherwise shoots with it
     }
     if (AI_RollPercentage(pUnit) < PARAM(5))
     {
-        sub_000000014042D620(pGame, pUnit, pTarget, 2, 4, 0);
+        sub_00000001403D5850(pGame, pUnit, pTarget, 2, 4, 0);
         return;
     }
     IDLE(PARAM(6));
-''',extra='int sub_00000001404134B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001404134B0\n')
-SPAWN='''struct SpawnArgs_140430680
+''',extra='int sub_00000001403BB0D0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001403BB0D0\n')
+SPAWN='''struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -70,14 +70,14 @@ SPAWN='''struct SpawnArgs_140430680
     unsigned short n30;                     // 0x30
     void* p38;                              // 0x38
 };
-void* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
 inline D2ActiveRoomStrc* UNITS_GetRoomAt(D2UnitStrc* pUnit, int nX, int nY)
 {
 @GR@}
 inline D2UnitStrc* D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nMode, int n2C, unsigned short nFlags)
 {
-    SpawnArgs_140430680 t;
+    SpawnArgs_1403E4640 t;
 @SA@
     return (D2UnitStrc*)Spawn(&t);
 }
@@ -126,14 +126,14 @@ F('1404A68B0','AITHINK_Fn066_SandMaggotQueen: strains, lays a maggot behind it, 
     {
         if (pAiControl->dwAiParam[0] < PARAM(0))
         {
-            sub_000000014042D4A0(pGame, pUnit, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)@DA@);
-            sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(1));
+            sub_00000001403D56D0(pGame, pUnit, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit)@DA@);
+            sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(1));
             pAiControl->dwAiParam[1] = 1;
         }
         return;
     }
     @DV@
-    MONSTERS_GetMinionSpawnInfo(pUnit, &nMonsterId, &nX, &nY, &nSpawnMode, 0, &sub_000000014033A510);
+    MONSTERS_GetMinionSpawnInfo(pUnit, &nMonsterId, &nX, &nY, &nSpawnMode, 0, &sub_00000001402EF8C0);
     D2ActiveRoomStrc* pRoom = @RM@;
     if (pRoom)
     {
@@ -144,11 +144,11 @@ F('1404A68B0','AITHINK_Fn066_SandMaggotQueen: strains, lays a maggot behind it, 
             ++pAiControl->dwAiParam[0];
         }
     }
-    sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(1));
+    sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(1));
     pAiControl->dwAiParam[1] = 0;
     pAiControl->dwAiParam[2] = 1;
-''',extra=SPAWN+'''int sub_000000014033A510(D2UnitStrc* pUnit);   // 0x000000014033A510
+''',extra=SPAWN+'''int sub_00000001402EF8C0(D2UnitStrc* pUnit);   // 0x00000001402EF8C0
 // iblis: differs the same record under this unit's type name, so that it fits the callback's type
-void MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pUnit, int* pMonsterId, int* pX, int* pY, int* pSpawnMode, int nZero, int (*pfnGetClass)(D2UnitStrc*));   // 0x0000000140298160
-void sub_000000014042D4A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY@DP@);   // 0x000000014042D4A0
+void MONSTERS_GetMinionSpawnInfo(D2UnitStrc* pUnit, int* pMonsterId, int* pX, int* pY, int* pSpawnMode, int nZero, int (*pfnGetClass)(D2UnitStrc*));   // 0x0000000140250500
+void sub_00000001403D56D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY@DP@);   // 0x00000001403D56D0
 ''',needs='room mode',axes=dict(SA=SA,GR=GR,RM=['UNITS_GetRoomAt(pUnit, nX, nY)'],DA=[''],DP=[''],DV=['int nSpawnMode;\n    int nMonsterId;\n    int nX;\n    int nY;','int nX;\n    int nY;\n    int nMonsterId;\n    int nSpawnMode;']))

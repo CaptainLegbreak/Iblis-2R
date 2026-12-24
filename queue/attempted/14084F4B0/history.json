@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-20 02:58:08",
+  "released": "2026-12-20 03:04:46",
+  "reason": "4 bytes: slot address arithmetic folded differently; rest in order",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_000000014084F4B0: ours is 170 bytes, the original is 174",
+  "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:18:41Z",
+  "released": "2026-12-23 05:32:12Z",
+  "reason": "One byte too long, only the slot address left: retail forms (state+0x6750) in a lea and adds index*0x180 to it, ours folds 0x6750 last (add rcx,imm32). The second half matches with nWaiting volatile (two reads of pTarget). Tried: base pointer through inline accessors with null test and __assume, ring sub-object with operator[], byte arithmetic in both orders, one-element base array, noalias callees; 690 asmclimb trials: no change.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_000000014084F4B0: ours is 175 bytes, the original is 174",
+  "best": true
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CED9E0",
+ "target": "sub_0000000140CED9E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_140CED9E0::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_140CED9E0"
+ ],
+ "functions_verified": [
+  "0x0000000140CED9E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5987519a53b87edc098d7ef654c67f99e8b02f5158920e87e86cc697a15369fc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:00:06",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:41:16",
+   "released": "2026-12-19 23:45:51",
+   "reason": "home-slot family: body identical, save layout differs (9 bytes); see NOTES.md",
+   "compiles": 9,
+   "distance": 9,
+   "last_problem": "sub_0000000140CED9E0: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:35:42",
+   "released": "2026-12-20 13:37:43",
+   "reason": "instruction-for-instruction equal except the frame: original sub rsp,0x30 with rsi/rbp saved inside its frame, ours sub rsp,0x20 with home-slot saves; homeslot.py needs equal frames. Likely blocks the whole 40-function serializer cluster; see NOTES",
+   "compiles": 7,
+   "distance": 9,
+   "last_problem": "sub_0000000140CED9E0: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

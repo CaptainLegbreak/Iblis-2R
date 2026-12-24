@@ -1,20 +1,23 @@
-// bgs::protocol::presence::v1::BatchSubscribeResponse::MergeFrom, as protoc wrote it in presence_service.pb.cc
+// bgs::protocol::MessageId::GetMetadata, as protoc wrote it in message_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/presence_service.pb.h"
+#include "bgs/low/pb/client/message_types.pb.h"
 #include "google/protobuf/generated_message_reflection.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* MessageId_descriptor_;   // 0x0000000141E78A78
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MessageId_reflection_;   // 0x0000000141E78A88
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141221740
+}  // namespace protocol
+}  // namespace bgs
+
 // 0x0000000141221EC0
-#line 2827 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_service.pb.cc"
-void bgs::protocol::presence::v1::BatchSubscribeResponse::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const BatchSubscribeResponse* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const BatchSubscribeResponse*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
-  }
+::google::protobuf::Metadata bgs::protocol::MessageId::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MessageId_descriptor_;
+  metadata.reflection = MessageId_reflection_;
+  return metadata;
 }

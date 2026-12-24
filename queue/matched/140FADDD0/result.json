@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FADDD0",
+ "target": "sub_0000000140FADDD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Place_140FADA00::GetElement, Place_140FADA00::GetStorage, Handles_140FADA00::Find, Decode, GetStream, UA1_140FADDD0::?$View_140FADA00::?$View_140FADA00, UA1_140FADDD0::?$View_140FADA00::?$View_140FADA00, UA1_140FADDD0::?$View_140FADA00::operator[], As"
+ ],
+ "functions_verified": [
+  "0x0000000140FA6250",
+  "0x0000000140FADDD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d605162ea0595f2d0c908f6ea7973fc158601e997452cada31fd50355776e083",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:36:11",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:25:46",
+   "released": "2026-12-17 00:29:46",
+   "reason": "173vs159 pagedfloataccessor: spillscomponent/element and integercopy; branch/SSEprobe202 rejected, need actualstoragehelpertype",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_0000000140FADDD0: ours is 202 bytes, the original is 159",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

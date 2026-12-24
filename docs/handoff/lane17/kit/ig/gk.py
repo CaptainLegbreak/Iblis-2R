@@ -107,7 +107,7 @@ struct DataTablesSlot_@
     DataTables_@* pTables;       // 0x00
     void* pUnused;                          // 0x08
 };
-extern DataTablesSlot_@ g_aDataTables[];   // 0x0000000141E14C40
+extern DataTablesSlot_@ g_aDataTables[];   // 0x0000000141D259C0
 // iblis: differs the same records under the type names this unit uses
 '''+B.RECS.replace('    signed char nSpawnMode;                 // 0x58\n','    signed char nSpawnMode;                 // 0x58\n    char p59[0x16B];\n    short n1C4;                             // 0x1C4\n')+'''struct D2SummonArgStrc
 {
@@ -128,7 +128,7 @@ struct AttachExtra
     void* p00;                              // 0x00
     int n08;                                // 0x08
 };
-struct SpawnArgs_140430680
+struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -144,26 +144,26 @@ struct SpawnArgs_140430680
     int n34;                                // 0x34
     void* pExtra = nullptr;                 // 0x38
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
-int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
-D2UnitStrc* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
-void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_@* pAiControl, int nAiState);   // 0x0000000140441530
-void sub_00000001403AAEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x00000001403AAEE0
-void sub_0000000140335020(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x0000000140335020
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x0000000140336780
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
+int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x000000014028D240
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+D2UnitStrc* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_@* pAiControl, int nAiState);   // 0x00000001403F5EB0
+void sub_000000014035F140(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x000000014035F140
+void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
+void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x00000001402EC310
+void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 // iblis: differs the game structure goes by one name in this unit
-void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x0000000140399A60
+void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x000000014034E540
 // iblis: differs the third argument is a unit here, its bits are not cut to an int
-void sub_0000000140363A00(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140363A00
-void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
+void sub_0000000140318680(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140318680
+void sub_00000001403EAB20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EAB20
 '''
-PR=B.PROTO.replace('nSkill, void* pUnused','nSkill, int nUnused')+'''static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
-static __declspec(noinline) void sub_00000001403B4C30(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);
-static __declspec(noinline) D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);
+PR=B.PROTO.replace('nSkill, void* pUnused','nSkill, int nUnused')+'''static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+static __declspec(noinline) void sub_0000000140368F00(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);
+static __declspec(noinline) D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);
 '''
 GT='''
 __forceinline DataTables_@* GetTables(unsigned char nVersion)
@@ -173,10 +173,10 @@ __forceinline DataTables_@* GetTables(unsigned char nVersion)
 }
 
 '''
-b=open('/home/user/v/st/sub/1403B4C30.cpp').read()
-C30=b[b.index("// 0x0000000140377260"):].replace("AttachArgs*","D2SummonArgStrc*").replace("pArgs->pTarget","pArgs->pOwner").replace("pArgs->nUnk24","pArgs->nPetType").replace("pArgs->nUnk28","pArgs->nPetMax").replace("\nvoid sub_00000001403B4C30","\nstatic void sub_00000001403B4C30")
-b=open('/home/user/v/ig/sub/1403B4DD0.cpp').read()
-DD0=b[b.index("inline int CheckState("):].replace("DATATBLS_GetDataTables(pUnit->nTableIndex)","GetTables(pUnit->tableIndex)").replace("\nD2UnitStrc* sub_00000001403B4DD0","\nstatic D2UnitStrc* sub_00000001403B4DD0").replace("AiControl_1403B4DD0","AiControl_@").replace("inline AiControl_@* GetAiControl(","inline AiControl_@* GetAiControl(")
+b=open('/home/user/v/st/sub/140368F00.cpp').read()
+C30=b[b.index("// 0x000000014032BC10"):].replace("AttachArgs*","D2SummonArgStrc*").replace("pArgs->pTarget","pArgs->pOwner").replace("pArgs->nUnk24","pArgs->nPetType").replace("pArgs->nUnk28","pArgs->nPetMax").replace("\nvoid sub_0000000140368F00","\nstatic void sub_0000000140368F00")
+b=open('/home/user/v/ig/sub/1403690A0.cpp').read()
+DD0=b[b.index("inline int CheckState("):].replace("DATATBLS_GetDataTables(pUnit->nTableIndex)","GetTables(pUnit->tableIndex)").replace("\nD2UnitStrc* sub_00000001403690A0","\nstatic D2UnitStrc* sub_00000001403690A0").replace("AiControl_1403690A0","AiControl_@").replace("inline AiControl_@* GetAiControl(","inline AiControl_@* GetAiControl(")
 def esc(t,va): return t.replace('@',va).replace('{||}','||').replace('{{','{ {').replace('}}','} }').replace('||','|\\\n|')
 B6=B.B6880.replace('nSkill, void* pUnused','nSkill, int nUnused').replace('nSkill, pUnused,','nSkill, nUnused,')
 XY2='''__forceinline int GetX(D2UnitStrc* pUnit)'''

@@ -1,47 +1,34 @@
-struct IAllocator_415AEB00
+// Builds an object-identifier / algorithm-name pair of small-buffer strings.
+class String_00000001407529B0
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+public:
+    String_00000001407529B0(const char* szText);
+    String_00000001407529B0* Assign(const char* szText, unsigned long long nLength);   // 0x0000000140752A90
+
+    char aBuffer[16];
+    unsigned long long nSize;
+    unsigned long long nCapacity;
 };
 
-extern const char g_0000000141808528[];   // 0x0000000141808528
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct String_1413E9040
+struct sub_00000001413E9040_Pair
 {
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    long long nCapacity;            // 0x10, top bit set: inline storage
-
-    ~String_1413E9040()
-    {
-        if (nCapacity >= 0)
-        {
-            void* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
-    }
+    String_00000001407529B0 tOid;     // 0x00
+    String_00000001407529B0 tName;    // 0x20
 };
 
-struct Base_1413E9040
+// std::string(const char*, size_t): empty, then assign.
+inline void String_Construct(String_00000001407529B0* pString, const char* szText, unsigned long long nLength)
 {
-    const void* pVtbl;
-    ~Base_1413E9040() { pVtbl = g_000000014176C5F0; }
-};
+    pString->nSize = 0;
+    pString->nCapacity = 15;
+    pString->aBuffer[0] = 0;
+    pString->Assign(szText, nLength);
+}
 
-struct Object_1413E9040 : Base_1413E9040
-{
-    String_1413E9040 tName;                 // 0x08
-    ~Object_1413E9040() { pVtbl = g_0000000141808528; }
-};
-
-// Destructor body: frees the name string's heap storage, then resets the vtable to the base's.
 // 0x00000001413E9040
-void sub_00000001413E9040(Object_1413E9040* pObject)
+sub_00000001413E9040_Pair* sub_00000001413E9040(sub_00000001413E9040_Pair* pThis)
 {
-    pObject->~Object_1413E9040();
+    String_Construct(&pThis->tOid, "2.5.29.30", 9);
+    String_Construct(&pThis->tName, "X509v3.NameConstraints", 22);
+    return pThis;
 }

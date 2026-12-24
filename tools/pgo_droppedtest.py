@@ -3,7 +3,7 @@
 
   pgo_droppedtest.py
 
-0x140185AE0 builds a small table behind the guard of a function-local static and calls 0x140188EF0 twice there, whose
+0x140151210 builds a small table behind the guard of a function-local static and calls 0x1401547E0 twice there, whose
 first argument it never reads.
 1. The right source is EQUAL and the result holds the changes of both passes; nothing is left unreviewed.
 2. Must fail, each a small mistake in the source: another name, another value, the entries swapped, another flag, the
@@ -18,8 +18,8 @@ sys.path.insert(0, HERE)
 from common import *
 import ltcg, match, pgo
 
-VA, CALLEE = '0x140185AE0', 0x140188EF0
-BASE = open(os.path.join(HERE, 'ltcg_tests', 'guard_140185AE0.cpp')).read()
+VA, CALLEE = '0x140151210', 0x1401547E0
+BASE = open(os.path.join(HERE, 'ltcg_tests', 'guard_140151210.cpp')).read()
 fails, img = [], Image(settings()['image'])
 real_table, real_reviewed, real_strip, real_layouts = ltcg.table, ltcg.reviewed, ltcg.strip, match.pgo_layouts
 
@@ -50,8 +50,8 @@ if r['status'] != 'EQUAL' or [(x['callee'], x['argument']) for x in r['ltcg']] !
     fails.append('1: %s ltcg %s pgo %s %s' % (r['status'], r['ltcg'], r['pgo'], r['problems'][:2]))
 for what, a, b in (('another name', '{ "hide", 1 }', '{ "hid!", 1 }'), ('another value', '{ "hide", 1 }', '{ "hide", 2 }'),
                    ('the entries swapped', '{ "show", 0 },\n                { "hide", 1 },', '{ "hide", 1 },\n                { "show", 0 },'),
-                   ('another flag', 'g_0000000141F8B4B8 == -1', 'g_0000000141F8B4B8 == 0'),
-                   ('the guard the other way round', 'g_0000000141F8B4B8 > _Init_thread_epoch', 'g_0000000141F8B4B8 < _Init_thread_epoch'),
+                   ('another flag', 'g_0000000141E9C0A8 == -1', 'g_0000000141E9C0A8 == 0'),
+                   ('the guard the other way round', 'g_0000000141E9C0A8 > _Init_thread_epoch', 'g_0000000141E9C0A8 < _Init_thread_epoch'),
                    ('an entry less', '                { "hide", 1 },\n', '')):
     assert BASE.count(a) == 1, (what, BASE.count(a))
     r = run(BASE.replace(a, b))

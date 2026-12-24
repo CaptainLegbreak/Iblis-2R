@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014133FAB0",
+ "target": "Message_14133FAB0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, Child_14133FAB0::HasBit, Child_14133FAB0::Clear, Message_14133FAB0::HasBit"
+ ],
+ "functions_verified": [
+  "0x000000014133FAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2ece42c3672b091a09f5d423b174bf8dad0c2ea955bd7aecd305db00da54346",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 02:29:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05"
+}

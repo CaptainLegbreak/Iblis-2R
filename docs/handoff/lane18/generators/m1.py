@@ -1,12 +1,12 @@
 from atom import w
-v='1402F61F0'
-s=open('/home/claude/iblis-2r/queue/matched/1402F6090/candidate.cpp').read()
+v='1402AE3E0'
+s=open('/home/claude/iblis-2r/queue/matched/1402AE280/candidate.cpp').read()
 h=s[s.index("struct D2SeedStrc"):s.index("// Puts a level beside")]
 C="    D2CoordStrc* pLinked = &pLevelLinkData->pLevelCoord[pLevelLinkData->pLink[nIt].nLevelLink];\n"
 body=lambda pre,mid:f'''// Puts a level at one of the eight places around the one it links to, on the next of them each time; the first is
 // rolled. 0 once every place has been tried.
-// 0x00000001402F61F0
-int sub_00000001402F61F0(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
+// 0x00000001402AE3E0
+int sub_00000001402AE3E0(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
 {{
 {pre}
 {mid}
@@ -73,9 +73,9 @@ P='''    int nIteration = pLevelLinkData->nIteration;
 M=["    D2CoordStrc* pCoord = &pLevelLinkData->pLevelCoord[pLevelLinkData->nIteration];\n    D2CoordStrc* pLinked = &pLevelLinkData->pLevelCoord[pLevelLinkData->pLink[pLevelLinkData->nIteration].nLevelLink];",
 "    nIteration = pLevelLinkData->nIteration;\n    D2CoordStrc* pCoord = &pLevelLinkData->pLevelCoord[nIteration];\n    D2CoordStrc* pLinked = &pLevelLinkData->pLevelCoord[pLevelLinkData->pLink[nIteration].nLevelLink];"]
 w(v,'a0',h+body(P,M[0])); w(v,'a1',h+body(P,M[1]))
-v='140A2A9F0'
+v='1409B7DE0'
 def g(loop,store,sizef):
-    L='''inline unsigned int Stride_140A2A9F0(const Group_140A2A9F0& tGroup)
+    L='''inline unsigned int Stride_1409B7DE0(const Group_1409B7DE0& tGroup)
 {
     unsigned int nMax = 0;
     for (unsigned int i = 0; i < tGroup.nCount; ++i)
@@ -86,7 +86,7 @@ def g(loop,store,sizef):
 }
 '''
     ns=["const unsigned int nSize = tGroup.ppItems[i] ? tGroup.ppItems[i]->nFields * 8 + 32 : 32;\n        nMax = nMax > nSize ? nMax : nSize;",
-    "const Item_140A2A9F0* pItem = tGroup.ppItems[i];\n        const unsigned int nSize = pItem ? pItem->nFields * 8 + 32 : 32;\n        if (nSize > nMax)\n            nMax = nSize;"][loop]
+    "const Item_1409B7DE0* pItem = tGroup.ppItems[i];\n        const unsigned int nSize = pItem ? pItem->nFields * 8 + 32 : 32;\n        if (nSize > nMax)\n            nMax = nSize;"][loop]
     secs=''
     for k,n in enumerate(("tFirst","tSecond","tThird","tFourth")):
         off="" if k==0 else f"        tLayout.{n}.nOffset = (tLayout.nSize + 63) & ~63u;\n"
@@ -131,8 +131,8 @@ struct Layout_{v}
 
 '''+L%ns+f'''
 // Lays the four groups of a table out one after the other: strides are multiples of 32, groups start at multiples of 64.
-// 0x0000000140A2A9F0
-Layout_{v} sub_0000000140A2A9F0(void* pUnused, const Desc_{v}& tDesc)
+// 0x00000001409B7DE0
+Layout_{v} sub_00000001409B7DE0(void* pUnused, const Desc_{v}& tDesc)
 {{
     Layout_{v} tLayout = {{}};
 {secs}    return tLayout;

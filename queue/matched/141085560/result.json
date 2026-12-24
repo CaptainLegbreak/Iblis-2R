@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141085560",
+ "target": "Owner_141085560::sub_0000000141085560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::~Function_14007FF80, ??_GFunction_14007FF80@@QEAAPEAXI@Z, Metadata_141085560::Metadata_141085560, Metadata_141085560::~Metadata_141085560, Message_00000001410F2100::Message_00000001410F2100, Message_00000001410F2100::~Message_00000001410F2100, Message_00000001410F2100::CopyFrom, Message_00000001410F2100::Equals, Message_0000000141118C70::Message_0000000141118C70, Message_0000000141118C70::CopyFrom, Message_0000000141168740::Message_0000000141168740, Message_0000000141168740::mutable_18, Message_0000000141168740::mutable_20, Message_0000000141168740::set_28, Message_0000000141168740::~Message_0000000141168740, Request_141085560::~Request_141085560, Request_141085560::Request_141085560, Kept_141085560::Kept_141085560, Kept_141085560::Kept_141085560, Lock_141085560::Lock_141085560, Lock_141085560::~Lock_141085560, KeptCallback_141085560::KeptCallback_141085560, KeptCallback_141085560::KeptCallback_141085560, KeptCallback_141085560::~KeptCallback_141085560, Callable_141085560::Callable_141085560, Callable_141085560::Callable_141085560, Callable_141085560::~Callable_141085560, FunctionImpl_141085560::FunctionImpl_141085560, Owner_141085560::HasAccount, ?0UFunctionImpl_141085560"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141085560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "64489ed7b3b2ba57832af14563366b3ce838c83bccebc26342c0f1506b9b69c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:58:07",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

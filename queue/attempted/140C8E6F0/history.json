@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "4 sub_0000000140C8E6F0: ours is 611 bytes, the original is 570 bodies not compared (no marker and not used by the target): Call_140C8E6F0::Get, GetValue_140C8E6F0",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 sub_0000000140C8E6F0: ours is 611 bytes, the original is 570 bodies not compared (no marker and not used by the target): Call_140C8E6F0::Get, GetValue_140C8E6F0"
+ }
+]

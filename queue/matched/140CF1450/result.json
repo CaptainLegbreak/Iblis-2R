@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CF1450",
+ "target": "sub_0000000140CF1450",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CF1450"
+ ],
+ "restored": [],
+ "imports": {},
+ "source_sha256": "556c6e3857c1820096f7f084aaae8ebcf7e876c99923a3dd24c61f0b5fd2dacb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 15:38:24",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:41:26",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

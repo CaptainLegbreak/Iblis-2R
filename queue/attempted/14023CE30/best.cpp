@@ -1,7 +1,116 @@
-#include <algorithm>
+// After Iblis-Codex's UNITS_GetItemComponentId (1.14d, Source/D2Common/UNITS/Units.cpp).
+// The helpers defined inline have no call here: the link inlined them.
 #include "D2Assert.h"
-#include <cstring>
-struct Object{char pad[0x68];void**data;unsigned long long count;};
-inline void Erase(Object*self,void**found,void**end){D2_ASSERT(found!=self->data+self->count);std::memcpy(found,found+1,(end-(found+1))*sizeof(void*));--self->count;}
+
+struct D2ItemDataStrc
+{
+    char unk0x00[0x18];
+    unsigned int dwItemFlags;               // 0x18
+    char unk0x1C[0x38];
+    unsigned char nBodyLoc;                 // 0x54
+};
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    int dwClassId;                          // 0x04
+    char unk0x08[0x08];
+    D2ItemDataStrc* pItemData;              // 0x10
+    char unk0x18[0x1A5];
+    unsigned char nItemsTxtVersion;         // 0x1BD
+};
+struct Inventory { unsigned signature; };
+struct Grid { char pad00[0x18]; D2UnitStrc** slots; };
+struct GridInfo;
+extern GridInfo g_GridInfo; // 0x00000001418A6950
+struct Info;
+struct Record_140214DE0
+{
+    char unk0x000[0x12B];
+    unsigned char b2Handed;                 // 0x12B
+};
+
+Inventory* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
+// iblis: differs the same objects, seen through the types this unit names
+Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info);   // 0x000000014023E110
+Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
+int sub_000000014023D330(D2UnitStrc* pUnit);   // 0x000000014023D330
+D2UnitStrc* sub_000000014023FBB0(Inventory* pInventory);   // 0x000000014023FBB0
+// iblis: differs the same objects, seen through the types this unit names
+unsigned char sub_00000001402276D0(D2UnitStrc* pItem);   // 0x00000001402276D0
+
+inline unsigned char ITEMS_GetBodyLocation(D2UnitStrc* pItem)
+{
+    if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
+        return pItem->pItemData->nBodyLoc;
+    return 0xFF;
+}
+inline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(Inventory* pInventory, int nBodyLoc)
+{
+    if (pInventory && pInventory->signature == 0x1020304)
+    {
+        Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
+        if (pGrid)
+            return pGrid->slots[nBodyLoc];
+    }
+    return nullptr;
+}
+inline D2ItemDataStrc* ITEMS_GetItemDataByType(D2UnitStrc* pItem)
+{
+    if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
+        return pItem->pItemData;
+    return 0;
+}
+inline unsigned int ITEMS_CheckItemFlagInline(D2UnitStrc* pItem, unsigned int dwFlag)
+{
+    if (D2ItemDataStrc* pItemData = ITEMS_GetItemDataByType(pItem))
+        return pItemData->dwItemFlags & dwFlag;
+    return 0;
+}
+inline int ITEMS_CanBeEquipped(D2UnitStrc* pItem)
+{
+    if (pItem)
+    {
+        if (!ITEMS_CheckItemFlagInline(pItem, 0x100))
+        {
+            if (!ITEMS_CheckItemFlagInline(pItem, 0x4000))
+                return 1;
+        }
+    }
+    return 0;
+}
+inline unsigned int ITEMS_CheckWeaponIfTwoHandedByItemId(unsigned char nVersion, int nItemId)
+{
+    Record_140214DE0* pRecord = sub_0000000140214DE0(nVersion, nItemId);
+    D2_ASSERT(pRecord);
+    return pRecord->b2Handed;
+}
+inline unsigned int ITEMS_CheckWeaponIfTwoHanded(D2UnitStrc* pItem)
+{
+    if (pItem && pItem->dwUnitType == 4)
+        return ITEMS_CheckWeaponIfTwoHandedByItemId(pItem->nItemsTxtVersion, pItem->dwClassId);
+    return 0;
+}
+
+// The component (the graphics part) an item is drawn as: the left hand's when the unit dual-wields one-handed
+// weapons and this is the right hand's, otherwise the item's own.
 // 0x000000014023CE30
-void sub_000000014023CE30(Object*self,void*value){D2_ASSERT(self);D2_ASSERT(value);auto begin=self->data;auto end=begin+self->count;D2_ASSERT(std::all_of(begin,end,[](void*p){return p!=nullptr;}));auto found=std::find(begin,end,value);Erase(self,found,end);}
+unsigned char UNITS_GetItemComponentId(D2UnitStrc* pUnit, D2UnitStrc* pItem)
+{
+    const int nBodyLoc = ITEMS_GetBodyLocation(pItem);
+    if (nBodyLoc == 5 || nBodyLoc == 4)
+    {
+        Inventory* pInventory = sub_0000000140236970(pUnit);
+        D2UnitStrc* pRightHandItem = INVENTORY_GetItemFromBodyLoc(pInventory, 4);
+        if (!ITEMS_CanBeEquipped(pRightHandItem))
+            pRightHandItem = 0;
+        D2UnitStrc* pLeftHandItem = INVENTORY_GetItemFromBodyLoc(pInventory, 5);
+        if (!ITEMS_CanBeEquipped(pLeftHandItem))
+            pLeftHandItem = 0;
+        if (pRightHandItem && pLeftHandItem && !ITEMS_CheckWeaponIfTwoHanded(pRightHandItem) && !ITEMS_CheckWeaponIfTwoHanded(pLeftHandItem)
+            && sub_000000014023D330(pUnit) && pItem != sub_000000014023FBB0(pInventory))
+        {
+            return 6;
+        }
+    }
+    return sub_00000001402276D0(pItem);
+}

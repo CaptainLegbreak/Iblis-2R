@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409E9BC4",
+ "target": "thunk:vcall:C_1409E9BC4",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409E9BC4"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "803e2c921da44d6d3769e4d11b64e5c7749bca74636ec3414e16e91bfe2ff726",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:08:24",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:57",
+   "released": "2026-12-12 05:09:37",
+   "reason": "compiler-generated vcall thunk (??_9, jmp [rax+0x1d8] without REX.W); a source forwarder gives 48 ff; markers cannot name the thunk; see NOTES.md",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_00000001409E9BC4: 6 byte(s) differ, first at +0x3: ours 48 ff a0 d8 01 00 00 / original ff a0 d8 01 00 00 cc",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:18:03",
+  "released": "2026-12-19 16:23:31",
+  "reason": "Complete primary ChargedMissile1257raw/1236normalized vs1236 but frame/register/instruction positions differ; generic ScanFind+standard8B point memcpy improved phase. Three bounded source bodies; all APIs opaque/fullslots, no protected-body/checker work.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "sub_00000001401B77A0: ours is 1257 bytes, the original is 1236",
+  "best": true
+ }
+]

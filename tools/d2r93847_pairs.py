@@ -46,7 +46,7 @@ if sha256(a_.image93847) != SHA93847:
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 md.detail = True
 TOP = BASE + 0x5000000
-RETAIL_ASSERT = {0x1407C0350, 0x1407C0760, 0x1415765C8}   # FOG_DisplayHalt, FOG_GetReturnAddress, exit
+RETAIL_ASSERT = {0x14074FB60, 0x14074FF70, 0x1414E7F88}   # FOG_DisplayHalt, FOG_GetReturnAddress, exit
 
 
 def analyse(img, funcs, skip):

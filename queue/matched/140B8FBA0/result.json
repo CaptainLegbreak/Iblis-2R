@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B8FBA0",
+ "target": "sub_0000000140B8FBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140B8FBA0::~Buffer_140B8FBA0, Member140B90170_140B8FBA0::~Member140B90170_140B8FBA0, Node_140B8FBA0::~Node_140B8FBA0, ??_GNode_140B8FBA0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B8FBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ef69bc56ad54337d389281224bc0d8cddae5489486e8a2d43dcc02517aad8b1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:23:51",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 23:58:45",
+   "released": "2026-12-16 10:29:27",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

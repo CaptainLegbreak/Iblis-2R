@@ -1,43 +1,60 @@
-// 0x0000000141142F90: constructor of a stream-like class with a virtual base: sets the vbtable and the
-// buffer member, then builds the virtual base in place around the buffer and runs the buffer's init.
-
-extern const int g_00000001417C5BD8[];   // 0x00000001417C5BD8
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
-extern const char g_0000000141732110[];   // 0x0000000141732110
-extern void* g_00000001417C5BD0[];   // 0x00000001417C5BD0
-
-struct VirtualBase_141142F90
-{
-    void** pVtbl;                           // 0x00
-    char* pBuffer;                          // 0x08
-    int bNoBuffer;                          // 0x10
-};
-
-struct Stream_141142F90
-{
-    const int* volatile pVbtable;                 // 0x00
-    char aBuffer[0x70];                     // 0x08
-    void** pBufferVtbl;                     // 0x78
-    void* p80;                              // 0x80
-    int n88;                                // 0x88
-};
-
-struct StreamBuffer_141142990;
-StreamBuffer_141142990* sub_00000001411433C0(StreamBuffer_141142990* pBuffer);   // 0x00000001411433C0
+// bgs::protocol::v2::Variant::SerializeWithCachedSizesToArray, as protoc wrote it in attribute_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_Bool
+#define IBLIS_KEPT_UInt64
+#define IBLIS_KEPT_Double
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/attribute_types.ltcg.h"
 
 // 0x0000000141142F90
-Stream_141142F90* sub_0000000141142F90(Stream_141142F90* pThis)
-{ Stream_141142F90*& l_pThis = pThis;
-    l_pThis->pVbtable = g_00000001417C5BD8;
-    l_pThis->p80 = nullptr;
-    l_pThis->pBufferVtbl = ((void**)((char*)g_00000001417320E0));
-    l_pThis->n88 = 0;
-    char* pBuffer = l_pThis->aBuffer;
-    ((VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]))->pVtbl = ((void**)((char*)g_0000000141732110));
-    VirtualBase_141142F90* pBase = (VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]);
-    pBase->pBuffer = pBuffer;
-    pBase->bNoBuffer = pBuffer == nullptr;
-    ((VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]))->pVtbl = g_00000001417C5BD0;
-    sub_00000001411433C0((StreamBuffer_141142990*)pBuffer);
-    return l_pThis;
+::google::protobuf::uint8* bgs::protocol::v2::Variant::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.v2.Variant)
+  // optional bool bool_value = 1;
+  if (has_bool_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(1, this->bool_value(), target);
+  }
+
+  // optional int64 int_value = 2;
+  if (has_int_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(2, this->int_value(), target);
+  }
+
+  // optional double float_value = 3;
+  if (has_float_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->float_value(), target);
+  }
+
+  // optional string string_value = 4;
+  if (has_string_value()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->string_value(), target);
+  }
+
+  // optional bytes blob_value = 5;
+  if (has_blob_value()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteBytesToArray(
+        5, this->blob_value(), target);
+  }
+
+  // optional uint64 uint_value = 6;
+  if (has_uint_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(6, this->uint_value(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.v2.Variant)
+  return target;
 }

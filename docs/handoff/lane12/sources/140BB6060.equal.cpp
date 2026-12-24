@@ -17,9 +17,9 @@ extern "C" __declspec(dllimport) HWND __stdcall GetForegroundWindow();
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(HWND hWnd, tagPOINT* pPoint);
 extern "C" __declspec(dllimport) int __stdcall ClipCursor(const tagRECT* pRect);
 
-extern bool g_0000000141F2E667;   // 0x0000000141F2E667
+extern bool g_0000000141E3F3F7;   // 0x0000000141E3F3F7
 
-struct WindowData_140BB6060
+struct WindowData_140B3C160
 {
     char pad0[0x3C];
     tagRECT tClient;                        // 0x3C
@@ -32,10 +32,10 @@ struct WindowData_140BB6060
 
 // Resizes a windowed window so its client area is the given size, refreshes the cached client rectangle and, when
 // cursor clipping is on and the window is in front, clips the cursor to the clip rectangle.
-// 0x0000000140BB6060
-void sub_0000000140BB6060(HWND hWnd, WindowSize tSize)
+// 0x0000000140B3C160
+void sub_0000000140B3C160(HWND hWnd, WindowSize tSize)
 {
-    if (((WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21))->bFullscreen != 0)
+    if (((WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21))->bFullscreen != 0)
         return;
     unsigned long nStyle = GetWindowLongW(hWnd, -16);
     unsigned long nExStyle = GetWindowLongW(hWnd, -20);
@@ -43,11 +43,11 @@ void sub_0000000140BB6060(HWND hWnd, WindowSize tSize)
     tagRECT tRect = { 0, 0, tSize.cx, tSize.cy };
     AdjustWindowRectEx(&tRect, nStyle, bMenu, nExStyle);
     SetWindowPos(hWnd, 0, 0, 0, tRect.right - tRect.left, tRect.bottom - tRect.top, 0xE);
-    WindowData_140BB6060* pData = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
+    WindowData_140B3C160* pData = (WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21);
     GetClientRect(hWnd, &pData->tClient);
     if (pData->bClipCursor && GetForegroundWindow() == hWnd)
     {
-        WindowData_140BB6060* pCurrent = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
+        WindowData_140B3C160* pCurrent = (WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21);
         if (pCurrent->bClipCursor)
         {
             tagRECT tClip = pCurrent->tClip;
@@ -57,6 +57,6 @@ void sub_0000000140BB6060(HWND hWnd, WindowSize tSize)
         }
         else
             ClipCursor(0);
-        g_0000000141F2E667 = false;
+        g_0000000141E3F3F7 = false;
     }
 }

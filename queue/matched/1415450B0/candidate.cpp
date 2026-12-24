@@ -1,12 +1,12 @@
-typedef void (*PFN1415450B0)();
+// Written by port/autogen.py from the disassembly.
 
-void sub_0000000141585E48();   // 0x0000000141585E48
+void sub_00000001400E8000(void* pObject);   // 0x00000001400E8000
+// iblis: differs the callee only receives this object's address here
+struct ResultNode_140C05CF0;
+extern ResultNode_140C05CF0 g_0000000141C2FDA8;   // 0x0000000141C2FDA8
 
-extern PFN1415450B0 g_0000000141D653F8;   // 0x0000000141D653F8
-
-// Installs the handler, or the default one when none is given.
 // 0x00000001415450B0
-void sub_00000001415450B0(PFN1415450B0 pfnHandler)
+void sub_00000001415450B0()
 {
-    g_0000000141D653F8 = pfnHandler == nullptr ? sub_0000000141585E48 : pfnHandler;
+    sub_00000001400E8000((char*)&g_0000000141C2FDA8);
 }

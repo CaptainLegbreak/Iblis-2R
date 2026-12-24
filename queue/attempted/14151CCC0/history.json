@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:02:17",
+  "released": "2026-12-12 23:03:23",
+  "reason": "Not a target: Microsoft runtime",
+  "compiles": 1,
+  "distance": 1059,
+  "last_problem": "sub_000000014151CCC0: ours is 3 bytes, the original is 62",
+  "best": true
+ }
+]

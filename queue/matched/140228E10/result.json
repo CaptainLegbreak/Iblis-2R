@@ -2,30 +2,49 @@
  "status": "MATCHED",
  "va": "0x0000000140228E10",
  "target": "sub_0000000140228E10",
- "problems": [
-  "bodies not compared (no marker and not used by the target): ChatPanel_0000000140228E10::ChatPanel_0000000140228E10, ChatPanel_0000000140228E10::~ChatPanel_0000000140228E10"
- ],
+ "problems": [],
  "functions_verified": [
-  "0x0000000140228E10",
-  "0x00000001415B2970"
+  "0x0000000140228E10"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0xf",
-  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ "ltcg": [
+  {
+   "at": "+0xd2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xf8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x11e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
  ],
+ "pgo": [],
  "imports": {},
- "source_sha256": "50e947bacbad3886b6d4fd821a34bc8ea52479417f5c5aaa66f2186c38d9a87e",
+ "source_sha256": "67f15f2e615309666be7d1aec24323badcb73541ef0f4be6c1fc6fdcb93104e3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:06:32",
- "contributor": "claude-cloud",
- "chat": "2r-en5t",
+ "time": "2026-12-17 10:33:37",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-13 10:32:44",
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
  "reworks": [
   {
    "contributor": "modernize",
@@ -46,16 +65,6 @@
     "callees' signatures"
    ],
    "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:12:22Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous3.cpp"
   }
  ]
 }

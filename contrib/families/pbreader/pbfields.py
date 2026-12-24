@@ -47,8 +47,8 @@ for i, sp in enumerate(specs):
         rep, pk = sp[2], sp[3]
         ft = 'RepeatedField_%s_%d' % (va, num)
         decls.append('struct %s\n{\n    void* pData;\n    int nSize;\n    int nCapacity;\n};' % ft)
-        decls.append('bool sub_0000000%s(int nTagSize, uint32 nTag, CodedInput_14122C5C0* input, %s* pValues);   // 0x0000000%s' % (rep, ft, rep))
-        decls.append('bool sub_0000000%s(CodedInput_14122C5C0* input, %s* pValues);   // 0x0000000%s' % (pk, ft, pk))
+        decls.append('bool sub_0000000%s(int nTagSize, uint32 nTag, CodedInput_1411A7D50* input, %s* pValues);   // 0x0000000%s' % (rep, ft, rep))
+        decls.append('bool sub_0000000%s(CodedInput_1411A7D50* input, %s* pValues);   // 0x0000000%s' % (pk, ft, pk))
         members.append((offs.get(num), 0x10, '    %s tField%d;' % (ft, num)))
         cases.append('''        case %d:
         {
@@ -108,16 +108,16 @@ for i, sp in enumerate(specs):
                 decls.append('struct %s\n{\n    bool MergePartialFromCodedStream(%s* input);   // 0x0000000%s\n};' % (mg_t, ptype, mg)); seen.add(mg_t)
                 callexpr = 'value->MergePartialFromCodedStream(reinterpret_cast<%s*>(input))' % ptype
             else:
-                decls.append('bool sub_0000000%s(%s* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000%s' % (mg, mg_t, mg))
+                decls.append('bool sub_0000000%s(%s* pThis, CodedInput_1411A7D50* pInput);   // 0x0000000%s' % (mg, mg_t, mg))
                 callexpr = 'sub_0000000%s(value, input)' % mg
             seen.add(mg)
             if 'clean32' not in seen:
-                decls.append('''const uint8* sub_0000000140A6AFF0(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
+                decls.append('''const uint8* sub_00000001409F12E0(const uint8* buffer, uint32* value);   // 0x00000001409F12E0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
 {
     unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
+    if (!sub_00000001409F1520(input, &result))
         return false;
     *value = (uint32)result;
     return true;
@@ -126,7 +126,7 @@ static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* va
 {
     if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, value);
+        const uint8* end = sub_00000001409F12E0(input->pCur, value);
         if (end == nullptr)
             return false;
         input->pCur = end;
@@ -157,7 +157,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         return false;
     if (!IncrementRecursionDepth(input))
         return false;
-    int limit = sub_0000000140A6AE90(input, length);
+    int limit = sub_00000001409F1180(input, length);
     if (!%s)
         return false;
     if (!ConsumedEntireMessage(input))
@@ -198,7 +198,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         if add not in seen:
             decls.append('%s* sub_0000000%s(%s* pField);   // 0x0000000%s' % (ret_t, add, fld_t, add)); seen.add(add)
         if rd not in seen:
-            decls.append('bool sub_0000000%s(CodedInput_14122C5C0* input, %s* value);   // 0x0000000%s' % (rd, rd_t, rd)); seen.add(rd)
+            decls.append('bool sub_0000000%s(CodedInput_1411A7D50* input, %s* value);   // 0x0000000%s' % (rd, rd_t, rd)); seen.add(rd)
         arg = 'sub_0000000%s(&tField%d)' % (add, num)
         if rd_t != ret_t: arg = 'reinterpret_cast<%s*>(%s)' % (rd_t, arg)
         members.append((offs.get(num), 0x18, '    %s tField%d;' % (fld_t, num)))
@@ -225,7 +225,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         elif mut not in seen:
             decls.append('%s* sub_0000000%s(%s* pThis);   // 0x0000000%s' % (ret_t, mut, own_t, mut)); seen.add(mut)
         if rd not in seen:
-            decls.append('bool sub_0000000%s(CodedInput_14122C5C0* input, %s* value);   // 0x0000000%s' % (rd, rd_t, rd)); seen.add(rd)
+            decls.append('bool sub_0000000%s(CodedInput_1411A7D50* input, %s* value);   // 0x0000000%s' % (rd, rd_t, rd)); seen.add(rd)
         if member:
             arg = 'reinterpret_cast<%s*>(this)->%s()' % (own_t, member)
         else:
@@ -235,7 +235,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         stmt = 'DO_(sub_0000000%s(input, %s));' % (rd, arg)
     elif kind == 'u32':
         need.add('u32'); members.append((offs.get(num), 4, '    uint32 nField%d;' % num))
-        stmt = 'DO_(sub_0000000140711F50(input, &nField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
+        stmt = 'DO_(sub_00000001406A2250(input, &nField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
     elif kind == 'bool':
         need.add('bool'); members.append((offs.get(num), 1, '    bool bField%d;' % num))
         stmt = 'DO_(ReadBool(input, &bField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
@@ -243,30 +243,30 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         if 'NewString' not in seen:
             decls.append(open(os.path.join(HERE, 'newstring.txt')).read()); seen.add('NewString')
         if kind == 'istr' and 'verify' not in seen:
-            decls.append('bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80\nbool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50'); seen.add('verify')
+            decls.append('bool sub_0000000140A02E70(CodedInput_1411A7D50* pInput, ProtoString_14132B2C0* pValue);   // 0x0000000140A02E70\nbool sub_0000000140A19E20(const char* pData, int nSize);   // 0x0000000140A19E20'); seen.add('verify')
         if kind == 'ibytes' and 'bytes' not in seen:
-            decls.append('bool sub_0000000140A7CC30(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CC30'); seen.add('bytes')
+            decls.append('bool sub_0000000140A02F20(CodedInput_1411A7D50* pInput, ProtoString_14132B2C0* pValue);   // 0x0000000140A02F20'); seen.add('bytes')
         bit = int(sp[2], 16) if len(sp) > 3 and sp[2] else (1 << i)
-        members.append((offs.get(num), 8, '    ProtoString_1413B9650* pField%d;' % num))
-        stmt = 'aHasBits[0] |= 0x%08Xu;\n                if (pField%d == g_0000000141DEAF58)\n                    pField%d = NewString();\n                ' % (bit, num, num)
+        members.append((offs.get(num), 8, '    ProtoString_14132B2C0* pField%d;' % num))
+        stmt = 'aHasBits[0] |= 0x%08Xu;\n                if (pField%d == g_0000000141CFBD30)\n                    pField%d = NewString();\n                ' % (bit, num, num)
         if kind == 'istr':
-            stmt += 'DO_(sub_0000000140A7CB80(input, pField%d));\n                DO_(sub_0000000140A93B50(pField%d->pData, static_cast<int>(pField%d->nSize)));' % (num, num, num)
+            stmt += 'DO_(sub_0000000140A02E70(input, pField%d));\n                DO_(sub_0000000140A19E20(pField%d->pData, static_cast<int>(pField%d->nSize)));' % (num, num, num)
         else:
-            stmt += 'DO_(sub_0000000140A7CC30(input, pField%d));' % num
+            stmt += 'DO_(sub_0000000140A02F20(input, pField%d));' % num
     elif kind == 'u64':
         members.append((offs.get(num), 8, '    unsigned long long nField%d;' % num))
         stmt = 'DO_(ReadVarint64(input, &nField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
     elif kind == 'str':
         mut = sp[2]
         if 'ProtoString' not in seen:
-            decls.append('struct ProtoString_1413B9650\n{\n    char* pData;\n    unsigned long long nSize;\n};\nbool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80\nbool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50'); seen.add('ProtoString')
+            decls.append('struct ProtoString_14132B2C0\n{\n    char* pData;\n    unsigned long long nSize;\n};\nbool sub_0000000140A02E70(CodedInput_1411A7D50* pInput, ProtoString_14132B2C0* pValue);   // 0x0000000140A02E70\nbool sub_0000000140A19E20(const char* pData, int nSize);   // 0x0000000140A19E20'); seen.add('ProtoString')
         if mut not in seen:
-            decls.append('ProtoString_1413B9650* sub_0000000%s(Message_%s* pThis);   // 0x0000000%s' % (mut, va, mut)); seen.add(mut)
-        members.append((offs.get(num), 8, '    ProtoString_1413B9650* pField%d;' % num))
-        stmt = 'DO_(sub_0000000140A7CB80(input, sub_0000000%s(this)));\n                DO_(sub_0000000140A93B50(pField%d->pData, static_cast<int>(pField%d->nSize)));' % (mut, num, num)
+            decls.append('ProtoString_14132B2C0* sub_0000000%s(Message_%s* pThis);   // 0x0000000%s' % (mut, va, mut)); seen.add(mut)
+        members.append((offs.get(num), 8, '    ProtoString_14132B2C0* pField%d;' % num))
+        stmt = 'DO_(sub_0000000140A02E70(input, sub_0000000%s(this)));\n                DO_(sub_0000000140A19E20(pField%d->pData, static_cast<int>(pField%d->nSize)));' % (mut, num, num)
     elif kind == 'fx32':
         need.add('fx32'); members.append((offs.get(num), 4, '    uint32 nField%d;' % num))
-        stmt = 'DO_(sub_0000000140753F60(reinterpret_cast<Stream_140753F60*>(input), &nField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
+        stmt = 'DO_(sub_00000001406E4260(reinterpret_cast<Stream_1406E4260*>(input), &nField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
     elif kind == 'float':
         need.add('float'); members.append((offs.get(num), 4, '    float fField%d;' % num))
         stmt = 'DO_(ReadFloat(input, &fField%d));\n                aHasBits[0] |= 0x%08Xu;' % (num, 1 << i)
@@ -286,10 +286,10 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
 %s            break;
         }
 ''' % (num, tag, lab, stmt, nxt))
-if 'u32' in need: decls.insert(0, 'bool sub_0000000140711F50(CodedInput_14122C5C0* input, uint32* value);   // 0x0000000140711F50')
+if 'u32' in need: decls.insert(0, 'bool sub_00000001406A2250(CodedInput_1411A7D50* input, uint32* value);   // 0x00000001406A2250')
 if 'bool' in need: decls.append('static inline bool ReadBool(CodedInputStream* input, bool* value)\n{\n    unsigned long long temp;\n    if (!ReadVarint64(input, &temp))\n        return false;\n    *value = temp != 0;\n    return true;\n}')
-if 'fx32' in need or 'float' in need: decls.append('''struct Stream_140753F60;
-bool sub_0000000140753F60(Stream_140753F60* pThis, unsigned int* pOut);   // 0x0000000140753F60''')
+if 'fx32' in need or 'float' in need: decls.append('''struct Stream_1406E4260;
+bool sub_00000001406E4260(Stream_1406E4260* pThis, unsigned int* pOut);   // 0x00000001406E4260''')
 if 'float' in need: decls.append('''static inline float DecodeFloat(uint32 value)
 {
     union { float f; uint32 i; };
@@ -299,7 +299,7 @@ if 'float' in need: decls.append('''static inline float DecodeFloat(uint32 value
 static inline bool ReadFloat(CodedInputStream* input, float* value)
 {
     uint32 temp;
-    if (!sub_0000000140753F60(reinterpret_cast<Stream_140753F60*>(input), &temp))
+    if (!sub_00000001406E4260(reinterpret_cast<Stream_1406E4260*>(input), &temp))
         return false;
     *value = DecodeFloat(temp);
     return true;
@@ -326,7 +326,7 @@ open('/tmp/m.txt', 'w').write(mtxt)
 open('/tmp/c.txt', 'w').write(''.join(cases))
 head = open(ROOT + '/work/%s/BRIEF.md' % va).read().split('## Disassembly')[1].split('cmp eax, 0x7f')[0]
 env0 = dict(os.environ)
-if '0x140a6ae90' not in head: env0['PBMODE'] = 'merge'
+if '0x1409f1180' not in head: env0['PBMODE'] = 'merge'
 subprocess.run(['python3', os.path.join(HERE, 'pbgen.py'), va, '/tmp/d.txt', '/tmp/m.txt', '/tmp/c.txt'], env=env0)
 env = {k: v for k, v in os.environ.items() if k != 'TMPDIR'}
 r = subprocess.run(['python3', 'tools/match.py', '0x' + va, '--scratch'], capture_output=True, text=True, env=env)

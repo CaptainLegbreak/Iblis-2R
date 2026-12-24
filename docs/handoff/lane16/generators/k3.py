@@ -1,17 +1,17 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); import k1
 def gen():
     S=dict(k1.g88())['00']; i=S.index('// Puts the paths of a thing'); H=S[:i]
-    A='    Fix_140F88940(pNamed->t68);\n    Fix_140F88940(pNamed->tA0);\n    Fix_140F88940(pNamed->t70);\n    Fix_140F88940(pNamed->t80);\n    Fix_140F88940(pNamed->t90);\n'
-    C='// Puts the paths of a thing in order, each in place.\n// 0x0000000140F88940\nbool sub_0000000140F88940(Named_140F88940* pNamed)\n{\n'
+    A='    Fix_140F04610(pNamed->t68);\n    Fix_140F04610(pNamed->tA0);\n    Fix_140F04610(pNamed->t70);\n    Fix_140F04610(pNamed->t80);\n    Fix_140F04610(pNamed->t90);\n'
+    C='// Puts the paths of a thing in order, each in place.\n// 0x0000000140F04610\nbool sub_0000000140F04610(Named_140F04610* pNamed)\n{\n'
     FL='    pNamed->nFlags &= ~8;\n'
-    yield 'a','%s__forceinline bool FixAll_140F88940(Named_140F88940* pNamed)\n{\n%s    return true;\n}\n\n%s%s    return FixAll_140F88940(pNamed);\n}\n'%(H,A,C,FL)
-    yield 'b','%s__forceinline void FixAll_140F88940(Named_140F88940* pNamed)\n{\n%s}\n\n%s%s    FixAll_140F88940(pNamed);\n    return true;\n}\n'%(H,A,C,FL)
-    yield 'c','%s__forceinline void FixAll_140F88940(Named_140F88940& tNamed)\n{\n%s}\n\n%s%s    FixAll_140F88940(*pNamed);\n    return true;\n}\n'%(H,A.replace('pNamed->','tNamed.'),C,FL)
-    yield 'd','%s__forceinline void Clear_140F88940(Named_140F88940* pNamed)\n{\n%s}\n\n%s    Clear_140F88940(pNamed);\n%s    return true;\n}\n'%(H,FL,C,A)
-    yield 'e','%s__forceinline bool Clear_140F88940(Named_140F88940* pNamed)\n{\n%s    return true;\n}\n\n%s    if (!Clear_140F88940(pNamed))\n        return false;\n%s    return true;\n}\n'%(H,FL,C,A)
+    yield 'a','%s__forceinline bool FixAll_140F04610(Named_140F04610* pNamed)\n{\n%s    return true;\n}\n\n%s%s    return FixAll_140F04610(pNamed);\n}\n'%(H,A,C,FL)
+    yield 'b','%s__forceinline void FixAll_140F04610(Named_140F04610* pNamed)\n{\n%s}\n\n%s%s    FixAll_140F04610(pNamed);\n    return true;\n}\n'%(H,A,C,FL)
+    yield 'c','%s__forceinline void FixAll_140F04610(Named_140F04610& tNamed)\n{\n%s}\n\n%s%s    FixAll_140F04610(*pNamed);\n    return true;\n}\n'%(H,A.replace('pNamed->','tNamed.'),C,FL)
+    yield 'd','%s__forceinline void Clear_140F04610(Named_140F04610* pNamed)\n{\n%s}\n\n%s    Clear_140F04610(pNamed);\n%s    return true;\n}\n'%(H,FL,C,A)
+    yield 'e','%s__forceinline bool Clear_140F04610(Named_140F04610* pNamed)\n{\n%s    return true;\n}\n\n%s    if (!Clear_140F04610(pNamed))\n        return false;\n%s    return true;\n}\n'%(H,FL,C,A)
     yield 'f','%s%s%s%s    return true;\n}\n'%(H,C,FL.replace('pNamed->nFlags &= ~8','unsigned short& nFlags = pNamed->nFlags;\n    nFlags &= ~8'),A)
-    yield 'g','%s%s%s    Named_140F88940* pSame = pNamed;\n%s    return true;\n}\n'%(H,C,FL,A.replace('pNamed->','pSame->'))
-    T='    Text_140F88940* aTexts[] = { &pNamed->t68, &pNamed->tA0, &pNamed->t70, &pNamed->t80, &pNamed->t90 };\n    for (Text_140F88940* p : aTexts)\n        Fix_140F88940(*p);\n'
+    yield 'g','%s%s%s    Named_140F04610* pSame = pNamed;\n%s    return true;\n}\n'%(H,C,FL,A.replace('pNamed->','pSame->'))
+    T='    Text_140F04610* aTexts[] = { &pNamed->t68, &pNamed->tA0, &pNamed->t70, &pNamed->t80, &pNamed->t90 };\n    for (Text_140F04610* p : aTexts)\n        Fix_140F04610(*p);\n'
     yield 'h','%s%s%s%s    return true;\n}\n'%(H,C,FL,T)
     # bit field flags
     B=H.replace('    unsigned short nFlags;                  // 0x14\n','    unsigned short nLow : 3;                // 0x14\n    unsigned short bRaw : 1;\n    unsigned short nHigh : 12;\n')

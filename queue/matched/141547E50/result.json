@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141547E50",
+ "target": "sub_0000000141547E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141547E50::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141547E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9569669ff2a6b51226d512ae460b110fce0101de04e7953fec19e1d856dfa972",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:09:26",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb09",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 01:57:16",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

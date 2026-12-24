@@ -1,42 +1,67 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C247E0",
- "target": "Loader_140C247E0::sub_0000000140C247E0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Value_140C247E0::operator new, Value_140C247E0::Value_140C247E0, RefCount_140C247E0::Release, Owner_140C247E0::Owner_140C247E0, Owner_140C247E0::operator new, Pointer_140C247E0::Pointer_140C247E0, Pointer_140C247E0::~Pointer_140C247E0, Pointer_140C247E0::Swap, Pointer_140C247E0::Reset"
- ],
+ "target": "sub_0000000140C247E0",
+ "problems": [],
  "functions_verified": [
-  "0x000000014064AC10",
   "0x0000000140C247E0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "62443376a29c27c899f09b36727961ecc2897589a66cb701920833eeddb13ed3",
+ "source_sha256": "c7db1f0f757ce4e20d623fefdfe57bb62bfc495010c92b654c3aa7b4bb35ed23",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 11:08:41",
- "contributor": "claude",
- "chat": "2r-m19c",
- "attempts": 2,
+ "time": "2026-12-19 05:15:49",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb29",
+ "attempts": 1,
  "history": [
   {
-   "chat": "2r-m19c",
+   "chat": null,
    "contributor": "claude",
-   "claimed": "2026-12-22 10:43:32Z",
-   "released": "2026-12-22 10:53:58Z",
-   "reason": "2 bytes: the value at +0x40 is loaded into rax in the image, rcx in ours, right after the vtable store; everything else equal; see NOTES.md for what has no effect",
-   "compiles": 6,
-   "distance": 2,
-   "last_problem": "Loader_140C247E0::sub_0000000140C247E0: 2 byte(s) differ, first at +0x7a: ours 4e 40 48 89 4b 40 eb 02 / original 46 40 48 89 43 40 eb 02",
+   "claimed": "",
+   "released": "2026-12-13 00:02:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 23:08:59",
+   "released": "2026-12-13 23:09:48",
+   "reason": "twin of 0x000000014007F140 re-addressed, not equal: candidate.cpp:34: function sub_0000000140C20DE0 is declared void(void*) here but void(Owner_140C20DE0*) by its definition in 0x0000000140C20DE0; use that prototype, or say why it must differ with `//",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "best": true
   }
  ],
- "verifier": "claude",
- "verified": "2026-12-22 11:30:15"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:27:48Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

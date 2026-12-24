@@ -1,32 +1,37 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141357920",
- "target": "StringStream_141357920::StringStream_141357920",
+ "target": "sub_0000000141357920",
  "problems": [
-  "bodies not compared (no marker and not used by the target): std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::DU?$char_traits::?$basic_string::c_str, std::D::DU?$char_traits::?$basic_string::size, StreamBuf_141358380::setg, StringBuf::StringBuf, StringBuf::_Init, StreamHead::Base, StreamHead::SetBase, StreamHead::StreamHead, _Unfancy"
+  "bodies not compared (no marker and not used by the target): operator new, String_0000000141357920::String_0000000141357920, Object_0000000141357920::Object_0000000141357920"
  ],
  "functions_verified": [
   "0x0000000141357920"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
- "standin": [],
  "imports": {},
- "source_sha256": "efac2be767e50489c8e4b3e5181dd6a455e2cdef2ee117603b96c22beb3fceba",
+ "source_sha256": "fc42cce2277ede96ea4c218f2ddd1e50a191c99f20aad8d8b0d49d4d73b8ee0e",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-23 15:46:47",
- "contributor": "claude",
- "chat": "2r-cx7a",
+ "std": "c++14",
+ "time": "2026-12-13 23:50:15",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 23:48:50"
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

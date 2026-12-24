@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403346E0",
+ "target": "sub_00000001403346E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DynamicPath, Stamina, Town, Knockback, ClearSkill"
+ ],
+ "functions_verified": [
+  "0x00000001403346E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1f9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x21f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x245",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x26b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "19a17ce175e8ebeb412fa29a930d449b90ae8d085031ccdbfb60a75cf7b2da64",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:32:54",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:51:48"
+}

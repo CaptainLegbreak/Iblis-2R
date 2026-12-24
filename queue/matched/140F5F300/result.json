@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F5F300",
+ "target": "sub_0000000140F5F300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): View_FE35D0::View_FE35D0"
+ ],
+ "functions_verified": [
+  "0x0000000140F5F300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3bee9320cbffd0c419b0f9548a8551f084b011bcec538e2163e67bd7533dd4d8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:01:22",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

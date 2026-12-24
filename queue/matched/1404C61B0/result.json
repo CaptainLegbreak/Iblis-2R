@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C61B0",
+ "target": "sub_00000001404C61B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Sparse_1404C61B0::Contains"
+ ],
+ "functions_verified": [
+  "0x00000001404C61B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "712b231cb2601edf2e0adba23b1721fb3f981695a06540a965478e5cb9ee678f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:22:26",
+ "contributor": "claude",
+ "chat": "2r-f13m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11"
+}

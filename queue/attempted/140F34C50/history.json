@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:29:12Z",
+  "released": "2026-12-21 17:26:44Z",
+  "reason": "SSE value noise for four points (Perlin permutation table at 0x1415E86E0, values read as float rows indexed by perm hashes, trilinear lerp with raw fractions). Same instructions as the original; 157 diff lines are register choice and scheduling: the original keeps the permutation table pointer in rbx from the prologue and the output pointer in r11, and re-reads points[0] from memory for each offset. Notes: the transpose is integer unpacks (punpck*dq + movlhps/movhlps), not _MM_TRANSPOSE4_PS; points are aligned __m128 (subps with a memory operand); x index via movq (_mm_cvtsi128_si64).",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F34C50: ours is 407 bytes, the original is 404",
+  "best": true
+ }
+]

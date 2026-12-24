@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014134F510",
+ "target": "Object_14134F510::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::BytesSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x9b5c1ec1::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0x9b5c1ec1::UnknownFieldSet_field_count, google::protobuf::internal::?A0x9b5c1ec1::WireFormat_ComputeUnknownFieldsSize, Message_141351350::has_field1, Message_141351350::field1, Message_141351350::has_field2, Message_141351350::field2, Message_141351350::unknown_fields, Message_141351350::ByteSize, MessageSizeNoVirtual, Object_14134F510::has_field1, Object_14134F510::field1, Object_14134F510::has_field2, Object_14134F510::field2, Object_14134F510::has_field3, Object_14134F510::field3, Object_14134F510::has_field4, Object_14134F510::field4, Object_14134F510::has_field5, Object_14134F510::field5, Object_14134F510::has_field6, Object_14134F510::field6, Object_14134F510::has_field7, Object_14134F510::field7, Object_14134F510::has_field8, Object_14134F510::field8, Object_14134F510::has_field9, Object_14134F510::field9, Object_14134F510::has_field11, Object_14134F510::field11, Object_14134F510::field10_size, Object_14134F510::field10, Object_14134F510::unknown_fields, VMessage_141351350::?$RepeatedPtrField::size, VMessage_141351350::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x000000014134F510",
+  "0x0000000141351350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63e0642ecfc8808af48951c34dd040333ca0729cbccfaac7c9bd60b725d43bea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:01:41",
+ "contributor": "claude-cloud",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 00:19:08Z",
+   "released": "2026-12-22 00:23:18Z",
+   "reason": "callee 0x141351350 still open; needs r8-r11 technique once it is matched (layout solved, see NOTES)",
+   "compiles": 2,
+   "distance": 1015,
+   "last_problem": "Object_14134F510::ByteSize: ours is 743 bytes, the original is 758",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

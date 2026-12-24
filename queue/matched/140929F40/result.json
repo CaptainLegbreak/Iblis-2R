@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140929F40",
+ "target": "Owner_99CB80::sub_0000000140929F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback::Reset, Handle_99CB80::Reset, Array_99CB80::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140929F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7aa5ebfb69f86d121a9735af3c0f8c51576267ab3f6336b0e70059375134247f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:07:54",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

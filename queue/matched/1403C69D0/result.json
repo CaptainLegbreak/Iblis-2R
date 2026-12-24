@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C69D0",
+ "target": "sub_00000001403C69D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array::operator[], Array::push_back, UArray::?$back_insert_iterator::operator=, UArray::?$back_insert_iterator::operator*, UArray::?$back_insert_iterator::operator++, <lambda_a479dfac6aa191fad9702c5e0e863dd8>::operator(), copy_if, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped_unverified, _Seek_wrapped, forward"
+ ],
+ "functions_verified": [
+  "0x00000001403C69D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "51faa91caa4628c73b7347ed1333c3c2bcc95671e72dc8d4b25c1fade9b2a471",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:04:30",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

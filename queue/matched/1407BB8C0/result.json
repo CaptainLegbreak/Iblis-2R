@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407BB8C0",
+ "target": "sub_00000001407BB8C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dense_1407BB8C0::PopBack, SparseSlot_1407BB8C0"
+ ],
+ "functions_verified": [
+  "0x00000001407BB8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a4baedd01b6845c9186592fe04501e6aa237baabf93bd27ee6a7c3bca9d6c5ba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:04:32",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38"
+}

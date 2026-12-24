@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:23:38",
+  "released": "2026-12-13 23:26:58",
+  "reason": "Calls go through the control-flow-guard dispatch, which these flags do not produce",
+  "compiles": 2,
+  "distance": 1059,
+  "last_problem": "sub_000000014154D3E4: ours is 3 bytes, the original is 62",
+  "best": true
+ },
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:38:07",
+  "released": "2026-12-19 20:39:44",
+  "reason": "Ported from its shape twin 0x140362570 (same instructions); result DIFF: sub_000000014154D3E4: ours is 63 bytes, the original is 62",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014154D3E4: ours is 63 bytes, the original is 62",
+  "best": true
+ }
+]

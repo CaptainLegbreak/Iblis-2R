@@ -1,46 +1,50 @@
-#include <new>
+// 0x00000001411CBCD0  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
+// callable that wraps sub_0000000140CE3080; a thread that finds it running sleeps until it finishes.
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
+#pragma intrinsic(_InterlockedCompareExchange64)
 
-struct Message_1411CB960
+struct sub_00000001406A25B0_Callable;
+typedef void (*sub_00000001406A25B0_InvokeFn)(sub_00000001406A25B0_Callable* pThis);
+struct sub_00000001406A25B0_CallableVtbl
 {
-    Message_1411CB960();   // 0x00000001411CB960
+    void* pfnSlot0;
+    sub_00000001406A25B0_InvokeFn pfnInvoke;   // 0x08
+};
+struct sub_00000001406A25B0_Callable
+{
+    const sub_00000001406A25B0_CallableVtbl* pVtbl;   // 0x00
+    void (*pfnTarget)();                              // 0x08
+    bool bDone;                                       // 0x10
 };
 
-// Installs the default allocator on first use (inlined into each caller).
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
+void sub_0000000140CE3080();   // 0x00000001411CB8C0
+extern const sub_00000001406A25B0_CallableVtbl g_000000014167D870;   // 0x000000014167D870
+extern volatile long long g_0000000141E78320;   // 0x0000000141E78320
 
-// Allocates a 0x80 byte object through the default allocator and constructs it.
 // 0x00000001411CBCD0
-void* sub_00000001411CBCD0()
+void sub_00000001411CBCD0(void* p1, void* p2)   // callers pass two arguments that it does not use
 {
-    void* pMemory = GetAllocator()->Alloc(0x80, 16);
-    if (pMemory)
+    if (g_0000000141E78320 == 2)
+        return;
+    sub_00000001406A25B0_Callable tCallable;
+    tCallable.pVtbl = &g_000000014167D870;
+    tCallable.pfnTarget = sub_0000000140CE3080;
+    tCallable.bDone = false;
+    if (g_0000000141E78320 == 2)
+        return;
+    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141E78320, 1, 0);
+    if (nPrevious == 0)
     {
-        return ((void*)new (pMemory) Message_1411CB960());
+        tCallable.pVtbl->pfnInvoke(&tCallable);
+        g_0000000141E78320 = 2;
+        return;
     }
-
-    return 0;
+    if (nPrevious != 1)
+        return;
+    do
+    {
+        Sleep(0);
+    } while (g_0000000141E78320 == 1);
 }

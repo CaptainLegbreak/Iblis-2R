@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141075680",
+ "target": "Impl_141075680::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Message_00000001410F1350::Message_00000001410F1350, Message_00000001411A9510::Message_00000001411A9510, Function_141075680::Function_141075680, Bound_141075680::Bound_141075680, Holder_141075680::Holder_141075680, Impl_141075680::Impl_141075680"
+ ],
+ "functions_verified": [
+  "0x0000000141075680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb8ed56258031998ace6d9af3485cc8b62a6410f6ce2927cf0efbaac48058283",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:40:47",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 11:18:17",
+   "released": "2026-12-13 11:20:24",
+   "reason": "flags zero comes from a separate eax in retail (2 bytes); see NOTES",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_0000000141075680: ours is 162 bytes, the original is 164",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

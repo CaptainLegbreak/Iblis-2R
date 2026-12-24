@@ -1,246 +1,216 @@
 #include <new>
-#include <string.h>
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Lock_141370F20
-{
-    virtual void Slot0();
-    virtual void Enter(int n);
-    virtual void Leave();
-};
-struct Guard_141370F20
-{
-    Lock_141370F20* p;
-
-    Guard_141370F20(Lock_141370F20* pLock) : p(pLock) { p->Enter(0); }
-    ~Guard_141370F20() { p->Leave(); }
-};
-
-union Tagged14005F1C0
-{
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
-};
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-
-struct Payload_1413832F0;
-struct Client_1413B4CD0
-{
-    void sub_0000000141401BC0(void* pTarget, Payload_1413832F0& tHandler);   // 0x0000000141401BC0
-
-    char unk0x00[0x28];
-};
-
-struct Target_141370F20
+struct PayloadInfo_14007FF80;
+struct IPayload_14007FF80
 {
     virtual void Destroy(int nFlags);
+    virtual void Unknown08();
+    virtual void GetInfo(PayloadInfo_14007FF80* pInfo);
+    virtual void MoveTo(void* pWhere);
 };
-// A callable kept inline, its vtable first, or on the heap behind a pointer whose lowest bit is set.
-struct Callback_141370F20
-{
-    unsigned long long aWords[5];           // 0x00
 
-    ~Callback_141370F20()
+union Tagged14005F1C0 { unsigned char bHeap : 1; unsigned long long nValue; };
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
+
+// Bit 0 set: the slot holds a heap pointer (1 alone is empty); clear: the object lives in the slot itself.
+struct Slot_14007FF80
+{
+    unsigned long long nValue;
+
+    IPayload_14007FF80* Get()
     {
-        Target_141370F20* pTarget = (*reinterpret_cast<const unsigned char*>(aWords) & 1)
-            ? reinterpret_cast<Target_141370F20*>(aWords[0] & ~1ull)
-            : reinterpret_cast<Target_141370F20*>(this);
-        if (pTarget)
+        return (*(unsigned char*)&nValue & 1) ? (IPayload_14007FF80*)(nValue & ~1ull) : (IPayload_14007FF80*)this;
+    }
+};
+void sub_000000014007FF80(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014007FF80
+// iblis: differs it returns pTo, which no caller here uses
+
+// A callable: a function object of up to 40 bytes stored in place, or a pointer to one on the heap.
+struct IAllocator_415AEB00;
+struct IAllocatorVtbl_85FD60
+{
+    void* pSlots[4];
+    void (*Free)(IAllocator_415AEB00* pThis, void* pMemory);
+};
+struct IAllocator_415AEB00
+{
+    IAllocatorVtbl_85FD60* pVtbl;
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+inline void* AllocPayload_14007FF80(unsigned long long nSize)
+{
+    IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+    void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator->pVtbl->pSlots[1];
+    return pfnAlloc(pAllocator, nSize, 16);
+}
+
+struct Payload_1412F4B00;
+struct PayloadSlot_141095C00;
+void sub_0000000141095C00(PayloadSlot_141095C00* pThis, PayloadSlot_141095C00* pOther);   // 0x0000000141095C00
+
+template <typename F> struct Callable_141370F20;
+struct Payload_1412F4B00
+{
+    unsigned long long nValue;
+    char aStorage[32];
+
+    __forceinline Payload_1412F4B00() { nValue = 1; }
+    Payload_1412F4B00(const Payload_1412F4B00& other);   // 0x000000014007E0E0
+
+    // Owns the storage of a function object until the object has been constructed in it.
+    struct Storage
+    {
+        void* pWhere;
+        void* pInPlace;
+
+        __forceinline Storage(void* p, void* pSlot) : pWhere(p), pInPlace(pSlot) {}
+        __forceinline ~Storage()
         {
-            pTarget->Destroy(0);
-            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
+            if (pWhere && pWhere != pInPlace)
+            {
+                IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+                pAllocator->pVtbl->Free(pAllocator, pWhere);
+            }
+        }
+        __forceinline void Release() { pWhere = nullptr; }
+    };
+    template <typename F> __forceinline Payload_1412F4B00(F tFunction)
+    {
+        nValue = 1;
+        void* pWhere;
+        if (sizeof(Callable_141370F20<F>) <= sizeof(*this))
+            pWhere = this;
+        else
+            pWhere = AllocPayload_14007FF80(sizeof(Callable_141370F20<F>));
+        if (pWhere != this)
+            nValue = (unsigned long long)pWhere | 1;
+        Storage tStorage(pWhere, this);
+        new (tStorage.pWhere) Callable_141370F20<F>(tFunction);
+        tStorage.Release();
+    }
+    __forceinline ~Payload_1412F4B00() { Clear(); }
+    __forceinline void Swap(Payload_1412F4B00& other) { sub_0000000141095C00((PayloadSlot_141095C00*)this, (PayloadSlot_141095C00*)&other); }
+    __forceinline IPayload_14007FF80* Get() { return ((Slot_14007FF80*)this)->Get(); }
+    __forceinline void Clear()
+    {
+        IPayload_14007FF80* pObject = Get();
+        if (pObject)
+        {
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)this);
         }
     }
-};
-
-struct Group_141370F20
-{
-    char unk0x00[0x14];
-    bool bOpen;                             // 0x14
-};
-struct Node_141370F20
-{
-    Node_141370F20* pNext;                 // 0x00
-    unsigned long long nKey;                // 0x08
-    Group_141370F20* pGroup;               // 0x10
-};
-struct Iterator_141371730
-{
-    struct Node_141370F20* pNode;             // 0x00
-    void* pBucket;                          // 0x08
-    void* pBucketsEnd;                      // 0x10
-};
-struct Map_141371730
-{
-    Iterator_141371730 sub_0000000141371730(unsigned long long nKey);   // 0x0000000141371730
-};
-struct Listener_141370F20
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Failed(unsigned long long nContext, unsigned long long nError, const char* pText);
-};
-struct Service_141370F20
-{
-    char unk0x00[8];
-    Client_1413B4CD0 tClient;               // 0x08
-    Listener_141370F20 tListener;          // 0x30
-    char unk0x38[0x68 - 0x38];
-    bool bReady;                            // 0x68
-    char unk0x69[7];
-    Map_141371730 tMap;                     // 0x70
-
-    Node_141370F20* Find(unsigned long long nKey)
+    template <typename F> __forceinline Payload_1412F4B00& operator=(const F& f) { Payload_1412F4B00(f).Swap(*this); return *this; }
+    __forceinline Payload_1412F4B00& operator=(Payload_1412F4B00&& other)
     {
-        Iterator_141371730 tFound = tMap.sub_0000000141371730(nKey);
-        return tFound.pNode;
-    }
-    Lock_141370F20* GetLock() { return *reinterpret_cast<Lock_141370F20**>(reinterpret_cast<char*>(this) + 0x28); }
-};
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-struct Text_141370F20
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aBuffer[16];                       // 0x18
-
-    Text_141370F20() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[0] = 0; }
-    ~Text_141370F20()
-    {
-        if ((long long)nCapacity >= 0)
-        {
-            char* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
+        Clear();
+        sub_000000014007FF80(&nValue, &other.nValue);
+        return *this;
     }
 };
-struct Array_140724520;
-void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
-struct RepeatedPtrField_141370F20
-{
-    void** ppElements;                      // 0x00
-    int nCurrent;                           // 0x08
-    int nAllocated;                         // 0x0C
-    int nTotal;                             // 0x10
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
+// iblis: differs the compiler declares it this way itself
 
-    RepeatedPtrField_141370F20() : ppElements(nullptr), nCurrent(0), nAllocated(0), nTotal(0) {}
-    ~RepeatedPtrField_141370F20() { sub_0000000140724520(reinterpret_cast<Array_140724520*>(this)); }
-};
-struct Message_141372600;
-struct RepeatedPtrField_141372600;
-Message_141372600* sub_0000000141372600(RepeatedPtrField_141372600* pField);   // 0x0000000141372600
-struct Object_14151BF90;
-void sub_000000014136DF90(Object_14151BF90* pThis, const char* pValue);   // 0x000000014136DF90
-struct Writer_1414F1ED0;
-void sub_000000014136E050(Writer_1414F1ED0* pThis, const char* pValue);   // 0x000000014136E050
-struct Base_141370F20
+// The interface of the function objects a payload holds.
+struct CallableBase_141370F20   // vtable 0x000000014162B7F8
 {
-    virtual void Slot0();   // 0x0000000140711E00
-
-    ~Base_141370F20() {}
+    __forceinline CallableBase_141370F20() {}
+    virtual void Destroy(int nFlags);   // 0x000000014005F160
+    virtual void Invoke() = 0;
+    virtual void GetInfo(PayloadInfo_14007FF80* pInfo) const = 0;
+    virtual void MoveTo(void* pWhere) = 0;
+    virtual void CopyTo(void* pWhere) const = 0;
 };
-struct Request_141370F20 : Base_141370F20
+// One function object behind that interface.
+template <typename F> struct Callable_141370F20 : CallableBase_141370F20, F
 {
-    Text_141370F20 tUnknownFields;         // 0x08
-    unsigned int aHasBits[1];               // 0x30
-    int nCachedSize;                        // 0x34
-    unsigned long long nKey;                // 0x38
-    RepeatedPtrField_141370F20 tItems;     // 0x40
-
-    Request_141370F20()
-    {
-        nCachedSize = 0;
-        nKey = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    ~Request_141370F20() {}
-    void Slot0() override;   // 0x000000014140CF40
-    void SetKey(unsigned long long n) { aHasBits[0] |= 1; nKey = n; }
-    Message_141372600* AddItem() { return sub_0000000141372600(reinterpret_cast<RepeatedPtrField_141372600*>(&tItems)); }
-};
-struct Item_141370F20
-{
-    virtual void Slot0();
-    virtual const char* GetName();
-    virtual const char* GetValue();
-};
-struct Items_141370F20
-{
-    virtual void Slot0();
-    virtual unsigned short GetCount();
-    virtual Item_141370F20** GetItems();
-};
-struct Bound_141370F20
-{
-    Service_141370F20* pService;           // 0x00
-    unsigned long long nContext;            // 0x08
-};
-struct ImplBase_141370F20
-{
-    virtual void DeletingDestructor();   // 0x0000000140322CB0
-};
-// The callable: its captures behind its vtable.
-struct Impl_141370F20 : ImplBase_141370F20, Bound_141370F20
-{
-    Impl_141370F20(const Bound_141370F20& t) : Bound_141370F20(t) {}
-    void DeletingDestructor() override;   // 0x000000014005F330
-};
-struct Callback2_141370F20 : Callback_141370F20
-{
-    Callback2_141370F20(const Bound_141370F20& t) { new (aWords) Impl_141370F20(t); }
+    __forceinline Callable_141370F20(const F& other) : F(other) {}
+    void Destroy(int nFlags) override;
+    void Invoke() override;
+    void GetInfo(PayloadInfo_14007FF80* pInfo) const override;
+    void MoveTo(void* pWhere) override;
+    void CopyTo(void* pWhere) const override;
 };
 
-// Sends a list of names and values for an open group, or says why it can't.
+// The captureless callbacks.
+struct Fn30_141370F20 {};
+struct Fn58_141370F20 {};
+struct FnD0_141370F20 {};
+struct FnF8_141370F20 {};
+
+struct ITransport_141370F20;
+
+// The function object a finished request calls: the caller's callback and the transport.
+struct Handler_141370F20
+{
+    Payload_1412F4B00 tCallback;            // 0x00
+    ITransport_141370F20* pTransport;       // 0x28
+
+    __forceinline Handler_141370F20(const Payload_1412F4B00& other, ITransport_141370F20* p) : tCallback(other), pTransport(p) {}
+    __forceinline Handler_141370F20(const Handler_141370F20& other) : tCallback(other.tCallback), pTransport(other.pTransport) {}
+};
+
+template <> void Callable_141370F20<Fn30_141370F20>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141370F20<Fn30_141370F20>::Invoke();   // 0x0000000141371940
+template <> void Callable_141370F20<Fn30_141370F20>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141370F20<Fn30_141370F20>::MoveTo(void* pWhere);   // 0x0000000141371930
+template <> void Callable_141370F20<Fn30_141370F20>::CopyTo(void* pWhere) const;   // 0x0000000141371930
+template <> void Callable_141370F20<Fn58_141370F20>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141370F20<Fn58_141370F20>::Invoke();   // 0x0000000141326050
+template <> void Callable_141370F20<Fn58_141370F20>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141370F20<Fn58_141370F20>::MoveTo(void* pWhere);   // 0x0000000141326040
+template <> void Callable_141370F20<Fn58_141370F20>::CopyTo(void* pWhere) const;   // 0x0000000141326040
+template <> void Callable_141370F20<Handler_141370F20>::Destroy(int nFlags);   // 0x000000014108C7C0
+template <> void Callable_141370F20<Handler_141370F20>::Invoke();   // 0x00000001413258B0
+template <> void Callable_141370F20<Handler_141370F20>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140488EC0
+template <> void Callable_141370F20<Handler_141370F20>::MoveTo(void* pWhere);   // 0x0000000141325850
+template <> void Callable_141370F20<Handler_141370F20>::CopyTo(void* pWhere) const;   // 0x0000000141325850
+template <> void Callable_141370F20<FnD0_141370F20>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141370F20<FnD0_141370F20>::Invoke();   // 0x0000000141371990
+template <> void Callable_141370F20<FnD0_141370F20>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141370F20<FnD0_141370F20>::MoveTo(void* pWhere);   // 0x0000000141371980
+template <> void Callable_141370F20<FnD0_141370F20>::CopyTo(void* pWhere) const;   // 0x0000000141371980
+template <> void Callable_141370F20<FnF8_141370F20>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141370F20<FnF8_141370F20>::Invoke();   // 0x00000001413260A0
+template <> void Callable_141370F20<FnF8_141370F20>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141370F20<FnF8_141370F20>::MoveTo(void* pWhere);   // 0x0000000141326090
+template <> void Callable_141370F20<FnF8_141370F20>::CopyTo(void* pWhere) const;   // 0x0000000141326090
+
+__declspec(noreturn) void sub_000000014130A780(const char* szExpression, const char* szFile, int nLine);   // 0x000000014130A780
+// iblis: differs its matched body ignores the three arguments every caller passes
+
+struct Object_141370F20
+{
+    char unk0x00[0x30];
+    Payload_1412F4B00 tCallback30;          // 0x30
+    Payload_1412F4B00 tCallback58;          // 0x58
+    Payload_1412F4B00 tCallback80;          // 0x80
+    char unk0xa8[0x28];
+    Payload_1412F4B00 tCallbackD0;          // 0xD0
+    Payload_1412F4B00 tCallbackF8;          // 0xF8
+
+    void Start(ITransport_141370F20* transport, Payload_1412F4B00& tCallback);
+};
+
+// Installs the request's callbacks: tCallback is what the answer goes to, over transport.
 // 0x0000000141370F20
-void sub_0000000141370F20(Service_141370F20* pService, unsigned long long nContext, unsigned long long nKey, Items_141370F20* pItems)
+void Object_141370F20::Start(ITransport_141370F20* transport, Payload_1412F4B00& tCallback)
 {
-    Service_141370F20*& p = pService;   // inferred: a second name for the parameter keeps its register
-    Guard_141370F20 tGuard(p->GetLock());
-    if (!p->bReady)
+    IPayload_14007FF80* callback = tCallback.Get();
+    if (callback)
     {
-        p->tListener.Failed(nContext, 0x50000000Cull, g_00000001415F6C40);
-        return;
+        if (transport)
+        {
+            Handler_141370F20 tHandler(tCallback, transport);
+            tCallback30 = Payload_1412F4B00(Fn30_141370F20());
+            tCallback58 = Payload_1412F4B00(Fn58_141370F20());
+            tCallback80 = tHandler;
+            tCallbackD0 = FnD0_141370F20();
+            tCallbackF8 = FnF8_141370F20();
+            return;
+        }
+        sub_000000014130A780("ASSERT(transport)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14B);
     }
-    Node_141370F20* pNode = p->Find(nKey);
-    if (!pNode)
-    {
-        p->tListener.Failed(nContext, 0x500000007ull, g_00000001415F6C40);
-        return;
-    }
-    if (!pNode->pGroup->bOpen)
-    {
-        p->tListener.Failed(nContext, 0x500000019ull, g_00000001415F6C40);
-        return;
-    }
-    Item_141370F20** ppItems = pItems->GetItems();
-    Request_141370F20 tRequest;
-    tRequest.SetKey(nKey);
-    for (unsigned int i = 0; i < pItems->GetCount(); ++i)
-    {
-        Message_141372600* pItem = tRequest.AddItem();
-        sub_000000014136DF90(reinterpret_cast<Object_14151BF90*>(pItem), ppItems[i]->GetName());
-        sub_000000014136E050(reinterpret_cast<Writer_1414F1ED0*>(pItem), ppItems[i]->GetValue());
-    }
-    alignas(16) Bound_141370F20 tBound = {p, nContext};
-    p->tClient.sub_0000000141401BC0(&tRequest, reinterpret_cast<Payload_1413832F0&>(static_cast<Callback2_141370F20&&>(Callback2_141370F20(tBound))));
+    sub_000000014130A780("ASSERT(callback)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14A);
 }

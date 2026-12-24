@@ -3,7 +3,7 @@ import sys,re; sys.path.insert(0,'/home/claude/s')
 from q import D,off
 import capstone,json
 F={int(a,16):n for a,n,*_ in json.load(open('/home/claude/iblis-2r/build/functions.json'))['functions']}
-N={0x1403E5120:'InitMode',0x1403E4A40:'SetMode',0x14042C5B0:'Idle',0x14042C800:'WalkTo',0x14042C430:'UseSkill',0x14042C680:'IdleC680',0x14042C720:'IdleC720',0x1407C0760:'RetAddr',0x1407C0350:'Halt',0x1415765C8:'exit',0x140378760:'Refresh',0x140441530:'SetAiState',0x140399A60:'Kill',0x140339B40:'CmdGet',0x1403399D0:'CmdSet'}
+N={0x14038CB80:'InitMode',0x14038C4A0:'SetMode',0x1403D47E0:'Idle',0x1403D4A30:'WalkTo',0x1403D4660:'UseSkill',0x1403D48B0:'IdleC680',0x1403D4950:'IdleC720',0x14074FF70:'RetAddr',0x14074FB60:'Halt',0x1414E7F88:'exit',0x14032D070:'Refresh',0x1403F5EB0:'SetAiState',0x14034E540:'Kill',0x1402EF0E0:'CmdGet',0x1402EEF70:'CmdSet'}
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64)
 va=int(sys.argv[1],16); n=F[va]
 I=list(md.disasm(D[off(va):off(va)+n],va)); T={int(i.op_str,16) for i in I if i.mnemonic[0]=='j' and i.op_str.startswith('0x')}

@@ -1,20 +1,31 @@
-// bgs::protocol::account::v1::GetAccountPlatformRestrictionsRequest::MergeFrom, as protoc wrote it in account_service.pb.cc
+// bgs::protocol::channel::v1::MemberState::Clear, as protoc wrote it in channel_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/channel_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-// 0x00000001412182C0
-#line 7299 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\account_service.pb.cc"
-void bgs::protocol::account::v1::GetAccountPlatformRestrictionsRequest::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const GetAccountPlatformRestrictionsRequest* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const GetAccountPlatformRestrictionsRequest*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+// channel_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::channel::v1::MemberAccountInfo::Clear() {
+  if (has_battle_tag()) {
+    if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+      battle_tag_->clear();
+    }
   }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+// 0x00000001412182C0
+void bgs::protocol::channel::v1::MemberState::Clear() {
+  if (_has_bits_[0 / 32] & 12) {
+    privileges_ = GOOGLE_ULONGLONG(0);
+    if (has_info()) {
+      if (info_ != NULL) info_->::bgs::protocol::channel::v1::MemberAccountInfo::Clear();
+    }
+  }
+  attribute_.Clear();
+  role_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

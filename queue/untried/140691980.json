@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 02:47:16Z",
+  "reason": "reference-manager variant whose case 3 compares handles (null checks then ids at +4); same open problem as 0x14068EA30, see its NOTES"
+ }
+]

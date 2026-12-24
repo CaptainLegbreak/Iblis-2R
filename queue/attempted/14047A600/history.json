@@ -1,13 +1,12 @@
 [
  {
-  "chat": "2r-mkh0",
-  "contributor": "esk",
-  "claimed": "2026-12-24 03:37:17Z",
-  "released": "2026-12-24 03:45:20Z",
-  "reason": "Full4-input DiabRun1480 source; actualsuppliedmodern unsigned Ratio fixes1426to1471norm, readonlyequiv refused12/17. Preferredmodernbody/all4asserts/Damage180 RAII/fullAPI calls preserved; no exact.",
-  "compiles": 2,
-  "distance": 1019,
-  "last_problem": "SKILLS_SrvDo103_DiabRun: ours is 1499 bytes, the original is 1480",
-  "best": true
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 sub_000000014047A600+0x31: sub_0000000140759C80 is marked 0x140759c80 but the original uses 0x19756a662. That is outside the image: not a real target, but other",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014047A600+0x31: sub_0000000140759C80 is marked 0x140759c80 but the original uses 0x19756a662. That is outside the image: not a real target, but other"
  }
 ]

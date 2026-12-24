@@ -6,7 +6,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct Array_1400AD4E0;
+struct Array_14009C760;
 struct D2UnitStrc;
 struct D2UnitIdArrayStrc
 {
@@ -73,7 +73,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -81,19 +81,19 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
-D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nType, int nId);   // 0x00000001403772D0
-void sub_0000000140339C50(D2UnitStrc* pUnit);   // 0x0000000140339C50
-void sub_0000000140339DC0(D2UnitStrc* pUnit);   // 0x0000000140339DC0
-void sub_00000001400AD4E0(Array_1400AD4E0* pThis, unsigned long long nRequired);   // 0x00000001400AD4E0
-void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
-void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
-void Gfx(D2UnitStrc* pUnit, int nState);   // 0x000000014029D440
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nId);   // 0x000000014032BC80
+void sub_00000001402EF1F0(D2UnitStrc* pUnit);   // 0x00000001402EF1F0
+void sub_00000001402EF360(D2UnitStrc* pUnit);   // 0x00000001402EF360
+void sub_000000014009C760(Array_14009C760* pThis, unsigned long long nRequired);   // 0x000000014009C760
+void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
+void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0
+void Gfx(D2UnitStrc* pUnit, int nState);   // 0x0000000140255720
 
 inline void D2UnitIdArrayStrc::PushBack(const int& nItem)
 {
     const long long nIndex = &nItem - pData;
     if (nCount == nCapacity)
-        sub_00000001400AD4E0(reinterpret_cast<Array_1400AD4E0*>(this), nCapacity + 1);
+        sub_000000014009C760(reinterpret_cast<Array_14009C760*>(this), nCapacity + 1);
     int* pNew = pData + nCount;
     if (static_cast<unsigned long long>(nIndex) < nCount)
         *pNew = pData[nIndex];
@@ -132,7 +132,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     D2AiControlStrc* pAiControl = AIGENERAL_GetAiControl(pUnit);
     if (!pAiControl || !pAiControl->pGame)
         return nullptr;
-    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerType, pAiControl->dwOwnerGUID);
+    return sub_000000014032BC80(pAiControl->pGame, pAiControl->dwOwnerType, pAiControl->dwOwnerGUID);
 }
 
 inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
@@ -149,9 +149,9 @@ inline void AIGENERAL_FreeMinion(D2UnitStrc* pUnit)
     if (pOwner && pOwner->dwUnitType == 1)
     {
         if (pOwner == pUnit)
-            sub_0000000140339DC0(pUnit);
+            sub_00000001402EF360(pUnit);
         else
-            sub_0000000140339C50(pUnit);
+            sub_00000001402EF1F0(pUnit);
     }
 }
 
@@ -183,8 +183,8 @@ inline D2SkillsTxt* DATATBLS_GetSkillsTxtRecord(unsigned char nVersion, unsigned
 }
 
 // Gives a monster to a new owner: it leaves the old one, joins the new one's list, turns to their side and shows it.
-// 0x0000000140453320
-void sub_0000000140453320(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit)
+// 0x0000000140407BC0
+void sub_0000000140407BC0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit)
 {
     AIGENERAL_FreeMinion(pUnit);
     AIGENERAL_SetOwnerData(pGame, pUnit, UNITS_GetUnitId(pOwner), UNITS_GetUnitType(pOwner));
@@ -193,7 +193,7 @@ void sub_0000000140453320(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUn
         pOwnerControl->aMinions.PushBack(UNITS_GetUnitId(pUnit));
     if (pUnit)
         pUnit->dwFlagEx |= 0x80000000;
-    sub_0000000140379F40(pUnit, 2, 1);
+    sub_000000014032E850(pUnit, 2, 1);
     if (UNITS_GetUnitType(pUnit) == 1)
     {
         if (pUnit->pMonsterData)
@@ -206,6 +206,6 @@ void sub_0000000140453320(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUn
     const int nState = pSkillsTxt->wAuraTargetState;
     if (nState < 0)
         return;
-    sub_000000014029D1C0(pUnit, nState, 1);
+    sub_00000001402554A0(pUnit, nState, 1);
     Gfx(pUnit, nState);
 }

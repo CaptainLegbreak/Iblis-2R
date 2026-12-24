@@ -1,8 +1,158 @@
 #include "D2Assert.h"
-struct Game{char pad[0x104];unsigned char difficulty;};struct Holder{unsigned char*data;};struct QuestBits{void*unknown;Holder*holder;};struct PlayerData{char pad[0xa8];QuestBits*bits[1];};struct D2UnitStrc{int dwUnitType;char pad4[0xc];PlayerData*data;};
-struct QuestMap{unsigned short id;char pad2[2];int bit;};
-extern const QuestMap g_00000001419F0990[35]; // 0x00000001419F0990
-struct BitMask{unsigned char value;char pad[3];};
-extern const BitMask g_000000014165ABB0[8]; // 0x000000014165ABB0
+
+struct D2UnitStrc;
+
+struct D2GameStrc
+{
+    char _unk0x00[0x16C];
+    int nSkillUseCounter;                   // 0x16C
+};
+
+struct D2SkillsTxtId
+{
+    short nSkillId;                         // 0x00
+};
+
+struct D2SkillStrc
+{
+    D2SkillsTxtId* pSkillsTxt;              // 0x00
+    D2SkillStrc* pNextSkill;                // 0x08
+    char _unk0x10[0x38 - 0x10];
+    int nSkillLevel;                        // 0x38
+    char _unk0x3C[0x44 - 0x3C];
+    int nOwnerGUID;                         // 0x44
+    char _unk0x48[0x4C - 0x48];
+    int bExcludeFromHighest;                // 0x4C
+};
+
+struct D2SkillListStrc
+{
+    D2SkillStrc* pFirstSkill;               // 0x00
+};
+
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    char _unk0x04[0xD8 - 0x04];
+    D2GameStrc* pGame;                      // 0xD8
+    char _unk0xE0[0x100 - 0xE0];
+    D2SkillListStrc* pSkills;               // 0x100
+    char _unk0x108[0x12C - 0x108];
+    int dwOwnerGUID;                        // 0x12C
+    char _unk0x130[0x1BD - 0x130];
+    unsigned char nDataSet;                 // 0x1BD
+};
+
+struct Record_1401B7560
+{
+    char _unk0x00[0x24];
+    unsigned char nFlags[4];                // 0x24
+    char _unk0x28[0x4C - 0x28];
+    short wSrvDoFunc;                       // 0x4C
+};
+
+struct D2DataTablesStrc
+{
+    char _unk0x00[0x11F0];
+    int nSkillsTxtRecordCount;              // 0x11F0
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused08;                        // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+typedef int (*SKILLDOFUNCTION)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
+
+extern SKILLDOFUNCTION g_00000001415728B0[];   // 0x00000001415728B0
+void sub_0000000140248F70(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove);   // 0x0000000140248F70
+void sub_00000001402487B0(D2UnitStrc* pUnit, bool bRefresh);   // 0x00000001402487B0
+void sub_0000000140318D70(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140318D70
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
+
+// The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
+__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+
+inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+    {
+        return 0;
+    }
+    return pUnit->nDataSet;
+}
+
+inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
+{
+    if (!pUnit->pSkills)
+    {
+        return nullptr;
+    }
+
+    for (D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
+    {
+        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
+        {
+            return pSkill;
+        }
+    }
+    return nullptr;
+}
+
+inline int GAME_GetNextCastId(D2GameStrc* pGame)
+{
+    int nCastId = -1;
+    if (pGame)
+    {
+        nCastId = pGame->nSkillUseCounter == 0x7FFFFFFE ? 1 : pGame->nSkillUseCounter + 1;
+        pGame->nSkillUseCounter = nCastId;
+    }
+    return nCastId;
+}
+
+inline void SKILLS_RunDoFunction(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, SKILLDOFUNCTION pfDo)
+{
+    const int nCastId = pUnit->dwOwnerGUID;
+    pUnit->dwOwnerGUID = GAME_GetNextCastId(pUnit->pGame);
+    pfDo(pUnit->pGame, pUnit, nSkillId, nSkillLevel);
+    pUnit->dwOwnerGUID = nCastId;
+}
+
+// Gives a unit a skill at a level; a skill marked for it runs its server function at once.
+// After Iblis-Codex's D2GAME_SetSkills.
 // 0x0000000140369A60
-void sub_0000000140369A60(Game*game,D2UnitStrc*player,const unsigned short*ids,int count){D2_ASSERT(player);D2_ASSERT(player->dwUnitType==0);long long n=count;if(count>0){auto bits=player->data->bits[game->difficulty];long long i=0;do{int found=0;for(long long j=0;j<35;++j)if(g_00000001419F0990[j].id==ids[i]){found=g_00000001419F0990[j].bit;break;}long long bit=found;bits->holder->data[bit>>3]|=g_000000014165ABB0[bit&7].value;}while(++i<n);}}
+void D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove)
+{
+    const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
+    if (nSkillId >= 0 && nSkillId < DATATBLS_GetDataTables(nDataSet)->nSkillsTxtRecordCount)
+    {
+        sub_0000000140248F70(pUnit, nSkillId, nSkillLevel, bRemove);
+        sub_00000001402487B0(pUnit, true);
+        D2_ASSERT(pUnit);
+        if (pUnit->dwUnitType == 0)
+        {
+            sub_0000000140318D70(pUnit->pGame, pUnit);
+        }
+
+        Record_1401B7560* pSkillsTxtRecord = sub_0000000140067390(nDataSet, nSkillId);
+        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
+        if (pSkill && pSkillsTxtRecord && (pSkillsTxtRecord->nFlags[0] & 0x10))
+        {
+            const short nFunction = pSkillsTxtRecord->wSrvDoFunc;
+            if (nFunction >= 0 && nFunction < 91)
+            {
+                SKILLDOFUNCTION pfDo = g_00000001415728B0[nFunction];
+                if (pfDo)
+                {
+                    SKILLS_RunDoFunction(pUnit->pGame, pUnit, nSkillId, pSkill->nSkillLevel, pfDo);
+                }
+            }
+        }
+    }
+}

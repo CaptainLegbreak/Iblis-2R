@@ -82,27 +82,27 @@ class GameClientOpened_OpeningContext : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameClientOpened_OpeningContext* New() const;   // 0x000000014071A710
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071A9E0
+  GameClientOpened_OpeningContext* New() const;   // 0x00000001406AAA10
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406AACE0
   void CopyFrom(const GameClientOpened_OpeningContext& from);
   void MergeFrom(const GameClientOpened_OpeningContext& from);
-  void Clear();   // 0x000000014071A780
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406AAA80
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071A990
+  int ByteSize() const;   // 0x00000001406AAC90
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071A7F0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AAAF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071A8D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071A940
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406AABD0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406AAC40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071AC80
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406AAF80
 
   // nested types ----------------------------------------------------
 
@@ -130,14 +130,14 @@ class GameClientOpened_OpeningContext : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
 
   void InitAsDefaultInstance();
-  static GameClientOpened_OpeningContext* default_instance_;   // 0x0000000141DDCD30
+  static GameClientOpened_OpeningContext* default_instance_;   // 0x0000000141CEDB28
 };
 // -------------------------------------------------------------------
 
 class GameClientOpened : public ::google::protobuf::Message {
  public:
   GameClientOpened();
-  virtual ~GameClientOpened();   // 0x000000014071AD10
+  virtual ~GameClientOpened();   // 0x00000001406AB010
 
   GameClientOpened(const GameClientOpened& from);
 
@@ -161,27 +161,27 @@ class GameClientOpened : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GameClientOpened* New() const;   // 0x000000014071AE40
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071C4B0
+  GameClientOpened* New() const;   // 0x00000001406AB140
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406AC7B0
   void CopyFrom(const GameClientOpened& from);
   void MergeFrom(const GameClientOpened& from);
-  void Clear();   // 0x000000014071AEE0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406AB1E0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071C020
+  int ByteSize() const;   // 0x00000001406AC320
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071B100
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AB400
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071B600
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071BD20
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406AB900
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406AC020
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071CA00
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406ACD00
 
   // nested types ----------------------------------------------------
 
@@ -194,7 +194,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_opening_context();
   static const int kOpeningContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext& opening_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* mutable_opening_context();   // 0x0000000140719BE0
+  ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* mutable_opening_context();   // 0x00000001406A9EE0
   inline ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* release_opening_context();
   inline void set_allocated_opening_context(::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* opening_context);
 
@@ -203,7 +203,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140713480
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A3780
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -212,7 +212,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x0000000140713540
+  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x00000001406A3840
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
 
@@ -221,7 +221,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x00000001407135F0
+  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x00000001406A38F0
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
 
@@ -230,7 +230,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_memory_details();
   static const int kMemoryDetailsFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& memory_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x00000001407136B0
+  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x00000001406A39B0
   inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* release_memory_details();
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 
@@ -239,7 +239,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_accessibility_settings();
   static const int kAccessibilitySettingsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& accessibility_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* mutable_accessibility_settings();   // 0x0000000140713740
+  ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* mutable_accessibility_settings();   // 0x00000001406A3A40
   inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* release_accessibility_settings();
   inline void set_allocated_accessibility_settings(::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* accessibility_settings);
 
@@ -248,7 +248,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_audio_settings();
   static const int kAudioSettingsFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& audio_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x00000001407137D0
+  ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x00000001406A3AD0
   inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* release_audio_settings();
   inline void set_allocated_audio_settings(::Blizzard::Telemetry::Fenway::Client::AudioSettings* audio_settings);
 
@@ -257,7 +257,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_automap_settings();
   static const int kAutomapSettingsFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000140713840
+  ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x00000001406A3B40
   inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* release_automap_settings();
   inline void set_allocated_automap_settings(::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* automap_settings);
 
@@ -266,7 +266,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_gameplay_settings();
   static const int kGameplaySettingsFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x00000001407138E0
+  ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x00000001406A3BE0
   inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* release_gameplay_settings();
   inline void set_allocated_gameplay_settings(::Blizzard::Telemetry::Fenway::Client::GameplaySettings* gameplay_settings);
 
@@ -275,7 +275,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_global_game_creation_settings();
   static const int kGlobalGameCreationSettingsFieldNumber = 10;
   inline const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& global_game_creation_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* mutable_global_game_creation_settings();   // 0x0000000140713970
+  ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* mutable_global_game_creation_settings();   // 0x00000001406A3C70
   inline ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* release_global_game_creation_settings();
   inline void set_allocated_global_game_creation_settings(::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* global_game_creation_settings);
 
@@ -284,7 +284,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_graphics_settings();
   static const int kGraphicsSettingsFieldNumber = 11;
   inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000140713A20
+  ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x00000001406A3D20
   inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* release_graphics_settings();
   inline void set_allocated_graphics_settings(::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* graphics_settings);
 
@@ -293,7 +293,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_online_game_creation_settings();
   static const int kOnlineGameCreationSettingsFieldNumber = 12;
   inline const ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings& online_game_creation_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* mutable_online_game_creation_settings();   // 0x0000000140713AE0
+  ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* mutable_online_game_creation_settings();   // 0x00000001406A3DE0
   inline ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* release_online_game_creation_settings();
   inline void set_allocated_online_game_creation_settings(::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* online_game_creation_settings);
 
@@ -302,7 +302,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   inline void clear_ui_settings();
   static const int kUiSettingsFieldNumber = 13;
   inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& ui_settings() const;
-  ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000140713BB0
+  ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x00000001406A3EB0
   inline ::Blizzard::Telemetry::Fenway::Client::UISettings* release_ui_settings();
   inline void set_allocated_ui_settings(::Blizzard::Telemetry::Fenway::Client::UISettings* ui_settings);
 
@@ -377,7 +377,7 @@ class GameClientOpened : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fgame_5fopened_2eproto();
 
   void InitAsDefaultInstance();
-  static GameClientOpened* default_instance_;   // 0x0000000141DDCD38
+  static GameClientOpened* default_instance_;   // 0x0000000141CEDB20
 };
 // ===================================================================
 
@@ -432,7 +432,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningCont
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.opening_context)
   return opening_context_ != NULL ? *opening_context_ : *default_instance_->opening_context_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_opening_context   // retail also has this accessor at 0x0000000140719BE0
+#ifndef IBLIS_KEPT_GameClientOpened_opening_context   // retail also has this accessor at 0x00000001406A9EE0
 inline ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* GameClientOpened::mutable_opening_context() {
   set_has_opening_context();
   if (opening_context_ == NULL) opening_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext;
@@ -475,7 +475,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& GameClientOpened::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_user_data   // retail also has this accessor at 0x0000000140713480
+#ifndef IBLIS_KEPT_GameClientOpened_user_data   // retail also has this accessor at 0x00000001406A3780
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* GameClientOpened::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -518,7 +518,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& GameClientOpened
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.cpu_details)
   return cpu_details_ != NULL ? *cpu_details_ : *default_instance_->cpu_details_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_cpu_details   // retail also has this accessor at 0x0000000140713540
+#ifndef IBLIS_KEPT_GameClientOpened_cpu_details   // retail also has this accessor at 0x00000001406A3840
 inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* GameClientOpened::mutable_cpu_details() {
   set_has_cpu_details();
   if (cpu_details_ == NULL) cpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::CpuDetails;
@@ -561,7 +561,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& GameClientOpened
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.gpu_details)
   return gpu_details_ != NULL ? *gpu_details_ : *default_instance_->gpu_details_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_gpu_details   // retail also has this accessor at 0x00000001407135F0
+#ifndef IBLIS_KEPT_GameClientOpened_gpu_details   // retail also has this accessor at 0x00000001406A38F0
 inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* GameClientOpened::mutable_gpu_details() {
   set_has_gpu_details();
   if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
@@ -604,7 +604,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& GameClientOpe
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.memory_details)
   return memory_details_ != NULL ? *memory_details_ : *default_instance_->memory_details_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_memory_details   // retail also has this accessor at 0x00000001407136B0
+#ifndef IBLIS_KEPT_GameClientOpened_memory_details   // retail also has this accessor at 0x00000001406A39B0
 inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* GameClientOpened::mutable_memory_details() {
   set_has_memory_details();
   if (memory_details_ == NULL) memory_details_ = new ::Blizzard::Telemetry::Fenway::Client::MemoryDetails;
@@ -647,7 +647,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& GameC
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.accessibility_settings)
   return accessibility_settings_ != NULL ? *accessibility_settings_ : *default_instance_->accessibility_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_accessibility_settings   // retail also has this accessor at 0x0000000140713740
+#ifndef IBLIS_KEPT_GameClientOpened_accessibility_settings   // retail also has this accessor at 0x00000001406A3A40
 inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* GameClientOpened::mutable_accessibility_settings() {
   set_has_accessibility_settings();
   if (accessibility_settings_ == NULL) accessibility_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings;
@@ -690,7 +690,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& GameClientOpe
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.audio_settings)
   return audio_settings_ != NULL ? *audio_settings_ : *default_instance_->audio_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_audio_settings   // retail also has this accessor at 0x00000001407137D0
+#ifndef IBLIS_KEPT_GameClientOpened_audio_settings   // retail also has this accessor at 0x00000001406A3AD0
 inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* GameClientOpened::mutable_audio_settings() {
   set_has_audio_settings();
   if (audio_settings_ == NULL) audio_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AudioSettings;
@@ -733,7 +733,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& GameClientO
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.automap_settings)
   return automap_settings_ != NULL ? *automap_settings_ : *default_instance_->automap_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_automap_settings   // retail also has this accessor at 0x0000000140713840
+#ifndef IBLIS_KEPT_GameClientOpened_automap_settings   // retail also has this accessor at 0x00000001406A3B40
 inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* GameClientOpened::mutable_automap_settings() {
   set_has_automap_settings();
   if (automap_settings_ == NULL) automap_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings;
@@ -776,7 +776,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& GameClient
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.gameplay_settings)
   return gameplay_settings_ != NULL ? *gameplay_settings_ : *default_instance_->gameplay_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_gameplay_settings   // retail also has this accessor at 0x00000001407138E0
+#ifndef IBLIS_KEPT_GameClientOpened_gameplay_settings   // retail also has this accessor at 0x00000001406A3BE0
 inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* GameClientOpened::mutable_gameplay_settings() {
   set_has_gameplay_settings();
   if (gameplay_settings_ == NULL) gameplay_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GameplaySettings;
@@ -819,7 +819,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings& 
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.global_game_creation_settings)
   return global_game_creation_settings_ != NULL ? *global_game_creation_settings_ : *default_instance_->global_game_creation_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_global_game_creation_settings   // retail also has this accessor at 0x0000000140713970
+#ifndef IBLIS_KEPT_GameClientOpened_global_game_creation_settings   // retail also has this accessor at 0x00000001406A3C70
 inline ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* GameClientOpened::mutable_global_game_creation_settings() {
   set_has_global_game_creation_settings();
   if (global_game_creation_settings_ == NULL) global_game_creation_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings;
@@ -862,7 +862,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& GameClient
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.graphics_settings)
   return graphics_settings_ != NULL ? *graphics_settings_ : *default_instance_->graphics_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_graphics_settings   // retail also has this accessor at 0x0000000140713A20
+#ifndef IBLIS_KEPT_GameClientOpened_graphics_settings   // retail also has this accessor at 0x00000001406A3D20
 inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* GameClientOpened::mutable_graphics_settings() {
   set_has_graphics_settings();
   if (graphics_settings_ == NULL) graphics_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings;
@@ -905,7 +905,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings& 
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.online_game_creation_settings)
   return online_game_creation_settings_ != NULL ? *online_game_creation_settings_ : *default_instance_->online_game_creation_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_online_game_creation_settings   // retail also has this accessor at 0x0000000140713AE0
+#ifndef IBLIS_KEPT_GameClientOpened_online_game_creation_settings   // retail also has this accessor at 0x00000001406A3DE0
 inline ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* GameClientOpened::mutable_online_game_creation_settings() {
   set_has_online_game_creation_settings();
   if (online_game_creation_settings_ == NULL) online_game_creation_settings_ = new ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings;
@@ -948,7 +948,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& GameClientOpened
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameClientOpened.ui_settings)
   return ui_settings_ != NULL ? *ui_settings_ : *default_instance_->ui_settings_;
 }
-#ifndef IBLIS_KEPT_GameClientOpened_ui_settings   // retail also has this accessor at 0x0000000140713BB0
+#ifndef IBLIS_KEPT_GameClientOpened_ui_settings   // retail also has this accessor at 0x00000001406A3EB0
 inline ::Blizzard::Telemetry::Fenway::Client::UISettings* GameClientOpened::mutable_ui_settings() {
   set_has_ui_settings();
   if (ui_settings_ == NULL) ui_settings_ = new ::Blizzard::Telemetry::Fenway::Client::UISettings;

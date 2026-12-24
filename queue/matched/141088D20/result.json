@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141088D20",
+ "target": "Impl_141088D20::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Message_00000001410F2100::Message_00000001410F2100, Message_0000000141118C70::Message_0000000141118C70, Message_0000000141119D50::Message_0000000141119D50, Bound_141088D20::Bound_141088D20, Holder_141088D20::Holder_141088D20, Impl_141088D20::Impl_141088D20"
+ ],
+ "functions_verified": [
+  "0x0000000141088D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56b54ed579900e610c095f2ff20ad705f204205935efb9e91123da34933f4ec8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:25:20",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 13:37:56",
+   "released": "2026-12-13 13:38:54",
+   "reason": "held-value scheduling family (CE390); see 1410897F0 NOTES",
+   "compiles": 1,
+   "distance": 1049,
+   "last_problem": "sub_0000000141088D20: ours is 162 bytes, the original is 211",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

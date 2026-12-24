@@ -1,0 +1,6 @@
+// Stores a pointer into slot nIndex of the table at nOffset + 0x20 inside the block.
+// 0x00000001409B85F0
+void sub_00000001409B85F0(void* pUnused, char* pBlock, unsigned int nOffset, unsigned int nIndex, void* pValue)
+{
+    ((void**)(pBlock + nOffset + 0x20))[nIndex] = pValue;
+}

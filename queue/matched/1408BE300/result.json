@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408BE300",
+ "target": "sub_00000001408BE300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindId"
+ ],
+ "functions_verified": [
+  "0x00000001408BE300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9353f6431c910d8da4fc80f984521a247073fe05e1538a1d402bd6ff53f7afdc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:07:27",
+ "contributor": "claude",
+ "chat": "2r-l5q3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

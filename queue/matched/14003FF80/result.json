@@ -7,30 +7,13 @@
   "0x000000014003FF80"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {
-  "InitializeSRWLock": "0x00000001415DC548"
- },
- "source_sha256": "cb17cf5e90ef5e0705aefe5c17ca3ad875071dcd2c4351f9cd2d5ac279961f3a",
+ "source_sha256": "7eea239259ac945d17e31714b52c6e36e84b2a7c4ed75a939eac3dfa378ae7bf",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 21:49:42",
+ "time": "2026-12-11 14:36:59",
  "contributor": "claude",
- "chat": "2r-w2zu",
- "attempts": 1,
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:11:42",
- "reworks": [
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-11 18:19:37"
 }

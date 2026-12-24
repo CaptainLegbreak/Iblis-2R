@@ -1,11 +1,54 @@
-// Written by port/gen2.py from the disassembly.
-
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-
-// 0x0000000141428C40
-void* sub_0000000141428C40(void* pThis, void* pOut)
+struct IAllocator
 {
-    sub_000000014005CDA0((String_140035890*)pOut, "Blizzard.Telemetry.Fenway.D2RServices.Log", 41);
-    return pOut;
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+class Owned_141428C40
+{
+public:
+    virtual void Slot0();
+    virtual void* Destroy(unsigned int nFlags);
+};
+
+struct Holder_141428C40
+{
+    void* pVtbl;                            // 0x00
+    Owned_141428C40* pFirst;                // 0x08
+    Owned_141428C40* pSecond;               // 0x10
+};
+
+// Scalar deleting destructor: destroys the two owned objects (second first), then frees the holder on the default
+// allocator when bit 0 of nFlags asks for it.
+// 0x0000000141428C40
+Holder_141428C40* sub_0000000141428C40(Holder_141428C40* pThis, unsigned int nFlags)
+{
+    if (pThis->pSecond)
+        pThis->pSecond->Destroy(1);
+    if (pThis->pFirst)
+        pThis->pFirst->Destroy(1);
+    if (nFlags & 1)
+        GetAllocator()->Free(pThis);
+    return pThis;
 }

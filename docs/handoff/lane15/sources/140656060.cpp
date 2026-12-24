@@ -1,46 +1,46 @@
 // iblis: std:c++17
-void sub_00000001401619A0();   // 0x00000001401619A0
-struct Element_140079D20
+void sub_0000000140135760();   // 0x0000000140135760
+struct Element_14006EFD0
 {
-    ~Element_140079D20();   // 0x0000000140161DA0
+    ~Element_14006EFD0();   // 0x0000000140135B60
     char pad[0x1C8];
 };
-struct Member_140079D20
+struct Member_14006EFD0
 {
-    ~Member_140079D20();   // 0x0000000140085E30
+    ~Member_14006EFD0();   // 0x0000000140077120
     __declspec(align(16)) char pad[0x10];
 };
-struct Object_140079D20
+struct Object_14006EFD0
 {
-    Object_140079D20() { sub_00000001401619A0(); }
-    Element_140079D20 aElements[8];         // 0x000
+    Object_14006EFD0() { sub_0000000140135760(); }
+    Element_14006EFD0 aElements[8];         // 0x000
     char _unk0xE40[0x10];                   // 0xE40
-    Member_140079D20 tMember;               // 0xE50
+    Member_14006EFD0 tMember;               // 0xE50
 };
 
-void sub_0000000140089CE0(int nId, bool (*pfnCallback)());   // 0x0000000140089CE0
+void sub_000000014007AB40(int nId, bool (*pfnCallback)());   // 0x000000014007AB40
 
 // One registration: an id and its handler.
-struct Handler_140656060
+struct Handler_1405E6730
 {
     int nId;
     bool (*pfnCallback)();
 };
 
-extern const char g_00000001416590B0[];   // 0x00000001416590B0
-extern char g_0000000141991970[];   // 0x0000000141991970
+extern const char g_0000000141577310[];   // 0x0000000141577310
+extern char g_00000001418A2990[];   // 0x00000001418A2990
 
 // Registers the first table's 22 handlers, makes sure the shared object exists, then registers the second table's 9.
-// 0x0000000140656060
-void sub_0000000140656060()
+// 0x00000001405E6730
+void sub_00000001405E6730()
 {
-    const Handler_140656060* pHandler = (const Handler_140656060*)g_00000001416590B0;
+    const Handler_1405E6730* pHandler = (const Handler_1405E6730*)g_0000000141577310;
     for (int i = 0; i < 0x16; ++i, ++pHandler)
-        sub_0000000140089CE0(pHandler->nId, pHandler->pfnCallback);
+        sub_000000014007AB40(pHandler->nId, pHandler->pfnCallback);
 
-    static Object_140079D20 s_tObject;
+    static Object_14006EFD0 s_tObject;
 
-    pHandler = (const Handler_140656060*)g_0000000141991970;
+    pHandler = (const Handler_1405E6730*)g_00000001418A2990;
     for (int i = 0; i < 9; ++i, ++pHandler)
-        sub_0000000140089CE0(pHandler->nId, pHandler->pfnCallback);
+        sub_000000014007AB40(pHandler->nId, pHandler->pfnCallback);
 }

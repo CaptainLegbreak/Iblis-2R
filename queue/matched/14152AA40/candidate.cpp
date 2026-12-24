@@ -1,11 +1,12 @@
-// Written by port/gen2.py from the disassembly.
+// Written by port/autogen.py from the disassembly.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+void Member_14006EFD0(void* pObject);   // 0x0000000140077120
+// iblis: differs the callee only receives this object's address here
+struct BlzIntHashTable;
+extern BlzIntHashTable g_0000000141999E70;   // 0x0000000141999E70
 
 // 0x000000014152AA40
-void* sub_000000014152AA40(void* pThis, void* pOut)
+void sub_000000014152AA40()
 {
-    sub_000000014005CDA0((String_140035890*)pOut, "Blizzard.Telemetry.Standard.Network.UdpQualitySample", 52);
-    return pOut;
+    Member_14006EFD0(&g_0000000141999E70);
 }

@@ -1,7 +1,11 @@
-// iblis: std:c++17
-// opens a gap for one element at a place in the array, growing the storage when it is full
+// EnTT: basic_registry::assure<Component>: the component's pool, made on first use, with its poly_storage view.
 #include <new>
-struct IMemory_14053D810
+#include <cstring>
+#include <xmmintrin.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
+struct Registry_14066C7B0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -9,113 +13,157 @@ struct IMemory_14053D810
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IMemory_14053D810* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-// iblis: differs the same function, seen through the types this unit names
-
-struct Array_140534FB0;
-void* sub_0000000140534FB0(Array_140534FB0* pArray, unsigned long long nRequired);   // 0x0000000140534FB0
-
-// What an element holds after its first eight bytes.
-struct Body_14053D810
+struct AllocatorVtbl_1404CEF10
 {
-    void* a[0x55];
-
-    Body_14053D810(Body_14053D810&& tOther);   // 0x0000000140538630
-    ~Body_14053D810();   // 0x0000000140530660
+    void* pfnSlot0;
+    void* (*pfnAllocate)(Registry_14066C7B0* pThis, unsigned long long nSize, unsigned long long nAlignment);
 };
-struct Item_14053D810
-{
-    void* p00;                              // 0x00
-    Body_14053D810 t08;                            // 0x08
+Registry_14066C7B0* sub_000000014066C7B0();   // 0x000000014066C7B0
 
-    Item_14053D810(Item_14053D810&& tOther) : p00(tOther.p00), t08(static_cast<Body_14053D810&&>(tOther.t08)) {}
-    void MoveFrom(Item_14053D810& tOther);   // 0x00000001405393F0
-};
+int sub_000000014054A980();   // 0x000000014054A980
 
-// Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
-struct Gap_14053D810
-{
-    Item_14053D810* pFirst;                           // 0x00
-    Item_14053D810* pAssign;                          // 0x08
-    Item_14053D810* pLast;                            // 0x10
-};
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
 
+struct Storage_1405673A0;
+void* sub_00000001405673A0(int nOp, Storage_1405673A0* pSrc, void* pDst);   // 0x00000001405673A0
+void* sub_000000014055D730(void* pThis);   // 0x000000014055D730
+struct Any_1401777D0;
+void sub_000000014055D750(Any_1401777D0* pHolder, void* pArg1, void* pArg2, void* pArg3);   // 0x000000014055D750
+
+struct Ends_14053D810 { void* pEnd; void* pCapacity; };
 struct Vector_14053D810
 {
-    Item_14053D810* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
+    void* pBegin; Ends_14053D810 tEnds;
+    void ZeroV() { pBegin = nullptr; tEnds.pEnd = nullptr; *(void* volatile*)&tEnds.pCapacity = nullptr; }
+    void Zero() { pBegin = nullptr; tEnds.pEnd = nullptr; tEnds.pCapacity = nullptr; }
+};
+// entt::basic_sparse_set: the sparse pages and the packed entities (the component has no data).
+class __declspec(novtable) SparseSet_14053D810
+{
+public:
+    SparseSet_14053D810() { memset(&tSparse.tEnds, 0, 16); memset(&tPacked.tEnds, 0, 16); tSparse.ZeroV(); tPacked.ZeroV(); }
 
-    static __forceinline void DestroyRange(Item_14053D810* p, Item_14053D810* pEnd)
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void* Destroy(unsigned int nFlags) = 0;
+
+    Vector_14053D810 tSparse;              // 0x08
+    Vector_14053D810 tPacked;              // 0x20
+};
+
+// The component's storage: the sparse set, then its on_construct, on_destroy and on_update signals.
+class Pool_14053D810 : public SparseSet_14053D810
+{
+public:
+    Pool_14053D810() { tFirst.Zero(); tSecond.Zero(); tThird.Zero(); }
+
+    void Slot0() override;   // 0x0000000140063C80
+    void Slot1() override;   // 0x0000000140063C80
+    void Slot2() override;   // 0x0000000140063C80
+    void* Destroy(unsigned int nFlags) override;   // 0x0000000140176730
+
+    Vector_14053D810 tFirst;               // 0x38
+    Vector_14053D810 tSecond;              // 0x50
+    Vector_14053D810 tThird;               // 0x68
+};
+
+inline void* Allocate_14053D810(unsigned long long nSize, unsigned long long nAlignment)
+{
+    Registry_14066C7B0* pAllocator = sub_000000014066C7B0();
+    void* (*pfnAllocate)(Registry_14066C7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_1404CEF10**)pAllocator)->pfnAllocate;
+    return pfnAllocate(pAllocator, nSize, nAlignment);
+}
+
+typedef void* (*AnyVtable_14053D810)(int nOp, void* pSource, void* pDest);
+
+// poly_storage: a reference to the pool as a basic_any, with the table of the operations on it.
+struct StorageVtable_14053D810
+{
+    void* pfnFirst;                         // 0x00
+    void* pfnSecond;                        // 0x08
+
+    StorageVtable_14053D810(void* pfnA, void* pfnB)
     {
-        for (; p != pEnd; ++p)
-            p->~Item_14053D810();
+        pfnSecond = pfnB;
+        pfnFirst = pfnA;
     }
-    static __forceinline Item_14053D810* CopyRange(Item_14053D810* p, Item_14053D810* pEnd, Item_14053D810* pTo)
+};
+
+struct PolyStorage_14053D810
+{
+    AnyVtable_14053D810 pfnVtable;         // 0x00
+    void* pInstance;                        // 0x08
+    void* pUnused10;                        // 0x10
+    const StorageVtable_14053D810* pVtable;  // 0x18
+
+    static const StorageVtable_14053D810* GetVtable()
     {
-        for (; p != pEnd; ++pTo, ++p)
+        static StorageVtable_14053D810 s_tVtable((void*)&sub_000000014055D750, (void*)&sub_000000014055D730);
+        return &s_tVtable;
+    }
+    explicit PolyStorage_14053D810(Pool_14053D810* pPool)
+        : pfnVtable((AnyVtable_14053D810)&sub_00000001405673A0), pInstance(pPool), pVtable(GetVtable())
+    {
+    }
+    ~PolyStorage_14053D810() { pfnVtable(2, this, nullptr); }
+    PolyStorage_14053D810& operator=(PolyStorage_14053D810&& other)
+    {
+        sub_0000000140170700((Callable_140170700*)&other, (Callable_140170700*)this);
+        const StorageVtable_14053D810* pOther = other.pVtable;
+        other.pVtable = pVtable;
+        pVtable = pOther;
+        return *this;
+    }
+};
+
+struct PoolData_14053D810
+{
+    PolyStorage_14053D810 tPoly;           // 0x00
+    Pool_14053D810* pPool;                 // 0x20
+
+    void Reset(Pool_14053D810* pNew)
+    {
+        Pool_14053D810* pOld = pPool;
+        pPool = pNew;
+        if (pOld)
         {
-            Item_14053D810& tFrom = *p;
-            new (pTo) Item_14053D810(static_cast<Item_14053D810&&>(tFrom));
+            Registry_14066C7B0* pAllocator = sub_000000014066C7B0();
+            pOld->Destroy(0);
+            pAllocator->Free(pOld);
         }
-        return pTo;
     }
-    static __forceinline void MoveBackward(Item_14053D810* pFirst, Item_14053D810* pLast, Item_14053D810* pTo)
-    {
-        while (pLast != pFirst)
-            (--pTo)->MoveFrom(*--pLast);
-    }
-    Gap_14053D810 InsertGap(Item_14053D810* pWhere, unsigned long long nWanted);
+};
+
+struct Vector_140174EA0
+{
+    PoolData_14053D810* pBegin;            // 0x00
+    PoolData_14053D810* pEnd;              // 0x08
+    PoolData_14053D810* pCapacity;         // 0x10
+
+    unsigned long long size() const { return pEnd - pBegin; }
+};
+void sub_0000000140174EA0(Vector_140174EA0* pThis, unsigned long long nNewSize);   // 0x0000000140174EA0
+
+struct Registry_14053D810
+{
+    Vector_140174EA0 tPools;           // 0x00
+
+    Pool_14053D810& Assure();
 };
 
 // 0x000000014053D810
-Gap_14053D810 Vector_14053D810::InsertGap(Item_14053D810* pWhere, unsigned long long nWanted)
-{ Item_14053D810*& l_pWhere = pWhere;
-    unsigned long long nCount = 1;
-    if (nWanted != nCount)
-        __assume(0);   // every caller asks for one
-    Gap_14053D810 tGap;
-    const unsigned long long nIndex = l_pWhere - pData;
-    const unsigned long long nOld = nSize;
-    nSize += nCount;
-    unsigned long long nNew = nSize;
-    if (nNew <= nCapacity)
+Pool_14053D810& Registry_14053D810::Assure()
+{
+    const unsigned int nIndex = sub_000000014054A980();
+    if (nIndex >= tPools.size())
+        sub_0000000140174EA0(&tPools, nIndex + 1ull);
+    PoolData_14053D810& tData = tPools.pBegin[nIndex];
+    if (!tData.pPool)
     {
-        if (nIndex + nCount < nOld)
-        {
-            CopyRange(pData + (nOld - nCount), pData + nOld, pData + nOld);
-            MoveBackward(l_pWhere, pData + (nOld - nCount), pData + nOld);
-            tGap.pFirst = l_pWhere;
-            tGap.pAssign = l_pWhere + nCount;
-            tGap.pLast = l_pWhere + nCount;
-        }
-        else
-        {
-            CopyRange(l_pWhere, pData + nOld, pData + (nIndex + nCount));
-            tGap.pFirst = l_pWhere;
-            tGap.pAssign = pData + nOld;
-            tGap.pLast = pData + (nIndex + nCount);
-        }
+        tData.Reset(new (Allocate_14053D810(sizeof(Pool_14053D810), 1)) Pool_14053D810());
+        tData.tPoly = PolyStorage_14053D810(tData.pPool);
     }
-    else
-    {
-        Item_14053D810* const pNew = static_cast<Item_14053D810*>(sub_0000000140534FB0(reinterpret_cast<Array_140534FB0*>(this), nNew));
-        Item_14053D810* const pFirst = CopyRange(pData, l_pWhere, pNew);
-        Item_14053D810* const pAfter = pFirst + nCount;
-        for (Item_14053D810 *p = l_pWhere, *pEnd = pData + nOld, *pTo = pAfter; p != pEnd; ++p, ++pTo)
-            new (pTo) Item_14053D810(static_cast<Item_14053D810&&>(*p));
-        DestroyRange(pData, pData + nOld);
-        if (!bNotOwned)
-        {
-            void* const pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-        pData = pNew;
-        bNotOwned = 0;
-        tGap.pFirst = pFirst;
-        tGap.pAssign = pFirst;
-        tGap.pLast = pAfter;
-    }
-    return tGap;
+    return *tPools.pBegin[nIndex].pPool;
 }

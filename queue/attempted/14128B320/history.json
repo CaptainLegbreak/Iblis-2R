@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-22 18:30:35Z",
+  "released": "2026-12-22 18:35:51Z",
+  "reason": "a port of 0x14128DB80 needs the same _ReadWriteBarrier() in the target; without it zero and the parameter swap rsi and rdi",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "Registry_14128B320::sub_000000014128B320: ours is 735 bytes, the original is 732",
+  "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:01:08Z",
+  "released": "2026-12-23 04:19:05Z",
+  "reason": "right shape and size without barriers; only rdi and r14 are swapped between the constant zero and the kept parameter (640 forms of holder, owner and return tried, also with vanishing loops)",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "Registry_14128B320::sub_000000014128B320: ours is 733 bytes, the original is 732",
+  "best": true
+ }
+]

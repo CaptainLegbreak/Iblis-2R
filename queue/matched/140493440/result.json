@@ -3,27 +3,22 @@
  "va": "0x0000000140493440",
  "target": "sub_0000000140493440",
  "problems": [
-  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_WalkToTargetUnitWithFlags, AITACTICS_UseSkill"
+  "bodies not compared (no marker and not used by the target): operator new"
  ],
  "functions_verified": [
   "0x0000000140493440"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "b6a91cd6269e2852f5647dc854a9ae5ed3c4806bc920d749e35ef364af531847",
+ "source_sha256": "1a7e0623a20a16e9445989564594dbadc356533b6ee93b27d6d285444077c7fb",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-23 14:34:44",
+ "time": "2026-12-13 00:11:03",
  "contributor": "claude",
- "chat": "2r-l19c",
+ "chat": "2r-ri6x",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 16:03:14"
+ "verified": "2026-12-13 00:44:10"
 }

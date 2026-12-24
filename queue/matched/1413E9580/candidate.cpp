@@ -1,85 +1,58 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
+extern "C" unsigned long long strlen(const char* sz);
+#pragma intrinsic(strlen)
+// Botan's OID table: a (name, OID) entry built from a literal and a moved-from OID.
+class String_1413E9580
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
+public:
+    String_1413E9580(const char* szText)
+        : nSize(0), nCapacity(15)
     {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
+        aBuffer[0] = 0;
+        Assign(szText, strlen(szText));
     }
+    String_1413E9580* Assign(const char* szText, unsigned long long nLength);   // 0x0000000140752A90
 
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
+    char aBuffer[16];
+    unsigned long long nSize;
+    unsigned long long nCapacity;
 };
 
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141808A08[];   // 0x0000000141808A08
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-struct Array_140746DE0
+extern void* g_0000000141727C18[];   // 0x0000000141727C18
+
+template <class T> inline T Exchange_1413E9580(T& value, T newValue)
 {
-    ~Array_140746DE0();   // 0x0000000140746DE0
-};
+    T old = value;
+    value = newValue;
+    return old;
+}
 
-// The base message: its destructor leaves the base vtable.
-struct Base_1413E9580
+struct IdVector_1413E9580
 {
-    const void* pVtbl;   // 0x00
-
-    ~Base_1413E9580()
-    {
-        pVtbl = g_000000014176C5F0;
-    }
+    unsigned* pFirst;
+    unsigned* pLast;
+    unsigned* pEnd;
+    IdVector_1413E9580(unsigned* pFirst_, unsigned* pLast_, unsigned* pEnd_) : pFirst(pFirst_), pLast(pLast_), pEnd(pEnd_) {}
+    // as MSVC 16.9's vector(vector&&): the three pointers are taken with exchange, as constructor arguments
+    IdVector_1413E9580(IdVector_1413E9580&& other)
+        : IdVector_1413E9580(Exchange_1413E9580(other.pFirst, (unsigned*)nullptr), Exchange_1413E9580(other.pLast, (unsigned*)nullptr),
+            Exchange_1413E9580(other.pEnd, (unsigned*)nullptr)) {}
 };
 
-// A generated message.
-struct Message_1413E9580 : Base_1413E9580
+struct Oid_1413E9580
 {
-    ProtoString_1413B9650 tUnknownFields;   // 0x08
-    char aBuffer20[0x10];                   // 0x20
-    char aPad30[0x8];
-    ProtoString_1413B9650* p38;   // 0x38
-    ProtoString_1413B9650* p40;   // 0x40
-    char a48[8];   // 0x48
-
-    ~Message_1413E9580()
-    {
-        pVtbl = g_0000000141808A08;
-        if (p38 != g_0000000141DEAF58)
-            delete p38;
-        if (p40 != g_0000000141DEAF58)
-            delete p40;
-        ((Array_140746DE0*)a48)->~Array_140746DE0();
-    }
+    void** pVtable;
+    IdVector_1413E9580 vId;
 };
 
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
+struct OidEntry_1413E9580
+{
+    String_1413E9580 sName;
+    Oid_1413E9580 oid;
+    OidEntry_1413E9580(const char* szName, Oid_1413E9580* pOid);
+};
+
 // 0x00000001413E9580
-Message_1413E9580* sub_00000001413E9580(Message_1413E9580* pMessage, unsigned int nFlags)
+OidEntry_1413E9580::OidEntry_1413E9580(const char* szName, Oid_1413E9580* pOid)
+    : sName(szName), oid{g_0000000141727C18, static_cast<IdVector_1413E9580&&>(pOid->vId)}
 {
-    pMessage->~Message_1413E9580();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
 }

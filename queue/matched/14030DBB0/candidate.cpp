@@ -1,51 +1,27 @@
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// The virtual copy of a callable with a 40-byte capture: base vtable, capture, derived vtable.
+extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
+extern void* g_0000000141645D48[];   // 0x0000000141645D48
 
-struct Buffer_14030DBB0
+struct sub_000000014030DBB0_Capture
 {
-    void* pData;                  // 0x00
-    unsigned long long nCount;    // 0x08
-    long long nCapacity;          // 0x10, negative: storage not owned
+    void* p0;
+    void* p1;
+    void* p2;
+    void* p3;
+    void* p4;
 };
 
-struct Element_14030DBB0
+struct sub_000000014030DBB0_Callable
 {
-    Buffer_14030DBB0 tBuffer;     // 0x00
-    char aUnknown18[0x18];
+    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    sub_000000014030DBB0_Capture tCapture;
 };
 
-struct Array_14030DBB0
-{
-    Element_14030DBB0* pData;     // 0x00
-    unsigned long long nCount;    // 0x08
-    long long nCapacity;          // 0x10, negative: storage not owned
-};
-
-// Frees every element's buffer, then the array's own storage if it owns it.
 // 0x000000014030DBB0
-void sub_000000014030DBB0(Array_14030DBB0* pArray)
+sub_000000014030DBB0_Callable* sub_000000014030DBB0(const sub_000000014030DBB0_Callable* pThis, sub_000000014030DBB0_Callable* pWhere)
 {
-    Element_14030DBB0* pElement = pArray->pData;
-    Element_14030DBB0* pEnd = pElement + pArray->nCount;
-    for (; pElement != pEnd; ++pElement)
-    {
-        if (pElement->tBuffer.nCapacity >= 0)
-        {
-            void* pMemory = pElement->tBuffer.pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-    if (pArray->nCapacity >= 0)
-    {
-        void* pMemory = pArray->pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
-        pArray->pData = 0;
-    }
+    pWhere->pVtbl = g_000000014162B7F8;
+    pWhere->tCapture = pThis->tCapture;
+    pWhere->pVtbl = g_0000000141645D48;
+    return pWhere;
 }

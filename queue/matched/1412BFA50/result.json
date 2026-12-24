@@ -1,37 +1,40 @@
 {
  "status": "MATCHED",
  "va": "0x00000001412BFA50",
- "target": "Message_1412BFA50::Clear",
+ "target": "sub_00000001412BFA50",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, UnknownFieldSet_1412BFA50::ClearFallback, UnknownFieldSet_1412BFA50::Clear, Message_1412BFA50::HasBit"
+  "bodies not compared (no marker and not used by the target): ?A0xe7d820c8::Load_140B915F0, Load_1346940, LoadPlain_1346940, NextTag_1346940"
  ],
  "functions_verified": [
-  "0x00000001412BFA50"
+  "0x0000000140B915F0",
+  "0x00000001412BFA50",
+  "0x00000001412BFC50"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "24bc07c0eda92ee86bd6be8be40e36e5996c5986038acf0c4f5cf460af6fa99f",
+ "source_sha256": "81e65b5b1fc216d6558fcba489e805b147105e32ffc1e200bc1c2d4fbd97f75c",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 14:37:09",
+ "time": "2026-12-21 04:50:13",
  "contributor": "claude",
- "chat": "2r-m2c4",
- "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-15 23:46:38",
- "reworks": [
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [
   {
-   "contributor": "protogen",
-   "chat": null,
-   "verified": "2026-12-22T13:16:26Z",
-   "verifier": "claude",
-   "what": [
-    "Blizzard's own generated source (Source/Proto)"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 11:04:26",
+   "released": "2026-12-13 11:08:24",
+   "reason": "LTCG regalloc: original keeps the queue pointer in r11 across the call (109 vs 102)",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_00000001412BFA50: ours is 109 bytes, the original is 102",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05"
 }

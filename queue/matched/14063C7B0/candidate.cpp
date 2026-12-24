@@ -1,108 +1,58 @@
-// EnTT meta: meta_any::try_cast for one type (the type behind 0x14062A830). Written by contrib/families/anycast.py.
-struct StringView_14063C7B0
-{
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_14063C7B0
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_14063C7B0 tName;     // 0x08
-    TypeInfo_14063C7B0() : nIndex(0), nId(0), tName() {}
-    TypeInfo_14063C7B0(unsigned int nIndexIn, unsigned int nIdIn, StringView_14063C7B0 tNameIn)
-        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
-    bool operator==(const TypeInfo_14063C7B0& other) const { return nId == other.nId; }
-};
-int sub_00000001406380D0();   // 0x00000001406380D0
+// blz::function's CopyTo: copies the implementation object into the destination's inline storage. The callable is a base
+// of the implementation, so its captures are copied between the two vtable stores. CopyTo and MoveTo share this code.
+#include <new>
 
-// type_id<Type>(): its index and id from the shared counter, and an empty name.
-__forceinline TypeInfo_14063C7B0 GetTypeInfo_14063C7B0()
-{
-    const unsigned int nIndex = sub_00000001406380D0();
-    const unsigned int nId = sub_00000001406380D0();
-    return TypeInfo_14063C7B0(nIndex, nId, StringView_14063C7B0{});
-}
+typedef unsigned long long size_t;
 
-struct Object_14062A830;
-Object_14062A830* sub_000000014062A830();   // 0x000000014062A830
-
-// The meta type node as this function reads it: its type info first.
-struct TypeNode_14063C7B0
+struct FunctionStorage
 {
-    TypeInfo_14063C7B0 tInfo;       // 0x00
+	unsigned long long aStorage[8];
 };
 
-struct Info_1405EDE80;
-struct Link_1405EDE80;
-Link_1405EDE80* sub_00000001405EDE80(Info_1405EDE80* pTarget, Info_1405EDE80* pInfo);   // 0x00000001405EDE80
-
-// A base link: its cast function at +0x18.
-struct BaseNode_14063C7B0
+// Slot 0 stands for the compiler's deleting destructor.
+struct FunctionImplBase
 {
-    void* pUnk00;                   // 0x00
-    void* pNext;                    // 0x08
-    void* pfnType;                  // 0x10
-    const void* (*pfnCast)(const void* pInstance);   // 0x18
+	virtual void* Destroy(unsigned int nFlags);
+	virtual void Invoke() = 0;
+	virtual void GetTypeInfo() = 0;
+	virtual FunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
+	virtual FunctionImplBase* MoveTo(FunctionStorage& tWhere) = 0;
+	virtual void* GetCallable() = 0;
 };
 
-enum AnyOperation_14063C7B0
+struct Captures16_14063C7B0
 {
-    ANY_OP_GET = 5,
-    ANY_OP_TYPE = 8,
+	unsigned long long a[2];
 };
 
-struct Any_14063C7B0;
-typedef const void* (*AnyVtable_14063C7B0)(int nOp, const Any_14063C7B0* pAny, void* pOther);
-
-// meta_any: the type-erased storage with its operation table first, then the meta type node.
-struct Any_14063C7B0
+struct Callable_14063C7B0
 {
-    AnyVtable_14063C7B0 pfnVtable;  // 0x00
-    char aStorage[0x18];            // 0x08
-    TypeNode_14063C7B0* pNode;      // 0x20
-
-    TypeInfo_14063C7B0 Type() const
-    {
-        TypeInfo_14063C7B0 tInfo;
-        pfnVtable(ANY_OP_TYPE, this, &tInfo);
-        return tInfo;
-    }
-    const void* Data() const
-    {
-        AnyVtable_14063C7B0 pfn = pfnVtable;
-        return pfn(ANY_OP_GET, this, nullptr);
-    }
+	Captures16_14063C7B0 tCapture0;        // +0x00
+	Callable_14063C7B0(const Callable_14063C7B0& tOther) : tCapture0(tOther.tCapture0) {}
 };
 
-// The find_if predicate: it captures the type info by value.
-struct IsBase_14063C7B0
+struct FunctionImpl_14063C7B0 : FunctionImplBase, Callable_14063C7B0
 {
-    TypeInfo_14063C7B0 tInfo;
+	FunctionImpl_14063C7B0(const Callable_14063C7B0& tCallable) : Callable_14063C7B0(static_cast<const Callable_14063C7B0&>(tCallable)) {}
+	void* Destroy(unsigned int nFlags) override;
+	void Invoke() override;   // 0x000000014063C7D0
+	void GetTypeInfo() override;   // 0x000000014005F0C0
+	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
+	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x000000014063C7B0
+	void* GetCallable() override;   // 0x000000014005F0E0
 };
-inline BaseNode_14063C7B0* FindBase_14063C7B0(const IsBase_14063C7B0& tPredicate, TypeNode_14063C7B0* pNode)
+
+// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
+struct DestroyMarkers
 {
-    return reinterpret_cast<BaseNode_14063C7B0*>(sub_00000001405EDE80(
-        reinterpret_cast<Info_1405EDE80*>(const_cast<IsBase_14063C7B0*>(&tPredicate)), reinterpret_cast<Info_1405EDE80*>(pNode)));
-}
+	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
+	friend void* FunctionImpl_14063C7B0::Destroy(unsigned int nFlags);   // 0x000000014005F110
+};
+
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 
 // 0x000000014063C7B0
-const void* sub_000000014063C7B0(const Any_14063C7B0* pAny)
+FunctionImplBase* FunctionImpl_14063C7B0::CopyTo(FunctionStorage& tWhere) const
 {
-    if (pAny->pNode)
-    {
-        const TypeInfo_14063C7B0 tInfo = ((TypeNode_14063C7B0*)sub_000000014062A830())->tInfo;
-        if (pAny->pNode->tInfo == tInfo)
-        {
-            const TypeInfo_14063C7B0 tStored = pAny->Type();
-            return tStored == GetTypeInfo_14063C7B0() ? pAny->Data() : nullptr;
-        }
-        BaseNode_14063C7B0* pBase = FindBase_14063C7B0(IsBase_14063C7B0{ tInfo }, pAny->pNode);
-        if (pBase)
-        {
-            const void* (*pfnCast)(const void*) = pBase->pfnCast;
-            return pfnCast(pAny->Data());
-        }
-    }
-    return nullptr;
+	return ::new (&tWhere) FunctionImpl_14063C7B0(static_cast<const Callable_14063C7B0&>(*this));
 }

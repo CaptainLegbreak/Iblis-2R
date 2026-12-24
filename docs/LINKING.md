@@ -65,7 +65,7 @@ its relocations and writes it back. All 39,232 verified functions:
 The image is identical to the original. A function whose linked bytes were wrong would be carried over, so the count of
 placed functions is the result to watch, not the checksum. A second run takes seconds: only changed units compile again.
 
-The four carried over: 0x140656060, 0x14016A2B0, 0x140079D20, 0x140655FD0. The current judge calls them DIFF at the
+The four carried over: 0x1405E6730, 0x14013BFC0, 0x14006EFD0, 0x1405E66A0. The current judge calls them DIFF at the
 `atexit` helper of their static object; they need another look.
 
 ## Blizzard's own files (2026-12-22)

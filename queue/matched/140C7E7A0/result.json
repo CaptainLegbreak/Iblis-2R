@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7E7A0",
+ "target": "sub_0000000140C7E7A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C7E7A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a6bc7d1cf1e97367cec7f3cce3ec3c8c5ed29656b014b6630a43af3d6d187f17",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:30:35",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:02:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:15:12",
+   "released": "2026-12-19 03:15:24",
+   "reason": "clone_port from twin 0x0000000140C7E7C0: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:3: function sub_00000001405FD430 is declared void(void*) here but void(Object*) by its declarations in 5 uni",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28"
+}

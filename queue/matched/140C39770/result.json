@@ -7,13 +7,38 @@
   "0x0000000140C39770"
  ],
  "restored": [],
- "source_sha256": "3141b00a4eafad11a7b2afb9ce413730bd68d9c31f9506cdfe31e4964ff59413",
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "cc24bb39fd3f704a6b5cd885b4294703d978d856dc0eec3ce811f38f4b88bfcc",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:02:45",
+ "time": "2026-12-13 07:19:10",
  "contributor": "claude",
+ "chat": "2r-cl07",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26"
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014079AC50",
+ "target": "sub_000000014079AC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14079AC50::operator==, Rows_14079AC50::operator[], Find_14079AC50"
+ ],
+ "functions_verified": [
+  "0x000000014079AC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d7a99946a23c9e663497d6faaee8d92328590444b5fd4137fd4d45ce0baedb14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:05:15",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:55:23",
+   "released": "2026-12-14 18:57:19",
+   "reason": "float compare without parity check (fp:fast in original), 161 vs 144",
+   "compiles": 4,
+   "distance": 1017,
+   "last_problem": "sub_000000014079AC50: ours is 161 bytes, the original is 144",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

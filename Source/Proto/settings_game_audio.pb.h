@@ -43,7 +43,7 @@ class AudioSettings;
 
 class AudioSettings : public ::google::protobuf::Message {
  public:
-  AudioSettings();   // 0x000000014074A1C0
+  AudioSettings();   // 0x00000001406DA4C0
   virtual ~AudioSettings();
 
   AudioSettings(const AudioSettings& from);
@@ -68,27 +68,27 @@ class AudioSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AudioSettings* New() const;   // 0x000000014074A320
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014074BB10
+  AudioSettings* New() const;   // 0x00000001406DA620
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406DBE10
   void CopyFrom(const AudioSettings& from);
   void MergeFrom(const AudioSettings& from);
-  void Clear();   // 0x000000014074A380
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DA680
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074B470
+  int ByteSize() const;   // 0x00000001406DB770
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074A440
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DA740
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074ABB0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074AFD0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DAEB0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DB2D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014074C020
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406DC320
 
   // nested types ----------------------------------------------------
 
@@ -311,7 +311,7 @@ class AudioSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5faudio_2eproto();
 
   void InitAsDefaultInstance();
-  static AudioSettings* default_instance_;   // 0x0000000141DDCE58
+  static AudioSettings* default_instance_;   // 0x0000000141CEDC48
 };
 // ===================================================================
 

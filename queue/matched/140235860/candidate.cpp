@@ -1,4 +1,0 @@
-// Engine command error reporting; literal error ids mapped from the owned switch.
-void sub_0000000140BD1C10(const char*,int,const char*,int,const char*,...); // 0x0000000140BD1C10
-// 0x0000000140235860
-void sub_0000000140235860(int error,const char* command){switch(error){case 0:return;case 1:sub_0000000140BD1C10("\"CommandParser\"",4,"<>",0,"%s: Generic Error!",command);break;case 4:sub_0000000140BD1C10("\"CommandParser\"",4,"<>",0,"%s: Invalid or Null parameter",command);break;case 7:sub_0000000140BD1C10("\"CommandParser\"",4,"<>",0,"%s: Command already registered!",command);break;case 11:sub_0000000140BD1C10("\"CommandParser\"",4,"<>",0,"%s: Null Command callback provided.",command);break;default:sub_0000000140BD1C10("\"CommandParser\"",4,"<>",0,"%s: Unspecified error: %d",command,error);break;}}

@@ -3,4 +3,4 @@ def gen():
     d=dict(g6b.gen())
     for k in('10','20'):
         s=d[k]
-        yield k+'bool',s.replace('Tag_1410D8860 tTag','bool bForce').replace('Tag_1410D8860()','false').replace('struct Tag_1410D8860 {};\n','')
+        yield k+'bool',s.replace('Tag_141054590 tTag','bool bForce').replace('Tag_141054590()','false').replace('struct Tag_141054590 {};\n','')

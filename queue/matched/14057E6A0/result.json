@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057E6A0",
+ "target": "sub_000000014057E6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_14057E6A0::~MetaHandle_14057E6A0, StringCopy_14057E6A0::StringCopy_14057E6A0, StringCopy_14057E6A0::~StringCopy_14057E6A0"
+ ],
+ "functions_verified": [
+  "0x000000014057E6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b43fe9e5f0d679bb38c1c516fd8427c3ca6c8355163fe9d9b30215d61d9ce706",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:50:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 23:44:02",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:02:53"
+}

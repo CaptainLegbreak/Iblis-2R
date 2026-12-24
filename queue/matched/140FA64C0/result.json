@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA64C0",
+ "target": "sub_0000000140FA64C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, PointGrid_140FA64C0::FindCell, FloatBits_140FA64C0, IsFinite_140FA64C0, Mask3_140FA64C0, Mask1_140FA64C0, Load3_140FA64C0, Hash_140FA64C0, CellBound_140FA64C0::operator[], Float4::Float4, Float4::Float4, Float4::Min, Float4::Max, operator+, operator-, operator*, LoadFloat4, Float1::Float1, Float1::Float1, operator>, operator*, operator+, LoadFloat1, Store, LengthSq, LoadPoint, Int4::Int4, FloorToInt, Store, Clamp"
+ ],
+ "functions_verified": [
+  "0x0000000140776F10",
+  "0x00000001408C1670",
+  "0x0000000140FA64C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bb82f1f5e2849e176dc47648647afa5a20bf217732f3ab4f34c3f80ee2cba9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:15:54",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:33:54Z",
+   "released": "2026-12-22 02:45:55Z",
+   "reason": "logic, stack layout and hash lookup right; the vector arithmetic before the loops needs xmm6/xmm7 where the original fits in xmm0-xmm5 (one load of the cell scale, bounds loaded late); see NOTES",
+   "compiles": 64,
+   "distance": 1031,
+   "last_problem": "sub_0000000140FA64C0: ours is 869 bytes, the original is 820",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:26:48",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

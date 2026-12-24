@@ -16,38 +16,38 @@ extern "C" __declspec(dllimport) wchar_t* __stdcall GetCommandLineW();
 extern "C" __declspec(dllimport) wchar_t** __stdcall CommandLineToArgvW(const wchar_t* lpCmdLine, int* pNumArgs);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 
-extern wchar_t g_00000001415FCB80[];   // 0x00000001415FCB80
-__declspec(noalias) void __stdcall sub_00000001400642B0(unsigned long nArgs, wchar_t** ppArgs);   // 0x00000001400642B0
-__declspec(noalias) int sub_0000000140063EC0(int nArgs, char** ppArgs);   // 0x0000000140063EC0
+extern wchar_t g_0000000141568D18[];   // 0x0000000141568D18
+__declspec(noalias) void __stdcall sub_000000014005F550(unsigned long nArgs, wchar_t** ppArgs);   // 0x000000014005F550
+__declspec(noalias) int sub_000000014005F1C0(int nArgs, char** ppArgs);   // 0x000000014005F1C0
 
-struct Argv_140064140
+struct Argv_14005F3E0
 {
     char** ppArgs;
 
-    Argv_140064140(char** p) : ppArgs(p) {}
-    ~Argv_140064140()
+    Argv_14005F3E0(char** p) : ppArgs(p) {}
+    ~Argv_14005F3E0()
     {
         
         if (ppArgs)
             GetAllocator()->Free(ppArgs);
     }
 };
-__declspec(noalias) Argv_140064140 sub_0000000140064140(int nArgs, wchar_t** ppArgs);   // 0x0000000140064140
+__declspec(noalias) Argv_14005F3E0 sub_000000014005F3E0(int nArgs, wchar_t** ppArgs);   // 0x000000014005F3E0
 
 // Program entry: when the service is installed, hands this process to the service control dispatcher; otherwise
 // runs as a program with the command line converted to UTF-8.
-// 0x0000000140064370
-int sub_0000000140064370(void* hInstance, void* hPrevInstance, char* pCmdLine, int nShowCmd)
+// 0x000000014005F610
+int sub_000000014005F610(void* hInstance, void* hPrevInstance, char* pCmdLine, int nShowCmd)
 {
     SC_HANDLE hManager = OpenSCManagerW(nullptr, nullptr, 0xF003F);
     if (hManager)
     {
-        SC_HANDLE hService = OpenServiceW(hManager, g_00000001415FCB80, 0xF01FF);
+        SC_HANDLE hService = OpenServiceW(hManager, g_0000000141568D18, 0xF01FF);
         if (hService)
         {
             CloseServiceHandle(hService);
             CloseServiceHandle(hManager);
-            SERVICE_TABLE_ENTRYW aTable[2] = { { g_00000001415FCB80, sub_00000001400642B0 }, { nullptr, nullptr } };
+            SERVICE_TABLE_ENTRYW aTable[2] = { { g_0000000141568D18, sub_000000014005F550 }, { nullptr, nullptr } };
             if (StartServiceCtrlDispatcherW(aTable))
                 return 0;
         }
@@ -59,11 +59,11 @@ int sub_0000000140064370(void* hInstance, void* hPrevInstance, char* pCmdLine, i
     wchar_t** ppArgs = CommandLineToArgvW(GetCommandLineW(), &nShowCmd);
     int nResult;
     {
-        Argv_140064140 tArgv = sub_0000000140064140(nShowCmd, ppArgs);
+        Argv_14005F3E0 tArgv = sub_000000014005F3E0(nShowCmd, ppArgs);
         if (!tArgv.ppArgs)
             nResult = 1;
         else
-            nResult = sub_0000000140063EC0(nShowCmd, tArgv.ppArgs);
+            nResult = sub_000000014005F1C0(nShowCmd, tArgv.ppArgs);
     }
     LocalFree(ppArgs);
     return nResult;

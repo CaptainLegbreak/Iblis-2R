@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import capstone
 
-VARINT64, EXTENSIONS_SIZE = 0x140A6BCC0, 0x140AACB50
+VARINT64, EXTENSIONS_SIZE = 0x1409F1FB0, 0x140A32D00
 EXTENSIONS = 0x28          # the size of an ExtensionSet, which comes before the unknown fields
 OBJ, DEF, STACK, STOP = 0x10000000, 0x30000000, 0x60000000, 0x70000000
 SPAN = 0x1000              # an object's size, at most; also the spacing of the pages its members point to

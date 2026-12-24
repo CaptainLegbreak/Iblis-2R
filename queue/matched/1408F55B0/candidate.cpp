@@ -1,108 +1,52 @@
-// EnTT meta: meta_any::try_cast for one type (the type behind 0x1408E6F10). Written by contrib/families/anycast.py.
-struct StringView_1408F55B0
-{
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_1408F55B0
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_1408F55B0 tName;     // 0x08
-    TypeInfo_1408F55B0() : nIndex(0), nId(0), tName() {}
-    TypeInfo_1408F55B0(unsigned int nIndexIn, unsigned int nIdIn, StringView_1408F55B0 tNameIn)
-        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
-    bool operator==(const TypeInfo_1408F55B0& other) const { return nId == other.nId; }
-};
-int sub_00000001408F4410();   // 0x00000001408F4410
+// iblis: std:c++17
+// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<...>, Component...>::traverse: visits the entities of one component's pool
+// that have every other component and none of the excluded ones, and calls the functor with the entity and its components.
+#include <intrin.h>
+#include <cstdint>
+#include <tuple>
 
-// type_id<Type>(): its index and id from the shared counter, and an empty name.
-__forceinline TypeInfo_1408F55B0 GetTypeInfo_1408F55B0()
+namespace entt { enum class entity : std::uint32_t; }
+struct C0_1408F55B0;
+struct C1_1408F55B0;
+struct C2_1408F55B0;
+struct C3_1408F55B0;
+
+struct Visit_1408F55B0
 {
-    const unsigned int nIndex = sub_00000001408F4410();
-    const unsigned int nId = sub_00000001408F4410();
-    return TypeInfo_1408F55B0(nIndex, nId, StringView_1408F55B0{});
+    void* aCaptures[8];
+
+    void operator()(entt::entity entity, const C0_1408F55B0& t0, const C1_1408F55B0& t1, const C2_1408F55B0& t2, const C3_1408F55B0& t3) const;
+};
+
+
+// std::apply for the visit, which the original keeps out of line.
+// noalias (non-original): link-time code generation knew that it keeps no pointer to the pack.
+__declspec(noalias) void sub_00000001408F4DE0(Visit_1408F55B0& tVisit, std::tuple<entt::entity, const C0_1408F55B0&, const C1_1408F55B0&, const C2_1408F55B0&, const C3_1408F55B0&>&& tPack);   // 0x00000001408F4DE0
+
+namespace std
+{
+inline void apply(Visit_1408F55B0& tVisit, std::tuple<entt::entity, const C0_1408F55B0&, const C1_1408F55B0&, const C2_1408F55B0&, const C3_1408F55B0&>&& tPack)
+{
+    sub_00000001408F4DE0(tVisit, std::move(tPack));
+    // The visit may still write to the pools, so nothing read from them survives the call.
+    _ReadWriteBarrier();
+}
 }
 
-struct Object_1408E6F10;
-Object_1408E6F10* sub_00000001408E6F10();   // 0x00000001408E6F10
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
 
-// The meta type node as this function reads it: its type info first.
-struct TypeNode_1408F55B0
-{
-    TypeInfo_1408F55B0 tInfo;       // 0x00
-};
-
-struct Info_1405EDE80;
-struct Link_1405EDE80;
-Link_1405EDE80* sub_00000001405EDE80(Info_1405EDE80* pTarget, Info_1405EDE80* pInfo);   // 0x00000001405EDE80
-
-// A base link: its cast function at +0x18.
-struct BaseNode_1408F55B0
-{
-    void* pUnk00;                   // 0x00
-    void* pNext;                    // 0x08
-    void* pfnType;                  // 0x10
-    const void* (*pfnCast)(const void* pInstance);   // 0x18
-};
-
-enum AnyOperation_1408F55B0
-{
-    ANY_OP_GET = 5,
-    ANY_OP_TYPE = 8,
-};
-
-struct Any_1408F55B0;
-typedef const void* (*AnyVtable_1408F55B0)(int nOp, const Any_1408F55B0* pAny, void* pOther);
-
-// meta_any: the type-erased storage with its operation table first, then the meta type node.
-struct Any_1408F55B0
-{
-    AnyVtable_1408F55B0 pfnVtable;  // 0x00
-    char aStorage[0x18];            // 0x08
-    TypeNode_1408F55B0* pNode;      // 0x20
-
-    TypeInfo_1408F55B0 Type() const
-    {
-        TypeInfo_1408F55B0 tInfo;
-        pfnVtable(ANY_OP_TYPE, this, &tInfo);
-        return tInfo;
-    }
-    const void* Data() const
-    {
-        AnyVtable_1408F55B0 pfn = pfnVtable;
-        return pfn(ANY_OP_GET, this, nullptr);
-    }
-};
-
-// The find_if predicate: it captures the type info by value.
-struct IsBase_1408F55B0
-{
-    TypeInfo_1408F55B0 tInfo;
-};
-inline BaseNode_1408F55B0* FindBase_1408F55B0(const IsBase_1408F55B0& tPredicate, TypeNode_1408F55B0* pNode)
-{
-    return reinterpret_cast<BaseNode_1408F55B0*>(sub_00000001405EDE80(
-        reinterpret_cast<Info_1405EDE80*>(const_cast<IsBase_1408F55B0*>(&tPredicate)), reinterpret_cast<Info_1405EDE80*>(pNode)));
-}
+struct C0_1408F55B0 { int aData[22]; };
+struct C1_1408F55B0 { int aData[52]; };
+struct C2_1408F55B0 { int aData[34]; };
+struct C3_1408F55B0 { int aData[24]; };
+struct X0_1408F55B0 { int nUnused; };
+struct X1_1408F55B0 { int nUnused; };
+struct X2_1408F55B0 { int nUnused; };
+struct X3_1408F55B0 { int nUnused; };
+struct X4_1408F55B0 { int nUnused; };
+struct X5_1408F55B0 { int nUnused; };
+struct X6_1408F55B0 { int nUnused; };
 
 // 0x00000001408F55B0
-const void* sub_00000001408F55B0(const Any_1408F55B0* pAny)
-{
-    if (pAny->pNode)
-    {
-        const TypeInfo_1408F55B0 tInfo = ((TypeNode_1408F55B0*)sub_00000001408E6F10())->tInfo;
-        if (pAny->pNode->tInfo == tInfo)
-        {
-            const TypeInfo_1408F55B0 tStored = pAny->Type();
-            return tStored == GetTypeInfo_1408F55B0() ? pAny->Data() : nullptr;
-        }
-        BaseNode_1408F55B0* pBase = FindBase_1408F55B0(IsBase_1408F55B0{ tInfo }, pAny->pNode);
-        if (pBase)
-        {
-            const void* (*pfnCast)(const void*) = pBase->pfnCast;
-            return pfnCast(pAny->Data());
-        }
-    }
-    return nullptr;
-}
+template void entt::basic_view<entt::entity, entt::exclude_t<X0_1408F55B0, X1_1408F55B0, X2_1408F55B0, X3_1408F55B0, X4_1408F55B0, X5_1408F55B0, X6_1408F55B0>, const C0_1408F55B0, const C1_1408F55B0, const C2_1408F55B0, const C3_1408F55B0>::traverse<const C3_1408F55B0, Visit_1408F55B0>(Visit_1408F55B0) const;

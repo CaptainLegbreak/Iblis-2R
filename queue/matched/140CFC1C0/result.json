@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CFC1C0",
+ "target": "sub_0000000140CFC1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NextSystem_140CFC1C0, FindEntry_140CFC1C0"
+ ],
+ "functions_verified": [
+  "0x0000000140CFC1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "08c3ba1908f0cf36025ddf805fe724daa99ad002ab665f15f22146180700d283",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:43:27",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 03:44:01"
+}

@@ -24,8 +24,8 @@ inline uint64_t fmix64(uint64_t k)
     return k;
 }
 
-// 0x00000001407E73C0
-static __declspec(noinline) uint32_t sub_00000001407E73C0(const void* key, uint32_t len, uint32_t seed)
+// 0x00000001407762A0
+static __declspec(noinline) uint32_t sub_00000001407762A0(const void* key, uint32_t len, uint32_t seed)
 {
     const uint8_t* data = (const uint8_t*)key;
     const int nblocks = len / 16;
@@ -95,7 +95,7 @@ static __declspec(noinline) uint32_t sub_00000001407E73C0(const void* key, uint3
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 
 // The characters of a shared text, after their count and length.
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -104,9 +104,9 @@ struct Shared_0000000140614050
     char aPad14[0xC];
     char aText[8];                          // 0x20: the characters, or the address of them
 };
-struct Text_1407E6080
+struct Text_140774F60
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 
     __forceinline unsigned int Length() const { return pShared ? pShared->nLength & 0x3FFFFFFF : 0; }
     __forceinline const char* Data() const
@@ -135,7 +135,7 @@ struct Text_1407E6080
     }
 };
 // Characters that need not end in a zero.
-struct TextView_1407E6080
+struct TextView_140774F60
 {
     const char* pText;                      // 0x00
     unsigned int nLength;                   // 0x08
@@ -144,65 +144,65 @@ struct TextView_1407E6080
 };
 
 // Tells whether a text holds the characters of a view. A missing text equals an empty view.
-// 0x00000001407E6080
-__declspec(noinline) bool sub_00000001407E6080(const Text_1407E6080& tText, const TextView_1407E6080& tView)
+// 0x0000000140774F60
+__declspec(noinline) bool sub_0000000140774F60(const Text_140774F60& tText, const TextView_140774F60& tView)
 {
     if (tView.Empty() || tText.Empty())
         return tText.Empty2() == tView.Empty();
     return tText.Length() == tView.nLength && memcmp(tText.Data(), tView.pText, tView.nLength) == 0;
 }
 
-struct Entry_1407E7160
+struct Entry_140776040
 {
-    Text_1407E6080 tText;                   // 0x00
+    Text_140774F60 tText;                   // 0x00
     void* pOther;                           // 0x08
 };
-struct Pool_1407E7160
+struct Pool_140776040
 {
     char unk0x00[0x18];
-    Entry_1407E7160** ppPages;              // 0x18
-    __forceinline Text_1407E6080& Get(unsigned int n) const { return ppPages[n >> 7][n & 0x7F].tText; }
+    Entry_140776040** ppPages;              // 0x18
+    __forceinline Text_140774F60& Get(unsigned int n) const { return ppPages[n >> 7][n & 0x7F].tText; }
 };
-struct Table_1407E7160
+struct Table_140776040
 {
     int* pSlots;                            // 0x00
     int nCapacity;                          // 0x08
 };
-extern Pool_1407E7160* g_0000000141DE8030;  // 0x0000000141DE8030
-extern int g_0000000141D38274;              // 0x0000000141D38274
-extern int g_0000000141D38140;              // 0x0000000141D38140
-extern int g_0000000141D38270;              // 0x0000000141D38270
+extern Pool_140776040* g_0000000141CF8E20;  // 0x0000000141CF8E20
+extern int g_0000000141C49094;              // 0x0000000141C49094
+extern int g_0000000141C48F60;              // 0x0000000141C48F60
+extern int g_0000000141C49090;              // 0x0000000141C49090
 
-__forceinline bool IsUsed_1407E7160(int n) { return n >= 0; }
+__forceinline bool IsUsed_140776040(int n) { return n >= 0; }
 
 // Finds the slot, or the number that stands for none.
-__forceinline int FindSlot_1407E7160(const Table_1407E7160* pTable, const TextView_1407E6080& tKey)
+__forceinline int FindSlot_140776040(const Table_140776040* pTable, const TextView_140774F60& tKey)
 {
     int nCapacity = pTable->nCapacity;
     if (!nCapacity)
-        return g_0000000141D38140;
+        return g_0000000141C48F60;
     unsigned int nMask = nCapacity - 1;
-    int nSlot = sub_00000001407E73C0(tKey.pText, tKey.nLength, tKey.nLength) & nMask;
+    int nSlot = sub_00000001407762A0(tKey.pText, tKey.nLength, tKey.nLength) & nMask;
     for (int nProbe = 0;;)
     {
         int nValue = pTable->pSlots[nSlot];
         if (nValue < 0)
         {
-            if (nValue != g_0000000141D38274)
-                return g_0000000141D38140;
+            if (nValue != g_0000000141C49094)
+                return g_0000000141C48F60;
         }
-        else if (sub_00000001407E6080(g_0000000141DE8030->Get(nValue), tKey))
+        else if (sub_0000000140774F60(g_0000000141CF8E20->Get(nValue), tKey))
             return nSlot;
         ++nProbe;
         nSlot = (nSlot + nProbe) & nMask;
     }
 }
 
-// 0x00000001407E7160
-int* sub_00000001407E7160(Table_1407E7160* pTable, TextView_1407E6080* pKey)
+// 0x0000000140776040
+int* sub_0000000140776040(Table_140776040* pTable, TextView_140774F60* pKey)
 {
-    int nSlot = FindSlot_1407E7160(pTable, *pKey);
-    if (nSlot != (int)g_0000000141D38140)
+    int nSlot = FindSlot_140776040(pTable, *pKey);
+    if (nSlot != (int)g_0000000141C48F60)
         return &pTable->pSlots[nSlot];
-    return &g_0000000141D38270;
+    return &g_0000000141C49090;
 }

@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EEF3E0",
+ "target": "Object_140EEF3E0::Object_140EEF3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140EEF3E0::Registered_140EEF3E0"
+ ],
+ "functions_verified": [
+  "0x0000000140EEF3E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014077DE40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "737b86edc08ba8e5d7bf4e6e73ea20d4b4665db94ae409d7831d7d60bd5cc45f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:03:02",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:29:41",
+   "released": "2026-12-19 22:31:35",
+   "reason": "LTCG dropped the unused rcx argument of 0x14077DE40 (matcher never removes rcx); same family as 0x140EEB1C0; best source in NOTES",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Object_140EEF3E0::Object_140EEF3E0+0x5a: sub_000000014077DE40 is marked 0x14077de40 but the original uses 0xcc4036f5"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:05:22",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:49:41Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

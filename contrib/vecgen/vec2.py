@@ -13,8 +13,8 @@ IFACE='''struct IMemory_@
     virtual void Free(void* pMemory);
 };
 '''
-GET='IMemory_@* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0\n'
-CEA='extern IMemory_@* g_0000000141D0CEA0;   // 0x0000000141D0CEA0\n'
+GET='IMemory_@* sub_0000000140B3AC60();   // 0x0000000140B3AC60\n'
+CEA='extern IMemory_@* g_0000000141C1DCD0;   // 0x0000000141C1DCD0\n'
 PFN='''struct MemoryTable_@
 {
     void* pSlot0;
@@ -27,8 +27,8 @@ USE=dict(insert=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al',
   emplace=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','slot','ref'],resize=['v17','pf','mo','inc','mr','dt','grow','old','half','ord','al','er','rl'],gap=['v17','dt','old','half','ord','al','gi','gn','gm','gb','gw','gq','gl','wr','af'])
 def unit0(va,T,desc,o):
     k=o['kind']; mem=o.get('mem','get'); cea=mem=='cea'
-    M='g_0000000141D0CEA0' if cea else 'sub_0000000140BB4BD0()'
-    FREE='reinterpret_cast<IMemory_@*>(&g_0000000141D0CEA0)->Free(%s)' if cea else 'sub_0000000140BB4BD0()->Free(%s)'
+    M='g_0000000141C1DCD0' if cea else 'sub_0000000140B3AC60()'
+    FREE='reinterpret_cast<IMemory_@*>(&g_0000000141C1DCD0)->Free(%s)' if cea else 'sub_0000000140B3AC60()->Free(%s)'
     s=('// iblis: std:c++17\n' if o['v17'] else '')+'// '+desc+'\n#include <new>\n'+IFACE+(PFN if o['al']=='p' else '')+(CEA if cea else GET)+'\n'+o.get('pre','')+T
     copy=o.get('copy','new (pTo) Item(static_cast<Item&&>(*p));'); nb='nNew * sizeof(Item)'; aln=str(o.get('align',16))
     s+='''
@@ -43,17 +43,17 @@ struct Vector_@
     if k=='push': s+='    __forceinline Item& operator[](unsigned long long n) { return pData[n]; }\n'
     if o['al']=='p': s+='''    static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
     {
-        IMemory_@* const pMemory = sub_0000000140BB4BD0();
+        IMemory_@* const pMemory = sub_0000000140B3AC60();
         void* (*const pAllocate)(IMemory_@*, unsigned long long, unsigned long long) = (*reinterpret_cast<MemoryTable_@**>(pMemory))->pAllocate;
         return pAllocate(pMemory, nBytes, nAlignment);
     }
 '''; 
     elif cea: s+='''    static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
     {
-        return !nBytes ? nullptr : reinterpret_cast<IMemory_@*>(&g_0000000141D0CEA0)->Allocate(nBytes, nAlignment);
+        return !nBytes ? nullptr : reinterpret_cast<IMemory_@*>(&g_0000000141C1DCD0)->Allocate(nBytes, nAlignment);
     }
 '''
-    AL=('Allocate(%s, %s)' if o['al']=='p' or cea else 'sub_0000000140BB4BD0()->Allocate(%s, %s)')%(nb,aln)
+    AL=('Allocate(%s, %s)' if o['al']=='p' or cea else 'sub_0000000140B3AC60()->Allocate(%s, %s)')%(nb,aln)
     mv,ds='',''
     if o.get('xmove'): mv='            %s(pData, pData + nSize, pNew);\n'%o['xmove']
     elif o.get('reloc') or k=='gap': pass

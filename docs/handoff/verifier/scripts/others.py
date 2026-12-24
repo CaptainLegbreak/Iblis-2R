@@ -2,7 +2,7 @@
 import json, subprocess, collections, sys, os
 R = '/tmp/boardrepo'; os.chdir(R); since = sys.argv[1]
 g = lambda *a: subprocess.run(['git'] + list(a), capture_output=True, text=True).stdout
-ap = {k: set(v) for k, v in json.load(open('/home/claude/approved_args.json')).items()}; ref = {'0x0000000140F6BC30','0x00000001412E92D0'}
+ap = {k: set(v) for k, v in json.load(open('/home/claude/approved_args.json')).items()}; ref = {'0x0000000140EE7900','0x00000001412647F0'}
 state = {r[0]: r[2] for r in json.load(open('build/functions.json'))['functions']}
 out = collections.defaultdict(lambda: dict(commits=set(), vas=set(), chats=collections.Counter()))
 cur = None

@@ -7,16 +7,13 @@
   "0x000000014003F390"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {},
- "source_sha256": "1889b05cf89d2830542d48ca2963646520e1925418ca5b48e4c8c8fcb2a12af1",
+ "source_sha256": "d07a192cd7cf991bf783145370fc37aacaf59a83bed3b524f76f0e0968f477bf",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:56:12",
+ "time": "2026-12-11 14:36:35",
  "contributor": "claude",
- "chat": "2r-fla4",
- "attempts": 1,
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 07:14:39"
+ "verified": "2026-12-11 18:19:37"
 }

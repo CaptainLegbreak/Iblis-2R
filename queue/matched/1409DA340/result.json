@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409DA340",
+ "target": "sub_00000001409DA340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001409DA340_Emit"
+ ],
+ "functions_verified": [
+  "0x00000001409DA340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2d71a41802c2611f000538295de2f31c7656d7d2af87d311f8ceed68c9ebad39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:05:30",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

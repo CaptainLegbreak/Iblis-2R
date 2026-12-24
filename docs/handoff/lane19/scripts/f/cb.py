@@ -54,10 +54,10 @@ struct D2AiFindArgsStrc
     int nCount;                             // 0x34
     int nLife;                              // 0x38
 };
-int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x0000000140255080
-int sub_0000000140256520(D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x0000000140256520
-int sub_0000000140413030(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413030
-int sub_0000000140281450(D2UnitStrc* pUnit);   // 0x0000000140281450
+int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x000000014020F240
+int sub_000000014020FD60(D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x000000014020FD60
+int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAC50
+int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0
 '''
 TAB='''struct D2DataTablesStrc
 {
@@ -74,25 +74,25 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 '''
-MSK='''int sub_000000014029D720(D2UnitStrc* pUnit, const unsigned int* pStateMask);   // 0x000000014029D720
+MSK='''int sub_0000000140255A00(D2UnitStrc* pUnit, const unsigned int* pStateMask);   // 0x0000000140255A00
 // iblis: differs the caller tests eax, so the result is an int, and the second argument is a mask of states
 '''
-TAB2='''struct Record_14006CAE0
+TAB2='''struct Record_1400670E0
 {
     char unk0x00[0x32];
     short nBaseId;                          // 0x32
 };
-Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
-struct Linked_14006CB50
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+struct Linked_140067150
 {
     char unk0x00[5];
     unsigned char nFlags;                   // 0x05
 };
-Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex);   // 0x000000014006CB50
+Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
 '''
-if VA in ('1404A7920','1404977F0','140499D00'): TAB+=MSK
+if VA in ('1404A7920','14044BF10','14044E420'): TAB+=MSK
 TAB+=TAB2
 COM='''inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -127,7 +127,7 @@ inline int AITHINK_GetSquaredDistance(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 @SD@
 }
 '''
-SD=['    const int nY = UNITS_GetYPosition(pTarget);\n    const int nX = UNITS_GetXPosition(pTarget);\n    return sub_0000000140413030(pUnit, nX, nY);']
+SD=['    const int nY = UNITS_GetYPosition(pTarget);\n    const int nX = UNITS_GetXPosition(pTarget);\n    return sub_00000001403BAC50(pUnit, nX, nY);']
 DT='''__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
@@ -164,7 +164,7 @@ if VA=='1404A7920':
         return 0;
     if (!pTarget || pTarget->dwUnitType != 1 || (pTarget->dwFlags & 0x200) || !(pTarget->dwFlags & 2))
         return 0;
-    if (!(@DD@) || sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable) || STATLIST_GetUnitAlignment(pTarget))
+    if (!(@DD@) || sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable) || STATLIST_GetUnitAlignment(pTarget))
         return 0;
     if (!MONSTERS_IsSoft(@SV@))
         return 0;
@@ -176,7 +176,7 @@ if VA=='1404A7920':
     return 0;
 }
 '''
-    AX=dict(S=[S0,S1],DD=DEAD,SD=SD,SP=['unsigned char nVersion, int nMonsterId','D2GameStrc* pGame, D2UnitStrc* pUnit'],SV=['pGame->nVersion, pTarget->dwClassId','pGame, pTarget'],SB=['    Linked_14006CB50* pRecord = sub_000000014006CB50(@SC@);\n    if (!pRecord)\n        return 0;\n    return pRecord->nFlags & 0x10;','    Linked_14006CB50* pRecord = sub_000000014006CB50(@SC@);\n    return pRecord ? pRecord->nFlags & 0x10 : 0;'],SC=['nVersion, nMonsterId','pGame->nVersion, pUnit->dwClassId'])
+    AX=dict(S=[S0,S1],DD=DEAD,SD=SD,SP=['unsigned char nVersion, int nMonsterId','D2GameStrc* pGame, D2UnitStrc* pUnit'],SV=['pGame->nVersion, pTarget->dwClassId','pGame, pTarget'],SB=['    Linked_140067150* pRecord = sub_0000000140067150(@SC@);\n    if (!pRecord)\n        return 0;\n    return pRecord->nFlags & 0x10;','    Linked_140067150* pRecord = sub_0000000140067150(@SC@);\n    return pRecord ? pRecord->nFlags & 0x10 : 0;'],SC=['nVersion, nMonsterId','pGame->nVersion, pUnit->dwClassId'])
     KEEP=lambda c:c['SP']==c['SV']==c['SC']
 if VA=='1404A8760':
     HEAD+=TAB
@@ -192,14 +192,14 @@ if VA=='1404A8760':
     @ID@
         return 0;
     const int nDistance = AITHINK_GetSquaredDistance(pUnit, pTarget);
-    if (nDistance > pArgs->nMaxDistance || !sub_0000000140256520(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget))
+    if (nDistance > pArgs->nMaxDistance || !sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget))
         return 0;
     if (nDistance < pArgs->nDistance)
     {
         pArgs->pResult = pTarget;
         pArgs->nDistance = nDistance;
     }
-    if (nDistance < pArgs->nSecondDistance && sub_0000000140281450(pTarget) < 40)
+    if (nDistance < pArgs->nSecondDistance && sub_000000014023A4B0(pTarget) < 40)
     {
         pArgs->pSecond = pTarget;
         pArgs->nSecondDistance = nDistance;
@@ -224,13 +224,13 @@ inline int UNITS_IsMonster(D2UnitStrc* pTarget)
 {
     @S@
         return 0;
-    if (!pTarget || @MT@ || !sub_0000000140256520(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2)
+    if (!pTarget || @MT@ || !sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2)
         return 0;
     @AL@
     @ID@
     @T1@
         return 0;
-    const int nLife = sub_0000000140281450(pTarget);
+    const int nLife = sub_000000014023A4B0(pTarget);
     if (nLife > 60)
         return 0;
     ++pArgs->nCount;
@@ -239,7 +239,7 @@ inline int UNITS_IsMonster(D2UnitStrc* pTarget)
 }
 '''
     AX=dict(S=[S0,S1],DD=DEAD,SD=SD,VB=VB,ID=['const int nBaseId = MONSTERS_GetValidBaseId(pGame, pTarget);\n    if ((short)nBaseId != 235 && (short)nBaseId != 238)\n        return 0;','const int nBaseId = MONSTERS_GetValidBaseId(pGame, pTarget);\n    switch ((short)nBaseId)\n    {\n    case 235:\n    case 238:\n        break;\n    default:\n        return 0;\n    }','const short nBaseId = MONSTERS_GetValidBaseId(pGame, pTarget);\n    if (nBaseId != 235 && nBaseId != 238)\n        return 0;','switch ((short)MONSTERS_GetValidBaseId(pGame, pTarget))\n    {\n    case 235:\n    case 238:\n        break;\n    default:\n        return 0;\n    }'],LL=['pArgs->nLife <= 0 || nLife < pArgs->nLife','!(pArgs->nLife > 0 && nLife >= pArgs->nLife)'],LK=['    if (@LL@)\n    {\n        pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;\n    }','    if (pArgs->nLife <= 0)\n    {\n        pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;\n    }\n    else if (nLife < pArgs->nLife)\n    {\n        pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;\n    }','    if (pArgs->nLife > 0 && nLife >= pArgs->nLife)\n        return 0;\n    pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;','    if (pArgs->nLife > 0)\n    {\n        if (nLife < pArgs->nLife)\n        {\n        pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;\n        }\n        return 0;\n    }\n    pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;','    const int nLowest = pArgs->nLife;\n    if (nLowest <= 0 || nLife < nLowest)\n    {\n        pArgs->pResult = pTarget;\n        pArgs->nLife = nLife;\n    }'],T1=['if (AITHINK_GetSquaredDistance(pUnit, pTarget) > pArgs->nMaxDistance)','const int nDistance = AITHINK_GetSquaredDistance(pUnit, pTarget);\n    if (nDistance > pArgs->nMaxDistance)'],AL=['if (pTarget->dwUnitType == 1 && (@DD@))\n        return 0;','if (UNITS_IsDeadMonster(pTarget))\n        return 0;'],MT=['pTarget->dwUnitType != 1','!UNITS_IsMonster(pTarget)'])
-if VA=='1404977F0':
+if VA=='14044BF10':
     HEAD+=TAB
     BODY=COM+DT+BASE+'''
 // Search callback of the Fallen Shaman: keeps the last corpse of a Fallen in reach that can be raised again.
@@ -253,9 +253,9 @@ if VA=='1404977F0':
     @ID@
     if (STATLIST_GetUnitAlignment(pTarget) || !(pTarget->dwFlags & 2))
         return 0;
-    if (sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable) || pTarget->mode != 12)
+    if (sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable) || pTarget->mode != 12)
         return 0;
-    if (sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_318) || sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_310))
+    if (sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_318) || sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_310))
         return 0;
     const int nDistance = AITHINK_GetSquaredDistance(pUnit, pTarget);
     if (nDistance > pArgs->nMaxDistance)
@@ -272,37 +272,37 @@ if VA=='1404977F0':
 
 if 'MONSTERS_GetBaseId' in BODY:
     AX.update(BP=['D2UnitStrc* pUnit','unsigned char nVersion, int nId'],BB=["""    int nId = pUnit->dwClassId;
-    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nVersion, nId);
+    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->nVersion, nId);
     if (pRecord)
         nId = pRecord->nBaseId;
-    return nId;""","""    Record_14006CAE0* pRecord = sub_000000014006CAE0(nVersion, nId);
+    return nId;""","""    Record_1400670E0* pRecord = sub_00000001400670E0(nVersion, nId);
     if (pRecord)
         return pRecord->nBaseId;
-    return nId;""","""    Record_14006CAE0* pRecord = sub_000000014006CAE0(nVersion, nId);
+    return nId;""","""    Record_1400670E0* pRecord = sub_00000001400670E0(nVersion, nId);
     if (pRecord)
         nId = pRecord->nBaseId;
     return nId;""","""    const int nId = pUnit->dwClassId;
-    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nVersion, nId);
-    return pRecord ? pRecord->nBaseId : nId;""","""    Record_14006CAE0* pRecord = sub_000000014006CAE0(nVersion, nId);
+    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->nVersion, nId);
+    return pRecord ? pRecord->nBaseId : nId;""","""    Record_1400670E0* pRecord = sub_00000001400670E0(nVersion, nId);
     return pRecord ? pRecord->nBaseId : nId;"""],BA=['pUnit','pUnit->nVersion, pUnit->dwClassId'],BA2=['pTarget','pTarget->nVersion, pTarget->dwClassId'])
     KEEP=lambda c:c['BP']==c['BA']==c['BA2']==[0,1,1,0,1][c['BB']]
 LIFE='''struct StatRecord;
-StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FA50
 '''
 GETLIFE='''__forceinline int UNITS_GetLife(D2UnitStrc* pUnit)
 {
     StatList* pStatList = pUnit->stats;
     if (!pStatList)
         return 0;
-    StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, 6);
+    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, 6);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStatList, 6 << 16, pRecord);
+    return sub_000000014020BB70(pStatList, 6 << 16, pRecord);
 }
 '''
-if VA=='140499D00':
+if VA=='14044E420':
     HEAD=HEAD.replace('''    char unk0x24[0x30 - 0x24];
     int nLifePercent;                       // 0x30
 ''','''    char unk0x24[0x28 - 0x24];
@@ -320,23 +320,23 @@ if VA=='140499D00':
 {
     if (pUnit->dwUnitType != 1)
         return 0;
-    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nVersion, pUnit->dwClassId);
+    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->nVersion, pUnit->dwClassId);
     if (!pRecord)
         return 0;
 @UD@
 }
 inline int UNITS_CheckStateMask(D2UnitStrc* pUnit, const unsigned int* pMask)
 {
-    return sub_000000014029D720(pUnit, pMask);
+    return sub_0000000140255A00(pUnit, pMask);
 }
 // Search callback of the Greater Mummy: counts the undead of its side in reach, and keeps the last one to raise and the last one to heal.
 // @VA@
 '''+SIG+'''
 {
-    if (!pTarget || pTarget->dwUnitType != 1 || @S@ || !sub_0000000140256520(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2 || !(pTarget->dwFlags & 2)
-        || sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable))
+    if (!pTarget || pTarget->dwUnitType != 1 || @S@ || !sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2 || !(pTarget->dwFlags & 2)
+        || sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pAiTable))
         return 0;
-    Record_14006CAE0* pRecord = sub_000000014006CAE0(pGame->nVersion, pTarget->dwClassId);
+    Record_1400670E0* pRecord = sub_00000001400670E0(pGame->nVersion, pTarget->dwClassId);
     if (pArgs->bAnyUndead)
     {
         if (!MONSTERS_IsUndead(pTarget))
@@ -351,7 +351,7 @@ inline int UNITS_CheckStateMask(D2UnitStrc* pUnit, const unsigned int* pMask)
     if (AITHINK_GetSquaredDistance(pUnit, pTarget) > pArgs->nMaxDistance)
         return 0;
     ++pArgs->nLife;
-    if (pTarget->mode == 12 && !sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_318) && !sub_000000014029D720(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_310))
+    if (pTarget->mode == 12 && !sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_318) && !sub_0000000140255A00(pTarget, DATATBLS_GetDataTables(pTarget->nVersion)->pStateMask_310))
     {
         ++pArgs->nCount;
         pArgs->pResult = pTarget;
@@ -367,7 +367,7 @@ inline int UNITS_CheckStateMask(D2UnitStrc* pUnit, const unsigned int* pMask)
 }
 '''
     AX=dict(S=[S0[4:-1],S1[4:-1]],SD=SD,UD=['    return (pRecord->nFlags3D & 8) || (pRecord->nFlags3D & 0x10);','    const unsigned char nFlags = pRecord->nFlags3D;\n    if (nFlags & 8)\n        return 1;\n    return (nFlags & 0x10) != 0;','    if (pRecord->nFlags3D & 8)\n        return 1;\n    if (pRecord->nFlags3D & 0x10)\n        return 1;\n    return 0;'])
-if VA=='14049AA80':
+if VA=='14044F180':
     HEAD+=LIFE
     BODY=COM+GETLIFE+'''inline @BT@ UNITS_IsMonster(D2UnitStrc* pUnit)
 {
@@ -432,7 +432,7 @@ if VA=='1404AC2E0':
     unsigned int dwFlags;                   // 0x124
     unsigned int secondaryFlags;            // 0x128
     char unk0x12C[0x1BD - 0x12C];''')
-    HEAD+=TAB+'D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0\n'
+    HEAD+=TAB+'D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80\n'
     BODY=COM+DT+CTG+BASE.split('inline int MONSTERS_GetValidBaseId')[0]+'''@IK@ @VR@ MONSTERS_ValidateMonsterId(unsigned char nVersion, @VT@ nMonsterId)
 {
 @VM@
@@ -459,7 +459,7 @@ inline D2UnitStrc* UNITS_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return nullptr;
     @ID@
         return nullptr;
-    if (!sub_0000000140256520(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget))
+    if (!sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget))
         return nullptr;
     if (UNITS_GetOwner(pGame, pUnit) || MONSTERS_GetAiControl(pTarget)->dwAiParam[0] != -1)
         return nullptr;
@@ -468,13 +468,13 @@ inline D2UnitStrc* UNITS_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
     return pTarget;
 }
 '''
-    AX=dict(S=[S0,S1],DD=DEAD,SD=SD,GC=GC,HO=['    if (!pUnit || !(pUnit->secondaryFlags & 0x400))\n        return nullptr;\n    return sub_00000001403772D0(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);'],VT=['int','short','const int&','unsigned short','const int','const short&'],VR=['int','short'],IK=['inline','__forceinline'],VM=['    D2DataTablesStrc* pTables = DATATBLS_GetDataTables(nVersion);\n    int nResult = nMonsterId;\n    if (pTables->nMonStatsTxtRecordCount <= nMonsterId)\n        nResult = -1;\n    return nResult;','    return DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount <= nMonsterId ? -1 : nMonsterId;','    return DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount > nMonsterId ? nMonsterId : -1;','    const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;\n    return nMonsterId >= nRecords ? -1 : nMonsterId;','    return nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount ? -1 : nMonsterId;','    if (nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount)\n        return -1;\n    return nMonsterId;','    if (nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount)\n        nMonsterId = -1;\n    return nMonsterId;','    D2DataTablesStrc* pTables = DATATBLS_GetDataTables(nVersion);\n    return nMonsterId < pTables->nMonStatsTxtRecordCount ? nMonsterId : -1;'],ID=['if (MONSTERS_GetBaseId(pTarget) != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    const int nWanted = MONSTERS_ValidateMonsterId(pGame->nVersion, 492);\n    if (nBaseId != nWanted)','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    int nWanted = 492;\n    if (nWanted >= DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)\n        nWanted = -1;\n    if (nBaseId != nWanted)','if (MONSTERS_GetBaseId(pTarget) != MONSTERS_GetId(pGame, 492))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    if (MONSTERS_ValidateMonsterId(pGame->nVersion, 492) != nBaseId)','if (MONSTERS_GetBaseId(pTarget) - MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','if ((short)MONSTERS_GetBaseId(pTarget) != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','if (!MONSTERS_IsBaseId(pGame->nVersion, pTarget, 492))','if (MONSTERS_ValidateMonsterId(pGame->nVersion, 492) != MONSTERS_GetBaseId(pTarget))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    if (nBaseId != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))'],
-     BP=['D2UnitStrc* pUnit'],BB=['    int nId = pUnit->dwClassId;\n    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nVersion, nId);\n    if (pRecord)\n        nId = pRecord->nBaseId;\n    return nId;'],BA2=['pTarget'])
+    AX=dict(S=[S0,S1],DD=DEAD,SD=SD,GC=GC,HO=['    if (!pUnit || !(pUnit->secondaryFlags & 0x400))\n        return nullptr;\n    return sub_000000014032BC80(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);'],VT=['int','short','const int&','unsigned short','const int','const short&'],VR=['int','short'],IK=['inline','__forceinline'],VM=['    D2DataTablesStrc* pTables = DATATBLS_GetDataTables(nVersion);\n    int nResult = nMonsterId;\n    if (pTables->nMonStatsTxtRecordCount <= nMonsterId)\n        nResult = -1;\n    return nResult;','    return DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount <= nMonsterId ? -1 : nMonsterId;','    return DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount > nMonsterId ? nMonsterId : -1;','    const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;\n    return nMonsterId >= nRecords ? -1 : nMonsterId;','    return nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount ? -1 : nMonsterId;','    if (nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount)\n        return -1;\n    return nMonsterId;','    if (nMonsterId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount)\n        nMonsterId = -1;\n    return nMonsterId;','    D2DataTablesStrc* pTables = DATATBLS_GetDataTables(nVersion);\n    return nMonsterId < pTables->nMonStatsTxtRecordCount ? nMonsterId : -1;'],ID=['if (MONSTERS_GetBaseId(pTarget) != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    const int nWanted = MONSTERS_ValidateMonsterId(pGame->nVersion, 492);\n    if (nBaseId != nWanted)','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    int nWanted = 492;\n    if (nWanted >= DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)\n        nWanted = -1;\n    if (nBaseId != nWanted)','if (MONSTERS_GetBaseId(pTarget) != MONSTERS_GetId(pGame, 492))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    if (MONSTERS_ValidateMonsterId(pGame->nVersion, 492) != nBaseId)','if (MONSTERS_GetBaseId(pTarget) - MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','if ((short)MONSTERS_GetBaseId(pTarget) != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))','if (!MONSTERS_IsBaseId(pGame->nVersion, pTarget, 492))','if (MONSTERS_ValidateMonsterId(pGame->nVersion, 492) != MONSTERS_GetBaseId(pTarget))','const int nBaseId = MONSTERS_GetBaseId(pTarget);\n    if (nBaseId != MONSTERS_ValidateMonsterId(pGame->nVersion, 492))'],
+     BP=['D2UnitStrc* pUnit'],BB=['    int nId = pUnit->dwClassId;\n    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->nVersion, nId);\n    if (pRecord)\n        nId = pRecord->nBaseId;\n    return nId;'],BA2=['pTarget'])
 LOOK='''namespace
 {
 // The verified unit-list lookup, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
-// 0x0000000140377260
-__declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x000000014032BC10
+__declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -516,7 +516,7 @@ if VA=='1404AC4B0':
 inline D2UnitStrc* SUNIT_FindUnit(D2GameStrc* pGame, int nUnitType, int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)

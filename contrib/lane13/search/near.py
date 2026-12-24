@@ -26,7 +26,7 @@ def norm(va,n):
             o=R.sub(lambda q:q[0] if len(q[0])<=4 else 'N',o)
         T.append(m+' '+o)
     return T
-def pop(v): return '1407E2E00'<=v<'140818400' or '140EB0E20'<=v<'1410E74F0' or '140850000'<=v<'140860000' or '140920000'<=v<'1409D0000'
+def pop(v): return '140771CE0'<=v<'1407A72E0' or '140E2CB50'<=v<'141063220' or '140850000'<=v<'140860000' or '140920000'<=v<'1409D0000'
 import multiprocessing as mp
 def g(x):
     v,n=x; T=norm(int(v,16),n); return v,len(T),{hash(tuple(T[i:i+5]))&0xffffffffffff for i in range(max(1,len(T)-4))}

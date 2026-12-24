@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027A0E0",
+ "target": "sub_000000014027A0E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, Ref::~Ref, std::_J$00::?$_Optional_destruct_base::?$_Optional_destruct_base, std::_J$00::?$_Optional_destruct_base::reset, std::_J::?$_Optional_construct_base::?$_Optional_construct_base, std::_J::?$optional::?$optional, std::_J::?$optional::operator*, ??B?$optional@_J@std@@QEBA_NXZ, emplace, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as, _Construct, _Construct_in_place, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x000000014027A0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3e030349101e05774ecbccdc2dcd7b7d7dfe989b4616450c10e8d529cea57c2a",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 10:25:41",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14027A0E0\\candidate.cpp(2): fatal error C1083: Cannot open include file: 'atomic': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

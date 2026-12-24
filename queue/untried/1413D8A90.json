@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l7c7",
-  "contributor": "claude-cloud7",
-  "time": "2026-12-22 00:32:35Z",
-  "reason": "its repeated-field size callee 0x1413DFCD0 is open and the image keeps the total in r11d across it; match the callee first (2r-l7c7 is doing that now)"
- }
-]

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140076B60",
+ "target": "sub_0000000140076B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140076B60"
+ ],
+ "functions_verified": [
+  "0x0000000140076B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9a820a588182db47c91a5ee4cbad0057eef200e58027b87decdbef6b5b622b9e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:51:29",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:21:08",
+   "released": "2026-12-17 09:23:45",
+   "reason": "146/168B bucket destructor; native separate RAX bucket shadow and alignment despite ordinary loop snapshot coalescing; two grounded forms",
+   "compiles": 2,
+   "distance": 1022,
+   "last_problem": "sub_0000000140076B60: ours is 146 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:00:53",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:51:40Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

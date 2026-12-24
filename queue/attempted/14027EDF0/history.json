@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:10:10",
+  "released": "2026-12-17 00:14:39",
+  "reason": "232B recovered;68 operand/scheduling bytes: destR8 vsR9,countbytesRDX vsR8, endLEA beforeMUL; virtualcall order differs. Typed/default copies,17,rangehelper bounded.",
+  "compiles": 8,
+  "distance": 68,
+  "last_problem": "sub_000000014027EDF0: 68 byte(s) differ, first at +0x2d: ours 41 18 4c 89 01 48 8b f9 / original 49 18 4c 89 09 48 8b f9",
+  "best": true
+ }
+]

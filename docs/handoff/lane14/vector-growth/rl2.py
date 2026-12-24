@@ -11,7 +11,7 @@ def entt(v,E,src,desc,args='',params='',sigh=False,mode='push',**k):
     st='entt::storage_adapter_mixin<entt::basic_storage<entt::entity, {E}>>' if sigh else 'entt::basic_storage<entt::entity, {E}>'
     inst='\x00'+g+'''
 
-template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0
+template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001404CAC50
 // iblis: differs EnTT's own name for it
 
 template '''+('decltype(auto)' if sigh else '{E}&')+'\n// '+a16(v)+'\n'+(('entt::sigh_storage_mixin<'+st+'>') if sigh else st)+'::emplace<'+args+'>('+('entt::registry& tOwner, ' if sigh else '')+'const entt::entity nEntity'+(', '+params if params else '')+');'
@@ -20,8 +20,8 @@ DE="EnTT 3.6 (MIT): basic_storage<T>::emplace: adds a component to the storage's
 DS="EnTT 3.6 (MIT): sigh_storage_mixin<T>::emplace: adds a component for an entity and tells the construction listeners."
 if __name__=='__main__':
     S=lambda v,b: f'struct Component_{v}\n{{\n    {b}\n}};\n'
-    for v,x in (('140592150','bool bValue = true'),('1408B9320','unsigned char nValue = 0xFF')): entt(v,'Component_'+v,S(v,x+';'),DE,change='inline')
-    entt('1408BB970','Component_1408BB970',S('1408BB970','int aValues[11];'),DE,change='1408B79D0')
+    for v,x in (('1405237C0','bool bValue = true'),('140847E20','unsigned char nValue = 0xFF')): entt(v,'Component_'+v,S(v,x+';'),DE,change='inline')
+    entt('14084A470','Component_14084A470',S('14084A470','int aValues[11];'),DE,change='140686760')
     N=lambda v,c: f'struct Component_{v}\n{{\n    int aValues[2];\n\n    {c}\n}};\n'
-    entt('1406EF2D0','Component_1406EF2D0',N('1406EF2D0','Component_1406EF2D0() = default;\n    explicit Component_1406EF2D0(int);'),DS,sigh=True,mode='none',change='1406F6320')
-    entt('1406FA430','Component_1406FA430',N('1406FA430','Component_1406FA430() = default;\n    explicit Component_1406FA430(int);'),DS,args='const Component_1406FA430&',params='const Component_1406FA430& tValue',mode='const {E}&',sigh=True,change='1406F6320')
+    entt('14067F6A0','Component_14067F6A0',N('14067F6A0','Component_14067F6A0() = default;\n    explicit Component_14067F6A0(int);'),DS,sigh=True,mode='none',change='1406866F0')
+    entt('14068A800','Component_14068A800',N('14068A800','Component_14068A800() = default;\n    explicit Component_14068A800(int);'),DS,args='const Component_14068A800&',params='const Component_14068A800& tValue',mode='const {E}&',sigh=True,change='1406866F0')

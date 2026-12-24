@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140983980",
+ "target": "sub_0000000140983980",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140980B40",
+  "0x0000000140983980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12d3b3c919489e835587655f607452c6bef3793f731deb0b113f7217a31bae14",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:36:35",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:16:57",
+   "released": "2026-12-12 06:19:28",
+   "reason": "LTCG regalloc: original keeps pInner in volatile r11 across the call (callee known not to touch it); per-unit compile must save it in a callee-saved register",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000140983980: ours is 28 bytes, the original is 26",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

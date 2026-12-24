@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406ACF80",
+ "target": "sub_00000001406ACF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0xa3dd591b::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xa3dd591b::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xa3dd591b::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xa3dd591b::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xa3dd591b::Inline_WriteBoolToArray, google::protobuf::internal::?A0xa3dd591b::Inline_WriteStringToArray, google::protobuf::internal::?A0xa3dd591b::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xa3dd591b::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xa3dd591b::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xa3dd591b::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xa3dd591b::WireFormatLite_WriteFixed32ToArray"
+ ],
+ "functions_verified": [
+  "0x00000001406ACF80",
+  "0x00000001409F1CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d2224d20361cf7a74a80fd94d9490d93db9f934589443853c5118e0acc171c2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:15:29",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 11:28:31",
+   "released": "2026-12-13 11:29:58",
+   "reason": "protobuf tag+varint writer; value kept in r9 across the library fallback call (LTCG regalloc), 108 vs 104",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001406ACF80: ours is 108 bytes, the original is 104",
+   "best": true
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:15:27Z",
+   "released": "2026-12-21 03:19:42Z",
+   "reason": "tried again: the gap is LTCG keeping the value in r9 across the library fallback call (MATCHING_LESSONS line 159), not a source issue",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001406ACF80: ours is 108 bytes, the original is 104"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T18:11:26Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

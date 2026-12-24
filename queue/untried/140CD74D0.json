@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:39:45Z",
+  "reason": "AudioInstance Play: playSound, user-data map insert (0x140CDAD00 / 0x140170660), three open callees (0x140CD5180, 0x140CFC2C0, ...); set aside as large."
+ }
+]

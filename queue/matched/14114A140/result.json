@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014114A140",
+ "target": "sub_000000014114A140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_14114A140::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_14114A140"
+ ],
+ "functions_verified": [
+  "0x000000014114A140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d77bfd54203a44079426e4273a99ebcff63472aa2099c4055274ed996e8642d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:05:10",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:28:34Z",
+   "released": "2026-12-21 04:30:25Z",
+   "reason": "protobuf serialize of one sub-message field: code equal but the original has a 0x30 frame spilling rsi/rbp to locals (LTCG-inlined WriteMessage frame); ours uses home slots, 0x20 frame. Generator: /home/claude/tools/genser.py style in this source. Siblings 14115E540/141160E10/141175900/141176000",
+   "compiles": 2,
+   "distance": 9,
+   "last_problem": "sub_000000014114A140: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:24Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

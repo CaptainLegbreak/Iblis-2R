@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C12F30",
+ "target": "Ring_140C12F30::sub_0000000140C12F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Msg_140C12F30::SharedCtor, Msg_140C12F30::MergeFrom, Msg_140C12F30::Msg_140C12F30, Msg_140C12F30::operator=, Msg_140C12F30::~Msg_140C12F30, Element_140C12F30::~Element_140C12F30, Element_140C12F30::Element_140C12F30, Element_140C12F30::operator=, Vector_140C12F30::begin, Vector_140C12F30::end, Vector_140C12F30::resize, Swap, Rotate, Ring_140C12F30::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140C12F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "647ee19b90dc31c58b5d3c4c6f350bc5a8b95e3f7d94f0e9143ae842c8213afd",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:43:53",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

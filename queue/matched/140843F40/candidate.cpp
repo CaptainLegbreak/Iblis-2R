@@ -1,52 +1,9 @@
-// 0x0000000140843F40  lane 2r-djd1
-// Destroys a growable array of owning pointers (each non-null one is released through Release),
-// then frees the storage unless the array does not own it.
-
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-void Release(void* pOwned);   // 0x000000014094EC60
-// iblis: differs releases the object passed in rcx; the tree also declares it with no parameters
-
-struct Owner_140843F40
-{
-    void* pOwned;
-
-    ~Owner_140843F40()
-    {
-        if (pOwned)
-            Release(pOwned);
-    }
-};
-
-// The top bit of the capacity word marks storage the array does not own.
-struct Array_140843F40
-{
-    Owner_140843F40* pData;                        // 0x00
-    unsigned long long nCount;                  // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
-
-    ~Array_140843F40();
-};
+// A type id: the first call takes the next number from the shared counter.
+extern int g_0000000141E7D6F4;   // 0x0000000141E7D6F4
 
 // 0x0000000140843F40
-Array_140843F40::~Array_140843F40()
+int sub_0000000140843F40()
 {
-    Owner_140843F40* pEnd = pData + nCount;
-    for (Owner_140843F40* pElement = pData; pElement != pEnd; ++pElement)
-        pElement->~Owner_140843F40();
-    if (!bNotOwned)
-    {
-        void* pOld = pData;
-        sub_0000000140BB4BD0()->Free(pOld);
-        pData = nullptr;
-    }
+    static int s_nId = g_0000000141E7D6F4++;
+    return s_nId;
 }

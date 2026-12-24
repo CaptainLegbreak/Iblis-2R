@@ -77,27 +77,27 @@ class PlayerDied_PlayerDeathDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PlayerDied_PlayerDeathDetails* New() const;   // 0x000000014072FB00
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014072FF80
+  PlayerDied_PlayerDeathDetails* New() const;   // 0x00000001406BFE00
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406C0280
   void CopyFrom(const PlayerDied_PlayerDeathDetails& from);
   void MergeFrom(const PlayerDied_PlayerDeathDetails& from);
-  void Clear();   // 0x000000014072FB70
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406BFE70
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014072FF10
+  int ByteSize() const;   // 0x00000001406C0210
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014072FBE0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406BFEE0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014072FDC0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014072FE80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406C00C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406C0180
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140730250
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406C0550
 
   // nested types ----------------------------------------------------
 
@@ -145,14 +145,14 @@ class PlayerDied_PlayerDeathDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerDied_PlayerDeathDetails* default_instance_;   // 0x0000000141DDCDC0
+  static PlayerDied_PlayerDeathDetails* default_instance_;   // 0x0000000141CEDBB0
 };
 // -------------------------------------------------------------------
 
 class PlayerDied : public ::google::protobuf::Message {
  public:
   PlayerDied();
-  virtual ~PlayerDied();   // 0x00000001407302E0
+  virtual ~PlayerDied();   // 0x00000001406C05E0
 
   PlayerDied(const PlayerDied& from);
 
@@ -176,27 +176,27 @@ class PlayerDied : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PlayerDied* New() const;   // 0x00000001407303B0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140731470
+  PlayerDied* New() const;   // 0x00000001406C06B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406C1770
   void CopyFrom(const PlayerDied& from);
   void MergeFrom(const PlayerDied& from);
-  void Clear();   // 0x0000000140730440
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406C0740
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140731170
+  int ByteSize() const;   // 0x00000001406C1470
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407305B0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406C08B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140730AA0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140730F10
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406C0DA0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406C1210
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140731860
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406C1B60
 
   // nested types ----------------------------------------------------
 
@@ -209,7 +209,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -218,7 +218,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_player_death_details();
   static const int kPlayerDeathDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails& player_death_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* mutable_player_death_details();   // 0x000000014072F080
+  ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* mutable_player_death_details();   // 0x00000001406BF380
   inline ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* release_player_death_details();
   inline void set_allocated_player_death_details(::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* player_death_details);
 
@@ -239,7 +239,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B1F60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -248,7 +248,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B2000
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -257,7 +257,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B20A0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -266,7 +266,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -275,7 +275,7 @@ class PlayerDied : public ::google::protobuf::Message {
   inline void clear_attacker_state();
   static const int kAttackerStateFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::AttackerState& attacker_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::AttackerState* mutable_attacker_state();   // 0x000000014072F110
+  ::Blizzard::Telemetry::Fenway::Client::AttackerState* mutable_attacker_state();   // 0x00000001406BF410
   inline ::Blizzard::Telemetry::Fenway::Client::AttackerState* release_attacker_state();
   inline void set_allocated_attacker_state(::Blizzard::Telemetry::Fenway::Client::AttackerState* attacker_state);
 
@@ -313,7 +313,7 @@ class PlayerDied : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5fdied_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerDied* default_instance_;   // 0x0000000141DDCDB8
+  static PlayerDied* default_instance_;   // 0x0000000141CEDBA8
 };
 // ===================================================================
 
@@ -416,7 +416,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& PlayerDied::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_PlayerDied_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* PlayerDied::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -459,7 +459,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetail
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.player_death_details)
   return player_death_details_ != NULL ? *player_death_details_ : *default_instance_->player_death_details_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_player_death_details   // retail also has this accessor at 0x000000014072F080
+#ifndef IBLIS_KEPT_PlayerDied_player_death_details   // retail also has this accessor at 0x00000001406BF380
 inline ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* PlayerDied::mutable_player_death_details() {
   set_has_player_death_details();
   if (player_death_details_ == NULL) player_death_details_ = new ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails;
@@ -532,7 +532,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& PlayerDied::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_inventory_state   // retail also has this accessor at 0x0000000140721C60
+#ifndef IBLIS_KEPT_PlayerDied_inventory_state   // retail also has this accessor at 0x00000001406B1F60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* PlayerDied::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -575,7 +575,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& PlayerDied::skil
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_skill_state   // retail also has this accessor at 0x0000000140721D00
+#ifndef IBLIS_KEPT_PlayerDied_skill_state   // retail also has this accessor at 0x00000001406B2000
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* PlayerDied::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -618,7 +618,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& PlayerDied
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_character_details   // retail also has this accessor at 0x0000000140721DA0
+#ifndef IBLIS_KEPT_PlayerDied_character_details   // retail also has this accessor at 0x00000001406B20A0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* PlayerDied::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -661,7 +661,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& PlayerDied::gam
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_PlayerDied_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* PlayerDied::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -704,7 +704,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::AttackerState& PlayerDied::a
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerDied.attacker_state)
   return attacker_state_ != NULL ? *attacker_state_ : *default_instance_->attacker_state_;
 }
-#ifndef IBLIS_KEPT_PlayerDied_attacker_state   // retail also has this accessor at 0x000000014072F110
+#ifndef IBLIS_KEPT_PlayerDied_attacker_state   // retail also has this accessor at 0x00000001406BF410
 inline ::Blizzard::Telemetry::Fenway::Client::AttackerState* PlayerDied::mutable_attacker_state() {
   set_has_attacker_state();
   if (attacker_state_ == NULL) attacker_state_ = new ::Blizzard::Telemetry::Fenway::Client::AttackerState;

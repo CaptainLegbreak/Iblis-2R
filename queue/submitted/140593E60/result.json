@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140593E60",
+ "target": "sub_0000000140593E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, JsonValue::End, JsonValue::IsString, JsonValue::GetString, It::It, It::It, It::It, It::operator==, It::operator->, Find, FindAt, MemberEnd, NameHash::NameHash, HashLower, ReadName, ReadNameAt, ReadFlag, EquipmentLayer::EquipmentLayer, EquipmentLayers::Reserve, EquipmentLayers::PushBack"
+ ],
+ "functions_verified": [
+  "0x0000000140593E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "18f775239812b81b1883e2fa1cff00cdc7caf0638b933c0f366c1d7f9a3e91c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:24:49",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}

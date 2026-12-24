@@ -79,27 +79,27 @@ class LogonOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogonOptions* New() const;   // 0x0000000141288BC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141289780
+  LogonOptions* New() const;   // 0x0000000141204070
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141204C30
   void CopyFrom(const LogonOptions& from);
   void MergeFrom(const LogonOptions& from);
-  void Clear();   // 0x0000000141288CF0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001412041A0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412895B0
+  int ByteSize() const;   // 0x0000000141204A60
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141288DF0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412042A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141289400
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412894D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412048B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141204980
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
-  void SharedDtor();   // 0x00000001412889B0
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SharedDtor();   // 0x0000000141203E60
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412898C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141204D70
 
   // nested types ----------------------------------------------------
 
@@ -192,7 +192,7 @@ class LogonOptions : public ::google::protobuf::Message {
   inline void clear_has_auth_platform();
 
   inline bool has_additional_id();
-  void clear_additional_id();   // 0x0000000141288C60
+  void clear_additional_id();   // 0x0000000141204110
   inline void clear_has_additional_id();
 
   ::google::protobuf::UnknownFieldSet _unknown_fields_;
@@ -214,14 +214,14 @@ class LogonOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonOptions* default_instance_;   // 0x0000000141E10370
+  static LogonOptions* default_instance_;   // 0x0000000141D21150
 };
 // -------------------------------------------------------------------
 
 class LogonRecord : public ::google::protobuf::Message {
  public:
   LogonRecord();
-  virtual ~LogonRecord();   // 0x0000000141289950
+  virtual ~LogonRecord();   // 0x0000000141204E00
 
   LogonRecord(const LogonRecord& from);
 
@@ -245,27 +245,27 @@ class LogonRecord : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogonRecord* New() const;   // 0x0000000141289AC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014128A520
+  LogonRecord* New() const;   // 0x0000000141204F70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412059D0
   void CopyFrom(const LogonRecord& from);
   void MergeFrom(const LogonRecord& from);
-  void Clear();   // 0x0000000141289B70
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141205020
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014128A380
+  int ByteSize() const;   // 0x0000000141205830
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141289C90
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141205140
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014128A0B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014128A260
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141205560
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141205710
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014128A950
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141205E00
 
   // nested types ----------------------------------------------------
 
@@ -361,7 +361,7 @@ class LogonRecord : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonRecord* default_instance_;   // 0x0000000141E10368
+  static LogonRecord* default_instance_;   // 0x0000000141D21140
 };
 // -------------------------------------------------------------------
 
@@ -392,27 +392,27 @@ class LogonQueueState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogonQueueState* New() const;   // 0x000000014128A9F0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014128AA60
+  LogonQueueState* New() const;   // 0x0000000141205EA0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141205F10
   void CopyFrom(const LogonQueueState& from);
   void MergeFrom(const LogonQueueState& from);
   void Clear();   // 0x00000001411CD4D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411CD820
+  int ByteSize() const;   // 0x0000000141149050
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CD540
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141148D70
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CD6D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CD790
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141148F00
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141148FC0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014128ABA0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141206050
 
   // nested types ----------------------------------------------------
 
@@ -460,7 +460,7 @@ class LogonQueueState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static LogonQueueState* default_instance_;   // 0x0000000141E10378
+  static LogonQueueState* default_instance_;   // 0x0000000141D21148
 };
 // ===================================================================
 

@@ -3,58 +3,35 @@
  "va": "0x0000000141357E90",
  "target": "sub_0000000141357E90",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new"
+  "bodies not compared (no marker and not used by the target): String_141357E90::~String_141357E90, Base_141357E90::~Base_141357E90, Object_141357E90::~Object_141357E90, ??_GObject_141357E90@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
   "0x0000000141357E90"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x48",
-   "callee": "0x0000000140069FB0",
-   "name": "",
-   "argument": 1,
-   "removed": "xor ecx, ecx",
-   "bytes": "33c9"
-  }
- ],
+ "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "8e5cd9a37e973af570c9c9643082f566cdc996312b561b4e60f5f5da621aa7a5",
+ "source_sha256": "f2faca3f3c7c84248d909de1d8e6115abde7eec1fe8b9bc7a1be783c955b4206",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 23:08:07",
- "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 2,
+ "time": "2026-12-13 23:05:28",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
  "history": [
   {
-   "chat": "2r-cx7a",
+   "chat": "2r-7a4c",
    "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-22 06:03:12",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "claimed": "2026-12-13 06:54:44",
+   "released": "2026-12-13 06:56:17",
+   "reason": "string-buffer member dtor family: compiler hoists the capacity cmp above the vtable store (marked-global vtables); volatile keeps order but splits cmp (92 B); likely needs a real class pair; see NOTES.md",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000141357E90+0xe: g_000000014171B878 is marked 0x14171B878 but the original uses 0xca87627d",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 07:09:03",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:17:34Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 23:58:47"
 }

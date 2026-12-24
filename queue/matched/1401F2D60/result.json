@@ -2,47 +2,35 @@
  "status": "MATCHED",
  "va": "0x00000001401F2D60",
  "target": "sub_00000001401F2D60",
- "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001401F2D60"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "86d27a0ef7f5de4b97488221a5db7c6a9daccd17a81d84a0d7c55bab9979a676",
+ "source_sha256": "224da570822037dea65a5e1449ea0ec20aa424e376a8b84453a51d28e5361bfa",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 23:28:32",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
- "attempts": 1,
+ "time": "2026-12-21 05:51:22",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 8,
  "history": [
   {
-   "chat": null,
+   "chat": "2r-8hy5",
    "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-12 23:25:57",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "claimed": "2026-12-14 03:07:02",
+   "released": "2026-12-14 03:08:10",
+   "reason": "same capacity-or family as 1401F2B60",
+   "compiles": 2,
+   "distance": 1119,
+   "last_problem": "sub_00000001401F2D60: ours is 3 bytes, the original is 122",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 21:29:08",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:18:43Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-21 06:10:27"
 }

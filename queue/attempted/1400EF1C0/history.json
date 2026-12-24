@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:46:51",
+  "released": "2026-12-11 18:48:23",
+  "reason": "D2R rewrite with engine strings (sub_140063E90/D50/470, sub_140066B50, allocator frees), localized lookups and a type-erased callable; 1.14d body not the shape; see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1400EF1C0\\candidate.cpp(65): error C3861: 'isspace': identifier not found"
+ }
+]

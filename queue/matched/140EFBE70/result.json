@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EFBE70",
+ "target": "Record_140EFBE70::Record_140EFBE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair_140EFBE70::Pair_140EFBE70"
+ ],
+ "functions_verified": [
+  "0x0000000140EFBE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bc9768cf696e799ee9cc20705362f4037ea77135dd79f47f6731f4058e99ba5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 13:58:04",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 13:58:50"
+}

@@ -1,67 +1,116 @@
-// bgs::protocol::FloatRange::MergePartialFromCodedStream, as protoc wrote it in range.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/global_extensions/range.pb.h"
-#include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/global_extensions/range.ltcg.h"
+// blz chained hash map from a 64-bit id to an object: emplace(key, value). The node is built first; if the key is already there, it is freed
+// again. Returns {iterator, inserted}.
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct VTable_1412C3980
+{
+    void* unused;
+    void* (*Allocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
+};
+
+struct Object_1412C3980;
+
+struct Node_1412C3980
+{
+    Node_1412C3980* pNext;                      // 0x00
+    unsigned long long nKey;                    // 0x08
+    Object_1412C3980* pValue;                    // 0x10
+};
+
+struct BlzIntHashTable
+{
+    unsigned long long nBucketCount;            // 0x00
+    Node_1412C3980** ppBuckets;                 // 0x08
+    unsigned long long nSize;                   // 0x10
+    float fMaxLoadFactor;                       // 0x18
+};
+struct U64HashTable_1400DD330;
+void sub_00000001400DD330(U64HashTable_1400DD330*, unsigned long long);   // 0x1400DD330
+
+inline unsigned long long Hash(const unsigned long long& key)
+{
+    unsigned long long x = key;
+    x ^= x >> 33;
+    x *= 0xff51afd7ed558ccdULL;
+    x ^= x >> 33;
+    x *= 0xc4ceb9fe1a85ec53ULL;
+    x ^= x >> 33;
+    return x;
+}
+
+inline Node_1412C3980** FindLink(Node_1412C3980** link, unsigned long long key)
+{
+    auto node = *link;
+    while (node)
+    {
+        if (key == node->nKey)
+            break;
+        link = &node->pNext;
+        node = *link;
+    }
+    return link;
+}
+
+struct Iterator_1412C3980
+{
+    Node_1412C3980* pNode;                      // 0x00
+    Node_1412C3980** ppBucket;                  // 0x08
+    Node_1412C3980** ppEnd;                     // 0x10
+
+    Iterator_1412C3980(Node_1412C3980* node, Node_1412C3980** bucket, Node_1412C3980** end)
+        : pNode(node), ppBucket(bucket), ppEnd(end)
+    {
+    }
+};
+
+struct InsertResult_1412C3980
+{
+    Iterator_1412C3980 it;                      // 0x00
+    bool bInserted;                             // 0x18
+
+    InsertResult_1412C3980(const Iterator_1412C3980& i, bool b) : it(i), bInserted(b) {}
+};
+
+struct IdObjectMap_1412C3980 : BlzIntHashTable
+{
+    InsertResult_1412C3980 Emplace(const unsigned long long& key, Object_1412C3980* const& value);
+};
 
 // 0x00000001412C3980
-bool bgs::protocol::FloatRange::MergePartialFromCodedStream(
-    ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
-  ::google::protobuf::uint32 tag;
-  // @@protoc_insertion_point(parse_start:bgs.protocol.FloatRange)
-  for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
-    tag = p.first;
-    if (!p.second) goto handle_unusual;
-    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional float min = 1;
-      case 1: {
-        if (tag == 13) {
-          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
-                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
-                 input, &min_)));
-          set_has_min();
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectTag(21)) goto parse_max;
-        break;
-      }
-
-      // optional float max = 2;
-      case 2: {
-        if (tag == 21) {
-         parse_max:
-          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
-                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
-                 input, &max_)));
-          set_has_max();
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectAtEnd()) goto success;
-        break;
-      }
-
-      default: {
-      handle_unusual:
-        if (tag == 0 ||
-            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          goto success;
-        }
-        DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, mutable_unknown_fields()));
-        break;
-      }
+InsertResult_1412C3980 IdObjectMap_1412C3980::Emplace(const unsigned long long& key, Object_1412C3980* const& value)
+{
+    if (!ppBuckets)
+        sub_00000001400DD330(reinterpret_cast<U64HashTable_1400DD330*>(this), nBucketCount);
+    auto allocator = sub_0000000140B3AC60();
+    auto allocate = (*reinterpret_cast<VTable_1412C3980**>(allocator))->Allocate;
+    auto node = static_cast<Node_1412C3980*>(allocate(allocator, sizeof(Node_1412C3980), 16));
+    node->pNext = nullptr;
+    node->nKey = key;
+    node->pValue = value;
+    const unsigned long long& nodeKey = node->nKey;
+    auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
+    auto link = FindLink(bucket, nodeKey);
+    if (auto existing = *link)
+    {
+        sub_0000000140B3AC60()->Free(node);
+        return InsertResult_1412C3980(Iterator_1412C3980(existing, bucket, ppBuckets + nBucketCount), false);
     }
-  }
-success:
-  // @@protoc_insertion_point(parse_success:bgs.protocol.FloatRange)
-  return true;
-failure:
-  // @@protoc_insertion_point(parse_failure:bgs.protocol.FloatRange)
-  return false;
-#undef DO_
+
+    // non-original: volatile keeps this second store, which the original has.
+    *(Node_1412C3980* volatile*)&node->pNext = nullptr;
+    *link = node;
+    ++nSize;
+    if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
+    {
+        sub_00000001400DD330(reinterpret_cast<U64HashTable_1400DD330*>(this), nBucketCount * 2);
+        bucket = &ppBuckets[Hash(node->nKey) & (nBucketCount - 1)];
+    }
+    return InsertResult_1412C3980(Iterator_1412C3980(node, bucket, ppBuckets + nBucketCount), true);
 }

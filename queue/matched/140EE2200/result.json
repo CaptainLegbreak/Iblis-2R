@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EE2200",
+ "target": "sub_0000000140EE2200",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EE2200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1daafe4239c03bcd40cc3b4d50dae3ca720632372ad697f297f8914e3ad1a74d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 18:23:12",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 11:44:11",
+   "released": "2026-12-13 11:46:03",
+   "reason": "same size; vtable store vs +0xA8 load order differs (see NOTES.md)",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_0000000140EE2200+0x14: g_00000001416C3710 is marked 0x1416c3710 but the original uses 0x188f7ee90"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

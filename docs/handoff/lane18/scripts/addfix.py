@@ -6,7 +6,7 @@ f = f'work/{va}/candidate.cpp'; src = open(f).read()
 dis = subprocess.run(['python3', '/home/claude/scripts/sdis.py', va], capture_output=True, text=True).stdout.splitlines()
 size = None
 for i, l in enumerate(dis):
-    if 'sub_0000000140A808C0' in l or '140a808c0' in l:
+    if 'sub_0000000140A06B30' in l or '140a06b30' in l:
         for j in range(i - 1, max(i - 6, 0), -1):
             m = re.search(r'mov edx, (0x[0-9a-f]+)', dis[j])
             if m: size = int(m.group(1), 16); break
@@ -24,6 +24,6 @@ if lines and len(ls) == len(lines):
     it = iter(lines)
     src = re.sub(r'^#line \d+', lambda m: '#line %d' % next(it), src, flags=re.M)
 if size:
-    src = re.sub(r'(sub_0000000140A808C0\(g_\w+, )\d+\)', lambda m: m.group(1) + str(size) + ')', src)
+    src = re.sub(r'(sub_0000000140A06B30\(g_\w+, )\d+\)', lambda m: m.group(1) + str(size) + ')', src)
 open(f, 'w').write(src)
 print(va, 'size', size, 'lines', lines, 'path', bool(path), 'proto', proto.group(1) if proto else None)

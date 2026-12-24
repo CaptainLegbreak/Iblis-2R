@@ -1,35 +1,29 @@
-// bgs::protocol::channel::v2::DissolveChannelRequest::SerializeWithCachedSizesToArray, as protoc wrote it in channel_service.pb.cc
+// bgs::protocol::channel::v2::server::MemberRoleChangedNotification::GetMetadata, as protoc wrote it in channel_listener.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/server/v2/channel_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/api/client/v2/channel_service.ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+namespace server {
+extern const ::google::protobuf::Descriptor* MemberRoleChangedNotification_descriptor_;   // 0x0000000141E784E8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRoleChangedNotification_reflection_;   // 0x0000000141E784D8
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411DE310
+}  // namespace server
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411E1D40
-::google::protobuf::uint8* bgs::protocol::channel::v2::DissolveChannelRequest::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.DissolveChannelRequest)
-  // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
-  if (has_agent_id()) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        1, this->agent_id(), target);
-  }
-
-  // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
-  if (has_channel_id()) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        2, this->channel_id(), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.DissolveChannelRequest)
-  return target;
+::google::protobuf::Metadata bgs::protocol::channel::v2::server::MemberRoleChangedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MemberRoleChangedNotification_descriptor_;
+  metadata.reflection = MemberRoleChangedNotification_reflection_;
+  return metadata;
 }

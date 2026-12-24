@@ -1,13 +1,13 @@
 [
  {
-  "chat": "2r-lanes0709-esk",
-  "contributor": "esk",
-  "claimed": "2026-12-18 22:40:34",
-  "released": "2026-12-18 22:43:59",
-  "reason": "Complete source422normalized/native439;4 source boundaries body-inert; broader RNG/returned pointer and deferred saved-home phase, no honest new mechanism.",
-  "compiles": 5,
-  "distance": 1003,
-  "last_problem": "OBJECTS_PopulateFn6_RogueGuardCorpse: ours is 436 bytes, the original is 439",
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:12:08Z",
+  "released": "2026-12-22 19:22:04Z",
+  "reason": "logic complete; the call to 0x1402E3E60 (11 args) stores only args 0-5 and 7: likely LTCG-dropped args 6, 8-10, not in the table",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_00000001403726B0: ours is 416 bytes, the original is 374",
   "best": true
  }
 ]

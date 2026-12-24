@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 06:40:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 Owner_14108F3E0::sub_000000014108F3E0: ours is 526 bytes, the original is 465 bodies not compared (no marker and not used by the target): operator new, String_1",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_14108F3E0::sub_000000014108F3E0: ours is 526 bytes, the original is 465 bodies not compared (no marker and not used by the target): operator new, String_1"
+ }
+]

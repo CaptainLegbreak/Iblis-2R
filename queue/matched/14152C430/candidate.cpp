@@ -1,6 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -9,32 +6,32 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-extern void* g_0000000141821B10[];   // 0x0000000141821B10
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-
-struct D2Object14152C430Strc
+struct Element_14152C430
 {
-    const void* pVTable;                // 0x00
-    void* pData;                        // 0x08
-    long long nSize;                    // 0x10
-    long long nCapacity;                // 0x18 (top bit: storage not owned)
+    char aData[0xE8];
 };
 
-// Destructor: frees the owned buffer between the derived and base vtable stores.
-// The vtable stores are volatile stores of marked globals because match.py cannot mark a vftable; the barrier
-// keeps the capacity test after the derived vtable store, where the constructor-order destructor has it.
-// 0x000000014152C430
-void sub_000000014152C430(D2Object14152C430Strc* pObject)
+struct Array_14152C430
 {
-    *(const void* volatile*)&pObject->pVTable = (const void*)g_0000000141821B10;
-    _ReadWriteBarrier();
-    if (pObject->nCapacity >= 0)
+    Element_14152C430* pData;
+    unsigned long long nCount;
+    long long nCapacity;   // top bit set: storage not owned
+};
+
+void sub_0000000140551860(Element_14152C430* pBegin, Element_14152C430* pEnd);   // 0x0000000140551860
+extern Array_14152C430 g_0000000141D5BF28;   // 0x0000000141D5BF28
+
+// At-exit destructor of a global array.
+// 0x000000014152C430
+void sub_000000014152C430()
+{
+    sub_0000000140551860(g_0000000141D5BF28.pData, g_0000000141D5BF28.pData + g_0000000141D5BF28.nCount);
+    if (g_0000000141D5BF28.nCapacity >= 0)
     {
-        void* pData = pObject->pData;
-        sub_0000000140BB4BD0()->Free(pData);
+        void* pMemory = g_0000000141D5BF28.pData;
+        sub_0000000140B3AC60()->Free(pMemory);
+        g_0000000141D5BF28.pData = nullptr;
     }
-    *(const void* volatile*)&pObject->pVTable = (const void*)((char*)g_000000014176C5F0);
 }

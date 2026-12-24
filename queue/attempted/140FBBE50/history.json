@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:11:24Z",
+  "released": "2026-12-22 03:15:44Z",
+  "reason": "SIMD sum: accumulator registers, cursor/end placement and the stack lane read differ (202 vs 228); see NOTES.md",
+  "compiles": 4,
+  "distance": 1021,
+  "last_problem": "sub_0000000140FBBE50: ours is 202 bytes, the original is 228",
+  "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:50:01Z",
+  "released": "2026-12-22 09:00:13Z",
+  "reason": "vector registers right; the pointer is loaded in each arm in the original (ours once, before the test) and the uniform product is imul edx,[rcx]; family shape in NOTES.md",
+  "compiles": 3,
+  "distance": 72,
+  "last_problem": "sub_0000000140FBBE50: 80 byte(s) differ, first at +0xb: ours 48 8b 0a 75 13 44 8b 01 / original 75 14 48 8b 0a 49 8b c1",
+  "best": true
+ }
+]

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B8500",
+ "target": "sub_00000001409B8500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyDescriptor_1409B8500"
+ ],
+ "functions_verified": [
+  "0x00000001409B8500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "73044e5db9003e497a0866e108c25485bdc2d3f731a2f13bc417cf2c39992395",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:31:41",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00"
+}

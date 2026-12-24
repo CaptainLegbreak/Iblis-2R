@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:01:49",
+  "released": "2026-12-19 23:25:03",
+  "reason": "SSE scheduling only (414 vs 426): same instructions, original computes the j&2/cmpeq/j-2 mask chain after the reduction and cmplt, zero and sign mask loaded at the top; see NOTES for constants and best layout",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "sub_0000000140E91C40: ours is 414 bytes, the original is 426",
+  "best": true
+ }
+]

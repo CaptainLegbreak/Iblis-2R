@@ -7,40 +7,13 @@
   "0x0000000141360F40"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "c85ddc899b7b313ce67bdaca38f811ea33d9893868712534ba9abb43dff3e55b",
+ "source_sha256": "8fed6b10bd9e7b34fe6ee7a1aad1d6419d6fb6f94655a74623a8070e8aad8b93",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 05:10:52",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb29",
+ "time": "2026-12-11 15:05:08",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-l5k9",
-   "contributor": "claude-cloud5",
-   "claimed": "",
-   "released": "2026-12-15 23:46:38",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 02:32:06",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:44:27Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-11 19:17:09"
 }

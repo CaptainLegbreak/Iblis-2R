@@ -1,0 +1,1 @@
+Source finished (small edit of the released one). Equal once the unused second argument (rdx, arg 1 from 0) of FOG_DisplayHalt 0x14074FB60 is dropped at +0x97; that callee is only in build/ltcg_proved_args.json.

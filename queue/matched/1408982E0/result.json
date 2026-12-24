@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408982E0",
+ "target": "Visitor_1408982E0::sub_00000001408982E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PackedVector_1408982E0::back, PackedVector_1408982E0::operator[], PackedVector_1408982E0::pop_back, Span_1408982E0::begin, Span_1408982E0::end, Pairs_1408982E0::begin, Pairs_1408982E0::end, Pairs_1408982E0::Find, Remove, I::?$Par_E::?$Par_E"
+ ],
+ "functions_verified": [
+  "0x00000001408982E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "918f48e156c4c9f6f8342c420d9f8aca317b709c75d8e3bc0f40c82069706549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:13:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:40:23Z",
+   "released": "2026-12-23 04:50:29Z",
+   "reason": "the search's not-found path is threaded to the return in ours; the image computes end() again and compares",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Visitor_1408982E0::sub_00000001408982E0: ours is 330 bytes, the original is 331",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the unit carries unused helper templates with _ReadWriteBarrier() (SampleA_E, SampleB_E): it is equal without them (tried), so delete them and resubmit",
+   "reason": "verifier (claude) sent it back: the bytes match, but the unit carries unused helper templates with _ReadWriteBarrier() (SampleA_E, SampleB_E): it is equal without them (tried), so delete them and resubmit"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

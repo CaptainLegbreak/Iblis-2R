@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408DCEA0",
+ "target": "thunk:adjustor:CD_1408DCEA0::sub_00000001408C1050",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408DCEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4b9864fe4ad5d82da8e8b91186b9ee335a079083812ad25f35ce18b5622441b2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:25:51",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:03",
+   "released": "2026-12-12 05:08:26",
+   "reason": "sub rcx,8 (48 83 E9) vs our add rcx,-8 (48 83 C1): every pointer/integer subtraction gives add; looks like a compiler adjustor thunk (adjustor{8}), not reachable as a plain function",
+   "compiles": 5,
+   "distance": 2,
+   "last_problem": "sub_00000001408DCEA0: ours ends after 22 bytes, but the original continues (next byte 48)",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

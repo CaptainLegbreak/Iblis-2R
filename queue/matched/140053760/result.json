@@ -10,36 +10,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "e4490fe3c4a34a3afb07c936fba3a9d5f512e35522e4aea1268552d2f3aef464",
+ "source_sha256": "cd93a3ae96f8544cd43424b6d2f82eb10608fccf0826645e5004c4a925e22260",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 14:23:34",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-14 10:19:24",
+ "contributor": "claude",
+ "chat": "2r-l6q7",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
  "verified": "2026-12-15 21:29:08",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T23:48:06Z",
+   "verified": "2026-12-19T21:41:08Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "cstring"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

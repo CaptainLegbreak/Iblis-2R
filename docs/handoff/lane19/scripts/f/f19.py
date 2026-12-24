@@ -4,37 +4,37 @@ W=sys.argv[1:]
 def F(va,*a,**k):
     if not W or va in W: FN(va,*a,**k)
 CB='''
-struct FindContext_140493440
+struct FindContext_140447B70
 {
     char unk0x00[0x18];
     int nRange;                             // 0x18
     char unk0x1C[0x68 - 0x1C];
 };
-D2UnitStrc* sub_0000000140414A50(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);   // 0x0000000140414A50
+D2UnitStrc* sub_00000001403BC5D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);   // 0x00000001403BC5D0
 // iblis: differs this caller uses the unit it returns in rax
-bool sub_0000000140280D90(D2UnitStrc* pUnit);   // 0x0000000140280D90
-int sub_0000000140283680(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x0000000140283680
-D2UnitStrc* sub_00000001404933F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001404933F0
-int sub_000000014042CD00(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps, int nFlag);   // 0x000000014042CD00
+bool sub_0000000140239DF0(D2UnitStrc* pUnit);   // 0x0000000140239DF0
+int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+D2UnitStrc* sub_0000000140447B20(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140447B20
+int sub_00000001403D4F30(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps, int nFlag);   // 0x00000001403D4F30
 '''
 import aip
-if not W or '140493440' in W:
+if not W or '140447B70' in W:
     aip.Q['findcb']=CB
-    F('140493440','Follower: attacks beside its target, uses skill 300 on or walks to a unit it finds in reach, otherwise keeps near its target or stalls.',['TMDN','TMDNC','TDMN','MTDN','TDNM'],'''
+    F('140447B70','Follower: attacks beside its target, uses skill 300 on or walks to a unit it finds in reach, otherwise keeps near its target or stalls.',['TMDN','TMDNC','TDMN','MTDN','TDNM'],'''
     if (pTarget && @B@)
     {
         AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
         return;
     }
     @S@
-''',axes=dict(B=['pAiTickParam->bCombat','bCombat'],S=['''if (!sub_0000000140280D90(pUnit))
+''',axes=dict(B=['pAiTickParam->bCombat','bCombat'],S=['''if (!sub_0000000140239DF0(pUnit))
     {
-        FindContext_140493440 tContext;
+        FindContext_140447B70 tContext;
         tContext.nRange = 25;
-        D2UnitStrc* pFound = sub_0000000140414A50(pGame, pUnit, &tContext, (void*)sub_00000001404933F0, 1);
+        D2UnitStrc* pFound = sub_00000001403BC5D0(pGame, pUnit, &tContext, (void*)sub_0000000140447B20, 1);
         if (pFound)
         {
-            if (sub_0000000140283680(pUnit, pFound, 0, nullptr))
+            if (sub_000000014023C6E0(pUnit, pFound, 0, nullptr))
                 AITACTICS_UseSkill(pGame, pUnit, 8, 300, pFound, 0, 0);
             else
                 AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pFound, 0);
@@ -42,7 +42,7 @@ if not W or '140493440' in W:
         }
     }
     if (nDistance < PARAM(0))
-        sub_000000014042CD00(pGame, pUnit, pTarget, (unsigned char)PARAM(1), 0);
+        sub_00000001403D4F30(pGame, pUnit, pTarget, (unsigned char)PARAM(1), 0);
     else
         IDLE(25);''']),okx=lambda c:(c['B']==1)==(c['ORD']==1),needs='walkf useskill')
 QS='''struct D2QuestDataStrc
@@ -116,7 +116,7 @@ G2=['''inline int QUESTS_IsReady(D2GameStrc* pGame)
     }
     return pQuest->nMonsterId == 0;
 }''']
-if not W or '140491320' in W:
+if not W or '140445A60' in W:
     for k in ('gamef','game'): aip.Q[k]='''struct D2QuestInfoStrc;
 struct D2GameStrc
 {
@@ -124,9 +124,9 @@ struct D2GameStrc
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
 '''
-    aip.Q['room']=QS+'D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0\n'
+    aip.Q['room']=QS+'D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0\n'
     aip.Q['gamef']='struct D2GameStrc;\n'
-    F('140491320','Uses skill 302 where it stands and marks its room, once quest 35 allows it and the unit lacks state 146; otherwise stalls.',[''],'''
+    F('140445A60','Uses skill 302 where it stands and marks its room, once quest 35 allows it and the unit lacks state 146; otherwise stalls.',[''],'''
     @S@
 ''',axes=dict(G2=G2,S=['''if (!QUESTS_IsReady(pGame) || STATES_CheckState(pUnit, 146))
     {

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-21 22:45:24Z",
+  "released": "2026-12-21 22:48:12Z",
+  "reason": "Arxan anti-tamper junk woven into the body; candidate for the protected list",
+  "compiles": 1,
+  "distance": 1243,
+  "last_problem": "sub_000000014007D670: ours is 3 bytes, the original is 246",
+  "best": true
+ }
+]

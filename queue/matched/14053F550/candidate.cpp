@@ -1,44 +1,48 @@
-struct Any_14053F550;
-
-struct TypeQuery_14053F550
+// Move constructor: moves the base, copies the flag byte, moves the counted block at +0xC0, takes the two pointers
+// at +0x108 (leaving them null in the source) and copies the int at +0x118.
+struct Payload_14025E1B0
 {
-    int nKind;                              // 0x00
-    int nTypeId;                            // 0x04
-    struct { void* p0; void* p8; } tData;   // 0x08
+    void* aData[0xB8 / 8];
+
+    Payload_14025E1B0(Payload_14025E1B0&& other);   // 0x000000014025D300
 };
-
-typedef void* (*Manager_14053F550)(int nOp, Any_14053F550* pAny, TypeQuery_14053F550* pQuery);
-
-// A type-erased value: its first field is the manager that answers queries about the held value.
-struct Any_14053F550
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
 {
-    Manager_14053F550 pfnManager;           // 0x00
-};
-
-int sub_00000001405424E0();   // 0x00000001405424E0
-struct D2EventDispatcher;
-void sub_00000001401B4F60(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001401B4F60
-
-inline void* Cast_14053F550(Any_14053F550* pAny)
-{
-    void* pValue = nullptr;
-    TypeQuery_14053F550 tQuery;
-    tQuery.nKind = 0;
-    tQuery.nTypeId = 0;
-    tQuery.tData = {};
-    pAny->pfnManager(8, pAny, &tQuery);
-    sub_00000001405424E0();
-    if (tQuery.nTypeId == sub_00000001405424E0())
-    {
-        Manager_14053F550 pfnManager = pAny->pfnManager;
-        pValue = pfnManager(4, pAny, nullptr);
-    }
-    return pValue;
+    (void)nSize;
+    return pWhere;
 }
 
-// Gets the held value when its type matches and passes it on with the three arguments.
-// 0x000000014053F550
-void sub_000000014053F550(Any_14053F550* pAny, void* pArg1, void* pArg2, void* pArg3)
+struct Block_14053F550
 {
-    sub_00000001401B4F60((D2EventDispatcher*)(Cast_14053F550(pAny)), pArg1, (const int*)pArg2, (const int*)pArg3);
+    unsigned long long nCount;              // 0x00
+    char unk0x08[0x48 - 0x08];
+};
+unsigned long long* sub_0000000140552790(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x0000000140552790
+
+struct Object_14053F550
+{
+    Payload_14025E1B0 tBase;                // 0x00
+    unsigned char nFlag;                    // 0xB8
+    char unk0xB9[0xC0 - 0xB9];
+    Block_14053F550 tBlock;                 // 0xC0
+    void* p108;                             // 0x108
+    void* p110;                             // 0x110
+    int n118;                               // 0x118
+};
+
+// 0x000000014053F550
+Object_14053F550* sub_000000014053F550(Object_14053F550* pThis, Object_14053F550* pOther)
+{
+    new (&pThis->tBase) Payload_14025E1B0(static_cast<Payload_14025E1B0&&>(pOther->tBase));
+    pThis->nFlag = pOther->nFlag;
+    Block_14053F550* pBlock = &pThis->tBlock;
+    pBlock->nCount = 1;
+    sub_0000000140552790((unsigned long long*)pBlock, (const unsigned long long*)&pOther->tBlock);
+    pThis->p108 = pOther->p108;
+    pThis->p110 = pOther->p110;
+    pOther->p108 = nullptr;
+    pOther->p110 = nullptr;
+    pThis->n118 = pOther->n118;
+    return pThis;
 }

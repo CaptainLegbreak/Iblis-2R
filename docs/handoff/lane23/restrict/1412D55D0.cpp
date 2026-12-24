@@ -304,9 +304,9 @@ for (;;)
 
 // The link knew that `flags` never points into the compiled code; `__restrict` says so here. Proof: the function's
 // address is never taken and it has two calls. Its call to itself (0x00000001412D56C9) passes &dflags, its own local, which it gives to
-// nothing else. pcre_compile2 (0x00000001412D58A0) passes &firstcharflags at 0x00000001412D67F4, its own local too; compile_regex got that
+// nothing else. pcre_compile2 (0x0000000141250D50) passes &firstcharflags at 0x00000001412D67F4, its own local too; compile_regex got that
 // address before, wrote through it and returned, and no copy of it is kept.
-// 0x00000001412D55D0
+// 0x0000000141250A80
 pcre_uint32 find_firstassertedchar(const pcre_uchar *code, pcre_int32 * __restrict flags, BOOL inassert)
 {
 register pcre_uint32 c = 0;

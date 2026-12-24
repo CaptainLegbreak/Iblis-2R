@@ -2,30 +2,40 @@
  "status": "MATCHED",
  "va": "0x00000001408C7630",
  "target": "sub_00000001408C7630",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, Vector3_1408C7630::Vector3_1408C7630, MinOf, MaxOf, Min, Max, Box_1408C7630::Add, Array_1408C7630::SetCapacity, Array_1408C7630::Add"
+ ],
  "functions_verified": [
   "0x00000001408C7630"
  ],
  "restored": [],
- "source_sha256": "a29c9ca258c18515ca923fa2611f43885cf5eda6d2f16d711a79ea876d72fb2a",
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63d0cab4c17741a8df7d7ecf8f267c58395f15aa95d91e1eefa708965343815c",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-11 15:02:14",
+ "opt": null,
+ "time": "2026-12-22 11:44:56",
  "contributor": "claude",
+ "chat": "2r-cl12",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:30:20",
- "reworks": [
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:27:27Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:01:55Z",
+   "released": "2026-12-22 03:02:02Z",
+   "reason": "428 of 428 bytes, 22 differ: only the order in which the three floats of the bounds are loaded and their registers (original loads z, x, y into xmm2, xmm0, xmm3; ours x, y, z into xmm1, xmm2, xmm0). The stack cookie needs a float[3] filled in a loop and copied by a constructor. About 70 forms of the min/max and of the vector tried, and fp:fast. The other seven 428-byte functions (0x1408C7C10, 0x1408C86A0, 0x1408C8D90, 0x1408C96F0, 0x1408C9DE0, 0x1408CA3C0, 0x1408CAA50) and the three of 377 bytes (0x1408C6360) differ from it only in addresses and offsets.",
+   "compiles": 138,
+   "distance": 22,
+   "last_problem": "sub_00000001408C7630: 22 byte(s) differ, first at +0x124: ours 8b 20 03 00 00 f3 0f 10 / original 93 28 03 00 00 f3 0f 10",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
 }

@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140774610",
+ "target": "sub_0000000140774610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_integral::operator--, operator new, Body_140774610::Data, Body_140774610::IsEmpty, Body_140774610::Size, Ref::Ref, Ref::Ref, Ref::~Ref, RefArray_140774610::Clear, RefArray_140774610::Grow, RefArray_140774610::Append, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140774610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "36d8efcd500bb4e655d765cc455839087c7aad02d74534158fb44affe1c6d631",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:10:14",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:13:13",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

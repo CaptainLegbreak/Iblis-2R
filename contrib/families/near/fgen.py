@@ -1,4 +1,4 @@
-# fgen.py VA : UI factories (allocate from g_141A87F18, base constructor, stores) -> work/<VA>/F_<form>.cpp for several forms
+# fgen.py VA : UI factories (allocate from g_141998D18, base constructor, stores) -> work/<VA>/F_<form>.cpp for several forms
 import sys,re,os,json,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..')))
 from img import dis,rd

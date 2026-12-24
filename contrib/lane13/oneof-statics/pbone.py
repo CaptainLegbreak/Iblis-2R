@@ -1,11 +1,11 @@
-# pbone.py VA : protobuf_AssignDesc with oneofs -> work/VA/pb.cpp ; oneof ctor as in 0x1411C6390, pool pointer file-local
+# pbone.py VA : protobuf_AssignDesc with oneofs -> work/VA/pb.cpp ; oneof ctor as in 0x141141C30, pool pointer file-local
 import sys,re,os
 sys.path.insert(0,'contrib/families/pbassign')
 src=open('contrib/families/pbassign/gen_assign.py').read()
 src=src.replace("os.path.dirname(os.path.abspath(__file__))","'contrib/families/pbassign'")
 va=int(sys.argv[1],16)
 # oneof tables: stores into the static table
-src=src.replace("ev=[e for e in ev if e[0] not in(0x141F2E6B8,0x141F2E780)]","""ev0=ev; ev=[e for e in ev if e[0] not in(0x141F2E6B8,0x141F2E780)]
+src=src.replace("ev=[e for e in ev if e[0] not in(0x141E3F448,0x141E3F510)]","""ev0=ev; ev=[e for e in ev if e[0] not in(0x141E3F448,0x141E3F510)]
 tabs={N[0x20][1]:N for N in news if 0x18 in N}
 ev=[e for e in ev if not any(t<=e[0]<t+0x60 for t in tabs)]
 """)
@@ -56,25 +56,25 @@ def oneof_(N):
     if any(o is None for o in off): body.append('    // the leading offsets are 0 here: the compiler keeps them in initialised data, and the image holds zeros there, so they are not known\\n')
     body.append('    static const int g_%016X[%d] = {\\n%s    };\\n'%(t,len(off),''.join('        %s,\\n'%r for r in rows)))
     de=decl(N[8][1],'void*'); f=decl(N[0x10][1],'void*'); one.append(t)
-    return 'GeneratedMessageReflection_140712050(\\n        (const Descriptor_140712050* const&)%s, (Message_140712050* const&)%s, g_%016X, 0x%X, 0x%X, %d,\\n        reinterpret_cast<const void* const&>(%s), 0x%X, 0x%X)'%(de,f,t,imm(N[0x28]),imm(N[0x30]),sg(imm(N[0x34])),iname,imm(N[0x2c]),imm(N[0x38]))
+    return 'GeneratedMessageReflection_1406A2350(\\n        (const Descriptor_1406A2350* const&)%s, (Message_1406A2350* const&)%s, g_%016X, 0x%X, 0x%X, %d,\\n        reinterpret_cast<const void* const&>(%s), 0x%X, 0x%X)'%(de,f,t,imm(N[0x28]),imm(N[0x30]),sg(imm(N[0x34])),iname,imm(N[0x2c]),imm(N[0x38]))
 def new_(v,sep=0):""")
-src=src.replace("DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x%X)'","0x%X)'").replace("        (const Descriptor_140712050* const&)%s, (Message_140712050* const&)%s, (const int*)%s, 0x%X, 0x%X, %d,\\n        0x%X)'","        (const Descriptor_140712050* const&)%s, (Message_140712050* const&)%s, (const int*)%s, 0x%X, 0x%X, %d, 0x%X)'")
-src=src.replace("    else:\n        body.append('    %s = (void*)%s;","    elif k+1<len(ev) and ev[k+1][1][0]=='new' and news[ev[k+1][1][1]][8][1]!=g:\n        x=new_(ev[k+1][1]); body.append('    GeneratedMessageReflection_140712050* pReflection%d = new %s;\\n    %s = (void*)%s;\\n    %s = pReflection%d;\\n'%(k,x,decl(g,'void*'),desc(v),decl(ev[k+1][0],'void*'),k)); k+=2; continue\n    else:\n        body.append('    %s = (void*)%s;")
+src=src.replace("DescriptorPool_1406A2350::generated_pool(), sub_00000001409F0070(), 0x%X)'","0x%X)'").replace("        (const Descriptor_1406A2350* const&)%s, (Message_1406A2350* const&)%s, (const int*)%s, 0x%X, 0x%X, %d,\\n        0x%X)'","        (const Descriptor_1406A2350* const&)%s, (Message_1406A2350* const&)%s, (const int*)%s, 0x%X, 0x%X, %d, 0x%X)'")
+src=src.replace("    else:\n        body.append('    %s = (void*)%s;","    elif k+1<len(ev) and ev[k+1][1][0]=='new' and news[ev[k+1][1][1]][8][1]!=g:\n        x=new_(ev[k+1][1]); body.append('    GeneratedMessageReflection_1406A2350* pReflection%d = new %s;\\n    %s = (void*)%s;\\n    %s = pReflection%d;\\n'%(k,x,decl(g,'void*'),desc(v),decl(ev[k+1][0],'void*'),k)); k+=2; continue\n    else:\n        body.append('    %s = (void*)%s;")
 src=src.replace("open('work/%X/candidate.cpp'%va,'w').write(s)","open('work/%X/pb.cpp'%va,'w').write(fix(s))")
-R=open('/home/claude/iblis-2r/work/1411C6390/c.cpp').read()
+R=open('/home/claude/iblis-2r/work/141141C30/c.cpp').read()
 def fix(s):
     # the head (allocator, log message, reflection) of the solved form
     a=R.index('// protobuf_AddDesc of the file.'); b=s.index('// protobuf_AddDesc of the file.')
-    h=R[:a].replace('1411C6390','%X'%va).replace('g_0000000141E0FB90','default_instance_')
+    h=R[:a].replace('141141C30','%X'%va).replace('g_0000000141D20968','default_instance_')
     t=s[b:]
-    mac=R[R.index("// the offsets of a message's fields"):R.index('struct Message_1411C6390')]
+    mac=R[R.index("// the offsets of a message's fields"):R.index('struct Message_141141C30')]
     m="// the messages' descriptors, reflections, default instances and field offsets\n"
     t=t.replace(m,mac+m)
-    t=t.replace('DescriptorPool_140712050::generated_pool()->FindFileByName(','pool->FindFileByName(').replace('    const FileDescriptor_140712050* file = ','    const DescriptorPool_140712050* pool = DescriptorPool_140712050::generated_pool();\n    const FileDescriptor_140712050* file = ')
+    t=t.replace('DescriptorPool_1406A2350::generated_pool()->FindFileByName(','pool->FindFileByName(').replace('    const FileDescriptor_1406A2350* file = ','    const DescriptorPool_1406A2350* pool = DescriptorPool_1406A2350::generated_pool();\n    const FileDescriptor_1406A2350* file = ')
     s=h+t
     e=alls.get('0x%016X'%add)
     if e: s=re.sub(r'\bsub_%016X\b'%add,e['name'],s)
-    mk='struct GeneratedMessageReflection_140712050\n'
+    mk='struct GeneratedMessageReflection_1406A2350\n'
     s=s.replace(mk,'''// The first offset of a oneof's table. In the original build the table is filled at run time; our compiler folds it to constants.
 // non-original: the barrier stops that and leaves no code.
 __forceinline int RuntimeOffset(int nOffset)
@@ -89,8 +89,8 @@ __forceinline int RuntimeOffset(int nOffset)
     s=s.replace('struct GeneratedMessageReflection;\n','namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }\n')
     s=s.replace('extern :: const google :: protobuf :: internal :: GeneratedMessageReflection* ','extern '+NS+' ')
     for m in set(re.findall(r'extern %s (\w+);'%re.escape(NS),s)): s=re.sub(r'(\n    %s = )(new |pReflection)'%m,lambda q:q[1]+'(%s)'%NS+q[2],s); s=s.replace('        %s = new (pMemory)'%m,'        %s = (%s)new (pMemory)'%(m,NS))
-    s=s.replace('void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);','struct String_140035890;\nString_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);')
-    s=s.replace('sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));','sub_000000014005F130(reinterpret_cast<String_140035890*>(&message_), szText, N - 1);')
-    s=s.replace('g_0000000141F2E6B8;','g_DefaultAllocator;').replace('g_0000000141F2E780;','g_pAllocator;'); s=re.sub(r'\bg_0000000141F2E6B8\b','g_DefaultAllocator',s); s=re.sub(r'\bg_0000000141F2E780\b','g_pAllocator',s)
+    s=s.replace('void sub_000000014005EEE0(void* pOwner, void* pData, __int64 nCount);','struct String_1400357E0;\nString_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);')
+    s=s.replace('sub_000000014005EEE0((void*)&message_, (void*)szText, (__int64)(N - 1));','sub_000000014005EEE0(reinterpret_cast<String_1400357E0*>(&message_), szText, N - 1);')
+    s=s.replace('g_0000000141E3F448;','g_DefaultAllocator;').replace('g_0000000141E3F510;','g_pAllocator;'); s=re.sub(r'\bg_0000000141E3F448\b','g_DefaultAllocator',s); s=re.sub(r'\bg_0000000141E3F510\b','g_pAllocator',s)
     return s
 exec(compile(src,'gen_assign','exec'))

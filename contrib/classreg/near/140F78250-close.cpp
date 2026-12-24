@@ -1,12 +1,12 @@
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 inline void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 
@@ -27,8 +27,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -37,7 +37,7 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
 // An index that starts out as none.
 struct Guid
@@ -60,17 +60,17 @@ struct MemberInfo
     const char* szCategory;             // 0x38
 
     void SetKind(int k, bool bList) { nKind = bList ? k | 0x80000000 : k; }
-    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1), szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
+    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_0000000141645A60), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1), szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
-    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_00000001417320E0), nKind(bList ? nKindIn | 0x80000000 : nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), szName(szNameIn)
+    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn) : pVtbl(g_0000000141645A60), nKind(bList ? nKindIn | 0x80000000 : nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), szName(szNameIn)
     {
         tIndex = Guid(-1);
         szCategory = pClassIn ? pClassIn->szCategory : 0;
     }
 
-    MemberInfo* sub_00000001407E9D10(const char* szName, void* pValue);   // 0x00000001407E9D10
-    MemberInfo* sub_0000000140F76A50(const char* szName, void* pValue);   // 0x0000000140F76A50
+    MemberInfo* sub_0000000140778BF0(const char* szName, void* pValue);   // 0x0000000140778BF0
+    MemberInfo* sub_0000000140EF2720(const char* szName, void* pValue);   // 0x0000000140EF2720
     template <class T>
     __forceinline MemberInfo* Add(const char* szName, void* pValue)
     {
@@ -85,7 +85,7 @@ struct StringMember : MemberInfo
 {
     char aUnk40[0x90];                  // 0x40
 
-    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA4E0
+    StringMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407793C0
 };
 
 // Adds a class's first member.
@@ -123,7 +123,7 @@ struct Storage
 struct Slot
 {
     long long nValue;                   // 0x00
-    Slot();   // 0x00000001407E3970
+    Slot();   // 0x0000000140772850
 };
 
 // A member's settings when it holds a list.
@@ -145,15 +145,15 @@ struct Traits88
     __forceinline Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
-extern long long g_0000000141E0EE90;   // 0x0000000141E0EE90
+extern const char g_0000000141668D70[];   // 0x0000000141668D70
+extern long long g_0000000141D1FC98;   // 0x0000000141D1FC98
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141668D70;
     }
 };
 
@@ -164,19 +164,19 @@ struct Member1 : Member1Base
     __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
         : Member1Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EE90;
+        tTraits.p48 = &g_0000000141D1FC98;
     }
 };
 
-extern const char g_0000000141755E28_Second[];   // 0x0000000141755E28
-extern long long g_0000000141E0EEA8;   // 0x0000000141E0EEA8
+extern const char g_0000000141668D70_Second[];   // 0x0000000141668D70
+extern long long g_0000000141D1FC68;   // 0x0000000141D1FC68
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member2Base : MemberInfo
 {
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28_Second;
+        pVtbl = g_0000000141668D70_Second;
     }
 };
 
@@ -187,19 +187,19 @@ struct Member2 : Member2Base
     __forceinline Member2(ClassInfo* pClass, const char* szName, void* pValue)
         : Member2Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EEA8;
+        tTraits.p48 = &g_0000000141D1FC68;
     }
 };
 
-extern const char g_0000000141755E28_Third[];   // 0x0000000141755E28
-extern long long g_0000000141E0EEA0;   // 0x0000000141E0EEA0
+extern const char g_0000000141668D70_Third[];   // 0x0000000141668D70
+extern long long g_0000000141D1FC70;   // 0x0000000141D1FC70
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member3Base : MemberInfo
 {
     __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28_Third;
+        pVtbl = g_0000000141668D70_Third;
     }
 };
 
@@ -210,19 +210,19 @@ struct Member3 : Member3Base
     __forceinline Member3(ClassInfo* pClass, const char* szName, void* pValue)
         : Member3Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EEA0;
+        tTraits.p48 = &g_0000000141D1FC70;
     }
 };
 
-extern const char g_0000000141755E28_Fourth[];   // 0x0000000141755E28
-extern long long g_0000000141E0EEC0;   // 0x0000000141E0EEC0
+extern const char g_0000000141668D70_Fourth[];   // 0x0000000141668D70
+extern long long g_0000000141D1FC78;   // 0x0000000141D1FC78
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member4Base : MemberInfo
 {
     __forceinline Member4Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28_Fourth;
+        pVtbl = g_0000000141668D70_Fourth;
     }
 };
 
@@ -233,25 +233,25 @@ struct Member4 : Member4Base
     __forceinline Member4(ClassInfo* pClass, const char* szName, void* pValue)
         : Member4Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EEC0;
+        tTraits.p48 = &g_0000000141D1FC78;
     }
 };
 
 // Registers the class with its reflected members.
-// 0x0000000140F78250
-ClassInfo* sub_0000000140F78250(char* pObject)
+// 0x0000000140EF3F20
+ClassInfo* sub_0000000140EF3F20(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CLayerGraphCompileCache";
     pClass->nSize = 0xB0;
     pClass->szCategory = "Internal";
     MemberInfo* pLast = AddFirst<StringMember>(pClass, "BuildVersionName", pObject + 0x50);
-    pLast = pLast->sub_00000001407E9D10("EntryPointID", pObject + 0x58);
+    pLast = pLast->sub_0000000140778BF0("EntryPointID", pObject + 0x58);
     pLast = pLast->Add<Member1>("EntrySlots", pObject + 0x60);
     pLast = pLast->Add<Member2>("LayerSlots", pObject + 0x80);
     pLast = pLast->Add<Member3>("EventSlots", pObject + 0x70);
     pLast = pLast->Add<Member4>("BroadSlots", pObject + 0x90);
-    pLast = pLast->sub_0000000140F76A50("CoordinateSystem", pObject + 0xA0);
+    pLast = pLast->sub_0000000140EF2720("CoordinateSystem", pObject + 0xA0);
     pClass->Finish(pObject);
     return pClass;
 }

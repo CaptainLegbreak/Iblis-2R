@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:55:43",
+  "released": "2026-12-11 18:57:52",
+  "reason": "1-byte ret: MSVC gives void functions ret 0 (C2 00 00); empty-struct and uninit-int returns add code; likely runtime/asm",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001414E6D40: ours is 3 bytes, the original is 1",
+  "best": true
+ },
+ {
+  "chat": "2r-si60",
+  "contributor": "claude",
+  "claimed": "2026-12-14 09:58:22",
+  "released": "2026-12-14 17:59:12",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

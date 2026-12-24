@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405EB890",
+ "target": "Unk1405EB890::Get",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405EB890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "6f57ca5cef93922c895b75c3e21819ca3d02d1490e3cb9677b7b4d4545125263",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 06:48:07",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:25:57"
+}

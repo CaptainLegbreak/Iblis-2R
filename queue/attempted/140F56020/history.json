@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 02:58:49Z",
+  "released": "2026-12-22 03:10:25Z",
+  "reason": "register choice and range re-indexing differ (218 vs 226); logic equal (see NOTES.md)",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000140F56020: ours is 218 bytes, the original is 226",
+  "best": true
+ }
+]

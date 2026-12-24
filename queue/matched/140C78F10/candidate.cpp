@@ -1,10 +1,19 @@
-// Written by port/gen2.py from the disassembly.
+// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
+// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
 
-typedef void (*PFN_sub_0000000140C78F10)(void*, void*, void*, void*);
-
-// 0x0000000140C78F10
-void sub_0000000140C78F10(char* pThis, void* p2, void* p3, void* p4)
+struct Object_1405F5EB0
 {
-    char* pObject = *(char**)(pThis + 16);
-    (*(PFN_sub_0000000140C78F10*)(*(char**)pObject + 24))(pObject, p2, p3, p4);
-}
+    virtual ~Object_1405F5EB0();   // 0x00000001405F5EB0
+};
+
+struct Object_140C78F10 : Object_1405F5EB0
+{
+    Object_140C78F10();
+    ~Object_140C78F10() override {}
+};
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_140C78F10::Object_140C78F10() {}
+
+// 0x0000000140C78F10 thunk vdtor:Object_140C78F10

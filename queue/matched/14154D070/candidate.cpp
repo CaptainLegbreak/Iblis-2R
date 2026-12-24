@@ -1,0 +1,30 @@
+// At exit: destroys and frees the global vector of 16-byte entries at 0x00000001425327E0, clears it, then runs
+// the cleanup at sub_00000001414BA008 on the object at 0x0000000142532790.
+struct Entry_14154D070
+{
+    void* p0;
+    void* p8;
+};
+
+void sub_00000001413CAF00(Entry_14154D070* pFirst, Entry_14154D070* pLast);   // 0x00000001413CAF00
+void sub_0000000140752EC0(void* pMemory, unsigned long long nBytes);   // 0x0000000140752EC0
+void sub_00000001414BA008(void* pObject);   // 0x00000001414BA008
+
+extern Entry_14154D070* g_00000001425327E0;   // 0x00000001425327E0
+extern Entry_14154D070* g_00000001425327E8;   // 0x00000001425327E8
+extern Entry_14154D070* g_00000001425327F0;   // 0x00000001425327F0
+extern char g_0000000142532790[];   // 0x0000000142532790
+
+// 0x000000014154D070
+void sub_000000014154D070()
+{
+    if (g_00000001425327E0)
+    {
+        sub_00000001413CAF00(g_00000001425327E0, g_00000001425327E8);
+        sub_0000000140752EC0(g_00000001425327E0, (g_00000001425327F0 - g_00000001425327E0) * sizeof(Entry_14154D070));
+        g_00000001425327E0 = 0;
+        g_00000001425327E8 = 0;
+        g_00000001425327F0 = 0;
+    }
+    sub_00000001414BA008(g_0000000142532790);
+}

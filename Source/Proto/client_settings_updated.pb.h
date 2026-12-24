@@ -71,27 +71,27 @@ class SettingsUpdated_SettingOption : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SettingsUpdated_SettingOption* New() const;   // 0x000000014071D6D0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071DE50
+  SettingsUpdated_SettingOption* New() const;   // 0x00000001406AD9D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406AE150
   void CopyFrom(const SettingsUpdated_SettingOption& from);
   void MergeFrom(const SettingsUpdated_SettingOption& from);
-  void Clear();   // 0x000000014071D760
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406ADA60
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071DD10
+  int ByteSize() const;   // 0x00000001406AE010
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071D830
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406ADB30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071DB90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071DC60
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406ADE90
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406ADF60
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071E1C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406AE4C0
 
   // nested types ----------------------------------------------------
 
@@ -164,7 +164,7 @@ class SettingsUpdated_SettingOption : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static SettingsUpdated_SettingOption* default_instance_;   // 0x0000000141DDCD48
+  static SettingsUpdated_SettingOption* default_instance_;   // 0x0000000141CEDB38
 };
 // -------------------------------------------------------------------
 
@@ -195,27 +195,27 @@ class SettingsUpdated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SettingsUpdated* New() const;   // 0x000000014071E290
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071EA00
+  SettingsUpdated* New() const;   // 0x00000001406AE590
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406AED00
   void CopyFrom(const SettingsUpdated& from);
   void MergeFrom(const SettingsUpdated& from);
-  void Clear();   // 0x000000014071E300
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406AE600
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071E8F0
+  int ByteSize() const;   // 0x00000001406AEBF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071E450
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AE750
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071E660
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071E7B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406AE960
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406AEAB0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071ECE0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406AEFE0
 
   // nested types ----------------------------------------------------
 
@@ -228,7 +228,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -237,7 +237,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   inline void clear_setting_option();
   static const int kSettingOptionFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption& setting_option() const;
-  ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* mutable_setting_option();   // 0x0000000140064EF0
+  ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* mutable_setting_option();   // 0x000000014005FFF0
   inline ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* release_setting_option();
   inline void set_allocated_setting_option(::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* setting_option);
 
@@ -259,7 +259,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5fsettings_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static SettingsUpdated* default_instance_;   // 0x0000000141DDCD40
+  static SettingsUpdated* default_instance_;   // 0x0000000141CEDB30
 };
 // ===================================================================
 
@@ -542,7 +542,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& SettingsUpdated::u
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* SettingsUpdated::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -585,7 +585,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOptio
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.setting_option)
   return setting_option_ != NULL ? *setting_option_ : *default_instance_->setting_option_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_setting_option)   // retail keeps this accessor at 0x0000000140064EF0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_setting_option)   // retail keeps this accessor at 0x000000014005FFF0
 inline ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* SettingsUpdated::mutable_setting_option() {
   set_has_setting_option();
   if (setting_option_ == NULL) setting_option_ = new ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption;

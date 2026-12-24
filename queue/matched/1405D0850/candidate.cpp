@@ -1,49 +1,51 @@
-// The virtual copy of a callable: base vtable, captured state, derived vtable.
+int sub_00000001405C8B80();   // 0x00000001405C8B80
 
-#include <intrin.h>
-
-struct RefCount_00000001405D0850
+struct Name_1405D0850
 {
-    void** pVtbl;
-    volatile long nUses;
-    long nWeaks;
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+
+    Name_1405D0850() : pData(nullptr), nSize(0) {}
+};
+struct Info_1405D0850
+{
+    int nTypeId;                            // 0x00
+    int nSignatureId;                       // 0x04
+    Name_1405D0850 tName;                   // 0x08
+
+    Info_1405D0850(int nSignature, int nType, Name_1405D0850 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
+};
+struct Storage_1405D0850
+{
+    void* pfManager;                        // 0x00
+    void* pFunctor;                         // 0x08
 };
 
-inline bool IncrementIfNonZero_00000001405D0850(RefCount_00000001405D0850* pRep)
-{
-    long nCount = pRep->nUses;
-    while (nCount != 0)
-    {
-        long nOld = _InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount);
-        if (nOld == nCount)
-            return true;
-        nCount = nOld;
-    }
-    return false;
-}
-
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417398E8[];   // 0x00000001417398E8
-
-struct Callable_00000001405D0850
-{
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    int nField_8;
-    char aPad_C[4];
-    void* pField_10;
-    RefCount_00000001405D0850* pRep_18;
-};
-
+// The manager of a type-erased callable that keeps its functor pointer in place: copies or moves it (0, 1),
+// compares the tag (3), hands out the functor (5), installs itself with the functor (6, 7) and describes the
+// type (8). Other operations do nothing.
 // 0x00000001405D0850
-Callable_00000001405D0850* sub_00000001405D0850(const Callable_00000001405D0850* pThis, Callable_00000001405D0850* pWhere)
+void* sub_00000001405D0850(int nOp, Storage_1405D0850* pSrc, void* pDst)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->nField_8 = pThis->nField_8;
-    pWhere->pField_10 = pThis->pField_10;
-    RefCount_00000001405D0850* pRep = pThis->pRep_18;
-    pWhere->pRep_18 = pRep;
-    if (pRep && !IncrementIfNonZero_00000001405D0850(pRep))
-        pWhere->pField_10 = 0;
-    pWhere->pVtbl = g_00000001417398E8;
-    return pWhere;
+    switch (nOp)
+    {
+    case 6:
+    case 7:
+        static_cast<Storage_1405D0850*>(pDst)->pfManager = (void*)&sub_00000001405D0850;
+        // fall through
+    case 0:
+    case 1:
+        static_cast<Storage_1405D0850*>(pDst)->pFunctor = pSrc->pFunctor;
+        return nullptr;
+    case 3:
+        return *static_cast<long long*>(pSrc->pFunctor) == *static_cast<long long*>(pDst) ? pDst : nullptr;
+    case 5:
+        return pSrc->pFunctor;
+    case 8:
+    {
+        *static_cast<Info_1405D0850*>(pDst) = Info_1405D0850(sub_00000001405C8B80(), sub_00000001405C8B80(), Name_1405D0850());
+        return nullptr;
+    }
+    }
+    return nullptr;
 }

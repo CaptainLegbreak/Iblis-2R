@@ -5,7 +5,7 @@ import os
 def gen(va, fin, members, form, nid=False, move=False, desc=''):
     types=[]; decls=[]; fields=[]; copy=[]
     usestr=any(k=='str' for _,k,_ in members)
-    if usestr: decls.append('void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0\n')
+    if usestr: decls.append('void sub_000000014005CDB0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDB0\n')
     off=0; n=0
     for o,k,a in members:
         if o>off: fields.append(f'    char unk0x{off:X}[0x{o:X} - 0x{off:X}];\n')
@@ -21,7 +21,7 @@ def gen(va, fin, members, form, nid=False, move=False, desc=''):
             off=o+sz
         elif k=='str':
             fields.append(f'    unsigned long long aText{o:X}[5];'.ljust(44)+f'// 0x{o:02X}  string: data 0x00, length 0x08\n')
-            copy.append(f'    sub_000000014005CDA0(pTo->aText{o:X}, (const void*)pFrom->aText{o:X}[0], pFrom->aText{o:X}[1]);\n')
+            copy.append(f'    sub_000000014005CDB0(pTo->aText{o:X}, (const void*)pFrom->aText{o:X}[0], pFrom->aText{o:X}[1]);\n')
             off=o+0x28
         elif k=='i':
             fields.append(f'    int n{o:X};'.ljust(44)+f'// 0x{o:02X}\n')
@@ -39,7 +39,7 @@ def gen(va, fin, members, form, nid=False, move=False, desc=''):
     s=''.join(decls)+''.join(t[1] for t in types)
     if any(k=='pay' for _,k,_ in members):
         s+='typedef unsigned long long size_t;\ninline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept\n{\n    (void)nSize;\n    return pWhere;\n}\n'
-    s+=f'extern void* g_0000000141717548[];   // 0x0000000141717548\nextern void* g_0000000{fin}[];   // 0x0000000{fin}\n\n'
+    s+=f'extern void* g_000000014162B7F8[];   // 0x000000014162B7F8\nextern void* g_0000000{fin}[];   // 0x0000000{fin}\n\n'
     s+=f'struct Bound_{va}\n{{\n'+''.join(fields)+'};\n'
     s+=f'struct Event{va}\n{{\n    void** pVTable;                         // 0x00\n'
     if nid: s+=f'    unsigned long long nId;                 // 0x08\n    Bound_{va} tBound;                     // 0x10\n}};\n\n'
@@ -52,17 +52,17 @@ def gen(va, fin, members, form, nid=False, move=False, desc=''):
             src=f'Source_{va}'; bnd='&pSource->tBound'
         else:
             src=f'Bound_{va}'; bnd='pSource'
-        s+=f'// {desc}\n// 0x0000000{va}\nEvent{va}* sub_0000000{va}(Event{va}* pEvent, {c}{src}* pSource)\n{{\n    pEvent->pVTable = g_0000000141717548;\n'
+        s+=f'// {desc}\n// 0x0000000{va}\nEvent{va}* sub_0000000{va}(Event{va}* pEvent, {c}{src}* pSource)\n{{\n    pEvent->pVTable = g_000000014162B7F8;\n'
         if nid: s+='    pEvent->nId = pSource->nId;\n'
         s+=f'    {verb}Bound_{va}(&pEvent->tBound, {bnd});\n    pEvent->pVTable = g_0000000{fin};\n    return pEvent;\n}}\n'
         open(f'/home/claude/iblis-2r/work/{va}/candidate.cpp','w').write(s); return
     s+=f'// {desc}\n// 0x0000000{va}\nEvent{va}* sub_0000000{va}({c}Event{va}* pThis, Event{va}* pWhere)\n{{\n'
     if form=='local':
-        s+=f'    {c}Bound_{va}* pFrom = &pThis->tBound;\n    pWhere->pVTable = g_0000000141717548;\n'
+        s+=f'    {c}Bound_{va}* pFrom = &pThis->tBound;\n    pWhere->pVTable = g_000000014162B7F8;\n'
         if nid: s+='    pWhere->nId = pThis->nId;\n'
         s+=f'    {verb}Bound_{va}(&pWhere->tBound, pFrom);\n'
     else:
-        s+='    pWhere->pVTable = g_0000000141717548;\n'
+        s+='    pWhere->pVTable = g_000000014162B7F8;\n'
         if nid: s+='    pWhere->nId = pThis->nId;\n'
         s+=f'    {verb}Bound_{va}(&pWhere->tBound, &pThis->tBound);\n'
     s+=f'    pWhere->pVTable = g_0000000{fin};\n    return pWhere;\n}}\n'

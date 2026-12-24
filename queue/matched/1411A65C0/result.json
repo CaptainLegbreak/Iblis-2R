@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411A65C0",
+ "target": "Message_14113F960::sub_00000001411A65C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Repeated_14113F960::size, Repeated_14113F960::Get"
+ ],
+ "functions_verified": [
+  "0x00000001411A65C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "aad0ef32f8cf1c80bd46c13aa76d7e27ab656c7121eda33f28498de73367d4ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:41:29",
+ "contributor": "claude",
+ "chat": "2r-m07a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:08:06",
+   "released": "2026-12-13 12:12:21",
+   "reason": "1 byte short: original uses r14 instead of rbp and skips the rcx home slot (home-slot pattern)",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001411A65C0: ours is 113 bytes, the original is 114",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:14:54Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

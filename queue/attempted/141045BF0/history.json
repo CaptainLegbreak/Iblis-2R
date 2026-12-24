@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:24:12",
+  "released": "2026-12-17 05:30:21",
+  "reason": "165/native164 broader selector/capture GPR scheduling, not1byteonly. Qualified early pointer/flags167 recoversRBXframe buttableR8/destR11 extra copy; capture-reorder165different allocation. Correct56Bcapture and8physicalargs grounded,5probes.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000141045BF0: ours is 165 bytes, the original is 164",
+  "best": true
+ }
+]

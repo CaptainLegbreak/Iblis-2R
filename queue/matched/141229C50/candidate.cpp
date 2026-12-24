@@ -1,49 +1,32 @@
-// bgs::protocol::block_list::v1::client::BlockedPlayer::ByteSize, as protoc wrote it in block_list_types.pb.cc
+// bgs::protocol::presence::v1::SubscribeNotification::SerializeWithCachedSizes, as protoc wrote it in presence_listener.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
+#include "bgs/low/pb/client/presence_listener.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141229C50
-int bgs::protocol::block_list::v1::client::BlockedPlayer::ByteSize() const {
-  int total_size = 0;
-
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint64 id = 1;
-    if (has_id()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->id());
-    }
-
-    // optional string battle_tag = 2;
-    if (has_battle_tag()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->battle_tag());
-    }
-
-    // optional uint64 creation_time_us = 4;
-    if (has_creation_time_us()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->creation_time_us());
-    }
-
-    // optional uint64 modified_time_us = 5;
-    if (has_modified_time_us()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->modified_time_us());
-    }
-
+void bgs::protocol::presence::v1::SubscribeNotification::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.presence.v1.SubscribeNotification)
+  // optional .bgs.protocol.account.v1.AccountId subscriber_id = 1;
+  if (has_subscriber_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->subscriber_id(), output);
   }
+
+  // repeated .bgs.protocol.presence.v1.PresenceState state = 2;
+  for (int i = 0; i < this->state_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      2, this->state(i), output);
+  }
+
+  // optional uint32 subscriber_program = 3;
+  if (has_subscriber_program()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->subscriber_program(), output);
+  }
+
   if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
   }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.presence.v1.SubscribeNotification)
 }

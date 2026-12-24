@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014011FEC0",
+ "target": "sub_000000014011FEC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2GFX_GetPerspective, UNITS_GetUnitType, UNITS_GetAnimMode, UNITS_SetFlag, UNITS_IsFlatObject, PATH_GetClientCoordX, UNITS_GetClientCoordX, PATH_GetClientCoordY, UNITS_GetClientCoordY, D3D_PerspectiveTransformScale"
+ ],
+ "functions_verified": [
+  "0x000000014011FEC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x309",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a14fffbeb808e62a2c8b12d77f296b263d912e50cf506f9d3dc678a2c9ff56e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:33:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

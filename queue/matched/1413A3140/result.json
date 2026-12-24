@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001413A3140",
- "target": "Object_1413A3140::~Object_1413A3140",
+ "target": "sub_00000001413A3140",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Buffer_1413A3140::~Buffer_1413A3140, MapMember_1413A3140::~MapMember_1413A3140, ArrayMember_1413A3140::~ArrayMember_1413A3140"
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object1_1413A3140::Object1_1413A3140, Object1_1413A3140::operator new, ?6$0FA, ?6$0FC, ?6$0FC"
  ],
  "functions_verified": [
   "0x00000001413A3140"
@@ -13,14 +13,58 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "d87d3a5e27c4157119b0e166eea523aed1bfcbedde915e5907720d2dc06e1e93",
+ "source_sha256": "dc7cb49e4170adb9495b99a8589af7fd928aefdfb71fe69a0a0d120edf8a2213",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-20 02:26:56",
- "contributor": "claude-cloud-l2",
- "chat": "2r-s48u",
- "attempts": 1,
+ "opt": null,
+ "time": "2026-12-21 22:38:57",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 6,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 02:28:48"
+ "verified": "2026-12-22 06:43:48",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:25:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:44:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
 }

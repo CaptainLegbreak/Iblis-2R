@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411B0850",
- "target": "sub_00000001411B0850",
+ "target": "Handler_1411B0850::sub_00000001411B0850",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Object_1412654B0::Object_1412654B0"
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Error_1411B0850::Error_1411B0850, Error_1411B0850::Error_1411B0850, Error_1411B0850::~Error_1411B0850, Response_1411B0850::Response_1411B0850, Response_1411B0850::~Response_1411B0850, Header_1411B0850::HasDetail, XUError_1411B0850::?$Function_1411B0850::Get, XUError_1411B0850::?$Function_1411B0850::operator(), _NPEAXUResponse_1411B0850::?$Function_1411B0850::Get, _NPEAXUResponse_1411B0850::?$Function_1411B0850::operator()"
  ],
  "functions_verified": [
   "0x00000001411B0850"
@@ -11,27 +11,39 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "6155c108ef8c2b33b0f712cd4938fc5c81f5060da5a921b95383d7e6f87a9662",
+ "source_sha256": "8922e8fa7322842d4be9d21a5ed88976daae7be91af11e0a8c3fce698bd0e29f",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 23:33:37",
+ "opt": null,
+ "time": "2026-12-22 04:29:09",
  "contributor": "claude",
- "chat": "2r-bulk1",
+ "chat": "2r-w3zu",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:21:45",
+ "verified": "2026-12-22 05:53:26",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-22T20:34:02Z",
+   "verified": "2026-12-23T05:39:52Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

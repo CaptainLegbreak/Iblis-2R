@@ -9,13 +9,13 @@ def slot(a):
     if o is None: return None
     q=struct.unpack_from('<Q',vt.d,o)[0]-vt.rb+0x140000000
     return q if q in fs else None
-# full messages: find vtables whose slot1 is 140A69840
+# full messages: find vtables whose slot1 is 1409EFB30
 hits=collections.defaultdict(list)
 for vs,vad,rs,rp in vt.S:
     if vad<0x1500000: continue
     for o in range(rp,rp+rs-8,8):
         q=struct.unpack_from('<Q',vt.d,o)[0]-vt.rb+0x140000000
-        if q==0x140A69840: hits['full'].append(0x140000000+vad+o-rp-8)
+        if q==0x1409EFB30: hits['full'].append(0x140000000+vad+o-rp-8)
 print(len(hits['full']))
 cnt=collections.Counter(); by=collections.defaultdict(list)
 for v in hits['full']:

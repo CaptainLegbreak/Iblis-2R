@@ -1,13 +1,13 @@
 // iblis: std:c++17
 #include <atomic>
-typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -30,47 +30,47 @@ struct Shared_0000000140614050
         if ((*(std::atomic<int>*)&nRefs)-- == 1)
         {
             Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(this, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(this, 0);
             else
-                sub_00000001407E3030(this, 0);
+                sub_0000000140771F10(this, 0);
         }
     }
 };
 struct Ref;
-__declspec(noalias) void sub_00000001407E4FE0(Ref* pString);   // 0x00000001407E4FE0
-void sub_00000001407F01C0(const char* sz);   // 0x00000001407F01C0
-struct String_1407E4C80;
-__declspec(noalias) void sub_00000001407E4C80(String_1407E4C80** pString);   // 0x00000001407E4C80
-struct SharedRef_0000000140614050
+__declspec(noalias) void sub_0000000140773EC0(Ref* pString);   // 0x0000000140773EC0
+void sub_000000014077F0A0(const char* sz);   // 0x000000014077F0A0
+struct String_140773B60;
+__declspec(noalias) void sub_0000000140773B60(String_140773B60** pString);   // 0x0000000140773B60
+struct SharedRef_00000001405A5060
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 };
 // Holds a counted object.
-struct Ref_140F03000
+struct Ref_140E7ECD0
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 
-    __forceinline Ref_140F03000() : pShared(nullptr) {}
-    __forceinline Ref_140F03000(const Ref_140F03000& t) : pShared(t.pShared)
+    __forceinline Ref_140E7ECD0() : pShared(nullptr) {}
+    __forceinline Ref_140E7ECD0(const Ref_140E7ECD0& t) : pShared(t.pShared)
     {
         if (pShared)
             pShared->AddRef();
     }
-    __forceinline Ref_140F03000(Ref_140F03000&& t) : pShared(t.pShared) { t.pShared = nullptr; }
-    __forceinline ~Ref_140F03000()
+    __forceinline Ref_140E7ECD0(Ref_140E7ECD0&& t) : pShared(t.pShared) { t.pShared = nullptr; }
+    __forceinline ~Ref_140E7ECD0()
     {
-        Shared_0000000140614050* pOld = pShared;
+        Shared_00000001405A5060* pOld = pShared;
         if (pOld)
             pOld->Release();
     }
-    __forceinline Shared_0000000140614050* operator->() const { return pShared; }
+    __forceinline Shared_00000001405A5060* operator->() const { return pShared; }
 };
 
 // A shared text.
-struct Text_140F03000
+struct Text_140E7ECD0
 {
-    Ref_140F03000 tRef;                     // 0x00
+    Ref_140E7ECD0 tRef;                     // 0x00
 
     __forceinline const char* Data() const { return tRef.pShared ? tRef->Data() : nullptr; }
     __forceinline unsigned int Length() const { return tRef.pShared ? tRef->Length() : 0; }
@@ -84,37 +84,37 @@ struct Text_140F03000
     {
         if (tRef.pShared == nullptr)
             return nullptr;
-        sub_00000001407E4FE0((Ref*)this);
+        sub_0000000140773EC0((Ref*)this);
         return (char*)tRef->Data();
     }
 };
 
 // Brings a path into its settled form.
-__forceinline void Tidy(Text_140F03000& tPath)
+__forceinline void Tidy(Text_140E7ECD0& tPath)
 {
     if (!tPath.IsEmpty())
     {
-        sub_00000001407F01C0(tPath.Writable());
-        sub_00000001407E4C80((String_1407E4C80**)&tPath);
+        sub_000000014077F0A0(tPath.Writable());
+        sub_0000000140773B60((String_140773B60**)&tPath);
     }
 }
 
-struct View_140F03000
+struct View_140E7ECD0
 {
     const char* pText;                      // 0x00
     unsigned int nLength;                   // 0x08
 
-    __forceinline View_140F03000(const Text_140F03000& t)
+    __forceinline View_140E7ECD0(const Text_140E7ECD0& t)
     {
-        const Shared_0000000140614050* p = t.tRef.pShared;
+        const Shared_00000001405A5060* p = t.tRef.pShared;
         pText = p ? p->Data() : nullptr;
         nLength = p ? p->Length() : 0;
     }
 };
 
-struct File_140F02E80;
+struct File_140E7EB50;
 // The values that begin a file: their sizes, and whether it has to be converted.
-struct Format_140F02E80
+struct Format_140E7EB50
 {
     bool b0;                     // 0x00
     bool b1;                     // 0x01
@@ -122,32 +122,32 @@ struct Format_140F02E80
     bool b3;                     // 0x03
     int n4;                                 // 0x04
     int n8;                                 // 0x08
-    __forceinline Format_140F02E80() : b0(true), b1(true), b2(true), b3(true), n4(0), n8(0) {}
+    __forceinline Format_140E7EB50() : b0(true), b1(true), b2(true), b3(true), n4(0), n8(0) {}
 };
-__declspec(noalias) bool sub_0000000140F02E80(File_140F02E80* pFile, const Format_140F02E80* pFormat, int nArg3, bool* pConverted);   // 0x0000000140F02E80
-struct Loaders_140806D20
+__declspec(noalias) bool sub_0000000140E7EB50(File_140E7EB50* pFile, const Format_140E7EB50* pFormat, int nArg3, bool* pConverted);   // 0x0000000140E7EB50
+struct Loaders_140795C00
 {
-    __declspec(noalias) Text_140F03000 sub_0000000140806D20(File_140F02E80* pFile, const View_140F03000& tPath, int nArg4, int nArg5);   // 0x0000000140806D20
+    __declspec(noalias) Text_140E7ECD0 sub_0000000140795C00(File_140E7EB50* pFile, const View_140E7ECD0& tPath, int nArg4, int nArg5);   // 0x0000000140795C00
 };
-Text_140F03000 sub_0000000140F035D0(const Text_140F03000& tFile, const Format_140F02E80& tFormat, void* pArg4);   // 0x0000000140F035D0
+Text_140E7ECD0 sub_0000000140E7F2A0(const Text_140E7ECD0& tFile, const Format_140E7EB50& tFormat, void* pArg4);   // 0x0000000140E7F2A0
 
-// 0x0000000140F03000
-Text_140F03000 sub_0000000140F03000(File_140F02E80* pFile, const Text_140F03000& tName, const Format_140F02E80& tFormat, Loaders_140806D20* pLoaders, void* pArg6)
+// 0x0000000140E7ECD0
+Text_140E7ECD0 sub_0000000140E7ECD0(File_140E7EB50* pFile, const Text_140E7ECD0& tName, const Format_140E7EB50& tFormat, Loaders_140795C00* pLoaders, void* pArg6)
 {
-    Text_140F03000 tPath = tName;
+    Text_140E7ECD0 tPath = tName;
     Tidy(tPath);
-    const View_140F03000 tView(tPath);
+    const View_140E7ECD0 tView(tPath);
     bool bConverted = false;
-    if (!(tFormat.b3 & tFormat.b2 & tFormat.b1 & tFormat.b0 & (tFormat.n8 == 0)) && !sub_0000000140F02E80(pFile, &tFormat, 0, &bConverted))
-        return Text_140F03000();
-    Format_140F02E80 tUsed = tFormat;
+    if (!(tFormat.b3 & tFormat.b2 & tFormat.b1 & tFormat.b0 & (tFormat.n8 == 0)) && !sub_0000000140E7EB50(pFile, &tFormat, 0, &bConverted))
+        return Text_140E7ECD0();
+    Format_140E7EB50 tUsed = tFormat;
     if (bConverted)
     {
         tUsed.b0 = tUsed.b1 = tUsed.b2 = tUsed.b3 = true;
         tUsed.n8 = 0;
     }
-    Text_140F03000 tRead = pLoaders->sub_0000000140806D20(pFile, tView, 0, 0);
+    Text_140E7ECD0 tRead = pLoaders->sub_0000000140795C00(pFile, tView, 0, 0);
     if (!tRead.tRef.pShared)
-        return Text_140F03000();
-    return sub_0000000140F035D0(tRead, tUsed, pArg6);
+        return Text_140E7ECD0();
+    return sub_0000000140E7F2A0(tRead, tUsed, pArg6);
 }

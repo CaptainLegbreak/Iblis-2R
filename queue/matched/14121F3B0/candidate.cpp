@@ -1,60 +1,61 @@
-// bgs::protocol::presence::v1::UpdateRequest::SerializeWithCachedSizesToArray, as protoc wrote it in presence_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_WRITER __forceinline
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/presence_service.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+typedef unsigned long long size_t;
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
 
-namespace google {
-namespace protobuf {
-namespace internal {
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::EntityId>(int field_number_arg, const ::bgs::protocol::EntityId& value, uint8* target);   // 0x000000014118EFD0
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::presence::v1::FieldOperation>(int field_number_arg, const ::bgs::protocol::presence::v1::FieldOperation& value, uint8* target);   // 0x0000000141196B40
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
 
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
+extern const char g_00000001416E58A8[];   // 0x00000001416E58A8
 
+struct Value_14121F3B0
+{
+    void** pVtable;     // 0x00
+    void* p08;          // 0x08
+    void* p10;          // 0x10
+    void* p18;          // 0x18
+    void* p20;          // 0x20
+
+    Value_14121F3B0() : pVtable((void**)g_00000001416E58A8), p08(0), p10(0), p18(0), p20(0) {}
+};
+
+struct Owner_14121F3B0
+{
+    char pad0[0x38];
+    unsigned aHasBits[1];       // 0x38
+    int nCachedSize;            // 0x3C
+    char pad40[0x8];
+    Value_14121F3B0* pValue;    // 0x48
+};
+
+// Marks the field present and creates its value on first use.
 // 0x000000014121F3B0
-::google::protobuf::uint8* bgs::protocol::presence::v1::UpdateRequest::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.presence.v1.UpdateRequest)
-  // required .bgs.protocol.EntityId entity_id = 1;
-  if (has_entity_id()) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        1, this->entity_id(), target);
-  }
-
-  // repeated .bgs.protocol.presence.v1.FieldOperation field_operation = 2;
-  for (int i = 0; i < this->field_operation_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        2, this->field_operation(i), target);
-  }
-
-  // optional bool no_create = 3;
-  if (has_no_create()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(3, this->no_create(), target);
-  }
-
-  // optional .bgs.protocol.EntityId agent_id = 4;
-  if (has_agent_id()) {
-    target = ::google::protobuf::internal::WireFormatLite::
-      WriteMessageNoVirtualToArray(
-        4, this->agent_id(), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.presence.v1.UpdateRequest)
-  return target;
+Value_14121F3B0* sub_000000014121F3B0(Owner_14121F3B0* pThis)
+{
+    pThis->aHasBits[0] |= 0x2;
+    if (!pThis->pValue)
+    {
+        void* pMemory = GetAllocator()->Allocate(sizeof(Value_14121F3B0), 0x10);
+        pThis->pValue = pMemory ? new (pMemory) Value_14121F3B0() : 0;
+    }
+    return pThis->pValue;
 }

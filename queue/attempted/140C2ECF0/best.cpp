@@ -1,67 +1,136 @@
-// Refreshes and returns the subsystem's state. States 6 and 7 are final; without a context the state is 0. When
-// active: 4 if the queue has work, 3 while the context is busy, else 1 or 2 by the context's count. When inactive:
-// 5 when the context reports it, 0 otherwise, or unchanged when it reports nothing.
-void* sub_0000000140C2FD00(void* pQueue);   // 0x0000000140C2FD00
-
-struct Context_0000000140C2ECF0
+struct Allocator_140C2ECF0
 {
-    char pad000000[0x508188];
-    int n508188;                            // 0x508188
-    char pad50818C[0x0C];
-    int n508198;                            // 0x508198
-    int n50819C;                            // 0x50819C
-    char pad5081A0[0x398];
-    int n508538;                            // 0x508538
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+extern const char g_00000001416A6920[];   // 0x00000001416A6920
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+void* Object_1405FEA10(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001405FEA10
 
-struct Subsystem_0000000140C2ECF0
+// A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
+struct String_140C2ECF0
 {
-    int nState;                             // 0x00
-    bool bActive;                           // 0x04
-    char pad05[0x13];
-    Context_0000000140C2ECF0* pContext;     // 0x18
-};
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aInline[16];                       // 0x18
 
-static __forceinline bool IsBusy_0000000140C2ECF0(const Context_0000000140C2ECF0* pContext)
-{
-    if (!pContext)
-        return false;
-    switch (pContext->n508538)
+    void Init()
     {
-    case 1:
-    case 2:
-    case 3:
-        return true;
+        nSize = 0;
+        pData = aInline;
+        nCapacity = 0x800000000000000Full;
+        pData[0] = 0;
     }
-    return false;
+};
+
+#pragma pack(push, 4)
+struct Object_140C2ECF0
+{
+    const void* pVtbl;                      // 0x000
+    char unk0x008[0x168 - 0x8];
+    void* p168;                             // 0x168
+    void* p170;                             // 0x170
+    void* p178;                             // 0x178
+    void* p180;                             // 0x180
+    void* p188;                             // 0x188
+    void* p190;                             // 0x190
+    void* p198;                             // 0x198
+    void* p1A0;                             // 0x1A0
+    void* p1A8;                             // 0x1A8
+    void* a1B0[2];                          // 0x1B0
+    String_140C2ECF0 t1C0;                  // 0x1C0
+    bool b1E8;                              // 0x1E8
+    bool b1E9;                              // 0x1E9
+    char unk0x1EA[0x1EC - 0x1EA];
+    int n1EC;                               // 0x1EC
+    void* p1F0;                             // 0x1F0
+    void* p1F8;                             // 0x1F8
+    void* p200;                             // 0x200
+    int n208;                               // 0x208
+    int n20C;                               // 0x20C
+    int n210;                               // 0x210
+    int n214;                               // 0x214
+    char unk0x218[0x258 - 0x218];
+    void* p258;                             // 0x258
+    bool b260;                              // 0x260
+    char unk0x261[0x268 - 0x261];
+    unsigned long long n268;                // 0x268
+    void* p270;                             // 0x270
+    void* p278;                             // 0x278
+    float f280;                             // 0x280
+    char unk0x284[0x288 - 0x284];
+    unsigned long long n288;                // 0x288
+    void* p290;                             // 0x290
+    void* p298;                             // 0x298
+    float f2A0;                             // 0x2A0
+    char unk0x2A4[0x2A8 - 0x2A4];
+    bool b2A8;                              // 0x2A8
+    char unk0x2A9[0x2B0 - 0x2A9];
+    int n2B0;                               // 0x2B0
+    char unk0x2B4[0x2B8 - 0x2B4];
+    int n2B8;                               // 0x2B8
+    char unk0x2BC[0x2C0 - 0x2BC];
+    void* p2C0;                             // 0x2C0
+    char unk0x2C8[0x2F0 - 0x2C8];
+    bool b2F0;                              // 0x2F0
+    char unk0x2F1[0x2F8 - 0x2F1];
+    void* p2F8;                             // 0x2F8
+};
+#pragma pack(pop)
+
+inline Object_140C2ECF0* Construct_140C2ECF0(Object_140C2ECF0* pThis, void* pFirst, void* pSecond)
+{
+    Object_1405FEA10(pThis, pFirst, pSecond);
+    pThis->pVtbl = g_00000001416A6920;
+    pThis->p198 = 0;
+    pThis->p1A0 = 0;
+    pThis->p168 = 0;
+    pThis->p170 = 0;
+    pThis->p178 = 0;
+    pThis->p180 = 0;
+    pThis->p188 = 0;
+    pThis->p190 = 0;
+    pThis->p1A8 = 0;
+    memset(pThis->a1B0, 0, sizeof(pThis->a1B0));
+    pThis->t1C0.Init();
+    pThis->b1E8 = false;
+    pThis->b1E9 = false;
+    pThis->n1EC = 0;
+    pThis->p1F0 = 0;
+    pThis->p1F8 = 0;
+    pThis->p200 = 0;
+    pThis->n208 = 8;
+    pThis->n20C = 9;
+    pThis->n210 = 95;
+    pThis->n214 = 135;
+    pThis->p258 = 0;
+    pThis->b260 = false;
+    pThis->n268 = 0x8ull;
+    pThis->p278 = 0;
+    pThis->p270 = 0;
+    pThis->f280 = 1.0f;
+    pThis->n288 = 0x8ull;
+    pThis->p298 = 0;
+    pThis->p290 = 0;
+    pThis->f2A0 = 1.0f;
+    pThis->b2A8 = true;
+    pThis->n2B0 = 0;
+    pThis->n2B8 = 0;
+    pThis->p2C0 = 0;
+    pThis->b2F0 = false;
+    pThis->p2F8 = 0;
+    return pThis;
 }
 
+// Allocates the 0x300-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
+// the derived class's vtable and members. Null when the allocation fails.
 // 0x0000000140C2ECF0
-int sub_0000000140C2ECF0(void* pSubsystem)
+Object_140C2ECF0* sub_0000000140C2ECF0(void* pUnused, void* pFirst, void* pSecond)
 {
-    Subsystem_0000000140C2ECF0* pThis = static_cast<Subsystem_0000000140C2ECF0*>(pSubsystem);
-    int nState = pThis->nState;
-    if (nState == 6 || nState == 7)
-        return nState;
-    if (!pThis->pContext)
-        return pThis->nState = 0;
-    if (pThis->bActive)
-    {
-        if (sub_0000000140C2FD00(pThis))
-            return pThis->nState = 4;
-        if (IsBusy_0000000140C2ECF0(pThis->pContext))
-            return pThis->nState = 3;
-        if (pThis->pContext->n508188 >= 1)
-            return pThis->nState = 1;
-        return pThis->nState = 2;
-    }
-    int nReport = pThis->pContext->n50819C;
-    if (nReport)
-    {
-        int nValue = pThis->pContext->n508198;
-        if (nValue == 5 && nReport == 1)
-            return pThis->nState = nValue;
-        pThis->nState = 0;
-    }
-    return pThis->nState;
+    void* pMemory = reinterpret_cast<Allocator_140C2ECF0*>((char*)&g_0000000141998D18)->Alloc(0x300, 4);
+    return pMemory ? Construct_140C2ECF0((Object_140C2ECF0*)pMemory, pFirst, pSecond) : 0;
 }

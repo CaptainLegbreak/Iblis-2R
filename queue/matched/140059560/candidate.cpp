@@ -1,14 +1,21 @@
-// Written by port/gen2.py from the disassembly.
+// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415DA0E0();   // 0x00000001415DA0E0
-extern char g_0000000141EBCDF8[];   // 0x0000000141EBCDF8
+struct InitNode
+{
+    void (*pfnInit)();
+    InitNode* pNext;
+};
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();   // 0x00000001411F7BE0
+extern InitNode g_0000000141DCDA90;   // 0x0000000141DCDA90
+extern InitNode* g_0000000141CFBD60;   // 0x0000000141CFBD60
 
+// Dynamic initializer of a static list node: sets its callback and appends it to the global list.
 // 0x0000000140059560
 void sub_0000000140059560()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141EBCDF8, "", 0);
-    atexit(sub_00000001415DA0E0);
+    g_0000000141DCDA90.pfnInit = protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto;
+    InitNode** ppLink = &g_0000000141CFBD60;
+    while (*ppLink)
+        ppLink = &(*ppLink)->pNext;
+    *ppLink = &g_0000000141DCDA90;
 }

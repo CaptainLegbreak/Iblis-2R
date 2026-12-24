@@ -1,0 +1,61 @@
+struct Registry_14053DBF0;
+
+struct Listener_1407B78F0
+{
+    void (*pfnCall)(void* pContext, Registry_14053DBF0* pRegistry, unsigned int nEntity);
+    void* pContext;
+};
+
+struct Pool_14053DBF0
+{
+    void* pVtbl;                                // 0x00
+    unsigned int** ppSparseBegin;               // 0x08
+    unsigned int** ppSparseEnd;                 // 0x10
+    char aUnk18[0x20];
+    Listener_1407B78F0* pConstructBegin;        // 0x38
+    Listener_1407B78F0* pConstructEnd;          // 0x40
+    char aUnk48[0x20];
+    Listener_1407B78F0* pUpdateBegin;           // 0x68
+    Listener_1407B78F0* pUpdateEnd;             // 0x70
+
+    bool Contains(unsigned int nEntity) const
+    {
+        unsigned long long nPage = (nEntity >> 8) & 0xFFF;
+        if (nPage < (unsigned long long)(ppSparseEnd - ppSparseBegin))
+        {
+            unsigned int* pPage = ppSparseBegin[nPage];
+            if (pPage && (pPage[nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF)
+                return true;
+        }
+        return false;
+    }
+};
+
+struct Registry_14053DBF0
+{
+    Pool_14053DBF0& Assure();   // 0x000000014053DBF0
+};
+struct Notifier_1404E61C0;
+void sub_00000001404CAC50(Notifier_1404E61C0* pStorage, int nEntity);   // 0x00000001404CAC50
+
+inline void Notify_1407B78F0(Listener_1407B78F0* pBegin, Listener_1407B78F0* pEnd, Registry_14053DBF0* pRegistry, unsigned int nEntity)
+{
+    for (Listener_1407B78F0* p = pBegin; p != pEnd; ++p)
+        p->pfnCall(p->pContext, pRegistry, nEntity);
+}
+
+// Adds the component when the entity lacks it (telling the construct listeners), otherwise tells the update listeners.
+// 0x00000001407B78F0
+void sub_00000001407B78F0(Registry_14053DBF0* pRegistry, unsigned int nEntity)
+{
+    Pool_14053DBF0* pStorage = (&pRegistry->Assure());
+    if (pStorage->Contains(nEntity))
+    {
+        Notify_1407B78F0(pStorage->pUpdateBegin, pStorage->pUpdateEnd, pRegistry, nEntity);
+    }
+    else
+    {
+        sub_00000001404CAC50(reinterpret_cast<Notifier_1404E61C0*>(pStorage), (int)nEntity);
+        Notify_1407B78F0(pStorage->pConstructBegin, pStorage->pConstructEnd, pRegistry, nEntity);
+    }
+}

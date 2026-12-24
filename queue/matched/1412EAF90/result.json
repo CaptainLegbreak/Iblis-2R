@@ -2,24 +2,21 @@
  "status": "MATCHED",
  "va": "0x00000001412EAF90",
  "target": "sub_00000001412EAF90",
- "problems": [
-  "bodies not compared (no marker and not used by the target): emit_mov, sljit_unaligned_store_s32"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001412EAF90"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "867efcb22230dc393f1210ef711abfe3b0ceea5ed6c347a3247f37a20d61a9df",
+ "source_sha256": "a877a08e6728d32713c66a07f77a4f3b478102b58e0ef07dc642bdd10ef1fff5",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 21:28:18",
+ "time": "2026-12-12 06:02:01",
  "contributor": "claude",
- "chat": "2r-w2zu",
- "attempts": 4,
+ "chat": "2r-whbo",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 22:09:40"
+ "verified": "2026-12-13 00:44:10"
 }

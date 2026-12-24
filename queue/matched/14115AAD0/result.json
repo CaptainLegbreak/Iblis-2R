@@ -1,0 +1,113 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014115AAD0",
+ "target": "protobuf_AddDesc_14115AAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_14115AAD0::Object1_14115AAD0, Object1_14115AAD0::operator new, Object2_14115AAD0::Object2_14115AAD0, Object2_14115AAD0::operator new, Object3_14115AAD0::Object3_14115AAD0, Object3_14115AAD0::operator new, Object4_14115AAD0::Object4_14115AAD0, Object4_14115AAD0::operator new, Object5_14115AAD0::Object5_14115AAD0, Object5_14115AAD0::operator new, Object6_14115AAD0::Object6_14115AAD0, Object6_14115AAD0::operator new, Object7_14115AAD0::Object7_14115AAD0, Object7_14115AAD0::operator new, Object8_14115AAD0::Object8_14115AAD0, Object8_14115AAD0::operator new, Object9_14115AAD0::Object9_14115AAD0, Object9_14115AAD0::operator new, Object10_14115AAD0::Object10_14115AAD0, Object10_14115AAD0::operator new, Object11_14115AAD0::Object11_14115AAD0, Object11_14115AAD0::operator new, Object12_14115AAD0::Object12_14115AAD0, Object12_14115AAD0::operator new, Object13_14115AAD0::Object13_14115AAD0, Object13_14115AAD0::operator new, Object14_14115AAD0::Object14_14115AAD0, Object14_14115AAD0::operator new, Object15_14115AAD0::Object15_14115AAD0, Object15_14115AAD0::operator new, Object16_14115AAD0::Object16_14115AAD0, Object16_14115AAD0::operator new, Object17_14115AAD0::Object17_14115AAD0, Object17_14115AAD0::operator new, Object18_14115AAD0::Object18_14115AAD0, Object18_14115AAD0::operator new, Object19_14115AAD0::Object19_14115AAD0, Object19_14115AAD0::operator new, Object20_14115AAD0::Object20_14115AAD0, Object20_14115AAD0::operator new, Object21_14115AAD0::Object21_14115AAD0, Object21_14115AAD0::operator new, Object22_14115AAD0::Object22_14115AAD0, Object22_14115AAD0::operator new, Object23_14115AAD0::Object23_14115AAD0, Object23_14115AAD0::operator new, Object24_14115AAD0::Object24_14115AAD0, Object24_14115AAD0::operator new, Object25_14115AAD0::Object25_14115AAD0, Object25_14115AAD0::operator new, Object26_14115AAD0::Object26_14115AAD0, Object26_14115AAD0::operator new, Object27_14115AAD0::Object27_14115AAD0, Object27_14115AAD0::operator new, Object28_14115AAD0::Object28_14115AAD0, Object28_14115AAD0::operator new, Object29_14115AAD0::Object29_14115AAD0, Object29_14115AAD0::operator new, Object30_14115AAD0::Object30_14115AAD0, Object30_14115AAD0::operator new, Object31_14115AAD0::Object31_14115AAD0, Object31_14115AAD0::operator new, Object32_14115AAD0::Object32_14115AAD0, Object32_14115AAD0::operator new, Object33_14115AAD0::Object33_14115AAD0, Object33_14115AAD0::operator new, Object34_14115AAD0::Object34_14115AAD0, Object34_14115AAD0::operator new, Object35_14115AAD0::Object35_14115AAD0, Object35_14115AAD0::operator new, Object36_14115AAD0::Object36_14115AAD0, Object36_14115AAD0::operator new, Object37_14115AAD0::Object37_14115AAD0, Object37_14115AAD0::operator new, Object38_14115AAD0::Object38_14115AAD0, Object38_14115AAD0::operator new, Links1_14115AAD0::InitAsDefaultInstance, Links2_14115AAD0::InitAsDefaultInstance, Links3_14115AAD0::InitAsDefaultInstance, Links4_14115AAD0::InitAsDefaultInstance, Links5_14115AAD0::InitAsDefaultInstance, Links6_14115AAD0::InitAsDefaultInstance, Links7_14115AAD0::InitAsDefaultInstance, Links8_14115AAD0::InitAsDefaultInstance, Links9_14115AAD0::InitAsDefaultInstance, Links10_14115AAD0::InitAsDefaultInstance, Links11_14115AAD0::InitAsDefaultInstance, Links12_14115AAD0::InitAsDefaultInstance, Links13_14115AAD0::InitAsDefaultInstance, Links14_14115AAD0::InitAsDefaultInstance, Links15_14115AAD0::InitAsDefaultInstance, Links16_14115AAD0::InitAsDefaultInstance, Links17_14115AAD0::InitAsDefaultInstance, Links18_14115AAD0::InitAsDefaultInstance, Links19_14115AAD0::InitAsDefaultInstance, Links20_14115AAD0::InitAsDefaultInstance, Links21_14115AAD0::InitAsDefaultInstance, Links22_14115AAD0::InitAsDefaultInstance, Links23_14115AAD0::InitAsDefaultInstance, Links24_14115AAD0::InitAsDefaultInstance, Links25_14115AAD0::InitAsDefaultInstance, Links26_14115AAD0::InitAsDefaultInstance, Links27_14115AAD0::InitAsDefaultInstance, Links28_14115AAD0::InitAsDefaultInstance, Links29_14115AAD0::InitAsDefaultInstance, Links30_14115AAD0::InitAsDefaultInstance, Links31_14115AAD0::InitAsDefaultInstance, Links32_14115AAD0::InitAsDefaultInstance, Links33_14115AAD0::InitAsDefaultInstance, Links34_14115AAD0::InitAsDefaultInstance, Links35_14115AAD0::InitAsDefaultInstance, Links36_14115AAD0::InitAsDefaultInstance, Links37_14115AAD0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014115AAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ecf9748d003862c02f9deecff90b4191f44e0921fbd92a108473db272bfac8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:24:24",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:52:45Z",
+   "released": "2026-12-22 06:53:04Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_14115AAD0: ours is 7056 bytes, the original is 6940",
+   "compiles": 1,
+   "distance": 1116,
+   "last_problem": "protobuf_AddDesc_14115AAD0: ours is 7056 bytes, the original is 6940",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:09:03",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:29:27",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous5.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous6.cpp"
+  }
+ ]
+}

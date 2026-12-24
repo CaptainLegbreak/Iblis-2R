@@ -1,6 +1,0 @@
-# DATATBLS_MonPresetPlaceLinker
-Positively identified by complete permitted Codex MonsterTbls.cpp3061 (00659990) +current known MonPreset2BA4B0 schema Place/type26 address binding. Full current192B callback independently matches nullrecord/source guards, reset type1/place2, SuperUnique10C8→MonStatsFA8→MonPlace1008 lookup order, success types2/1/0 and16-bit place output. Primary4B MonPreset record extent confirmed parentrow schema.
-
-FIRST actual source body stock EQUAL192B +5unwind. Dataset leadingbyte, actual used text/output callback inputs; ignored legacy field/position/row/column not read. Real GetTables inline dataset1..3 guard and16B slot preserved. Known ordinary name-index dependency7D3200 retained current canonical TWO input roles (lookup,text); no modern thirdlogging input invented. Full32bit int result is independently source-proved by primary FOGint and current TEST EAX, and explicit differs note preserves full32 semantic instead of unrelated registryshort inference. No callee body/clobber/purity claim, no fakecallcarrier or unusedformal.
-
-No qualifiers, barriers, fabricated padding/storage/uses, flags, settings, checker/image changes, productionverify, protected/network/unknown body work. Standard assertion remains, stock removes only1 message-setup7B. Fresh loggedmatch/hash +remote submit proof required; no assertion weakened.

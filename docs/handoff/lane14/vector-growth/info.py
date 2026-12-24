@@ -8,7 +8,7 @@ for v in sys.argv[1:]:
     print(re.sub(r'qword |dword ','',';'.join(t[k+1:]))[:int(os.environ.get('MAX','1500'))])
     for f in re.findall(r'call 0x(14\w{7})','\n'.join(t)):
         f=f.upper()
-        if f in seen or f in('1406DC3E0','1401B4B70'): continue
+        if f in seen or f in('14066C7B0','140177220'): continue
         seen.add(f); p=[x for q in('matched','submitted') for x in glob.glob(f'queue/{q}/{f}/candidate.cpp')]
         if p:
             s=open(p[0]).read(); m=re.search(r'^// 0x0*%s[^\n]*\n([^\n{]*)'%f,s,re.M); print('  ',f,m and m[1][:170])

@@ -70,16 +70,16 @@ struct D2UnitStrc
     unsigned char nDataSet;                 // 0x1BD
 };
 
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
-D2ItemStatCostTxt* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
-int sub_0000000140250F10(D2StatListExStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);   // 0x0000000140250F10
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
-D2StatListStrc* ApplyState(StateListParams* pParams);   // 0x00000001403AEF40
-void sub_0000000140466D20(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
-void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nUnused5, int nState, void* pfCallback, const short* pEvents, const short* pEventFunctions, int nUnused10);   // 0x00000001403B6D00
-void sub_0000000140254220(unsigned char nDataSet, D2StatListStrc* pList, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254220
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
+D2ItemStatCostTxt* sub_00000001400DD5D0(unsigned char nDataFlag, int nStatId);   // 0x00000001400DD5D0
+int sub_000000014020BB70(D2StatListExStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);   // 0x000000014020BB70
+int sub_000000014020FA50(D2UnitStrc* pUnit);   // 0x000000014020FA50
+void sub_000000014020E5D0(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
+D2StatListStrc* ApplyState(StateListParams* pParams);   // 0x0000000140363230
+void sub_000000014041B5C0(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x000000014041B5C0
+void sub_000000014036AFD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nUnused5, int nState, void* pfCallback, const short* pEvents, const short* pEventFunctions, int nUnused10);   // 0x000000014036AFD0
+void sub_000000014020E3E0(unsigned char nDataSet, D2StatListStrc* pList, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 
 inline int ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -111,10 +111,10 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
     D2StatListExStrc* pStatListEx = pUnit->pStatListEx;
     if (!pStatListEx)
         return 0;
-    D2ItemStatCostTxt* pItemStatCostTxtRecord = sub_00000001400F94C0(pUnit->nDataSet, nStatId);
+    D2ItemStatCostTxt* pItemStatCostTxtRecord = sub_00000001400DD5D0(pUnit->nDataSet, nStatId);
     if (!pItemStatCostTxtRecord)
         return 0;
-    return sub_0000000140250F10(pStatListEx, (nStatId << 16) + nLayer, pItemStatCostTxtRecord);
+    return sub_000000014020BB70(pStatListEx, (nStatId << 16) + nLayer, pItemStatCostTxtRecord);
 }
 
 inline int DATATBLS_GetStatesTxtCount(unsigned char nVersion)
@@ -129,8 +129,8 @@ inline int GetUnitCastId(D2UnitStrc* pUnit)
     return nCastId;
 }
 
-// 0x0000000140455850
-void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCaster, D2UnitStrc* pTarget, WarlockRestoreContext* pContext)
+// 0x000000014040A050
+void sub_000000014040A050_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCaster, D2UnitStrc* pTarget, WarlockRestoreContext* pContext)
 {
     if (!pTarget)
         return;
@@ -142,9 +142,9 @@ void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCast
 
     constexpr int nHitPointsStat = 6;
     const int nLife = STATLIST_UnitGetStatValue(pTarget, nHitPointsStat, 0);
-    const int nMaxLife = sub_0000000140256210(pTarget);
+    const int nMaxLife = sub_000000014020FA50(pTarget);
     const int nHeal = ApplyRatio(nMaxLife, pContext->nHealPercent, 100);
-    sub_0000000140254410(pTarget, nHitPointsStat, nLife + nHeal < nMaxLife ? nLife + nHeal : nMaxLife, 0);
+    sub_000000014020E5D0(pTarget, nHitPointsStat, nLife + nHeal < nMaxLife ? nLife + nHeal : nMaxLife, 0);
 
     StateListParams* const pState = &pContext->tStateList;
     if (pState->nState >= 0 && pState->nState < DATATBLS_GetStatesTxtCount(pGame->nDataSet))
@@ -153,12 +153,12 @@ void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCast
         if (D2StatListStrc* pList = ApplyState(pState))
         {
             const int nCastId = GetUnitCastId(pCaster);
-            sub_0000000140466D20(pState->pCaster, pList, pContext->pSkillsTxt, pState->nSkillId, pState->nSkillLevel);
-            sub_00000001403B6D00(pGame, pState->pCaster, pState->nSkillId, pState->nSkillLevel, nCastId, 0,
+            sub_000000014041B5C0(pState->pCaster, pList, pContext->pSkillsTxt, pState->nSkillId, pState->nSkillLevel);
+            sub_000000014036AFD0(pGame, pState->pCaster, pState->nSkillId, pState->nSkillLevel, nCastId, 0,
                 pState->nState, nullptr, pContext->pSkillsTxt->aAuraEvents, pContext->pSkillsTxt->aAuraEventFunctions, 1);
-            sub_0000000140254220(pGame->nDataSet, pList, 0x15e, pState->nSkillId, 0);
-            sub_0000000140254220(pGame->nDataSet, pList, 0x15f, pState->nSkillLevel, 0);
-            sub_0000000140254220(pGame->nDataSet, pList, 0xca, nCastId, 0);
+            sub_000000014020E3E0(pGame->nDataSet, pList, 0x15e, pState->nSkillId, 0);
+            sub_000000014020E3E0(pGame->nDataSet, pList, 0x15f, pState->nSkillLevel, 0);
+            sub_000000014020E3E0(pGame->nDataSet, pList, 0xca, nCastId, 0);
         }
     }
 }

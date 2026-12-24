@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:22:19Z",
+  "reason": "Lock/room checks over a 0x2B0-byte record table; 0x1404D6780 and 0x14066B4D0 still open and no sibling shows the record owner's layout."
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 00:41:20Z",
+  "reason": "not started: a local object (vtable 0x14170DFC0 holding an engine string with inline buffer) filled through slot 1 of a tagged pointer's target, then destroyed; then CopyFrom-style assign of the message at +0x60 (slot 3 then 0x141370720) and slot 1 on the member at +0x30. GS cookie"
+ }
+]

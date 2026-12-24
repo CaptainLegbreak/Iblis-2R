@@ -1,12 +1,66 @@
-#include <cstring>
-// Non-original minimal pooled packet/unit prefixes; fields correspond to the observed AD packet.
-struct Packet{Packet* next;unsigned char header;char p9[7];int id,type;unsigned char flag;char p19[3];int value,x,y;char tail[8];};struct D2UnitStrc{int type;char pad[4];int id;char p[0x15c];Packet* head;Packet* tail;};struct sub_0000000140BC7BB0_Object;
-extern sub_0000000140BC7BB0_Object g_0000000141E156B0; // 0x0000000141E156B0
-struct _RTL_SRWLOCK{void* Ptr;};
-extern _RTL_SRWLOCK g_0000000141E15748; // 0x0000000141E15748
-extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
-void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object*); // 0x0000000140BC8000
-void sub_00000001402AA2B0(D2UnitStrc*); // 0x00000001402AA2B0
-// 0x00000001403BAC50
-void sub_00000001403BAC50(D2UnitStrc* owner,D2UnitStrc* source,unsigned char flag,int value,int x,int y){AcquireSRWLockExclusive(&g_0000000141E15748);auto packet=(Packet*)sub_0000000140BC8000(&g_0000000141E156B0);ReleaseSRWLockExclusive(&g_0000000141E15748);memset(packet,0,sizeof(*packet));packet->header=0xad;if(!source){packet->id=-1;packet->type=6;}else{packet->id=source->id;packet->type=source->type;}packet->x=x;packet->y=y;packet->flag=flag;packet->value=value;if(!owner->head)owner->head=packet;if(owner->tail)owner->tail->next=packet;owner->tail=packet;sub_00000001402AA2B0(owner);}
+struct D2DynamicPathStrc
+{
+    unsigned short wOffsetX;                // 0x00
+    unsigned short wPosX;                   // 0x02
+    unsigned short wOffsetY;                // 0x04
+    unsigned short wPosY;                   // 0x06
+};
 
+struct D2StaticPathStrc
+{
+    char unk0x00[0x10];
+    int nXPos;                              // 0x10
+    int nYPos;                              // 0x14
+};
+
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    char pad0x04[0x34];
+    union
+    {
+        D2DynamicPathStrc* pDynamicPath;    // 0x38
+        D2StaticPathStrc* pStaticPath;      // 0x38
+    };
+};
+
+enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
+
+inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case UNIT_OBJECT:
+    case UNIT_ITEM:
+    case UNIT_TILE:
+        return pUnit->pStaticPath->nXPos;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wPosX;
+        return 0;
+    }
+}
+
+inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case UNIT_OBJECT:
+    case UNIT_ITEM:
+    case UNIT_TILE:
+        return pUnit->pStaticPath->nYPos;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wPosY;
+        return 0;
+    }
+}
+
+// Returns the squared distance from the unit to (nX, nY).
+// 0x00000001403BAC50
+int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY)
+{
+    const int nDiffX = UNITS_GetXPosition(pUnit) - nX;
+    const int nDiffY = UNITS_GetYPosition(pUnit) - nY;
+    return nDiffX * nDiffX + nDiffY * nDiffY;
+}

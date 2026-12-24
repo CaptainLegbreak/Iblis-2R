@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:06:57",
+  "released": "2026-12-19 23:21:47",
+  "reason": "Same length (539) and same instructions; only the shared tail layout differs: in the original the mode-2 ring (capacity 3) jumps into the mode-1 tail (sub/imul 0x2e8/add 0x10/ret); ours merges the other way. Tried case order, if-chains, single exit, ternary and split returns for mode 1, default first, C++17. Source in candidate.cpp: three fixed rings of 0x2E8-byte entries in the registry from sub_1405EE970 (0x401 at +8 with an index map at +0xBA300, 0x13 at +0xBC318/+0xBFA60, 3 at +0xC31A8).",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "sub_00000001405EA910+0xc4: g_0000000141E076A8 is marked 0x141e076a8 but the original uses 0x14f672b6a",
+  "best": true
+ }
+]

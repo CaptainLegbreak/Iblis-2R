@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:40:55Z",
+  "reason": "not reached by this chat; handed back to keep claims small (owner, 2026-12-23)"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "time": "2026-12-24 06:17:08Z",
+  "reason": "Full primary/current identity proven; non-gethit branch dereferences nullable MonsterData.AiParam+20/24/28. No supported modern initialization/allcaller nonnull contract; no invented invariant or candidate/compile. Precise source safety hold archived."
+ }
+]

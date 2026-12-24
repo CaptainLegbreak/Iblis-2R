@@ -1,0 +1,87 @@
+#include <locale>
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct Allocate_1412CD030 {};
+// non-original stand-in for the game's allocating operator new (it returns null when the allocator fails).
+inline void* operator new(unsigned long long nSize, Allocate_1412CD030) noexcept
+{
+    return GetAllocator()->Allocate(nSize, 0x10);
+}
+
+extern const char g_000000014170D080[];   // 0x000000014170D080
+
+// The stream buffer's state, laid out as MSVC's basic_streambuf<char>.
+struct StreamBuf_1412CD030
+{
+    const void* pVtbl;                  // 0x00
+    char* _Gfirst;                      // 0x08
+    char* _Pfirst;                      // 0x10
+    char** _IGfirst;                    // 0x18
+    char** _IPfirst;                    // 0x20
+    char* _Gnext;                       // 0x28
+    char* _Pnext;                       // 0x30
+    char** _IGnext;                     // 0x38
+    char** _IPnext;                     // 0x40
+    int _Gcount;                        // 0x48
+    int _Pcount;                        // 0x4C
+    int* _IGcount;                      // 0x50
+    int* _IPcount;                      // 0x58
+    std::locale* _Plocale;              // 0x60
+
+    StreamBuf_1412CD030();
+
+    void setp(char* pFirst, char* pLast)
+    {
+        *_IPfirst = pFirst;
+        *_IPnext = pFirst;
+        *_IPcount = static_cast<int>(pLast - pFirst);
+    }
+    void setg(char* pFirst, char* pNext, char* pLast)
+    {
+        *_IGfirst = pFirst;
+        *_IGnext = pNext;
+        *_IGcount = static_cast<int>(pLast - pNext);
+    }
+    void _Init()
+    {
+        _IGfirst = &_Gfirst;
+        _IPfirst = &_Pfirst;
+        _IGnext = &_Gnext;
+        _IPnext = &_Pnext;
+        _IGcount = &_Gcount;
+        _IPcount = &_Pcount;
+        setp(nullptr, nullptr);
+        setg(nullptr, nullptr, nullptr);
+    }
+};
+
+// 0x00000001412CD030
+StreamBuf_1412CD030::StreamBuf_1412CD030()
+    : pVtbl(g_000000014170D080),
+      _Plocale(new (Allocate_1412CD030{}) std::locale)
+{
+    _Init();
+}

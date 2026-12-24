@@ -39,7 +39,7 @@ struct D2UIWidgetStrc
 }
 
 // GetRect, as LTCG inlined it into its callers one level deep.
-inline D2UIRectStrc GetRectInlined_140CBC430(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_140C41180(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -51,42 +51,42 @@ inline D2UIRectStrc GetRectInlined_140CBC430(const D2UIWidgetStrc* pWidget)
 }
 
 
-class Allocator_140CBC430
+class Allocator_140C41180
 {
 public:
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, int nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-void* sub_00000001406732B0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001406732B0
-extern char g_0000000141793D90[];   // 0x0000000141793D90
-void sub_0000000140663BF0(void* pBuffer, void* pSource, void* pExtra);   // 0x0000000140663BF0
-struct sub_000000014066C040_Panel;
-void sub_000000014066BB00(sub_000000014066C040_Panel* pThis);   // 0x000000014066BB00
-struct Context_140667470;
-struct Node_140667470;
-void sub_0000000140667050(Context_140667470* pContext, Node_140667470* pClone);   // 0x0000000140667050
+extern char g_0000000141998D18[];   // 0x0000000141998D18
+void* sub_0000000140603A00(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140603A00
+extern char g_00000001416A6828[];   // 0x00000001416A6828
+void sub_00000001405F42B0(void* pBuffer, void* pSource, void* pExtra);   // 0x00000001405F42B0
+struct sub_00000001405FC700_Panel;
+void sub_00000001405FC1C0(sub_00000001405FC700_Panel* pThis);   // 0x00000001405FC1C0
+struct Context_1405F7B30;
+struct Node_1405F7B30;
+void sub_00000001405F7710(Context_1405F7B30* pContext, Node_1405F7B30* pClone);   // 0x00000001405F7710
 
-struct Child_140CBC430
+struct Child_140C41180
 {
     virtual void Slot0();
     virtual void Load();                               // +0x08
 };
 
-struct Frame_140CBC430 : D2UIWidgetStrc
+struct Frame_140C41180 : D2UIWidgetStrc
 {
     char _unk0x90[0x108 - 0x90];
     const char* pText;                                 // +0x108
     unsigned long long nTextLength;                    // +0x110
     char _unk0x118[0x130 - 0x118];
     char tFormatted[0x160 - 0x130];                    // +0x130
-    Child_140CBC430* pChild;                           // +0x160
+    Child_140C41180* pChild;                           // +0x160
 
     void CreateChild();
 };
 
 // How far the child reaches past the frame on each side.
-struct Margins_140CBC430
+struct Margins_140C41180
 {
     int nLeft;
     int nTop;
@@ -94,7 +94,7 @@ struct Margins_140CBC430
     int nBottom;
 };
 
-inline void Surround_140CBC430(D2UIWidgetStrc* pWidget, Margins_140CBC430 tMargins, D2UIPointStrc tSize)
+inline void Surround_140C41180(D2UIWidgetStrc* pWidget, Margins_140C41180 tMargins, D2UIPointStrc tSize)
 {
     pWidget->tRect.tPosition.nX = -tMargins.nLeft;
     pWidget->tRect.tPosition.nY = -tMargins.nTop;
@@ -103,20 +103,20 @@ inline void Surround_140CBC430(D2UIWidgetStrc* pWidget, Margins_140CBC430 tMargi
 }
 
 // Shows the frame's text, makes the child that covers the frame with its margins, and adds it.
-// 0x0000000140CBC430
-void Frame_140CBC430::CreateChild()
+// 0x0000000140C41180
+void Frame_140C41180::CreateChild()
 {
     if (nTextLength != 0)
     {
-        sub_0000000140663BF0(tFormatted, (void*)pText, 0);
+        sub_00000001405F42B0(tFormatted, (void*)pText, 0);
         pFormatted = tFormatted;
-        sub_000000014066BB00((sub_000000014066C040_Panel*)this);
+        sub_00000001405FC1C0((sub_00000001405FC700_Panel*)this);
     }
-    void* pMemory = reinterpret_cast<Allocator_140CBC430*>(g_0000000141A87F18)->Alloc(0x558, 4);
-    D2UIWidgetStrc* pNew = pMemory ? (D2UIWidgetStrc*)sub_00000001406732B0(pMemory, g_0000000141793D90, this) : nullptr;
-    pChild = (Child_140CBC430*)pNew;
-    const D2UIPointStrc tSize = GetRectInlined_140CBC430(this).tSize;
-    Surround_140CBC430(pNew, { nLeft, nTop, nRight, nBottom }, tSize);
+    void* pMemory = reinterpret_cast<Allocator_140C41180*>(g_0000000141998D18)->Alloc(0x558, 4);
+    D2UIWidgetStrc* pNew = pMemory ? (D2UIWidgetStrc*)sub_0000000140603A00(pMemory, g_00000001416A6828, this) : nullptr;
+    pChild = (Child_140C41180*)pNew;
+    const D2UIPointStrc tSize = GetRectInlined_140C41180(this).tSize;
+    Surround_140C41180(pNew, { nLeft, nTop, nRight, nBottom }, tSize);
     pChild->Load();
-    sub_0000000140667050((Context_140667470*)this, (Node_140667470*)pChild);
+    sub_00000001405F7710((Context_1405F7B30*)this, (Node_1405F7B30*)pChild);
 }

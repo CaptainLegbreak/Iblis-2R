@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BDDFC0",
+ "target": "sub_0000000140BDDFC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Path_140BC1320::~Path_140BC1320, CommandEntry_140BC1320::CommandEntry_140BC1320, CommandEntry_140BC1320::~CommandEntry_140BC1320, Table::Clear, Table::Assign, UCommandEntry_140BC1320::?$initializer_list::?$initializer_list, UCommandEntry_140BC1320::?$initializer_list::begin, UCommandEntry_140BC1320::?$initializer_list::end, HashTable_140BDF980::HashTable_140BDF980, FixedString_140BDF980::FixedString_140BDF980, Array_140BDF980::Array_140BDF980, CommandGroup_140BC1320::CommandGroup_140BC1320, CommandGroup_140BC1320::~CommandGroup_140BC1320, CommandGroup_140BC1320::Register, CommandGroup_140BC1320::LoadWhisper, CommandGroup_140BC1320::LoadMessage, CommandGroup_140BC1320::LoadReply, CommandGroup_140BC1320::LoadIgnore, CommandGroup_140BC1320::LoadUnignore, ?0$0CC, ?0$0CA, ?0$0CB, ?0$0CD"
+ ],
+ "functions_verified": [
+  "0x0000000140BDDFC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "861c50101aed834da00569a0a1cef88a7ddd2f92e2b91caa08dbff1c0654ae81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:04:13",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

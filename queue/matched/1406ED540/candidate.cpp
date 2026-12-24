@@ -1,151 +1,66 @@
-// iblis: std:c++17
-#include <new>
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
-// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
-struct StringView_140548580
-{
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140548580
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
-};
+// RepeatedPtrField<Blizzard::Telemetry::Fenway::Client::Item>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { class Item; }}}}
+namespace google {
+namespace protobuf {
+template <> ::Blizzard::Telemetry::Fenway::Client::Item* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::Item>::Add();   // 0x00000001406ED540
+}  // namespace protobuf
+}  // namespace google
 
-struct MetaAny_140548580;
+#include "common_inventory_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
-{
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
-};
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Item* Item_default_instance_;   // 0x0000000141CEDCC0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-enum AnyOperation_140548580
-{
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-};
-
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-int sub_0000000140087430();   // 0x0000000140087430
-void* sub_00000001405C7040(int nOp, const MetaAny_140548580* pAny, void* pOther);   // 0x00000001405C7040
-void sub_000000014005F410();   // 0x000000014005F410
-struct Object_1405797E0;
-Object_1405797E0* sub_00000001405797E0();   // 0x00000001405797E0
-struct Callable_1401AE050;
-void sub_00000001401AE050(Callable_1401AE050* pFirst, Callable_1401AE050* pSecond);   // 0x00000001401AE050
-
-template <class T>
-inline void Swap_140548580(T& a, T& b)
-{
-    T t = a;
-    a = b;
-    b = t;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::Item::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = 0u;
+  item_code_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  quality_ = 0;
+  container_ = 0;
+  equipped_slot_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Pair8_1406ED540
-{
-    float aValue[2];
-};
-struct Value12_1406ED540
-{
-    Pair8_1406ED540 tFirst;
-    int nLast;
-    Value12_1406ED540(const Value12_1406ED540& tOther)
-    {
-        tFirst = tOther.tFirst;
-        _ReadWriteBarrier();
-        nLast = tOther.nLast;
-    }
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::Item::Item()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.Item)
+}
 
-// basic_any: the operation table and 16 bytes of storage.
-struct BasicAny_1406ED540
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::Item::SharedDtor() {
+  if (item_code_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete item_code_;
+  }
+  if (this != Item_default_instance_) {
+  }
+}
 
-    struct MoveTag {};
-    __forceinline explicit BasicAny_1406ED540(MoveTag)
-    {
-        pfnVtable = (AnyVtable_140548580)&sub_0000000140087430;
-        _ReadWriteBarrier();
-        pStorage08 = nullptr;
-    }
-    __forceinline BasicAny_1406ED540()
-    {
-        pfnVtable = (AnyVtable_140548580)&sub_0000000140087430;
-        pStorage08 = nullptr;
-    }
-    __forceinline explicit BasicAny_1406ED540(const Value12_1406ED540& tValue)
-        : pStorage08(nullptr)
-    {
-        _ReadWriteBarrier();
-        pfnVtable = &sub_00000001405C7040;
-        _ReadWriteBarrier();
-        new (&pStorage08) Value12_1406ED540(tValue);
-        _ReadWriteBarrier();
-    }
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::Item::~Item() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.Item)
+  SharedDtor();
+}
 
-// meta_any: a basic_any, its own vtable and the meta type node.
-struct MetaAny_140548580 : BasicAny_1406ED540
-{
-    void (*pVtable)();              // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline MetaAny_140548580()
-        : BasicAny_1406ED540(), pVtable(nullptr), pNode(nullptr)
-    {
-    }
-    __forceinline explicit MetaAny_140548580(const Value12_1406ED540& tValue)
-        : BasicAny_1406ED540(tValue), pVtable(&sub_000000014005F410),
-          pNode((TypeNode_140548580*)sub_00000001405797E0())
-    {
-    }
-    __forceinline MetaAny_140548580(MetaAny_140548580&& other)
-        : BasicAny_1406ED540(BasicAny_1406ED540::MoveTag()), pVtable(nullptr), pNode(nullptr)
-    {
-        sub_00000001401AE050((Callable_1401AE050*)this, (Callable_1401AE050*)&other);
-        Swap_140548580(pVtable, other.pVtable);
-        Swap_140548580(pNode, other.pNode);
-    }
-    __forceinline ~MetaAny_140548580()
-    {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
-    }
-};
-
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1406ED540
-{
-    MetaAny_140548580 tAny;
-};
-
-struct Any_1406F7250;
-const void* sub_00000001406F7250(const Any_1406F7250* pAny);   // 0x00000001406F7250
-
-// The class as this getter sees it: the member at 0x10.
-struct Class_1406ED540
-{
-    char aUnknown00[0x48];
-    Value12_1406ED540 tMember;
-};
+namespace google {
+namespace protobuf {
 
 // 0x00000001406ED540
-MetaAny_140548580 sub_00000001406ED540(MetaHandle_1406ED540 tInstance)
-{
-    const Class_1406ED540* pClass = (const Class_1406ED540*)sub_00000001406F7250(reinterpret_cast<const Any_1406F7250*>(&tInstance.tAny));
-    return pClass ? MetaAny_140548580(pClass->tMember) : MetaAny_140548580();
+template <> ::Blizzard::Telemetry::Fenway::Client::Item* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::Item>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
 
+}  // namespace protobuf
+}  // namespace google

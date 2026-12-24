@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:53:43",
+  "released": "2026-12-17 12:02:57",
+  "reason": "Actual inline BB4BD0 naturally gives two inline loop guards/final out-of-line call; raw322, PGO317/native308, helper114/105. TLS indexed epoch setup and two-guard PGO layout differ; no manual TLS/tool changes.",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x86 (51 bytes)): sub_0000000140114C80: ours is 317 bytes, the original is 308",
+  "best": true
+ }
+]

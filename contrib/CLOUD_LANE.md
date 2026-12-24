@@ -1,3 +1,6 @@
+> **2026-12-23: the project moved to build 91923.** The image is now `d2r91923.exe`, the Release program, unchanged (sha256 in
+> `build/config.json`); no split archive or filling is needed. What follows about images is history.
+
 # Running a matching lane in a cloud sandbox
 
 How the first cloud lane (chat `2r-mbav`) was set up, so more lanes can start the same way. Everything runs in the
@@ -56,7 +59,7 @@ What changed since the 2026-12-13 checklist, checked in a fresh cloud session on
 
 ## Lane checklist (2026-12-13, lane 1, chat `2r-l1m2`)
 
-What a fresh cloud session needs, in order. Verified end to end: image hash, self-test, and 0x140C31CA0 matched
+What a fresh cloud session needs, in order. Verified end to end: image hash, self-test, and 0x140BB6D30 matched
 and submitted on the first compile.
 
 1. **Image.** Google Drive is refused by the cloud sandboxes' network rules (both `drive.google.com` and
@@ -90,7 +93,7 @@ Then `export IBLIS_CHAT=<id>` and grind. Two things worth knowing:
 - **Twins first.** `clone_port.py --list > list.txt` then `claim.py --chat <id> --list list.txt --fresh` gave 7 of 7
   EQUAL on the first compile. Most come back INCONSISTENT, not DIFF; the usual fixes: give the class its own name
   when the twin's destructor name is already taken (`Message_<VA>`), declare a global with the type the tree uses
-  (an incomplete `struct HashTable_1400ACF00;` and a cast is enough), and call a callee verified as a member
+  (an incomplete `struct HashTable_14009C180;` and a cast is enough), and call a callee verified as a member
   function through that member (`Owner_<VA>::GetObject`) instead of a free-function marker.
 - **Reading our code.** `match.py` keeps `work/<VA>/candidate.obj`; `python3 contrib/objdis.py work/<VA>/candidate.obj
   <name>` prints its disassembly for comparing with the brief. `submit.py` takes the chat from `IBLIS_CHAT`, not
@@ -132,7 +135,7 @@ members named in the lessons are open for anyone who can stop MSVC hoisting that
 ## The type-descriptor accessor family (owner-approved 2026-12-19)
 
 `static Object s; return &s;` accessors whose object starts with a type info and points back at the accessor
-(0x1405450C0 verified). They need the split-unwind acceptance in match.py (docs/MATCHING_LESSONS.md). Slices:
+(0x1404D6870 verified). They need the split-unwind acceptance in match.py (docs/MATCHING_LESSONS.md). Slices:
 `contrib/families/typedesc_slices/lane<N>.txt` for lanes 1, 2, 4 and 7. Run
 
     contrib/families/run.sh typedesc <chat id> contrib/families/typedesc_slices/lane<N>.txt
@@ -147,5 +150,5 @@ after finishing or releasing what the chat holds. Every member tried so far is E
 - Bootstrap, self-test and every compile took seconds (`match.py` about 3 s a compile).
 - `contrib/pgodis.py work/<VA>/candidate.obj 0x<VA>` shows ours and the original side by side after the PGO
   normalisation, marking each differing instruction: the fastest way to see what is left after a DIFF.
-- First batch: 2 of 7 EQUAL (0x140C9F6C0, 0x140B46750); four released close with notes (two on register
-  allocation, one on LTCG register preservation across 0x140A6CFB0, one on branch-tail merging).
+- First batch: 2 of 7 EQUAL (0x140C23BF0, 0x140ACC790); four released close with notes (two on register
+  allocation, one on LTCG register preservation across 0x1409F32A0, one on branch-tail merging).

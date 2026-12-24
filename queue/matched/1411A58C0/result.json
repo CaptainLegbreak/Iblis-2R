@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411A58C0",
+ "target": "sub_00000001411A58C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411A58C0::Object_1411A58C0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411A58C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1fd53e3871a257ba586bbff456c897971edefbe1322d7ef29e25213c3a1f4bee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:26:43",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:43:01",
+   "released": "2026-12-13 09:43:47",
+   "reason": "alloc-and-construct family: null path xor ecx/mov eax,ecx not reproduced; see NOTES.md and 0x14114A560",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001411A58C0: ours is 104 bytes, the original is 102",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:14:54Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

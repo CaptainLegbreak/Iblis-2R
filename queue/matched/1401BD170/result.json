@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BD170",
+ "target": "sub_00000001401BD170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY"
+ ],
+ "functions_verified": [
+  "0x00000001401BD170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9057ccc10b8f5b7c3ee2cca72e06f8d7e4f1de87853b977b7d5826d93f85a4a5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:10:37",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1401BD170\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'cstring': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

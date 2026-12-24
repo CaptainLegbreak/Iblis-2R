@@ -40,8 +40,8 @@ static __forceinline void LengthStrided(float* pDst, unsigned int nDstStride, co
     }
 }
 
-// 0x0000000140EC51D0
-void sub_0000000140EC51D0(float* pDst, unsigned int nDstStride, const float* pSrc, unsigned int nSrcStride, unsigned int nCount)
+// 0x0000000140E40F00
+void sub_0000000140E40F00(float* pDst, unsigned int nDstStride, const float* pSrc, unsigned int nSrcStride, unsigned int nCount)
 {
     LengthStrided(pDst, nDstStride, pSrc, nSrcStride, nCount);
 }

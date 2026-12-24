@@ -90,17 +90,17 @@ typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* 
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 typedef void (*PartyCallbackFunction)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-void sub_000000014033F500(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
-void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks);   // 0x00000001403669E0
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
-uint16_t sub_000000014037E960(D2PlayerDataStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014037E960
-void sub_000000014037E200(D2GameStrc* pGame, uint16_t nPartyId, PartyCallbackFunction pfCallback, void* pData);   // 0x000000014037E200
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
-static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int,D2GameStrc*,unsigned);
-// 0x0000000140377260
-static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+void sub_000000014031BB80(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
+void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks);   // 0x000000014031B570
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
+uint16_t sub_00000001403330E0(D2PlayerDataStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403330E0
+void sub_0000000140332B40(D2GameStrc* pGame, uint16_t nPartyId, PartyCallbackFunction pfCallback, void* pData);   // 0x0000000140332B40
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int,D2GameStrc*,unsigned);
+// 0x000000014032BC10
+static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -121,32 +121,32 @@ static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsig
 
 
 
-void sub_000000014027F320(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
-D2ObjectsTxt* sub_000000014029C050(uint8_t nVersion, int nClassId);   // 0x000000014029C050
-void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, uint32_t dwFrame, void* pArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
-bool sub_0000000140410FC0(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);   // 0x0000000140410FC0
-void sub_0000000140411010(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140411010
-int sub_000000014036B560(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014036B560
-int sub_00000001404110F0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001404110F0
+void sub_0000000140238380(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
+D2ObjectsTxt* sub_0000000140254330(uint8_t nVersion, int nClassId);   // 0x0000000140254330
+void sub_00000001402EC000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, uint32_t dwFrame, void* pArg5, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+bool sub_00000001403B8AD0(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);   // 0x00000001403B8AD0
+void sub_00000001403B8B20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403B8B20
+int sub_0000000140320170(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140320170
+int sub_00000001403B8C00(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403B8C00
 extern int g_0000000141D70684;   // 0x0000000141D70684
 
 inline uint16_t SUNIT_GetPartyId(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->pPlayerData && pUnit->dwUnitType == 0)
-        return sub_000000014037E960(pUnit->pPlayerData, pUnit);
+        return sub_00000001403330E0(pUnit->pPlayerData, pUnit);
     return 0xFFFF;
 }
 
 inline void QUESTS_TriggerFX(D2GameStrc* pGame, uint8_t nFXType)
 {
     pGame->pQuestControl->nFXType = nFXType;
-    SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_000000014036B560);
+    SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_0000000140320170);
 }
 
 inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, uint32_t nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -168,26 +168,26 @@ inline void OpenDoor(D2QuestDataStrc* pQuestData)
         D2UnitStrc* pTyraelsDoor = SUNIT_GetServerUnit(pQuestData->pGame, 2, pQuestDataEx->nTyraelsDoorGUID);
         if (pTyraelsDoor)
         {
-            sub_000000014027F320(pTyraelsDoor, 1);
-            D2ObjectsTxt* pObjectsTxtRecord = sub_000000014029C050(pQuestData->pGame->nItemsTxtVersion, pTyraelsDoor->dwClassId);
-            sub_0000000140336310(pQuestData->pGame, pTyraelsDoor, 1, pQuestData->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt1 >> 8), nullptr, 0, 0, 0);
+            sub_0000000140238380(pTyraelsDoor, 1);
+            D2ObjectsTxt* pObjectsTxtRecord = sub_0000000140254330(pQuestData->pGame->nItemsTxtVersion, pTyraelsDoor->dwClassId);
+            sub_00000001402EC000(pQuestData->pGame, pTyraelsDoor, 1, pQuestData->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt1 >> 8), nullptr, 0, 0, 0);
         }
     }
 }
-// 0x00000001404111C0
+// 0x00000001403B8CD0
 void ACT2Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     D2Act2Quest6Strc* pQuestDataEx = &pQuestData->ex;
     if (g_0000000141D70684)
-        sub_000000014033F500(pQuestData->pGame, "killed duriel for quest", 23, 4);
+        sub_000000014031BB80(pQuestData->pGame, "killed duriel for quest", 23, 4);
     if (pQuestData->bNotIntro)
     {
         QUESTS_StateDebug(pQuestData, 3);
-        QUESTS_CreateTimer(pQuestData, sub_0000000140410FC0, 8);
+        QUESTS_CreateTimer(pQuestData, sub_00000001403B8AD0, 8);
 
         if (pQuestArg->pPlayer)
         {
-            D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+            D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
             D2_ASSERT(pQuestFlags);
             if (!GetQ(pQuestFlags, 14, 0) && !GetQ(pQuestFlags, 14, 3) && !GetQ(pQuestFlags, 14, 4) && !GetQ(pQuestFlags, 14, 5))
             {
@@ -196,7 +196,7 @@ void ACT2Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 const uint16_t nPartyId = SUNIT_GetPartyId(pQuestArg->pPlayer);
                 if (nPartyId != 0xFFFF)
                 {
-                    sub_000000014037E200(pQuestArg->pGame, nPartyId, sub_0000000140411010, nullptr);
+                    sub_0000000140332B40(pQuestArg->pGame, nPartyId, sub_00000001403B8B20, nullptr);
                 }
             }
         }
@@ -207,7 +207,7 @@ void ACT2Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     pQuestData->pCallback8 = nullptr;
     pQuestDataEx->pDurielRoom = UNITS_GetRoom(pQuestArg->pTarget);
     QUESTS_TriggerFX(pQuestData->pGame, 8);
-    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001404110F0);
+    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403B8C00);
 
     OpenDoor(pQuestData);
 

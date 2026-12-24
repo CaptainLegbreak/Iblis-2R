@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406DB2D0",
+ "target": "Object_1406DA530::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteInt32ToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteBoolToArray, google::protobuf::internal::?A0xc7167aca::Inline_WriteStringToArray, google::protobuf::internal::?A0xc7167aca::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xc7167aca::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xc7167aca::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xc7167aca::WireFormatLite_WriteDoubleToArray, Object_1406DA530::has_field_18, Object_1406DA530::field_18, Object_1406DA530::has_field_1c, Object_1406DA530::field_1c, Object_1406DA530::has_field_28, Object_1406DA530::field_28, Object_1406DA530::has_field_20, Object_1406DA530::field_20, Object_1406DA530::has_field_2c, Object_1406DA530::field_2c, Object_1406DA530::has_field_30, Object_1406DA530::field_30, Object_1406DA530::has_field_34, Object_1406DA530::field_34, Object_1406DA530::has_field_38, Object_1406DA530::field_38, Object_1406DA530::has_field_3c, Object_1406DA530::field_3c, Object_1406DA530::has_field_40, Object_1406DA530::field_40, Object_1406DA530::has_field_44, Object_1406DA530::field_44, Object_1406DA530::has_field_48, Object_1406DA530::field_48, Object_1406DA530::has_field_4c, Object_1406DA530::field_4c, Object_1406DA530::has_field_50, Object_1406DA530::field_50, Object_1406DA530::has_field_54, Object_1406DA530::field_54, Object_1406DA530::has_field_58, Object_1406DA530::field_58, Object_1406DA530::has_field_5c, Object_1406DA530::field_5c, Object_1406DA530::has_field_60, Object_1406DA530::field_60, Object_1406DA530::has_field_64, Object_1406DA530::field_64, Object_1406DA530::has_field_68, Object_1406DA530::field_68, Object_1406DA530::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406A9F70",
+  "0x00000001406DB2D0",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f029a18ec582012806939488b60bcdec6a0115bbfed8fb6cf6b04b85cd5d2d87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:22:45",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

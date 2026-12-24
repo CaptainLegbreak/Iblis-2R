@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE0DC0",
+ "target": "sub_0000000140CE0DC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CE0DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a2265c63ca72767b56385b0f52204cee645e8aa14babcef5b2c664d5ece166a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:41:25",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:10:14",
+   "released": "2026-12-12 06:13:03",
+   "reason": "calls the stored function at +8 with (*ppArg, r8, r9); the original loads *ppArg into rax first, copies r8 to r11 and the pointer into r10, ours copies rdx to r10 and rcx to r11 and jumps via [r11+8] (same work, different register allocation). Tried direct call and locals for the argument and the pointer",
+   "compiles": 3,
+   "distance": 18,
+   "last_problem": "sub_0000000140CE0DC0: 18 byte(s) differ, first at +0x0: ours 4c 8b d2 49 8b c0 4c 8b / original 48 8b 02 4d 8b d8 4c 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

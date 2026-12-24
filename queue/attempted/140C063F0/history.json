@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-21 22:29:34Z",
+  "released": "2026-12-21 22:33:09Z",
+  "reason": "register allocation and epilogue layout; logic exact",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_0000000140C063F0: ours is 188 bytes, the original is 193",
+  "best": true
+ }
+]

@@ -1,34 +1,19 @@
 {
  "status": "MATCHED",
  "va": "0x00000001413608C0",
- "target": "Unk1413608C0::GetText",
+ "target": "sub_00000001413608C0",
  "problems": [],
  "functions_verified": [
   "0x00000001413608C0"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {},
- "source_sha256": "a67a86308c4a4c1452abc6999fa3f8a64c493d79659bda9f4af9d053182f600d",
+ "source_sha256": "0ddc3aafbbb7de8fa55d161c69b83ddfbb408939a795137172a3897563d1a7c3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 07:04:55",
+ "time": "2026-12-11 15:05:01",
  "contributor": "claude",
- "chat": "2r-cl07",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T01:14:10Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-11 19:17:09"
 }

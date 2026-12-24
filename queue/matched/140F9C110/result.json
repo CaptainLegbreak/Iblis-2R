@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9C110",
+ "target": "sub_0000000140F9C110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140F9C110::Value_140F9C110, Value_140F9C110::Value_140F9C110, Nearest_140F9C110::Nearest_140F9C110, Nearest_140F9C110::Reset, FindId_140F9C110, UValue_140F9C110::?$Span_140F9C110::End, Advance_140F9C110, Advance_140F9C110"
+ ],
+ "functions_verified": [
+  "0x0000000140F9C110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a09850386cdf249d11af1220ed59e404df8f6f6dd1624dd7f413c9cf2540f3b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:27:56",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:49:41Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
+}

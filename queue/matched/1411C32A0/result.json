@@ -1,90 +1,37 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411C32A0",
- "target": "protobuf_AddDesc_1411C32A0",
+ "target": "Message_00000001411C32A0::MergeFrom",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_1411C32A0::Object1_1411C32A0, Object1_1411C32A0::operator new, Object2_1411C32A0::Object2_1411C32A0, Object2_1411C32A0::operator new, Object3_1411C32A0::Object3_1411C32A0, Object3_1411C32A0::operator new, Object4_1411C32A0::Object4_1411C32A0, Object4_1411C32A0::operator new, ?6$0FA, ?6$0FC"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
  ],
  "functions_verified": [
-  "0x000000014064AC10",
   "0x00000001411C32A0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "a82d967100d0dc4b5dd3079b88b132cd7c4896304ef8300f91c522eb97ab6123",
+ "source_sha256": "7bea52dde57f5563c6a84bd1cff8214994cdb0500f662f7c0e96b2fd1571eb32",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 22:09:44",
- "contributor": "claude",
- "chat": "2r-9zy1",
+ "time": "2026-12-19 08:56:47",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fx20",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 06:13:03",
+ "verified": "2026-12-19 02:36:09",
  "reworks": [
   {
-   "contributor": "rename",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T20:44:01Z",
+   "verified": "2026-12-22T13:14:54Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T01:02:21Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous3.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous4.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T08:39:16Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous5.cpp"
-  },
-  {
-   "contributor": "claude",
-   "chat": "2r-9zy1",
-   "verified": "2026-12-24T02:10:15Z",
-   "verifier": "claude",
-   "what": [
-    "prototype its callers use"
-   ],
-   "replaced": "previous6.cpp"
   }
  ]
 }

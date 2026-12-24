@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2fd",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:45:28",
+  "released": "2026-12-16 15:48:16",
+  "reason": "ours 177 B vs 150: MSVC merges the three null tests of the RefPtr (local ctor, by-value param copy, local dtor) and tail-duplicates the call; original keeps three separate test rbx. Tried member/free callee, AddRef/Release helpers, c++17, nested temps, ExchangeAdd(+1)",
+  "compiles": 8,
+  "distance": 1027,
+  "last_problem": "sub_0000000140E78F50: ours is 177 bytes, the original is 150",
+  "best": true
+ }
+]

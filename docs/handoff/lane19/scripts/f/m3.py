@@ -1,12 +1,12 @@
 import os
 VA=os.environ['VA_']; LIMIT=2500
-s=open('/home/claude/iblis-2r/queue/attempted/1404935D0/best.cpp').read()
-i=s.index('// 0x00000001404935D0\n'); HEAD=s[:i]
-HEAD=HEAD.replace('struct Record_14006CAE0{','struct POINT_4935D0{int x; int y;};\nstruct Record_14006CAE0{',1)
+s=open('/home/claude/iblis-2r/queue/attempted/140447D00/best.cpp').read()
+i=s.index('// 0x0000000140447D00\n'); HEAD=s[:i]
+HEAD=HEAD.replace('struct Record_1400670E0{','struct POINT_4935D0{int x; int y;};\nstruct Record_1400670E0{',1)
 def C(n,off,cond=''):
     return '    case %d:\n%s%s        break;\n'%(n,cond,off)
 def t(x,y,m='0x3C01'): return '''        nMask = %s;
-        pTarget = sub_000000014029DA80(pRoom, %s, %s);
+        pTarget = sub_0000000140255D60(pRoom, %s, %s);
         if (!pTarget)
             return 0;
         if (COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, %s, %s, nMask))
@@ -33,9 +33,9 @@ int Do(unsigned char nVersion, int nClassId, D2ActiveRoomStrc* pRoom, int nX, in
     @END@
 }
 '''
-IN=['D2ActiveRoomStrc* pTarget = sub_000000014029DA80(pRoom, nX, nY);\n    if (!pTarget)\n        return 0;\n    if (COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask))\n        return 0;\n    return 1;',
-'D2ActiveRoomStrc* pTarget = sub_000000014029DA80(pRoom, nX, nY);\n    return pTarget && !COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask);',
-'pRoom = sub_000000014029DA80(pRoom, nX, nY);\n    if (!pRoom || COLLISION_CheckCollisionMaskWithAdjacentCells(pRoom, nX, nY, nMask))\n        return 0;\n    return 1;']
+IN=['D2ActiveRoomStrc* pTarget = sub_0000000140255D60(pRoom, nX, nY);\n    if (!pTarget)\n        return 0;\n    if (COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask))\n        return 0;\n    return 1;',
+'D2ActiveRoomStrc* pTarget = sub_0000000140255D60(pRoom, nX, nY);\n    return pTarget && !COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask);',
+'pRoom = sub_0000000140255D60(pRoom, nX, nY);\n    if (!pRoom || COLLISION_CheckCollisionMaskWithAdjacentCells(pRoom, nX, nY, nMask))\n        return 0;\n    return 1;']
 def sw(f):
     r=''
     for n,dx,dy,m in [(206,0,3,'0x3C01'),(228,0,2,'0x3C01'),(298,0,0,'0x3C01'),(334,-2,-2,'0x1C0'),(528,2,4,'0x3C01')]:
@@ -59,11 +59,11 @@ S=[sw(lambda dx,dy,m:T%('Test(pRoom, %s, %s, %s)'%(e('nX',dx),e('nY',dy),m))),
 AX=dict(IN=IN,DECL=['','D2ActiveRoomStrc* pTarget;\n    int nMask;'],S=S,END=['return 1;'])
 KEEP=lambda c:(c['S']>=6)==(c['DECL']==1)
 A=s[i:].split('\n',1)[1]
-A=A.replace('sub_00000001404935D0','Do')
+A=A.replace('sub_0000000140447D00','Do')
 a=A.index('    case 334:'); b=A.index('    case 528:'); c=A.index('    }\n    return 1;')
 BODY='''inline int Test(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask)
 {
-    D2ActiveRoomStrc* pTarget = sub_000000014029DA80(pRoom, nX, nY);
+    D2ActiveRoomStrc* pTarget = sub_0000000140255D60(pRoom, nX, nY);
     if (!pTarget)
         return 0;
     if (COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask))
@@ -72,7 +72,7 @@ BODY='''inline int Test(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask)
 }
 inline int TestR(D2ActiveRoomStrc* pRoom, const int& nX, const int& nY, int nMask)
 {
-    D2ActiveRoomStrc* pTarget = sub_000000014029DA80(pRoom, nX, nY);
+    D2ActiveRoomStrc* pTarget = sub_0000000140255D60(pRoom, nX, nY);
     if (!pTarget)
         return 0;
     if (COLLISION_CheckCollisionMaskWithAdjacentCells(pTarget, nX, nY, nMask))

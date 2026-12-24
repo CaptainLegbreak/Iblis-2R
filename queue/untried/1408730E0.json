@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l40k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:32:38Z",
-  "reason": "range/iterator wrappers over a vector at +0x20 of a looked-up object, built and copied through 16-byte temporaries; 0x1406DB100 is still open"
- }
-]

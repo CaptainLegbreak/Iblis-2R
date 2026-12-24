@@ -29,8 +29,8 @@ def parse(v):
 if __name__=='__main__':
     for a in sys.argv[1:]:
         v=int(a,16); I,st,calls=parse(v)
-        r9=[x[1].get('r9') for x in calls if x[0]==0x1406655A0][0]
+        r9=[x[1].get('r9') for x in calls if x[0]==0x1405F5C60][0]
         print('==',a,size(v),hex(r9))
         for t,w,val,o in sorted(st): 
             if 0<=t-r9<0x400: print('  e%d+%x %s %s @%x'%((t-r9)//0x30,(t-r9)%0x30,w,(val[0],hex(val[1]) if isinstance(val[1],int) else val[1],hex(val[2]) if len(val)>2 and val[2] else '') if val else None,o))
-        print([(hex(c),{k:hex(z) for k,z in x.items()}) for c,x in calls if c not in(0x14156E2CC,0x14156E26C)])
+        print([(hex(c),{k:hex(z) for k,z in x.items()}) for c,x in calls if c not in(0x1414DFC8C,0x1414DFC2C)])

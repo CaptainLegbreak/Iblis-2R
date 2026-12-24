@@ -3,7 +3,7 @@ import re
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-for v,vt in (('1410F8460','14178E370'),('141123690','1417BD8A0')):
+for v,vt in (('1410740C0','1416A0E80'),('14109EF60','1416A0E80')):
     s=open(f'{W}{v}/c0.cpp').read()
     i=s.index('extern void* g_0000000'+vt); j=s.index('// blz::function')
     s=s[:i]+f'''// The held callable; one class for each message, with equal virtual tables.   0x0000000{vt}
@@ -35,7 +35,7 @@ struct Impl_{v} : FunctionImplBase
         ::new (this) Impl_{v}<nMessage>(''')
     for k in (1,2): s=s.replace(f'(g_0000000{vt}, ',f'((Impl_{v}<{k}>*)nullptr, ',1)
     w(v,'c1',s)
-for v,vt in (('1410F8460','14178E370'),('141123690','1417BD8A0')):
+for v,vt in (('1410740C0','1416A0E80'),('14109EF60','1416A0E80')):
     s=open(f'{W}{v}/c1.cpp').read()
     t=rep(s,f'''// The held callable; one class''',f'''// The part of a held callable that doesn't depend on the message: the bound call itself.
 struct Holder_{v} : FunctionImplBase
@@ -54,8 +54,8 @@ struct Holder_{v} : FunctionImplBase
 {{
     Impl_{v}(Bound_{v}&& t) : Holder_{v}(''')
     w(v,'c2',t)
-for v,x in (('1410F8460','140C2FED0'),('141123690','1410F5400')):
+for v,x in (('1410740C0','140BB4F70'),('14109EF60','1410F5400')):
     s=open(f'{W}{v}/c2.cpp').read(); i=s.index('struct Impl_'); a,b=s[:i],s[i:]
-    for l,m in (('virtual void Destroy(int nFlags);','14005F380'),('virtual void Invoke();','140C2FF00'),('virtual void GetInfo(void* pInfo) const;','1400DD500'),('virtual void MoveTo(void* pWhere);',x),('virtual void CopyTo(void* pWhere) const;',x)):
+    for l,m in (('virtual void Destroy(int nFlags);','14005F160'),('virtual void Invoke();','140BB4FA0'),('virtual void GetInfo(void* pInfo) const;','1400C5CF0'),('virtual void MoveTo(void* pWhere);',x),('virtual void CopyTo(void* pWhere) const;',x)):
         b=b.replace(l,l+f'   // 0x0000000{m}',1)
     w(v,'c3',a+b)

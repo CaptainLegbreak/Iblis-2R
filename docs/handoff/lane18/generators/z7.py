@@ -1,9 +1,9 @@
 from atom import w,W
-v='14055C7A0'
+v='1404EDE50'
 for k in(0,1,2):
     s=open(f'{W}{v}/c{k}.cpp').read()
-    i=s.index("// 0x000000014055C7A0")
-    N="Element_1405BB780"; P=f"Pair_{v}"
+    i=s.index("// 0x00000001404EDE50")
+    N="Element_14054CCB0"; P=f"Pair_{v}"
     for m,(A,E) in enumerate((("tFirst, tSecond","tFirst, tSecond"),("tFirst, tSecond","std::forward<TA>(tFirst), std::forward<TB>(tSecond)"))):
         TA,TB=((f"const {P}&",)*2 if k==0 else (f"{P}&",)*2 if k==1 else (f"{P}",)*2)
         sp=f'''// EnTT's own function, inlined here.

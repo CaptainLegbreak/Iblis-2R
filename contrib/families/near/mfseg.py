@@ -55,7 +55,7 @@ if __name__=='__main__':
     print('\n######## other')
     d=collections.Counter(); e2={}
     for k,x in c.items():
-        if '140069e00' in k and 'or d[THIS' in k: d['string']+=x; continue
+        if '1400648b0' in k and 'or d[THIS' in k: d['string']+=x; continue
         if re.search(r'^(mov(zx)? \w+|movsx? \w+|movss \w+|movsd \w+)[^;]*FROM\.F\] ; or d\[THIS\.F\], \w+ ; mov\w* \w\[THIS\.F\], \w+( ; mov ecx, d\[FROM\.F\])?$',k): d['scalar']+=x; continue
         k2=re.sub(r'0x14[0-9a-f]{7}','FN',k); k2=re.sub(r'\br(bx|di|si|bp|1[2-5]|ax|cx|dx|8|9)\b','R',k2); d[k2]+=x; e2.setdefault(k2,ex[k])
     for k,x in d.most_common(70): 

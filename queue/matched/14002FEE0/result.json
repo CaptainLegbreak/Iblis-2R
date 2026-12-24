@@ -2,50 +2,23 @@
  "status": "MATCHED",
  "va": "0x000000014002FEE0",
  "target": "sub_000000014002FEE0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VectorConstructorIterator"
+ ],
  "functions_verified": [
   "0x000000014002FEE0"
  ],
  "restored": [],
- "source_sha256": "735e1c0721f98459f559bd6071b562d9a1f7b2f625f8b9992b46f6838e1e26ad",
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "cbce8dd9590e3a5c15382771474358ae1056fb368cf5d4f46c45b85f53d8fb09",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:50:26",
+ "time": "2026-12-12 22:13:24",
  "contributor": "claude",
+ "chat": "2r-y25v",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 17:55:10",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:32:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:05:05Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous3.cpp"
-  }
- ]
+ "verified": "2026-12-12 23:11:42"
 }

@@ -1,0 +1,38 @@
+#include <cstring>
+
+#pragma intrinsic(memcpy,memset)
+struct IAllocator_415AEB00;
+struct AllocatorVtbl_1410C39C0 { void* slot0; void* (*Allocate)(IAllocator_415AEB00*,unsigned long long,unsigned long long); void* slots10[2]; void (*Free)(IAllocator_415AEB00*,void*); };
+struct IAllocator_415AEB00 { AllocatorVtbl_1410C39C0* pVtbl; };
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
+struct Element_00000001410C39C0 { char aData[0x50]; };
+struct Deque_00000001410C39C0 { Element_00000001410C39C0** ppMap; unsigned long long nMapSize,nOffset,nSize; };
+inline void* Allocate_1410C39C0(unsigned long long nSize) {
+    IAllocator_415AEB00* pAllocator=sub_0000000140B3AC60();
+    void* (*pfnAlloc)(IAllocator_415AEB00*,unsigned long long,unsigned long long)=pAllocator->pVtbl->Allocate;
+    return pfnAlloc(pAllocator,nSize,16);
+}
+// Returns an uninitialized append slot, growing the deque's block map as necessary.
+// 0x00000001410C39C0
+Element_00000001410C39C0* sub_00000001410C39C0(Deque_00000001410C39C0* pThis) {
+    if(((pThis->nOffset+pThis->nSize)&7)==0 && pThis->nMapSize<=((pThis->nSize+8)>>3)) {
+        unsigned long long nNewSize=pThis->nMapSize;
+        if(nNewSize) { const unsigned long long nRequired=nNewSize+1; while(nNewSize<nRequired) nNewSize*=2; }
+        else nNewSize=8;
+        Element_00000001410C39C0** ppNew=(Element_00000001410C39C0**)Allocate_1410C39C0(nNewSize*8);
+        const unsigned long long nMapOffset=(pThis->nOffset>>3)&(pThis->nMapSize-1);
+        memcpy(ppNew,pThis->ppMap+nMapOffset,(pThis->nMapSize-nMapOffset)*8);
+        memcpy(ppNew+pThis->nMapSize-nMapOffset,pThis->ppMap,nMapOffset*8);
+        memset(ppNew+pThis->nMapSize,0,(nNewSize-pThis->nMapSize)*8);
+        Element_00000001410C39C0** ppOld=pThis->ppMap;
+        IAllocator_415AEB00* pAllocator=sub_0000000140B3AC60();
+        pAllocator->pVtbl->Free(pAllocator,ppOld);
+        pThis->nOffset&=7;
+        pThis->ppMap=ppNew;
+        pThis->nMapSize=nNewSize;
+    }
+    const unsigned long long nPosition=pThis->nOffset+pThis->nSize++;
+    const unsigned long long nBlock=(nPosition>>3)&(pThis->nMapSize-1);
+    if(!pThis->ppMap[nBlock]) pThis->ppMap[nBlock]=(Element_00000001410C39C0*)Allocate_1410C39C0(0x280);
+    return &pThis->ppMap[nBlock][nPosition&7];
+}

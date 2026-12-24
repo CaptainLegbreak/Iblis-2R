@@ -42,7 +42,7 @@ class RoleState;
 
 class Role : public ::google::protobuf::Message {
  public:
-  Role();   // 0x00000001412B3330
+  Role();   // 0x000000014122E7E0
   virtual ~Role();
 
   Role(const Role& from);
@@ -67,27 +67,27 @@ class Role : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Role* New() const;   // 0x00000001412B3520
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412B4320
+  Role* New() const;   // 0x000000014122E9D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014122F7D0
   void CopyFrom(const Role& from);
   void MergeFrom(const Role& from);
-  void Clear();   // 0x00000001412B3580
-  bool IsInitialized() const;   // 0x0000000140AA5660
+  void Clear();   // 0x000000014122EA30
+  bool IsInitialized() const;   // 0x0000000140A2B810
 
-  int ByteSize() const;   // 0x00000001412B3FB0
+  int ByteSize() const;   // 0x000000014122F460
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412B3660
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014122EB10
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412B3B10
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412B3D30
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014122EFC0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014122F1E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412B4460
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014122F910
 
   // nested types ----------------------------------------------------
 
@@ -219,7 +219,7 @@ class Role : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Role* default_instance_;   // 0x0000000141E104E8
+  static Role* default_instance_;   // 0x0000000141D212C8
 };
 // -------------------------------------------------------------------
 
@@ -250,27 +250,27 @@ class RoleState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RoleState* New() const;   // 0x00000001412B4630
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412B53B0
+  RoleState* New() const;   // 0x000000014122FAE0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141230860
   void CopyFrom(const RoleState& from);
   void MergeFrom(const RoleState& from);
-  void Clear();   // 0x00000001412B46F0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014122FBA0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412B5050
+  int ByteSize() const;   // 0x0000000141230500
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412B4790
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014122FC40
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412B4BE0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412B4E00
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141230090
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412302B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412B5750
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141230C00
 
   // nested types ----------------------------------------------------
 
@@ -389,7 +389,7 @@ class RoleState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2frole_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RoleState* default_instance_;   // 0x0000000141E104F0
+  static RoleState* default_instance_;   // 0x0000000141D212C0
 };
 // ===================================================================
 

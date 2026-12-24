@@ -3,21 +3,21 @@
 #
 # icu: third-party ICU (International Components for Unicode) code the survey did not mark as middleware. Not a game
 # target; the owner should mark these middleware.
-0x0000000140ACEAB0 icu
-0x0000000140AE8660 icu
-0x0000000140AF0CE0 icu
+0x0000000140A54D20 icu
+0x0000000140A6E8D0 icu
+0x0000000140A76F50 icu
 
 # ltcg-list-move: move a 32-byte list at +0xB8 into the result, then call a reset helper. The original keeps the
 # result pointer in r9/r10 across the call (link-time register knowledge); per-unit compiles must save it in rbx.
-0x000000014131F500 ltcg-list-move
-0x000000014131F860 ltcg-list-move
-0x000000014131F8B0 ltcg-list-move
-0x000000014131F900 ltcg-list-move
-0x000000014131F950 ltcg-list-move
-0x000000014131F9A0 ltcg-list-move
+0x0000000141298F50 ltcg-list-move
+0x00000001412992B0 ltcg-list-move
+0x0000000141299300 ltcg-list-move
+0x0000000141299350 ltcg-list-move
+0x00000001412993A0 ltcg-list-move
+0x00000001412993F0 ltcg-list-move
 # repeat-handout: functions handed back untried four times or more, each for a reason this setup can't address.
-# 0x141190260 protobuf ByteSize (needs the generated message layout); 0x141532640 needs C++ exception handling (/EH);
-# 0x140F2F4D0 hand-scheduled SSE kernel.
-0x0000000141190260 repeat-handout
-0x0000000141532640 repeat-handout
-0x0000000140F2F4D0 repeat-handout
+# 0x14110BCB0 protobuf ByteSize (needs the generated message layout); 0x1414A4000 needs C++ exception handling (/EH);
+# 0x140EAB1A0 hand-scheduled SSE kernel.
+0x000000014110BCB0 repeat-handout
+0x00000001414A4000 repeat-handout
+0x0000000140EAB1A0 repeat-handout

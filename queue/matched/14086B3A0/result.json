@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014086B3A0",
+ "target": "sub_000000014086B3A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014086B3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c89f61cfa12aa1a67e8363dbffcd87904888079f0af09e2058dd3443b4092e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 11:04:30",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:35",
+   "released": "2026-12-14 03:54:20",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-rb01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 18:32:42Z",
+   "released": "2026-12-21 18:40:09Z",
+   "reason": "reg scheduling / vtable register allocation differs from original; see work/14086B3A0/NOTES.md",
+   "compiles": 3,
+   "distance": 17,
+   "last_problem": "sub_000000014086B3A0: 17 byte(s) differ, first at +0x8: ours 05 00 00 00 00 49 b8 ff / original 0d a3 22 57 01 49 b8 ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 11:37:55"
+}

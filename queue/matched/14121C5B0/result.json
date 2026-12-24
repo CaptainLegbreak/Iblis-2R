@@ -1,28 +1,31 @@
 {
  "status": "MATCHED",
  "va": "0x000000014121C5B0",
- "target": "sub_000000014121C5B0",
- "problems": [],
+ "target": "Message_14121C5B0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, UnknownFieldSet_14121C5B0::ClearFallback, UnknownFieldSet_14121C5B0::Clear, Message_14121C5B0::HasBit"
+ ],
  "functions_verified": [
   "0x000000014121C5B0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "93db8abaf8d2e55672bd58acca51187de95ea0f00258d326a7a261a0355f56e0",
+ "source_sha256": "7b693ed18a6a7f3f43695f20c9d2a2650ed705bc12004dff3d92438149ff9833",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 10:02:44",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "time": "2026-12-20 18:18:42",
+ "contributor": "claude",
+ "chat": "2r-iale",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-fr7q",
+   "chat": "2r-m2c4",
    "contributor": "claude",
    "claimed": "",
-   "released": "2026-12-13 00:44:10",
+   "released": "2026-12-15 23:33:46",
    "compiles": 1,
    "distance": null,
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
@@ -30,5 +33,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-13 16:21:06"
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:26Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

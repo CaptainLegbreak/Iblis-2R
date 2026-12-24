@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:05:16",
+  "released": "2026-12-17 12:17:22",
+  "reason": "Element construction and callback move now match retail's shape (word+byte pad, 0xFFFFF id, zeroed callback then engaged=false). Remaining 5-byte gap is register allocation: retail keeps a zero in r13 for every false store and saves rdi/r12-r15; MSVC here picks immediates and rbp/r14/r15, and places the bOnce=false store after the callback zeroing. ~20 variants tried.",
+  "compiles": 19,
+  "distance": 1001,
+  "last_problem": "sub_000000014066BB30: ours is 318 bytes, the original is 313",
+  "best": true
+ }
+]

@@ -4,17 +4,17 @@
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
-struct Document_1404CCFA0;
-struct Document_1404CD030;
-struct Document_1404CD0E0;
-struct Document_1404CD150;
-bool sub_00000001404CCFA0(Document_1404CCFA0* pDocument, long long i64);   // 0x00000001404CCFA0
-bool sub_00000001404CD030(Document_1404CD030* pDocument, long long i64);   // 0x00000001404CD030
-bool sub_00000001404CD0E0(Document_1404CD0E0* pDocument, unsigned int u);   // 0x00000001404CD0E0
-bool sub_00000001404CD150(Document_1404CD150* pDocument, int i);   // 0x00000001404CD150
-extern const double g_0000000141734E20[];   // 0x0000000141734E20
+struct Document_140480B70;
+struct Document_140480C00;
+struct Document_140480CB0;
+struct Document_140480D20;
+bool sub_0000000140480B70(Document_140480B70* pDocument, long long i64);   // 0x0000000140480B70
+bool sub_0000000140480C00(Document_140480C00* pDocument, long long i64);   // 0x0000000140480C00
+bool sub_0000000140480CB0(Document_140480CB0* pDocument, unsigned int u);   // 0x0000000140480CB0
+bool sub_0000000140480D20(Document_140480D20* pDocument, int i);   // 0x0000000140480D20
+extern const double g_00000001416483C0[];   // 0x00000001416483C0
 
-struct Header_1404CCE80
+struct Header_140480A50
 {
     unsigned int nCount;            // 0x00
     unsigned int nCapacity;         // 0x04
@@ -28,9 +28,9 @@ struct Header_1404CCE80
         };
     };
 };
-struct Stack_1404CD0E0;
-void sub_00000001404CD4F0(Stack_1404CD0E0* pStack);   // 0x00000001404CD4F0
-struct Stack_1404CCE80
+struct Stack_140480CB0;
+void sub_00000001404810C0(Stack_140480CB0* pStack);   // 0x00000001404810C0
+struct Stack_140480A50
 {
     char _unk0x00[0x10];
     void* pAllocator;               // 0x10
@@ -41,12 +41,12 @@ struct Stack_1404CCE80
         unsigned char* pTop;        // 0x38
         unsigned char* pEnd;        // 0x40
 
-        __forceinline Header_1404CCE80* Push()
+        __forceinline Header_140480A50* Push()
         {
-            if (pEnd - pTop < (long long)sizeof(Header_1404CCE80))
-                sub_00000001404CD4F0(reinterpret_cast<Stack_1404CD0E0*>(this));
-            Header_1404CCE80* pValue = (Header_1404CCE80*)pTop;
-            pTop += sizeof(Header_1404CCE80);
+            if (pEnd - pTop < (long long)sizeof(Header_140480A50))
+                sub_00000001404810C0(reinterpret_cast<Stack_140480CB0*>(this));
+            Header_140480A50* pValue = (Header_140480A50*)pTop;
+            pTop += sizeof(Header_140480A50);
             return pValue;
         }
     } tStack;                       // 0x20
@@ -54,16 +54,16 @@ struct Stack_1404CCE80
     // The document's handler functions.
     __forceinline bool Double(double d)
     {
-        Header_1404CCE80* pValue = tStack.Push();
-        memset(pValue, 0, sizeof(Header_1404CCE80));
+        Header_140480A50* pValue = tStack.Push();
+        memset(pValue, 0, sizeof(Header_140480A50));
         *(double*)pValue = d;
         pValue->nType = 0x216;
         return true;
     }
-    __forceinline bool Int(int i) { return sub_00000001404CD150((Document_1404CD150*)this, i); }
-    __forceinline bool Uint(unsigned int u) { return sub_00000001404CD0E0((Document_1404CD0E0*)this, u); }
-    __forceinline bool Int64(long long i64) { return sub_00000001404CD030((Document_1404CD030*)this, i64); }
-    __forceinline bool Uint64(unsigned long long u64) { return sub_00000001404CCFA0((Document_1404CCFA0*)this, u64); }
+    __forceinline bool Int(int i) { return sub_0000000140480D20((Document_140480D20*)this, i); }
+    __forceinline bool Uint(unsigned int u) { return sub_0000000140480CB0((Document_140480CB0*)this, u); }
+    __forceinline bool Int64(long long i64) { return sub_0000000140480C00((Document_140480C00*)this, i64); }
+    __forceinline bool Uint64(unsigned long long u64) { return sub_0000000140480B70((Document_140480B70*)this, u64); }
 };
 
 namespace rapidjson {
@@ -96,7 +96,7 @@ private:
 }
 
 namespace internal {
-inline double Pow10(int n) { return g_0000000141734E20[n]; }
+inline double Pow10(int n) { return g_00000001416483C0[n]; }
 
 inline double FastPath(double significand, int exp) {
     if (exp < -308)
@@ -144,7 +144,7 @@ struct ParseResult {
 #define RAPIDJSON_PARSE_ERROR(parseErrorCode, offset) do { RAPIDJSON_PARSE_ERROR_NORETURN(parseErrorCode, offset); return; } while (0)
 #define RAPIDJSON_PARSE_ERROR_EARLY_RETURN_VOID if (HasParseError()) { return; }
 
-typedef Stack_1404CCE80 Handler;
+typedef Stack_140480A50 Handler;
 
 class GenericReader {
 public:
@@ -188,7 +188,7 @@ public:
 
 } // namespace rapidjson
 
-// 0x00000001407C81E0
+// 0x0000000140757670
 void rapidjson::GenericReader::ParseNumber(StringStream& is, Handler& handler)
 {
     typedef unsigned long long uint64_t;

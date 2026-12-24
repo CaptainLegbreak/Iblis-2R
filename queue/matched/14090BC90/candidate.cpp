@@ -1,50 +1,49 @@
-int sub_00000001405B9E70();   // 0x00000001405B9E70
+// iblis: std:c++17
+struct _RTL_SRWLOCK { void* Ptr; };
 
-struct Name_14090BC90
-{
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
+extern "C" __declspec(dllimport) unsigned char TryAcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-    Name_14090BC90() : pData(nullptr), nSize(0) {}
-};
-struct Info_14090BC90
+struct Handle_14090BB60
 {
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_14090BC90 tName;                          // 0x08
-
-    Info_14090BC90(int nSignature, int nType, Name_14090BC90 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_14090BC90
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    void* pObject;                      // 0x00
+    void* pExtra;                       // 0x08
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+struct Source_14090BC90
+{
+    void (*pfnRelease)(Source_14090BC90* pSource);   // 0x00
+};
+
+Source_14090BC90* sub_0000000140DA66A0(int nId, void* pArg);   // 0x0000000140DA66A0
+void* sub_0000000140D9A9D0(Source_14090BC90* pSource);   // 0x0000000140D9A9D0
+void* sub_0000000140DA6730(void* pObject);   // 0x0000000140DA6730
+void sub_000000014090BB60(Handle_14090BB60* pHandle);   // 0x000000014090BB60
+extern _RTL_SRWLOCK g_0000000141D60520;   // 0x0000000141D60520
+
+// Opens the handle: takes the object made from the source for nId (releasing the source), then, under the global
+// lock, the object's companion. Clears the handle and returns false when either is missing.
 // 0x000000014090BC90
-void* sub_000000014090BC90(int nOp, Storage_14090BC90* pSrc, void* pDst)
+bool sub_000000014090BC90(Handle_14090BB60* pHandle, long long nId, void* pArg)
 {
-    switch (nOp)
+    void* pObject = nullptr;
+    Source_14090BC90* pSource = sub_0000000140DA66A0((int)nId, pArg);
+    if (pSource)
     {
-    case 6:
-    case 7:
-        static_cast<Storage_14090BC90*>(pDst)->pfManager = (void*)&sub_000000014090BC90;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_14090BC90*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
+        pObject = sub_0000000140D9A9D0(pSource);
+        pSource->pfnRelease(pSource);
+    }
+    pHandle->pObject = pObject;
+    if (pObject)
     {
-        *static_cast<Info_14090BC90*>(pDst) = Info_14090BC90(sub_00000001405B9E70(), sub_00000001405B9E70(), Name_14090BC90());
-        return nullptr;
+        if (TryAcquireSRWLockExclusive(&g_0000000141D60520) != 1)
+            AcquireSRWLockExclusive(&g_0000000141D60520);
+        pHandle->pExtra = sub_0000000140DA6730(pHandle->pObject);
+        ReleaseSRWLockExclusive(&g_0000000141D60520);
+        if (pHandle->pExtra)
+            return true;
     }
-    }
-    return nullptr;
+    sub_000000014090BB60(pHandle);
+    return false;
 }

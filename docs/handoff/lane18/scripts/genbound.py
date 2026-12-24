@@ -7,11 +7,11 @@ fields = ''.join(f'    void* p{8 + 8*i:02X};\n' for i in range(nz))
 zero = ''.join(f'    pValue->p{8 + 8*i:02X} = nullptr;\n' for i in range(nz))
 cnt = vend
 extra_off = 0x48 if nz == 3 else 0x50
-s = f'''extern void* g_0000000141717548[];   // 0x0000000141717548
+s = f'''extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
 extern void* g_0000000{vv}[];   // 0x0000000{vv}
 extern void* g_0000000{ov}[];   // 0x0000000{ov}
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+void sub_000000014006E5A0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006E5A0
 
 struct Value_{va}
 {{
@@ -44,14 +44,14 @@ __forceinline void CopyBound_{va}(Bound_{va}* pTo, const Bound_{va}* pFrom)
 {zero}    pValue->Assign(&pFrom->tValue);
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pFrom->nValue);
+    sub_000000014006E5A0(pCount, &pFrom->nValue);
 ''' + ('    pTo->pExtra = pFrom->pExtra;\n' if ex else '') + f'''}}
 
 // Copies the callable into pWhere: the bound held value, the value{" and the pointer" if ex else ""}.
 // 0x0000000{va}
 Callable_{va}* sub_0000000{va}(const Callable_{va}* pThis, Callable_{va}* pWhere)
 {{
-    pWhere->pVtbl = g_0000000141717548;
+    pWhere->pVtbl = g_000000014162B7F8;
     CopyBound_{va}(&pWhere->tBound, &pThis->tBound);
     pWhere->pVtbl = g_0000000{ov};
     return pWhere;

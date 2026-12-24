@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:29:47",
+  "released": "2026-12-17 08:33:39",
+  "reason": "Owner image review: native prologueSUB30 but epiloguesADD20/unwindframe20; lateRSIsave overlaps pushedRDI. One honestoptional290/native291+exactlogger19B; other shapes differ too. No stack steering; NOTES/localexclude.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014027AD30: ours is 290 bytes, the original is 291",
+  "best": true
+ }
+]

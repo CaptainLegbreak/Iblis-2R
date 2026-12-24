@@ -20,13 +20,13 @@ original's slots when all of this holds:
     every other access to a slot of the pairing is a save or restore of its register;
   * no other instruction on either side touches any byte of a slot the pairing involves.
 
-A local or temporary the compiler keeps in a home slot moves the same way (0x1407E8220: a string temporary in r8's home,
+A local or temporary the compiler keeps in a home slot moves the same way (0x140777100: a string temporary in r8's home,
 ours in rdx's). When the differing instructions are not saves or restores, normalise() accepts them instead if every
 rsp access to a home slot, on every instruction of the function, follows one one-to-one renaming of whole slots (the
 offset inside a slot unchanged; an access that reaches into a second slot renames that one too, to the next one), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
 A slot holds a callee-saved register when an unwind record of either side, chained parts included, says so, or when either
 side stores a callee-saved register there that its own records don't list as pushed. A pushed register's caller value is on
-the stack already, so a `mov [rsp+d], rbx` after that is an ordinary local (0x1407E32A0). If a record is missing or not
+the stack already, so a `mov [rsp+d], rbx` after that is an ordinary local (0x140772180). If a record is missing or not
 understood, every store of a callee-saved register counts.
 
 A function with no frame at all has its home slots at [rsp+8] to [rsp+0x20] throughout, and the same checks apply to it with
@@ -356,7 +356,7 @@ def normalise(obj, fsym, img, va):
             sr = _save_restore(ins)
             if sr and sr[0] in pairing and home == pairing[sr[0]][which]:
                 continue
-            # a paired register stored to or loaded from any other place is an ordinary local (0x141341930 loads a string's
+            # a paired register stored to or loaded from any other place is an ordinary local (0x1412BAE90 loads a string's
             # pointer into rbx); it is the same on both sides, and refused below when it touches a slot of the pairing
             if any(8 * s in involved_o for s in _slots(ins, home)):
                 return None, ['%s side uses a paired home slot for something else' % side]

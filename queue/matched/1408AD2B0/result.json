@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AD2B0",
+ "target": "sub_00000001408AD2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_00000001408AD2B0::~Shared_00000001408AD2B0, Shared_00000001408AD2B0::Shared_00000001408AD2B0"
+ ],
+ "functions_verified": [
+  "0x00000001408AD2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9924ec1331b2ad1524cb630df275b2185fdfa31e5526050241a5ba747edd5348",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:41:26",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:34:00Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

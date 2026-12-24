@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:03:10Z",
+  "released": "2026-12-22 03:14:29Z",
+  "reason": "near miss (584 vs 577 B after the PGO layout): splits text into a list of {char*, next} lines of at most 200 chars, skipping the first line, nodes and strings from the inlined default allocator (0x140B3AC60 recipe from 0x1401F55F0: volatile static pointer placement-new'd into g_141FA3C18). Read loop must be a do-while (a for loop unrolls by 2). Left: register choice: mine keeps 0 in edi and copies it to r13/r15 (head/prev); the original zeroes r13/r15 directly, keeps the first-line flag (int, compared to 1, spilled at [rsp+0x20]) in esi and resets i with xor edi,edi each line. A bool flag gives the r13/r15 zeroing but stores a byte.",
+  "compiles": 11,
+  "distance": 1007,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0xb7 (58 bytes); moved the static guard's initialiser inline at +0x135 (65 bytes); padded the loop heads again for their new place): sub_0000000140114580: ours is 584 bytes, the original is 577",
+  "best": true
+ }
+]

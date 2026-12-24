@@ -2,21 +2,37 @@
  "status": "MATCHED",
  "va": "0x000000014005F3E0",
  "target": "sub_000000014005F3E0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Argv_14005F3E0::Argv_14005F3E0, Argv_14005F3E0::~Argv_14005F3E0"
+ ],
  "functions_verified": [
-  "0x000000014005F3E0"
+  "0x000000014005F3E0",
+  "0x00000001405DB460"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "ed3628d6ad15dd8e9e94f305089abb1f29829777e78e4fa445413e73ff86f4bc",
+ "source_sha256": "e814ef15ca7326a64e0695a82f3eebee6c476dc8efb6ead6237a66d2fa45c774",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:54:42",
+ "time": "2026-12-20 22:54:32",
  "contributor": "claude",
- "chat": "2r-6yyw",
+ "chat": "2r-c104",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-12 07:14:39"
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:06"
 }

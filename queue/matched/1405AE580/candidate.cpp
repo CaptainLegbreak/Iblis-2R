@@ -1,72 +1,170 @@
-#include <intrin.h>
+// EnTT: basic_registry::assure<Component>: the component's pool, made on first use, with its poly_storage view.
+#include <new>
 #include <cstring>
-struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-struct Ref{volatile long count;};struct Shared{Ref*ref;Shared(Ref*r):ref(r){_InterlockedIncrement(&ref->count);}~Shared(){if(_InterlockedExchangeAdd(&ref->count,-1)-1<=0)sub_0000000140BB4BD0()->Free(ref);}};union Payload_1409531A0{bool value;unsigned char representation[16];Payload_1409531A0(bool v):value(v){}};
-#pragma pack(push,4)
-struct Event{Shared shared;int kind;Payload_1409531A0 payload;Event(Ref*r,const Payload_1409531A0&p):shared(r),kind(0),payload(p){}};
-#pragma pack(pop)
-struct Owner{char gap[0x31];bool disabled;};
-struct Owner_140953B10;struct Key_140953B10;
-bool sub_0000000140953B10(Owner_140953B10*,Key_140953B10**,void*); // 0x0000000140953B10
-struct Entry_140953F20;struct Array_140953F20;
-Entry_140953F20* sub_0000000140953F20(Array_140953F20*,Entry_140953F20*); // 0x0000000140953F20
-struct Point{float x,y,z;};
-bool sub_0000000140953340(Owner*self,Ref**ref,const Point*value); // 0x0000000140953340
-struct SharedBlock;
-extern SharedBlock* g_0000000141E16940;   // 0x0000000141E16940
-extern SharedBlock* g_0000000141E169A0;   // 0x0000000141E169A0
-extern SharedBlock* g_0000000141E169C0;   // 0x0000000141E169C0
+#include <xmmintrin.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
-// The bool setter 0x1409531A0, inlined here.
-__forceinline bool SetBool(Owner*self,Ref**ref,bool value){
-    // non-original: alignas(8) stands in for the 8-byte slot the original gives each inlined call's flag
-    alignas(8) bool probe=value;if(!sub_0000000140953B10(reinterpret_cast<Owner_140953B10*>(self),reinterpret_cast<Key_140953B10**>(ref),&probe)){if(!self->disabled){Payload_1409531A0 payload(value);Event event(*ref,payload);sub_0000000140953F20(reinterpret_cast<Array_140953F20*>(reinterpret_cast<char*>(self)+0x48),reinterpret_cast<Entry_140953F20*>(&event));}return false;}return true;}
+struct Registry_14066C7B0
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct AllocatorVtbl_1404CEF10
+{
+    void* pfnSlot0;
+    void* (*pfnAllocate)(Registry_14066C7B0* pThis, unsigned long long nSize, unsigned long long nAlignment);
+};
+Registry_14066C7B0* sub_000000014066C7B0();   // 0x000000014066C7B0
 
-struct Placement_1405AE580
-{
-    int nSlot;                              // 0x00
-    int nLevel;                             // 0x04
-};
-struct Marker_1405AE580
-{
-    Owner* pProperties;                     // 0x00
-    char pad08[0x10];
-    int nSlot;                              // 0x18
-    int nLevel;                             // 0x1C
-};
-struct Pair_1405AE580
-{
-    Placement_1405AE580* pPlacement;        // 0x00
-    Marker_1405AE580* pMarker;              // 0x08
-};
-struct Level_1405AE580
-{
-    char pad00[8];
-    int nLevel;                             // 0x08
-};
-struct Map_1405AE580
-{
-    void* pUnused;                          // 0x00
-    Level_1405AE580* pLevel;                // 0x08
-    Point tOrigin;                          // 0x10
+int sub_00000001405AF6E0();   // 0x00000001405AF6E0
 
-    void Place(Pair_1405AE580* pPair);
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+struct Storage_1405AFED0;
+void* sub_00000001405AFED0(int nOp, Storage_1405AFED0* pSrc, void* pDst);   // 0x00000001405AFED0
+void* sub_00000001405AFC60(void* pThis);   // 0x00000001405AFC60
+struct Any_1401777D0;
+void sub_00000001405AFC80(Any_1401777D0* pHolder, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001405AFC80
+
+struct Ends_1405AE580 { void* pEnd; void* pCapacity; };
+struct Vector_1405AE580
+{
+    void* pBegin; Ends_1405AE580 tEnds;
+    void ZeroV() { pBegin = nullptr; tEnds.pEnd = nullptr; *(void* volatile*)&tEnds.pCapacity = nullptr; }
+    void Zero() { pBegin = nullptr; tEnds.pEnd = nullptr; tEnds.pCapacity = nullptr; }
+};
+// entt::basic_sparse_set: the sparse pages, the packed entities and the paged payload.
+class __declspec(novtable) SparseSet_1405AE580
+{
+public:
+    SparseSet_1405AE580() { memset(&tSparse.tEnds, 0, 16); memset(&tPacked.tEnds, 0, 16); memset(&tDense.tEnds, 0, 16); tSparse.ZeroV(); tPacked.ZeroV(); tDense.ZeroV(); }
+
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void* Destroy(unsigned int nFlags) = 0;
+
+    Vector_1405AE580 tSparse;              // 0x08
+    Vector_1405AE580 tPacked;              // 0x20
+    Vector_1405AE580 tDense;               // 0x38
 };
 
-// Moves a marker to its placement when the placement is on this map's level: flags a marker that was already
-// placed as moved, stores the slot and level, sets its position from the map origin and flags it as placed.
+// The component's storage: the sparse set, then its on_construct, on_destroy and on_update signals.
+class Pool_1405AE580 : public SparseSet_1405AE580
+{
+public:
+    Pool_1405AE580() { tFirst.Zero(); tSecond.Zero(); tThird.Zero(); }
+
+    void Slot0() override;   // 0x00000001405ADC20
+    void Slot1() override;   // 0x00000001405ADAB0
+    void Slot2() override;   // 0x00000001405ADA50
+    void* Destroy(unsigned int nFlags) override;   // 0x00000001405AF5B0
+
+    Vector_1405AE580 tFirst;               // 0x50
+    Vector_1405AE580 tSecond;              // 0x68
+    Vector_1405AE580 tThird;               // 0x80
+};
+
+inline void* Allocate_1405AE580(unsigned long long nSize, unsigned long long nAlignment)
+{
+    Registry_14066C7B0* pAllocator = sub_000000014066C7B0();
+    void* (*pfnAllocate)(Registry_14066C7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_1404CEF10**)pAllocator)->pfnAllocate;
+    return pfnAllocate(pAllocator, nSize, nAlignment);
+}
+
+typedef void* (*AnyVtable_1405AE580)(int nOp, void* pSource, void* pDest);
+
+// poly_storage: a reference to the pool as a basic_any, with the table of the operations on it.
+struct StorageVtable_1405AE580
+{
+    void* pfnFirst;                         // 0x00
+    void* pfnSecond;                        // 0x08
+
+    StorageVtable_1405AE580(void* pfnA, void* pfnB)
+    {
+        pfnSecond = pfnB;
+        pfnFirst = pfnA;
+    }
+};
+
+struct PolyStorage_1405AE580
+{
+    AnyVtable_1405AE580 pfnVtable;         // 0x00
+    void* pInstance;                        // 0x08
+    void* pUnused10;                        // 0x10
+    const StorageVtable_1405AE580* pVtable;  // 0x18
+
+    static const StorageVtable_1405AE580* GetVtable()
+    {
+        static StorageVtable_1405AE580 s_tVtable((void*)&sub_00000001405AFC80, (void*)&sub_00000001405AFC60);
+        return &s_tVtable;
+    }
+    explicit PolyStorage_1405AE580(Pool_1405AE580* pPool)
+        : pfnVtable((AnyVtable_1405AE580)&sub_00000001405AFED0), pInstance(pPool), pVtable(GetVtable())
+    {
+    }
+    ~PolyStorage_1405AE580() { pfnVtable(2, this, nullptr); }
+    PolyStorage_1405AE580& operator=(PolyStorage_1405AE580&& other)
+    {
+        sub_0000000140170700((Callable_140170700*)&other, (Callable_140170700*)this);
+        const StorageVtable_1405AE580* pOther = other.pVtable;
+        other.pVtable = pVtable;
+        pVtable = pOther;
+        return *this;
+    }
+};
+
+struct PoolData_1405AE580
+{
+    PolyStorage_1405AE580 tPoly;           // 0x00
+    Pool_1405AE580* pPool;                 // 0x20
+
+    void Reset(Pool_1405AE580* pNew)
+    {
+        Pool_1405AE580* pOld = pPool;
+        pPool = pNew;
+        if (pOld)
+        {
+            Registry_14066C7B0* pAllocator = sub_000000014066C7B0();
+            pOld->Destroy(0);
+            pAllocator->Free(pOld);
+        }
+    }
+};
+
+struct Vector_140174EA0
+{
+    PoolData_1405AE580* pBegin;            // 0x00
+    PoolData_1405AE580* pEnd;              // 0x08
+    PoolData_1405AE580* pCapacity;         // 0x10
+
+    unsigned long long size() const { return pEnd - pBegin; }
+};
+void sub_0000000140174EA0(Vector_140174EA0* pThis, unsigned long long nNewSize);   // 0x0000000140174EA0
+
+struct Registry_1405AE580
+{
+    Vector_140174EA0 tPools;           // 0x00
+
+    Pool_1405AE580& Assure();
+};
+
 // 0x00000001405AE580
-void Map_1405AE580::Place(Pair_1405AE580* pPair)
+Pool_1405AE580& Registry_1405AE580::Assure()
 {
-    Placement_1405AE580* pPlacement = pPair->pPlacement;
-    Marker_1405AE580* pMarker = pPair->pMarker;
-    if (pPlacement->nLevel != pLevel->nLevel)
-        return;
-    if (pMarker->nSlot != -1)
-        SetBool(pMarker->pProperties, reinterpret_cast<Ref**>(&g_0000000141E16940), true);
-    pMarker->nLevel = pPlacement->nLevel;
-    pMarker->nSlot = pPlacement->nSlot;
-    sub_0000000140953340(pMarker->pProperties, reinterpret_cast<Ref**>(&g_0000000141E169C0), &tOrigin);
-    SetBool(pMarker->pProperties, reinterpret_cast<Ref**>(&g_0000000141E169A0), true);
+    const unsigned int nIndex = sub_00000001405AF6E0();
+    if (nIndex >= tPools.size())
+        sub_0000000140174EA0(&tPools, nIndex + 1ull);
+    PoolData_1405AE580& tData = tPools.pBegin[nIndex];
+    if (!tData.pPool)
+    {
+        tData.Reset(new (Allocate_1405AE580(sizeof(Pool_1405AE580), 1)) Pool_1405AE580());
+        tData.tPoly = PolyStorage_1405AE580(tData.pPool);
+    }
+    return *tPools.pBegin[nIndex].pPool;
 }

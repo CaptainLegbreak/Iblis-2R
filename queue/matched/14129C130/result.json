@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014129C130",
+ "target": "Registry_14129C130::sub_000000014129C130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, TryAddRef, Function_14129C130::Get, Function_14129C130::operator(), ParseFunction_14129C130::Get, ParseFunction_14129C130::operator(), Shared_14129C130::Shared_14129C130, Shared_14129C130::Shared_14129C130, Shared_14129C130::Shared_14129C130, Shared_14129C130::~Shared_14129C130, Shared_14129C130::Swap, Shared_14129C130::Assign, Shared_14129C130::Assign, Text_14129EC40::Text_14129EC40, Text_14129EC40::~Text_14129EC40, Bound_14129EC40::Bound_14129EC40, Bound_14129EC40::Get, Bound_14129EC40::~Bound_14129EC40, Flags_14129EC40::Flags_14129EC40, Var_14129EC40::Var_14129EC40, Block_14129C130::Block_14129C130, VarArray_14129C130::Push"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014129C130",
+  "0x000000014129EC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5ff5bb0bde66ca6ec5bfc5959df32f89a39fd4f8541cc811444cc2f2871e36cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:42:08",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

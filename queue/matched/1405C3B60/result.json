@@ -3,21 +3,24 @@
  "va": "0x00000001405C3B60",
  "target": "sub_00000001405C3B60",
  "problems": [
-  "bodies not compared (no marker and not used by the target): EmptySpan"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_1405C3B60::~MetaHandle_1405C3B60"
  ],
  "functions_verified": [
   "0x00000001405C3B60"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "166cc355bf582ba86489aa0aff40338215a9368d2dadd37f08157dde73e02e7e",
+ "source_sha256": "1a94b0cbde70952648d0bd9ab7af209482d6b2988ba5e8ce2cf722dcb11423e6",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-11 20:14:46",
+ "std": "c++17",
+ "time": "2026-12-20 13:03:19",
  "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:25:57"
+ "verified": "2026-12-20 13:22:31"
 }

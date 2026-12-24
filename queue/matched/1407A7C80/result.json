@@ -1,0 +1,80 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407A7C80",
+ "target": "sub_00000001407A7C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, ExtensionInfo_ProtoMerge::ExtensionInfo_ProtoMerge, RegisterMessageExtension, ?6$0CL, InternalRegisterGeneratedFile, Object1_1407A7C80::Object1_1407A7C80, Object1_1407A7C80::operator new, Object2_1407A7C80::Object2_1407A7C80, Object2_1407A7C80::operator new, Object3_1407A7C80::Object3_1407A7C80, Object3_1407A7C80::operator new, Object4_1407A7C80::Object4_1407A7C80, Object4_1407A7C80::operator new, Object5_1407A7C80::Object5_1407A7C80, Object5_1407A7C80::operator new, Object6_1407A7C80::Object6_1407A7C80, Object6_1407A7C80::operator new, Object7_1407A7C80::Object7_1407A7C80, Object7_1407A7C80::operator new, Object8_1407A7C80::Object8_1407A7C80, Object8_1407A7C80::operator new, Object9_1407A7C80::Object9_1407A7C80, Object9_1407A7C80::operator new, Object10_1407A7C80::Object10_1407A7C80, Object10_1407A7C80::operator new, DefaultInstance_141CFBDD0, DefaultInstance_141CFAF50, DefaultInstance_141CFBE18, DefaultInstance_141CFAF40, DefaultInstance_141CFAF58, DefaultInstance_141CFBDF8, DefaultInstance_141CFAF60, DefaultInstance_141CFAF38, DefaultInstance6_1407A7C80, DefaultInstance7_1407A7C80, DefaultInstance8_1407A7C80, DefaultInstance9_1407A7C80, DefaultInstance10_1407A7C80, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001407A7C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "652279b853e2d6f05acdab3a3b02b95bee5961e9bb9076c27af380d7cb443431",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:14:43",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:19:06",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:22:07Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous5.cpp"
+  }
+ ]
+}

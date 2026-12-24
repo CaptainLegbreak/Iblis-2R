@@ -71,27 +71,27 @@ class SendNotificationRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SendNotificationRequest* New() const;   // 0x000000014124FC00
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412500B0
+  SendNotificationRequest* New() const;   // 0x00000001411CB260
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CB710
   void CopyFrom(const SendNotificationRequest& from);
   void MergeFrom(const SendNotificationRequest& from);
-  void Clear();   // 0x000000014124FC70
-  bool IsInitialized() const;   // 0x00000001412501F0
+  void Clear();   // 0x00000001411CB2D0
+  bool IsInitialized() const;   // 0x00000001411CB850
 
-  int ByteSize() const;   // 0x0000000141250010
+  int ByteSize() const;   // 0x00000001411CB670
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014124FCF0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CB350
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014124FEC0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014124FF90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CB520
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CB5F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141250230
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CB890
 
   // nested types ----------------------------------------------------
 
@@ -102,7 +102,7 @@ class SendNotificationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions& options() const;
-  ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();   // 0x000000014111EBF0
+  ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();   // 0x000000014109A4C0
   inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::notification::v2::client::SendNotificationOptions* options);
 
@@ -121,7 +121,7 @@ class SendNotificationRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SendNotificationRequest* default_instance_;   // 0x0000000141E10120
+  static SendNotificationRequest* default_instance_;   // 0x0000000141D20EF8
 };
 // ===================================================================
 
@@ -148,7 +148,7 @@ inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions&
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.SendNotificationRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendNotificationRequest_options)   // retail keeps this accessor at 0x000000014111EBF0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendNotificationRequest_options)   // retail keeps this accessor at 0x000000014109A4C0
 inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* SendNotificationRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::notification::v2::client::SendNotificationOptions;

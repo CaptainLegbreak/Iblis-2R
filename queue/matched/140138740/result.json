@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140138740",
+ "target": "IntHashSet_140138740::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash, FindLink, Iterator_140138740::Iterator_140138740, InsertResult_140138740::InsertResult_140138740"
+ ],
+ "functions_verified": [
+  "0x0000000140138740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0de576875d0a83bc8337a39fc0365c87ac4643fa0c1bacd701a5d31ac0cb0c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:34:02",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

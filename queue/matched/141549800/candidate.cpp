@@ -1,0 +1,34 @@
+struct Settings_0000000140CDA760;
+struct Holder_0000000140CDA760 { void* pFirst; Settings_0000000140CDA760* pSettings; };
+struct sub_0000000140D2F620_Object;
+
+extern Holder_0000000140CDA760* g_00000001418A95B8;   // 0x00000001418A95B8
+void sub_0000000140CFDC00(void* pQueue, sub_0000000140D2F620_Object* pObject);   // 0x0000000140CFDC00
+
+extern const char g_00000001416B9F60[];   // 0x00000001416B9F60
+extern const char g_00000001416BAA90[];   // 0x00000001416BAA90
+extern const char g_00000001416B9F78[];   // 0x00000001416B9F78
+extern const void* g_0000000141DC1660;   // 0x0000000141DC1660
+extern const void* g_0000000141DCB418;   // 0x0000000141DCB418
+extern const void* g_0000000141DCB438;   // 0x0000000141DCB438
+extern const void* g_0000000141DCB220;   // 0x0000000141DCB220
+extern int g_0000000141DCAD10;   // 0x0000000141DCAD10
+extern sub_0000000140D2F620_Object* g_0000000141DCAD08;   // 0x0000000141DCAD08
+
+// Exit-time teardown: puts the base vtables back on four static objects, then drops the shared object's last reference.
+// 0x0000000141549800
+void sub_0000000141549800()
+{
+    g_0000000141DC1660 = g_00000001416B9F60;
+    g_0000000141DCB418 = g_00000001416BAA90;
+    g_0000000141DCB438 = g_00000001416B9F78;
+    g_0000000141DCB220 = g_00000001416B9F78;
+    if (g_0000000141DCAD10 == 0 || --g_0000000141DCAD10 == 0)
+    {
+        if (g_0000000141DCAD08)
+        {
+            sub_0000000140CFDC00(g_00000001418A95B8->pSettings, g_0000000141DCAD08);
+            g_0000000141DCAD08 = 0;
+        }
+    }
+}

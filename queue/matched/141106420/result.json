@@ -1,38 +1,52 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141106420",
- "target": "Owner_141106420::ResetMessage",
+ "target": "Message_141106420::Serialize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Message_1411765B0::Message_1411765B0, Message_1411765B0::~Message_1411765B0, Message_1411765B0::Clear, Message_1411765B0::operator="
+  "bodies not compared (no marker and not used by the target): Metadata_141106420::HasFields, WriteVarint32ToArray, WriteTagToArray"
  ],
  "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
   "0x0000000141106420"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "38cb41e27ef33649f8fec59c9201ce3d55c8ee221cb0c0230dcda19554ffd06e",
+ "source_sha256": "200f3be91d69f9cb7a5db59bc22f0d3345c7aa79f7e20d5426bf69a7068f2476",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 17:49:41",
+ "time": "2026-12-16 14:45:59",
  "contributor": "claude",
- "chat": "2r-lf04",
+ "chat": "2r-m2s6",
  "attempts": 1,
  "history": [
   {
    "chat": "2r-s48u",
    "contributor": "claude-cloud-l2",
-   "claimed": "2026-12-20 00:18:47",
-   "released": "2026-12-20 00:28:52",
-   "reason": "stack temp zeroing merges into one xmm store with int fields; float fields match but serializer shows fixed32",
-   "compiles": 80,
-   "distance": 0,
-   "last_problem": "Owner_141106420::ResetMessage: ours is 171 bytes, the original is 168",
+   "claimed": "2026-12-13 10:53:12",
+   "released": "2026-12-13 10:56:13",
+   "reason": "register allocation only (output pointer in r8 vs rdx); same length; see NOTES.md",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "Message_141106420::Write+0x38: sub_00000001406A9F70 is marked 0x1406a9f70 but the original uses 0x101a3f67b",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-20 21:09:06"
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

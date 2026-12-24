@@ -1,0 +1,44 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 17:04:42",
+  "released": "2026-12-14 17:08:33",
+  "reason": "LTCG register use: original keeps this in r11 across the call",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_00000001409BCF30: ours is 154 bytes, the original is 138",
+  "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:13:19Z",
+  "released": "2026-12-21 05:14:23Z",
+  "reason": "IPRA part solved: with the verified 0x1409AD990 in an anonymous namespace as noinline, this stays in r11 and the frame is push rbx / sub rsp,20h like the original (137 vs 138 B). Left is the two-combiner conversion loop: the original counts up in edx (cmp edx,2; jb) with the array in r8's home slot (rsp+40h); ours counts down in r9 with the array at rsp+30h (index or pointer-walking loops alike; an int index unrolls differently, 129 B).",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001409BCF30: ours is 137 bytes, the original is 138",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:00:00Z",
+  "released": "2026-12-22 00:01:56Z",
+  "reason": "r8-r11 part solved (137 vs 138); combiner loop counts down and array sits in rcx's home slot instead of r8's",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_00000001409BCF30: ours is 137 bytes, the original is 138"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:24:25Z",
+  "released": "2026-12-22 13:29:21Z",
+  "reason": "indexed, pointer and != loop forms all 137B; the array still lands in rcx's home slot",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001409BCF30: ours is 137 bytes, the original is 138"
+ }
+]

@@ -1,14 +1,11 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141225160",
- "target": "Message_141225160::ByteSize",
+ "target": "Message_0000000141225160::MergeFrom",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x85379468::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_141224E70::has_field1, Message_141224E70::field1, Message_141224E70::has_field2, Message_141224E70::field2, Message_141224E70::unknown_fields, Message_141224E70::ByteSize, Message_141225160::field1_size, Message_141225160::field1, Message_141225160::unknown_fields, VMessage_141224E70::?$RepeatedPtrField::size, VMessage_141224E70::?$RepeatedPtrField::Get, Get, cast"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, Message_0000000141225160::has_24, Message_0000000141225160::has_20, Message_0000000141225160::has_18, Message_0000000141225160::set_18, Message_0000000141225160::set_20, Message_0000000141225160::set_24, ?6$0CC"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
   "0x0000000141225160"
  ],
  "restored": [],
@@ -16,27 +13,47 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "7f5286c55a8168d7f082080d7769440911c3f14f6a4e6b1839bb89d64edc0326",
+ "source_sha256": "7c6a10378697695df7ead89b1fed47f0f91e26927d403a035bbd6543b7a3550d",
  "cl": "19.28.29924",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 00:25:38",
- "contributor": "claude-cloud",
- "chat": "2r-23xb",
+ "time": "2026-12-21 19:54:56",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-9zy1",
-   "contributor": "claude",
-   "claimed": "2026-12-20 14:43:17",
-   "released": "2026-12-20 14:43:33",
-   "reason": "pbsize draft (protoc 2.6.1 ByteSize) DIFF: Object_141224E70::ByteSize: ours is 114 bytes, the original is 343 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAl",
-   "compiles": 1,
-   "distance": 1229,
-   "last_problem": "Object_141224E70::ByteSize: ours is 114 bytes, the original is 343",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 00:42:12"
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
 }

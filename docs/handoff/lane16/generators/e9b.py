@@ -1,6 +1,6 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); import e9
 B=dict(e9.gen())['anaa'] if isinstance(next(e9.gen()),tuple) else None
-CALL='    NameId_1407E9270 t;\n    sub_00000001407E6720(&t, s, n);\n    return t;\n'
+CALL='    NameId_140778150 t;\n    sub_0000000140775600(&t, s, n);\n    return t;\n'
 IF='''    int n;
     const char* s;
     if (p)
@@ -23,10 +23,10 @@ F['nD']='    const int n = Length();\n    const char* s = Data();\n'
 F['Dn']='    const char* s = Data();\n    const int n = Length();\n'
 F['n3D']='    int n = 0;\n    const char* s = Data();\n    if (p)\n        n = p->nLength & 0x3FFFFFFF;\n'
 F['D3']='    int n = p ? p->nLength & 0x3FFFFFFF : 0;\n    const char* s = nullptr;\n    if (p)\n    {\n        const char* q = p->aNear;\n        if (p->nLength < 0)\n            q = *(const char* const*)q;\n        s = q;\n    }\n'
-OLD=B[B.index('__forceinline NameId_1407E9270 Text_1407E9270::Id() const'):B.index('// Makes the name ids')]
+OLD=B[B.index('__forceinline NameId_140778150 Text_140778150::Id() const'):B.index('// Makes the name ids')]
 def make(a,b):
-    f=lambda nm,k:'__forceinline NameId_1407E9270 Text_1407E9270::%s() const\n{\n%s%s}\n'%(nm,F[k],CALL)
-    s=B.replace(OLD,f('Id',a)+f('Id2',b)+'\n').replace('Id() const;','Id() const;\n    __forceinline NameId_1407E9270 Id2() const;')
+    f=lambda nm,k:'__forceinline NameId_140778150 Text_140778150::%s() const\n{\n%s%s}\n'%(nm,F[k],CALL)
+    s=B.replace(OLD,f('Id',a)+f('Id2',b)+'\n').replace('Id() const;','Id() const;\n    __forceinline NameId_140778150 Id2() const;')
     i=s.index('    for (unsigned int i = 0; i < pThis->tIds.nSize'); return s[:i]+s[i:].replace('.Id()','.Id2()')
 def gen():
     for a in F: yield a+'/nD',make(a,'nD')

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:51:04",
+  "released": "2026-12-17 10:58:36",
+  "reason": "Four grounded initializer-list and pointer-pair lifetime probes retain a 16-byte frame offset discrepancy; no padding or unused formals invented.",
+  "compiles": 4,
+  "distance": 26,
+  "last_problem": "sub_000000014004AB30: ours is 183 bytes, the original is 170",
+  "best": true
+ }
+]

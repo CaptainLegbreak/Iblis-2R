@@ -1,0 +1,8 @@
+extern char g_0000000141FA2720[];   // 0x0000000141FA2720
+void SFileDestroy(void* pFile);   // 0x0000000140AA6260
+
+// 0x000000014152FB40
+void sub_000000014152FB40()
+{
+    SFileDestroy(g_0000000141FA2720);
+}

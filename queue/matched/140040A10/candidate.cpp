@@ -1,10 +1,14 @@
-// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
+extern "C" float logf(float fValue);
 
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415BB7B0();   // 0x00000001415BB7B0
+extern float g_0000000141C1DA74;   // 0x0000000141C1DA74
+extern float g_0000000141C1DA80;   // 0x0000000141C1DA80
+extern float g_0000000141C1DA8C;   // 0x0000000141C1DA8C
 
 // 0x0000000140040A10
 void sub_0000000140040A10()
 {
-    atexit(sub_00000001415BB7B0);
+    const float fValue = 2.0f * logf(0.05f);
+    g_0000000141C1DA74 = fValue;
+    g_0000000141C1DA80 = fValue;
+    g_0000000141C1DA8C = fValue;
 }

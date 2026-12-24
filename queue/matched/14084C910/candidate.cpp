@@ -1,62 +1,54 @@
-extern "C" char _InterlockedExchange8(char volatile* pTarget, char nValue);
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" void* _InterlockedExchangePointer(void* volatile* pTarget, void* pValue);
-#pragma intrinsic(_InterlockedExchange8, _InterlockedExchangeAdd, _InterlockedExchangePointer)
+// iblis: std:c++17
+// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<...>, Component...>::traverse: visits the entities of one component's pool
+// that have every other component and none of the excluded ones, and calls the functor with the entity and its components.
+#include <intrin.h>
+#include <cstdint>
+#include <tuple>
 
-struct Registry_140A15F10;
-void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-struct Owner_140901330
-{
-    void Add(void* pItem);   // 0x0000000140901330
-};
-extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
-extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-extern long g_0000000141E4AFCC;   // 0x0000000141E4AFCC
+namespace entt { enum class entity : std::uint32_t; }
+struct C0_14084C910;
+struct C1_14084C910;
+struct C2_14084C910;
+struct C3_14084C910;
+struct C4_14084C910;
+struct C5_14084C910;
 
-struct Releaser_14084C910
+struct Visit_14084C910
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Release(void* pItem);
-};
-extern Releaser_14084C910* g_0000000141EFC168;   // 0x0000000141EFC168
+    void* aCaptures[8];
 
-struct Resource_14084C910
-{
-    int n00;                            // 0x00
-    volatile char nState;               // 0x04
-    char pad05[3];
-    void* pHandle;                      // 0x08
-    void* pExternal;                    // 0x10
-    void* pPayload;                     // 0x18
-    char pad20[4];
-    bool bDetached;                     // 0x24
-    char pad25[0xCB];
-    void* volatile pPending;            // 0xF0
-    void* pCurrent;                     // 0xF8
+    void operator()(entt::entity entity, const C0_14084C910& t0, const C1_14084C910& t1, const C2_14084C910& t2, const C3_14084C910& t3, const C4_14084C910& t4, const C5_14084C910& t5) const;
 };
 
-// Marks the resource released (state 4), drops the live count if it was live, and hands every part it holds back.
-// 0x000000014084C910
-void sub_000000014084C910(Resource_14084C910* pThis)
+
+// std::apply for the visit, which the original keeps out of line.
+// noalias (non-original): link-time code generation knew that it keeps no pointer to the pack.
+__declspec(noalias) void sub_000000014084C070(Visit_14084C910& tVisit, std::tuple<entt::entity, const C0_14084C910&, const C1_14084C910&, const C2_14084C910&, const C3_14084C910&, const C4_14084C910&, const C5_14084C910&>&& tPack);   // 0x000000014084C070
+
+namespace std
 {
-    unsigned char nOld = _InterlockedExchange8(&pThis->nState, 4);
-    if (!pThis->bDetached && nOld <= 1)
-        _InterlockedExchangeAdd(&g_0000000141E4AFCC, -1);
-    if (pThis->pHandle)
-        ((Owner_140901330*)g_0000000141D0B978)->Add(pThis->pHandle);
-    if (pThis->pExternal && g_0000000141EFC168)
-        g_0000000141EFC168->Release(pThis->pExternal);
-    if (pThis->pCurrent)
-        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x19, pThis->pCurrent);
-    void* pPending = pThis->pPending;
-    if (pPending && pPending != pThis->pCurrent)
-        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x19, pPending);
-    if (pThis->pPayload)
-        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x14, pThis->pPayload);
-    pThis->pHandle = nullptr;
-    pThis->pExternal = nullptr;
-    pThis->pCurrent = nullptr;
-    _InterlockedExchangePointer(&pThis->pPending, nullptr);
-    pThis->pPayload = nullptr;
+inline void apply(Visit_14084C910& tVisit, std::tuple<entt::entity, const C0_14084C910&, const C1_14084C910&, const C2_14084C910&, const C3_14084C910&, const C4_14084C910&, const C5_14084C910&>&& tPack)
+{
+    sub_000000014084C070(tVisit, std::move(tPack));
+    // The visit may still write to the pools, so nothing read from them survives the call.
+    _ReadWriteBarrier();
 }
+}
+
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
+
+struct C0_14084C910 { int aData[34]; };
+struct C1_14084C910 { int aData[52]; };
+struct C2_14084C910 { int aData[1]; };
+struct C3_14084C910 { int aData[8]; };
+struct C4_14084C910 { int aData[1]; };
+struct C5_14084C910 { int aData[11]; };
+struct X0_14084C910 { int nUnused; };
+struct X1_14084C910 { int nUnused; };
+struct X2_14084C910 { int nUnused; };
+struct X3_14084C910 { int nUnused; };
+struct X4_14084C910 { int nUnused; };
+
+// 0x000000014084C910
+template void entt::basic_view<entt::entity, entt::exclude_t<X0_14084C910, X1_14084C910, X2_14084C910, X3_14084C910, X4_14084C910>, const C0_14084C910, const C1_14084C910, const C2_14084C910, const C3_14084C910, const C4_14084C910, const C5_14084C910>::traverse<const C3_14084C910, Visit_14084C910>(Visit_14084C910) const;

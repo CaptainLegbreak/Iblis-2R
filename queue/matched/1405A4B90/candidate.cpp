@@ -1,108 +1,90 @@
-// EnTT meta: meta_any::try_cast for one type (the type behind 0x140578D40).
-struct StringView_140578D40
+
+#include <intrin.h>
+
+struct RefCount_1405A4B90
 {
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140578D40
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140578D40 tName;     // 0x08
-    TypeInfo_140578D40() : nIndex(0), nId(0), tName() {}
-    TypeInfo_140578D40(unsigned int nIndexIn, unsigned int nIdIn, StringView_140578D40 tNameIn)
-        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
-    bool operator==(const TypeInfo_140578D40& other) const { return nId == other.nId; }
-};
-int sub_0000000140599F10();   // 0x0000000140599F10
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
+    long volatile nUses;                    // 0x08
+    long volatile nWeaks;                   // 0x0C
 
-// type_id<Type>(): its index and id from the shared counter, and an empty name.
-__forceinline TypeInfo_140578D40 GetTypeInfo_140578D40()
-{
-    const unsigned int nIndex = sub_0000000140599F10();
-    const unsigned int nId = sub_0000000140599F10();
-    return TypeInfo_140578D40(nIndex, nId, StringView_140578D40{});
-}
-
-struct Object_140578D40;
-Object_140578D40* sub_0000000140578D40();   // 0x0000000140578D40
-
-// The meta type node as this function reads it: its type info first.
-struct TypeNode_1405A4B90
-{
-    TypeInfo_140578D40 tInfo;       // 0x00
-};
-
-struct Info_140548C50;
-struct Link_140548C50;
-Link_140548C50* sub_0000000140548C50(Info_140548C50* pTarget, Info_140548C50* pInfo);   // 0x0000000140548C50
-
-// A base link: its cast function at +0x18.
-struct BaseNode_1405A4B90
-{
-    void* pUnk00;                   // 0x00
-    void* pNext;                    // 0x08
-    void* pfnType;                  // 0x10
-    const void* (*pfnCast)(const void* pInstance);   // 0x18
-};
-
-enum AnyOperation_1405A4B90
-{
-    ANY_OP_GET = 5,
-    ANY_OP_TYPE = 8,
-};
-
-struct Any_1405A4B90;
-typedef const void* (*AnyVtable_1405A4B90)(int nOp, const Any_1405A4B90* pAny, void* pOther);
-
-// meta_any: the type-erased storage with its operation table first, then the meta type node.
-struct Any_1405A4B90
-{
-    AnyVtable_1405A4B90 pfnVtable;  // 0x00
-    char aStorage[0x18];            // 0x08
-    TypeNode_1405A4B90* pNode;      // 0x20
-
-    TypeInfo_140578D40 Type() const
+    __forceinline bool IncrefNz()
     {
-        TypeInfo_140578D40 tInfo;
-        pfnVtable(ANY_OP_TYPE, this, &tInfo);
-        return tInfo;
-    }
-    const void* Data() const
-    {
-        AnyVtable_1405A4B90 pfn = pfnVtable;
-        return pfn(ANY_OP_GET, this, nullptr);
-    }
-};
-
-// The find_if predicate: it captures the type info by value.
-struct IsBase_1405A4B90
-{
-    TypeInfo_140578D40 tInfo;
-};
-inline BaseNode_1405A4B90* FindBase_1405A4B90(const IsBase_1405A4B90& tPredicate, TypeNode_1405A4B90* pNode)
-{
-    return reinterpret_cast<BaseNode_1405A4B90*>(sub_0000000140548C50(
-        reinterpret_cast<Info_140548C50*>(const_cast<IsBase_1405A4B90*>(&tPredicate)), reinterpret_cast<Info_140548C50*>(pNode)));
-}
-
-// 0x00000001405A4B90
-const void* sub_00000001405A4B90(const Any_1405A4B90* pAny)
-{
-    if (pAny->pNode)
-    {
-        const TypeInfo_140578D40 tInfo = reinterpret_cast<TypeNode_1405A4B90*>(sub_0000000140578D40())->tInfo;
-        if (pAny->pNode->tInfo == tInfo)
+        long nCount = nUses;
+        while (nCount != 0)
         {
-            const TypeInfo_140578D40 tStored = pAny->Type();
-            return tStored == GetTypeInfo_140578D40() ? pAny->Data() : nullptr;
+            long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            if (nOld == nCount)
+                return true;
+            nCount = nOld;
         }
-        BaseNode_1405A4B90* pBase = FindBase_1405A4B90(IsBase_1405A4B90{ tInfo }, pAny->pNode);
-        if (pBase)
+        return false;
+    }
+};
+
+struct Target_1405A4B90
+{
+    char pad00[0x38];
+    int n38;                                // 0x38
+};
+
+struct SharedPtr_1405A4B90
+{
+    Target_1405A4B90* pObject;
+    RefCount_1405A4B90* pRep;
+
+    __forceinline ~SharedPtr_1405A4B90()
+    {
+        if (pRep)
         {
-            const void* (*pfnCast)(const void*) = pBase->pfnCast;
-            return pfnCast(pAny->Data());
+            if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+            {
+                pRep->Destroy();
+                long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+                if (nWeaks - 1 == 0)
+                    pRep->DeleteThis();
+            }
         }
     }
-    return nullptr;
+};
+
+struct WeakPtr_1405A4B90
+{
+    Target_1405A4B90* pObject;
+    RefCount_1405A4B90* pRep;
+
+    __forceinline SharedPtr_1405A4B90 Lock() const
+    {
+        SharedPtr_1405A4B90 tShared;
+        tShared.pRep = pRep;
+        tShared.pObject = pObject;
+        if (pRep)
+        {
+            if (!pRep->IncrefNz())
+                tShared.pObject = nullptr;
+        }
+        return tShared;
+    }
+};
+
+struct Owner_1405A4B90
+{
+    char pad00[0x40];
+    WeakPtr_1405A4B90* pItems;              // 0x40
+    unsigned long long nItems;              // 0x48
+};
+
+// Reads the first item's value at 0x38 through a locked reference; false when there are no items.
+// 0x1405A4B90
+bool sub_00000001405A4B90(Owner_1405A4B90* pThis, int nUnused, int* pOut)
+{
+    if (pThis->nItems > 0)
+    {
+        SharedPtr_1405A4B90 tItem = pThis->pItems[0].Lock();
+        *pOut = tItem.pObject->n38;
+        return true;
+    }
+    return false;
 }

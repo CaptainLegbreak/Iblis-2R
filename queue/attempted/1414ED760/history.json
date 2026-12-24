@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:58:11",
+  "released": "2026-12-12 23:00:15",
+  "reason": "Not a target: UCRT lock-and-call wrapper (runtime, EH)",
+  "compiles": 1,
+  "distance": 1058,
+  "last_problem": "sub_00000001414ED760: ours is 3 bytes, the original is 61",
+  "best": true
+ }
+]

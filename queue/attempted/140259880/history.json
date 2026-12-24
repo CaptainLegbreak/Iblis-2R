@@ -1,0 +1,44 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 11:56:04",
+  "released": "2026-12-14 11:59:49",
+  "reason": "LTCG late inlining: end() recomputed after the find loop",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_0000000140259880: ours is 128 bytes, the original is 133",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 22:33:07",
+  "released": "2026-12-19 22:35:07",
+  "reason": "NEW actualstd::find_if+realGetTables hypothesis STOPPED1scratch atmissingmath.h(cstdlib12), no validbody/bytecompare. Oldclaude4manualFind neverSTL. Fullnewsourcepreserved, no header/settings/flags workaround; ownerSDKroute needed.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.28.29910\\include\\cstdlib(12): fatal error C1083: Cannot open include file: 'math.h': No such file or directory"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:25:47Z",
+  "released": "2026-12-21 07:35:44Z",
+  "reason": "5 bytes: ours reuses end pointer in r8 and emits redundant cmp/cmov sequence; original recomputes end from memory after loop and emits single cmove; loop variants tried",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "sub_0000000140259880: ours is 127 bytes, the original is 133"
+ },
+ {
+  "chat": "2r-gB01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 08:30:30Z",
+  "released": "2026-12-21 08:55:18Z",
+  "reason": "group B close byte miss: baseline 128 vs 133; real std::find_if 134, direct loops 134, volatile 161; per-unit compile CSEs end() across read-only loop while original recomputes after loop; likely LTCG late-inline difference; no EQUAL",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140259880: ours is 161 bytes, the original is 133",
+  "best": true
+ }
+]

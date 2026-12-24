@@ -1,56 +1,41 @@
-#include <string.h>
+// 0x000000014003FC30  dynamic initializer: a global array of 3 int values
+// copied from an initializer list into memory from the default allocator, freed at exit.
 
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415BAC40();   // 0x00000001415BAC40
+#include <cstring>
 
+#pragma function(memcpy)
+extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
 
-// Two empty lists point at themselves.
-struct sub_000000014002D290_ListNode
+struct sub_000000014003FC30_Allocator;
+typedef void* (*sub_000000014003FC30_AllocFn)(sub_000000014003FC30_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+struct sub_000000014003FC30_AllocatorVtbl
 {
-    sub_000000014002D290_ListNode* pNext;
-    sub_000000014002D290_ListNode* pPrev;
+    void* pfnSlot0;
+    sub_000000014003FC30_AllocFn pfnAlloc;   // 0x08
+};
+struct sub_000000014003FC30_Allocator
+{
+    sub_000000014003FC30_AllocatorVtbl* pVtbl;
 };
 
-struct sub_0000000140BC7BB0_Object
-{
-    IAllocator_415AEB00* pAllocator;                // 0x00
-    int nBlockSize;                                 // 0x08
-    int nChunkSize;                            // 0x0C
-    int nAlign;                                 // 0x10
-    char pad14[4];
-    sub_000000014002D290_ListNode tFree;                  // 0x18
-    sub_000000014002D290_ListNode tUsed;                 // 0x28
-    void* aSlots[8];                                // 0x38
-    void* pMemory;                                  // 0x78
-    int nUnknown80;                                        // 0x80
-    int nCount;                                     // 0x84
-    long long nUnknown88;                                  // 0x88
-    int nUnknown90;                                        // 0x90
-    int nState;                                     // 0x94
-};
-extern sub_0000000140BC7BB0_Object g_0000000141E4B140;   // 0x0000000141E4B140
+sub_000000014003FC30_Allocator* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+// iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
+void sub_000000014152C4F0();   // 0x000000014152C4F0
 
-// The compiler's dynamic initializer (??__E) of the global pool at 0x141E4B140: its allocator, sizes, two empty
-// lists and cleared state, then registers its destructor with atexit.
+extern void* g_0000000141D5BE78;   // 0x0000000141D5BE78
+extern unsigned long long g_0000000141D5BE80;   // 0x0000000141D5BE80
+extern unsigned long long g_0000000141D5BE88;   // 0x0000000141D5BE88
+
 // 0x000000014003FC30
-int sub_000000014003FC30()
+void sub_000000014003FC30()
 {
-    g_0000000141E4B140.pAllocator = sub_0000000140BB4BD0();
-    g_0000000141E4B140.nBlockSize = 0xE60;
-    g_0000000141E4B140.tFree.pNext = &g_0000000141E4B140.tFree;
-    g_0000000141E4B140.tFree.pPrev = &g_0000000141E4B140.tFree;
-    g_0000000141E4B140.tUsed.pNext = &g_0000000141E4B140.tUsed;
-    g_0000000141E4B140.tUsed.pPrev = &g_0000000141E4B140.tUsed;
-    g_0000000141E4B140.pMemory = nullptr;
-    g_0000000141E4B140.nUnknown80 = 0;
-    g_0000000141E4B140.nCount = 0;
-    g_0000000141E4B140.nUnknown88 = 0;
-    g_0000000141E4B140.nUnknown90 = 0;
-    g_0000000141E4B140.nChunkSize = 0x200;
-    g_0000000141E4B140.nAlign = 8;
-    memset(g_0000000141E4B140.aSlots, 0, sizeof(g_0000000141E4B140.aSlots));
-    g_0000000141E4B140.nState = 1;
-    return atexit(sub_00000001415BAC40);
+    int aInit[3] = { 0x6, 0x18, 0xE0 };
+    sub_000000014003FC30_Allocator* pAllocator = sub_0000000140B3AC60();
+    sub_000000014003FC30_AllocFn pfnAlloc = pAllocator->pVtbl->pfnAlloc;
+    int* pData = (int*)pfnAlloc(pAllocator, sizeof(aInit), 0x10);
+    g_0000000141D5BE78 = pData;
+    g_0000000141D5BE88 = 3;
+    memcpy(pData, aInit, sizeof(aInit));
+    g_0000000141D5BE80 = 3;
+    atexit(sub_000000014152C4F0);
 }

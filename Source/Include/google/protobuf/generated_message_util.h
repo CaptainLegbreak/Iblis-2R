@@ -81,9 +81,9 @@ LIBPROTOBUF_EXPORT double NaN();
 
 // Default empty string object. Don't use the pointer directly. Instead, call
 // GetEmptyString() to get the reference.
-IBLIS_EMPTY_STRING const string* empty_string_;   // 0x0000000141DEAF58
-LIBPROTOBUF_EXPORT extern ProtobufOnceType empty_string_once_init_;   // 0x0000000141DEAF50
-LIBPROTOBUF_EXPORT void InitEmptyString();   // 0x0000000140A69260
+IBLIS_EMPTY_STRING const string* empty_string_;   // 0x0000000141CFBD30
+LIBPROTOBUF_EXPORT extern ProtobufOnceType empty_string_once_init_;   // 0x0000000141CFB928
+LIBPROTOBUF_EXPORT void InitEmptyString();   // 0x00000001409EF550
 
 
 // Blizzard's build: a new string from the game's allocator, null if that fails
@@ -97,7 +97,7 @@ LIBPROTOBUF_EXPORT inline const string& GetEmptyStringAlreadyInited() {
   return *empty_string_;
 }
 #ifdef IBLIS_KEPT_EMPTY_STRING   // link-time code generation called the copy it kept
-LIBPROTOBUF_EXPORT const string& GetEmptyString();   // 0x0000000140713320
+LIBPROTOBUF_EXPORT const string& GetEmptyString();   // 0x00000001406A3620
 #else
 LIBPROTOBUF_EXPORT inline const string& GetEmptyString() {
   ::google::protobuf::GoogleOnceInit(&empty_string_once_init_, &InitEmptyString);

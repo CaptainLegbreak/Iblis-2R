@@ -2,23 +2,18 @@
  "status": "MATCHED",
  "va": "0x00000001400394C0",
  "target": "sub_00000001400394C0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001400394C0"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {},
- "source_sha256": "e092666cfeb7a63142ebd9e70c36ab5c663501b438a2cf44eff9ebdd324994a9",
+ "source_sha256": "bf6a1792d8449fa339696ea51bbf064824ce1e8025fd5334ffd8d96408caf42e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 00:06:15",
+ "time": "2026-12-11 14:36:07",
  "contributor": "claude",
- "chat": "2r-8hpw",
- "attempts": 1,
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-11 18:19:37"
 }

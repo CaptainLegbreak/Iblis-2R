@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BCA8B0",
+ "target": "Store_140BCA8B0::sub_0000000140BCA8B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFields_140BCA8B0::UnknownFields_140BCA8B0, Message_140BCA8B0::nId, Message_140BCA8B0::nKind, Message_140BCA8B0::nLimit, Message_140BCA8B0::Message_140BCA8B0, Message_140BCA8B0::~Message_140BCA8B0, Message_140BCA8B0::set_id, Message_140BCA8B0::set_kind, Message_140BCA8B0::set_limit, Bound_140BCA8B0::Bound_140BCA8B0, Bind_140BCA8B0::Bind_140BCA8B0, Bind_140BCA8B0::Bind_140BCA8B0, Callable_140BCA8B0::Callable_140BCA8B0, GroupBind_140BCA8B0::GroupBind_140BCA8B0, GroupBind_140BCA8B0::GroupBind_140BCA8B0, GroupCallable_140BCA8B0::GroupCallable_140BCA8B0, operator new, Comparator_140BD5D30::Comparator_140BD5D30, Comparator_140BD5D30::Comparator_140BD5D30, Store_140BCA8B0::Group, Store_140BCA8B0::Find, Store_140BCA8B0::FindEntry, Store_140BCA8B0::FindGroup"
+ ],
+ "functions_verified": [
+  "0x0000000140BCA8B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x279",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x29f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "45237705349ac26ff7834c353472abb3b1ab2814d2879777743f6eaaf50c8b3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:48:30",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:13:13"
+}

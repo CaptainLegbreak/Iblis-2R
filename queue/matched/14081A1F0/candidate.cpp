@@ -1,57 +1,37 @@
-// Blizzard::Telemetry::MessageOptions::SerializeWithCachedSizes, as protoc wrote it in telemetry_extensions.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "telemetry_extensions.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct Object_88BA30;
+Object_88BA30*sub_000000014081A630(Object_88BA30*p,unsigned int flags);   // 0x000000014081A630
 
+struct Element_14081A1F0 { char aData[0x88]; };
+
+// A growable array; the top bit of the capacity word marks storage it does not own.
+struct Array_14081A1F0
+{
+    Element_14081A1F0* pData;                   // 0x00
+    unsigned long long nCount;                  // 0x08
+    unsigned long long nCapacity : 63;          // 0x10
+    unsigned long long bNotOwned : 1;
+};
+
+// Destroys every element, frees the storage if the array owns it, and clears the data pointer.
 // 0x000000014081A1F0
-void Blizzard::Telemetry::MessageOptions::SerializeWithCachedSizes(
-    ::google::protobuf::io::CodedOutputStream* output) const {
-  // @@protoc_insertion_point(serialize_start:Blizzard.Telemetry.MessageOptions)
-  // optional bool realtime = 100;
-  if (has_realtime()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(100, this->realtime(), output);
-  }
-
-  // optional bool longterm = 150;
-  if (has_longterm()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(150, this->longterm(), output);
-  }
-
-  // optional bool metric_set = 200;
-  if (has_metric_set()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(200, this->metric_set(), output);
-  }
-
-  // optional bool metric = 201;
-  if (has_metric()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(201, this->metric(), output);
-  }
-
-  // optional bool entity_time_series = 301;
-  if (has_entity_time_series()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(301, this->entity_time_series(), output);
-  }
-
-  // optional bool logging = 401;
-  if (has_logging()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(401, this->logging(), output);
-  }
-
-  // optional string attribution = 501;
-  if (has_attribution()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      501, this->attribution(), output);
-  }
-
-  // optional string crm = 601;
-  if (has_crm()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      601, this->crm(), output);
-  }
-
-  if (!unknown_fields().empty()) {
-    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
-        unknown_fields(), output);
-  }
-  // @@protoc_insertion_point(serialize_end:Blizzard.Telemetry.MessageOptions)
+void sub_000000014081A1F0(Array_14081A1F0* pArray)
+{
+    Element_14081A1F0* pEnd = pArray->pData + pArray->nCount;
+    for (Element_14081A1F0* p = pArray->pData; p != pEnd; ++p)
+        sub_000000014081A630((Object_88BA30*)p, 0);
+    if (!pArray->bNotOwned)
+    {
+        void* pOld = pArray->pData;
+        sub_0000000140B3AC60()->Free(pOld);
+        pArray->pData = 0;
+    }
 }

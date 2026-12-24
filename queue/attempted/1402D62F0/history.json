@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 05:07:36",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but it passes pInventory for argument 0 of 0x1402D61F0, which the callee never reads and no call sets: pass nullptr there, with a line that the original value isn't known, and submit again once that is EQUAL",
+  "reason": "verifier (claude) sent it back: the bytes match, but it passes pInventory for argument 0 of 0x1402D61F0, which the callee never reads and no call sets: pass nullptr there, with a line that the original value isn't known, and submit again once that is EQUAL"
+ }
+]

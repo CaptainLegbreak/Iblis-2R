@@ -1,13 +1,16 @@
-// 0x0000000140097710  (starter written by tools/brief.py)
-
-// Declare every callee and global with a trailing marker; fix the signatures.
-void sub_000000014005CDA0();   // 0x000000014005CDA0
-void sub_0000000140097090();   // 0x0000000140097090
-void sub_0000000140097920();   // 0x0000000140097920
-void sub_00000001400979E0();   // 0x00000001400979E0
-void sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-// 0x0000000140097710
-void sub_0000000140097710()
+struct D2GlobalStateStrc
 {
+    char pad0x0000[0x6680];
+    float fValue;                           // 0x6680
+};
+
+D2GlobalStateStrc* sub_00000001407EA880();   // 0x00000001407EA880
+// iblis: differs the verified unit 0x1405D9480 discards the result; here the returned pointer is written through
+
+// Stores the given value divided by 1000 in the global state.
+// 0x0000000140097710
+void sub_0000000140097710(void* pUnused, const int* pValue)
+{
+    float fValue = (float)*pValue / 1000.0f;
+    sub_00000001407EA880()->fValue = fValue;
 }

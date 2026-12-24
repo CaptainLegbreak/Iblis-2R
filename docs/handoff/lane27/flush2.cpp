@@ -4,79 +4,79 @@
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
-struct Span_1410335F0
+struct Span_140FAF320
 {
     void* pData;                            // 0x00
     unsigned int nCount;                    // 0x08
     unsigned int nStride;                   // 0x0C
     unsigned int nFlags;                    // 0x10
 
-    Span_1410335F0(void* p, unsigned int n, unsigned int nS, unsigned int nF) : pData(p) { nFlags = nF; nCount = n; nStride = nS; }
+    Span_140FAF320(void* p, unsigned int n, unsigned int nS, unsigned int nF) : pData(p) { nFlags = nF; nCount = n; nStride = nS; }
 };
-struct Input_1410335F0
+struct Input_140FAF320
 {
     void* pData;                            // 0x00
     unsigned int nCount;                    // 0x08
     unsigned int nStride;                   // 0x0C
 
-    Input_1410335F0(void* p, unsigned int n, unsigned int nS) : pData(p), nCount(n), nStride(nS) {}
+    Input_140FAF320(void* p, unsigned int n, unsigned int nS) : pData(p), nCount(n), nStride(nS) {}
 };
-struct Evaluator_1410335F0
+struct Evaluator_140FAF320
 {
     virtual void Slot0();
-    virtual bool Evaluate(const Span_1410335F0& tOut, const Input_1410335F0& tIn);
+    virtual bool Evaluate(const Span_140FAF320& tOut, const Input_140FAF320& tIn);
     char unk0x08[0x8];
     int nType;                        // 0x10
 };
-struct Curve_1410335F0
+struct Curve_140FAF320
 {
     virtual void Slot0();
-    virtual Evaluator_1410335F0* Create();
+    virtual Evaluator_140FAF320* Create();
     char unk0x08[0x20];
     unsigned int nId;                       // 0x28
 };
-Evaluator_1410335F0* sub_000000014107B220(void* pContext, unsigned int nFirst, unsigned int nSecond);   // 0x000000014107B220
-int sub_0000000140F3DFC0();   // 0x0000000140F3DFC0
+Evaluator_140FAF320* sub_0000000140FF6F50(void* pContext, unsigned int nFirst, unsigned int nSecond);   // 0x0000000140FF6F50
+int sub_0000000140EB9C90();   // 0x0000000140EB9C90
 
-struct Medium_1410335F0
+struct Medium_140FAF320
 {
     char unk0x00[0x8];
     void* pContext;                         // 0x08
 };
-struct Owner_1410335F0
+struct Owner_140FAF320
 {
     char unk0x00[0x8];
-    Medium_1410335F0* pMedium;                    // 0x08
+    Medium_140FAF320* pMedium;                    // 0x08
 };
 
 // A value of 2 floats; its arithmetic runs over the components.
-struct Vec_1410335F0
+struct Vec_140FAF320
 {
     float aValues[2];
 };
 
-struct Walk_1410335F0
+struct Walk_140FAF320
 {
     const char* p;
     unsigned int nStride;
 
-    Walk_1410335F0(const void* pStart, unsigned int n) : p((const char*)pStart), nStride(n) {}
+    Walk_140FAF320(const void* pStart, unsigned int n) : p((const char*)pStart), nStride(n) {}
     const float& operator*() const { return *(const float*)p; }
-    Walk_1410335F0& operator++() { p += nStride; return *this; }
+    Walk_140FAF320& operator++() { p += nStride; return *this; }
 };
 
-struct Sink_1410335F0
+struct Sink_140FAF320
 {
     char unk0x00[0x8];
-    Vec_1410335F0 tSum;                           // 0x08
-    Vec_1410335F0 tAverage;                       // 0x10
+    Vec_140FAF320 tSum;                           // 0x08
+    Vec_140FAF320 tAverage;                       // 0x10
     float fWeight;                          // 0x18
     unsigned int nCount;                    // 0x1C
     char unk0x20[0x8];
-    Curve_1410335F0* pCurve;                      // 0x28
-    Owner_1410335F0* pOwner;                      // 0x30
+    Curve_140FAF320* pCurve;                      // 0x28
+    Owner_140FAF320* pOwner;                      // 0x30
     char unk0x38[0x10];
-    Vec_1410335F0* pValues;                       // 0x48
+    Vec_140FAF320* pValues;                       // 0x48
     float* pDistances;                      // 0x50
     unsigned int nPending;                  // 0x58
     unsigned int nKey;                      // 0x5C
@@ -84,47 +84,47 @@ struct Sink_1410335F0
     void Flush(unsigned int nNew);
 };
 
-static __forceinline Evaluator_1410335F0* Find(Curve_1410335F0* pSelf, void* pContext, const unsigned int& nFirst, unsigned int nSecond)
+static __forceinline Evaluator_140FAF320* Find(Curve_140FAF320* pSelf, void* pContext, const unsigned int& nFirst, unsigned int nSecond)
 {
-    Evaluator_1410335F0* pEvaluator = sub_000000014107B220(pContext, nFirst, nSecond);
-    if (pEvaluator && pEvaluator->nType == sub_0000000140F3DFC0())
+    Evaluator_140FAF320* pEvaluator = sub_0000000140FF6F50(pContext, nFirst, nSecond);
+    if (pEvaluator && pEvaluator->nType == sub_0000000140EB9C90())
         return pEvaluator;
     return pSelf->Create();
 }
 
-static __forceinline bool Sample(Evaluator_1410335F0* pEvaluator, const Span_1410335F0& tOut, float* pIn, unsigned int nNew)
+static __forceinline bool Sample(Evaluator_140FAF320* pEvaluator, const Span_140FAF320& tOut, float* pIn, unsigned int nNew)
 {
     if (!pEvaluator)
         return false;
-    Span_1410335F0 tPart = tOut;
+    Span_140FAF320 tPart = tOut;
     tPart.nCount = tOut.nCount;
-    return pEvaluator->Evaluate(tPart, Input_1410335F0(pIn, nNew, tOut.nStride));
+    return pEvaluator->Evaluate(tPart, Input_140FAF320(pIn, nNew, tOut.nStride));
 }
 
-static __forceinline void Clear(const Span_1410335F0& t)
+static __forceinline void Clear(const Span_140FAF320& t)
 {
     const unsigned int nBytes = t.nCount * 4;
     memset(t.pData, 0, nBytes > t.nStride ? nBytes : t.nStride);
 }
 
-// 0x00000001410335F0
-void Sink_1410335F0::Flush(unsigned int nNew)
+// 0x0000000140FAF320
+void Sink_140FAF320::Flush(unsigned int nNew)
 {
     float aWeights[64];
-    Curve_1410335F0* pTheCurve = pCurve;
+    Curve_140FAF320* pTheCurve = pCurve;
     float* pIn = pDistances;
-    Span_1410335F0 tOut(aWeights, nNew, 4, 0x1F);
-    Evaluator_1410335F0* pEvaluator = Find(pTheCurve, pOwner->pMedium->pContext, nKey, pTheCurve->nId);
+    Span_140FAF320 tOut(aWeights, nNew, 4, 0x1F);
+    Evaluator_140FAF320* pEvaluator = Find(pTheCurve, pOwner->pMedium->pContext, nKey, pTheCurve->nId);
     if (!Sample(pEvaluator, tOut, pIn, nNew))
     {
         Clear(tOut);
     }
-    Vec_1410335F0 tTheSum = tSum;
+    Vec_140FAF320 tTheSum = tSum;
     float fTheWeight = fWeight;
     if (nNew > 0)
     {
         const float* pWeight = (const float*)tOut.pData;
-        const Vec_1410335F0* pValue = pValues;
+        const Vec_140FAF320* pValue = pValues;
         for (unsigned int i = 0; i < nNew; ++i)
         {
             const float f = *pWeight;

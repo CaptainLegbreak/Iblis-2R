@@ -1,24 +1,13 @@
 [
  {
-  "chat": "2r-f11m",
-  "contributor": "claude",
-  "claimed": "2026-12-16 14:10:43",
-  "released": "2026-12-16 14:19:47",
-  "reason": "regalloc only: dwUnitType in ecx vs original r8d at 3 sites (142 B vs 148 B); tried 11 variants",
-  "compiles": 15,
-  "distance": 1004,
-  "last_problem": "sub_000000014026DFA0: ours is 142 bytes, the original is 148",
-  "best": true
- },
- {
-  "chat": "2r-s48u",
-  "contributor": "claude-cloud-l2",
-  "claimed": "2026-12-22 00:12:35Z",
-  "released": "2026-12-22 00:14:05Z",
-  "reason": "6 bytes left: original holds the unit type in r8d at all three checks, ours ecx; frame now right with 0x1407D0100 in an unnamed namespace and pD0 read into a local first. NOTES.md lists forms tried",
-  "compiles": 7,
-  "distance": 1001,
-  "last_problem": "sub_000000014026DFA0: ours is 142 bytes, the original is 148",
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:24:59",
+  "released": "2026-12-16 23:31:42",
+  "reason": "actual Codex hireling ActDifficulty lookup194normvs195; keyR11W/tableR10 vs nativeBX/RCX; increment placement/WORDtype/TableOf178-181 rejected",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_000000014026DFA0: ours is 185 bytes, the original is 195",
   "best": true
  }
 ]

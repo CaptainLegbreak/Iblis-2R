@@ -1,0 +1,36 @@
+typedef void (*Callback_0000000140AD6C40)(void* pContext, void* pOwner, void* pUser);
+
+struct Request_0000000140AD6C40
+{
+    char unk0x00[0x10];
+    char* pOwner;                           // 0x10
+    void* pUser;                            // 0x18
+    Callback_0000000140AD6C40 pfnDone;      // 0x20
+    void* pContext;                         // 0x28
+    unsigned char nState;                   // 0x30
+    unsigned char nSubState;                // 0x31
+    char unk0x32[0x48 - 0x32];
+    unsigned char nStage;                   // 0x48
+    char unk0x49[0x50 - 0x49];
+    char tData[0xC0 - 0x50];                // 0x50
+    int nHandle;                            // 0xC0
+};
+
+struct Owner_140ACD8F0;
+void sub_0000000140ACD8F0(Owner_140ACD8F0* pThis, unsigned int nKey);   // 0x0000000140ACD8F0
+
+// Ends the request with the given state: frees its handle, marks it done and runs the completion callback.
+// 0x0000000140AD6C40
+void sub_0000000140AD6C40(Request_0000000140AD6C40* pRequest, unsigned char nState)
+{
+    pRequest->nStage = 3;
+    if (pRequest->nHandle)
+    {
+        sub_0000000140ACD8F0((Owner_140ACD8F0*)(pRequest->pOwner + 0x460), pRequest->nHandle);
+        pRequest->nHandle = 0;
+    }
+    pRequest->nState = nState;
+    pRequest->nSubState = 0;
+    if (pRequest->pfnDone)
+        pRequest->pfnDone(pRequest->pContext, pRequest->pOwner, pRequest->pUser);
+}

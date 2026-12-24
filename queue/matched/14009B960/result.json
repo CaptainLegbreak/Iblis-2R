@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014009B960",
+ "target": "sub_000000014009B960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_14009B960"
+ ],
+ "functions_verified": [
+  "0x000000014009B960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d115cd019f86e7b97df8997ad22939f3aa178f5e4cbc1f5efa7b4db900531884",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:41:25",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

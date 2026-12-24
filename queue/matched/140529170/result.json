@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140529170",
+ "target": "sub_0000000140529170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, PlainVector_140529170::~PlainVector_140529170, BaseSet_140529170::~BaseSet_140529170, Storage_140529170::~Storage_140529170, ??_GStorage_140529170@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140529170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "11f88376f9d069e0f4f141110f1f797576deba9cbdce7aa156906355da8effba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:48:45",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:50:14",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

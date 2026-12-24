@@ -18,16 +18,16 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
@@ -36,9 +36,9 @@ inline IAllocator* GetAllocator()
 // The game's operator new, inlined everywhere by link-time code generation.
 inline void* __cdecl operator new(size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
 inline void* __cdecl operator new[](size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
-void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405B4DA0
+void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405462D0
 // The game's operator delete[] has the same body, so the linker kept one copy of the two.
-void __cdecl operator delete[](void* pMemory) noexcept;   // 0x00000001405B4DA0
+void __cdecl operator delete[](void* pMemory) noexcept;   // 0x00000001405462D0
 
 enum CommentPlacement
 {
@@ -48,7 +48,7 @@ enum CommentPlacement
     numberOfCommentPlacement
 };
 
-class JsonValue_14136C180
+class JsonValue_1412DD920
 {
 public:
     void setComment(const std::string& comment, CommentPlacement placement);
@@ -63,10 +63,10 @@ public:
 private:
     struct CommentInfo
     {
-        CommentInfo();   // 0x00000001407E3970
-        ~CommentInfo();   // 0x00000001415364B0
+        CommentInfo();   // 0x0000000140772850
+        ~CommentInfo();   // 0x00000001414A7E70
 
-        void setComment(const char* text);   // 0x00000001415364E0
+        void setComment(const char* text);   // 0x00000001414A7EA0
 
         char* comment_;
     };
@@ -77,8 +77,8 @@ private:
     CommentInfo* comments_;      // 0x10
 };
 
-// 0x00000001415377D0
-void JsonValue_14136C180::setComment(const std::string& comment, CommentPlacement placement)
+// 0x00000001414A9190
+void JsonValue_1412DD920::setComment(const std::string& comment, CommentPlacement placement)
 {
    setComment(comment.c_str(), placement);
 }

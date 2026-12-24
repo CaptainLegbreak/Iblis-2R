@@ -3,35 +3,26 @@
  "va": "0x00000001405BAB90",
  "target": "sub_00000001405BAB90",
  "problems": [
-  "bodies not compared (no marker and not used by the target): DestroyRange_1405BAB90"
+  "bodies not compared (no marker and not used by the target): StringView_1405BAB90::StringView_1405BAB90, TypeInfo_1405BAB90::TypeInfo_1405BAB90, GetTypeInfo_1405BAB90, Object_1405BAB90::Object_1405BAB90"
  ],
  "functions_verified": [
   "0x00000001405BAB90"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
  "imports": {},
- "source_sha256": "fd40aad721b2d61172b150573e73d3953d6e2ad39e4c27bb80896d315d2881c7",
+ "source_sha256": "a7aea707b99f19fd7005dadadc0fb5a54f804d216b641a18f3fdc3d0acfa8dfd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:52:41",
- "contributor": "claude-cloud",
- "chat": "2r-q7hd",
+ "time": "2026-12-19 21:58:27",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 14:03:06",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:12:48Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-19 22:12:15"
 }

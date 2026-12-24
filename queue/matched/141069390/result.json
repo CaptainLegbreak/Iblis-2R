@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141069390",
+ "target": "Owner_141069390::sub_0000000141069390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::Function_14007FF80, Function_14007FF80::~Function_14007FF80, ??_GFunction_14007FF80@@QEAAPEAXI@Z, Message_0000000141141380::Message_0000000141141380, LocalMessage_141069390::LocalMessage_141069390, LocalMessage_141069390::~LocalMessage_141069390, LocalMessage_141069390::set_18, LocalMessage_141069390::set_20, ??BLocalMessage_141069390@@QEBAAEBUMessage_0000000141141380@@XZ, KeptCallback_141069390::KeptCallback_141069390, KeptCallback_141069390::~KeptCallback_141069390, TupleCallback_141069390::TupleCallback_141069390, TupleCallback_141069390::~TupleCallback_141069390, TupleValues_141069390::TupleValues_141069390, TupleValues_141069390::~TupleValues_141069390, TupleMessage_141069390::TupleMessage_141069390, TupleOwner_141069390::TupleOwner_141069390, TupleOwner_141069390::TupleOwner_141069390, TupleOwner_141069390::~TupleOwner_141069390, Bound_141069390::Bound_141069390, Bound_141069390::Bound_141069390, Bound_141069390::~Bound_141069390, FunctionImpl_141069390::FunctionImpl_141069390, ?0UFunctionImpl_141069390"
+ ],
+ "functions_verified": [
+  "0x0000000141069390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19f03ac047b0a54c414bcff226261d5c9bd01f3cf58709658ec8cc32daf6c1ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:20:10",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:11:54Z",
+   "released": "2026-12-22 14:49:08Z",
+   "reason": "480 of 480 bytes, 8 differ: the allocated function object is in rbx, the original has it in rdi",
+   "compiles": 585,
+   "distance": 8,
+   "last_problem": "Owner_141069390::sub_0000000141069390: 8 byte(s) differ, first at +0x104: ours d8 48 8d 45 07 48 3b d8 / original f8 48 8d 45 07 48 3b f8",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:21:33"
+}

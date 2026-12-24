@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140819D00",
+ "target": "Vector_140819D00::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140819D00::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140819D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c7ed49284e3abad4bb6472fbc1ad6c9c6ec30c243c225d73f6d636acd028dcb",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 12:33:26",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

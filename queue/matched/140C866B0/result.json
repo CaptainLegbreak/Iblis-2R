@@ -2,44 +2,32 @@
  "status": "MATCHED",
  "va": "0x0000000140C866B0",
  "target": "sub_0000000140C866B0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x8c562d1d::D2UIPointStrc::D2UIPointStrc, ?A0x8c562d1d::D2UIRectStrc_1405F8000::D2UIRectStrc_1405F8000, GetRect_140C866B0, IsThird_140C866B0, IsThirdOnly_140C866B0, AddRow_140C866B0::operator(), FindTyped_140C866B0"
+ ],
  "functions_verified": [
+  "0x00000001405F8000",
   "0x0000000140C866B0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
+ "standin": [],
  "imports": {},
- "source_sha256": "9339c1ed579886f8ba20f1689763eda80342275793541c09ce63506f08c45c35",
+ "source_sha256": "e00f12f947a231dc88713aca1717ca5c34b753fb60b53a29a6a55abb49bd388f",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 09:03:23",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
- "attempts": 1,
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:08:46",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:17:34Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-23 20:26:29"
 }

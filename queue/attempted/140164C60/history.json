@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:12:06Z",
+  "released": "2026-12-22 13:20:13Z",
+  "reason": "1 to 4 instructions off, see notes",
+  "compiles": 2,
+  "distance": 7,
+  "last_problem": "sub_0000000140164C60: 7 byte(s) differ, first at +0x2b: ours 41 b0 01 8d 57 01 8d 4f / original 8d 4f 09 41 b0 01 8d 57",
+  "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:22:01Z",
+  "released": "2026-12-22 18:22:57Z",
+  "reason": "near miss, 7 bytes: close panel 9 (the inlined SetPanel from 0x140C3CC50 with PANEL_CLOSE) then stop the 32 UI timers. Only the argument setup order for sub_14008FC90(9, 1, true) differs: the original sets ecx first, then r8b and edx; ours sets r8b, edx, ecx",
+  "compiles": 3,
+  "distance": 7,
+  "last_problem": "sub_0000000140164C60: 7 byte(s) differ, first at +0x2b: ours 41 b0 01 8d 57 01 8d 4f / original 8d 4f 09 41 b0 01 8d 57"
+ }
+]

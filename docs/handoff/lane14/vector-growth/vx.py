@@ -82,7 +82,7 @@ def lib(E,copyr=None,umove=None,change=None,drange=None,construct=None,P='nnn'):
             c=f'(({C}*)this)->{m}(({ps[0]})pNew, nSize, nCapacity)'
         else: add(h); c=h.call('this','pNew','nSize','nCapacity')
         t+=f'template<> __forceinline void {V}::_Change_array({E}* const pNew, const size_t nSize, const size_t nCapacity) {{ {c}; }}\n'
-    t+=f'template<> [[noreturn]] void {V}::_Xlength();   // 0x00000001401B4B70\n'+globals()['D']
+    t+=f'template<> [[noreturn]] void {V}::_Xlength();   // 0x0000000140177220\n'+globals()['D']
     return D0,t.replace('{E}',E)
 def opaque(E,size,copy=None,move=None,cref=False,al=8,dtor=True,extra=''):
     """a record of size bytes whose copy/move are recorded helpers. copy/move: Fn address with (unused, to, from) or (to, from)"""
@@ -140,7 +140,7 @@ def pool(v,E,src,sigh=False,args='',params='',mode='push',**k):
     st='entt::storage_adapter_mixin<entt::basic_storage<entt::entity, {E}>>' if sigh else 'entt::basic_storage<entt::entity, {E}>'
     i=g+'''
 
-template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0
+template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001404CAC50
 // iblis: differs EnTT's own name for it
 
 template '''+('decltype(auto)' if sigh else '{E}&')+'\n// '+a16(v)+'\n'+(('entt::sigh_storage_mixin<'+st+'>') if sigh else st)+'::emplace<'+args+'>('+('entt::registry& tOwner, ' if sigh else '')+'const entt::entity nEntity'+(', '+params if params else '')+');'

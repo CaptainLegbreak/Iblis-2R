@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 05:47:03Z",
+  "reason": "large; not started this session"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:50:35Z",
+  "reason": "Ring-buffer advance like 140C13170/140C11B40 (see 140C11B40's notes) with another element message (0x40 bytes for 140C13A50); port from 140C11B40's best source."
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:25:23",
+  "released": "2026-12-12 06:28:14",
+  "reason": "not a game target: compiler-made SEH filter/unwind funclet of a runtime function (rbp = establisher frame, reads [rbp+0x48], tail-jumps to the runtime; no C++ source produces it under the fixed flags), in the runtime range; one compile only",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "sub_000000014151E814: ours is 11 bytes, the original is 26",
+  "best": true
+ }
+]

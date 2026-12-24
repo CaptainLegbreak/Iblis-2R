@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 20:53:57",
+  "released": "2026-12-19 20:58:20",
+  "reason": "scheduling: shared CheckMask tail sets edx before r9d, so case 334 keeps lea instead of in-place add; 6-byte miss",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_0000000140447D00: ours is 418 bytes, the original is 417",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 03:07:06Z",
+  "released": "2026-12-24 03:09:31Z",
+  "reason": "ONE fresh-owner literal SkillItem2232 scoped334locals/228+528mutations/fullGetBase+Validate hypothesis negative418raw/411norm vs417; sameold6groups LEA/ADD coordinate/cache andsharedmask order, equivrefused4/6instructions. Allsixinputs/size2wrapper/oneassert retained; nofurtherRAgrammar.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140447D00: ours is 418 bytes, the original is 417"
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140188130",
+ "target": "sub_0000000140188130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalInt_140C567B0::OptionalInt_140C567B0, Slots_140188130::operator[], Map_140188130::Hash, Map_140188130::Find, Map_140188130::GetInt"
+ ],
+ "functions_verified": [
+  "0x0000000140188130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "16a490466dd8a916816e71c5e08390c117761c679570e5952c6e943e586254a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:55:43",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:11:06Z",
+   "released": "2026-12-22 08:17:12Z",
+   "reason": "slot-array addressing folds differently; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 1008,
+   "last_problem": "sub_0000000140188130: ours is 275 bytes, the original is 285",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:44"
+}

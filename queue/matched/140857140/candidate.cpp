@@ -1,23 +1,31 @@
-struct Owner_1408571F0;
-void sub_00000001408571F0(Owner_1408571F0* pMember);   // 0x00000001408571F0
-void Member_140079D20(char* pMember);   // 0x0000000140085E30
-// iblis: differs this caller passes only the first argument
-struct sub_000000014088AB50_List;
-void sub_000000014088AB50(sub_000000014088AB50_List* pList);   // 0x000000014088AB50
-struct Object_00000001409A2FA0;
-void sub_0000000140855A40(Object_00000001409A2FA0* pElement);   // 0x0000000140855A40
-// 0x0000000140857140
-void sub_0000000140857140(char* pThis)
+// Asks a type-erased holder for its type; when it holds the expected type, takes the object and passes it on.
+struct TypeInfo_140857140
 {
-    sub_00000001408571F0((Owner_1408571F0*)(pThis + 0x6C0));
-    Member_140079D20(pThis + 0x698);
-    sub_000000014088AB50((sub_000000014088AB50_List*)(pThis + 0x680));
-    sub_0000000140855A40((Object_00000001409A2FA0*)(pThis + 0x5D0));
-    sub_0000000140855A40((Object_00000001409A2FA0*)(pThis + 0x4C8));
-    char* pEntry = pThis + 0x4C0;
-    for (unsigned long long n = 4; n; --n)
+    int n0 = 0;
+    int nTypeId = 0;   // 0x04
+    struct { void* p0; void* p8; } tData{};   // 0x08
+};
+
+struct Holder_140857140
+{
+    void* (*pfnHandler)(int nOp, Holder_140857140* pHolder, void* pOut);
+};
+
+int sub_000000014085B460();   // 0x000000014085B460
+struct D2EventDispatcher;
+void sub_0000000140177610(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x0000000140177610
+
+// 0x0000000140857140
+void sub_0000000140857140(Holder_140857140* pHolder, void* pArg1, void* pArg2, void* pArg3)
+{
+    void* pObject = nullptr;
+    TypeInfo_140857140 tInfo;
+    pHolder->pfnHandler(8, pHolder, &tInfo);
+    sub_000000014085B460();
+    if (tInfo.nTypeId == sub_000000014085B460())
     {
-        pEntry -= 0x130;
-        sub_00000001408571F0((Owner_1408571F0*)pEntry);
+        void* (*pfnHandler)(int, Holder_140857140*, void*) = pHolder->pfnHandler;
+        pObject = pfnHandler(4, pHolder, nullptr);
     }
+    sub_0000000140177610((D2EventDispatcher*)pObject, pArg1, (const int*)pArg2, (const int*)pArg3);
 }

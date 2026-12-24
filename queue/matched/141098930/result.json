@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141098930",
+ "target": "sub_0000000141098930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set_140138B30::Hash, Set_140138B30::Find, Object_1410C15B0::Reset, Object_1410C15B0::Release, Object_1410C15B0::operator=, Object_1410C15B0::~Object_1410C15B0"
+ ],
+ "functions_verified": [
+  "0x0000000140138B30",
+  "0x0000000141098930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x64",
+   "callee": "0x00000001410C1550",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  },
+  {
+   "at": "+0x76",
+   "callee": "0x00000001410C1550",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x28]",
+   "bytes": "488d4c2428"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "91e0e5ba710b259d153f62793f9d97445f4f841d92df6cdd61f8485efdab7593",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:36:09",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:37:35"
+}

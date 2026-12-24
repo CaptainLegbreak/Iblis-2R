@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A2510",
+ "target": "Event_1410A2510::Broadcast",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GrowArray_1400D6190::GrowArray_1400D6190, GrowArray_1400D6190::~GrowArray_1400D6190, GrowArray_1400D6190::Reserve, GrowArray_1400D6190::begin, GrowArray_1400D6190::end, GrowArray_1400D6190::Add, Listener_1410A2510::Get, Listener_1410A2510::operator(), Iterator_1410A2510::Iterator_1410A2510, Iterator_1410A2510::SkipEmpty, Iterator_1410A2510::Next, Map_1410A2510::First, Map_1410A2510::Bucket, Map_1410A2510::Find, Map_1410A2510::End, Map_1410A2510::Begin, Section_1410A2510::Enter, Section_1410A2510::Leave, Lock_1410A2510::Lock_1410A2510, Lock_1410A2510::~Lock_1410A2510, Event_1410A2510::Collect"
+ ],
+ "functions_verified": [
+  "0x00000001410A2510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "274d7a765b19298e5db33bbed9d0d3ab4a73d116622add7089969a6d3fec29ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:21:01",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

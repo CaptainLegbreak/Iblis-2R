@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F39BC0",
+ "target": "sub_0000000140F39BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Release_140F39BC0, Object_140F39BC0::~Object_140F39BC0, ??_GObject_140F39BC0@@QEAAPEAXI@Z, Delete_140F39BC0"
+ ],
+ "functions_verified": [
+  "0x0000000140F39BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fdac6177dc99611f3c8d9bbd82332a1db6f534e081970faa8f246ad02b158515",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:33:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:25:46",
+   "released": "2026-12-17 00:29:33",
+   "reason": "159B10 scheduling bytes sameF50630 hook/free family; missing commonzeroEDX before hooktest, no fake secondformal",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "sub_0000000140F39BC0: 10 byte(s) differ, first at +0x38: ours 48 8b cf 48 85 c0 74 06 / original 33 d2 48 8b cf 48 85 c0",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

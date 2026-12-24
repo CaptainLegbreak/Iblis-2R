@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400A8C80",
+ "target": "sub_00000001400A8C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cast, GAME_IsExpansion, UNITS_GetVersion, ITEMPKT_GetUnitX, ITEMPKT_GetUnitY, INVENTORY_GetCursorItem, ITEMS_GetExtraData, INVENTORY_ClearCursorItem, INV_QuestCodeUpdate, As, As"
+ ],
+ "functions_verified": [
+  "0x00000001400A8C80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x000000014023E300",
+   "name": "sub_000000014023E300",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x4f",
+   "callee": "0x000000014023ED00",
+   "name": "sub_000000014023ED00",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x2c0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c1abbd143afb8bf54235dee875e9bbfd7e8d1d063e1aa88bea5c8263c2404443",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:25:19",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:05:02Z",
+   "released": "2026-12-23 23:27:54Z",
+   "reason": "byte-equal once dropped arguments 0x14023E300/6 and 0x14023ED00/2 are in the table (asked); source in docs/handoff/lane8osc/waiting",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Cast, GAME_IsExpansion, UNITS_GetVersion, ITEMPKT_GetUnitX, ITEMPKT_GetUnitY, INVENTORY_GetCursorItem, ITEMS_GetExtraData, INVENTORY_ClearCursorItem, INV_QuestCodeUpdate, As, As",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AB3170",
+ "target": "sub_0000000140AB3170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owned_0000000140AB3170::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140AB3170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b55104d5c2bc3cbc14e605af5197ca8f75c5c21f574ca615744a8ad45efe90d8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 12:53:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

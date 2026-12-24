@@ -1,0 +1,53 @@
+[
+ {
+  "chat": "2r-6r2d",
+  "contributor": "claude",
+  "claimed": "2026-12-11 20:05:35",
+  "released": "2026-12-11 20:16:36",
+  "reason": "4 bytes differ from +0x10: eax/edx swapped (original keeps the flag in eax and 1 in edx, cmove eax,edx); the volatile global gives the right order, 12 local/ternary/helper shapes all keep the swap",
+  "compiles": 22,
+  "distance": 4,
+  "last_problem": "sub_000000014014DD20: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00",
+  "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:53:04",
+  "released": "2026-12-13 23:57:59",
+  "reason": "Still the eax/edx swap (4 bytes). New tries on top of the earlier notes: != with g as the else arm, a bool local defaulting to true with a conditional overwrite, named bOld/bTrue locals in a ternary, a mixed | form. None changes the register choice.",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_000000014014DD20: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 06:53:11Z",
+  "released": "2026-12-21 07:06:04Z",
+  "reason": "4 bytes: cmove register swap (flag/constant); volatile global fixes load order but not cmove regs; variants tried, see NOTES",
+  "compiles": 24,
+  "distance": 4,
+  "last_problem": "sub_000000014014DD20: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:20:20Z",
+  "released": "2026-12-21 09:50:42Z",
+  "reason": "4 bytes differ, only a register swap: original has flag in eax and 1 in edx (cmove eax,edx), ours reversed; see NOTES.md",
+  "compiles": 136,
+  "distance": 4,
+  "last_problem": "sub_000000014014DD20+0x26: g_0000000141DEBB3D is marked 0x141debb3d but the original uses 0x10ce4c97b"
+ },
+ {
+  "chat": "2r-cm01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:51:24Z",
+  "released": "2026-12-21 13:10:05Z",
+  "reason": "close-miss sweep: tried 14 forms; same 4-byte eax/edx cmove swap. See work/scan/close_miss_forms.md",
+  "compiles": 38,
+  "distance": 4,
+  "last_problem": "sub_000000014014DD20: 4 byte(s) differ, first at +0x10: ours 15 00 00 00 00 b8 01 00 / original 05 78 a7 d5 01 ba 01 00"
+ }
+]

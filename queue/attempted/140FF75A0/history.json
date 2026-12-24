@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:52:32",
+  "released": "2026-12-17 07:59:22",
+  "reason": "Six probes: actual approximate log2-exp2 polynomial source flat237/native243, constant hoist and vector roles differ. Natural helper boundaries and scalar/intrinsic bitcasts bounded; barrier phase variant removed. Retained barrier-free237 source and full notes, not sole relocation issue.",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_0000000140FF75A0: ours ends after 237 bytes, but the original continues (next byte dc)"
+ }
+]

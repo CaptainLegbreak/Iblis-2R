@@ -1,63 +1,82 @@
-// Sets the object's error text (string at +0x80) to " Bind error: " followed by the given text.
-struct String_140035890
+// Source by chat 2r-s48u (claude-cloud-l2), released as a near miss; it matches since match.py learned more of what link-time code generation does.
+// A callable slot: 1 alone is empty.
+struct Payload_1412F4B00
 {
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];               // 0x18
+    unsigned long long nValue;              // 0x00
+    char aStorage[0x20];                    // 0x08
+};
+struct EmptyPayload_141326950 : Payload_1412F4B00
+{
+    __forceinline EmptyPayload_141326950() : Payload_1412F4B00() { nValue = 1; }
 };
 
-struct TextPair_140603940
-{
-    const char* pText;              // 0x00
-    unsigned long long nLength;     // 0x08
-};
-
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
-// iblis: differs returns the string pointer in rax; the verified declarations take void and have no return value
-void* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-// iblis: differs typed view of the process allocator; the verified definition returns IAllocator_415AEB00*
-
-struct String_140088E90
+// Blizzard's string, empty in its inline buffer.
+struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bLocal : 1;
+    unsigned long long bNotOwned : 1;
     char aBuffer[16];                       // 0x18
-
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
-};
-
-inline void FreeString_14137FBB0(String_140035890* pString)
-{
-    if ((pString->nCapacity & 0x8000000000000000ULL) == 0)
+    __forceinline String_1400357E0()
     {
-        char* pData = pString->pData;
-        void* pAllocator = sub_0000000140BB4BD0();
-        void** pVtable = *(void***)pAllocator;
-        ((void (*)(void*, char*))pVtable[4])(pAllocator, pData);
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0xF;
+        bNotOwned = 1;
+        aBuffer[0] = 0;
     }
-}
-
-struct Connection_14137FBB0
-{
-    char unk0x00[0x80];
-    String_140088E90 tError;                // 0x80
 };
 
+struct Object_141326F00;
+struct ITarget_141326950
+{
+    virtual void Slot0();
+    virtual void Send(Object_141326F00* pRequest);
+};
+struct Object_1413250D0;
+
+struct Shared_141326950
+{
+    void* pObject;
+    void* pShared;
+    __forceinline Shared_141326950() : pObject(nullptr), pShared(nullptr) {}
+};
+
+// A request: its number, its type's id and its callbacks.
+struct Request_141326950
+{
+    int nState;                             // 0x00
+    int nId;                                // 0x04
+    unsigned int nTypeId;                   // 0x08
+    void* pTarget;                          // 0x10
+    EmptyPayload_141326950 tCallback18;     // 0x18
+    EmptyPayload_141326950 tCallback40;     // 0x40
+    String_1400357E0 tString68;             // 0x68
+    String_1400357E0 tString90;             // 0x90
+    EmptyPayload_141326950 tCallbackB8;     // 0xB8
+    Shared_141326950 tOwner;                // 0xE0
+
+    __forceinline Request_141326950(int n, void* p) : nState(0), nId(n), nTypeId(0xE0C9A88C), pTarget(p) {}
+};
+
+void sub_0000000141380490(Object_141326F00* pThis, Payload_1412F4B00& tHandler);   // 0x0000000141380490
+void sub_00000001413250D0(Object_1413250D0* pThis);   // 0x00000001413250D0
+
+struct Client_141326950
+{
+    int nId;                                // 0x00
+    ITarget_141326950* pChannel;            // 0x08
+
+    void sub_000000014137FBB0(void* pTarget, Payload_1412F4B00& tHandler);
+};
+
+// Sends a request about pTarget whose answer goes to tHandler.
 // 0x000000014137FBB0
-void sub_000000014137FBB0(Connection_14137FBB0* pThis, const TextPair_140603940* pText)
+void Client_141326950::sub_000000014137FBB0(void* pTarget, Payload_1412F4B00& tHandler)
 {
-    String_140035890 tMessage;
-    {
-        String_140035890 tPrefix;
-        sub_000000014005CDA0(&tPrefix, " Bind error: ", 13);
-        String_140035890* pJoined = sub_000000014005F130(&tPrefix, pText->pText, pText->nLength);
-        sub_000000014005CDA0(&tMessage, pJoined->pData, pJoined->nSize);
-        FreeString_14137FBB0(&tPrefix);
-    }
-    pThis->tError.MoveFrom(*(String_140088E90*)&tMessage);
-    FreeString_14137FBB0(&tMessage);
+    Request_141326950 tRequest(nId, pTarget);
+    sub_0000000141380490((Object_141326F00*)&tRequest, tHandler);
+    pChannel->Send((Object_141326F00*)&tRequest);
+    sub_00000001413250D0((Object_1413250D0*)&tRequest);
 }

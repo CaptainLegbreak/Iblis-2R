@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140758090",
+ "target": "sub_0000000140758090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MemberIterator_140066420::MemberIterator_140066420, JsonIterator_140758090::JsonIterator_140758090, JsonIterator_140758090::operator->, Object_140066420::GetMembers, Object_140066420::MemberEnd, GetFloat, Raw12::Raw12, Zero12"
+ ],
+ "functions_verified": [
+  "0x0000000140758090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dc8222c99091984818a9f92581dd8b43aaeafa1c98becaed5ad0c316e716abc5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:52:29",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:45:29Z",
+   "released": "2026-12-22 18:14:51Z",
+   "reason": "not matched: register allocation (found member kept in rsi, mask in r14)",
+   "compiles": 12,
+   "distance": 1003,
+   "last_problem": "sub_0000000140758090: ours is 357 bytes, the original is 360",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

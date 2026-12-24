@@ -5,36 +5,36 @@ def e(v,*a,**k):
 MV='''    InPlaceArray(InPlaceArray&& tOther) : InPlaceArray() { %s; }
 '''
 def ip(call): return IP.replace('};\n',MV%call+'};\n') if call else IP
-D57=Fn('14057ED20')
+D57=Fn('140510310')
 IP57=lambda : None
-e('1405C5A60','Record_1405D0510','''#include <memory>
-@1@struct Record_1405D0510
+e('140556EB0','Record_140561960','''#include <memory>
+@1@struct Record_140561960
 {
     void* pFirst@0@;                                   // 0x00
     std::unique_ptr<void, void (*)(void*)> tOwned;  // 0x08, the deleter, then the pointer
     void* aData[3];                                 // 0x18
 };
-'''.replace('#include <memory>\n',''),[['']],Ps=PA,arg='m',umove=('1405D0510',3),copyr='move',change='inline') if 0 else None
-e('1405C5A60','Record_1405D0510','''#include <memory>
+'''.replace('#include <memory>\n',''),[['']],Ps=PA,arg='m',umove=('140561960',3),copyr='move',change='inline') if 0 else None
+e('140556EB0','Record_140561960','''#include <memory>
 #include <functional>
-struct Record_1405D0510
+struct Record_140561960
 {
     void* pFirst;                                   // 0x00
     @0@  // 0x08, the deleter, then the pointer
     void* aData[3];                                 // 0x18
     @1@
 };
-''',[['std::unique_ptr<void, void (*)(void*)> tOwned;'],['','Record_1405D0510(Record_1405D0510&& t) : pFirst(t.pFirst), tOwned(std::move(t.tOwned)) { aData[0] = t.aData[0]; aData[1] = t.aData[1]; aData[2] = t.aData[2]; }']],Ps=PA,arg='m',umove=('1405D0510',3),copyr='move',change='inline')
-e('1405B6BE0','Element_1405BB780','''#include <xmmintrin.h>
+''',[['std::unique_ptr<void, void (*)(void*)> tOwned;'],['','Record_140561960(Record_140561960&& t) : pFirst(t.pFirst), tOwned(std::move(t.tOwned)) { aData[0] = t.aData[0]; aData[1] = t.aData[1]; aData[2] = t.aData[2]; }']],Ps=PA,arg='m',umove=('140561960',3),copyr='move',change='inline')
+e('140548110','Element_14054CCB0','''#include <xmmintrin.h>
 struct Vector4 { __m128 v; @0@ };
 struct Row2 { __m128 a, b; };
-struct Element_1405BB780
+struct Element_14054CCB0
 {
     @1@
     @2@
 };
-''',[['','Vector4() {}','Vector4() : v(_mm_setzero_ps()) {} Vector4(const Vector4& t) : v(t.v) {}'],['Vector4 a, b, c, d, e, f;','Row2 a, b, c;','Vector4 a[6];','__m128 a, b, c, d, e, f;'],['','Element_1405BB780() {} Element_1405BB780(const Element_1405BB780& t) = default;','int nDummy() const { return 0; } Element_1405BB780(const Element_1405BB780&) = default; Element_1405BB780& operator=(const Element_1405BB780&);']],Ps=PA,arg='c',umove='inline',copyr='inline',change='1405BB780')
-e('1405B69A0','Record_1405BB710','''extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+''',[['','Vector4() {}','Vector4() : v(_mm_setzero_ps()) {} Vector4(const Vector4& t) : v(t.v) {}'],['Vector4 a, b, c, d, e, f;','Row2 a, b, c;','Vector4 a[6];','__m128 a, b, c, d, e, f;'],['','Element_14054CCB0() {} Element_14054CCB0(const Element_14054CCB0& t) = default;','int nDummy() const { return 0; } Element_14054CCB0(const Element_14054CCB0&) = default; Element_14054CCB0& operator=(const Element_14054CCB0&);']],Ps=PA,arg='c',umove='inline',copyr='inline',change='14054CCB0')
+e('140547ED0','Record_14054CC40','''extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 struct RefCount
 {
@@ -70,38 +70,38 @@ struct WeakRef
 };
 struct Vector3 { float x, y, z; };
 struct Quaternion { float x, y, z, w; };
-struct Record_1405BB710
+struct Record_14054CC40
 {
     void* pFirst;                // 0x00
     WeakRef tOwner;              // 0x08
     Vector3 tPosition;           // 0x18
     Quaternion tRotation;        // 0x24
 };
-''',[['']],Ps=PA,arg='m',umove='1405BB710',copyr='loop',change='inline')
-e('1405B6520','Record_1405BB5F0',ip(D57.call('this','&tOther')).replace('template <int',''+Fn('14057ED20').decl()+'template <int',1)+'''struct Record_1405BB5F0
+''',[['']],Ps=PA,arg='m',umove='14054CC40',copyr='loop',change='inline')
+e('140547A50','Record_14054CB20',ip(D57.call('this','&tOther')).replace('template <int',''+Fn('140510310').decl()+'template <int',1)+'''struct Record_14054CB20
 {
     InPlaceArray<0x40, 4> tItems;   // 0x00
     int nValue;                     // 0x58
     void* pValue;                   // 0x60
 
-    Record_1405BB5F0(const Record_1405BB5F0& tOther);
-    Record_1405BB5F0(Record_1405BB5F0&& tOther) @0@ {}
-    ~Record_1405BB5F0();
+    Record_14054CB20(const Record_14054CB20& tOther);
+    Record_14054CB20(Record_14054CB20&& tOther) @0@ {}
+    ~Record_14054CB20();
 };
-''',[[': tItems(static_cast<InPlaceArray<0x40, 4>&&>(tOther.tItems)), nValue(tOther.nValue), pValue(tOther.pValue)']],Ps=PA,arg='m',umove='1405BB5F0',copyr='loop',change='inline',drange='1405973C0',construct=('1405587A0','c'))
-e('1405B6390','Record_1405C0740',ip('sub_00000001401B05F0(reinterpret_cast<Array_1401B05F0*>(this), reinterpret_cast<Array_1401B05F0*>(&tOther))').replace('// An array','struct Array_1401B05F0;\nvoid sub_00000001401B05F0(Array_1401B05F0* pThis, Array_1401B05F0* pOther);   // 0x00000001401B05F0\n// An array',1)+'''struct Material_1408F88A0
+''',[[': tItems(static_cast<InPlaceArray<0x40, 4>&&>(tOther.tItems)), nValue(tOther.nValue), pValue(tOther.pValue)']],Ps=PA,arg='m',umove='14054CB20',copyr='loop',change='inline',drange='140528A90',construct=('1404E9F00','c'))
+e('1405478C0','Record_140551CD0',ip('sub_0000000140172CA0(reinterpret_cast<Array_140172CA0*>(this), reinterpret_cast<Array_140172CA0*>(&tOther))').replace('// An array','struct Array_140172CA0;\nvoid sub_0000000140172CA0(Array_140172CA0* pThis, Array_140172CA0* pOther);   // 0x0000000140172CA0\n// An array',1)+'''struct Material_1408874B0
 {
     void* aData[0x70 / 8];
 
-    Material_1408F88A0(Material_1408F88A0&& tOther);   // 0x00000001408F88A0
-    ~Material_1408F88A0();
+    Material_1408874B0(Material_1408874B0&& tOther);   // 0x00000001408874B0
+    ~Material_1408874B0();
 };
-struct Record_1405C0740
+struct Record_140551CD0
 {
     int nValue;                       // 0x00
-    Material_1408F88A0 tMaterial;     // 0x08
+    Material_1408874B0 tMaterial;     // 0x08
     InPlaceArray<0x1C0, 4> tItems;    // 0x78
 
-    Record_1405C0740(Record_1405C0740&&) = default;
+    Record_140551CD0(Record_140551CD0&&) = default;
 };
-''',[['']],Ps=PA,arg='m',umove=('1405C0740',3),copyr='move',change='1405BB550')
+''',[['']],Ps=PA,arg='m',umove=('140551CD0',3),copyr='move',change='14054CA80')

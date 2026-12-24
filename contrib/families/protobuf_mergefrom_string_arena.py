@@ -1,8 +1,8 @@
 """Generated protobuf 2.6 MergeFrom wrappers with pointer string fields.
 
 These are the CHECK_NE wrappers whose string fields are pointers to a shared
-ProtoString singleton (g_141DEAF58). A present string field is given its own
-ProtoString on first use, then assigned with sub_140069E00. Scalar fields use
+ProtoString singleton (g_141CFBD30). A present string field is given its own
+ProtoString on first use, then assigned with sub_1400648B0. Scalar fields use
 the same has_/set_ accessor shape as protobuf_mergefrom_string.py.
 
   python contrib/families/protobuf_mergefrom_string_arena.py scan
@@ -16,15 +16,15 @@ import protobuf_mergefrom as pm
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-COND_STR = 0x1417487E8
-APPEND = 0x14005F130
-STR_ASSIGN = 0x140069E00
-SKIP = {0x14156DEB0, 0x14157AA18}
-ALLOWED_CALLS = {APPEND, 0x140A6BF50, 0x140BB4BD0, STR_ASSIGN}
+COND_STR = 0x14165BDF8
+APPEND = 0x14005EEE0
+STR_ASSIGN = 0x1400648B0
+SKIP = {0x1414DF870, 0x1414E816C}
+ALLOWED_CALLS = {APPEND, 0x1409F2240, 0x140B3AC60, STR_ASSIGN}
 FORMS = ['method', 'call']
 TYPES = {'u8': ('unsigned char', 1), 'u16': ('unsigned short', 2),
          'u32': ('unsigned int', 4), 'u64': ('unsigned long long', 8),
-         'f32': ('float', 4), 'f64': ('double', 8), 'str': ('ProtoString_1413B9650*', 8)}
+         'f32': ('float', 4), 'f64': ('double', 8), 'str': ('ProtoString_14132B2C0*', 8)}
 
 
 def rip_target(i):
@@ -203,27 +203,27 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
+extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_0000000141E3F510)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_0000000141E3F448.pVtbl = g_000000014169B820;
+        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
     }
-    return g_0000000141F2E780;
+    return g_0000000141E3F510;
 }
 
-struct ProtoString_1413B9650
+struct ProtoString_14132B2C0
 {
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aInline[0x10];
-    ProtoString_1413B9650()
+    ProtoString_14132B2C0()
     {
         nSize = 0;
         pData = aInline;
@@ -231,8 +231,8 @@ struct ProtoString_1413B9650
         aInline[0] = 0;
     }
 };
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct ProtoString_Typed
@@ -243,7 +243,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     %s
 };
-''' % ('void Append(const ProtoString_Typed& from)\n    {\n        sub_000000014005F130(this, from.pData, from.nSize);\n    }' if form == 'method' else '')
+''' % ('void Append(const ProtoString_Typed& from)\n    {\n        sub_000000014005EEE0(this, from.pData, from.nSize);\n    }' if form == 'method' else '')
     prefix = prefix + extra
     fields = parsed['fields']
     lines = ['struct %s' % M, '{', '    unsigned char head[8];', '    ProtoString_Typed field_8;']
@@ -271,17 +271,17 @@ struct ProtoString_Typed
         for f in sorted(fields, key=lambda x: x['off']):
             ty, width = TYPES[f['kind']]
             if f['kind'] == 'str':
-                lines.append('    void set_%x(ProtoString_1413B9650* pValue)' % f['off'])
+                lines.append('    void set_%x(ProtoString_14132B2C0* pValue)' % f['off'])
                 lines.append('    {')
                 lines.append('        has_bits |= %du;' % f['mask'])
-                lines.append('        if (f_%x == g_0000000141DEAF58)' % f['off'])
+                lines.append('        if (f_%x == g_0000000141CFBD30)' % f['off'])
                 lines.append('        {')
-                lines.append('            f_%x = new (GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10)) ProtoString_1413B9650();' % f['off'])
+                lines.append('            f_%x = new (GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10)) ProtoString_14132B2C0();' % f['off'])
                 lines.append('        }')
-                lines.append('        ProtoString_1413B9650* pString = f_%x;' % f['off'])
+                lines.append('        ProtoString_14132B2C0* pString = f_%x;' % f['off'])
                 lines.append('        if (pString != pValue)')
                 lines.append('        {')
-                lines.append('            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);')
+                lines.append('            sub_00000001400648B0(pString, pValue->pData, pValue->nSize);')
                 lines.append('        }')
                 lines.append('    }')
             else:
@@ -306,7 +306,7 @@ struct ProtoString_Typed
     if form == 'method':
         lines.append('    field_8.Append(from.field_8);')
     else:
-        lines.append('    sub_000000014005F130(&this->field_8, from.field_8.pData, from.field_8.nSize);')
+        lines.append('    sub_000000014005EEE0(&this->field_8, from.field_8.pData, from.field_8.nSize);')
     lines.append('}')
     return prefix + '\n'.join(lines) + '\n'
 

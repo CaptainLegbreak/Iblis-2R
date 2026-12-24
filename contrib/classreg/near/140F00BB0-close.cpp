@@ -1,31 +1,31 @@
 // iblis: std:c++17
 #include <emmintrin.h>
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
+typedef void* (*Alloc_141CF8060)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern Alloc_141CF8060 g_0000000141CF8060;   // 0x0000000141CF8060
+void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x0000000140771E50
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
-typedef void (*Free_141DE7278)(void* pMemory, int nFlags);
-extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+typedef void (*Free_141CF8068)(void* pMemory, int nFlags);
+extern Free_141CF8068 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
 // The free hook when one is installed, the default release otherwise.
-// 0x00000001407E3010
+// 0x0000000140771EF0
 inline void FreeMemory(void* pMemory, int nFlags = 0)
 {
     if (!pMemory)
         return;
-    if (g_0000000141DE7278)
-        g_0000000141DE7278(pMemory, nFlags);
+    if (g_0000000141CF8068)
+        g_0000000141CF8068(pMemory, nFlags);
     else
-        sub_00000001407E3030(pMemory, nFlags);
+        sub_0000000140771F10(pMemory, nFlags);
 }
 
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
-    return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
+    return g_0000000141CF8060 ? g_0000000141CF8060(nSize, nAlignment, nFlags) : sub_0000000140771E50(nSize, nAlignment, nFlags);
 }
 
 inline void* operator new(unsigned long long nSize, int) noexcept { return AllocateObject(nSize, 8); }
@@ -64,8 +64,8 @@ struct ClassInfo
 
     ClassInfo() : szCategory("General"), n1C(0) {}
 
-    void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
-    void Finish(void* pObject);   // 0x00000001407ECE20
+    void AddMember(MemberInfo* pMember);   // 0x000000014077BC90
+    void Finish(void* pObject);   // 0x000000014077BD00
 };
 
 inline ClassInfo* NewClassInfo()
@@ -74,34 +74,34 @@ inline ClassInfo* NewClassInfo()
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
 
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
-struct Pair_1407EED70
+struct Pair_14077DC50
 {
     void* p0;   // 0x00
     void* p8;   // 0x08
 };
 
-struct Settings_1407EED70
+struct Settings_14077DC50
 {
     unsigned int nFlags;        // 0x00
     char pad04[0x4];
-    Pair_1407EED70 tPair08;     // 0x08
-    Pair_1407EED70 tPair18;     // 0x18
-    Pair_1407EED70 tPair28;     // 0x28
-    Pair_1407EED70 tPair38;     // 0x38
+    Pair_14077DC50 tPair08;     // 0x08
+    Pair_14077DC50 tPair18;     // 0x18
+    Pair_14077DC50 tPair28;     // 0x28
+    Pair_14077DC50 tPair38;     // 0x38
     char pad48[0x8];
     int n50;                    // 0x50
     char pad54[0x4];
     void* p58;                  // 0x58
 };
 
-struct Settings_140F07D70;
-void sub_0000000140F07D70(Settings_140F07D70* pThis, Settings_140F07D70* pOther);   // 0x0000000140F07D70
+struct Settings_140E83A40;
+void sub_0000000140E83A40(Settings_140E83A40* pThis, Settings_140E83A40* pOther);   // 0x0000000140E83A40
 
 // Copies every field the source sets over this one and merges its flags.
-// 0x00000001407EED70
-static __declspec(noinline) void sub_00000001407EED70(Settings_1407EED70* pThis, const Settings_1407EED70* pOther)
+// 0x000000014077DC50
+static __declspec(noinline) void sub_000000014077DC50(Settings_14077DC50* pThis, const Settings_14077DC50* pOther)
 {
     if (pOther->p58)
         pThis->p58 = pOther->p58;
@@ -139,8 +139,8 @@ struct Guid
 };
 
 // A member's kind; the top bit marks a list.
-struct Settings_140F07AF0;
-void sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther);   // 0x0000000140F07AF0
+struct Settings_140E837C0;
+void sub_0000000140E837C0(Settings_140E837C0* pThis, Settings_140E837C0* pOther);   // 0x0000000140E837C0
 
 // One reflected member. Its fluent operators add the next member to the same class and return it.
 struct MemberInfo
@@ -162,7 +162,7 @@ struct MemberInfo
     }
 
     __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_0000000141645A60), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
@@ -170,7 +170,7 @@ struct MemberInfo
     // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
-        pVtbl = g_00000001417320E0;
+        pVtbl = g_0000000141645A60;
         pValue = pValueIn;
         SetKind(nKindIn, bList);
         szName = szNameIn;
@@ -183,33 +183,33 @@ struct MemberInfo
     // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
     {
-        sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);
+        sub_000000014077DC50((Settings_14077DC50*)((char*)this + 0x40), (const Settings_14077DC50*)&tSettings);
         return this;
     }
 
-    MemberInfo* sub_0000000140F06F30(const char* szName, void* pValue);   // 0x0000000140F06F30
+    MemberInfo* sub_0000000140E82C00(const char* szName, void* pValue);   // 0x0000000140E82C00
     // Joins the settings of an on/off member with this one's.
     MemberInfo* Apply(const struct SwitchSettings& tSettings)
     {
-        sub_0000000140F07D70((struct Settings_140F07D70*)((char*)this + 0x40), (struct Settings_140F07D70*)&tSettings);
+        sub_0000000140E83A40((struct Settings_140E83A40*)((char*)this + 0x40), (struct Settings_140E83A40*)&tSettings);
         return this;
     }
 
     // Joins the settings of a whole number member with this one's.
-    MemberInfo* sub_0000000140F072E0(const struct IntSettings& tOther);   // 0x0000000140F072E0
+    MemberInfo* sub_0000000140E82FB0(const struct IntSettings& tOther);   // 0x0000000140E82FB0
     // The same where the compiler put it in place.
     __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);
 
     // Joins the settings of a number member with this one's.
     MemberInfo* Apply(const struct NumberSettings& tSettings)
     {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
+        sub_0000000140E837C0((struct Settings_140E837C0*)((char*)this + 0x40), (struct Settings_140E837C0*)&tSettings);
         return this;
     }
 
     MemberInfo* Apply(const struct IntSettings& tSettings)
     {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
+        sub_0000000140E837C0((struct Settings_140E837C0*)((char*)this + 0x40), (struct Settings_140E837C0*)&tSettings);
         return this;
     }
 
@@ -232,25 +232,25 @@ struct MemberInfo
     }
 };
 
-struct Member_140F079B0 : MemberInfo
+struct Member_140E83680 : MemberInfo
 {
     char aUnk40[0x80];                  // 0x40
 
-    Member_140F079B0(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140F079B0
+    Member_140E83680(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140E83680
 };
 
-struct Member_140F07A50 : MemberInfo
+struct Member_140E83720 : MemberInfo
 {
     char aUnk40[0x88];                  // 0x40
 
-    Member_140F07A50(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140F07A50
+    Member_140E83720(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140E83720
 };
 
 struct IntMember : MemberInfo
 {
     char aUnk40[0x88];                  // 0x40
 
-    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA550
+    IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140779430
 };
 
 // Adds a class's first member.
@@ -288,7 +288,7 @@ struct Storage
 struct Slot
 {
     long long nValue;                   // 0x00
-    Slot();   // 0x00000001407E3970
+    Slot();   // 0x0000000140772850
 };
 
 // A member's settings when it keeps two strings.
@@ -347,15 +347,15 @@ struct Traits78
     __forceinline Traits78() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
-extern const char g_00000001417AFC40[];   // 0x00000001417AFC40
-extern long long g_0000000141E0ED78;   // 0x0000000141E0ED78
+extern const char g_00000001416C2640[];   // 0x00000001416C2640
+extern long long g_0000000141D1FB48;   // 0x0000000141D1FB48
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40;
+        pVtbl = g_00000001416C2640;
     }
 };
 
@@ -366,19 +366,19 @@ struct Member1 : Member1Base
     __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
         : Member1Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0ED78;
+        tTraits.p48 = &g_0000000141D1FB48;
     }
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
-extern long long g_0000000141E0EE88;   // 0x0000000141E0EE88
+extern const char g_0000000141668D70[];   // 0x0000000141668D70
+extern long long g_0000000141D1FC58;   // 0x0000000141D1FC58
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member2Base : MemberInfo
 {
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141668D70;
     }
 };
 
@@ -389,19 +389,19 @@ struct Member2 : Member2Base
     __forceinline Member2(ClassInfo* pClass, const char* szName, void* pValue)
         : Member2Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0EE88;
+        tTraits.p48 = &g_0000000141D1FC58;
     }
 };
 
-extern const char g_0000000141755E28_Second[];   // 0x0000000141755E28
-extern long long g_0000000141E0ED78;   // 0x0000000141E0ED78
+extern const char g_0000000141668D70_Second[];   // 0x0000000141668D70
+extern long long g_0000000141D1FB48;   // 0x0000000141D1FB48
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member3Base : MemberInfo
 {
     __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28_Second;
+        pVtbl = g_0000000141668D70_Second;
     }
 };
 
@@ -412,19 +412,19 @@ struct Member3 : Member3Base
     __forceinline Member3(ClassInfo* pClass, const char* szName, void* pValue)
         : Member3Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0ED78;
+        tTraits.p48 = &g_0000000141D1FB48;
     }
 };
 
-extern const char g_00000001417AFC40_Second[];   // 0x00000001417AFC40
-extern long long g_0000000141E0ED70;   // 0x0000000141E0ED70
+extern const char g_00000001416C2640_Second[];   // 0x00000001416C2640
+extern long long g_0000000141D1FB40;   // 0x0000000141D1FB40
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member4Base : MemberInfo
 {
     __forceinline Member4Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, false, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_00000001417AFC40_Second;
+        pVtbl = g_00000001416C2640_Second;
     }
 };
 
@@ -435,18 +435,18 @@ struct Member4 : Member4Base
     __forceinline Member4(ClassInfo* pClass, const char* szName, void* pValue)
         : Member4Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0ED70;
+        tTraits.p48 = &g_0000000141D1FB40;
     }
 };
 
-extern const char g_0000000141755EA8[];   // 0x0000000141755EA8
+extern const char g_0000000141668D78[];   // 0x0000000141668D78
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member5Base : MemberInfo
 {
     __forceinline Member5Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x7, false, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755EA8;
+        pVtbl = g_0000000141668D78;
     }
 };
 
@@ -461,13 +461,13 @@ struct Member5 : Member5Base
     }
 };
 
-void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-bool sub_00000001400A8580();   // 0x00000001400A8580
-bool sub_0000000140F02D00(char*);   // 0x0000000140F02D00
-bool sub_00000001407E9260();   // 0x00000001407E9260
-int sub_0000000140F02D20(char*);   // 0x0000000140F02D20
-int sub_0000000140F02D40(char*);   // 0x0000000140F02D40
-int sub_0000000140F02D30(char*);   // 0x0000000140F02D30
+void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
+bool sub_00000001400979B0();   // 0x00000001400979B0
+bool sub_0000000140E7E9D0(char*);   // 0x0000000140E7E9D0
+bool sub_0000000140778140();   // 0x0000000140778140
+int sub_0000000140E7E9F0(char*);   // 0x0000000140E7E9F0
+int sub_0000000140E7EA10(char*);   // 0x0000000140E7EA10
+int sub_0000000140E7EA00(char*);   // 0x0000000140E7EA00
 struct Handler
 {
     void* pObject;                      // 0x00
@@ -554,7 +554,7 @@ struct Settings
         n50 = 0;
         szCaption = 0;
         p60 = 0;
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
+        tHandler08.Set(sub_00000001402DCFB0(0), pfnCall);
     }
     explicit Settings(struct Handler38* pfnCall) : nFlags(0)
     {
@@ -570,7 +570,7 @@ struct Settings
         n50 = 0;
         szCaption = 0;
         p60 = 0;
-        tHandler38.Set(sub_00000001403264A0(0), (void*)pfnCall);
+        tHandler38.Set(sub_00000001402DCFB0(0), (void*)pfnCall);
     }
 
     explicit Settings(int n) : nFlags(0)
@@ -601,7 +601,7 @@ struct Settings
     Settings With(const Settings& tOther) const
     {
         Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 };
@@ -615,8 +615,8 @@ struct Entry
 
     Entry(const char* szNameIn, int nValueIn) : szName(szNameIn), nValue(nValueIn) {}
 };
-struct Array_140816520;
-bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
+struct Array_1407A5400;
+bool sub_00000001407A5400(Array_1407A5400* pArray, unsigned int nCount);   // 0x00000001407A5400
 struct EntryArray
 {
     Entry* pData;                       // 0x00
@@ -640,7 +640,7 @@ struct EntryArray
             unsigned int nNew = Grown(nNeeded);
             if (nNew < nNeeded)
                 return -1;
-            if (!sub_0000000140816520((Array_140816520*)this, nNew))
+            if (!sub_00000001407A5400((Array_1407A5400*)this, nNew))
                 return -1;
         }
         nSize = nIndex + 1;
@@ -670,13 +670,13 @@ struct SwitchSettings : Settings
         aFlags[2] = b6AIn;
         nFlags = 4;
     }
-    SwitchSettings(const SwitchSettings& tOther);   // 0x0000000140F07850
+    SwitchSettings(const SwitchSettings& tOther);   // 0x0000000140E83520
 
     // These settings joined with others, as a new object.
     SwitchSettings With(const Settings& tOther) const
     {
         SwitchSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 };
@@ -693,21 +693,21 @@ struct NumberSettings : Settings
         nFlags = 1 << nWhich;
     }
     NumberSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    NumberSettings(const NumberSettings& tOther);   // 0x0000000140F075D0
-    // 0x00000001407EA2B0
+    NumberSettings(const NumberSettings& tOther);   // 0x0000000140E832A0
+    // 0x0000000140779190
     ~NumberSettings() {}
 
     // These settings joined with others, as a new object.
     NumberSettings With(const Settings& tOther) const
     {
         NumberSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
     NumberSettings With(const NumberSettings& tOther) const
     {
         NumberSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
+        sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tOther);
         return tResult;
     }
 };
@@ -724,8 +724,8 @@ struct IntSettings : Settings
         nFlags = 1 << nWhich;
     }
     IntSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    IntSettings(const IntSettings& tOther);   // 0x0000000140F075D0
-    // 0x00000001407EA2B0
+    IntSettings(const IntSettings& tOther);   // 0x0000000140E832A0
+    // 0x0000000140779190
     ~IntSettings() {}
 
     // Joins other settings of the same kind with these.
@@ -737,7 +737,7 @@ struct IntSettings : Settings
             EntryArray& tMine = tEntries;
             unsigned int nTotal = tMine.nSize + nCount;
             if (nTotal > tMine.nCapacity)
-                sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+                sub_00000001407A5400((Array_1407A5400*)&tMine, nTotal);
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 const Entry& tFrom = tOther.tEntries.pData[i];
@@ -751,20 +751,20 @@ struct IntSettings : Settings
             aLimits[0] = tOther.aLimits[0];
         if (tOther.nFlags & 2)
             aLimits[1] = tOther.aLimits[1];
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)this, (const Settings_14077DC50*)&tOther);
     }
 
     // These settings joined with others, as a new object.
     IntSettings With(const Settings& tOther) const
     {
         IntSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
     IntSettings With(const IntSettings& tOther) const
     {
         IntSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
+        sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tOther);
         return tResult;
     }
 
@@ -785,23 +785,23 @@ struct Vec3
     Vec3() {}
     explicit Vec3(float x) { a[0] = x; a[1] = x; a[2] = x; }
 };
-struct Settings_140F07C20;
-void sub_0000000140F07C20(Settings_140F07C20* pThis, Settings_140F07C20* pOther);   // 0x0000000140F07C20
+struct Settings_140E838F0;
+void sub_0000000140E838F0(Settings_140E838F0* pThis, Settings_140E838F0* pOther);   // 0x0000000140E838F0
 struct Entries3
 {
     void* pData;                        // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
 
-    Entries3(const Entries3& tOther);   // 0x0000000140F07730
+    Entries3(const Entries3& tOther);   // 0x0000000140E83400
     __forceinline ~Entries3()
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pData, 0);
             else
-                sub_00000001407E3030(pData, 0);
+                sub_0000000140771F10(pData, 0);
             pData = 0;
         }
     }
@@ -825,7 +825,7 @@ struct Vec3Settings : Settings
         : Settings(tOther), tRange(tOther.tRange), tStart(tOther.tStart), tEntries(tOther.tEntries)
     {
     }
-    Vec3Settings();   // 0x0000000140F07F10
+    Vec3Settings();   // 0x0000000140E83BE0
     explicit Vec3Settings(const Vec3& tStartIn) : Vec3Settings()
     {
         tStart = tStartIn;
@@ -834,65 +834,65 @@ struct Vec3Settings : Settings
 };
 
 // The settings of a member joined with others, as a new object.
-// 0x0000000140F07000
+// 0x0000000140E82CD0
 static __declspec(noinline) Vec3Settings operator<<(const Vec3Settings& tFirst, const Settings& tSecond)
 {
     Vec3Settings tResult(tFirst);
-    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);
+    sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tSecond);
     return tResult;
 }
 
 inline MemberInfo* MemberInfo::Apply(const Vec3Settings& tSettings)
 {
-    sub_0000000140F07C20((struct Settings_140F07C20*)((char*)this + 0x40), (struct Settings_140F07C20*)&tSettings);
+    sub_0000000140E838F0((struct Settings_140E838F0*)((char*)this + 0x40), (struct Settings_140E838F0*)&tSettings);
     return this;
 }
 
 
 // The settings of a number member that starts with a value.
-NumberSettings sub_0000000140F6BE30(const float& tValue);   // 0x0000000140F6BE30
+NumberSettings sub_0000000140EE7B00(const float& tValue);   // 0x0000000140EE7B00
 
 // The settings of a number member with a smallest value.
-NumberSettings sub_0000000140F6BE80(const float& tValue);   // 0x0000000140F6BE80
+NumberSettings sub_0000000140EE7B50(const float& tValue);   // 0x0000000140EE7B50
 
 // Registers the class with its reflected members.
-// 0x0000000140F00BB0
-ClassInfo* sub_0000000140F00BB0(char* pObject)
+// 0x0000000140E7C880
+ClassInfo* sub_0000000140E7C880(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CParticleEffect";
     pClass->nSize = 0x170;
     pClass->szCategory = "Internal";
     AddFirst<Member1>(pClass, "LayerGraph", pObject + 0x50)
-        ->Apply(Settings((void*)sub_00000001400A8580))
+        ->Apply(Settings((void*)sub_00000001400979B0))
         ->Add<Member2>("LayerGraphCompileCaches", pObject + 0x58)
         ->Add<Member3>("Templates", pObject + 0x68)
-        ->Apply(Settings((void*)sub_0000000140F02D00))
+        ->Apply(Settings((void*)sub_0000000140E7E9D0))
         ->Add<Member4>("AttributeFlatList", pObject + 0x78)
-        ->Apply(Settings((void*)sub_00000001407E9260))
+        ->Apply(Settings((void*)sub_0000000140778140))
         ->Category("Bounds")
         ->Add<Member5>("BoundsMode", pObject + 0x80)
         ->Apply(IntSettings(2, 0).With(IntSettings("None", 0)).With(IntSettings("ExplicitWorld", 1)).With(IntSettings("ExplicitLocal", 2)).With(Settings("Determines if the effect instance will store explicit static bounds for culling inside the game-engine.")))
-        ->sub_0000000140F06F30("StaticBoundsMin", pObject + 0x84)
-        ->Apply(Vec3Settings(Vec3(-0.1f)) << Settings((void*)sub_00000001400A8580) << Settings((Handler38*)sub_0000000140F02D20) << Settings("Min xyz corner of the bounding box"))
-        ->sub_0000000140F06F30("StaticBoundsMax", pObject + 0x90)
-        ->Apply(Vec3Settings(Vec3(0.1f)) << Settings((void*)sub_00000001400A8580) << Settings((Handler38*)sub_0000000140F02D20) << Settings("Max xyz corner of the bounding box"))
+        ->sub_0000000140E82C00("StaticBoundsMin", pObject + 0x84)
+        ->Apply(Vec3Settings(Vec3(-0.1f)) << Settings((void*)sub_00000001400979B0) << Settings((Handler38*)sub_0000000140E7E9F0) << Settings("Min xyz corner of the bounding box"))
+        ->sub_0000000140E82C00("StaticBoundsMax", pObject + 0x90)
+        ->Apply(Vec3Settings(Vec3(0.1f)) << Settings((void*)sub_00000001400979B0) << Settings((Handler38*)sub_0000000140E7E9F0) << Settings("Max xyz corner of the bounding box"))
         ->Category("LOD")
-        ->Add<Member_140F079B0>("LODMetricOverride", pObject + 0x9C)
+        ->Add<Member_140E83680>("LODMetricOverride", pObject + 0x9C)
         ->Apply(Settings("If enabled, will override the default LOD metrics for all layers which do not have an explicit LOD override. Otherwise, will use the project default settings"))
-        ->Add<Member_140F07A50>("LODDistanceMin", pObject + 0xA0)
-        ->Apply(sub_0000000140F6BE30(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance below which the LOD level is at highest detail (lod = 0.0).\nA negative value will use the project default.")))
-        ->Add<Member_140F07A50>("LODDistanceMax", pObject + 0xA4)
-        ->Apply(sub_0000000140F6BE30(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance above which the LOD level is at lowest detail (lod = 1.0).\nA negative value will use the project default.")))
+        ->Add<Member_140E83720>("LODDistanceMin", pObject + 0xA0)
+        ->Apply(sub_0000000140EE7B00(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140E7EA10)).With(Settings("Distance below which the LOD level is at highest detail (lod = 0.0).\nA negative value will use the project default.")))
+        ->Add<Member_140E83720>("LODDistanceMax", pObject + 0xA4)
+        ->Apply(sub_0000000140EE7B00(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140E7EA10)).With(Settings("Distance above which the LOD level is at lowest detail (lod = 1.0).\nA negative value will use the project default.")))
         ->Category("Prewarm")
-        ->Add<Member_140F079B0>("EnablePrewarm", pObject + 0xA8)
+        ->Add<Member_140E83680>("EnablePrewarm", pObject + 0xA8)
         ->Apply(SwitchSettings(false).With(Settings("Enable the effect prewarm.")))
-        ->Add<Member_140F07A50>("PrewarmTime", pObject + 0xAC)
-        ->Apply(sub_0000000140F6BE30(0.0f).With(sub_0000000140F6BE80(0.0f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Default prewarm time when starting the effect.\n(Can be overridden in-engine)")))
-        ->Add<Member_140F07A50>("PrewarmMaxTickDelta", pObject + 0xB0)
-        ->Apply(sub_0000000140F6BE30(0.2f).With(sub_0000000140F6BE80(0.001f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Maximum delta time used to subdivide and compute the first frame to prewarm the effect.")))
+        ->Add<Member_140E83720>("PrewarmTime", pObject + 0xAC)
+        ->Apply(sub_0000000140EE7B00(0.0f).With(sub_0000000140EE7B50(0.0f)).With(Settings((Handler38*)sub_0000000140E7EA00)).With(Settings("Default prewarm time when starting the effect.\n(Can be overridden in-engine)")))
+        ->Add<Member_140E83720>("PrewarmMaxTickDelta", pObject + 0xB0)
+        ->Apply(sub_0000000140EE7B00(0.2f).With(sub_0000000140EE7B50(0.001f)).With(Settings((Handler38*)sub_0000000140E7EA00)).With(Settings("Maximum delta time used to subdivide and compute the first frame to prewarm the effect.")))
         ->Add<IntMember>("PrewarmMaxTickCount", pObject + 0xB4)
-        ->sub_0000000140F072E0(IntSettings(2, 10).With(IntSettings(0, 1)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Maximum subdivisions to prewarm the effect.\nIf the maximum subdivisions isn't enough to prewarm the default time with the maximum delta time, the maximum delta time will be grown accordingly.")));
+        ->sub_0000000140E82FB0(IntSettings(2, 10).With(IntSettings(0, 1)).With(Settings((Handler38*)sub_0000000140E7EA00)).With(Settings("Maximum subdivisions to prewarm the effect.\nIf the maximum subdivisions isn't enough to prewarm the default time with the maximum delta time, the maximum delta time will be grown accordingly.")));
     pClass->Finish(pObject);
     return pClass;
 }

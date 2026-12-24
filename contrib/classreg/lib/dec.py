@@ -8,8 +8,8 @@ def cs(a):
     try: s=rdv(a,6000).split(b'\0')[0].decode('latin1')
     except Exception: return None
     return s
-ALLOC=0x141DE7268; FREE=0x141DE7278
-COPY={0x140F075D0:'num',0x140F07850:'sw',0x140F801A0:'v4',0x140F97910:'v2'}; VCT={0x140F5D350:('Vec2Settings',8),0x140F07F10:('Vec3Settings',12),0x140F5D2B0:('Vec4Settings',16),0x140F69940:('PinSettings',0)}; NT={}; TS=[None]; LS=[None]; RX={}; BASE=set(); FM=[0]; LATE={0x140F072B0:'<<',0x140F07210:'<<',0x140F69800:'named',0x140F6BC30:'cap',0x140F6BCB0:'hidden',0x140F6BC70:'kind',0x140F07240:'apply',0x140F69CE0:'push',0x1407EEC90:'base',0x1407E3050:'fmax',0x140F6BD30:'switch',0x140F07260:'<<',0x140F07290:'apply',0x140F5C310:'h38',0x140F5C290:'h08',0x140F6BF70:'start4',0x140F6BFB0:'low4',0x140F9C150:'<<',0x140F7FEF0:'<<',0x140F7FF20:'apply'}; JOIN={0x140F07AF0:'num',0x140F07D70:'sw',0x1407EED70:'base',0x140F69BA0:'text',0x140F07C20:'v3',0x140F803B0:'v4',0x140F69D70:'pin',0x140F97A70:'v2'}
+ALLOC=0x141CF8060; FREE=0x141CF8068
+COPY={0x140E832A0:'num',0x140E83520:'sw',0x140EFBE70:'v4',0x140F135E0:'v2'}; VCT={0x140ED9020:('Vec2Settings',8),0x140E83BE0:('Vec3Settings',12),0x140ED8F80:('Vec4Settings',16),0x140EE5610:('PinSettings',0)}; NT={}; TS=[None]; LS=[None]; RX={}; BASE=set(); FM=[0]; LATE={0x140E82F80:'<<',0x140E82EE0:'<<',0x140EE54D0:'named',0x140EE7900:'cap',0x140EE7980:'hidden',0x140EE7940:'kind',0x140E82F10:'apply',0x140EE59B0:'push',0x14077DB70:'base',0x140771F30:'fmax',0x140EE7A00:'switch',0x140E82F30:'<<',0x140E82F60:'apply',0x140ED7FE0:'h38',0x140ED7F60:'h08',0x140EE7C40:'start4',0x140EE7C80:'low4',0x140F17E20:'<<',0x140EFBBC0:'<<',0x140EFBBF0:'apply'}; JOIN={0x140E837C0:'num',0x140E83A40:'sw',0x14077DC50:'base',0x140EE5870:'text',0x140E838F0:'v3',0x140EFC080:'v4',0x140EE5A40:'pin',0x140F13740:'v2'}
 class St: pass
 def fl_(f):
     s=repr(f) if f==int(f) and abs(f)<1e6 else '%.9g'%f
@@ -50,7 +50,7 @@ def dec(va):
             v=g(0x68+sz*w)
             q4=[g(0x68+sz*w+4*i) for i in range(sz//4)]
             if v and v[0]=='imm' and all(x and x[0]=='imm' for x in q4) and any(x!=v for x in q4): return '%s(%d, %s(%s))'%(ty,w,ty[:4],', '.join(val(x) for x in q4))
-            vv='%s(%s)'%(ty[:4],', '.join(val(('flt',x)) for x in struct.unpack('<%d%s'%(sz//4,'f'),rdv(v[1],sz)))) if v and v[0]=='ld' and v[1]<0x1419D0000 else 'g_%016X'%v[1] if v and v[0]=='ld' else '%s(sub_0000000140EDB560())'%ty[:4] if v==('ninf',) else '%s(PlusInfinity())'%ty[:4] if v==('imm',0x7f800000) else '%s(%s)'%(ty[:4],val(v))
+            vv='%s(%s)'%(ty[:4],', '.join(val(('flt',x)) for x in struct.unpack('<%d%s'%(sz//4,'f'),rdv(v[1],sz)))) if v and v[0]=='ld' and v[1]<0x1419D0000 else 'g_%016X'%v[1] if v and v[0]=='ld' else '%s(sub_0000000140E57290())'%ty[:4] if v==('ninf',) else '%s(PlusInfinity())'%ty[:4] if v==('imm',0x7f800000) else '%s(%s)'%(ty[:4],val(v))
             return '%s(%d, %s)'%(ty,w,vv)
         cap=g(0x58); fn=g(0x10); n50=g(0x50)
         if p60==('sp',slot+0x78):
@@ -131,14 +131,14 @@ def dec(va):
             R[r]=a; continue
         if n=='call':
             t=o[0].imm if o[0].type==X.X86_OP_IMM else None; c,d,r8,r9=[R.get(x) for x in('rcx','rdx','r8','r9')]
-            if t==0x14156ED20: continue
+            if t==0x1414E06E0: continue
             nret+=1; at=ins.address-va
-            if t is None or t in(0x1407EA2B0,0x1407EA5F0,0x1407E9A20,0x1407EA300,0x1407E2F70,0x1407E3030,0x14156DEB0,0x1407ECE20,0x1407E3970,0x1403264A0): out.append(('.',)) if 0 else None
+            if t is None or t in(0x140779190,0x1407794D0,0x140778900,0x1407791E0,0x140771E50,0x140771F10,0x1414DF870,0x14077BD00,0x140772850,0x1402DCFB0): out.append(('.',)) if 0 else None
             elif t in VCT and c and c[0]=='sp':
                 for k in list(M):
-                    if c[1]<=k<c[1]+(0x90 if t==0x140F5D350 else 0xb0): del M[k]
+                    if c[1]<=k<c[1]+(0x90 if t==0x140ED9020 else 0xb0): del M[k]
                 EX.pop(c[1],None); NT[c[1]]=VCT[t]
-            elif t in(0x14061D0E0,0x1407E9E90,0x140F028E0,0x140F02890,0x140F5CFC0,0x140F5D010): pass
+            elif t in(0x1405AD780,0x140778D70,0x140E7E5B0,0x140E7E560,0x140ED8C90,0x140ED8CE0): pass
             elif t in LATE:
                 k=LATE[t]; A=lambda x: expr(x[1]) if x and x[0]=='sp' else RX.get(x[2]) if x and x[0]=='ret' else None
                 iv=lambda x: M.get(x[1]) if x and x[0]=='sp' else x
@@ -149,7 +149,7 @@ def dec(va):
                 elif k=='cap': RX[nret]='LateCaption("%s")'%(cs(d[1]) or '').replace('\\','\\\\').replace('"','\\"').replace('\n','\\n'); EX[c[1]]=RX[nret]
                 elif k=='hidden': RX[nret]='LateHidden()'; EX[c[1]]=RX[nret]
                 elif k=='kind': RX[nret]='LateKind(%s)'%val(d); EX[c[1]]=RX[nret]
-                elif k in('start','low','high'): RX[nret]='Late%s(%s)'%(k.capitalize(),val(iv(d)) if iv(d) else 'sub_00000001407E3050()' if FM[0] else '?'); EX[c[1]]=RX[nret]
+                elif k in('start','low','high'): RX[nret]='Late%s(%s)'%(k.capitalize(),val(iv(d)) if iv(d) else 'sub_0000000140771F30()' if FM[0] else '?'); EX[c[1]]=RX[nret]
                 elif k=='switch': RX[nret]='LateSwitch(%s)'%{('imm',0):'false',('imm',1):'true'}.get(iv(d),iv(d)); EX[c[1]]=RX[nret]
                 elif k in('start4','low4'):
                     q=[M.get(d[1]+4*i) for i in range(4)] if d and d[0]=='sp' else [None]*4
@@ -163,18 +163,18 @@ def dec(va):
                 elif k=='base': BASE.add(c[1])
                 elif k=='fmax': FM[0]=1
                 R_=1
-            elif t==0x1407E4900: TS[0]=cs(d[1]) if d and d[0]=='abs' else d
-            elif t==0x1407EA790: NT[c[1]]=('TextSettings',TS[0]); TS[0]=None; EX.pop(c[1],None)
-            elif t==0x140EDB560 or t in VCT and not(c and c[0]=='sp'): pass
-            elif t in(0x140F07000,0x140F696D0) and r8 and r8[0]=='sp':
+            elif t==0x1407737E0: TS[0]=cs(d[1]) if d and d[0]=='abs' else d
+            elif t==0x140779670: NT[c[1]]=('TextSettings',TS[0]); TS[0]=None; EX.pop(c[1],None)
+            elif t==0x140E57290 or t in VCT and not(c and c[0]=='sp'): pass
+            elif t in(0x140E82CD0,0x140EE53A0) and r8 and r8[0]=='sp':
                 EX[c[1]]='%s.With(%s)'%(expr(d[1]) if d[0]=='sp' else LV[0],expr(r8[1])); LV[0]=EX[c[1]]
-            elif t==0x140F76B20:
+            elif t==0x140EF27F0:
                 EX[c[1]]='%s.Out(%s)'%(expr(d[1]) if d and d[0]=='sp' else LV[0],expr(r8[1]) if r8 and r8[0]=='sp' else '?'); LV[0]=EX[c[1]]
-            elif t in(0x140F6BE30,0x140F6BE80):
+            elif t in(0x140EE7B00,0x140EE7B50):
                 v=M.get(d[1]); v=('flt',struct.unpack('<f',struct.pack('<I',v[1]&0xffffffff))[0]) if v and v[0]=='imm' else v or ('flt',0.0)
-                if not M.get(d[1]) and FM[0] and t==0x140F6BE30: v='FM'
-                EX[c[1]]=LV[0]='%s(%s)'%('NumberStart' if t==0x140F6BE30 else 'NumberLowest','sub_00000001407E3050()' if v=='FM' else val(v)); NM.pop(c[1],None); RX[nret]=LV[0]
-                if t==0x140F6BE30: LS[0]=LV[0]
+                if not M.get(d[1]) and FM[0] and t==0x140EE7B00: v='FM'
+                EX[c[1]]=LV[0]='%s(%s)'%('NumberStart' if t==0x140EE7B00 else 'NumberLowest','sub_0000000140771F30()' if v=='FM' else val(v)); NM.pop(c[1],None); RX[nret]=LV[0]
+                if t==0x140EE7B00: LS[0]=LV[0]
             elif t in COPY: 
                 if d is None and c and c[0]=='sp' and LS[0]: EX[c[1]]=LS[0]; c=None
                 if d and d[0]=='ret' and LV[0] and c and c[0]=='sp': EX[c[1]]=LV[0]; d=None; c=None
@@ -185,17 +185,17 @@ def dec(va):
                 e=expr(d[1]) if d and d[0]=='sp' else LV[0] if JOIN[t] in('v3','text') or d and d[0]=='ret' and LV[0] else str(d)
                 if c and c[0]=='sp': EX[c[1]]='%s.With(%s)'%(expr(c[1]),e)
                 else: out.append(('apply',e,JOIN[t],c))
-            elif t==0x140816520:
+            elif t==0x1407A5400:
                 sl=c[1]-0x78 if c and c[0]=='sp' else None
                 PD[0]=sl; NM[sl]='?'
-            elif t==0x1407ECDB0: out.append(('add',))
-            elif t==0x140F80050: out.append(('call',t,at,c,'Annotations',r8,r9))
-            elif t==0x140F072E0 and d and d[0]=='ret' and d[2] in RX: out.append(('call',t,at,c,None,RX[d[2]],r9))
+            elif t==0x14077BC90: out.append(('add',))
+            elif t==0x140EFBD20: out.append(('call',t,at,c,'Annotations',r8,r9))
+            elif t==0x140E82FB0 and d and d[0]=='ret' and d[2] in RX: out.append(('call',t,at,c,None,RX[d[2]],r9))
             else: out.append(('call',t,at,c,(cs(r8[1]) if r8 and r8[0]=='abs' else cs(d[1]) if d and d[0]=='abs' else r8),expr(d[1]) if d and d[0]=='sp' else d,r9))
             for x in ('rcx','rdx','r8','r9','r10','r11'):
-                if not(t in LATE and LATE[t] in('cap','hidden','kind','fmax','start','low','high') and x in('r9','r10','r11')+(('rdx','r8') if LATE[t]=='hidden' else ()) or t in(0x140F6BE30,0x140F6BE80) and x in('r9','r10','r11')): R[x]=None
+                if not(t in LATE and LATE[t] in('cap','hidden','kind','fmax','start','low','high') and x in('r9','r10','r11')+(('rdx','r8') if LATE[t]=='hidden' else ()) or t in(0x140EE7B00,0x140EE7B50) and x in('r9','r10','r11')): R[x]=None
             R['rax']=('ret',0,nret)
-            nin=t==0x140EDB560
+            nin=t==0x140E57290
             for x in list(R):
                 if re.match(r'xmm[0-5]$',x): R[x]=None
             if nin: R['xmm0']=('ninf',)

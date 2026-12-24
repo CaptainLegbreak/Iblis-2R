@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B83BC0",
+ "target": "stbi__pnm_skip_whitespace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__at_eof, stbi__pnm_isspace"
+ ],
+ "functions_verified": [
+  "0x0000000140B83BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b85772ec8c9e74b54e4fe36c3dc03d3e7e650a78d0abac6223b8b47a7827a1ba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:13:36",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00"
+}

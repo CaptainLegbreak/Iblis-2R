@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014124A8E0",
+ "target": "sub_000000014124A8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): find_recurse"
+ ],
+ "functions_verified": [
+  "0x000000014124A8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98510ad94f17423c97c5242b391956295c0bc413efc4af40b316a3ccf1b7012f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:13:22",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:14:23"
+}

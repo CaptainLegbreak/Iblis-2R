@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 05:25:38Z",
+  "released": "2026-12-24 05:27:51Z",
+  "reason": "Complete primary Unknown004C9D50:254/fullcurrent castId+Toggle118 hierarchy: ONE1110raw/1096stocknorm vs1162 broad. All7target inputs/Start5/Do5/Overlay7/source restore/fourasserts retained; no EQUAL. Fullsource/NOTES/hash archived.",
+  "compiles": 1,
+  "distance": 1052,
+  "last_problem": "MISSILE_DoSkillWithTempTarget: ours is 1110 bytes, the original is 1162",
+  "best": true
+ }
+]

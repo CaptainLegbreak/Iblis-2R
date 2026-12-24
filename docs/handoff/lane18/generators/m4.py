@@ -1,8 +1,8 @@
 from atom import w
 import re
-v='140A2A9F0'
+v='1409B7DE0'
 s=open(f'/home/claude/iblis-2r/work/{v}/b00.cpp').read()
-s=s.replace("inline unsigned int Stride_140A2A9F0(const Group_140A2A9F0& tGroup)","__forceinline unsigned int Stride_140A2A9F0(const Item_140A2A9F0* const* ppItems, unsigned int nCount)").replace("i < tGroup.nCount","i < nCount").replace("tGroup.ppItems[i]","ppItems[i]")
+s=s.replace("inline unsigned int Stride_1409B7DE0(const Group_1409B7DE0& tGroup)","__forceinline unsigned int Stride_1409B7DE0(const Item_1409B7DE0* const* ppItems, unsigned int nCount)").replace("i < tGroup.nCount","i < nCount").replace("tGroup.ppItems[i]","ppItems[i]")
 a=s.index("    if (tDesc.tFirst"); b=s.index("    return tLayout;")
 h,t=s[:a],s[b:]
 N=("tFirst","tSecond","tThird","tFourth")

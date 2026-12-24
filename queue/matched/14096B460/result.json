@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014096B460",
+ "target": "sub_000000014096B460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cff_parse_num"
+ ],
+ "functions_verified": [
+  "0x000000014096B460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a25bc965bf88a7bd64cd309ad6eb19b18a0d48ad396d4035df940c2dd4f317cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:33:24",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 21:23:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\_verify\\14096B460\\candidate.cpp(10): fatal error C1083: Cannot open include file: '/home/claude/scripts/ft/cffparse.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:09:54"
+}

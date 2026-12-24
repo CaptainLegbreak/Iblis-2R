@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136AEE0",
+ "target": "Object_14136AEE0::Start",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14007FF80::Get, AllocPayload_14007FF80, Payload_1412F4B00::Storage::Storage, Payload_1412F4B00::Storage::~Storage, Payload_1412F4B00::Storage::Release, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Swap, Payload_1412F4B00::Get, Payload_1412F4B00::Clear, Payload_1412F4B00::operator=, CallableBase_14136AEE0::CallableBase_14136AEE0, Handler_14136AEE0::Handler_14136AEE0, Handler_14136AEE0::Handler_14136AEE0, Handler_14136AEE0::~Handler_14136AEE0, UFn30_14136AEE0::?$Callable_14136AEE0::?$Callable_14136AEE0, UFn58_14136AEE0::?$Callable_14136AEE0::?$Callable_14136AEE0, UHandler_14136AEE0::?$Callable_14136AEE0::?$Callable_14136AEE0, UFnD0_14136AEE0::?$Callable_14136AEE0::?$Callable_14136AEE0, UFnF8_14136AEE0::?$Callable_14136AEE0::?$Callable_14136AEE0, ?0UFn30_14136AEE0, ?0UFn58_14136AEE0, ?4UHandler_14136AEE0, ?0UHandler_14136AEE0, ?4UFnD0_14136AEE0, ?0UFnD0_14136AEE0, ?4UFnF8_14136AEE0, ?0UFnF8_14136AEE0"
+ ],
+ "functions_verified": [
+  "0x000000014136AEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8452074c1dce2155da96c69abeb5d9bbe6255ff5e7574f7df70b1b83f70cb560",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:20:17",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}

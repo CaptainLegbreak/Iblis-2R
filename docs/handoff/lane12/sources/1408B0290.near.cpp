@@ -1,9 +1,9 @@
 // EnTT: a view over two components, visited along its smaller pool; the other pool is asked for each entity.
-struct ComponentA_1408B0290 { char aData[0x88]; };
-struct ComponentB_1408B0290 { char aData[0x30]; };
+struct ComponentA_14083EE90 { char aData[0x88]; };
+struct ComponentB_14083EE90 { char aData[0x30]; };
 typedef unsigned int Entity;
 
-struct SparseSet_1408B0290
+struct SparseSet_14083EE90
 {
     void* pVtable;                          // 0x00
     Entity** ppPages;                       // 0x08
@@ -23,27 +23,27 @@ struct SparseSet_1408B0290
     }
     unsigned long long Index(Entity nEntity) const { return ppPages[Page(nEntity)][Offset(nEntity)]; }
 };
-template <class T> struct Storage_1408B0290 : SparseSet_1408B0290
+template <class T> struct Storage_14083EE90 : SparseSet_14083EE90
 {
     T* pItems;                              // 0x38
 
     T& Get(Entity nEntity) const { return pItems[Index(nEntity)]; }
 };
-struct Visitor_1408B0290;
-void sub_0000000140906270(Visitor_1408B0290* pVisitor, Entity nEntity, ComponentA_1408B0290* pA, ComponentB_1408B0290* pB);   // 0x0000000140906270
+struct Visitor_14083EE90;
+void sub_0000000140894C60(Visitor_14083EE90* pVisitor, Entity nEntity, ComponentA_14083EE90* pA, ComponentB_14083EE90* pB);   // 0x0000000140894C60
 
-struct View_1408B0290
+struct View_14083EE90
 {
-    Storage_1408B0290<ComponentB_1408B0290>* pPoolB;   // 0x00
-    Storage_1408B0290<ComponentA_1408B0290>* pPoolA;   // 0x08
+    Storage_14083EE90<ComponentB_14083EE90>* pPoolB;   // 0x00
+    Storage_14083EE90<ComponentA_14083EE90>* pPoolA;   // 0x08
     void* p10;
-    const SparseSet_1408B0290* pView;       // 0x18
+    const SparseSet_14083EE90* pView;       // 0x18
 
-    void Each(Visitor_1408B0290* pVisitor) const;
+    void Each(Visitor_14083EE90* pVisitor) const;
 };
 
-// 0x00000001408B0290
-void View_1408B0290::Each(Visitor_1408B0290* pVisitor) const
+// 0x000000014083EE90
+void View_14083EE90::Each(Visitor_14083EE90* pVisitor) const
 {
     if (pPoolA == pView && pView)
     {
@@ -52,7 +52,7 @@ void View_1408B0290::Each(Visitor_1408B0290* pVisitor) const
         {
             const Entity nEntity = pPool->pPacked[i - 1];
             if (pPoolB->Contains(nEntity))
-                sub_0000000140906270(pVisitor, nEntity, &pPool->pItems[i - 1], &pPoolB->Get(nEntity));
+                sub_0000000140894C60(pVisitor, nEntity, &pPool->pItems[i - 1], &pPoolB->Get(nEntity));
         }
     }
     if (pPoolB == pView && pView)
@@ -62,7 +62,7 @@ void View_1408B0290::Each(Visitor_1408B0290* pVisitor) const
         {
             const Entity nEntity = pPool->pPacked[i - 1];
             if (pPoolA->Contains(nEntity))
-                sub_0000000140906270(pVisitor, nEntity, &pPoolA->Get(nEntity), &pPool->pItems[i - 1]);
+                sub_0000000140894C60(pVisitor, nEntity, &pPoolA->Get(nEntity), &pPool->pItems[i - 1]);
         }
     }
 }

@@ -19,25 +19,25 @@ inline void SetPos(Anchored* p, Point t)
     p->tPos.x = t.x;
     p->tPos.y = t.y;
 }
-extern UI* g_0000000141EF6910; // 0x141EF6910
-Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
-Widget* UI_FindDescendantByName(Widget* root, const char* name); // 0x140667600
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
-void sub_0000000140667E10(Anchored*, Point*); // 0x140667E10
+extern UI* g_0000000141E076A8; // 0x141E076A8
+Widget* sub_0000000140620140(UI*, const char*); // 0x140620140
+Widget* UI_FindDescendantByName(Widget* root, const char* name); // 0x1405F7CC0
+Point* PositionPhysical_140C87220(Widget*, Point*); // 0x1405F8380
+void sub_00000001405F84D0(Anchored*, Point*); // 0x1405F84D0
 
-// 0x1406CC010
-void sub_00000001406CC010(Anchored* pThis)
+// 0x14065C5F0
+void sub_000000014065C5F0(Anchored* pThis)
 {
-    if (g_0000000141EF6910 && !g_0000000141EF6910->bD8) {
+    if (g_0000000141E076A8 && !g_0000000141E076A8->bD8) {
         SetPos(pThis, pThis->tDefault);
         return;
     }
     Widget* pMain = nullptr;
     Widget* pLobby = nullptr;
-    if (g_0000000141EF6910) {
-        pMain = sub_000000014068FC60(g_0000000141EF6910, "MainMenuPanel");
-        if (g_0000000141EF6910)
-            pLobby = sub_000000014068FC60(g_0000000141EF6910, "LobbyChatPanel");
+    if (g_0000000141E076A8) {
+        pMain = sub_0000000140620140(g_0000000141E076A8, "MainMenuPanel");
+        if (g_0000000141E076A8)
+            pLobby = sub_0000000140620140(g_0000000141E076A8, "LobbyChatPanel");
     }
     if ((long long)pMain && pMain->bVisible) {
         SetPos(pThis, pThis->tDocked);
@@ -48,7 +48,7 @@ if ((int)pLobby && local_235) {
         Widget* pAnchor = UI_FindDescendantByName(pLobby, "FriendsListAnchor");
         if (pAnchor) {
             Point tPos;
-            sub_0000000140667E10(pThis, PositionPhysical_140D096B0(pAnchor, &tPos));
+            sub_00000001405F84D0(pThis, PositionPhysical_140C87220(pAnchor, &tPos));
         }
     }
 }

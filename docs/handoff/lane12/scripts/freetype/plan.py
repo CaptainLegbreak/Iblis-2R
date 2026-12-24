@@ -7,7 +7,7 @@ if S.V.startswith('tom'): manual.MAN=manual.OTHER.get(S.V,{})
 NM.update(manual.MAN)
 for _r in pickle.load(open('/root/x/ft/%s.res'%S.V,'rb')):
     if _r[3]>=.999 and _r[7]>4: NM.setdefault(S.base(_r[5]),int(_r[0],16))
-RT={0x14157A9FC:'realloc',0x141585E48:'malloc',0x14157AA04:'free'}
+RT={0x1414E8150:'realloc',0x1414F7728:'malloc',0x1414E8158:'free'}
 BY={}
 for n,a in NM.items(): BY.setdefault(a,[]).append(n)
 def allmod(mod):
@@ -32,9 +32,9 @@ def targets(va):
     return T
 RP={'realloc':'void* %s(void*, size_t);','malloc':'void* %s(size_t);','free':'void %s(void*);'}
 def fix(t):
-    if 'sub_0000000141571240' in t:
-        t=re.sub(r'(// memset\n)?[^\n]*sub_0000000141571240\([^\n]*\);\s+// 0x0*141571240\n','extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);\n',t,count=1) if 'extern "C" void* memset(' not in t else re.sub(r'(// memset\n)?[^\n]*sub_0000000141571240\([^\n]*\);\s+// 0x0*141571240\n','',t,count=1)
-        t=t.replace('sub_0000000141571240','memset')
+    if 'sub_00000001414E2C00' in t:
+        t=re.sub(r'(// memset\n)?[^\n]*sub_00000001414E2C00\([^\n]*\);\s+// 0x0*1414E2C00\n','extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);\n',t,count=1) if 'extern "C" void* memset(' not in t else re.sub(r'(// memset\n)?[^\n]*sub_00000001414E2C00\([^\n]*\);\s+// 0x0*1414E2C00\n','',t,count=1)
+        t=t.replace('sub_00000001414E2C00','memset')
     if not S.V.startswith('tom'): return t
     for a,n in RT.items():
         sy='sub_%016X'%a
@@ -50,7 +50,7 @@ def build(va,name,mod,no=(),yes=(),**k):
     for a in T:
         q=[z for z in BY.get(a,[]) if z in D]
         if q: f[q[0]]=a
-        elif a not in(0x14156E94C,0x14156DEB0,0x1415AAA30,0x14156F4E8) : unk.append(a)
+        elif a not in(0x1414E030C,0x1414DF870,0x14151C370,0x1414E0EA8) : unk.append(a)
     for q in no:
         n,a=q.split('=') if '=' in q else (q,None); f[n]=int(a,16) if a else NM.get(n)
     for q in yes: f.pop(q,None)

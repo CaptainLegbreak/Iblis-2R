@@ -18,9 +18,9 @@ from common import *
 import pbdecode as D, pbserialize as S
 from pbdecode import OBJ, STACK, SPAN, member_page, element_array, element_page
 
-FALLBACK, VARINT64, MEMCPY = 0x140A6B9B0, 0x140A6BAE0, 0x1415714E0
-WRITERS = {0x140711FE0: 'UInt64', 0x140719C70: 'UInt32', 0x14071CC80: 'Bool', 0x140713C40: 'String', 0x140A6C720: 'Fixed32',
-           0x140A93C50: 'Double'}
+FALLBACK, VARINT64, MEMCPY = 0x1409F1CA0, 0x1409F1DD0, 0x1414E2EA0
+WRITERS = {0x1406A22E0: 'UInt64', 0x1406A9F70: 'UInt32', 0x1406ACF80: 'Bool', 0x1406A3F40: 'String', 0x1409F2A10: 'Fixed32',
+           0x140A19F20: 'Double'}
 OUT = 0x40000000
 GAP = 0x40                 # how far a call answered here moves the target
 

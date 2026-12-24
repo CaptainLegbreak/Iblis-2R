@@ -21,11 +21,11 @@ struct D2BitBufferStrc
 
 typedef int(*PartyCallback_$VA)(D2GameStrc* pGame, D2UnitStrc* pUnit);
 
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-uint16_t sub_000000014037E960(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
-void sub_000000014037E200(D2GameStrc* pGame, uint16_t nPartyId, PartyCallback_$VA pfCallback, void* pArg);   // 0x000000014037E200
+struct Owner_1402C4E80;
+struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
+uint16_t sub_00000001403330E0(void* pUnkD8, D2UnitStrc* pUnit);   // 0x00000001403330E0
+void sub_0000000140332B40(D2GameStrc* pGame, uint16_t nPartyId, PartyCallback_$VA pfCallback, void* pArg);   // 0x0000000140332B40
 int sub_$CB(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x$CB
 
 inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -38,13 +38,13 @@ inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nSta
 // 0x$VA
 int sub_$VA(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
+    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QuestRecord_GetBit(pQuestFlags, $Q, 13) && pPlayer && pPlayer->pUnkD8 && pPlayer->dwUnitType == 0)
     {
-        uint16_t nPartyId = sub_000000014037E960(pPlayer->pUnkD8, pPlayer);
+        uint16_t nPartyId = sub_00000001403330E0(pPlayer->pUnkD8, pPlayer);
         if (nPartyId != 0xFFFF)
-            sub_000000014037E200(pGame, nPartyId, sub_$CB, nullptr);
+            sub_0000000140332B40(pGame, nPartyId, sub_$CB, nullptr);
     }
     return 0;
 }
