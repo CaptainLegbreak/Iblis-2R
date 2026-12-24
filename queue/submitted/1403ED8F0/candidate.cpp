@@ -12,20 +12,14 @@ struct D2BitBufferStrc
 
 struct D2QuestInfoStrc
 {
-    D2QuestDataStrc* pLastQuest;            // 0x000
-    int bExecuting;                         // 0x008
-    int bPickedSet;                         // 0x00C
     D2BitBufferStrc* pQuestFlags;           // 0x010
 };
 
 struct D2GameStrc
 {
     char p000[0x104];
-    unsigned char nSlot;                    // 0x104
     char p105[0x1];
-    unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x20D1];
-    D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
 
 struct D2PlayerDataStrc
@@ -38,11 +32,8 @@ struct D2PlayerDataStrc
 
 struct D2UnitStrc
 {
-    int dwUnitType;                         // 0x000
-    int dwClassId;                          // 0x004
     int id;                                 // 0x008
     char p00C[0x4];
-    D2PlayerDataStrc* pPlayerData;          // 0x010
 };
 
 struct D2QuestArgStrc
@@ -63,7 +54,6 @@ struct D2QuestArgStrc
 struct D2QuestGUIDStrc
 {
     int dwPlayerGUIDs[32];                  // 0x00
-    unsigned short nGUIDCount;              // 0x80
 };
 
 struct D2QuestDataStrc
@@ -75,7 +65,6 @@ struct D2QuestDataStrc
     bool bNotIntro;                         // 0x011
     char p012[0x1];
     unsigned char nState;                   // 0x013
-    unsigned char fState;                   // 0x014
     char p015[0x3];
     int nTargetQuest;                       // 0x018
     unsigned char nStatusFlags;             // 0x01C
@@ -84,7 +73,6 @@ struct D2QuestDataStrc
     char p26C[0x4];
     void (*pfCallback[16])(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);// 0x270
     int nQuest;                             // 0x2F0
-    int nQuest2;                            // 0x2F4
     char p2F8[0x10];
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
     D2QuestDataStrc* next;                  // 0x310
@@ -116,7 +104,27 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
     pBuffer[nBit >> 3] |= g_dwBitMasks[nBit & 7];
 }
 
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs the same object under the type this unit uses
 
 struct D2Act3Quest2Strc
@@ -141,7 +149,7 @@ void ACT3Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         switch (nMessageIndex)
         {
         case 543:
-            QUESTS_StateDebug(pQuestData, 2);
+            QUESTS_StateDebug_Inline(pQuestData, 2);
             QUESTRECORD_SetQuestState(pQuestFlags, 18, 2);
             GetDataEx<D2Act3Quest2Strc>(pQuestData)->bInitiallyTalkedToCain = true;
             pQuestData->pfCallback[2] = ACT3Q2_Callback02_NpcDeactivate;

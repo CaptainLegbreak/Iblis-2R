@@ -17,7 +17,6 @@ struct D2QuestDataStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x104];
-    unsigned char nDifficulty;                       // +0x104
 };
 
 struct D2PlayerDataStrc
@@ -57,7 +56,6 @@ typedef void(*QUESTCALLBACK)(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuest
 struct D2QuestDataStrc
 {
     int nQuestId;                                    // +0x00
-    int _unk0x04;
     D2GameStrc* pGame;                               // +0x08
     unsigned char nActNo;                            // +0x10
     unsigned char bNotIntro;                         // +0x11
@@ -95,7 +93,27 @@ __forceinline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* p, int quest, in
 struct D2UnitStrc{int type;int cls;int id;};
 inline int UNITS_GetUnitId(D2UnitStrc* unit,const char*,int) { int nId = -1; if (unit) nId = unit->id; return nId; }
 struct Quest;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 struct Owner_14031C510;
 void IteratePlayers(Owner_14031C510*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x000000014031C510
 void sub_0000000140320230(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x0000000140320230
@@ -110,7 +128,7 @@ struct D2OptionalBoolStrc
     bool bHasValue;
 };
 
-void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nTag, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
 // iblis: differs its last parameter is an optional flag passed by reference: the call builds one on the stack with only its second byte written
 
 // 0x00000001403E9A50
@@ -127,7 +145,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageIndex == 678)
         {
             pQuestDataEx->bCainActivated = 1;
-            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
+            QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
             sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }
         else if (nMessageIndex == 679)
@@ -137,7 +155,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 pQuestDataEx->bCainActivated = 1;
                 if (pQuestData->nInitNo < 2)
                 {
-                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
+                    QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
                 }
 
                 pQuestDataEx->bSoulstoneAcquired = 1;
@@ -152,12 +170,12 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 {
                     pQuestData->nStatusFlags = 0;
                     IteratePlayers(reinterpret_cast<Owner_14031C510*>(pQuestData), 13, 0, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(Callback), false);
-                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
+                    QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
                     pQuestData->pfnCallback(pQuestData);
                 }
 
-                sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' hfh', D2OptionalBoolStrc());
-                sub_000000014031BC90(pQuestArg->pGame, pQuestArg->pPlayer, ' ssm', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' hfh', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' ssm', D2OptionalBoolStrc());
                 QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuest, 0);
                 QUESTRECORD_ClearQuestState(pQuestFlags, pQuestData->nQuest, 1);
                 QUESTS_AddPlayerGUID(&pQuestData->players, UNITS_GetUnitId(pQuestArg->pPlayer, "D2Game\\src\\Quests\\a4q3.cpp", 416));

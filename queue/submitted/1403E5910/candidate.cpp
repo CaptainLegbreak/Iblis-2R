@@ -53,7 +53,6 @@ typedef void(*QUESTCALLBACK)(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuest
 struct D2QuestDataStrc
 {
     int nQuestId;                                    // +0x00
-    int _unk0x04;
     D2GameStrc* pGame;                               // +0x08
     unsigned char nActNo;                            // +0x10
     unsigned char bNotIntro;                         // +0x11
@@ -92,7 +91,27 @@ inline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int) { int nId = -1; if (u) 
 void SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
 // iblis: differs true source-known ordinary game/unit callback prefix view, all4formals retained.
 struct Quest;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 struct Owner_14031C510;
 void QUESTS_UnitIterate(Owner_14031C510*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x000000014031C510
 inline void UnitIterateInline(D2QuestDataStrc*q,int state,D2UnitStrc*u,QUESTUNITITERATE callback,bool iterate){q->nState=(unsigned char)state;if(iterate){D2_ASSERT(callback);SUNIT_IterateUnitsOfType(q->pGame,0,u,callback);}}
@@ -102,14 +121,14 @@ void sub_0000000140320230(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x00000001403
 inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc*p,int id){if(p->count>=32)return;for(int i=0;i<p->count;++i)if(p->nPlayerGUIDs[i]==id)return;p->nPlayerGUIDs[p->count++]=id;}
 inline void QUESTS_SetGlobalState(D2GameStrc*g,int q,int state){D2_ASSERT(g->control->valid);auto flags=g->control->flags;D2_ASSERT(flags);QUESTRECORD_SetQuestState(flags,q,state);}
 void QUESTRECORD_ResetIntermediateStateFlags(D2BitBufferStrc*,int); // 0x0000000140281390
-void AddListStat(unsigned char,StatList*,int,int,unsigned short); // 0x000000014020E2F0
+void STATLIST_AddStat(unsigned char,StatList*,int,int,unsigned short); // 0x000000014020E2F0
 // iblis: differs complete submitted254130 actualfiveformalAddStat ABI, typed listprefix.
 struct Registry_140244490;
 Registry_140244490* Events(); // 0x0000000140244490
 struct StatEvent{D2UnitStrc*unit;int stat,amount;};
 void Dispatch(char*,const StatEvent*); // 0x000000014006E4A0
 // iblis: differs complete verified2544F0 proves exact16B in-process StatChangeEvent payload, not an external packet.
-inline void AddStat(D2UnitStrc*u,int stat,int amount,int layer){if(!amount)return;D2_ASSERT(u);AddListStat(u->version,u->stats,stat,amount,(unsigned short)layer);if(amount>0){StatEvent event={u,stat,amount};Dispatch(reinterpret_cast<char*>(Events())+0x5C8,&event);}}
+inline void AddStat(D2UnitStrc*u,int stat,int amount,int layer){if(!amount)return;D2_ASSERT(u);STATLIST_AddStat(u->version,u->stats,stat,amount,(unsigned short)layer);if(amount>0){StatEvent event={u,stat,amount};Dispatch(reinterpret_cast<char*>(Events())+0x5C8,&event);}}
 // Complete verified2544F0 ordinary statwrapper inlined; fourth layer isactualsource default0 here. No networklogic.
 struct Unit_140320700;
 void QuestLog(Unit_140320700*, int); // 0x0000000140320700
@@ -133,7 +152,7 @@ void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageId == 670)
         {
             pQuestDataEx->bTyraelActivated = 1;
-            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
+            QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
             SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(UpdateFlags));
             sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
             return;
@@ -145,7 +164,7 @@ void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             {
                 if (pQuestData->nInitNo != 5)
                 {
-                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
+                    QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
                     pQuestData->pfnCallback(pQuestData);
                     pQuestData->nStatusFlags = 0;
                     QUESTS_UnitIterate(reinterpret_cast<Owner_14031C510*>(pQuestData), 13, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(Status), false);
