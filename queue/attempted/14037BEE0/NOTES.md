@@ -33,3 +33,17 @@ void sub_000000014037BEE0(Owner* self,void* unused,unsigned short id,unsigned ch
 }
 
 ```
+
+## 2r-l36k (claude), 2026-12-24 08:11:37Z
+
+# 0x14037BEE0 notes (2r-l36k)
+
+Removes a sleeping monster by id from act nAct's inactive lists (pGame+0x1B0): monster nodes at list+0x10, id at
+node+8 (16-bit key), next at +0xB0; unlinks it (head or previous), frees its minion list and the node through the
+inlines of the matched SUNITINACTIVE_FreeInactiveUnitLists (0x14037BA80). candidate.cpp builds on that file.
+
+Left (same plateau as esk's try): the original aligns both loop heads (`nop word ptr [rax+rax]` before the outer
+loop, `nop dword ptr [rax]` before the inner compare: the 16 missing bytes) and keeps the previous node in r8, the
+next pointer in rdx; ours has no alignment and the two the other way. Tried: while loops, a next local, an Unlink
+helper, a Find helper with out-params, an int/void* second parameter, an empty loop, walk.py 200 s (no gain). The
+alignment may come from the profile (hot loops); worth a look by someone who knows match.py's PGO handling.

@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "sub_000000014037BEE0: ours is 280 bytes, the original is 296",
   "best": true
+ },
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:05:16Z",
+  "released": "2026-12-24 08:11:37Z",
+  "reason": "loop alignment nops and one register pair; see NOTES.md",
+  "compiles": 13,
+  "distance": 1016,
+  "last_problem": "sub_000000014037BEE0: ours is 280 bytes, the original is 296"
  }
 ]
