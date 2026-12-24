@@ -5043,6 +5043,9 @@ return sub_14026E6D0(pItem) != 4
 
 (2r-8osc, 2026-12-23.) `rejudge.py` without `--all` compares only the waiting functions. Run with `--all --part 0/2` and `1/2` it found
 sources that had become equal through later judge changes and dropped-argument entries. Run it after each batch of new entries.
+An EQUAL there isn't ready to submit by itself: read `docs/handoff/verifier.md`, section 5, and the function's `history.json` first. Many released sources
+are equal only through `_ReadWriteBarrier()`, a hand-written volatile, `__restrict` or a made-up value for an unused argument, and the verifier sends all of
+those back (72 of mine on 2026-12-24).
 
 ## Two flag tests that load the item data twice, and -1 as an unsigned constant (2r-8osc, 2026-12-23)
 
@@ -5248,8 +5251,8 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **A load that sits before the test of another argument**: pass the id by `const int&` and read it into a local behind the test (0x140355FB0).
 - **A saved register held by the wrong long-lived value in a loop**: an int of its own around the loop's condition, `Hold(!IsBeltable(pItem))` with `int n = b; int& r = n; return r;` (0x140355FB0, 0x140383420).
 - **A value and its zero in each other's registers**: move the block that makes the value into a helper that returns it early, `const int bHasItems = ITEMS_HasItems(pItem);`, and not `int b = 0; if (...) b = 1;` (0x140344850).
-- **The unit's fields read again after each store into a local place** (`cmp [rdi],4` where the image keeps the type in r8d): a `__restrict` copy of the pointer for that one call. When the image reads them again after
-  the next call, the copy must come through `Keep` too, or the compiler gives both pointers the same promise (0x140383420).
+- **The unit's fields read again after each store into a local place** (`cmp [rdi],4` where the image keeps the type in r8d): `__declspec(noalias)` on the callees that get the place's address
+  (0x140321300 and 0x140321BF0 in 0x140383420). A `__restrict` pointer does it too, but the verifier refuses that.
 - **`add eax,-4` before a jump table**, ours `sub eax,4`: `switch (nQuality - 4) { case 0: ... }` (0x140383420).
 - **A 12-byte copy (`mov rax,[rdx]; ... mov eax,[rdx+8]`) into a 16-byte temp, then `movaps`/`movdqa` of the temp onto itself, before a call that takes an ICU StringPiece by value** (0x140326E70): build the piece in a lambda, `Call([&] { StringPiece t; t.pText = p->pText; t.nLength = p->nLength; return t; }())`. Copying `*p` gives one movups; member assignment into a named local, a brace temporary or a derived class with a copy constructor give the copy but save rbx/rsi one home slot too far on (`[rsp+0x18]` for `[rsp+0x10]`). The ICU calls there: 0x140AC1A60 is `UnicodeString(StringPiece)` (hidden result pointer), 0x140AC1B60 copyFrom, 0x140AC19E0 the destructor; a default UnicodeString is the vtable 0x141732068 plus flags 2.
 - **Twins over neighbouring table ranges** (0x140327220 and 0x140327480): one walks [0x15E0, 0x15E8), the other [0x15D8, 0x15E0) of the data tables; the second matched from the first source with the offsets changed. Look for a same-size sibling before writing from scratch.
