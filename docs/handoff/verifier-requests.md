@@ -83,6 +83,9 @@ How it works:
 - 2026-12-24 08:40, 2r-l31k, `argument`, two more like the three of 08:17: `0x000000014092EBF0` and `0x0000000140941BC0`, argument 1 (rdx) of each: the entity that EnTT's three-component `each` hands to a visitor, which these visitors don't use.
   Each has three call sites, all in its own `each` (0x140935FC1, 0x1409360D1, 0x1409361E9; 0x140935AD1, 0x140935BDD, 0x140935CE2). There rcx, r8, r9 and the stack slot are set for the call and rdx still holds a page or an index of the
   look-up before. With the entries 0x140935EB0 (856 bytes) and 0x1409359D0 (816 bytes) are byte-equal as they stand in queue/attempted. The sources pass 0.
+- 2026-12-24 08:51, 2r-l31k, `argument`: `0x000000014060E2D0` arguments 3 (r9) and 4 (the first on the stack). Its three call sites (0x1405B2A8C, 0x1405B2CEF, 0x1405B2F4A) set rcx, rdx and r8 only; r9 is what the call to 0x140097000 before it left, and
+  nothing is stored at [rsp+20h], though all three callers' frames keep room for a fifth argument. The callee's first 500 instructions write r9 before they read it and don't read [entry rsp+28h]. With the entry 0x1405B2D70 (594 bytes) and
+  0x1405B2B10 (602 bytes) are byte-equal as they stand in queue/attempted; 0x1405B28B0 (599) stays one instruction off. The sources pass 7 and false.
 - 2026-12-24 08:50, 2r-l39k, `tool`, more cases for 2r-l31k's line of 07:45 (a dropped register argument of a callee that also takes stack arguments): 0x1403FE2E0 (881 bytes) and 0x1403FAB80 (950 bytes) differ in
   nothing but the place of `mov rcx, <game>` beside the removed `xor edx, edx` of 0x1403EFEE0 (argument 1, in the table). The same is all that is left in 0x1403F8020 (744), 0x1403F1DF0 (0x1403EFEE0) and
   0x1403FB380 (0x1404156A0), and in 0x1403FFD20 (390, `mov rdx, rbx` one instruction later). The sources are each function's queue/attempted/<VA>/best.cpp.
