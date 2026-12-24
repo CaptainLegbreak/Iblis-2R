@@ -62,7 +62,7 @@ How it works:
   [rsp+20h] and leave r8; at 0x1403FFE91 r8 still holds the remaining damage. No jump to it, no pointer to it in the image. 0x1403FFD20 and 0x1403FFEB0 need the same entry.
 - 2026-12-24 07:42, 2r-l34k, `argument`: 0x140C0BEC0 argument 1 (rdx), besides the 3 and 4 that passed, for 0x141346670 and 0x141346AC0 (sources in queue/attempted, byte-equal with it). The body
   overwrites rdx at +0x24 before any read, and none of its ten calls sets it. 0x140C18220 and 0x1413415F0 need it too and then have one pair of instructions in the other order.
-- 2026-12-24 09:00, 2r-l31k, `argument`: `0x00000001401ADA90` argument 0 (rcx), the resize of one array that the link specialised (it reads the array through 0x1419EBAE0 and not through its argument). It has one call site,
+- 2026-12-24 07:44, 2r-l31k, `argument`: `0x00000001401ADA90` argument 0 (rcx), the resize of one array that the link specialised (it reads the array through 0x1419EBAE0 and not through its argument). It has one call site,
   0x1401AC411 in 0x1401AC380, and rcx isn't set there after the call before it (0x1401ADEB0). The body (matched, submitted next) only hands the argument on to 0x1401ADC60, whose verified body never reads it. With the entry
   0x1401AC380 (509 bytes) is byte-equal: queue/attempted/1401AC380. The source passes nullptr.
 
