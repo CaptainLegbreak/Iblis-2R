@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BCC50",
+ "target": "SCMD_HandleCreateMissile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, FindUnit, MISSILE_SetCurrentFrame, MISSILE_SetData, MISSILE_SetData2, SetSeed, MISSILE_GetHoming, MISSILE_SetTarget"
+ ],
+ "functions_verified": [
+  "0x00000001401BCC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5d8afc600ddfa7e33dce2bd41f3490be041e502f290a4fa836b58d6079e65dce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:53:42",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

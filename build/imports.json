@@ -34,6 +34,7 @@
   "0x00000001415DC440": "GetTimeZoneInformation",
   "0x00000001415DC448": "GetTickCount64",
   "0x00000001415DC450": "FileTimeToSystemTime",
+  "0x00000001415DC458": "FileTimeToLocalFileTime",
   "0x00000001415DC468": "SystemTimeToFileTime",
   "0x00000001415DC470": "IsDebuggerPresent",
   "0x00000001415DC480": "CreateTimerQueueTimer",

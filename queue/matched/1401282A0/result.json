@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401282A0",
+ "target": "MISSILE_CltDoAnimSpeedSteps",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Common, Remaining, Version, ClassId, GetMotion, RefreshSpeed, Speed"
+ ],
+ "functions_verified": [
+  "0x00000001401282A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x126",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x156",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bdb9beeec9b8c32af002d5c4e60ab09541a8a940d4855194507d13500d1b82d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:42:07",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:11:30",
+   "released": "2026-12-19 18:16:07",
+   "reason": "Four faithful bodies; actual speed-read refresh boundary restores two real asserts,365raw/351normalized/native358. Slow/common CFG, clampwidth and event publication differ; full sources/notes preserved.",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "MISSILE_CltDoAnimSpeedSteps: ours is 365 bytes, the original is 358",
+   "best": true
+  },
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:37:28Z",
+   "released": "2026-12-23 21:43:42Z",
+   "reason": "2 bytes off (one jump displacement): the two inlined D2_ASSERT(u) blocks of cases 35 and 8 sit in the other order at the end; early-return Remaining/MissileData helpers, int speed clamp with if, event local after Events() fixed the rest (NOTES)",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "MISSILE_CltDoAnimSpeedSteps: ours is 368 bytes, the original is 358"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400FE800",
+ "target": "SCMD_HandleItemStatUpdate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_GetItemData, ITEMS_CheckItemFlag, ITEMS_SetItemFlag, DATATBLS_GetDataTables, ITEM_UpdateItemStat"
+ ],
+ "functions_verified": [
+  "0x00000001400FE800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x209",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e31c41b041ffe441b9342cadf1f587666ffdb24458eaa1d402b4c3a547eccfcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:49:57",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

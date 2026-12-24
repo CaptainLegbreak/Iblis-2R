@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014043F930",
+ "target": "sub_000000014043F930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BITMANIP_GetBitState, QUESTRECORD_GetQuestState, UNITS_GetClassId, UNITS_GetUnitId, QUESTS_CheckPlayerGUID"
+ ],
+ "functions_verified": [
+  "0x000000014043F930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x132",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46c48bd485860dceb1cc634a2183093f54961beb80623b8a113fbb2146947f54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:20:48",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:18:27",
+   "released": "2026-12-13 11:29:30",
+   "reason": "logic exact (sibling of 14043DC00, quest 22, table 0x14164E390); retail spills pBuffer to rsi and image base to r14 (extra callee-saved regs, likely PGO allocation); ours keeps them volatile",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_000000014043F930: ours is 320 bytes, the original is 329",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

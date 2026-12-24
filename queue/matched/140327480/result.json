@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140327480",
+ "target": "sub_0000000140327480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IntArg_140327480::IntArg_140327480, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x0000000140327480"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0849d38d33ce5f6d913318ec553c522bef8b96f52913f7cbfd0ec4fc762151c9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:48:01",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

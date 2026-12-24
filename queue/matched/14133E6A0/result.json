@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014133E6A0",
+ "target": "Object_14133E6A0::sub_000000014133E6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_140035890::String_140035890, String_140035890::operator=, operator new, View_14133E6A0::View_14133E6A0, Compare_14133E6A0, StringIterator_14133E6A0::StringIterator_14133E6A0, StringIterator_14133E6A0::operator*, StringIterator_14133E6A0::operator++, StringIterator_14133E6A0::operator!=, Strings_14133E6A0::begin, Strings_14133E6A0::end, Strings_14133E6A0::Add, ??_GMessage_141516840@@QEAAPEAXI@Z, MessageRoot_14133E6A0::MessageRoot_14133E6A0, MessageBase_14133E6A0::MessageBase_14133E6A0, Message_14133E6A0::Message_14133E6A0, Message_14133E6A0::~Message_14133E6A0, Message_14133E6A0::MutableNames"
+ ],
+ "functions_verified": [
+  "0x000000014133E6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "35ab07317f01ab1ec05f936488f8aaab6beb43aa5c17de205fb73234debe037f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:26:49",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

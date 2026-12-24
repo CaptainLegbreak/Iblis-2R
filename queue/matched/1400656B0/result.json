@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400656B0",
+ "target": "Step_1400656B0::sub_00000001400656B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_1400892B0::Handle_1400892B0, Handle_1400892B0::Handle_1400892B0, Handle_1400892B0::~Handle_1400892B0, Handle_1400892B0::Reset, Handle_1400892B0::operator=, Handle_1400892B0::TakeNext, Handle_1400892B0::Append"
+ ],
+ "functions_verified": [
+  "0x00000001400656B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "35cab48cf5325b241421584a3f3a7150e5076f4fc9aa2052a07fe42d69412a1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:14:52",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140420A50",
+ "target": "sub_0000000140420A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BITMANIP_GetBitState, QUESTRECORD_GetQuestState, UNITS_GetClassId, UNITS_GetUnitId, QUESTS_CheckPlayerGUID"
+ ],
+ "functions_verified": [
+  "0x0000000140420A50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x141",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a787bc3f3fe1ffbd1e4f2ccad150f199f5a2ef28163847c36facc7a421d2abd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:15:23",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:29:57",
+   "released": "2026-12-13 11:41:20",
+   "reason": "logic and register allocation exact (text 3 with state 1, 4 on the GUID list, else init-step table 0x14164E1E0 needing bNotIntro and state 13 from step 4, limit 8). Only diff left is inside the inlined quest-bit tests: retail does mov rax,rcx; and eax,7; sar rcx,3 for state 13 and lea rax,[rdx+1] for state 1, ours sar-then-and and inc rdx. Same pattern in 140409350. Tried 32/64-bit nBit, operand order, BITMANIP two-level inline. Candidate kept.",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_0000000140420A50: ours is 351 bytes, the original is 344",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

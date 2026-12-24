@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C9460",
+ "target": "sub_00000001404C9460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetList, GetSelection, GetCount, GetData, IsValid, GetEntry, Find, MakeRef, FindSelected"
+ ],
+ "functions_verified": [
+  "0x00000001404C9460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f1b2fe0c89a7226db8d971fc3278ee6de953da1edc777305ea7ebe7336b3e425",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:25:21",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:02:50",
+   "released": "2026-12-13 11:07:11",
+   "reason": "90/103: flow, compares and result match; retail keeps 'mode != 1' as a materialised bool (setne) that our build folds; see NOTES.md",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_00000001404C9460: ours ends after 90 bytes, but the original continues (next byte 0c)"
+  },
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:08:17",
+   "released": "2026-12-13 11:09:31",
+   "reason": "97/103: materialised mode flag now reproduced; count select and result register still differ; see NOTES.md",
+   "compiles": 15,
+   "distance": null,
+   "last_problem": "sub_00000001404C9460: ours ends after 97 bytes, but the original continues (next byte 45)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C5C30",
+ "target": "sub_00000001406C5C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Send, Dispatch_1406C5C30, Clamp_1406C5C30"
+ ],
+ "functions_verified": [
+  "0x00000001406C5C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dd99351be1b619d25d3fb9c32c6f59aed15c58cab7168bf5de2e842a108febb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:44:41",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:28:39Z",
+   "released": "2026-12-22 19:31:09Z",
+   "reason": "723 vs 714. Dropdown list message handler. Done: target read into a local after the first hash (rsi) and passed to an inline copy of 0x14066D750's dispatch so it compares the register; OptionSelected closes DropdownListContents and sends tOnChange (+0xE60) with nSelected as a tail jump; up/down keys clamp the selection. Left: the up-key clamp (original compares count <= sel-1 then takes count or sel, minus 1; ours computes count-1 first, 3 bytes longer) and some smaller register/scheduling gaps in the key branch.",
+   "compiles": 11,
+   "distance": 1006,
+   "last_problem": "sub_00000001406C5C30: ours is 723 bytes, the original is 714",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}
