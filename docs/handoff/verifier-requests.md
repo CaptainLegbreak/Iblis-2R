@@ -95,6 +95,17 @@ How it works:
 - 2026-12-24 08:45, 2r-l33k, `argument`: for build/ltcg_dropped_args.json, argument 0 (rcx) of 0x00000001402DF2D0 and of 0x00000001402DF0D0 (both verified). Each writes rcx (`mov rcx, [rip+..]` at +0x6)
   before anything reads it. All callers are in 0x00000001402DDD20, two sites each: +0x4c (rcx holds the sign-extended result of the call before), +0xaa and +0x1d5 (rcx holds the array's size, compared with
   its capacity just before) and +0x106 (nothing sets rcx after the loop); none sets it for the call. With both entries 0x1402DDD20 (574 bytes) compares EQUAL; its source is in queue/attempted/1402DDD20.
+- 2026-12-24 10:55, 2r-l34k, `tool`: 181676e9bc on lane34-left-out-room (on today's main), tools/stackargs.py. Three things. (1) A dropped register argument that stands right before the dropped stack
+  argument is left out with it, when the reviewed table drops both (no later argument changes its register). (2) Where the unit's own frame can't say how much room the arguments take, because it saves a
+  register that holds their 0, the frame is measured against a third copy that has those parameters as ints and passes a number. (3) The padding before a loop head is made again when the code before it
+  moves, by ltcg._pad_bytes. The bytes are still compared one for one. Checks: stackargs_test passes, with a new step 10 (three functions EQUAL; wrong constants, swapped arguments, no third copy, another
+  padding and a table entry without the register stay DIFF); all 218 verified functions that call a callee with a dropped stack argument give the same result as on main. Frees 11 functions, 7,012 bytes, all
+  with 0 or nullptr for the unused arguments, and most of them sent back before for a made-up value: 0x1403873A0, 0x140426A40, 0x1404501F0, 0x14046C640, 0x14048AD80, 0x140944DC0, 0x140946BB0, 0x140B273D0,
+  0x1409483E0, 0x140482A30, 0x140368700; with the entries of the next line also 0x14003B630 (2,406). Sources in docs/handoff/lane34/waiting/. It changes what counts as a match, so it needs the owner's yes,
+  which I don't have. It doesn't touch what lane24-both changes.
+- 2026-12-24 10:55, 2r-l34k, `argument`: for 0x14003B630: argument 0 of 0x140708FC0 (a rehash function like the six above: writes rcx at +0x6 before any read, two calls, neither sets it) and arguments 2, 3 and 4 of
+  0x140708710 (r8, r9 and [rsp+0x20]). Its four calls are all in 0x14003B630: none sets r8 or r9 or stores to [rsp+0x20], the frame keeps 0x10 bytes at [rsp+0x20] that nothing touches, and the body writes r8
+  and r9 before it reads them. blz's map constructor takes a bucket count, a hasher, a comparison and an allocator after the list.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.

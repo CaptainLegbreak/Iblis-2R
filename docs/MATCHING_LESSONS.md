@@ -5463,6 +5463,12 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **Registers off in a function that reads a data table**: name the slot again at each use, `DATATBLS_GetSlot(nVersion)->...`, instead of holding it in a pointer (0x1401C17A0, all registers at once).
   There `const short nState` gave `movsx eax; test ax,ax`.
 - **Two branches threaded where the original has a value**: an inlined IsDead written flat, `if (x) return 1; return 0;`, keeps the original's jumps (0x140453AD0).
+- **A global map filled from a list at start-up** (0x140038B10, 0x140038E60, 0x14003A360, 0x14003B630 and six more): pass the pairs as `std::initializer_list<Pair>` by value to an inline function and
+  loop with `for (const Pair& tPair : tPairs) Insert(tPair);`, then `atexit(dtor)`. The list counts as a pointer the compiler can't follow, so the key is read again and `pNext` is written first; a plain
+  local array gives 30 wrong lines. Give the pair a constructor (`Pair(int nKey, const Value& tValue)`) when each value is built in one shared temporary (`movups [rsp+24h]; movups [rsp+44h]; psrldq`), and
+  copy a text view field by field when the node gets `mov ecx,[rdi]; mov rcx,[rdi+8]`. In a function (a local static) the initialiser is spread over several blocks and the judge can't put it back (0x14136E840).
+- **The order of a map's first four stores** (count, size, buckets, load) differs between maps: read it from the image and write the assignments in that order in the constructor's body.
+- **Separate globals or one struct**: `++nSize` is `inc [mem]` through a `reinterpret_cast<Table*>(&g_count)` and `mov/add/mov` with the value kept through a global of its own type or four globals (0x14003A360).
 
 ## Client packet senders and small constructors (2r-l33k, 2026-12-24)
 
