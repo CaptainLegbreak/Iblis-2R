@@ -39,6 +39,12 @@ How it works:
   0x14117F6F0, 0x1412931B0, 0x1404E3260 and 0x14023CDA0 in the image were refused. Frees 16 functions, 34,993 bytes: 0x140F54B60 and 0x140FAB830 (lane 20; names still to be put right), 0x14117F6F0,
   0x1404E3260 (with 0 for its argument), 0x1402CD800, 0x1412208F0, 0x14121DCD0, 0x1405C6CC0, 0x1408C8F70, 0x1405C7900, 0x1405C8680, 0x1412931B0, 0x140143210, 0x1403D9690, 0x14023CDA0, 0x140994D00. It has no
   conflict with lane24-joint-slots; after both are merged, regargs' call of homeslot.normalise in match.py should pass homeslot.argument_slots() like the others.
+- 2026-12-24 02:15, 2r-l23w (lane 23), `argument`: 0x1404D43B0 argument 0 (the recorded definition names it `pUnused`) and 0x1404D4500 argument 0, for 0x1404CE890 (507 bytes; docs/handoff/lane23/waiting/1404CE890.cpp).
+  Each body writes rcx (`mov rcx, [0x141EF6910]`, its third instruction) before it reads it. Two calls each: 0x1404CE9C9 and 0x1404D4254, 0x1404CEA0A and 0x1404D4343. All four set only rdx; rcx is left from the call before.
+- 2026-12-24 02:15, 2r-l23w, `argument`: 0x1402250F0 argument 2 (r8), for 0x1402253F0 (471 bytes; docs/handoff/lane23/waiting/1402253F0.cpp, one register off, r8 for r9, while the argument isn't declared). The body writes r8 at
+  0x14022512A before it reads it. One call, 0x14022550B, which sets rcx, rdx and r9 and leaves r8 from the call before. The callee isn't recorded yet; its definition has to declare the argument.
+- 2026-12-24 02:15, 2r-l23w, `argument`: 0x140183930 argument 1 (`tUnread` in the recorded definition), for 0x1401E75E0 and the other callers. The body stores rdx in its home slot and never reads it. All ten calls set rcx
+  (`[0x141EF6918]`) and r8 and leave rdx: 0x14017A944, 0x14017E1B5, 0x1401E60E2, 0x1401E6316, 0x1401E644A, 0x1401E6640, 0x1401E6BCB, 0x1401E6DAB, 0x1401F602E, and 0x1401E77A3 in 0x1401E75E0.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
