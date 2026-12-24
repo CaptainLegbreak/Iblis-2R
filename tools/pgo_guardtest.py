@@ -17,7 +17,7 @@
    An initialiser that lands where another entry begins loses its entry, and the other entry stays; neither goes when it isn't known
    which of the two is the initialiser's.
 8. The read of _tls_index is folded when the slot read that uses it stands at most eight instructions behind it, with nothing in
-   between that touches the register; otherwise the function is left alone.
+   between that touches the register; otherwise the function is left alone. A jump to the folded read goes to what stood behind it.
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -216,6 +216,12 @@ for name, between, want in [('%d instructions' % n, MOV_EDI * n, n <= 6) for n i
         ('a read of the index', MOV_EDI * 5 + b'\x8b\xf9', False), ('a write of the index', b'\x8b\xca' + MOV_EDI * 5, False)]:
     if tls(between) != want:
         fails.append('8: %s between the index and gs: %s' % (name, 'kept' if want else 'folded'))
+u = Unit(b'')
+u.symbols[4] = dict(name='_tls_index', idx=4, type=0, cls=2, sec=0, value=0)
+u.sections[0].update(data=b'\x74\x02' + MOV_EDI + b'\x8b\x0d\0\0\0\0' + MOV_EDI + b'\x48\x8b\x0c\xc8\x8b\x01\xc3', relocs=[(6, 4, 4)])
+new = pgo.normalise(u, u.symbols[0])[0]
+if not new or bytes(new.sections[0]['data']) != b'\x74\x02' + MOV_EDI * 2 + b'\x48\x8b\x08\x8b\x01\xc3':
+    fails.append('8: a jump to the folded index read: %s' % (new and bytes(new.sections[0]['data']).hex()))
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)

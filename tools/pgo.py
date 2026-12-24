@@ -432,6 +432,7 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
     notes = []
     behind = {}                 # a guard's fall-through -> the guard's branch
     removed, replaced, shift = set(), {}, {}
+    after_index = {}            # a folded index read -> the instruction behind it, where a jump to the read goes now
     reads = 0
     # 1. the _tls_index read folded to 0
     for k, ins in enumerate(insns):
@@ -449,6 +450,7 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
                 if b is None:
                     break
                 removed.add(ins.address)
+                after_index[ins.address] = insns[k + 1].address
                 replaced[n.address] = b
                 notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
                 if not _epoch_pointer(insns, k, j, ops[0].reg, ops[1].mem.base, rel, replaced, removed, shift, notes, start, sym_name):
@@ -551,8 +553,8 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
     if not notes:
         return None, ['no folded TLS read or guard layout to change']
     for a, t in list(target.items()):
-        while t in dropped:
-            t = dropped[t]
+        while t in dropped or t in after_index:
+            t = dropped[t] if t in dropped else after_index[t]
         target[a] = t
     order = [a for a in order if a not in dropped]
 
