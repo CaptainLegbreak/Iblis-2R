@@ -9,5 +9,15 @@
   "distance": 13,
   "last_problem": "sub_000000014042A9E0: 13 byte(s) differ, first at +0xc: ours da 48 8b f9 e8 00 00 00 / original fa 48 8b d9 e8 fb 07 f4",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:13:41Z",
+  "released": "2026-12-24 08:15:17Z",
+  "reason": "one register left in the third list (retail lea r8,[rbx+128h], ours add rbx,128h) once the state comes as a one-member struct by value; before it was a rbx/rdi swap all through",
+  "compiles": 3,
+  "distance": 13,
+  "last_problem": "sub_000000014042A9E0: ours is 292 bytes, the original is 296"
  }
 ]
