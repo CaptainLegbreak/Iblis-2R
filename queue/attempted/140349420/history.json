@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "Freeze: ours is 1377 bytes, the original is 1395",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:09:26Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "23 instructions off: the freeze length's difficulty value is loaded before the state test in the original; tried the getter as value, reference and struct",
+  "compiles": 13,
+  "distance": 1040,
+  "last_problem": "Freeze: ours is 1387 bytes, the original is 1331"
  }
 ]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:30:06Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "one register differs over the whole function: the running index sits in another callee-saved register than the original's; tried order of locals, loop forms, forceinline, a vary search",
+  "compiles": 1,
+  "distance": 1021,
+  "last_problem": "sub_0000000140294D60: ours is 757 bytes, the original is 736",
+  "best": true
+ }
+]

@@ -9,5 +9,15 @@
   "distance": 1014,
   "last_problem": "sub_00000001403D8640: ours is 451 bytes, the original is 403",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:40:58Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "18 off, 425 for 427 bytes; a volatile list head closes it but the audit refuses that. The original reads the head once more before the loop",
+  "compiles": 8,
+  "distance": 1014,
+  "last_problem": "sub_00000001403D8640: ours is 446 bytes, the original is 427"
  }
 ]

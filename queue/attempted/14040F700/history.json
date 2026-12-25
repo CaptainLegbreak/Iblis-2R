@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "12 sub_000000014040F700: ours is 937 bytes, the original is 960 with 2 LTCG dropped-argument setup(s) removed: sub_000000014040F700: ours is 923 bytes, the origina",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 12 sub_000000014040F700: ours is 937 bytes, the original is 960 with 2 LTCG dropped-argument setup(s) removed: sub_000000014040F700: ours is 923 bytes, the origina"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:49:17Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "8 instructions off: the original loads the game's version byte early into r10d and keeps it over the switch",
+  "compiles": 7,
+  "distance": 1015,
+  "last_problem": "sub_000000014040F700: ours is 988 bytes, the original is 960",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1020,
   "last_problem": "MONSTERMODE_FireMissileVolley: ours is 776 bytes, the original is 847",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:00:00Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "838 for 913 bytes: the original keeps a second copy of the missile loop (unswitched on the unit type); a single loop does not split here",
+  "compiles": 3,
+  "distance": 1053,
+  "last_problem": "MONSTERMODE_FireMissileVolley: ours is 859 bytes, the original is 913"
  }
 ]

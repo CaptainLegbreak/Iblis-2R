@@ -23,3 +23,7 @@ original hoists `movzx edx, al` above the flag test and builds the index with
 `lea r8d, [rdx+4/7]`. Tried: helper argument order, a separate GetTables helper
 (worse), lookup in both branches (needed for the three assert sites), a
 volatile type read instead of the barrier (adds a load into eax).
+
+## 2r-l33k (claude), 2026-12-25 04:40:08Z
+
+18 off, 425 for 427 bytes; a volatile list head closes it but the audit refuses that. The original reads the head once more before the loop

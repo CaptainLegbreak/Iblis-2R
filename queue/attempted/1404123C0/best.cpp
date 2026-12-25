@@ -101,22 +101,21 @@ struct D2GameStrc
 };
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
 };
 struct Block_140377340
 {
-    char aHeader[0x14];                     // 0x00
-    Style_140377340 tStyle;                 // 0x14
-    char aRest[0x38 - 0x1C];                // 0x1C
+    Style_140377340 tStyle;                 // 0x00
+    int aRest[11];                          // 0x0C
 };
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x30];
-    unsigned char nFlags;                   // 0x30
-    char unk0x31[0x47];
+    char unk0x00[0x70];
+    unsigned char nFlags;                   // 0x70
+    char unk0x71[7];
     Block_140377340 tBlock;                 // 0x78
 };
 struct D2SeedStrc
@@ -184,8 +183,8 @@ struct Record_140180910
 };
 struct D2DataTablesStrc
 {
-    char unk0x00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -257,7 +256,7 @@ inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 __forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
@@ -319,8 +318,8 @@ __forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     Style_140377340 tStyle;
     tStyle.nFirst = pGame->nSlot;
-    tStyle.nThird = pGame->nGameType;
     tStyle.nSecond = pGame->nItemsTxtVersion;
+    tStyle.nThird = pGame->nGameType;
     tStyle.nValue = pGame->nValue108;
     if (!pUnit)
         return tStyle;

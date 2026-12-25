@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_00000001404123C0: ours is 2623 bytes, the original is 2605 with 4 LTCG dropped-argument setup(s) removed: sub_00000001404123C0: ours is 2592 bytes, the orig",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001404123C0: ours is 2623 bytes, the original is 2605 with 4 LTCG dropped-argument setup(s) removed: sub_00000001404123C0: ours is 2592 bytes, the orig"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:49:17Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "23 off with nAuraRange as int, which gives the original's cdq/sub/sar halving (unsigned plus an empty loop scores 18 but has the wrong arithmetic). Left: esi and r14 change places in the difficulty part, and two dead stores at the MonStatsInit copy land in other slots",
+  "compiles": 4,
+  "distance": 1019,
+  "last_problem": "sub_00000001404123C0: ours is 2627 bytes, the original is 2605",
+  "best": true
  }
 ]

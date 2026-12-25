@@ -19,5 +19,15 @@
   "compiles": 6,
   "distance": 1004,
   "last_problem": "sub_00000001403F6E40: ours is 1100 bytes, the original is 1096"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:09:26Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "64 off, 1132 for 1128 bytes: block order of the three skill cases",
+  "compiles": 22,
+  "distance": 1004,
+  "last_problem": "sub_00000001403F6E40: ours is 1132 bytes, the original is 1128"
  }
 ]

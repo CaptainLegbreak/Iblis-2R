@@ -30,13 +30,13 @@ struct D2DifficultyLevelsTxt
 };
 struct D2DataTables
 {
-    char p00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
-    char p2D4[0xFC4];
-    int nItemStatCostTxtRecordCount;        // 0x1298
-    char p129C[0x27C];
-    D2DifficultyLevelsTxt* pDifficultyLevelsTxt; // 0x1518
-    int nDifficultyLevelsTxtRecordCount;    // 0x1520
+    char p00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
+    char p29C[0xFC4];
+    int nItemStatCostTxtRecordCount;        // 0x1260
+    char p1264[0x294];
+    D2DifficultyLevelsTxt* pDifficultyLevelsTxt; // 0x14F8
+    int nDifficultyLevelsTxtRecordCount;    // 0x1500
 };
 struct D2DataTablesSlotStrc
 {
@@ -54,8 +54,8 @@ struct AiControl_14040FEA0
 };
 struct MonsterData_14040FEA0
 {
-    char p00[0x38];
-    AiControl_14040FEA0* pAiControl;        // 0x38
+    char p00[0x30];
+    AiControl_14040FEA0* pAiControl;        // 0x30
 };
 struct D2UnitStrc
 {
@@ -78,10 +78,10 @@ struct D2UnitStrc
 };
 struct Style_140377340
 {
-    int nValue;              // 0x00
-    unsigned char nFirst;    // 0x04
-    unsigned char nSecond;   // 0x05
-    unsigned char nThird;    // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 const D2SkillsTxt* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
@@ -179,16 +179,15 @@ inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
 }
 struct Block_140377340
 {
-    char aHeader[0x14];      // 0x00
-    Style_140377340 tStyle;  // 0x14
-    char aRest[0x3C - 0x1C]; // 0x1C (0x3C bytes in all)
+    Style_140377340 tStyle;                 // 0x00
+    int aRest[11];                          // 0x0C
 };
 struct Data_140377340
 {
-    char pad0[0x30];
-    unsigned char nFlags;    // 0x30
-    char pad31[0x78 - 0x31];
-    Block_140377340 tBlock;  // 0x78
+    char unk0x00[0x70];
+    unsigned char nFlags;                   // 0x70
+    char unk0x71[7];
+    Block_140377340 tBlock;                 // 0x78
 };
 struct Unit_140377340
 {
@@ -207,30 +206,29 @@ struct Defaults_140377340
     char pad107;
     int nValue;              // 0x108
 };
-static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit);   // 0x0000000140377340
-
 // The verified body, kept here so the compiler sees which registers the call leaves alone, as the original's
 // whole-program build did.
-// 0x0000000140377340
-static Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit)
+__forceinline Style_140377340 GetUnitStyle(Defaults_140377340* pDefaults, Unit_140377340* pUnit)
 {
-    // non-original: a compiler barrier in this copied-in body only; the original reads the value again after the call, at 0x14045AFDB.
-    _ReadWriteBarrier();
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
-    tStyle.nThird = pDefaults->nThird;
     tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
     tStyle.nValue = pDefaults->nValue;
-    if (pUnit && pUnit->nType == 1 && pUnit->pData && (pUnit->pData->nFlags & 4))
+    if (pUnit && pUnit->nType == 1)
     {
-        Block_140377340 tBlock = pUnit->pData->tBlock;
-        return tBlock.tStyle;
+        Data_140377340* pData = pUnit->pData;
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
     }
     return tStyle;
 }
-inline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    return sub_0000000140377340(reinterpret_cast<Defaults_140377340*>(pGame), reinterpret_cast<Unit_140377340*>(pUnit));
+    return GetUnitStyle(reinterpret_cast<Defaults_140377340*>(pGame), reinterpret_cast<Unit_140377340*>(pUnit));
 }
 
 typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
@@ -268,13 +266,13 @@ int sub_000000014040F700(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         || pSkillsTxtRecord->wAuraTargetState < 0
         || pSkillsTxtRecord->wAuraTargetState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
         return 0;
-    const unsigned char nDifficulty = GetStyle(pGame, pUnit).nFirst;
+    const Style_140377340 tStyle = GetStyle(pGame, pUnit);
     UNITS_SetFlag40(pUnit);
     const int bResetAi = IsAiState(pSkillsTxtRecord->wAuraTargetState);
     const int nRange = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
     int nLength = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwAuraLenCalc, nSkillId, nSkillLevel);
     if (bResetAi)
-        nLength = sub_000000014040F670(pGame->nItemsTxtVersion, nDifficulty, nLength);
+        nLength = sub_000000014040F670(pGame->nItemsTxtVersion, tStyle.nFirst, nLength);
     D2CurseArgStrc tArgs = {};
     tArgs.pGame = pGame;
     tArgs.pUnit = pUnit;

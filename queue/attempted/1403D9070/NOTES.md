@@ -30,3 +30,7 @@ before or after the table lookup.
 - Tried (vary.py, no change): declaration orders of nFirst/nSecond, `nSecond = nFirst`, which of the two
   takes `value * 3`, `/2` on either or `/= 2`, id as int/unsigned/short/through a const copy, a base-id
   helper (unit or version+id), early-return split, const game pointer, `pLevel != nullptr`.
+
+## 2r-l33k (claude), 2026-12-25 04:40:08Z
+
+18 off, 444 for 443 bytes: register of the difficulty byte across the first call

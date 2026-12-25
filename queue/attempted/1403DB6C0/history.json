@@ -9,5 +9,16 @@
   "distance": 1011,
   "last_problem": "sub_00000001403DB6C0: ours is 1391 bytes, the original is 1371",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:49:17Z",
+  "released": "2026-12-25 04:40:08Z",
+  "reason": "11 off: only mov edx,-1 against lea edx,[rdi-1] and what follows from its two bytes; returning int instead of bool brought it from 40 to 11",
+  "compiles": 15,
+  "distance": 1009,
+  "last_problem": "sub_00000001403DB6C0: ours is 1478 bytes, the original is 1458",
+  "best": true
  }
 ]
