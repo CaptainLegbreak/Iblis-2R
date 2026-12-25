@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076EAE0",
+ "target": "Track_14076EAE0::Parse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, ReadID, UnserializeUInt, UnserializeFloat, ParseElementHeader, Info_14076EAE0::Info_14076EAE0, EosEntry_14076EAE0::EosEntry_14076EAE0, Track_14076EAE0::Track_14076EAE0, Track_14076EAE0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014076EAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1932bbd1cdd56a75c91c8c34702958d53ee026a56482de29c2bec309af49a76d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:38:33",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
