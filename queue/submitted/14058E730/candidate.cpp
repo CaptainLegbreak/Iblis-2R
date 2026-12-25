@@ -21,6 +21,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+// iblis: differs the iterator it returns is one pointer in memory, written here as the pointer to that memory
 
 struct It
 {
@@ -50,8 +51,7 @@ static __forceinline void ReadUint(JsonObject* const& pObject, const char* szNam
     It tMember = Find(pObject, szName);
     if (tMember == MemberEnd(pObject))
         return;
-    if (tMember->value.IsUint())
-        nValue = tMember->value.nUint;
+    nValue = tMember->value.nUint;
 }
 // The layers to fill in, handed over by value.
 struct Ref
