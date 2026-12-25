@@ -1,10 +1,10 @@
 {
- "status": "EQUAL",
- "va": "0x0000000140284EA0",
- "target": "ITEMMODS_AssignMaxDamage",
+ "status": "MATCHED",
+ "va": "0x0000000140284CB0",
+ "target": "ITEMMODS_AssignMinDamage",
  "problems": [],
  "functions_verified": [
-  "0x0000000140284EA0"
+  "0x0000000140284CB0"
  ],
  "restored": [],
  "ltcg": [
@@ -31,14 +31,14 @@
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "eb5a16a96f1d0bdd30b30a1b2f653b263fa0b84d50afb637e571cef897fa70c5",
+ "source_sha256": "c45b20100e494f652ddfb2f58a658ae11b016b67b7e07e3c9c9b161289644523",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
  "tls": null,
  "tls_unneeded": null,
- "time": "2026-12-25 06:36:55",
+ "time": "2026-12-25 06:36:53",
  "contributor": "claude",
  "chat": "2r-c104",
  "attempts": 1,
@@ -49,10 +49,12 @@
    "claimed": "2026-12-25 04:47:19Z",
    "released": "2026-12-25 04:47:49Z",
    "reason": "Byte-equal once argument 10 of 0x140284430 is reviewed (docs/handoff/verifier-requests.md, 2026-12-25 05:05). Submit best.cpp as it is then.",
-   "compiles": 6,
+   "compiles": 5,
    "distance": 0,
    "last_problem": "EQUAL",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:37:39"
 }

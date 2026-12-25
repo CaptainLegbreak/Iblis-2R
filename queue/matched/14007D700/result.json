@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014007D700",
  "target": "sub_000000014007D700",
  "problems": [
@@ -63,5 +63,7 @@
    "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::Begin, It::It, It::operator->, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_140758270::~Document_140758270, String_1400357E0::String_1400357E0, String_140035",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:37:39"
 }

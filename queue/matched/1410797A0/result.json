@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001410797A0",
  "target": "thunk:vdtor:Client_1410797A0",
  "problems": [],
@@ -57,5 +57,7 @@
    "last_problem": "??_GClient_1410797A0@@UEAAPEAXI@Z: ours is 435 bytes, the original is 433",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:37:39"
 }
