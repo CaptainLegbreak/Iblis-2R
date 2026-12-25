@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BA05A0",
+ "target": "Ring_140BA05A0::CloseGapFromFront",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140BA05A0::Distance, Iterator_140BA05A0::operator<, Ring_140BA05A0::Next, Ring_140BA05A0::Previous, Ring_140BA05A0::At, Ring_140BA05A0::Make, Min_140BA05A0"
+ ],
+ "functions_verified": [
+  "0x0000000140BA05A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "108c170f2022646b93e8c67cb750413745fce04b67b01199ac24a4318c0658da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:00:27",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
