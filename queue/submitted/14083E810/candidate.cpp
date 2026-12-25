@@ -46,7 +46,6 @@ struct PoolVector_140173C70
 };
 struct Registry_140526CE0
 {
-    PoolVector_140173C70 tPools;           // 0x00
 
     Pool_140526CE0& Assure();   // 0x0000000140526CE0
 };
