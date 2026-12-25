@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_000000014077AE60: ours is 183 bytes, the original is 180",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:34:51Z",
+  "released": "2026-12-25 01:12:47Z",
+  "reason": "2 instructions: the store of the global comes before the member zeros in the original; writing it from the constructor (g = this) gets it into the right arm but after them",
+  "compiles": 9,
+  "distance": 1003,
+  "last_problem": "sub_000000014077AE60+0x55: g_0000000141669590 is marked 0x141669590 but the original uses 0x141cfaee8"
  }
 ]
