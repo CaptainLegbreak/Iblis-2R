@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 04:39:21Z",
+  "released": "2026-12-25 05:22:53Z",
+  "reason": "Everything is equal but one swap: the store of the callback's address in [rsp+20h] stands before `mov rdx, rbp` in ours. It comes from the setup of 0x1412C6610's unused argument 3 (r9, in the table), which the pass takes out afterwards. That callee has arguments on the stack and returns a struct, so the left-out pass isn't tried (see 2r-l31k's tool request of 2026-12-24 07:45). Tried 0 as every type, other types for the other arguments, an empty loop at 20 places. The sibling 0x1412C5330 is matched with the same source.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Timers_1412C51D0::Add: ours is 347 bytes, the original is 344",
+  "best": true
+ }
+]

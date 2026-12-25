@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 04:39:21Z",
+  "released": "2026-12-25 05:22:53Z",
+  "reason": "Like 0x1412C51D0: only the setups around the call of 0x1412C6610 are in another order, because our r9 = 0 for its unused argument 3 is still there when the call is scheduled. Needs the left-out pass for a callee with stack arguments (2r-l31k's tool request of 2026-12-24 07:45). The sibling 0x1412C5330 is matched with the same source.",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "Timers_1412C5070::Add: ours is 350 bytes, the original is 347",
+  "best": true
+ }
+]
