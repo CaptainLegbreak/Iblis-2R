@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027E4C0",
+ "target": "Vector_14027E4C0::EmplaceBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UTriple_14027E4C0::?$Inline_14027E4C0::?$Inline_14027E4C0, USmall_14027E4C0::?$Inline_14027E4C0::?$Inline_14027E4C0, Entry_140078610::Entry_140078610, Vector_14027E4C0::Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014027E4C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "640334608fefc4a1edd43cf1b98865d664e7e7783a3e8998a69a3e6994e6755d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 03:28:17",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Vector_14027E4C0::EmplaceBack: ours is 471 bytes, the original is 415 bodies not compared (no marker and not used by the target): operator new, UTriple_14027E4C",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Vector_14027E4C0::EmplaceBack: ours is 471 bytes, the original is 415 bodies not compared (no marker and not used by the target): operator new, UTriple_14027E4C"
+  }
+ ]
+}

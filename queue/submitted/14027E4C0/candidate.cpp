@@ -46,8 +46,6 @@ struct Entry_140078610
     Inline_14027E4C0<Triple_14027E4C0, 3> t28;              // 0x28
     unsigned long long n88 = 0;             // 0x88
     Inline_14027E4C0<Small_14027E4C0, 3> t90;               // 0x90
-    unsigned long long nD0 = 0;             // 0xD0
-    unsigned long long nD8 = 0;             // 0xD8
 
     Entry_140078610() = default;
     Entry_140078610(Entry_140078610&& tOther);   // 0x000000014027F5D0
