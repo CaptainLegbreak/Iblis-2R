@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 00:58:29",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
+  "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+ }
+]
