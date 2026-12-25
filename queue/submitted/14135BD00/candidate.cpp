@@ -1,6 +1,6 @@
 struct ProtoString_14132B2C0;
-extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
-extern void* g_000000014171B938[];   // 0x000000014171B938
+static ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+extern const char g_000000014171B938[];   // 0x000000014171B938
 struct String_1400357E0;
 namespace google { namespace protobuf { namespace internal {
 const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
@@ -17,8 +17,8 @@ struct D2Message14140D830Strc
 {
     const void* pVTable;
     InlineString14137EA10 Name;
-    long long n30;
-    ProtoString_14132B2C0* p38;
+    int n30[2];
+    ProtoString_14132B2C0* n38;
     ProtoString_14132B2C0* p40;
 };
 
@@ -33,8 +33,9 @@ void* sub_000000014135BD00(D2Message14140D830Strc* pObject)
     pObject->Name.nCapacity = 0x800000000000000Full;
     pObject->Name.pData[0] = 0;
     ::google::protobuf::internal::GetEmptyString();
-    ProtoString_14132B2C0* pDefault = g_0000000141CFBD30;
-    pObject->n30 = 0;
-    pObject->p40 = pObject->p38 = pDefault;
+    for (int i = 0; i < 2; ++i)
+        pObject->n30[i] = 0;
+    pObject->n38 = g_0000000141CFBD30;
+    pObject->p40 = g_0000000141CFBD30;
     return pObject;
 }
