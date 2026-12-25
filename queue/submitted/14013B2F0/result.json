@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013B2F0",
+ "target": "sub_000000014013B2F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetUnit_140067470, FindLink_14013B2F0, LinkedUnitId_14013B2F0, Use_14013B2F0, UseLinkedUnit_14013B2F0"
+ ],
+ "functions_verified": [
+  "0x000000014013B2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a535b9d32c6ab0e2dc2fe60cc31030c209ae75e6bc0bec02d989e23ff5cab49b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:58:50",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 06:40:59Z",
+   "released": "2026-12-22 06:52:36Z",
+   "reason": "Player's linked unit (type 7 link, state 0) handed to open 0x140227A70 and 0x14013B3D0. Shrink-wrap reproduced with an inline helper; left: player/list register swap (rcx/rax) and the final bool (setne vs test/je, 205 vs 209). Source at d2r/lane1-near/14013B2F0.cpp.",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_000000014013B2F0: ours is 205 bytes, the original is 209",
+   "best": true
+  }
+ ]
+}

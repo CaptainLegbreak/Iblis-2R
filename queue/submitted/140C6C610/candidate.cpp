@@ -16,25 +16,28 @@ struct Heap_140C6C610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141998D18[];   // 0x0000000141998D18
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 
 struct Event_140C6C610
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140C6C610(unsigned long long nTargetName, unsigned long long nActionName)
     {
         nTarget = nTargetName;
         nAction = nActionName;
+        bEnabled = true;
+        pData = nullptr;
     }
 
     ~Event_140C6C610()
     {
         if (pData)
-            reinterpret_cast<Heap_140C6C610*>(g_0000000141998D18)->Free(pData);
+            reinterpret_cast<Heap_140C6C610*>(&g_0000000141998D18)->Free(pData);
     }
 };
 
@@ -73,7 +76,6 @@ struct Unit_140C6C610
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -98,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_140C6C610 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140C6C610(HashName_140C6C610("PanelManager"), HashName_140C6C610("OpenPanel"));
+    return Event_140C6C610(HashName_140C6C610("PanelManager"), HashName_140C6C610("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140C6C610(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -122,7 +132,7 @@ static __forceinline bool SetPanel_140C6C610(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -155,21 +165,7 @@ static __forceinline bool SetPanel_140C6C610(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140C6C610("PanelManager");
-        Event_140C6C610 tEvent(nTarget, nAction);
+        Event_140C6C610 tEvent = MakePanelEvent(bOpen);
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -185,7 +181,7 @@ struct Widget;
 void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
 struct D2UnitStrc;
 D2UnitStrc* sub_0000000140C6D100();   // 0x0000000140C6D100
-void sub_0000000140C81E10(D2UnitStrc* pUnit);   // 0x0000000140C81E10
+void sub_0000000140C81E10(void* pUnit);   // 0x0000000140C81E10
 struct Point_140C6C610 { int nX, nY; };
 void sub_0000000140C6F870(Widget* pThis, Point_140C6C610 tPoint);   // 0x0000000140C6F870
 void sub_00000001405FECC0(Widget* pObject);   // 0x00000001405FECC0
@@ -236,12 +232,14 @@ void sub_0000000140C6C610(Widget* pThis, Event2_140C6C610* pEvent)
     case 0x4AE067C6248B6042ull:
     {
         Data_140C6C610* pData = pEvent->pData;
-        if (pEvent->nAction == HashName_140C6C610("MouseMove"))
+        const unsigned long long nMove = HashName_140C6C610("MouseMove");
+        const unsigned long long nAction = pEvent->nAction;
+        if (nAction == nMove)
         {
             Point_140C6C610 tPoint = { pData->nX, pData->nY };
             sub_0000000140C6F870(pThis, tPoint);
         }
-        else if (pEvent->nAction == HashName_140C6C610("ControllerActionBegin")
+        else if (nAction == HashName_140C6C610("ControllerActionBegin")
             && !(g_0000000141E076A8 && reinterpret_cast<Root_140C6C610*>(g_0000000141E076A8)->bHandled))
         {
             switch (pData->nAction)

@@ -46,8 +46,8 @@ struct Record_140226B90
 };
 
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
-int IsA(void* pItem, int nType);   // 0x000000014022CD00
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+int ITEMSIsA(void* pItem, int nType);   // 0x000000014022CD00
 Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
 Record_140226B90* sub_0000000140226B90(unsigned char nVersion, int nType);   // 0x0000000140226B90
 void* GetPlayerData(Unit* pUnit);   // 0x0000000140236970
@@ -57,7 +57,7 @@ unsigned char sub_000000014022BD80(Unit* pItem);   // 0x000000014022BD80
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 bool sub_000000014022C530(Unit* pUnit, int nType, Unit* pExclude);   // 0x000000014022C530
 bool sub_000000014022C110(Unit* u, int type);   // 0x000000014022C110
-void sub_000000014011E210(int* pUnit, int nValue);   // 0x000000014011E210
+void UNITSND_PlayPlayerSpeech(int* pUnit, int nValue);   // 0x000000014011E210
 
 inline int CheckItemFlag(Unit* pItem, unsigned int dwFlag)
 {
@@ -90,6 +90,7 @@ inline int GetItemType(Unit* pItem)
         return -1;
     return pRecord->wType;
 }
+bool sub_000000014022C090(Unit* pItem);   // 0x000000014022C090
 inline bool IsTypeEnabled(Unit* pItem)
 {
     if (pItem->type != 4)
@@ -111,7 +112,7 @@ inline unsigned char GetInventoryPage(Unit* pItem)
 // 0x000000014013C310
 bool sub_000000014013C310(Unit* pFiller, Unit* pItem, bool bSilent)
 {
-    if (!pFiller || !pItem || sub_00000001400A03E0(0x16) || !IsA(pFiller, 0x35))
+    if (!pFiller || !pItem || g_0000000141DDF000[0x16] || !ITEMSIsA(pFiller, 0x35))
         return false;
     if (!CheckItemFlag(pItem, 0x800) || !CheckItemFlag(pItem, 0x10) || CheckItemFlag(pItem, 0x100))
         return false;
@@ -121,7 +122,7 @@ bool sub_000000014013C310(Unit* pFiller, Unit* pItem, bool bSilent)
         return false;
     if (GetInventoryItemCount((Inventory*)GetPlayerData(pItem)) >= sub_000000014022BD80(pItem))
         return false;
-    if (!IsTypeEnabled(pFiller))
+    if (!sub_000000014022C090(pFiller))
         return true;
     Record_140214DE0* pRecord = sub_0000000140214DE0(pFiller->tableIndex, pFiller->classId);
     if (!pRecord)
@@ -136,6 +137,6 @@ bool sub_000000014013C310(Unit* pFiller, Unit* pItem, bool bSilent)
     if (!bFound)
         return true;
     if (!bSilent)
-        sub_000000014011E210((int*)pPlayer, 0x14);
+        UNITSND_PlayPlayerSpeech((int*)pPlayer, 0x14);
     return false;
 }
