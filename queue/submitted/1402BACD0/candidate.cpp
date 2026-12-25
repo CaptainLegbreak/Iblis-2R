@@ -9,9 +9,9 @@ void sub_00000001402ABD90(unsigned char,Level*,int,int,int,int,bool); // 0x1402A
 // iblis: differs fullprimarySpawnEx and multiple completecurrentcaller seven-slot ABI proof, allinputs retained.
 int sub_00000001402AD7E0(int,int,int,int,int); // 0x1402AD7E0
 void sub_00000001402B8950(U64*,U64); // 0x1402B8950
-extern const int g_0000000141730570[9]={-1,1,-1,0,-1,2,-1,3,-1}; // 0x141730570
-extern const int g_0000000141642240[12][2]={{881,957},{882,958},{883,959},{884,960},{885,961},{886,962},{887,963},{888,964},{889,965},{890,966},{891,967},{892,968}}; // 0x141642240
-inline int Border(int x,int y,int size){int row=g_0000000141730570[S64(x)+3*S64(y)+4];return g_0000000141642240[row][size-4];}
+extern const int g_0000000141644068[9]; // 0x141644068
+struct Row_1402BACD0{int a[2];}; extern const Row_1402BACD0 g_00000001415703D0[12]; // 0x1415703D0
+inline int Border(int x,int y,int size){int row=g_0000000141644068[S64(x)+3*S64(y)+4];return g_00000001415703D0[row].a[size-4];}
 inline void Diff(Vertex*v,int*x,int*y){*x=v->next->x-v->x;*y=v->next->y-v->y;if(*x<0)*x=-1;else if(*x>0)*x=1;if(*y<0)*y=-1;else if(*y>0)*y=1;}
 inline U64*Cell(Grid*g,S64 x,S64 y){return &g->cells[x+g->rows[y]];}
 inline void Alter(Grid*g,int x,int y,U64 flags){sub_00000001402B8950(Cell(g,x,y),flags);}
