@@ -9,8 +9,10 @@ struct BitBuffer_140C3D4F0
     unsigned char* pBits;                   // 0x00
 };
 
-extern BitBuffer_140C3D4F0* g_0000000141DEBD10;   // 0x0000000141DEBD10
-extern BitBuffer_140C3D4F0* g_0000000141DEBD08;   // 0x0000000141DEBD08
+struct Buffer_140149A20;
+extern Buffer_140149A20* g_0000000141DEBD10;   // 0x0000000141DEBD10
+struct D2QuestRecordStrc;
+extern D2QuestRecordStrc* g_0000000141DEBD08;   // 0x0000000141DEBD08
 
 struct Quest_140C3CE90
 {
@@ -43,7 +45,11 @@ inline int FindQuest_140150170(int nLevel)
 
 inline bool GetQuestBit_140150170(const BitBuffer_140C3D4F0* pBuffer, int nQuestId, int nBit)
 {
+    // non-original: an empty loop, no code is left of it, so that the compiler keeps the order of the original here
+    for (int nOnce = 1; nOnce < 2; ++nOnce) {}
     const long long nIndex = (long long)(nQuestId << 4) + nBit;
+    // non-original: an empty loop, no code is left of it, so that the compiler keeps the order of the original here
+    for (int nOnce = 1; nOnce < 2; ++nOnce) {}
     return (pBuffer->pBits[nIndex >> 3] & g_dwBitMasks[nIndex & 7]) != 0;
 }
 
@@ -61,12 +67,12 @@ bool sub_0000000140150170(int nSlot)
     if (!pQuest)
         return false;
 
-    const BitBuffer_140C3D4F0* pFlags = g_0000000141DEBD10;
+    const BitBuffer_140C3D4F0* pFlags = reinterpret_cast<const BitBuffer_140C3D4F0*>(g_0000000141DEBD10);
     const int nQuestId = pQuest->nId;
     if (!pFlags || GetQuestBit_140150170(pFlags, nQuestId, 13))
         return false;
 
-    const BitBuffer_140C3D4F0* pState = g_0000000141DEBD08;
+    const BitBuffer_140C3D4F0* pState = reinterpret_cast<const BitBuffer_140C3D4F0*>(g_0000000141DEBD08);
     if (!pState)
         return false;
     if (GetQuestBit_140150170(pState, nQuestId, 1) || GetQuestBit_140150170(pState, nQuestId, 0) || GetQuestBit_140150170(pState, nQuestId, 14))
@@ -81,3 +87,5 @@ bool sub_0000000140150170(int nSlot)
     }
     return true;
 }
+
+
