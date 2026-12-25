@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014135BD00",
+ "chat": "2r-l32k",
+ "contributor": "claude",
+ "claimed": "2026-12-25 01:43:57Z",
+ "batch": "2r-l32k-20261225014357",
+ "size": 89,
+ "name": "classic::protocol::external::v1::character::CharacterTemplateRequest::CharacterTemplateRequest",
+ "file": "",
+ "via": "va"
+}
