@@ -17,11 +17,11 @@ struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x0000000140203F60
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
-struct Array_140208400;
-void sub_0000000140208400(Array_140208400* pThis, Array_140208400* pOther);   // 0x0000000140208400
-struct Record{unsigned short id,name,nameCache;unsigned short alignment;int monClass,hc;unsigned char mods[3];unsigned char pad13;int monSound,minGroup,maxGroup;unsigned char autoPos,stacks,replaceable,utrans[3];unsigned short tc[6];};
-static_assert(sizeof(Record)==52,"current source record");
-struct Tables{char before[0x10B0];D2VectorStrc uniques;void*uniqueLink;unsigned short ids[66];};
+struct Array_140275F90;
+void sub_0000000140275F90(Array_140275F90* pThis, Array_140275F90* pOther);   // 0x0000000140275F90
+struct Record{unsigned short id,name,nameCache;unsigned short alignment;int monClass,hc;unsigned char mods[3];unsigned char pad13;int monSound,minGroup,maxGroup;unsigned char autoPos,stacks,replaceable,utrans[3];unsigned short tc[6];int unk0x34[2];};
+static_assert(sizeof(Record)==60,"current source record");
+struct Tables{char before[0x1078];D2VectorStrc uniques;void*uniqueLink;unsigned short ids[66];};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140B3AC60();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
@@ -38,36 +38,36 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char version){
  D2BinFieldStrc fields[]={
 { "Superunique",17,0,0,&table->uniqueLink },
 { "Name",24,0,2,(void*)ParseString },
-{ "Class",21,0,8,(char*)table+0xFA8 },
+{ "Class",21,0,8,(char*)table+0xF70 },
 { "hcIdx",2,0,12,nullptr },
-{ "MonSound",21,0,20,(char*)table+0xFC8 },
+{ "MonSound",21,0,28,(char*)table+0xF90 },
 { "Mod1",2,0,16,nullptr },
-{ "Mod2",2,0,17,nullptr },
-{ "Mod3",2,0,18,nullptr },
-{ "MinGrp",2,0,24,nullptr },
-{ "MaxGrp",2,0,28,nullptr },
-{ "AutoPos",4,0,32,nullptr },
-{ "Stacks",4,0,33,nullptr },
-{ "Replaceable",4,0,34,nullptr },
-{ "Utrans",4,0,35,nullptr },
-{ "Utrans(N)",4,0,36,nullptr },
-{ "Utrans(H)",4,0,37,nullptr },
-{ "TC",22,0,38,(char*)table+0xDA8 },
-{ "TC Desecrated",22,0,40,(char*)table+0xDA8 },
-{ "TC(N)",22,0,42,(char*)table+0xDA8 },
-{ "TC(N) Desecrated",22,0,44,(char*)table+0xDA8 },
-{ "TC(H)",22,0,46,(char*)table+0xDA8 },
-{ "TC(H) Desecrated",22,0,48,(char*)table+0xDA8 },
+{ "Mod2",2,0,20,nullptr },
+{ "Mod3",2,0,24,nullptr },
+{ "MinGrp",2,0,32,nullptr },
+{ "MaxGrp",2,0,36,nullptr },
+{ "AutoPos",4,0,40,nullptr },
+{ "Stacks",4,0,41,nullptr },
+{ "Replaceable",4,0,42,nullptr },
+{ "Utrans",4,0,43,nullptr },
+{ "Utrans(N)",4,0,44,nullptr },
+{ "Utrans(H)",4,0,45,nullptr },
+{ "TC",22,0,46,(char*)table+0xD70 },
+{ "TC Desecrated",22,0,48,(char*)table+0xD70 },
+{ "TC(N)",22,0,50,(char*)table+0xD70 },
+{ "TC(N) Desecrated",22,0,52,(char*)table+0xD70 },
+{ "TC(H)",22,0,54,(char*)table+0xD70 },
+{ "TC(H) Desecrated",22,0,56,(char*)table+0xD70 },
 { "end",0,0,0,nullptr }
  };
  table->uniqueLink=((void*)CreateLinker());
  D2VectorStrc*target;
  {
   D2VectorStrc rows;Callback callback(g_00000001416401C0,&rows);
-  DATATBLS_CompileTxt(version,"SuperUniques","SuperUniques","SuperUniques",fields,52,&callback);
-  D2VectorStrc result;sub_0000000140208400((Array_140208400*)&result, (Array_140208400*)&rows);FreeVector(&rows);
+  DATATBLS_CompileTxt(version,"SuperUniques","SuperUniques","SuperUniques",fields,60,&callback);
+  D2VectorStrc result;sub_0000000140275F90((Array_140275F90*)&result, (Array_140275F90*)&rows);FreeVector(&rows);
   target=&table->uniques;
-  if(target!=&result){FreeVector(target);sub_0000000140208400((Array_140208400*)target, (Array_140208400*)&result);}
+  if(target!=&result){FreeVector(target);sub_0000000140275F90((Array_140275F90*)target, (Array_140275F90*)&result);}
   if(!(result.nCapacity&0x8000000000000000)){auto a=sub_0000000140B3AC60();a->pVtbl->Free(a,result.pData);}
  }
  if(table->uniques.nSize>=512)sub_0000000140275010(target,512);

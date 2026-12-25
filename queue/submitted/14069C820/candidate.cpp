@@ -157,7 +157,7 @@ static __forceinline bool IsUint(const JsonValue& t) { return (t.flags >> 6) & 1
 static __forceinline void ReadUint(JsonObject* pObject, const char* szName, unsigned int& nValue)
 {
     It t = Find(pObject, szName);
-    if (!(t == MemberEnd(pObject)) && IsUint(t->value))
+    if (!(t == MemberEnd(pObject)))
         nValue = t->value.n.u;
 }
 static __forceinline void ReadByte(JsonObject* pObject, const char* szName, unsigned char& nValue)

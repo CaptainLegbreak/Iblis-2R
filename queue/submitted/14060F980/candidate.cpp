@@ -1,5 +1,16 @@
 struct Point { int x, y; };
-bool sub_000000014015F0C0();   // 0x000000014015F0C0
+#include <atomic>
+extern bool g_0000000141DCF25F;   // 0x0000000141DCF25F
+// iblis: differs the same object, under the type this unit uses
+extern bool g_0000000141DEBB2C;   // 0x0000000141DEBB2C
+extern bool g_0000000141DEBB2D;   // 0x0000000141DEBB2D
+// iblis: differs the same object, under the type this unit uses
+extern bool g_0000000141DEBB2F;   // 0x0000000141DEBB2F
+extern std::atomic<bool> g_0000000141D39C9A;   // 0x0000000141D39C9A
+// iblis: differs the same object, under the type this unit uses
+template<class T> __forceinline bool IsFree(const T& b) { return !b; }
+struct BoolBox { bool b; __forceinline operator bool() const { return b; } };
+__forceinline bool sub_000000014015F0C0() { return g_0000000141DCF25F ? g_0000000141DEBB2D && !g_0000000141DEBB2F : (g_0000000141DEBB2C || g_0000000141DEBB2D) && !g_0000000141DEBB2F && !g_0000000141D39C9A.load(std::memory_order_relaxed); }
 struct Widget_140610730;
 void sub_0000000140610570(Widget_140610730* pView, bool bKeep);   // 0x0000000140610570
 struct Owner_67FF80;
