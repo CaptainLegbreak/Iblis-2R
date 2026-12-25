@@ -29,22 +29,6 @@ struct sub_000000014005CC00
     ~sub_000000014005CC00();                // 0x000000014005CC00
 };
 
-void sub_0000000140135760();   // 0x0000000140135760
-// iblis: differs the static's constructor; LTCG folded its this pointer to the global
-void sub_00000001415222E0();   // 0x00000001415222E0
-struct Slot_00000001415222E0
-{
-    char aData[0x1C8];
-};
-extern Slot_00000001415222E0 g_0000000141E9ACD0[];   // 0x0000000141E9ACD0
-struct Initializer_1401A53C0
-{
-    Initializer_1401A53C0()
-    {
-        sub_0000000140135760();
-        atexit(sub_00000001415222E0);
-    }
-};
 struct Widget;
 void sub_00000001401A9750(Widget* root);   // 0x00000001401A9750
 
@@ -59,14 +43,12 @@ struct Object_1401A53C0 : Widget_1405FEA90
         pVtbl = g_00000001416349F0;
         if (bOpen)
         {
-            static Initializer_1401A53C0 s_tInit;
-            --*(int*)g_0000000141E9ACD0;
             sub_00000001401A9750((Widget*)this);
         }
     }
 };
 
-// Scalar deleting destructor (compiler-made in the original): an open window is counted out and its state saved, then
+// Scalar deleting destructor (compiler-made in the original): an open window saves its state, then
 // the five handles go (last first) and the base, and the memory when bit 0 of the flags is set.
 // 0x00000001401A53C0
 void* sub_00000001401A53C0(Object_1401A53C0* pObject, unsigned int nFlags)
