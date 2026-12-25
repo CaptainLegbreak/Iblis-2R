@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A0690",
+ "target": "sub_00000001400A0690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_1400A0690, Event_1400A0690::Event_1400A0690, Event_1400A0690::~Event_1400A0690, IsFeatureEnabled, MakePanelEvent, SetPanel_1400A0690"
+ ],
+ "functions_verified": [
+  "0x00000001400A0690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ee1bc61a67927d49936fdec8b4f8a6898d0c6192dc3b48a6e61d7d822c31e225",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:50:39",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 2,
+ "history": []
+}
