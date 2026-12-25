@@ -102,7 +102,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -165,7 +165,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> __forceinline RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
@@ -238,6 +238,13 @@ struct HashTable_14128EBC0
         fMaxLoad = 1.0f;
     }
 };
+// The first table has a flag behind it.
+struct FlaggedTable_14128EBC0 : HashTable_14128EBC0
+{
+    bool bFlag;                   // 0x20
+
+    __forceinline FlaggedTable_14128EBC0() { bFlag = false; }
+};
 struct String_14128EBC0
 {
     char* pData;                  // 0x00
@@ -269,9 +276,9 @@ struct HandlerBase_14128EBC0 : Interface_14128EBC0, ServiceImpl_14128EBC0, Liste
 };
 struct Handler_14128EBC0 : HandlerBase_14128EBC0
 {
-    HashTable_14128EBC0 tFirst;   // 0x40
-    HashTable_14128EBC0 tSecond;  // 0x60
-    String_14128EBC0 sName;       // 0x80
+    FlaggedTable_14128EBC0 tFirst;  // 0x40
+    HashTable_14128EBC0 tSecond;  // 0x68
+    String_14128EBC0 sName;       // 0x88
 
     __forceinline Handler_14128EBC0(Source_14136C250* pSource, Context_14128EBC0* pOwner, Other_14128EBC0* pOther)
         : HandlerBase_14128EBC0(pSource, pOwner, pOther) {}
