@@ -1,4 +1,5 @@
 #include <cstdint>
+#include "D2Assert.h"
 
 struct Unit;
 struct ItemLink {
@@ -46,7 +47,8 @@ Unit* sub_0000000140243190(Unit* player)
                 return nullptr;
             if (item->data && item->data->page == 0) {
                 D2ItemsTxt* record = ((D2ItemsTxt*)sub_0000000140214DE0(item->tableIndex, item->classId));
-                if (record && record->dwCode == ' xob')
+                D2_ASSERT(record);
+                if (record->dwCode == ' xob')
                     return item;
             }
         }

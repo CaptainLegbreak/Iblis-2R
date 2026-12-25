@@ -39,7 +39,8 @@ inline bool HasCharges(D2UnitStrc* item)
     if (item->type == 4)
     {
         auto record = sub_0000000140214DE0(item->tableIndex, item->classId);
-        if (record && record->nKind == 0x12)
+        D2_ASSERT(record);
+        if (record->nKind == 0x12)
         {
             if (GetCharges(item) > 0)
                 return true;
