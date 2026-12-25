@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413ADFF0",
+ "target": "FunctionImpl_1413ADFF0::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_1413ADFF0::Callable_1413ADFF0, FunctionImpl_1413ADFF0::FunctionImpl_1413ADFF0"
+ ],
+ "functions_verified": [
+  "0x00000001413ADFF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f1479f64e1c1ec3b689639ac59ff289e55b7eaca791a0071084e5f465e63c780",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:26:15",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
