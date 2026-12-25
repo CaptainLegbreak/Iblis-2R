@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014012BF80",
+ "target": "sub_000000014012BF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsFeatureEnabled, IsAimed_14012BF80, std::_N$00::?$_Atomic_storage::load, ??B?$atomic@_N@std@@QEBA_NXZ, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014012BF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b6ea20d472eabd46b31aa8cd360addd7f37264f5855e5c0a8f5cc8cf832c9b84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:44:53",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
