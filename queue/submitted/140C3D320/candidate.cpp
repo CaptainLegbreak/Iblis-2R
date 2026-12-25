@@ -62,9 +62,16 @@ inline bool FindSpeech_140C3D320(Widget* pThis, int* pSpeech)
     return false;
 }
 
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x0000000140C3D320
 bool sub_0000000140C3D320(Widget* pThis, int* pSpeech)
 {
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
     if (g_0000000141E076A8)
     {
         Widget* pPanel = sub_0000000140620140(g_0000000141E076A8, "QuestLogSpeechPanel");
