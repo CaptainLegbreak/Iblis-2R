@@ -1,14 +1,10 @@
 #include "D2Assert.h"
 
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 template<class T> struct ArgClass_E { T n; __forceinline ArgClass_E(const ArgClass_E& o) : n(o.n) {} };
 template<class T> __forceinline T ArgCopy_E(const T& r) { return ArgClass_E<T>((const ArgClass_E<T>&)r).n; }
 template<class T> __forceinline T ArgValue_E(T v) { return v; }
 template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
-template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
-template<class T> __forceinline T SampleB_E(const T& r) { _ReadWriteBarrier(); return r; }
 static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 struct D2UnitStrc;
 struct D2MonUModTxt;
