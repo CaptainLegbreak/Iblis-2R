@@ -65,10 +65,25 @@ struct V3
     float y;
     float z;
 };
-extern const __m128 g_00000001415E6C70;   // 0x00000001415E6C70  infinity, four times
-extern const __m128 g_00000001415E6C60;   // 0x00000001415E6C60  0.5, four times
+// infinity, four times
+extern const __m128 g_00000001415E6C70;   // 0x00000001415E6C70
+// 0.5, four times
+extern const __m128 g_00000001415E6C60;   // 0x00000001415E6C60
 extern const __m128 g_0000000141737B10;   // 0x0000000141737B10
-V3* sub_0000000140F9E3B0(V3* p);   // 0x0000000140F9E3B0
+extern float g_0000000141F78F58;   // 0x0000000141F78F58
+
+namespace
+{
+// 0x0000000140F9E3B0
+__declspec(noinline) V3* sub_0000000140F9E3B0(V3* p)
+{
+    float v = g_0000000141F78F58;
+    p->x = v;
+    p->y = v;
+    p->z = v;
+    return p;
+}
+}
 
 // An index into an array; the shared invalid one means "none".
 struct Index_140F994B0
@@ -267,13 +282,13 @@ __forceinline void Store3(V3* p, __m128 v)
 }
 __forceinline Float4 Load3(const V3* p) { return Float4(_mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)p), _mm_load_ss(&p->z))); }
 // One over the square root, from the estimate and one Newton step; 0 and infinity keep the estimate's own result.
-__forceinline Float4 InverseSqrt(const Float4& v)
+__forceinline Float4 InverseSqrt(const Float4& v, __m128 vZero)
 {
-    const __m128 vEstimate = _mm_rsqrt_ps(v.m);
-    const __m128 vUsable = _mm_and_ps(_mm_cmp_ps(v.m, g_00000001415E6C70, _CMP_NEQ_UQ), _mm_cmp_ps(v.m, _mm_setzero_ps(), _CMP_NEQ_UQ));
-    const __m128 vRaw = _mm_mul_ps(_mm_mul_ps(v.m, vEstimate), vEstimate);
-    const __m128 vProduct = _mm_and_ps(vUsable, vRaw);
-    return Float4(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(3.0f), vProduct), _mm_mul_ps(vEstimate, g_00000001415E6C60)));
+    const __m128 x = _mm_castsi128_ps(_mm_castps_si128(v.m));
+    const Float4 vE(_mm_rsqrt_ps(x));
+    const __m128 vUsable = _mm_and_ps(_mm_cmpneq_ps(x, g_00000001415E6C70), _mm_cmpneq_ps(x, vZero));
+    const Float4 vRaw = Float4(x) * vE * vE;
+    return (vE * Float4(g_00000001415E6C60)) * (Float4(3.0f) - Float4(_mm_and_ps(vRaw.m, vUsable)));
 }
 __forceinline Float4 LoadFloat4(const float* p) { return Float4(_mm_loadu_ps(p)); }
 struct Int4
@@ -323,6 +338,7 @@ void sub_0000000140F994B0(const PointGrid_140FA6C30* pGrid, const Vector3_1408C1
         return;
     }
     {
+        const __m128 vZero = _mm_setzero_ps();
         const float fScale = pGrid->fInverseCellSize;
         const unsigned int nMask = pGrid->nSlots - 1;
         const Float4 vPosition(Load3_140FA6C30(pPosition));
@@ -363,7 +379,7 @@ void sub_0000000140F994B0(const PointGrid_140FA6C30* pGrid, const Vector3_1408C1
                             const Decoded_140F994B0 t = Decode(pSink->pRefs->Find(nPoint));
                             const unsigned int nElement = t.nElement;
                             const unsigned int nStorage = t.nStorage;
-                            const Float4 vDirection(_mm_and_ps((InverseSqrt(vSquare) * vOffset).m, _mm_cmplt_ps(vTiny, vSquare.m)));
+                            const Float4 vDirection(_mm_and_ps((InverseSqrt(vSquare, vZero) * vOffset).m, _mm_cmplt_ps(vTiny, vSquare.m)));
                             const View_140F994B0<Vec_140F994B0> tView = pSink->pSource->GetStream<Vec_140F994B0>(nStorage, pSink->tStream);
                             vTotal = vTotal + vDirection * Float4(_mm_load1_ps(&tView[nElement].n));
                             ++nTotal;
