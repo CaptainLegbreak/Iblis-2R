@@ -49,8 +49,7 @@ static __forceinline It FindAt(JsonObject* pObject, const char* szName, It& tOut
 static __forceinline It MemberEnd(JsonObject* pObject) { return It(reinterpret_cast<JsonMember*>(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize); }
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier, _InterlockedExchangeAdd, _InterlockedCompareExchange)
+#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
 
 struct IAllocator_415AEB00
 {
@@ -123,12 +122,11 @@ public:
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
+    long nUses;                    // 0x08
+    long nWeaks;                   // 0x0C
 
     bool IncrefNz()
     {
-        _ReadWriteBarrier();                // an atomic load
         long nCount = nUses;
         while (nCount != 0)
         {
