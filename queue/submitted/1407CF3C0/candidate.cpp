@@ -91,7 +91,7 @@ struct BlzHashTable : UIntHashTable_14007C1C0
 {
     void*& sub_00000001407D18D0(const unsigned int& nKey);   // 0x00000001407D18D0
 };
-extern void* g_0000000141CFB090;   // 0x0000000141CFB090
+extern char g_0000000141CFB090[];   // 0x0000000141CFB090
 
 
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);   // 0x00000001414E2C00
@@ -132,11 +132,11 @@ __forceinline Object_1407CDF10* Make(const unsigned int& nHash)
 __declspec(noalias) Acquired_1407CDF10 sub_00000001407CF3C0(const char* pName)
 {
     const unsigned int nHash = HashText_1407CDF10(pName);
-    AcquireSRWLockExclusive(&g_0000000141CFB090);
+    AcquireSRWLockExclusive((void**)g_0000000141CFB090);
     ObjectRef_1407CDF10 tObject(static_cast<Object_1407CDF10*>(Slot(nHash)));
     const bool bKnown = tObject.p != nullptr;
     if (!tObject.p)
         tObject.Set(Make(nHash));
-    ReleaseSRWLockExclusive(&g_0000000141CFB090);
+    ReleaseSRWLockExclusive((void**)g_0000000141CFB090);
     return Acquired_1407CDF10{ tObject, bKnown };
 }

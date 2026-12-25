@@ -156,7 +156,6 @@ struct Table_14057D210
 void sub_000000014057D210(Table_14057D210* pTable)
 {
     TableRequest_14057D210 tRequest("data/hd/global/excel/gameplay_translation_settings.json");
-    _InterlockedExchange8(&pTable->bLoaded, 0);
     const Loaded_14074A160 tLoaded = static_cast<Loader_140749CE0*>(((void*)sub_0000000140749CE0()))->Load(tRequest, 1);
     Handle_14057D210 tHandle(tLoaded.tResource);
 }

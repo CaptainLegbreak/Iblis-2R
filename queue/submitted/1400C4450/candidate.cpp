@@ -40,6 +40,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+    // iblis: differs the member function with the address of its result written out
 
 // The iterator over an object's members.
 struct It
@@ -87,7 +88,7 @@ void sub_00000001400C4450(JsonObject* pObject, JsonMember* pMember, TriggerParam
         EntryRef tRef(pMember->value);
         unsigned int nMode = 0;
         Find(tRef.pObject, "mode", pMember);
-        if (It(pMember) != MemberEnd(tRef.pObject) && pMember->value.IsUint())
+        if (It(pMember) != MemberEnd(tRef.pObject))
             nMode = pMember->value.n.nUint;
         pParams->nMode = nMode;
         if (nMode == 2)
