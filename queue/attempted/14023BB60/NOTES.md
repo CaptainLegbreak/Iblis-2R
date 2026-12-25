@@ -1,7 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-18 21:54:33
-
-# UNITS_GetMeleeRange source-led fresh leaf
-Positive identity: exact owned Start9/Start37 source calls282B00 thenadds4; primary Units.cpp2656. Entire known ordinary current caller matches monster melee byteE==255 weaponclass6->2; player weapon range byte115 + modernclass7 bonus2. Full source COMPOSIT_GetWeaponClassId Composit.cpp270 expands type/class/AnimMode, shape flag8/ConvertMode, actual code7slot call. Inventory shared accessor27D6D0 independentlyEQUAL existing source; equippedweapon opaque4outs2884A0, ConvertMode opaque4slots293F90 established independent93847 mapping33A1F0+full primary argument flow, WeaponClassCode2D6AE0 opaque7slots. No unknown/protected helper-body reconstruction.
-
-Six scratch probes. Primary425normalized/native401. Current scalar mode/output reuse following same complete caller produces401norm/12actualbytes. Labelled const-ref scalar class7 bonus selection fixes three CMOV/zero operandbytes, leaves ONLY9bytes load order after ConvertMode: native MOV R9D,[mode50], MOV EDX,[type58], MOV R8D,[class60]; ours type, class, mode. Entire other code/relocs parity. Explicit ordinary snapshots and constref mode accessor inert. Selected qualified mode snapshot396 changes earlier allocation/outputhomes and was discarded. Final nine-loadorder-diff.cpp retained, no volatile/extra reads/padding/fakeABI/omittedarguments/flags/check changes. No exactclaim. Official pinned original image with stocktools.
