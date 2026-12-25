@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141322B60",
+ "target": "sub_0000000141322B60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141322B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8bd9eb23934f3287d25fd9d81ea6d50b5a0dafb3c5e9c52aeb10b1febbe9f8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:14:56",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000141322B60+0x30: import recv, but the original uses ws2_32.dll!#16",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000141322B60+0x30: import recv, but the original uses ws2_32.dll!#16"
+  }
+ ]
+}
