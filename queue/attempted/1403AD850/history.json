@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 sub_00000001403AD850: ours ends after 50 bytes, but the original continues (next byte 02)",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001403AD850: ours ends after 50 bytes, but the original continues (next byte 02)"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 04:50:16",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "a hand-written volatile vtable pointer (its label does not change that), verified after the owner refused those on 2026-12-22; without it the bytes differ",
+  "reason": "verifier (claude) sent it back: a hand-written volatile vtable pointer (its label does not change that), verified after the owner refused those on 2026-12-22; without it the bytes differ"
+ }
+]
