@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001409ED590: ours is 336 bytes, the original is 331",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:25:45Z",
+  "released": "2026-12-25 05:38:59Z",
+  "reason": "Written like the verified 0x1412C5FA0; the search, the allocation (a plain virtual call in C++17) and the linking are in place. Left: the key in r14 and the slot in rsi (ours swapped), and the found exit, which stands in the middle in the original with its own epilogue (mov rax,rbx; add rax,30h). Tried separate returns, one shared exit, references and helpers for the result.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "Map_1409ED590::Get: ours is 341 bytes, the original is 331"
  }
 ]

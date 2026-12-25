@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1001,
   "last_problem": "Set_140C98990::Insert: ours is 311 bytes, the original is 310"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:25:45Z",
+  "released": "2026-12-25 05:38:59Z",
+  "reason": "Only a register pair is left (12 places): the original keeps the result's address (rdx) in r14 and the slot in rsi, ours the other way round. The source is the verified sibling 0x1412C5FA0's body with a pair for the result, and has the original's blocks and instructions. Tried: pair classes with every kind of constructor, a result written through a pointer, wrappers, the search and the linking as inline helpers, an empty loop at 104 places, 40 s of fastwalk.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Tree_140C98990::Insert: ours is 308 bytes, the original is 310"
  }
 ]

@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:25:45Z",
+  "released": "2026-12-25 05:38:59Z",
+  "reason": "Same source and same difference as 0x140C98990: the result's address (rdx) wants r14 and the slot rsi, ours the other way round; everything else is in place. Tried: pair classes with every kind of constructor, a result written through a pointer, wrappers, the search and the linking as inline helpers, an empty loop at 104 places, 40 s of fastwalk.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Tree_1410C3D90::Insert: ours is 310 bytes, the original is 312",
+  "best": true
  }
 ]
