@@ -120,7 +120,7 @@ struct D2OptionalBoolStrc
     }
 };
 
-void DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
 // iblis: differs the same object under the type this unit uses
 
 inline D2BitBufferStrc* UNITS_GetQuestFlags(D2UnitStrc* pPlayer, int nDifficulty)
@@ -153,19 +153,26 @@ inline void ACT3Q2_DeleteKhalimItems(D2QuestArgStrc* pQuestArg)
     {
         if (QUESTRECORD_GetQuestState(UNITS_GetQuestFlags(pQuestArg->pPlayer, i), 18, 0))
         {
-            DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20796571, i);
-            DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20726871, i);
-            DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20726271, i);
-            DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20316671, i);
-            DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, 0x20326671, i);
+            QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, 0x20796571, i);
+            QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, 0x20726871, i);
+            QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, 0x20726271, i);
+            QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, 0x20316671, i);
+            QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, 0x20326671, i);
         }
     }
 }
 
 // ACT3Q2_Callback13_PlayerStartedGame (1.14d, body from Iblis-Codex): sets the quest's state from the player's record.
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x00000001403EDFE0
 void ACT3Q2_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
     ACT3Q2_DeleteKhalimItems(pQuestArg);
 
     D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerQuestFlags(pQuestArg->pGame, pQuestArg->pPlayer);
