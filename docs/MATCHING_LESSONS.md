@@ -5912,3 +5912,23 @@ Shapes:
 - **`if (row->x < 0) Default(u);`** next to an inlined `Default`: the second one is a call of the out-of-line function (0x1400F88A0, 0x1400F79B0).
 - **`call f; <epilogue>; ret` in the original where ours ends in `jmp f`**, while another branch of the same function does end in a jump: a local whose address was handed out is still in scope at that call. Declare it at the
   top of the inlined helper, not in the block that uses it (0x140161FD0, the panel event).
+
+## Loops, tables and guards of fresh functions (2r-l38k, 2026-12-25, second)
+
+- **Walking every node of a hash map and then clearing it** (0x140B8B4E0): use the global map's members directly, not a reference to the map, or its
+  loads aren't shared between the two loops. The first bucket is found by a struct's `SkipEmpty`, the next one in the loop itself with a plain local
+  node: `p = p->pNext; if (p) continue; if (++it.ppBucket >= it.ppEnd) break; p = it.Scan();`. That gives one threaded exit and one that is tested again.
+- **A register saved before the first volatile read** where ours reads first: `_ReadBarrier();` in front of the read (0x140B8B4E0, 0x140B8B350).
+- **`mov rcx,rax; lea edx,..; mov rax,[rax]; call [rax+8]`** where ours loads the vtable into r9 at the end: `// iblis: std:c++17` (0x140B8B350).
+- **A loop in two forms, by two rounds or by one, chosen on `n & 1`** (0x141322280, RC5) was unrolled by the image's compiler. Write both loops; keep the
+  parity in a local with an empty loop between it and its test, or the test becomes `test cl,1`; the paired loop steps its pointer after each round.
+- **Range insert into a vector of 16-byte elements** (0x140C98AD0): `and r8,-16` on the size of a memcpy is `(pFirst + n - pFirst) * 16` with an *unsigned* n;
+  read the end of the assigned part into a const local before the copy.
+- **A stream's iterator pair as arguments** (0x1412D1910): pass the two iterators by value to an inline function that hands their addresses on, and let the callee
+  return its string by value (`mov rdx,rax` after the call). A second vtable store in a destructor goes away with `__declspec(novtable)` on the base.
+- **A table lookup whose version and id stay in ecx and edx** (0x1404DE780): pass them by value to an inline function that has an empty loop in front of the assert.
+- **A parameter that is replaced by another one** (`mov rbx,rdx; ...; mov rbx,r8`, 0x140278F70): copy it into a local first; it also moved an unrelated value
+  from edx to r8d. `add eax,-3; cmp eax,1` there is `n == 3 || n == 4` in an inline function on an unsigned parameter, and the state test asks the stat list in
+  a function of its own.
+- **A 16-byte iterator that is copied before a call** (`movaps xmm0,[t]; movdqa [t],xmm0`, 0x140B9F130, still open): by-value parameter, `alignas(16)` locals and an
+  empty loop between writing the iterator and the call.
