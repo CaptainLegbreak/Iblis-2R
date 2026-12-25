@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_0000000140150170: ours is 457 bytes, the original is 441 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140150170: ours is 443 bytes, the origina",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140150170: ours is 457 bytes, the original is 441 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140150170: ours is 443 bytes, the origina"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:53:06Z",
+  "released": "2026-12-25 04:50:18Z",
+  "reason": "all right but two registers: the quest id is r11d and the second buffer's bits rbx in the original, ours has ebx and r11 (150 forms, no better)",
+  "compiles": 10,
+  "distance": 1014,
+  "last_problem": "sub_0000000140150170: ours is 455 bytes, the original is 441",
+  "best": true
  }
 ]

@@ -9,8 +9,8 @@ struct BitBuffer_140C3D4F0
     unsigned char* pBits;                   // 0x00
 };
 
-BitBuffer_140C3D4F0* sub_0000000140180360();   // 0x0000000140180360
-void* sub_0000000140180070();   // 0x0000000140180070
+extern BitBuffer_140C3D4F0* g_0000000141DEBD10;   // 0x0000000141DEBD10
+extern BitBuffer_140C3D4F0* g_0000000141DEBD08;   // 0x0000000141DEBD08
 
 struct Quest_140C3CE90
 {
@@ -29,7 +29,7 @@ struct QuestDetail_14014F790
 void sub_000000014014F790(int nQuestId, QuestDetail_14014F790* pDetail);   // 0x000000014014F790
 
 extern int g_0000000141DEBF78;   // 0x0000000141DEBF78
-extern unsigned char g_0000000141EDB0F8[0x25];   // 0x0000000141EDB0F8
+extern unsigned char g_0000000141DEBF50[0x25];   // 0x0000000141DEBF50
 
 inline int FindQuest_140150170(int nLevel)
 {
@@ -53,7 +53,7 @@ bool sub_0000000140150170(int nSlot)
     D2_ASSERT(g_0000000141DEBF78);
     D2_ASSERT(nSlot < 0x25);
 
-    if (!g_0000000141EDB0F8[nSlot])
+    if (!g_0000000141DEBF50[nSlot])
         return false;
 
     const int nIndex = FindQuest_140150170(nSlot);
@@ -61,12 +61,12 @@ bool sub_0000000140150170(int nSlot)
     if (!pQuest)
         return false;
 
+    const BitBuffer_140C3D4F0* pFlags = g_0000000141DEBD10;
     const int nQuestId = pQuest->nId;
-    const BitBuffer_140C3D4F0* pFlags = sub_0000000140180360();
     if (!pFlags || GetQuestBit_140150170(pFlags, nQuestId, 13))
         return false;
 
-    const BitBuffer_140C3D4F0* pState = (const BitBuffer_140C3D4F0*)sub_0000000140180070();
+    const BitBuffer_140C3D4F0* pState = g_0000000141DEBD08;
     if (!pState)
         return false;
     if (GetQuestBit_140150170(pState, nQuestId, 1) || GetQuestBit_140150170(pState, nQuestId, 0) || GetQuestBit_140150170(pState, nQuestId, 14))
