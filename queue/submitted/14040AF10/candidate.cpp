@@ -5,7 +5,6 @@ struct D2GameStrc
     char p00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x69];
-    int dwGameFrame;                        // 0x170
 };
 struct D2SkillsTxt
 {
@@ -25,24 +24,18 @@ struct D2SkillsTxt
 struct D2DifficultyLevelsTxt
 {
     char p00[0x18];
-    int dwAiCurseDivisor;                   // 0x18
     char p1C[0x68];
 };
 struct D2DataTables
 {
     char p00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
     char p2D4[0xF94];
-    int nOverlayTxtRecordCount;             // 0x1268
     char p126C[0x2C];
     int nItemStatCostTxtRecordCount;        // 0x1298
     char p129C[0x27C];
-    D2DifficultyLevelsTxt* pDifficultyLevelsTxt; // 0x1518
-    int nDifficultyLevelsTxtRecordCount;    // 0x1520
 };
 struct D2DataTablesSlotStrc
 {
-    D2DataTables* pDataTables;              // 0x00
     void* pUnused;                          // 0x08
 };
 struct D2UnitStrc;
@@ -50,12 +43,9 @@ struct UnitEvent
 {
     unsigned char type;                     // 0x00
     char p01[0x37];
-    UnitEvent* next;                        // 0x38
 };
 struct D2SeedStrc
 {
-    unsigned int nLowSeed;                  // 0x00
-    unsigned int nHighSeed;                 // 0x04
 };
 struct StatList;
 struct AiControl_14040FEA0
@@ -68,17 +58,14 @@ struct AiControl_14040FEA0
 struct MonsterData_14040FEA0
 {
     char p00[0x38];
-    AiControl_14040FEA0* pAiControl;        // 0x38
     char p40[8];
     int nValue;                             // 0x48
-    int nKind;                              // 0x4C
 };
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     int dwUnitId;                           // 0x008
-    int mode;                               // 0x00C
     MonsterData_14040FEA0* pMonsterData;    // 0x010
     char p18[0x10];
     D2SeedStrc pSeed;                       // 0x028
@@ -113,8 +100,6 @@ struct D2CurseArgStrc
     int nDuration;                          // 0x24
     int nAuraStat[6];                       // 0x28
     int nAuraStatCalc[6];                   // 0x40
-    int nAuraTargetState;                   // 0x58
-    int nCalcValue;                         // 0x5C
     short nAuraEvent[4];                    // 0x60
     short nAuraEventFunc[4];                // 0x68
 };

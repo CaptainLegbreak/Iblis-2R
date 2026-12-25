@@ -153,6 +153,7 @@ struct UI_1405FA6A0
     bool bAlternate;                                   // +0xB9
 };
 extern UI_1405FA6A0* g_0000000141E076A8;               // 0x0000000141E076A8
+// iblis: differs the same object, under the type this unit uses
 extern float g_0000000141DEF328;                       // 0x0000000141DEF328
 
 struct Panel_1405FA6A0

@@ -42,11 +42,9 @@ struct PoolVector_140173C70
 {
     void* pBegin;
     void* pEnd;
-    void* pCapacity;
 };
 struct Registry_140689260
 {
-    PoolVector_140173C70 tPools;           // 0x00
 
     Pool_140689260& Assure();   // 0x0000000140689260
 };
