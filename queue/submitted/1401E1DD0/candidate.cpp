@@ -56,8 +56,8 @@ EnumType_0000000140122310* sub_00000001401E1DD0()
 {
     static Property_1401AE120 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "textBox"), 0x5D8, nullptr, { 0x28, -1, -1 } },
-        { "textBox", 4, 0x620, (const void*)((long long)sub_00000001405F6130((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
-        { "emptyOpacity", 2, 0x618, nullptr, { 4, -1, -1 } },
+        { "textBox", 4, 0x618, (const void*)((long long)sub_00000001405F6130((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
+        { "emptyOpacity", 2, 0x610, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
     static AdvancedStashSlotWidget_00000001401E1DD0 s_tType("AdvancedStashSlotWidget", ((long long)sub_00000001405F6130((const char*)("InventoryItemWidget"))), s_aProperties);

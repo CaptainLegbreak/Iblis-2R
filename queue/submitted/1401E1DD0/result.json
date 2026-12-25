@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E1DD0",
+ "target": "sub_00000001401E1DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AdvancedStashSlotWidget_00000001401E1DD0::AdvancedStashSlotWidget_00000001401E1DD0, AdvancedStashSlotWidget_00000001401E1DD0::~AdvancedStashSlotWidget_00000001401E1DD0, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x00000001401E1DD0",
+  "0x0000000141523FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (303 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "18368e7bf0ea385b1006d75662dfeb8f0486a597cb8f5320d4377d2c298b398d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:08:21",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 with the PGO layout (folded _tls_index to 0 at +0xf; added the TLS slot to the epoch's offset at +0x15; moved the static guard's initialiser inline at +0x29 (30",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 with the PGO layout (folded _tls_index to 0 at +0xf; added the TLS slot to the epoch's offset at +0x15; moved the static guard's initialiser inline at +0x29 (30"
+  }
+ ]
+}
