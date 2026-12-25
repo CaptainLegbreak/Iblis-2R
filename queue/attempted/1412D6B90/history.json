@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:13:56Z",
+  "released": "2026-12-25 05:22:38Z",
+  "reason": "Decompiled; 314 of 312 bytes with the lock guard, the body in a forced inline helper and the clock inlined. The original keeps the key in rbp, this in rsi and the time in rdi, and its closed path jumps to the shared exit; ours has its own exit there.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001412D6B90: ours is 314 bytes, the original is 312",
+  "best": true
+ }
+]

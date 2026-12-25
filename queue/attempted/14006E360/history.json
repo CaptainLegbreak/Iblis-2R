@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:13:56Z",
+  "released": "2026-12-25 05:22:38Z",
+  "reason": "Decompiled; the test for a hostile player is off: the original sends every \"not hostile\" path, the null unit included, through one shared block that tests the unit again for its id. Ours threads some of them past it (310 of 307 bytes). Tried 40 forms of the town test, the hostile test and the id.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014006E360: ours is 303 bytes, the original is 307",
+  "best": true
+ }
+]

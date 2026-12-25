@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:13:56Z",
+  "released": "2026-12-25 05:22:38Z",
+  "reason": "Decompiled; all instructions agree, two jump targets do not: when the item data is missing or on another page the original goes on where the data pointer is loaded again, ours one test earlier (at the type check). The first argument of 0x14007F3F0 is not set in the original (nobody reads it). About 20 forms of the page check and the next-item helper tried.",
+  "compiles": 6,
+  "distance": 1011,
+  "last_problem": "sub_000000014007F9D0: ours is 324 bytes, the original is 313",
+  "best": true
+ }
+]
