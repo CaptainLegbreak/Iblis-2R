@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DAC10",
+ "target": "sub_00000001403DAC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MinionBind::MinionBind, MinionFunction::MinionFunction, Each"
+ ],
+ "functions_verified": [
+  "0x00000001403DAC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "453547e6a76ab93d6602b53a7cf1221d8d6e5ccb90a618710cd2395720a33d87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:46:48",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
