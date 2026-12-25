@@ -30,5 +30,15 @@
   "compiles": 1,
   "distance": 2,
   "last_problem": "data $ip2state$?sub_0000000140AC1610@@YAPEAUObject_140AC1610@@PEAU1@I@Z: 2 byte(s) differ, first at +0x1: ours 94 00 48 02 4c 00 / original 00 00 dc 02 4c 00"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:04:28Z",
+  "released": "2026-12-25 04:34:36Z",
+  "reason": "same as before (only the exception table's model differs, 2 bytes), but the source now has no barrier: it was not needed. Tried noexcept on the function, the destructor, the base, the array's free and the callee, in all pairs and triples.",
+  "compiles": 32,
+  "distance": 2,
+  "last_problem": "data $ip2state$?sub_0000000140AC1610@@YAPEAUObject_140AC1610@@PEAU1@I@Z: 2 byte(s) differ, first at +0x1: ours 94 00 48 02 4c 00 / original 00 00 dc 02 4c 00"
  }
 ]
