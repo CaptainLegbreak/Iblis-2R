@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401071F0",
+ "target": "sub_00000001401071F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_GetOwnerId"
+ ],
+ "functions_verified": [
+  "0x00000001400F5790",
+  "0x00000001401071F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0cfb382c0289601cea5edcbd9edaac3c5ef297b3acc24c0679f85f8297f6fbdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:17:41",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_00000001401071F0: ours is 83 bytes, the original is 85",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001401071F0: ours is 83 bytes, the original is 85"
+  }
+ ]
+}
