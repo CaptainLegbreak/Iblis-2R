@@ -9,5 +9,16 @@
   "distance": 1016,
   "last_problem": "ACT3Q6_Callback11_ScrollMessage: ours is 460 bytes, the original is 440",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:44:15Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923. Left: the bit buffer pointer goes to rcx and the scroll flag to eax, ours the other way round; about 17 instructions.",
+  "compiles": 4,
+  "distance": 1015,
+  "last_problem": "ACT3Q6_Callback11_ScrollMessage: ours is 547 bytes, the original is 532",
+  "best": true
  }
 ]

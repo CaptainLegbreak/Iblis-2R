@@ -60,5 +60,16 @@
   "compiles": 38,
   "distance": 1010,
   "last_problem": "ACT1Q4_SetMonolithOrder: ours is 421 bytes, the original is 407"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:40:04Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923; frame 0x10 smaller than the original, order of the saved registers. About 43 instructions.",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "ACT1Q4_SetMonolithOrder: ours is 368 bytes, the original is 361",
+  "best": true
  }
 ]

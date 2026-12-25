@@ -9,5 +9,16 @@
   "distance": 1112,
   "last_problem": "OBJECTS_OperateFunction21_HoradrimMalus: ours is 821 bytes, the original is 709",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:44:15Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923. Left: DropItem's dropped stack arguments, the sound call's target read again from pOp, registers (about 20 instructions).",
+  "compiles": 4,
+  "distance": 1099,
+  "last_problem": "OBJECTS_OperateFunction21_HoradrimMalus: ours is 860 bytes, the original is 761",
+  "best": true
  }
 ]

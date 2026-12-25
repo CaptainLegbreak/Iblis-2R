@@ -56,7 +56,27 @@ struct D2QuestDataStrc
     D2QuestGUIDListStrc tOrmusPlayerGUIDs;  // 0x1E8
 };
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, void (*pfCallback)(), bool bFlag);   // 0x000000014031C510
 void VisitPlayer();   // 0x00000001403F4140
 void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x0000000140320230
@@ -113,9 +133,9 @@ void ACT3Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     if (nNPCNo == 255 && nMessageIndex == 628)
     {
         if (QUESTS_GetGlobalState(pQuestArg->pGame, 17, 13) == 1)
-            QUESTS_StateDebug(pQuestData, 2);
+            QUESTS_SetState_Inline(pQuestData, 2);
         else
-            QUESTS_StateDebug(pQuestData, 3);
+            QUESTS_SetState_Inline(pQuestData, 3);
         pQuestData->bOrmusActivated = true;
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         return;
@@ -128,7 +148,7 @@ void ACT3Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             {
                 pQuestData->nStatusFlags = 0;
                 IteratePlayers(pQuestData, 13, 0, VisitPlayer, false);
-                QUESTS_StateDebug(pQuestData, 7);
+                QUESTS_SetState_Inline(pQuestData, 7);
             }
             QUESTRECORD_ClearQuestState(pQuestFlags, 22, 11);
             QUESTS_AddPlayerGUID(&pQuestData->tOrmusPlayerGUIDs, UNITS_GetUnitId(pQuestArg->pPlayer));

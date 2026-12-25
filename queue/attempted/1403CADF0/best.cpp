@@ -16,8 +16,27 @@ int BaseStat(StatList*,int,StatRecord*); // 0x000000014020BB00
 struct D2ItemDropStrc;
 D2UnitStrc* Drop(Game*,D2UnitStrc*,int,int*,D2ItemDropStrc*,int,int); // 0x00000001402E3B40
 // iblis: differs complete known drop-item caller role, returned typed item pointer and qualityint; all seven actual slots retained.
-void QUESTS_StateDebug(Quest*,int); // 0x000000014031BB80
-// iblis: differs same real quest prefix, opaque reporter unchanged.
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(Quest* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 using Callback=int(*)(Game*,D2UnitStrc*,void*);
 void Iterate(Game*,int,D2UnitStrc*,Callback); // 0x000000014032D5F0
 // iblis: differs same real gameplay iteration contract with typed prefixes and complete four slots.
@@ -33,6 +52,6 @@ __forceinline int Id(D2UnitStrc*u){if(!u)return -1;return u->id;}
 // Full primary a1q3.cpp548; current mode guard/return contract and embedded quest extension follow the same positively source-identified caller.
 // QUESTS_UnitIterate false arm (primary QUESTS.cpp1032) only assigns last state and never calls its callback.
 // 0x00000001403CADF0
-int OBJECTS_OperateFunction21_HoradrimMalus(Op*op,int operate){if(Mode(op->object))return 0;auto quest=GetQuest(op->game,3);if(!quest->notIntro){return Sound(op->player,20,op->player);}auto flags=Flags(op->game,op->player);if(QuestFlag(flags,3,0)==1||QuestFlag(flags,3,1)==1){return Sound(op->player,20,op->player);}if(GetBase(op->player,12,0)<8){return Sound(op->player,20,op->player);}D2_ASSERT(op->object);op->object->drop=0x206D6468;int itemLevel;if(!Drop(op->game,op->object,2,&itemLevel,nullptr,-1,0))return 0;ChangeMode(op->object,2);quest->initialized=1;quest->mode=2;quest->guid=Id(op->object);++quest->count;if(quest->state!=4){QUESTS_StateDebug(quest,4);Iterate(quest->game,0,nullptr,UpdateQuestFlags);}if(quest->last!=1){quest->status=0;quest->last=1;}D2_ASSERT(op->object&&op->object->mode!=0);return 1;}
+int OBJECTS_OperateFunction21_HoradrimMalus(Op*op,int operate){if(Mode(op->object))return 0;auto quest=GetQuest(op->game,3);if(!quest->notIntro){return Sound(op->player,20,op->player);}auto flags=Flags(op->game,op->player);if(QuestFlag(flags,3,0)==1||QuestFlag(flags,3,1)==1){return Sound(op->player,20,op->player);}if(GetBase(op->player,12,0)<8){return Sound(op->player,20,op->player);}D2_ASSERT(op->object);op->object->drop=0x206D6468;int itemLevel;if(!Drop(op->game,op->object,2,&itemLevel,nullptr,-1,0))return 0;ChangeMode(op->object,2);quest->initialized=1;quest->mode=2;quest->guid=Id(op->object);++quest->count;if(quest->state!=4){QUESTS_SetState_Inline(quest,4);Iterate(quest->game,0,nullptr,UpdateQuestFlags);}if(quest->last!=1){quest->status=0;quest->last=1;}D2_ASSERT(op->object&&op->object->mode!=0);return 1;}
 
 

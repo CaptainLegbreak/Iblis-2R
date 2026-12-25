@@ -20,5 +20,15 @@
   "distance": 1015,
   "last_problem": "ACT3Q1_Callback11_ScrollMessage: ours is 712 bytes, the original is 697",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:44:15Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923. Left: -1 for the missing player lives in ebx (after FindQuestItem), ours in ebp; quest control in rcx, ours rax. About 12 instructions.",
+  "compiles": 6,
+  "distance": 1023,
+  "last_problem": "ACT3Q1_Callback11_ScrollMessage: ours is 823 bytes, the original is 798"
  }
 ]

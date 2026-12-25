@@ -9,5 +9,16 @@
   "distance": 1012,
   "last_problem": "sub_000000014033CFF0: ours is 543 bytes, the original is 555",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:44:15Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923; same instructions, registers differ throughout (84).",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_000000014033CFF0: ours is 616 bytes, the original is 610",
+  "best": true
  }
 ]

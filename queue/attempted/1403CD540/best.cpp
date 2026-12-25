@@ -37,7 +37,11 @@ struct D2Act1Quest4Strc
 
 extern "C" size_t __cdecl strlen(const char* szString);
 int sub_00000001400D0630(char* szBuffer, const char* szFormat, ...);   // 0x00000001400D0630
-void sub_000000014031BB80(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
 extern int g_0000000141D70684;   // 0x0000000141D70684
 
 inline D2SeedStrc* QUESTS_GetGlobalSeed(D2GameStrc* pGame)
@@ -57,7 +61,7 @@ inline uint32_t SEED_RollRandomNumber(D2SeedStrc* pSeed)
 inline void QUESTS_DebugOutput(D2GameStrc* pGame, const char* szMessage)
 {
     if (g_0000000141D70684)
-        sub_000000014031BB80(pGame, szMessage, (int)strlen(szMessage), 4);
+        QUESTS_StateDebug(reinterpret_cast<QuestGame_14031BB80*>(pGame), szMessage);
 }
 
 // 0x00000001403CD540

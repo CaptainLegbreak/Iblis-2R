@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001403EF700: ours is 1187 bytes, the original is 1166",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:44:15Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "State setter inlined for 91923 (see 1403F14A0). Left: assert block order and registers.",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "sub_00000001403EF700: ours is 1254 bytes, the original is 1235"
  }
 ]

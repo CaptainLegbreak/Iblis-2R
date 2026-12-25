@@ -9,5 +9,15 @@
   "distance": 1028,
   "last_problem": "QUESTS_ActChange: ours is 1260 bytes, the original is 1224",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:29:44Z",
+  "released": "2026-12-25 00:07:25Z",
+  "reason": "All code equal; only the assert block of quest 28 must come first after the return (order 1,2,3,0). Same unsolved cause as 1403CA330.",
+  "compiles": 1,
+  "distance": 1028,
+  "last_problem": "QUESTS_ActChange: ours is 1252 bytes, the original is 1224"
  }
 ]
