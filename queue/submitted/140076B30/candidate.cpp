@@ -1,0 +1,7 @@
+extern unsigned char g_0000000141C79044;   // 0x0000000141C79044
+
+// 0x0000000140076B30
+unsigned char sub_0000000140076B30()
+{
+    return g_0000000141C79044;
+}
