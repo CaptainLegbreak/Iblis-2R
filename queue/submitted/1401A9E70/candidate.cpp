@@ -23,13 +23,15 @@ struct Event_1401A9E70
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_1401A9E70(unsigned long long nTargetName, unsigned long long nActionName)
     {
         nTarget = nTargetName;
         nAction = nActionName;
+        bEnabled = true;
+        pData = nullptr;
     }
 
     ~Event_1401A9E70()
@@ -74,7 +76,6 @@ struct Unit_1401A9E70
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -99,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_1401A9E70 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_1401A9E70(HashName_1401A9E70("PanelManager"), HashName_1401A9E70("OpenPanel"));
+    return Event_1401A9E70(HashName_1401A9E70("PanelManager"), HashName_1401A9E70("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_1401A9E70(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -123,7 +132,7 @@ static __forceinline bool SetPanel_1401A9E70(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -156,21 +165,7 @@ static __forceinline bool SetPanel_1401A9E70(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_1401A9E70("PanelManager");
-        Event_1401A9E70 tEvent(nTarget, nAction);
+        Event_1401A9E70 tEvent = MakePanelEvent(bOpen);
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -211,10 +206,11 @@ void sub_00000001400E98D0(unsigned int nIndex);   // 0x00000001400E98D0
 struct Record_140214DE0 { char unk0x00[0x80]; unsigned int dwCode; };
 Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
-void sub_00000001400DCEF0(void* pMap, unsigned long long nKey, bool* pValue);   // 0x00000001400DCEF0
+struct IdObjectMap_1400DD120;
+void sub_00000001400DCEF0(IdObjectMap_1400DD120& tMap, unsigned long long nId, const void* pValue);   // 0x00000001400DCEF0
 struct D2PathPointStrc { short nX, nY; };
 D2PathPointStrc sub_0000000140237840(D2UnitStrc* pUnit);   // 0x0000000140237840
-int IsA(void* pItem, int nItemType);   // 0x000000014022CD00
+int ITEMSIsA(void* pItem, int nItemType);   // 0x000000014022CD00
 struct Group_1401FC170 { char unk0x00[8]; bool b08; };
 Group_1401FC170* sub_00000001401FC170(unsigned char nVersion, D2UnitStrc* pItem);   // 0x00000001401FC170
 void sub_0000000140121280(unsigned char nFlag, unsigned int nValue, unsigned char nMode, unsigned int nExtra, D2PathPointStrc nA, unsigned int nB, unsigned int nC, unsigned int nD, unsigned int nE, unsigned int* pIds, unsigned char* pFirst, unsigned char* pSecond);   // 0x0000000140121280
@@ -254,15 +250,15 @@ void sub_00000001401A9E70(D2UnitStrc* pUnit)
     sub_00000001400E98D0(nPlayer);
     Record_140214DE0* pRecord = sub_0000000140214DE0(!pItem ? (unsigned char)0 : pItem->nVersion, !pItem ? -1 : pItem->nClassId);
     bool bEnabled = pRecord->dwCode == 0x20646B62;
-    sub_00000001400DCEF0(g_0000000141E076B0, 0xB333FDED06D182B4ull, &bEnabled);
+    sub_00000001400DCEF0(*(IdObjectMap_1400DD120*)g_0000000141E076B0, 0xB333FDED06D182B4ull, &bEnabled);
     SetPanel_1401A9E70(15, PANEL_TOGGLE, false);
-    if (sub_00000001400A03E0(15) && bEnabled)
+    if (g_0000000141DDF000[15] && bEnabled)
     {
         g_00000001418F93A4 = 1;
         const D2PathPointStrc tPosition = sub_0000000140237840(pUnit);
         const unsigned int nPlayerId = GetId_1401A9E70(reinterpret_cast<const UnitView_1401A9E70*>(sub_000000014006B290(g_PlayerIndex)));
         const unsigned int nByte55 = GetByte55_1401A9E70(pItem);
         const unsigned int nItemId = GetId_1401A9E70(pItem);
-        sub_0000000140121280(IsA(pUnit, 0x12) ? false : IsPlainGroup_1401A9E70(pItem), nItemId, 0, nByte55, tPosition, nPlayerId, 0, 0xFF, 0, nullptr, nullptr, nullptr);
+        sub_0000000140121280(ITEMSIsA(pUnit, 0x12) ? false : IsPlainGroup_1401A9E70(pItem), nItemId, 0, nByte55, tPosition, nPlayerId, 0, 0xFF, 0, nullptr, nullptr, nullptr);
     }
 }
