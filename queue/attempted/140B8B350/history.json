@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 06:02:21",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "_ReadBarrier() in the target only steers the compiler; barriers under any name are refused",
+  "reason": "verifier (claude) sent it back: _ReadBarrier() in the target only steers the compiler; barriers under any name are refused"
+ }
+]
