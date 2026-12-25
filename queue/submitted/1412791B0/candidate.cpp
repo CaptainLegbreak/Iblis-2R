@@ -7,7 +7,7 @@
 // sub_0000000141265420 is sljit's emit_op1.
 // sub_0000000141267490 is sljit's emit_op2.
 // sub_00000001412679C0 is sljit's emit_jump.
-// iblis: lang:c
+
 
 #include <stddef.h>
 #include <string.h>
@@ -312,11 +312,11 @@ typedef struct compiler_common {
 #define JUMPTO(type, label) \
   sljit_set_label(sub_00000001412679C0(compiler, (type)), (label))
 #define GET_LOCAL_BASE(dst, dstw, offset) \
-  sljit_get_local_base(compiler, (dst), (dstw), (offset))
+  sljit_get_local_base(compiler, dst, dstw, (offset))
 #define PUSH_BACKTRACK(size, ccstart, error) \
   do \
     { \
-    backtrack = sljit_alloc_memory(compiler, (size)); \
+    backtrack = (backtrack_common *)sljit_alloc_memory(compiler, (size)); \
     if (SLJIT_UNLIKELY(sljit_get_compiler_error(compiler))) \
       return error; \
     memset(backtrack, 0, size); \
@@ -367,7 +367,6 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 
 static void sljit_set_label(struct sljit_jump *jump, struct sljit_label* label);
 
-static sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw);
 
 static void sljit_set_label(struct sljit_jump *jump, struct sljit_label* label)
 {
@@ -399,19 +398,21 @@ static __forceinline void set_jump(struct sljit_jump *jump, struct sljit_compile
 	compiler->last_jump = jump;
 }
 
-static sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw)
+// Two steps of the published function are left out, because link-time code generation dropped them: no caller passes a
+// stack address (ADJUST_LOCAL_OFFSET) or a register that the call itself changes (IS_REG_CHANGED_BY_CALL).
+// 0x0000000141267A90
+static __declspec(noinline) sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw)
 {
 	sljit_u8 *inst;
 	struct sljit_jump *jump;
 
 	CHECK_ERROR();
 	CHECK(check_sljit_ijump(compiler, type, src, srcw));
-	ADJUST_LOCAL_OFFSET(src, srcw);
 
 	CHECK_EXTRA_REGS(src, srcw, (void)0);
 
 	if (type >= SLJIT_CALL1) {
-		if ((src & SLJIT_MEM) || IS_REG_CHANGED_BY_CALL(src, type)) {
+		if (src & SLJIT_MEM) {
 			EMIT_MOV(compiler, TMP_REG2, 0, src, srcw);
 			src = TMP_REG2;
 		}
@@ -446,7 +447,7 @@ static sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, slj
 
 static __forceinline void add_jump(struct sljit_compiler *compiler, jump_list **list, struct sljit_jump *jump)
 {
-jump_list *list_item = sljit_alloc_memory(compiler, sizeof(jump_list));
+jump_list *list_item = (jump_list*)sljit_alloc_memory(compiler, sizeof(jump_list));
 if (list_item)
   {
   list_item->next = *list;
