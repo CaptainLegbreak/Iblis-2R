@@ -3,7 +3,7 @@
 struct D2GameStrc
 {
     char unk0x00[0x104];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char nSlot;              // 0x104
 };
 struct QuestBits_1403CAAD0
 {
@@ -30,12 +30,13 @@ struct D2QuestEventStrc
     unsigned char unk0x00;                  // 0x00
     unsigned char unk0x01;                  // 0x01
 };
-void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+// iblis: differs the same object, seen through the types this unit names
 struct Unit_140236970;
 void* sub_0000000140236970(Unit_140236970* pUnit);   // 0x0000000140236970
 struct Unit;
 struct Inventory;
-Unit* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned code, unsigned char diff);   // 0x00000001402E4180
+Unit* ITEMS_FindQuestItem(Inventory* pInventory, unsigned code, unsigned char diff);   // 0x00000001402E4180
 
 struct QuestContext_1403CAAD0
 {
@@ -59,9 +60,16 @@ struct Quest_1403CAAD0
 
 // For each of the three quest slots whose first flag is set, sends the player the ' mdh' event; then, if the
 // player carries the ' mdh' item, counts it and moves the quest on the first time.
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x00000001403CAAD0
 void sub_00000001403CAAD0(Quest_1403CAAD0* pQuest, QuestContext_1403CAAD0* pContext)
 {
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
     for (int i = 0; i < 3; ++i)
     {
         D2UnitStrc* pPlayer = pContext->pPlayer;
@@ -74,12 +82,12 @@ void sub_00000001403CAAD0(Quest_1403CAAD0* pQuest, QuestContext_1403CAAD0* pCont
             D2QuestEventStrc tEvent;
             tEvent.unk0x01 = 1;
             tEvent.unk0x00 = (unsigned char)i;
-            sub_000000014031BC90(pContext->pGame, pPlayer, ' mdh', &tEvent);
+            QUESTS_DeleteItemEx(pContext->pGame, pPlayer, ' mdh', &tEvent);
         }
     }
-    unsigned char nDifficulty = pContext->pGame->nDifficulty;
+    unsigned char nSlot = pContext->pGame->nSlot;
     Inventory* pInventory = (Inventory*)sub_0000000140236970((Unit_140236970*)pContext->pPlayer);
-    if (ITEMS_FindQuestItemInInventory(pInventory, ' mdh', nDifficulty) && pQuest->bActive && pQuest->nStatus != 5)
+    if (ITEMS_FindQuestItem(pInventory, ' mdh', nSlot) && pQuest->bActive && pQuest->nStatus != 5)
     {
         ++pQuest->nCount;
         if (pQuest->nCount == 1 && pQuest->bOpen && pQuest->nPhase == 2)

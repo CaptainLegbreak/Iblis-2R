@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403CAAD0",
+ "target": "sub_00000001403CAAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403CAAD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x109",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "19317eb449e4449de741b3c4c3427686f6aa1b361da863ab8f03d429f0ff0cb5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:22:51",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:29:43Z",
+   "released": "2026-12-22 19:38:18Z",
+   "reason": "assert block order: original puts the type assert before the null-player assert; body otherwise equal (see NOTES.md)",
+   "compiles": 6,
+   "distance": 1021,
+   "last_problem": "sub_00000001403CAAD0: ours is 333 bytes, the original is 312",
+   "best": true
+  }
+ ]
+}
