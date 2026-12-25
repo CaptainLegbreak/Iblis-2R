@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:29:02Z",
+  "released": "2026-12-25 01:46:53Z",
+  "reason": "all steps in order, registers only: r12/r15 swapped, one more stack copy of the slice count, r13 saved in the frame instead of r9's home; NOTES.md has what settled the body",
+  "compiles": 25,
+  "distance": 1004,
+  "last_problem": "Batch_1408D72E0::AddSlices: ours is 1535 bytes, the original is 1541",
+  "best": true
+ }
+]
