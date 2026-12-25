@@ -75,19 +75,45 @@ struct Collector_140168EC0
     int nGroup;                             // 0x08
     Vector_140168EC0* pEntries;                     // 0x10
 };
-int sub_00000001400F5790(int nId);   // 0x00000001400F5790
+struct sub_0000000140C6D100_Link
+{
+    int n00;                                // 0x00
+    int nType;                           // 0x04
+    int dwUnitId;                           // 0x08
+    char unk0x0C[0x30 - 0x0C];
+    sub_0000000140C6D100_Link* pNext;           // 0x30
+};
+extern sub_0000000140C6D100_Link* g_0000000141DEAAD0;   // 0x0000000141DEAAD0
+
+// The record of a unit's owner.
+// 0x00000001400F5790
+static __declspec(noinline) sub_0000000140C6D100_Link* sub_00000001400F5790(int nUnitId)
+{
+    for (sub_0000000140C6D100_Link* pRecord = g_0000000141DEAAD0; pRecord; pRecord = pRecord->pNext)
+    {
+        if (pRecord->dwUnitId == nUnitId)
+            return pRecord;
+    }
+    return nullptr;
+}
 int sub_00000001401682F0(void* pContext, int nGroup, int nId, bool* pbFlag, int* pnExtra);   // 0x00000001401682F0
 
 // Adds the entry of an object to a collector when the object belongs to the collector's group.
+inline int CLIENT_GetOwnerId(int nUnitId)
+{
+    sub_0000000140C6D100_Link* pRecord = sub_00000001400F5790(nUnitId);
+    return pRecord ? pRecord->nType : 0;
+}
 // 0x0000000140168EC0
 void sub_0000000140168EC0(void* pUnused, Source_140168EC0* pSource, void* pUser)
 {
     Collector_140168EC0* pCollector = (Collector_140168EC0*)pUser;
-    if (!pSource || !pCollector)
+    if (!pSource)
+        return;
+    if (!pCollector)
         return;
     int nId = pSource->nId;
-    int nGroup = sub_00000001400F5790(nId);
-    if (nGroup != pCollector->nGroup)
+    if (CLIENT_GetOwnerId(nId) != pCollector->nGroup)
         return;
     bool bFlag = false;
     int nExtra = 0;
