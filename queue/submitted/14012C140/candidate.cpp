@@ -6,7 +6,7 @@ struct Unit
 };
 extern unsigned char g_0000000141C79061;   // 0x0000000141C79061
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
 inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 int sub_0000000140125140(int nSlot);   // 0x0000000140125140
