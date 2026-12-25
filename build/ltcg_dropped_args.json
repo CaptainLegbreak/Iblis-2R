@@ -5589,6 +5589,24 @@
    "sites": 9,
    "manual": true,
    "evidence": "The body never reads rdx or r9; none of the nine calls sets either for it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001406FEF10": {
+   "name": "sub_00000001406FEF10",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rdx before it sets it (its first call, 0x1407282A0, takes one argument) and none of its 3 call sites sets it. Passed by the verifier (2r-c104, Dec 25 05:51 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140757EE0": {
+   "name": "sub_0000000140757EE0",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body only uses the slot of rdx as scratch space and its call site sets nothing. Passed by the verifier (2r-c104, Dec 25 05:51 UTC). The value isn't known: pass 0 or nullptr and say so."
   }
  }
 }
