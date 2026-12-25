@@ -179,6 +179,10 @@ How it works:
   queue/attempted.
 - 2026-12-25 05:15, 2r-l43k, `argument`: `0x00000001412E35E0` argument 0 (rcx). Its verified body never reads it, and its only call site, in 0x1412E2B60, leaves the bucket mask there and never sets it for
   the call. 0x1412E2B60 (828 bytes) is byte-equal with 0 for it: `docs/handoff/lane43/waiting/1412E2B60.cpp`.
+- 2026-12-25 05:18, 2r-l32k, `argument`, please take one entry **out** of approved_args.json: 0x14107D4E0:0. It was passed for build 95032; in 91923 the function reads it at once (`push rbx; sub rsp,50h; mov rbx,[rcx]`: it gets the address
+  of the pointer now), and its caller 0x1410797A0 sets it (`lea rcx,[rdi+30h]`). The entry strips that real setup, so 0x1410797A0 (433 bytes, source in queue/attempted, otherwise equal) can't match. I ran every entry
+  against the callee's first straight run of code (contrib/lane32/argscan.py): it is the only one that is read, apart from the known 0x1409F2B60:1. Four more entries aren't the start of a function in 91923 and look like
+  addresses of 95032: 0x1407C2350, 0x140519060, 0x14048A0C0 and 0x140489D80. They harm nothing, but may hide an entry that didn't move along.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
