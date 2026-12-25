@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001400E2960",
  "target": "sub_00000001400E2960",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "0 sub_00000001400E2960: ours is 224 bytes, the original is 279 bodies not compared (no marker and not used by the target): GetCursor_1400E2960",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001400E2960: ours is 224 bytes, the original is 279 bodies not compared (no marker and not used by the target): GetCursor_1400E2960"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:11:10"
 }

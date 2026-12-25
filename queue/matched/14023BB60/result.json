@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014023BB60",
  "target": "UNITS_GetMeleeRange",
  "problems": [
@@ -47,5 +47,7 @@
    "last_problem": "UNITS_GetMeleeRange: ours is 408 bytes, the original is 401",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:11:10"
 }
