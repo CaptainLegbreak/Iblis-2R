@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C73DB0",
+ "target": "sub_0000000140C73DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140C73DB0"
+ ],
+ "functions_verified": [
+  "0x0000000140C73DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "30988e6d60db26559abdeb6532a14b5ce43544e6ba98a9687c4ab2a5db389d5d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:38:20",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
