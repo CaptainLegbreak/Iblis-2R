@@ -1,5 +1,5 @@
 // iblis: std:c++17
-// The "Offline Desecrated Zones Enabled" setting: built on first use, then its range (0 to 1) and range validator set on every call.
+// The "Desecrated Zones Enabled" setting: built on first use, then its range (0 to 1) and range validator set on every call.
 struct Callable_0000000140099550
 {
     virtual void Destroy(bool bFree) = 0;
@@ -82,10 +82,10 @@ extern const char g_000000014162D4B0[];
 // 0x000000014166B7E8
 extern const char g_000000014166B7E8[];
 
-// 0x0000000140193E70
-Setting_0000000140093760* sub_0000000140193E70()
+// 0x0000000140193D50
+Setting_0000000140093760* sub_0000000140193D50()
 {
-    static Setting_0000000140093760 s_tSetting("Offline Desecrated Zones Enabled", Function_0000000140099550(g_000000014162D4B0));
+    static Setting_0000000140093760 s_tSetting("Desecrated Zones Enabled", Function_0000000140099550(g_000000014162D4B0));
     s_tSetting.nFlags = 1;
     s_tSetting.tMin = 0;
     s_tSetting.tMax = 1;
