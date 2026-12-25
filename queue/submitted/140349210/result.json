@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140349210",
+ "target": "RemoveFreeze",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dead, GetGame, GetStyle, Rest"
+ ],
+ "functions_verified": [
+  "0x0000000140349210"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1f9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1707757cc6873074f7681265f7d86e6b630e14bf6e07dee3b88f78cc02c86430",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:02:26",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 21:00:06",
+   "released": "2026-12-19 21:02:39",
+   "reason": "Completeprimary845/sourceproved4slotcallback; two definedRulespayload views452/473normvs560, broadmodern8Bvalue/16Bcopy/frame lifetimes absent. AllknownopaqueAPIs/asserts retained; no setterbody/ABI omission.",
+   "compiles": 2,
+   "distance": 1080,
+   "last_problem": "RemoveFreeze: ours is 480 bytes, the original is 560",
+   "best": true
+  }
+ ]
+}
