@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001412DDA60: ours is 231 bytes, the original is 228",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:33:00Z",
+  "released": "2026-12-25 01:36:46Z",
+  "reason": "all addresses, offsets and strings right on 91923; one mov rcx,rdi stands two instructions earlier in the original, around the dropped argument 2 of 0x1414A8FA0",
+  "compiles": 39,
+  "distance": 1003,
+  "last_problem": "sub_00000001412DDA60: ours is 231 bytes, the original is 228"
  }
 ]
