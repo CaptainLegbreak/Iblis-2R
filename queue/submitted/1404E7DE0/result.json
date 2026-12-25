@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E7DE0",
+ "target": "sub_00000001404E7DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount::AddUse, RefCount::TryAddUse, Decrement, String_140064800::~String_140064800, ResourceRef_1407C3820::~ResourceRef_1407C3820, Handle_140170660::Copy, Component_1404E7DE0::SetView, UView_1408AD4E0::?$Shared::?$Shared, UView_1408AD4E0::?$Shared::~?$Shared, Registry_14051EBB0::TryGet, W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::contains, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::size, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, W4Entity::?$basic_storage::get, UComponent_1404E7DE0::?$vector::operator[], Open, UTarget_1404E7DE0::?$Weak::Lock, UTarget_1404E7DE0::?$Shared::?$Shared, UTarget_1404E7DE0::?$Shared::?$Shared, UTarget_1404E7DE0::?$Shared::~?$Shared, as_const, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4Entity@@U?$default_delete@$$BY0A@W4Entity@@@std@@@std@@QEBA_NXZ, ?9W4Entity, ?8W4Entity, ?BW4Entity"
+ ],
+ "functions_verified": [
+  "0x0000000140170660",
+  "0x00000001404E7DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f7cf2134744d135376ee7a475a454c3c55aaac8ed52f254550b956c744896fdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:13:16",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
