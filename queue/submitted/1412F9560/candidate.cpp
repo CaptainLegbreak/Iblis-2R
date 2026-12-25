@@ -69,12 +69,12 @@ struct Owner_1412F9560
     Service_1412F9560* pService;            // 0x48
     char pad50[8];
     Notifier_1412F9560 tNotifier;           // 0x58
-    char pad60[0x88 - 0x60];
-    bool bActive;                           // 0x88
-    char pad89[0x108 - 0x89];
-    void* pArg;                             // 0x108
-    char pad110[8];
-    void* pKey;                             // 0x118
+    char pad60[0x90 - 0x60];
+    bool bActive;                           // 0x90
+    char pad91[0x110 - 0x91];
+    void* pArg;                             // 0x110
+    char pad118[8];
+    void* pKey;                             // 0x120
 };
 
 struct Handler_1412F9560
@@ -103,6 +103,6 @@ void Handler_1412F9560::sub_00000001412F9560(void* pSender, const bool* pbValue)
         sub_00000001412F82B0((Session_1412F82B0*)pOwner);
     else
     {
-        pOwner->tNotifier.Show(MakeMessageId_1412F9560(9, 5), "");
+        pOwner->tNotifier.Show(MakeMessageId_1412F9560(9, 5), "[INTERNAL] Failed to announce");
     }
 }
