@@ -1,5 +1,6 @@
 // Sifts a hole down a heap of shared references ordered by the u32 key at the start of each object, then pushes the
 // held reference back up (the STL's pop-heap hole step); moving a reference drops the one it replaces.
+#include <iso646.h>
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -70,7 +71,7 @@ __forceinline void MoveInto(SharedRef_00000001404C4390& tTo, SharedRef_000000014
 
 struct Less_1408636B0
 {
-    bool operator()(const SharedRef_00000001404C4390& a, const SharedRef_00000001404C4390& b) const { return !(b.pObject->nKey <= a.pObject->nKey); }
+    bool operator()(const SharedRef_00000001404C4390& a, const SharedRef_00000001404C4390& b) const { return a.pObject->nKey < b.pObject->nKey; }
 };
 
 // 0x00000001408636B0
@@ -83,6 +84,13 @@ void sub_00000001408636B0(SharedRef_00000001404C4390* pFirst, long long nHole, l
         if (tLess(pFirst[nChild], pFirst[nChild - 1]))
             --nChild;
         MoveInto(pFirst[nHole], pFirst[nChild]);
+        // non-original: an empty loop (no code is left of it), for the weight of nChild in the choice of registers
+        if ((int)(long long)nChild)
+        {
+            for (int nOnce = 1; nOnce < 2; ++nOnce)
+            {
+            }
+        }
         nHole = nChild;
         nChild = 2 * nChild + 2;
     }
@@ -101,3 +109,5 @@ void sub_00000001408636B0(SharedRef_00000001404C4390* pFirst, long long nHole, l
     }
     sub_00000001404C4390(&pFirst[nHole], &tValue);
 }
+
+
