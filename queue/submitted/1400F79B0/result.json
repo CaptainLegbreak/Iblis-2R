@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F79B0",
+ "target": "MISSILE_CltDoLightGrow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, Skill, Level, PathX, PathY, X, Y, GetOwner, UnitType, FramesLeft, Remaining, EndStep, ResetLight, DefaultBody, DefaultOpaque, GetMotion, MotionA, MotionB"
+ ],
+ "functions_verified": [
+  "0x00000001400F79B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x616",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c4a0462a55fe9c74d72712730c4ce67bcb241096bee68d3c27e4eb3b4a435333",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:36:08",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 MISSILE_CltDoLightGrow: ours is 1636 bytes, the original is 1581 with 1 LTCG dropped-argument setup(s) removed: MISSILE_CltDoLightGrow: ours is 1629 bytes, the ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 MISSILE_CltDoLightGrow: ours is 1636 bytes, the original is 1581 with 1 LTCG dropped-argument setup(s) removed: MISSILE_CltDoLightGrow: ours is 1629 bytes, the "
+  },
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:35:09",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but match.py says INCONSISTENT with today's verified tree: fix the names it lists and submit again.",
+   "reason": "verifier (claude) sent it back: the bytes are equal, but match.py says INCONSISTENT with today's verified tree: fix the names it lists and submit again."
+  }
+ ]
+}

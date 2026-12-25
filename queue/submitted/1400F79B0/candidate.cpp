@@ -53,10 +53,11 @@ struct UnitHashTable_140067470
     void* apFirst[128];                     // by the low seven bits of the id
 };
 extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
-void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+struct Unit_140067700;
+void sub_0000000140067700(Unit_140067700** ppTable, int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
 // Complete matched130B20: actual full DWORD type passed, canonical old byte view would narrow observed real input.
 inline Light*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto p=u->light;u->light=nullptr;return p;}
-__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400C5F30(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_000000014011C0A0(reinterpret_cast<Unit_1400EE480*>(u),row->sound);if(h)sub_00000001400EE480(h,reinterpret_cast<Unit_1400EE480*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140087B30(reinterpret_cast<sub_0000000140087B30_State*>(p));if(u->flags&0x200000)CUNIT_RemoveServerSideUnit(int(u->id),u->type);else CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[u->type],u->id&0x7F,u->id,u->type);}
+__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400C5F30(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_000000014011C0A0(reinterpret_cast<Unit_1400EE480*>(u),row->sound);if(h)sub_00000001400EE480(h,reinterpret_cast<Unit_1400EE480*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140087B30(reinterpret_cast<sub_0000000140087B30_State*>(p));if(u->flags&0x200000)CUNIT_RemoveServerSideUnit(int(u->id),u->type);else sub_0000000140067700(reinterpret_cast<Unit_140067700**>(&g_0000000141DCF310[u->type]),u->id&0x7F,u->id,u->type);}
 inline void DefaultOpaque(D2UnitStrc*u){sub_000000014010F610(reinterpret_cast<Unit_1400EE480*>(u));}
 // Both are same proven ordinary Default implementation; explicit source inline/opaque boundaries model observed LTCG decisions, no body/check/argument changes.
 __forceinline unsigned Roll(D2UnitStrc*u){unsigned long long n=0x6AC690C5ull*u->seed.low+u->seed.high;u->seed.value=n;return unsigned(n);}
