@@ -47,12 +47,24 @@ struct Screen_1401B4240
 extern int g_0000000141DEBE64;   // 0x0000000141DEBE64
 extern int g_0000000141DEBE6C;   // 0x0000000141DEBE6C
 struct Unit;
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-void sub_00000001401B1270();   // 0x00000001401B1270
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+struct Object_14019AE10;
+void sub_00000001401B1270(Object_14019AE10* pObject);   // 0x00000001401B1270
 struct Handler_1406016E0;
 void sub_00000001406016E0(Handler_1406016E0* pThis, int nValue);   // 0x00000001406016E0
 Widget* sub_0000000140156960();   // 0x0000000140156960
 void sub_00000001406013D0(Widget* pWidget, int nIndex, const String_1400357E0& tText);   // 0x00000001406013D0
+// iblis: differs the text object, whose first two fields are the view that the definition reads
 
 inline unsigned long long Length_1401B4240(const char* psz)
 {
@@ -64,16 +76,16 @@ inline unsigned long long Length_1401B4240(const char* psz)
 // Shows "Upgrade" as prompt 2 of the screen's controller prompts while an item is held by the panel's mode 2; removes it
 // otherwise.
 // 0x00000001401B4240
-void sub_00000001401B4240()
+void sub_00000001401B4240(Object_14019AE10* pObject)
 {
-    sub_00000001401B1270();
+    sub_00000001401B1270(pObject);
     Screen_1401B4240* pScreen = (Screen_1401B4240*)sub_0000000140156960();
     if (pScreen)
     {
         Widget* pWidget = pScreen->pWidget;
         if (pWidget)
         {
-            if (g_0000000141DEBE64 == 2 && sub_0000000140067470(g_0000000141DEBE6C, 4))
+            if (g_0000000141DEBE64 == 2 && CLIENT_FindUnit(g_0000000141DEBE6C, 4))
             {
                 StringView_1401A9400 tName = { "Upgrade", 0x7 };
                 const char* pszText = (const char*)sub_0000000140477D70(&tName);
