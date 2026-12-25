@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "?A0x54b506ef::Counted_14131EE50::Counted_14131EE50: 4 byte(s) differ, first at +0x4c: ours 51 20 48 8b f2 48 89 41 / original 41 10 48 8b f2 48 89 51",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:45Z",
+  "released": "2026-12-25 00:52:04Z",
+  "reason": "target is equal on 91923; its callee body 14131EE50 differs by the order of two stores; solving that one gives this at once",
+  "compiles": 13,
+  "distance": 4,
+  "last_problem": "data ??_7ServiceBase_14131EE50@@6B@+0x8: _purecall has no address marker; the original uses 0x1414e0e0c. Declare it with a trailing \"// 0x00000001414e0e0c\""
  }
 ]
