@@ -401,7 +401,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -478,7 +478,7 @@ struct ServiceCount_141289D00 : RefCount_14128D6C0
     union { DebugLogger tObject; };         // 0x10
 
     __forceinline ServiceCount_141289D00(LoggerRegistry* pRegistry, const Value_141311330& tHost) : tObject(pRegistry, tHost) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -489,7 +489,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
