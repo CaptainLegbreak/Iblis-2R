@@ -1,4 +1,4 @@
-int sub_00000001405C8B20();   // 0x00000001405C8B20
+int sub_00000001405C8BE0();   // 0x00000001405C8BE0
 
 struct Name_1405D0A00
 {
@@ -21,7 +21,7 @@ struct Storage_1405D0A00
     void* pFunctor;                         // 0x08
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
+// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointers (3), hands
 // out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
 // 0x00000001405D0A00
 void* sub_00000001405D0A00(int nOp, Storage_1405D0A00* pSrc, void* pDst)
@@ -37,12 +37,12 @@ void* sub_00000001405D0A00(int nOp, Storage_1405D0A00* pSrc, void* pDst)
         static_cast<Storage_1405D0A00*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
+        return *static_cast<void**>(pSrc->pFunctor) == *static_cast<void**>(pDst) ? pDst : nullptr;
     case 5:
         return pSrc->pFunctor;
     case 8:
     {
-        *static_cast<Info_1405D0A00*>(pDst) = Info_1405D0A00(sub_00000001405C8B20(), sub_00000001405C8B20(), Name_1405D0A00());
+        *static_cast<Info_1405D0A00*>(pDst) = Info_1405D0A00(sub_00000001405C8BE0(), sub_00000001405C8BE0(), Name_1405D0A00());
         return nullptr;
     }
     }
