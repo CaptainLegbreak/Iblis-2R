@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141348100",
+ "target": "sub_0000000141348100",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141348100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a64afcc3adc2a67ffda0bcbb2e102159b384befbcf7adbb536ff99634bfe55f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:44:23",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141348100: ours is 129 bytes, the original is 118",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000141348100: ours is 129 bytes, the original is 118"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 00:58:22",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
+   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+  }
+ ]
+}
