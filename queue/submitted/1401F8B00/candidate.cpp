@@ -1,5 +1,5 @@
 #include "D2Assert.h"
-// Complete primary DataTbls.cpp DATATBLS_LoadSomeTxts, with current ordinary act-code, player-class name, and moncalc tables.
+// Complete primary DataTbls.cpp DATATBLS_LoadSomeTxts, with current ordinary act-code, and player-class name tables.
 // Actual typed schema32/row-vector24/inline-callback40 from supported 93847 LoadShortTxt and LoadCodeTxt templates.
 using Size=unsigned long long;
 struct D2BinFieldStrc{const char*name;int type,length;Size offset;void*link;};
@@ -65,23 +65,20 @@ struct Tables{
  RowVector<4> misscalcRows; // +0x168
  void* misscalcLinker; // +0x180
  char omitted_188[24];
- RowVector<4> moncalcRows; // +0x1A0
- void* moncalcLinker; // +0x1B8
- char omitted_1C0[24];
- RowVector<2> skillsRows; // +0x1D8
- void* skillsLinker; // +0x1F0
- RowVector<2> eventsRows; // +0x1F8
- void* eventsLinker; // +0x210
- RowVector<4> compcodeRows; // +0x218
- void* compcodeLinker; // +0x230
- RowVector<2> monaiRows; // +0x238
- void* monaiLinker; // +0x250
- char omitted_258[2864];
- RowVector<4> colorsRows; // +0xD88
- void* colorsLinker; // +0xDA0
- char omitted_DA8[584];
- RowVector<2> MonPlaceRows; // +0xFF0
- void* MonPlaceLinker; // +0x1008
+ RowVector<2> skillsRows; // +0x1A0
+ void* skillsLinker; // +0x1B8
+ RowVector<2> eventsRows; // +0x1C0
+ void* eventsLinker; // +0x1D8
+ RowVector<4> compcodeRows; // +0x1E0
+ void* compcodeLinker; // +0x1F8
+ RowVector<2> monaiRows; // +0x200
+ void* monaiLinker; // +0x218
+ char omitted_220[2864];
+ RowVector<4> colorsRows; // +0xD50
+ void* colorsLinker; // +0xD68
+ char omitted_D70[584];
+ RowVector<2> MonPlaceRows; // +0xFB8
+ void* MonPlaceLinker; // +0xFD0
 };
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
@@ -175,12 +172,6 @@ void DATATBLS_LoadSomeTxts(unsigned char version){
  };
  table->misscalcLinker=((void*)CreateLinker());
  table->misscalcRows=Load<4>(version,"misscalc","","",misscalcFields,g_0000000141639C50);
- D2BinFieldStrc moncalcFields[]={
-  {"code", 10, 0, 0, &table->moncalcLinker},
-  {"end", 0, 0, 0, nullptr},
- };
- table->moncalcLinker=((void*)CreateLinker());
- table->moncalcRows=Load<4>(version,"moncalc","","",moncalcFields,g_0000000141639C50);
  D2BinFieldStrc skillsFields[]={
   {"skill", 17, 0, 0, &table->skillsLinker},
   {"end", 0, 0, 0, nullptr},
