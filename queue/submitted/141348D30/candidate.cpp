@@ -37,10 +37,6 @@ public:
     inline bool field11() const { return field11_; }
     inline bool has_field12() const { return (_has_bits_[0] & 0x00000800u) != 0; }
     inline ::google::protobuf::uint32 field12() const { return field12_; }
-    inline bool has_field13() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline ::google::protobuf::uint64 field13() const { return field13_; }
-    inline bool has_field14() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline ::google::protobuf::uint64 field14() const { return field14_; }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
     int ByteSize() const;
 private:
@@ -57,9 +53,7 @@ private:
     bool field6_;   // 0x60
     ::google::protobuf::uint32 field9_;   // 0x64
     ::google::protobuf::string* field10_;   // 0x68
-    ::google::protobuf::uint64 field13_;   // 0x70
-    ::google::protobuf::uint64 field14_;   // 0x78
-    ::google::protobuf::uint32 field12_;   // 0x80
+    ::google::protobuf::uint32 field12_;   // 0x70
     bool field11_;   // 0x84
 };
 
@@ -149,20 +143,6 @@ int Object_141348D30::ByteSize() const
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
           this->field12());
-    }
-
-    // optional uint64 field13 = 13;
-    if (has_field13()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field13());
-    }
-
-    // optional uint64 field14 = 14;
-    if (has_field14()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field14());
     }
 
   }

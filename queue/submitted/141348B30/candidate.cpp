@@ -34,16 +34,11 @@ public:
     inline bool field11() const { return field11_; }
     inline bool has_field12() const { return (_has_bits_[0] & 0x00000800u) != 0; }
     inline ::google::protobuf::uint32 field12() const { return field12_; }
-    inline bool has_field13() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline ::google::protobuf::uint64 field13() const { return field13_; }
-    inline bool has_field14() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline ::google::protobuf::uint64 field14() const { return field14_; }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
     void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
 private:
     ::google::protobuf::string _unknown_fields_;
     ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
     ::google::protobuf::string* field1_;   // 0x38
     ::google::protobuf::string* field3_;   // 0x40
     ::google::protobuf::uint32 field2_;   // 0x48
@@ -55,9 +50,7 @@ private:
     bool field11_;   // 0x61
     ::google::protobuf::uint32 field9_;   // 0x64
     ::google::protobuf::string* field10_;   // 0x68
-    ::google::protobuf::uint64 field13_;   // 0x70
-    ::google::protobuf::uint64 field14_;   // 0x78
-    ::google::protobuf::uint32 field12_;   // 0x80
+    ::google::protobuf::uint32 field12_;   // 0x70
 };
 
 // 0x0000000141348B30
@@ -133,18 +126,6 @@ void Message_141348B30::SerializeWithCachedSizes(
   if (has_field12()) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32(
       12, this->field12(), output);
-  }
-
-  // optional UInt64 field13 = 13;
-  if (has_field13()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      13, this->field13(), output);
-  }
-
-  // optional UInt64 field14 = 14;
-  if (has_field14()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      14, this->field14(), output);
   }
 
   output->WriteRaw(unknown_fields().data(),
