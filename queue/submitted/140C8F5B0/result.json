@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8F5B0",
+ "target": "sub_0000000140C8F5B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C8F5B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x97",
+   "callee": "0x0000000140C8F770",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf",
+   "tail": true
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ded8e5412ac3352dd5cb6b7c6b0d0c1d0a5875ca581ade83d6bb3cf9645ec269",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:04:05",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140C8F5B0: ours is 194 bytes, the original is 176 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140C8F5B0: ours is 191 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140C8F5B0: ours is 194 bytes, the original is 176 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140C8F5B0: ours is 191 bytes, the origina"
+  }
+ ]
+}

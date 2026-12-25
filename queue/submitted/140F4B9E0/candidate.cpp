@@ -15,10 +15,10 @@ struct Value_140F4B9E0
     Value_140F4B9E0() {}
 };
 
-void sub_00000014104FB00(Descriptor_140F4B9E0* pDescriptor, Value_140F4B9E0* pFirst, Value_140F4B9E0* pSecond, Value_140F4B9E0* pThird);   // 0x00000014104FB00
+void sub_0000000140FCB830(Descriptor_140F4B9E0* pDescriptor, Value_140F4B9E0* pFirst, Value_140F4B9E0* pSecond, Value_140F4B9E0* pThird);   // 0x0000000140FCB830
 
-// 0x000000140FCFCB0
-void sub_000000140FCFCB0(const Descriptor_140F4B9E0* pSource, const Value_140F4B9E0* pFirst, const Value_140F4B9E0* pSecond, const Value_140F4B9E0* pThird)
+// 0x0000000140F4B9E0
+void sub_0000000140F4B9E0(const Descriptor_140F4B9E0* pSource, const Value_140F4B9E0* pFirst, const Value_140F4B9E0* pSecond, const Value_140F4B9E0* pThird)
 {
     int nWidth = pSource->nWidth ? pSource->nWidth : 12;
     Descriptor_140F4B9E0 tDescriptor;
@@ -28,5 +28,5 @@ void sub_000000140FCFCB0(const Descriptor_140F4B9E0* pSource, const Value_140F4B
     Value_140F4B9E0 tFirst = *pFirst;
     Value_140F4B9E0 tThird = *pThird;
     Value_140F4B9E0 tSecond = *pSecond;
-    sub_00000014104FB00(&tDescriptor, &tFirst, &tSecond, &tThird);
+    sub_0000000140FCB830(&tDescriptor, &tFirst, &tSecond, &tThird);
 }
