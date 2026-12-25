@@ -9,6 +9,7 @@ extern const char g_00000001416A6920[];   // 0x00000001416A6920
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 void* Object_1405FEA10(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001405FEA10
+// iblis: differs the constructor, called here as a function that gives the object back
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_140C2ECF0
@@ -63,22 +64,8 @@ struct Object_140C2ECF0
     void* p278;                             // 0x278
     float f280;                             // 0x280
     char unk0x284[0x288 - 0x284];
-    unsigned long long n288;                // 0x288
-    void* p290;                             // 0x290
-    void* p298;                             // 0x298
-    float f2A0;                             // 0x2A0
-    char unk0x2A4[0x2A8 - 0x2A4];
-    bool b2A8;                              // 0x2A8
-    char unk0x2A9[0x2B0 - 0x2A9];
-    int n2B0;                               // 0x2B0
-    char unk0x2B4[0x2B8 - 0x2B4];
-    int n2B8;                               // 0x2B8
-    char unk0x2BC[0x2C0 - 0x2BC];
-    void* p2C0;                             // 0x2C0
-    char unk0x2C8[0x2F0 - 0x2C8];
-    bool b2F0;                              // 0x2F0
-    char unk0x2F1[0x2F8 - 0x2F1];
-    void* p2F8;                             // 0x2F8
+    bool b288;                              // 0x288
+    char unk0x289[0x290 - 0x289];
 };
 #pragma pack(pop)
 
@@ -113,24 +100,15 @@ inline Object_140C2ECF0* Construct_140C2ECF0(Object_140C2ECF0* pThis, void* pFir
     pThis->p278 = 0;
     pThis->p270 = 0;
     pThis->f280 = 1.0f;
-    pThis->n288 = 0x8ull;
-    pThis->p298 = 0;
-    pThis->p290 = 0;
-    pThis->f2A0 = 1.0f;
-    pThis->b2A8 = true;
-    pThis->n2B0 = 0;
-    pThis->n2B8 = 0;
-    pThis->p2C0 = 0;
-    pThis->b2F0 = false;
-    pThis->p2F8 = 0;
+    pThis->b288 = true;
     return pThis;
 }
 
-// Allocates the 0x300-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
+// Allocates the 0x290-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
 // the derived class's vtable and members. Null when the allocation fails.
 // 0x0000000140C2ECF0
 Object_140C2ECF0* sub_0000000140C2ECF0(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140C2ECF0*>((char*)&g_0000000141998D18)->Alloc(0x300, 4);
+    void* pMemory = reinterpret_cast<Allocator_140C2ECF0*>((char*)&g_0000000141998D18)->Alloc(0x290, 4);
     return pMemory ? Construct_140C2ECF0((Object_140C2ECF0*)pMemory, pFirst, pSecond) : 0;
 }

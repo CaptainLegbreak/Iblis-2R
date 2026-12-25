@@ -8,8 +8,6 @@ struct Node_140B8FC70;
 
 struct Table_140B8FC70
 {
-    unsigned long long nBucketCount;        // 0x00
-    Node_140B8FC70** pBuckets;              // 0x08
 };
 
 void sub_0000000140B8FC70(Table_140B8FC70* pThis);   // 0x0000000140B8FC70
@@ -56,16 +54,13 @@ struct Object_140B8C150
     char _unk0x90[0x20];
     Array_1402C4B40 tEntries;               // 0xB0
     Table_140B8FC70 tTable;                 // 0xC8
-    char _unk0xD8[0x18];
-    Array_140B8C150 tThird;                 // 0xF0
 };
 
-// Destroys the object's members in reverse order (three owned arrays and a hash table and an entry array with their own destructors),
+// Destroys the object's members in reverse order (two owned arrays and a hash table and an entry array with their own destructors),
 // then sets the base vtable.
 // 0x0000000140B8C150
 void sub_0000000140B8C150(Object_140B8C150* pThis)
 {
-    pThis->tThird.~Array_140B8C150();
     sub_0000000140B8FC70(&pThis->tTable);
     sub_00000001402C4B40(&pThis->tEntries);
     pThis->tSecond.~Array_140B8C150();

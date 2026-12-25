@@ -80,8 +80,7 @@ struct Panel_140C8D240
     char unk0x000[0x168];
     void* pLeftPentagram;                   // 0x168
     void* pRightPentagram;                  // 0x170
-    Widget* pLegend;                        // 0x178
-    Tooltip_140C8D240* pTooltip;            // 0x180
+    Tooltip_140C8D240* pTooltip;            // 0x178
 };
 
 inline bool SpriteMode_140C8D240(const UI* pUI)
@@ -98,7 +97,6 @@ inline bool IsKind_140C8D240(WidgetType* pType, WidgetType* pWanted)
         if (pType == pWanted)
             return true;
     }
-    return false;
 }
 
 inline Widget* Cast_140C8D240(Widget* pWidget)
@@ -111,9 +109,7 @@ void sub_0000000140C8D240(void* pPanel)
 {
     Panel_140C8D240* pThis = static_cast<Panel_140C8D240*>(pPanel);
     pThis->pTooltip = reinterpret_cast<Tooltip_140C8D240*>(sub_0000000140C8FB10(static_cast<Widget*>(pPanel)));
-    Widget* const pLegend = Cast_140C8D240(UI_FindDescendantByName(static_cast<Widget*>(pPanel), "Legend"));
     UI* const pUI = g_0000000141E076A8;
-    pThis->pLegend = pLegend;
     bool bShow;
     if (SpriteMode_140C8D240(pUI))
     {
