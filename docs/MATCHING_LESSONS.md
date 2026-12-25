@@ -5773,7 +5773,7 @@ submit, and label an empty loop that has to stay. The score doesn't know the jud
 
 - **The callee's body in the unit.** When a function's registers differ around the one call to a constructor or helper of ours that is already verified, put that function's
   whole body in the unit, its class in an unnamed namespace and the function `__declspec(noinline)`: the compiler then knows which registers the callee leaves alone, as the
-  link did. 0x141290B40 (805 bytes) went from 90 differing lines to equal, 0x141289D00 needs it too. `contrib/callee_body.py TARGET CALLEE` builds such a source from the two
+  link did. 0x141290B40 (805 bytes) went from 58 differing instructions to equal, 0x141289D00 needs it too. `contrib/callee_body.py TARGET CALLEE` builds such a source from the two
   recorded ones. It does nothing for the swap of the constant zero and the parameter in the 0x14128DB80 family.
 - **Markers that the port left wrong.** `is marked X but the original uses Y` with no differing instruction is often a folded function or a moved table: the deleting destructor
   0x1400784A0 is 0x14006E660 now (0x141288780, 0x141289D00), two tables of 0x1402BACD0 had moved. Read the table in the image before you change it, and declare it without its
