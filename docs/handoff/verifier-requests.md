@@ -318,3 +318,4 @@ How it works:
 - 2026-12-24 (chat 2r-8osc), `argument`: `0x0000000140297AD0` argument 2 (r8). None of its call sites that I decoded sets it (0x1402F95F0, 0x1402FD060). With the entry 0x1402F95F0 (597 bytes) is
   byte-equal: `docs/handoff/lane8osc/waiting/1402F95F0.cpp`.
 - 2026-12-24 (chat 2r-8osc), one more for `0x000000014023E300` argument 6 (asked above): 0x1402D2910 (830 bytes) is byte-equal with it, `docs/handoff/lane8osc/waiting/1402D2910.cpp`.
+- 2026-12-25 01:30, 2r-l35k, `tool`: one more function waits for the jump-table padding in tools/ltcg.py strip(): 0x1403B8420 (1,712 bytes, every instruction equal; queue/attempted/1403B8420).
