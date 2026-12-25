@@ -53,7 +53,7 @@ struct PointGrid_140FA6C30
     unsigned int nPoints;                   // 0x64
     const Cell_140FA6C30* pCells;           // 0x68
 
-    int FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const;
+    const CellSlot_140FA6C30* FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const;
 };
 
 static __forceinline float MinOf(float a, float b) { return _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a), _mm_set_ss(b))); }
@@ -147,7 +147,7 @@ struct View_140FAA190
 
     inline View_140FAA190() : pData(nullptr), nStride(0) {}
     inline View_140FAA190(const void* p, unsigned int c, unsigned int s) : pData((const char*)p), nStride(s) {}
-    inline const T& operator[](unsigned int nIndex) const { return *(const T*)(pData + nIndex * nStride); }
+    inline const T& operator[](unsigned int nIndex) const { return *(const T*)(pData + nStride * nIndex); }
 };
 
 __forceinline bool IsStrideOk(unsigned int n, unsigned int nSize) { return !n || n >= nSize; }
@@ -278,7 +278,7 @@ __forceinline unsigned int Hash_140FA6C30(CellKey_140FA6C30 tKey)
     return ((unsigned int)tKey.y * 0x12740A5u) ^ ((unsigned int)tKey.z * 0x4F9FFB7u) ^ ((unsigned int)tKey.x * 0x466F45Du);
 }
 
-__forceinline int PointGrid_140FA6C30::FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const
+__forceinline const CellSlot_140FA6C30* PointGrid_140FA6C30::FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const
 {
     unsigned int nHash = Hash_140FA6C30(tKey);
     nHash &= nMask;
@@ -287,13 +287,15 @@ __forceinline int PointGrid_140FA6C30::FindCell(const CellKey_140FA6C30& tKey, u
     while (!(pSlot->tKey == tKey))
     {
         if (pSlot->nCell < 0)
-            return -1;
+            return nullptr;
         ++nStep;
         nHash += nStep;
         nHash &= nMask;
         pSlot = &pSlots[nHash];
     }
-    return pSlot->nCell;
+    if (pSlot->nCell < 0)
+        return nullptr;
+    return pSlot;
 }
 
 struct CellCorner_140FAA190
@@ -364,9 +366,17 @@ void sub_0000000140FAA190(const PointGrid_140FA6C30* pGrid, const Vector3_1408C1
             {
                 for (tKey.x = tLow.x; tKey.x <= tHigh.x && tKey.x >= tLow.x; ++tKey.x)
                 {
-                    int nCell = pGrid->FindCell(tKey, nMask);
-                    if (nCell < 0)
+                    const CellSlot_140FA6C30* pSlot = pGrid->FindCell(tKey, nMask);
+                    if (!pSlot)
                         continue;
+                    const int nCell = pSlot->nCell;
+                    // non-original: an empty loop, for the weight of tLow.x in the register choice
+                    if ((int)(long long)tLow.x)
+                    {
+                        for (int nOnce = 1; nOnce; --nOnce)
+                        {
+                        }
+                    }
                     const Cell_140FA6C30& tCell = pGrid->pCells[(unsigned int)nCell];
                     const __m128* pPoint = tCell.pPoints;
                     const unsigned int nPoints = tCell.nPoints;
@@ -376,7 +386,9 @@ void sub_0000000140FAA190(const PointGrid_140FA6C30* pGrid, const Vector3_1408C1
                     unsigned int nCount = pSink->nCount;
                     for (unsigned int i = 0; i < nPoints; ++i, ++pPoint)
                     {
-                        __m128 v = _mm_sub_ps(_mm_and_ps(Mask3_140FA6C30(), *pPoint), vPosition.m);
+                        const Float4 tMask(Mask3_140FA6C30());
+                        const __m128& vMask = tMask.m;   // non-original: read through a reference, for the order of the operands below
+                        __m128 v = _mm_sub_ps(_mm_and_ps(vMask, *pPoint), vPosition.m);
                         v = _mm_mul_ps(v, v);
                         const __m128 vDistance = _mm_add_ss(_mm_add_ss(v, _mm_shuffle_ps(v, v, 0x55)), _mm_movehl_ps(v, v));
                         if (_mm_ucomigt_ss(vRadiusSq, vDistance))
