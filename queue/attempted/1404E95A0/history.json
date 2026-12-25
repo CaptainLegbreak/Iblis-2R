@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:27:36Z",
+  "released": "2026-12-25 01:43:05Z",
+  "reason": "EQUAL once argument 0 of 0x1404E8E20 is in the table (asked, docs/handoff/verifier-requests.md); the source is in docs/handoff/lane38b/waiting. Needs std:c++17.",
+  "compiles": 64,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): RefCount_1404E95A0::IncrementIfNonZero, RefCount_1404E95A0::Release, Handle_14089E520::Handle_14089E520, Handle_14089E520::~Handle_14089E520, Registry_140520030::Emplace, UAnimation_1404E95A0::?$SharedRef_1404E95A0::?$SharedRef_1404E95A0, U",
+  "best": true
  }
 ]
