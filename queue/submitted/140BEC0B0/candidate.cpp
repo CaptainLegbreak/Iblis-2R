@@ -252,7 +252,8 @@ struct Now_140BEC0B0
 struct Object_140B89DF0;
 void sub_0000000140B89DF0(Object_140B89DF0* pThis);   // 0x0000000140B89DF0
 struct Param2_1400648B0 { unsigned long long value; };
-String_1400357E0* sub_00000001400648B0(String_1400357E0* pString, const char* pText, Param2_1400648B0 nCount);   // 0x00000001400648B0
+String_1400357E0* assign(String_1400357E0* pString, const char* pText, Param2_1400648B0 nCount);   // 0x00000001400648B0
+// iblis: differs the length is passed in a struct of its own, which keeps its register
 
 // The key as the event holds it; the event's destructor frees its text.
 struct EventKey_140BEC0B0
@@ -288,10 +289,10 @@ struct Queue_140B9E170
 };
 struct Client_140BEC0B0
 {
-    char aUnknown000000[0x50BD50];
-    Queue_140B9E170 tEvents;                        // at +0x50BD50
-    char aUnknown50BD51[0x512B68 - 0x50BD51];
-    unsigned char nFlags;                           // at +0x512B68
+    char aUnknown000000[0x50BAA0];
+    Queue_140B9E170 tEvents;                        // at +0x50BAA0
+    char aUnknown50BAA1[0x5128B8 - 0x50BAA1];
+    unsigned char nFlags;                           // at +0x5128B8
 
     __forceinline void Raise(const Event_140BEC0B0& tEvent)
     {
@@ -490,7 +491,7 @@ void Owner_140BEC0B0::sub_0000000140BEC0B0(const Key_140BEC0B0& tKey, const Str_
     {
         Client_140BEC0B0* pClient = (Client_140BEC0B0*)sub_0000000140B8B7B0();
         Event_140BEC0B0 tEvent(11, tKey);
-        sub_00000001400648B0((String_1400357E0*)&tEvent.tText, tText.pData, Param2_1400648B0{ tText.nSize });
+        assign((String_1400357E0*)&tEvent.tText, tText.pData, Param2_1400648B0{ tText.nSize });
         pClient->Raise(tEvent);
     }
 }

@@ -190,6 +190,7 @@ extern void* g_00000001416FB328[];   // 0x00000001416FB328
 static Deletable_00000001411DA7B0* g_0000000141D20FB0;   // 0x0000000141D20FB0
 extern const char g_00000001416FB0C8[];   // 0x00000001416FB0C8
 static Deletable_00000001411DA7B0* g_0000000141D20FB8;   // 0x0000000141D20FB8
+extern const char g_00000001416FB3C0[];   // 0x00000001416FB3C0
 extern const char g_00000001416FB290[];   // 0x00000001416FB290
 static Deletable_00000001411DA7B0* g_0000000141D20FA8;   // 0x0000000141D20FA8
 extern const char g_00000001416FB1F8[];   // 0x00000001416FB1F8
@@ -252,7 +253,7 @@ struct Object3_1411DA900
     int nCachedSize;
     Object3_1411DA900()
     {
-        pVtbl = "@";
+        pVtbl = g_00000001416FB3C0;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

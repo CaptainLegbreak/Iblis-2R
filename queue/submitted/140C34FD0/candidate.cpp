@@ -44,21 +44,21 @@ struct Text_140C34FD0
     }
 };
 
-Text_140C34FD0 sub_000000014016D420(bool bValue, const void* pArgs, int nCount, int nFlags, const char* pSuffix);   // 0x000000014016D420
+Text_140C34FD0 sub_000000014016D420(unsigned char nValue, const void* pArgs, int nCount, int nFlags, const char* pSuffix);   // 0x000000014016D420
 
 static __forceinline void AppendText_140C34FD0(String_14005CEA0* pOut, const Text_140C34FD0& tText)
 {
     ((String_1400357E0*)pOut)->append((const char*)tText.pData, tText.nSize);
 }
 
-// When the flag is set, appends its text and a line break to the output.
+// When there is a character, appends its text and a line break to the output.
 // 0x0000000140C34FD0
-void sub_0000000140C34FD0(void* pThis, bool bValue, String_14005CEA0* pOut)
+void sub_0000000140C34FD0(void* pThis, unsigned int nCharacter, String_14005CEA0* pOut)
 {
-    if (!bValue)
+    if (!nCharacter)
         return;
-    bool bArg = bValue;
-    AppendText_140C34FD0(pOut, sub_000000014016D420(bValue, &bArg, 1, 0, ""));
+    unsigned char nArg = (unsigned char)nCharacter;
+    AppendText_140C34FD0(pOut, sub_000000014016D420(nArg, &nArg, 1, 0, ""));
     unsigned long long nSize = pOut->nSize + 1;
     ((String_1400357E0*)pOut)->reserve(nSize);
     pOut->pData[pOut->nSize] = '\n';

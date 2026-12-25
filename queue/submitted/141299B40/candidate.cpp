@@ -96,7 +96,7 @@ struct Block_14129E880
 };
 struct Registry_14129B810
 {
-    void sub_000000014129B810(const Key_14129E880& tName, const Key_14129E880& tHelp, bool bValue, int nFlags, Shared_141299B40& tOut);   // 0x000000014129B810
+    void sub_000000014129B810(const Key_14129E880& tName, const Key_14129E880& tHelp, unsigned char nValue, int nFlags, Shared_141299B40& tOut);   // 0x000000014129B810
 };
 
 // A callable kept in place or on the heap; bit 0 set means a heap pointer.
@@ -171,22 +171,22 @@ struct Registries_141299B40
         const unsigned long long nLast = *(const volatile unsigned long long*)&nCount - 1;
         return pMap[((nLast + nOffset) >> 3) & (nMapSize - 1)][(nLast + nOffset) & 7];
     }
-    void sub_0000000141299B40(const Key_14129E880& tName, const Key_14129E880& tHelp, bool bUnused, int nFlags);
+    void sub_0000000141299B40(const Key_14129E880& tName, const Key_14129E880& tHelp, unsigned char nUnused, int nFlags);
 };
 
-// The original's only caller passes true and the one variable's pointer, and link-time code generation built both in.
+// The original's only caller passes 2 and the one variable's pointer, and link-time code generation built both in.
 // 0x0000000141299B40
-void Registries_141299B40::sub_0000000141299B40(const Key_14129E880& tName, const Key_14129E880& tHelp, bool /*bUnused*/, int nFlags)
+void Registries_141299B40::sub_0000000141299B40(const Key_14129E880& tName, const Key_14129E880& tHelp, unsigned char /*nUnused*/, int nFlags)
 {
-    const bool bValue = true;
+    const unsigned char nValue = 2;
     Shared_141299B40& tOut = g_0000000141DCE1C0;
     if (!Empty())
     {
-        Back()->sub_000000014129B810(tName, tHelp, true, nFlags, tOut);
+        Back()->sub_000000014129B810(tName, tHelp, 2, nFlags, tOut);
         return;
     }
     void* pMemory = GetAllocator()->Allocate(0x190, 0x10);
-    Block_141299B40* pBlock = !pMemory ? nullptr : (Block_141299B40*)((RefCount_141299B40*)new (pMemory) Block_14129E880(*(const Key_14129E880*)(&tName), *(const Key_14129E880*)(&tHelp), *(const unsigned char*)(&bValue), *(const Flags_14129E880*)(&nFlags)));
+    Block_141299B40* pBlock = !pMemory ? nullptr : (Block_141299B40*)((RefCount_141299B40*)new (pMemory) Block_14129E880(*(const Key_14129E880*)(&tName), *(const Key_14129E880*)(&tHelp), *(const unsigned char*)(&nValue), *(const Flags_14129E880*)(&nFlags)));
     Shared_141299B40 tNew(&pBlock->tVar, (RefCount_141299B40*)pBlock);
     tOut.Assign(tNew);
     aPending.PushBack(Entry_1400645C0(tNew, tOut));
