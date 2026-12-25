@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:14:50Z",
+  "released": "2026-12-25 05:20:33Z",
+  "reason": "11 bytes: r10 and r11 are swapped (the entry written to, the item read); all else equal. Tried 6 loops, 7 ways of storing the entry, std::transform, 7 orders of the header, a 40 s walker",
+  "compiles": 7,
+  "distance": 11,
+  "last_problem": "sub_0000000140121090: 11 byte(s) differ, first at +0x24: ours 5c 24 49 48 8b 9c 24 b8 / original 54 24 49 48 8b 9c 24 b8",
+  "best": true
+ }
+]
