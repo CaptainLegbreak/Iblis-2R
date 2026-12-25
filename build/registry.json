@@ -118892,6 +118892,12 @@
 "source": "definition in 0x000000014027E380",
 "text": "Element_14027E380& Vector_14027E380::AddZeroed();"
 },
+"0x000000014027E4C0": {
+"name": "Vector_14027E4C0::EmplaceBack",
+"proto": "Entry_140078610&()",
+"source": "definition in 0x000000014027E4C0",
+"text": "Entry_140078610& Vector_14027E4C0::EmplaceBack();"
+},
 "0x000000014027E660": {
 "name": "Vector_14027E660::EmplaceBack",
 "proto": "Entry_14027E660&()",
@@ -118965,7 +118971,7 @@
 "text": null
 },
 "0x000000014027F5D0": {
-"name": "Element_14027F5D0",
+"name": "Entry_140078610",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -122661,10 +122667,10 @@
 "text": "void sub_00000001402EACF0(Object_1402EACF0* pObject);"
 },
 "0x00000001402EB3E0": {
-"name": "operator=",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Value::operator=",
+"proto": "Value&(Value const&)",
+"source": "definition in 0x00000001402EB3E0",
+"text": "Value& Value::operator=(const Value& other);"
 },
 "0x00000001402EB5B0": {
 "name": "sub_00000001402EB5B0",
@@ -126110,6 +126116,12 @@
 "source": "definition in 0x000000014034B580",
 "text": "int sub_000000014034B580(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry, int nValue);"
 },
+"0x000000014034B6C0": {
+"name": "SUNITDMG_ApplyResistance",
+"proto": "int(D2DamageContextStrc_14034B580*,D2ResistTableEntryStrc_14034B580*,int)",
+"source": "definition in 0x000000014034B6C0",
+"text": "int SUNITDMG_ApplyResistance(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry, int bIgnoreReduction);"
+},
 "0x000000014034B830": {
 "name": "sub_000000014034B830",
 "proto": "int(DamagePercentContext*)",
@@ -128473,6 +128485,12 @@
 "proto": "int(D2GameStrc*,D2UnitStrc*)",
 "source": "definition in 0x000000014039EF70",
 "text": "int MISSMODE_SrvDo35_RoyalStrikeChaosIce(D2GameStrc* pGame, D2UnitStrc* pMissile);"
+},
+"0x000000014039F9A0": {
+"name": "sub_000000014039F9A0",
+"proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014039F9A0(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int nDamage);"
 },
 "0x000000014039FEB0": {
 "name": "sub_000000014039FEB0",
