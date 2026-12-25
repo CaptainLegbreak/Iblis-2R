@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076EDB0",
+ "target": "Tracks_14076EDB0::Parse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, ReadID, ParseElementHeader, operator new[]"
+ ],
+ "functions_verified": [
+  "0x000000014076EDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0a9c59d95400d7ede809ee4431dee327e2c649ec8a4241b7a02e9e451c65ea01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:36:10",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
