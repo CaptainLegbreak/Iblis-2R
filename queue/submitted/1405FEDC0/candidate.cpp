@@ -43,7 +43,7 @@ struct Property_1401AE120
 EnumType_0000000140122310* sub_00000001405FEDC0()
 {
     static Property_1401AE120 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)((long long)sub_00000001405F6130((const char*)("TextBoxWidget"))), { 0x230, 8, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_00000001405F6130((const char*)("TextBoxWidget"))), { 0x230, 8, 0x678 } },
         { "dataUpdateTime", 2, 0x1808, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
