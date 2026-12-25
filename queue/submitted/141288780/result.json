@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141288780",
+ "target": "Registry_141288780::sub_0000000141288780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, Table_141288780::Table_141288780, List_141288780::List_141288780, Pair_141288780::Pair_141288780, Pair_141288780::Take, Options_141288780::Options_141288780, Service_141288780::Service_141288780, ServiceCount_141288780::ServiceCount_141288780, MakeCallback, UService_141288780::?$SharedRef::?$SharedRef, UService_141288780::?$SharedRef::?$SharedRef, UService_141288780::?$SharedRef::~?$SharedRef, UService_141288780::?$SharedRef::Swap, UService_141288780::?$SharedRef::operator=, Holder_141288780::Holder_141288780, Holder_141288780::~Holder_141288780, Text_14128D760::~Text_14128D760, ObjectRef_141288780::ObjectRef_141288780, UHolder_141288780::?$SharedRef::?$SharedRef, UHolder_141288780::?$SharedRef::?$SharedRef, UHolder_141288780::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x0000000141288780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a6755990ea6e4e8244ad3d1a5d31eec90937927a2eba8ff9d646abfdbe1f7b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:47:44",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-24 01:04:08Z",
+   "released": "2026-12-24 01:46:41Z",
+   "reason": "4 bytes: the vtable store to [r15+10] and the zero store to [r15+20] are in the other order (the same kind of difference as 0x14131EE50). Everything else is equal. Tried member order, body assignments, a flat base; a 275 s random walk found nothing.",
+   "compiles": 7,
+   "distance": 4,
+   "last_problem": "Registry_141288780::sub_0000000141288780: 4 byte(s) differ, first at +0x119: ours 77 20 49 89 47 10 49 8b / original 47 10 49 89 77 20 49 8b",
+   "best": true
+  }
+ ]
+}

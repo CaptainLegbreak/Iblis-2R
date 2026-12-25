@@ -92,7 +92,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -150,8 +150,11 @@ template <class T> struct SharedRef
 };
 
 struct Settings_1412959D0;
-Settings_1412959D0* sub_00000001412959D0();   // 0x00000001412959D0
+// non-original: the link had seen that it keeps none of the addresses it gets.
+__declspec(noalias) Settings_1412959D0* sub_00000001412959D0();   // 0x00000001412959D0
+// iblis: differs the same object, seen through the types this unit names
 void sub_00000001412957D0(Settings_1412959D0* pSettings, void* pListener);   // 0x00000001412957D0
+// iblis: differs the same object, seen through the types this unit names
 extern const char g_000000014170A570[];   // 0x000000014170A570
 // An empty hash table: 8 buckets when it is first used, a maximum load factor of 1.
 struct Table_141288780
@@ -221,7 +224,7 @@ struct ServiceCount_141288780 : RefCount_14128D6C0
     union { Service_141288780 tObject; };         // 0x10
 
     __forceinline ServiceCount_141288780(Options_141288780& t, const bool& b) : tObject(static_cast<Options_141288780&&>(t), b) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x0000000141293CF0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -246,7 +249,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
@@ -329,9 +332,16 @@ struct Registry_141288780
     Service_141288780* sub_0000000141288780(Options_141288780& tOptions, const bool& bFlag);
 };
 
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x0000000141288780
 Service_141288780* Registry_141288780::sub_0000000141288780(Options_141288780& tOptions, const bool& bFlag)
 {
+       // non-original: no code, see ScopeObject
     SharedRef<Holder_141288780> tHolder = MakeShared<Holder_141288780>();
     tHolder.pObject->tService = MakeShared<Service_141288780, ServiceCount_141288780>(tOptions, bFlag);
     tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tHolder))));
