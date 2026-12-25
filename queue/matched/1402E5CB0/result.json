@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402E5CB0",
  "target": "ITEMS_RollDropQuality",
  "problems": [
@@ -78,5 +78,7 @@
    "last_problem": "ITEMS_RollDropQuality: ours is 1447 bytes, the original is 1454 with 4 LTCG dropped-argument setup(s) removed: ITEMS_RollDropQuality: ours is 1423 bytes, the or",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ITEMS_RollDropQuality: ours is 1447 bytes, the original is 1454 with 4 LTCG dropped-argument setup(s) removed: ITEMS_RollDropQuality: ours is 1423 bytes, the or"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:41:31"
 }

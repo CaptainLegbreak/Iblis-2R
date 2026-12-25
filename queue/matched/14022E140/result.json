@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014022E140",
  "target": "sub_000000014022E140",
  "problems": [
@@ -62,5 +62,7 @@
    "last_problem": "0 sub_000000014022E140: ours is 348 bytes, the original is 369 with 2 LTCG dropped-argument setup(s) removed: sub_000000014022E140: ours is 334 bytes, the origina",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014022E140: ours is 348 bytes, the original is 369 with 2 LTCG dropped-argument setup(s) removed: sub_000000014022E140: ours is 334 bytes, the origina"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:41:31"
 }

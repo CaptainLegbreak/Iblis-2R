@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402E4180",
  "target": "ITEMS_FindQuestItemInInventory",
  "problems": [
@@ -62,5 +62,7 @@
    "last_problem": "ITEMS_FindQuestItemInInventory: ours is 587 bytes, the original is 606 with 2 LTCG dropped-argument setup(s) removed: ITEMS_FindQuestItemInInventory: ours is 57",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ITEMS_FindQuestItemInInventory: ours is 587 bytes, the original is 606 with 2 LTCG dropped-argument setup(s) removed: ITEMS_FindQuestItemInInventory: ours is 57"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:41:31"
 }

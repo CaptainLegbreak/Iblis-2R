@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402280F0",
  "target": "sub_00000001402280F0",
  "problems": [],
@@ -44,5 +44,7 @@
    "last_problem": "0 sub_00000001402280F0: ours is 164 bytes, the original is 195",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001402280F0: ours is 164 bytes, the original is 195"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:41:31"
 }
