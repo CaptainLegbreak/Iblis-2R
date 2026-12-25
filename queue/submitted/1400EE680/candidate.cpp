@@ -33,9 +33,9 @@ struct Record_14016E5B0
 
 struct DataTables_14009AA00
 {
-    char aUnk000[0x518];
-    Record_14016E5B0* pRecords;                 // 0x518
-    int nRecords;                               // 0x520
+    char aUnk000[0x4E0];
+    Record_14016E5B0* pRecords;                 // 0x4E0
+    int nRecords;                               // 0x4E8
 };
 
 extern DataTables_14009AA00* g_0000000141D259F0;   // 0x0000000141D259F0
@@ -47,9 +47,9 @@ namespace
 // 0x000000014016E540
 __declspec(noinline) bool sub_000000014016E540(int nId)
 {
-    _ReadWriteBarrier();   // non-original: hides that the check writes no memory, so the caller reloads the entry list after it as LTCG did
     DataTables_14009AA00* pTables = g_0000000141D259F0;
     int nRecords = pTables->nRecords;
+    pTables->nRecords = nRecords;   // non-original: written back as it was read (no code is left of it), so that the caller reads its list again after the call, as the original does
     if (!nRecords || nId < 0 || nId >= nRecords)
         return false;
     Record_14016E5B0* pRecord = &pTables->pRecords[nId];
