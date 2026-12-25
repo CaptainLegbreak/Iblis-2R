@@ -122,9 +122,9 @@ struct String_140C2E2D0;
 Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
 
 inline unsigned long long LengthOf(const char* szText) { return *szText ? strlen(szText) : 0; }
-struct Node
+struct Node_1412ABD90
 {
-    Node* pNext;                            // 0x00
+    Node_1412ABD90* pNext;                            // 0x00
     String tName;                           // 0x08
     String tValue;                          // 0x30
 };
@@ -132,16 +132,16 @@ struct Node
 struct Map
 {
     unsigned long long nBuckets;            // 0x00
-    Node** ppBuckets;                       // 0x08
+    Node_1412ABD90** ppBuckets;                       // 0x08
 
-    Node* Find(const String& tKey) const
+    Node_1412ABD90* Find(const String& tKey) const
     {
-        Node** const ppFirst = ppBuckets;
+        Node_1412ABD90** const ppFirst = ppBuckets;
         if (!ppFirst)
             return nullptr;
         const unsigned long long nHash = sub_000000014005F960(tKey.pData, tKey.nSize);
         // The function never reads its first argument; what the original passes there is not known, so a 0.
-        return *(Node**)sub_0000000140064A60(0, (Node_140C2E2D0**)&ppFirst[(nBuckets - 1) & nHash], (const String_140C2E2D0*)&tKey);
+        return *(Node_1412ABD90**)sub_0000000140064A60(0, (Node_140C2E2D0**)&ppFirst[(nBuckets - 1) & nHash], (const String_140C2E2D0*)&tKey);
     }
 };
 // A name to look up. Its text stays where it is, which the link knew of the functions that look at it, so the pointer is read once.
@@ -184,10 +184,10 @@ struct Values
     char pad00[0x20];
     Mutex* pMutex;                          // 0x20
     Source* pSource;                        // 0x28
-    char pad30[0x30];
-    Map tValues;                            // 0x60
-    char pad70[0x10];
-    String tLast;                           // 0x80
+    char pad30[0x38];
+    Map tValues;                            // 0x68
+    char pad78[0x10];
+    String tLast;                           // 0x88
 
     const char* sub_00000001412ABD90(const char* szName);
 };
@@ -214,7 +214,7 @@ const char* Values::sub_00000001412ABD90(const char* szName)
         {
             LookupKey tKey(szName, LengthOf(szName));
             char* const pText = tKey.pData;
-            const Node* const pNode = tValues.Find((const String&)tKey);
+            const Node_1412ABD90* const pNode = tValues.Find((const String&)tKey);
             tKey.Free(pText);
             if (pNode)
                 szValue = pNode->tValue.pData;
