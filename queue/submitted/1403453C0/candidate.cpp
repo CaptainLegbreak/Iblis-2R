@@ -56,8 +56,10 @@ struct D2GameStrc
     char p105[0x1];
     unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x1];
-    int dwLadder;                           // 0x108
-    char p10C[0x64];
+    int dwGameType;                           // 0x108
+    char p10C[0x2C];
+    D2ClientStrc* pClientList;              // 0x138
+    char p140[0x30];
     int dwGameFrame;                        // 0x170
     char p174[0xC];
     D2DrlgActStrc* pAct[5];                 // 0x180
@@ -69,6 +71,14 @@ struct D2GameStrc
     D2UnitStrc* pObjectList[128];           // 0x2A30
     D2UnitStrc* pItemList[128];             // 0x2E30
     D2UnitStrc* pMissileList[128];          // 0x3230
+};
+
+struct D2ClientStrc
+{
+    int dwClientId;                         // 0x000
+    int dwClientState;                             // 0x004
+    char p008[0x620];
+    D2ClientStrc* pListNext;                // 0x628
 };
 
 struct D2PlayerDataStrc
@@ -164,18 +174,18 @@ inline T* GetDataEx(D2QuestDataStrc* pQuestData)
     return reinterpret_cast<T*>(reinterpret_cast<char*>(pQuestData) + 0x20);
 }
 
-inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int dwClientState)
 {
     D2_ASSERT(pQuestFlags);
-    const long long nBit = static_cast<long long>(16 * nQuest) + nState;
+    const long long nBit = static_cast<long long>(16 * nQuest) + dwClientState;
     return (pQuestFlags->pBuffer[nBit >> 3] & g_dwBitMasks[nBit & 7]) != 0;
 }
 
-inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int dwClientState)
 {
     D2_ASSERT(pQuestFlags);
     unsigned char* pBuffer = pQuestFlags->pBuffer;
-    const long long nBit = static_cast<long long>(16 * nQuest) + nState;
+    const long long nBit = static_cast<long long>(16 * nQuest) + dwClientState;
     pBuffer[nBit >> 3] |= g_dwBitMasks[nBit & 7];
 }
 
@@ -192,9 +202,9 @@ typedef int (*UnitCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x000000014032D5F0
 // iblis: differs the same objects under the type names this unit uses
 
-inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, unsigned char nState, D2UnitStrc* pUnit, UnitCallback pfnCallback)
+inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, unsigned char dwClientState, D2UnitStrc* pUnit, UnitCallback pfnCallback)
 {
-    pQuestData->nState = nState;
+    pQuestData->nState = dwClientState;
     SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, pUnit, pfnCallback);
 }
 
@@ -238,17 +248,29 @@ int sub_0000000140345100(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000
 int sub_0000000140345160(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140345160
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 Defaults_14027B070* sub_000000014027B070(unsigned char nVersion, int nIndex);   // 0x000000014027B070
-int sub_00000001402E4E00(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nValue, char* szBuffer, void* pResult);   // 0x00000001402E4E00
-void sub_00000001402F48B0(D2GameStrc* pGame, UnitCallback pfnCallback, D2UnitStrc* pUnit, void* pArg);   // 0x00000001402F48B0
-void sub_000000014033F8A0();   // 0x000000014033F8A0
+int ITEMS_DropGoldPiles(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nValue, char* szBuffer, void* pResult);   // 0x00000001402E4E00
+void sub_00000001402F48B0(D2ClientStrc* pClient, void* pPacket);   // 0x00000001402F48B0
+// iblis: differs the client and the packet are both used here
 void sub_00000001402EEBF0(D2GameStrc* pGame);   // 0x00000001402EEBF0
 // iblis: differs the same object, seen through the types this unit names
 struct Entry_14027A880;
 Entry_14027A880* sub_000000014027A1D0(int nIndex);   // 0x000000014027A1D0
 void sub_00000001402EE8B0(D2GameStrc* pGame, Entry_14027A880* pEntry, unsigned char nKind);   // 0x00000001402EE8B0
-void sub_00000001402F48E0(D2GameStrc* pGame);   // 0x00000001402F48E0
+void sub_00000001402F48E0(D2ClientStrc* pClient, int nArg);   // 0x00000001402F48E0
+// iblis: differs this caller passes the client and a zero
 D2UnitStrc* sub_0000000140363CE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel, int nArg5, int nMissile, int nX, int nY);   // 0x0000000140363CE0
 // iblis: differs the same object, seen through the types this unit names
+
+template <typename F>
+inline void CLIENTS_ForEachInGame(D2GameStrc* pGame, F fnCallback)
+{
+    D2_ASSERT(pGame);
+    for (D2ClientStrc* pClient = pGame->pClientList; pClient; pClient = pClient->pListNext)
+    {
+        if (pClient->dwClientState == 4)
+            fnCallback(pClient);
+    }
+}
 
 inline unsigned int min(unsigned int a, unsigned int b)
 {
@@ -322,25 +344,20 @@ inline void ITEMS_DropGoldPile(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned in
 {
     char aBuffer[256];
     DropResult_1402E4E00 tResult;
-    sub_00000001402E4E00(pGame, pUnit, nValue, aBuffer, &tResult);
+    ITEMS_DropGoldPiles(pGame, pUnit, nValue, aBuffer, &tResult);
 }
 
-inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
+inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int dwClientState)
 {
     D2_ASSERT(pGame->pQuestControl->bPickedSet);
-    QUESTRECORD_SetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, nState);
+    QUESTRECORD_SetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, dwClientState);
 }
-
-// non-original: a one-member struct by value, for the register order.
-template <typename T_> struct Hold_1403453C0 { T_ p; };
 
 // Rewards the players for the death of the act's last monster, drops its gold and starts its end effects.
 // Adapted from Iblis-Codex ACT5Q6_Callback08_MonsterKilled (Source/D2Game/Quests/a5q6.cpp).
 // 0x00000001403453C0
-void ACT5Q6_Callback08_MonsterKilled(Hold_1403453C0<D2QuestDataStrc*> p_pQuestData, Hold_1403453C0<D2QuestArgStrc*> p_pQuestArg)
+void ACT5Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2QuestDataStrc* pQuestData = p_pQuestData.p;
-    D2QuestArgStrc* pQuestArg = p_pQuestArg.p;
     D2Act5Quest6Strc* pQuestDataEx = GetDataEx<D2Act5Quest6Strc>(pQuestData);
     QUESTS_TriggerFX(pQuestData->pGame, 19);
     if (pQuestData->bNotIntro)
@@ -359,7 +376,7 @@ void ACT5Q6_Callback08_MonsterKilled(Hold_1403453C0<D2QuestDataStrc*> p_pQuestDa
                 D2GameStrc* pGame = pQuestArg->pGame;
                 if (pGame->nItemsTxtVersion != 1)
                 {
-                    const int nLadder = pGame->dwLadder;
+                    const int nLadder = pGame->dwGameType;
                     Defaults_14027B070* pDefaults = sub_000000014027B070(pGame->nItemsTxtVersion, pGame->nSlot);
                     if (pDefaults && ((nLadder && pDefaults->aData[0]) || (!nLadder && pDefaults->aData[1])))
                         bNotify = true;
@@ -384,11 +401,11 @@ void ACT5Q6_Callback08_MonsterKilled(Hold_1403453C0<D2QuestDataStrc*> p_pQuestDa
                 tPacket.nHeader = 0x5A;
                 tPacket.nType = 0x13;
                 tPacket.dwParam = 0;
-                sub_00000001402F48B0(pQuestArg->pGame, (UnitCallback)sub_000000014033F8A0, reinterpret_cast<D2UnitStrc*>(&tPacket), nullptr);
+                CLIENTS_ForEachInGame(pQuestArg->pGame, [&](D2ClientStrc* pClient) { sub_00000001402F48B0(pClient, &tPacket); });
                 sub_00000001402EEBF0(pQuestArg->pGame);
                 if (Entry_14027A880* pEntry = sub_000000014027A1D0(0))
                     sub_00000001402EE8B0(pQuestArg->pGame, pEntry, 1);
-                sub_00000001402F48E0(pQuestArg->pGame);
+                CLIENTS_ForEachInGame(pQuestArg->pGame, [](D2ClientStrc* pClient) { sub_00000001402F48E0(pClient, 0); });
             }
         }
         if (pQuestData->fState != 5)

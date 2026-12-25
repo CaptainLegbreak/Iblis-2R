@@ -1,0 +1,90 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403453C0",
+ "target": "ACT5Q6_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, SEED_RollRandomNumber, QUESTS_UnitIterate, min, QUESTS_TriggerFX, PATH_GetX, PATH_GetY, CLIENTS_GetUnitX, CLIENTS_GetUnitY, QUESTS_GetGlobalSeed, OBJECTS_RollRandomNumber, ITEMS_DropGoldPile, QUESTS_SetGlobalState, GetDataEx, <lambda_617485e2a0ab37cb447f427a5a66ede1>::operator(), <lambda_617485e2a0ab37cb447f427a5a66ede1>::<lambda_617485e2a0ab37cb447f427a5a66ede1>, CLIENTS_ForEachInGame, <lambda_94c38fdb2b273040b1fb864a47646949>::operator(), CLIENTS_ForEachInGame"
+ ],
+ "functions_verified": [
+  "0x00000001403453C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3fc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x422",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x448",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x46e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x494",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4ba",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "696e1b5d02e198f87e950b3d7ac99cc834536726e7cc2a885de37cd09d3abab2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:48:30",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:35:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "1 ACT5Q6_Callback08_MonsterKilled: ours is 1085 bytes, the original is 1198 with 4 LTCG dropped-argument setup(s) removed: ACT5Q6_Callback08_MonsterKilled: ours i",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 ACT5Q6_Callback08_MonsterKilled: ours is 1085 bytes, the original is 1198 with 4 LTCG dropped-argument setup(s) removed: ACT5Q6_Callback08_MonsterKilled: ours i"
+  }
+ ]
+}
