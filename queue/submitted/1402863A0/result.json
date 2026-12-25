@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402863A0",
+ "target": "sub_00000001402863A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402863A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x80",
+   "callee": "0x0000000140284430",
+   "name": "sub_0000000140284430",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c13c4444026c62811ddf963d6369ca703648963310cba745ad4911916d90a7c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:36:57",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 18:35:03",
+   "released": "2026-12-16 18:40:41",
+   "reason": "Nine-input item-property wrapper154 vs157 B: alloperations align but frame50 vs60 causesstackhome/restore offsets. PossibleunusedLTCG argslots unproven; no inventedpadding.",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001402863A0: ours is 154 bytes, the original is 157",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:47:19Z",
+   "released": "2026-12-25 04:47:49Z",
+   "reason": "Byte-equal once argument 10 of 0x140284430 is reviewed (docs/handoff/verifier-requests.md, 2026-12-25 05:05). Submit best.cpp as it is then.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}

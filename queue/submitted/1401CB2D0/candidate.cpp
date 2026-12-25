@@ -24,7 +24,7 @@ void sub_00000001401C1960(char* szOutput, unsigned short wPrefix, int nMin, int 
 void sub_00000001401C1650(char* szOutput, unsigned short wPrefix, unsigned short wSuffix, int nValue, bool bSign);   // 0x00000001401C1650
 void sub_00000001401C0C60(char* szOut, unsigned short wLabel, int nValue, bool bPlus);   // 0x00000001401C0C60
 void sub_00000001401CA690(unsigned char nVersion, D2UnitStrc* pUnit, char* szOutput, int nSkillId, SkillDesc* pSkillDesc, int nSkillLevel, unsigned short wLabel);   // 0x00000001401CA690
-void sub_00000001401CA740(unsigned char nVersion, D2UnitStrc* pUnit, char* szOutput, int nSkillId, int nUnused, int nSkillLevel, int nArg7, int nArg8);   // 0x00000001401CA740
+void SKILLDESC_AddPhysDamage(unsigned char nVersion, D2UnitStrc* pUnit, char* szOutput, int nSkillId, int nUnused, int nSkillLevel, int nArg7, int nArg8);   // 0x00000001401CA740
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 // SKILLDESC_GetElemDamage (0x1401C07A0) without its color.
@@ -81,6 +81,6 @@ void sub_00000001401CB2D0(unsigned char nVersion, D2UnitStrc* pUnit, char* szTex
 
     SKILLDESC_AddElemDuration(nVersion, szText, pSkillDesc, pUnit, nSkillId, nSkillLevel);
     sub_00000001401CA690(nVersion, pUnit, szText, nSkillId, pSkillDesc, nSkillLevel, 0);
-    sub_00000001401CA740(nVersion, pUnit, szText, nSkillId, 0, nSkillLevel, 0, 0);
+    SKILLDESC_AddPhysDamage(nVersion, pUnit, szText, nSkillId, 0, nSkillLevel, 0, 0);
     SKILLDESC_AddToHit(szText, pUnit, nSkillId, nSkillLevel);
 }

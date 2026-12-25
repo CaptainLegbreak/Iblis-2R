@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140284CB0",
+ "target": "ITEMMODS_AssignMinDamage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140284CB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xdd, +0x13c, +0x197",
+   "callee": "0x0000000140284430",
+   "name": "sub_0000000140284430",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x1d0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c45b20100e494f652ddfb2f58a658ae11b016b67b7e07e3c9c9b161289644523",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:36:53",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:47:19Z",
+   "released": "2026-12-25 04:47:49Z",
+   "reason": "Byte-equal once argument 10 of 0x140284430 is reviewed (docs/handoff/verifier-requests.md, 2026-12-25 05:05). Submit best.cpp as it is then.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ]
+}

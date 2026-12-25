@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014007D700",
+ "target": "sub_000000014007D700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, It::It, It::operator->, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_140758270::~Document_140758270, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::size, String_1400357E0::c_str, String_1400357E0::empty, String_1400357E0::~String_1400357E0, NameRef::NameRef, FindInline, OptionalText_14007D700::OptionalText_14007D700, OptionalText_14007D700::OptionalText_14007D700, OptionalText_14007D700::~OptionalText_14007D700, Upsell_14007D700::Upsell_14007D700, Upsell_14007D700::Upsell_14007D700, Upsell_14007D700::~Upsell_14007D700, Parse"
+ ],
+ "functions_verified": [
+  "0x000000014007D700"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1e5",
+   "callee": "0x000000014007D9F0",
+   "name": "sub_000000014007D9F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1f3",
+   "callee": "0x000000014007D9F0",
+   "name": "sub_000000014007D9F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x20d",
+   "callee": "0x000000014007D9F0",
+   "name": "sub_000000014007D9F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1d8f45d563a06bd041dcce53c7e145dcab23e24fe1fe33885364ab0dd614fb30",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:36:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:19:02Z",
+   "released": "2026-12-25 05:26:01Z",
+   "reason": "EQUAL; waits for the dropped argument 0 of 0x14007D9F0 (docs/handoff/verifier-requests.md 2026-12-25 06:20), then submit as it is",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::Begin, It::It, It::operator->, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_140758270::~Document_140758270, String_1400357E0::String_1400357E0, String_140035",
+   "best": true
+  }
+ ]
+}
