@@ -5,7 +5,6 @@ static __forceinline unsigned long long HashName_140166740(const char* szName)
     return sub_000000014005FAB0(szName + 1, (0xcbf29ce484222325ull ^ (unsigned char)*szName) * 0x100000001b3ull);
 }
 
-#include <intrin.h>
 extern "C" unsigned long long strlen(const char* pString);
 #pragma intrinsic(strlen)
 
@@ -24,14 +23,10 @@ struct Event_140166740
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
-    Event_140166740(unsigned long long nTargetName, unsigned long long nActionName)
-    {
-        nTarget = nTargetName;
-        nAction = nActionName;
-    }
+    Event_140166740(unsigned long long nTargetName, unsigned long long nActionName) { bEnabled = true; pData = nullptr; nTarget = nTargetName; nAction = nActionName; }
 
     ~Event_140166740()
     {
@@ -95,10 +90,16 @@ enum
     PANEL_TOGGLE
 };
 
+static inline Event_140166740 MakeEvent_140166740(bool bOpen)
+{
+    if (bOpen)
+        return Event_140166740(HashName_140166740("PanelManager"), HashName_140166740("OpenPanel"));
+    return Event_140166740(HashName_140166740("PanelManager"), HashName_140166740("ClosePanel"));
+}
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140166740(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = IsFeatureEnabled(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -119,7 +120,7 @@ static __forceinline bool SetPanel_140166740(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = IsFeatureEnabled(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -127,22 +128,7 @@ static __forceinline bool SetPanel_140166740(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-            _ReadWriteBarrier();   // non-original: keeps the branch, which the original has where the compiler makes two cmovs
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140166740("PanelManager");
-        Event_140166740 tEvent(nTarget, nAction);
+        Event_140166740 tEvent = MakeEvent_140166740(bOpen);
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
