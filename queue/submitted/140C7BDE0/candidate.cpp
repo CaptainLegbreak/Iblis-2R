@@ -55,9 +55,9 @@ __forceinline int RuntimeKind(int nKind, const char* szNext)
 EnumType_0000000140122310* sub_0000000140C7BDE0()
 {
     static Property_1401AE120 s_aProperties[] = {
-        { nullptr, RuntimeKind(3, "saveAndClosePosition"), 0x1A8, nullptr, { 0x28, -1, -1 } },
-        { "saveAndClosePosition", 4, 0x1D0, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
-        { "continuePosition", 4, 0x1D8, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { nullptr, RuntimeKind(3, "saveAndClosePosition"), 0x1A0, nullptr, { 0x28, -1, -1 } },
+        { "saveAndClosePosition", 4, 0x1C8, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "continuePosition", 4, 0x1D0, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
     static CalibrationPanel_0000000140C7BDE0 s_tType("CalibrationPanel", ((long long)sub_00000001405F6130((const char*)("OptionsPanel"))), s_aProperties);
