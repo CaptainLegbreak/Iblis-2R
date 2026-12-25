@@ -97,8 +97,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -126,12 +126,32 @@ inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
     return &pUnit->pSeed;
 }
 
+union D2SeedValue
+{
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
+
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    unsigned long long lSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = static_cast<unsigned int>(lSeed);
-    pSeed->nHighSeed = static_cast<unsigned int>(lSeed >> 32);
-    return static_cast<unsigned int>(lSeed);
+    D2SeedValue tSeed;
+    tSeed.lSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
+    pSeed->nHighSeed = tSeed.nHighSeed;
+    pSeed->nLowSeed = tSeed.nLowSeed;
+    return pSeed->nLowSeed;
+}
+
+inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    if ((nMax - 1) & nMax)
+        return SEED_RollRandomNumber(pSeed) % static_cast<unsigned int>(nMax);
+    return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 
 struct Record_140180910
@@ -144,7 +164,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -174,10 +194,36 @@ __forceinline void STATES_ToggleStateOn(D2UnitStrc* pUnit, int nState)
 
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nDifficulty;              // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    Style_140377340 tStyle;                 // 0x00
+    int aRest[11];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x70];
+    unsigned char nFlags;                   // 0x70
+    char unk0x71[7];
+    Block_140377340 tBlock;                 // 0x78
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 struct Record_1400670E0
 {
@@ -185,7 +231,28 @@ struct Record_1400670E0
     signed char nColdEffect[3];             // 0x1BA
 };
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
-Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
+
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
+    Style_140377340 tStyle;
+    tStyle.nFirst = pDefaults->nFirst;
+    tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
+    tStyle.nValue = pDefaults->nValue;
+    if (pUnit && pUnit->dwUnitType == 1)
+    {
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
+    }
+    return tStyle;
+}
+
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 
 struct D2DamageStrc;
@@ -199,7 +266,7 @@ void Damage_14034DCB0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); 
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
 struct D2AuraCallbackStrc;
-int sub_0000000140432A30(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit); // 0x0000000140432A30
+int SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit); // 0x0000000140432A30
 void sub_0000000140433790(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, D2DamageStrc* pDamage); // 0x0000000140433790
 void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x000000014034D310
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x000000014034EBA0
@@ -320,14 +387,8 @@ inline void SKILLS_ApplyAuraState(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitS
     tCallback.pArgs = &tArgs;
     tCallback.pOwner = pOwner;
     tCallback.pGame = pGame;
-    sub_0000000140432A30(&tCallback, pUnit);
+    SKILLS_AuraCallback_BasicAura(&tCallback, pUnit);
 }
-
-struct D2ColdTargetStrc
-{
-    D2UnitStrc* pUnit;
-    unsigned char nDifficulty;
-};
 
 inline bool MONSTERS_CanBeChilled(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nDifficulty)
 {
@@ -339,7 +400,7 @@ inline bool MONSTERS_CanBeChilled(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned
 
 inline int AI_RollPercentage(D2UnitStrc* pUnit)
 {
-    return SEED_RollRandomNumber(UNITS_GetSeed(pUnit)) % 100;
+    return SEED_RollLimitedRandomNumber(UNITS_GetSeed(pUnit), 100);
 }
 
 // Area callback of a cold skill: puts the state on the target when the skill has one, hits it when the skill has damage and freezes one in
@@ -350,8 +411,8 @@ int sub_0000000140437020(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit)
     D2GameStrc* pGame = pAuraCallback->pGame;
     D2UnitStrc* pOwner = pAuraCallback->pOwner;
     AuraArgs* pArgs = (AuraArgs*)pAuraCallback->pArgs;
-    const D2ColdTargetStrc tTarget = { pUnit, sub_0000000140377340(pGame, pOwner).nDifficulty };
-    if (!MONSTERS_CanBeChilled(pGame, tTarget.pUnit, tTarget.nDifficulty))
+    const unsigned char nDifficulty = GetStyle(pGame, pOwner).nFirst;
+    if (!MONSTERS_CanBeChilled(pGame, pUnit, nDifficulty))
         return 0;
     if (pArgs->bApplyState)
         SKILLS_ApplyAuraState(pGame, pOwner, pUnit, pArgs);
