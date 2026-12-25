@@ -19,8 +19,8 @@ struct D2UnitStrc
     char unk0x018[0x158 - 0x18];
     D2UnitStrc* pListNext;                  // 0x158
     D2UnitStrc* pRoomNext;                  // 0x160
-    char unk0x168[0x2A8 - 0x168];
-    D2UnitStrc* pBoundUnit;                 // 0x2A8, on the bound object
+    char unk0x168[0x278 - 0x168];
+    D2UnitStrc* pBoundUnit;                 // 0x278, on the bound object
 };
 
 struct D2ActiveRoomStrc
@@ -149,7 +149,7 @@ __forceinline unsigned long long CountBound_140329FD0(D2UnitStrc* pUnit)
                 if (pData->pBound && pData->pBound->pBoundUnit == p)
                 {
                     int nId = -1;
-                    // Inferred: an empty loop here keeps the image's register for the walked unit.
+                    // non-original: an empty loop that leaves no code; it keeps the image's register for the walked unit.
                     for (int nOnce = 1; nOnce; --nOnce) {}
                     if (pUnit)
                         nId = pUnit->dwUnitId;
