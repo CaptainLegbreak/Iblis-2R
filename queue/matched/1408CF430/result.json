@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408CF430",
+ "target": "Batch_1408CF430::AddEntries",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UIntArray_1408CF430::Add, Span_1408CF430::Span_1408CF430, Span_1408CF430::Span_1408CF430, Batch_1408CF430::FindView, Batch_1408CF430::HasKeys, Batch_1408CF430::Keys"
+ ],
+ "functions_verified": [
+  "0x00000001408CF430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fc1b2042bbea0aaa1dbe3b564a23f2ef7ee80ee27120cdfec193b8bee0c350ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:59:49",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014022BC50",
+ "target": "sub_000000014022BC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetItemType, Sockets, Level"
+ ],
+ "functions_verified": [
+  "0x000000014022BC50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x115",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a52144636cf7b4591a13c03f04d25be0260930ef3e64902944f05b6f05fb982f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:37:05",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014022BC50: ours is 270 bytes, the original is 300 bodies not compared (no marker and not used by the target): GetItemType, Sockets, Level",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014022BC50: ours is 270 bytes, the original is 300 bodies not compared (no marker and not used by the target): GetItemType, Sockets, Level"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

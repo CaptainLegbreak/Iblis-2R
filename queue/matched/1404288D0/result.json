@@ -1,0 +1,78 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404288D0",
+ "target": "SKILLS_SrvDo077_Leap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, D2OptionalAreaStrc::D2OptionalAreaStrc, D2AreaDamageArgsStrc::D2AreaDamageArgsStrc, SKILLS_GetHighestLevelSkillFromUnitAndId, EVENT_DeleteEvent, SKILLS_DamageArea"
+ ],
+ "functions_verified": [
+  "0x00000001404288D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x218",
+   "callee": "0x00000001403612D0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x218",
+   "callee": "0x00000001403612D0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x27c",
+   "callee": "0x0000000140427B70",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x2cc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3250bb2d93c15f0025b889a272211d7d2c63653bb318b1c9788989adc1b8f9d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:25:08",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "SKILLS_SrvDo077_Leap: ours is 754 bytes, the original is 737 with 4 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo077_Leap+0x1fc: sub_0000000140361830 is ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: SKILLS_SrvDo077_Leap: ours is 754 bytes, the original is 737 with 4 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo077_Leap+0x1fc: sub_0000000140361830 is "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

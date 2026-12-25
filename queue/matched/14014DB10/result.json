@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014014DB10",
+ "target": "sub_000000014014DB10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, HashName, Send, GetUnit, FreeList_14014DB10, ClosePanel_14014DB10"
+ ],
+ "functions_verified": [
+  "0x000000014014DB10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "70c399ae404aff02782f55ed0fce20b89e879ab3f1cd9162b9dcef018ecf0ae4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:10:20",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014014DB10: ours is 440 bytes, the original is 521 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocat",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014014DB10: ours is 440 bytes, the original is 521 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocat"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

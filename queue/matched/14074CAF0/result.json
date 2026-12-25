@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014074CAF0",
+ "target": "sub_000000014074CAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0"
+ ],
+ "functions_verified": [
+  "0x000000014074CAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7db2f9ea19f5c8ef8ce3f6e5d16b1d3d01112c7764cbf9596e73cd4837546f2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:24:22",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l2",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014074CAF0: ours is 197 bytes, the original is 180 bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, Str",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014074CAF0: ours is 197 bytes, the original is 180 bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, Str"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

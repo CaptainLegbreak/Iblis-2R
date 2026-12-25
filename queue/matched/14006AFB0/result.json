@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006AFB0",
+ "target": "sub_000000014006AFB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeTable_14006AFB0"
+ ],
+ "functions_verified": [
+  "0x000000014006AFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "86957b17aad6af2007e6328aa28169977989ae845d439304df66434a163a10f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:42:25",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

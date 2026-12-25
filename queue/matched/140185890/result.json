@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140185890",
+ "target": "SCMD_HandleCreateMissile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetUnit_140067470, UNITS_GetXPosition, UNITS_GetYPosition, FindUnit, MISSILE_SetCurrentFrame, MISSILE_SetData, MISSILE_SetData2, SetSeed, MISSILE_GetHoming, MISSILE_SetTarget"
+ ],
+ "functions_verified": [
+  "0x0000000140185890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4790365be88ea3cb8caaac44f2ffebb6ef1a1076775dff83ebf560d2b0343c24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:15:16",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "SCMD_HandleCreateMissile: ours is 677 bytes, the original is 724 bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosit",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: SCMD_HandleCreateMissile: ours is 677 bytes, the original is 724 bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosit"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

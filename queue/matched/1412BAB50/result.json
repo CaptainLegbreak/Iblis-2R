@@ -1,0 +1,93 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412BAB50",
+ "target": "Queue_1412BAB50::Queue_1412BAB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Store_1412BAB50, Node_1412BAB50::Node_1412BAB50"
+ ],
+ "functions_verified": [
+  "0x00000001412BAB50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2",
+   "loads": [
+    "lea r8d, [rdx + 0x30] -> 41b830000000"
+   ]
+  },
+  {
+   "at": "+0x14",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 4,
+   "removed": "mov r9d, 0x1000",
+   "bytes": "41b900100000"
+  },
+  {
+   "at": "+0xa",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], rdx",
+   "bytes": "4889542420"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5ab904e559603aabca9f6d650ad72e5f25c91a758104ed26ed15d316dfae7700",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:18:06",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:05:16Z",
+   "released": "2026-12-22 10:15:43Z",
+   "reason": "queue ctor: code matches, frame has one more 16-byte slot",
+   "compiles": 11,
+   "distance": 18,
+   "last_problem": "Queue_1412BAB50::Queue_1412BAB50: 18 byte(s) differ, first at +0x9: ours 50 48 8b f9 41 b8 30 00 / original 60 48 8b f9 41 b8 30 00",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:31:43Z",
+   "released": "2026-12-22 12:32:07Z",
+   "reason": "EQUAL with arguments 3 and 4 (counted from 0, r9 and [rsp+0x20]) of 0x0000000140B911F0 dropped, which is not reviewed yet: all ten call sites keep the fifth argument's slot (every frame is 0x10 larger than its locals) and store nothing in it; none sets r9; the callee writes the constants 0x80 (block count) and 0x10 (alignment) into the pool where it takes the block size from r8, so the link put the two constants every caller passes into it; agrees with the proposal for 0x140B9DF70; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 71,
+   "distance": 0,
+   "last_problem": "Queue_1412BAB50::Queue_1412BAB50+0x23: sub_0000000140B911F0 is marked 0x140b911f0 but the original uses 0xcc8115a3. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:01:03Z",
+   "released": "2026-12-24 08:02:22Z",
+   "reason": "equal; waits only for 0x140B911F0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "Queue_1412BAB50::Queue_1412BAB50+0x25: sub_0000000140B911F0 is marked 0x140b911f0 but the original uses 0x189f4a165. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

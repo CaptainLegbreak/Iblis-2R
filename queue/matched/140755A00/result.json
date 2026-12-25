@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140755A00",
+ "target": "sub_0000000140755A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, RefCount_140755A00::IncrefNz, SharedRef_140755A00::LockFrom, Lease_140755A00::~Lease_140755A00, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, PassLocked, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140755A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "84d6928eefe9fe8e4c2d7a156269dfdad166930d44200f486a4dcf5e6a63c5f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:02:29",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

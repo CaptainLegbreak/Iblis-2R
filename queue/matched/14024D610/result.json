@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014024D610",
+ "target": "SKILLS_GetWeaponMasteryBonus",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, ITEMS_CheckTypeEquivalenceFromLUT, ITEMS_TypeEquivalenceLUT, ITEMS_CheckType, STATLIST_CopyStats, UNITS_GetUsedSkill, UNITS_GetUsedSkill2, STATLIST_CopyStats2"
+ ],
+ "functions_verified": [
+  "0x000000014024D380",
+  "0x000000014024D610"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014024D380"
+  },
+  {
+   "at": "+0x243",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014024D380"
+  },
+  {
+   "at": "+0x269",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014024D380"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dd8f01f39baef64271edb4c605bc3c75fcf370c308d3a176222fb34bececbc4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:20:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 D2Common_11024: ours is 676 bytes, the original is 656 bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, ITE",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 D2Common_11024: ours is 676 bytes, the original is 656 bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, ITE"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

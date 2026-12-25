@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014075BE60",
+ "target": "sub_000000014075BE60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MemberIterator_140066420::MemberIterator_140066420, MemberIterator_140066420::operator!=, MemberIterator_140066420::operator->, Object_140066420::GetMembers, Object_140066420::MemberEnd, Object_0000000140755B80::~Object_0000000140755B80, TheSettings, SettingsLock::SettingsLock, SettingsLock::~SettingsLock"
+ ],
+ "functions_verified": [
+  "0x000000014075BE60",
+  "0x000000014152B610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x45",
+  "gave the guard read at +0x4b the registers of the original",
+  "moved the static guard's initialiser inline at +0x5f (61 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9083cc4761538b31d1f268a3c390450bf10ee788a4d82c85bfb42a6d6596069f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:33:45",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 with the PGO layout (folded _tls_index to 0 at +0x45; gave the index register to the guard read at +0x4b; moved the static guard's initialiser inline at +0x5f (",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 with the PGO layout (folded _tls_index to 0 at +0x45; gave the index register to the guard read at +0x4b; moved the static guard's initialiser inline at +0x5f ("
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

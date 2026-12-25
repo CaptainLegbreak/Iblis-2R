@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DD320",
+ "target": "sub_00000001412DD320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, Timer_141286450::Timer_141286450, Iterator_1412DD320::SkipEmpty, Iterator_1412DD320::operator++, VisitScope_1412DD320::VisitScope_1412DD320, VisitScope_1412DD320::~VisitScope_1412DD320"
+ ],
+ "functions_verified": [
+  "0x00000001412DD320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "76e8e1b1ab82bba0bcab0149767103a6fb1baef70da7954bf9ceb5a93f01b0b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:51:30",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

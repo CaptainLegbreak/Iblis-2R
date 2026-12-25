@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027EB90",
+ "target": "Owner::Owner",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray::SmallArray"
+ ],
+ "functions_verified": [
+  "0x000000014027EB90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "879f068895f8fcc495a3534047f46616f5ebfb427e41a564fcdef50f584b2e0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:29:38",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:42:50",
+   "released": "2026-12-17 09:48:06",
+   "reason": "254B/1byte SIB at83: nativeLEA[RSI+RCX] vs source[RCX+RSI]. Entire SBOcopyctor otherwiseexact; operator[]/constsource/count+first inert.",
+   "compiles": 5,
+   "distance": 1,
+   "last_problem": "Owner::Owner: 1 byte(s) differ, first at +0x83: ours 31 48 8b da 48 c1 fb 06 / original 0e 48 8b da 48 c1 fb 06",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:49:03",
+   "released": "2026-12-17 09:58:11",
+   "reason": "Fresh sole1 SIB byte reproduced; End() and std::next boundaries inert; restored peer minimal source after3 compiles, no exact.",
+   "compiles": 8,
+   "distance": 1,
+   "last_problem": "Owner::Owner: 1 byte(s) differ, first at +0x83: ours 31 48 8b da 48 c1 fb 06 / original 0e 48 8b da 48 c1 fb 06"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

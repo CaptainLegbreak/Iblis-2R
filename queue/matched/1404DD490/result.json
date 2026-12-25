@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404DD490",
+ "target": "sub_00000001404DD490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Resource_1408AAD30::AddRef, ResourceRef_1404DD490::ResourceRef_1404DD490, ResourceRef_1404DD490::~ResourceRef_1404DD490, ResourceRef_1404DD490::operator->, RefCount_1404DD490::Release, Handle_14089E520::~Handle_14089E520, MakeNode, GetAnimation, UAnimation_1404DD490::?$SharedRef_1404DD490::?$SharedRef_1404DD490, UAnimation_1404DD490::?$SharedRef_1404DD490::?$SharedRef_1404DD490, UAnimation_1404DD490::?$SharedRef_1404DD490::~?$SharedRef_1404DD490"
+ ],
+ "functions_verified": [
+  "0x00000001404DD490"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcc",
+   "callee": "0x00000001404EB430",
+   "name": "sub_00000001404EB430",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c41513970a15c70f976bc161e3cc3c15f865506ab74228656b23ca033ed2e04d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:15:33",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:40:57Z",
+   "released": "2026-12-25 00:49:22Z",
+   "reason": "Byte-equal once build/ltcg_dropped_args.json has argument 4 of 0x1404EB430 (asked for in docs/handoff/verifier-requests.md, 2026-12-25 00:50, 2r-l38k). The source is in docs/handoff/lane38b/waiting/.",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Resource_1408AAD30::AddRef, ResourceRef_1404DD490::ResourceRef_1404DD490, ResourceRef_1404DD490::~ResourceRef_1404DD490, ResourceRef_1404DD490::operator->, RefCount_1404DD490::Release, Handle_14089E520::~Handle_14089E520, MakeNode, GetAnima",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

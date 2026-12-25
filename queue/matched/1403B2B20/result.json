@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B2B20",
+ "target": "ACT2Q2_Callback14_PlayerJoinedGame",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTS_FindQuestItem, QUESTS_GetQuestData, D2OptionalByteStrc::D2OptionalByteStrc, QUESTS_DeleteItem, ScopeObject::~ScopeObject, PLAYER_GetQuestFlags, GetDataEx, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x00000001403B2B20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x209",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x255",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a16910f37e0dfb439488a1109b5a9290ea67f2accacd77b73c3028630c0f9e64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:43:59",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

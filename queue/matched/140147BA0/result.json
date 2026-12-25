@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140147BA0",
+ "target": "sub_0000000140147BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IdStack_140147BA0::Push, GetUnit, GetPanelUnit, SendPanel_140147BA0"
+ ],
+ "functions_verified": [
+  "0x0000000140147BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x33",
+   "callee": "0x000000014014ED20",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8d285502717337db0829e2bd8ee86e9c9a6a5871880275b6f61cd914bb4b863",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:10:59",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140147BA0: ours is 274 bytes, the original is 361 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140147BA0: ours is 272 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140147BA0: ours is 274 bytes, the original is 361 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140147BA0: ours is 272 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}

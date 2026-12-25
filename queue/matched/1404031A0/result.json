@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404031A0",
+ "target": "SKILLS_ScaleSummonedPetStats",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_ApplyRatio, SKILLDESC_GetSkillParamOne"
+ ],
+ "functions_verified": [
+  "0x00000001404031A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x331",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x357",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50fdb028716010fa203a3d924ebb4231ff52fe2e5a054d19504ee43a10b44e32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:25:07",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "SKILLS_ScaleSummonedPetStats: ours is 886 bytes, the original is 871 with 2 LTCG dropped-argument setup(s) removed: SKILLS_ScaleSummonedPetStats: ours is 872 by",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: SKILLS_ScaleSummonedPetStats: ours is 886 bytes, the original is 871 with 2 LTCG dropped-argument setup(s) removed: SKILLS_ScaleSummonedPetStats: ours is 872 by"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:15:57"
+}
