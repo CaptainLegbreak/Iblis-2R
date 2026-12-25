@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "WebsocketRpcClient::WebsocketRpcClient: ours is 1806 bytes, the original is 1788",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:33:00Z",
+  "released": "2026-12-25 01:37:57Z",
+  "reason": "Slot18 is 0x1412D06B0 now; left: r14/r15 and rdi/rbx swapped between three parameters",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "WebsocketRpcClient::WebsocketRpcClient: ours is 1806 bytes, the original is 1788"
  }
 ]
