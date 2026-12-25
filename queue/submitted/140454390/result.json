@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140454390",
+ "target": "sub_0000000140454390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AIUTIL_IsGettingHit, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AI_RollPercentage, AITACTICS_WalkToTargetWithRandomPathType"
+ ],
+ "functions_verified": [
+  "0x0000000140454390"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46a9a2120f2fc25d734d7bb8a9ab076e169ed4ec752c073e2486750e5246937a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:25:12",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": []
+}
