@@ -9,5 +9,15 @@
   "distance": 14,
   "last_problem": "sub_00000001408EAE20: 14 byte(s) differ, first at +0x24: ours 20 0f c6 c8 aa e8 00 00 / original 50 0f c6 c8 aa e8 22 e1",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:13:22Z",
+  "released": "2026-12-25 01:26:06Z",
+  "reason": "back in the pool for an hour, not tried further yet",
+  "compiles": 1,
+  "distance": 1041,
+  "last_problem": "sub_00000001408EAE20: ours is 149 bytes, the original is 190"
  }
 ]
