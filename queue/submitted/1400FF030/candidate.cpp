@@ -1,9 +1,5 @@
 #include "D2Assert.h"
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-// non-original: a load that keeps its place, as an atomic load does.
-template<class T> __forceinline T Load_1400FF030(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 struct Seed_00000001400F5E10{unsigned nLowSeed,nHighSeed;};
 struct Data{char gap[0xC];short skill,level,total;char gap12[2];float current;int elapsed;char gap1C[0x14];int targetX,targetY;};
 struct sub_0000000140087B30_State;
@@ -22,10 +18,11 @@ struct UnitHashTable_140067470
     void* apFirst[128];                     // by the low seven bits of the id
 };
 extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
-void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+struct Unit_140067700;
+void sub_0000000140067700(Unit_140067700** ppTable, int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
 inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
 {
-    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+    sub_0000000140067700(reinterpret_cast<Unit_140067700**>(&g_0000000141DCF310[nUnitType]), nUnitId & 0x7F, nUnitId, nUnitType);
 }
 // iblis: differs complete primary CUNIT_RemoveClientSideUnit takes DWORD UnitType; actual retail caller passes MOV EDX,dword unit.type, retaining all32 input bits instead of the registry low-byte view.
 extern "C" float ceilf(float); // 0x141518C38
@@ -45,8 +42,9 @@ void*MISSILE_CreateClientMissile(D2MissileStrc*,int); // 0x140110210
 struct Unit_140067500;struct Unit;
 Unit*sub_0000000140067500(Unit_140067500*); // 0x140067500
 inline D2UnitStrc*Owner(Object140107760*u){return reinterpret_cast<D2UnitStrc*>(sub_0000000140067500(reinterpret_cast<Unit_140067500*>(u)));}
-inline int Skill(Object140107760*u){if(u&&u->type==3){auto d=u->data;if(!d)return 0;return d->skill;}return 0;}
-inline int Level(Object140107760*u){if(u&&Load_1400FF030(u->type)==3){auto d=u->data;if(!d)return 0;return d->level;}return 0;}
+inline Data*GetData(Object140107760*u){if(u&&u->type==3)return u->data;return nullptr;}
+inline int Skill(Object140107760*u){ if(u&&u->type==3){auto d=u->data;if(!d)return 0;return d->skill;}return 0;}
+inline int Level(Object140107760*u){ if(!u)return 0;if(UnitType(u)!=3)return 0;if(!u->data)return 0;return u->data->level;}
 inline int Extra(Object140107760*u){if(!u)return -1;return u->extra;}
 __forceinline int X(Object140107760*u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return u->path->x;return 0;}}
 __forceinline int Y(Object140107760*u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;}}
