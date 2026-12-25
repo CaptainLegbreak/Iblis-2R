@@ -46,9 +46,9 @@ struct D2UnitStrc
     char p018[0x70];
     StatList* stats;                        // 0x088
     char p090[0x22];
-    unsigned short nSound;                  // 0x0B2
+    unsigned short nSoundId;                  // 0x0B2
     char p0B4[0x4];
-    D2UnitStrc* pSoundTarget;               // 0x0B8
+    D2UnitStrc* pSoundSync;               // 0x0B8
     char p0C0[0x18];
     void* pUnkD8;                           // 0x0D8
     char p0E0[0x38];
@@ -75,8 +75,8 @@ struct D2QuestGUIDStrc
 struct D2Act3Quest1Strc
 {
     char p000[0x1];
-    bool bTomeActive;                       // 0x001
-    bool bTomeDropped;                      // 0x002
+    bool b21;                       // 0x001
+    bool bTomeActive;                      // 0x002
     char p003[0x5];
     int nTomesInGame;                       // 0x008
     char p00C[0x8];
@@ -91,7 +91,7 @@ struct D2QuestDataStrc
     char p010[0x1];
     bool bNotIntro;                         // 0x011
     char p012[0x1];
-    unsigned char fLastState;               // 0x013
+    unsigned char nState;               // 0x013
     unsigned char fState;                   // 0x014
     char p015[0x3];
     int nTargetQuest;                       // 0x018
@@ -104,22 +104,45 @@ struct D2QuestDataStrc
     int nQuest2;                            // 0x2F4
     char p2F8[0x10];
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                 // 0x310
 };
 
-D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
-D2UnitStrc* DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pDrop, int nPrefix, int bInitSeed);   // 0x00000001402E3B40
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* hPlayer);   // 0x00000001402C4E80
+// iblis: differs the same object, seen through the types this unit names
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
+D2UnitStrc* D2GAME_DropItemAtUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pDrop, int nPrefix, int bInitSeed);   // 0x00000001402E3B40
+// iblis: differs the third argument is the quality here and the result is tested; the last three are read by nobody
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                      // 0x000
-    D2UnitStrc* pObject;                    // 0x008
-    D2UnitStrc* pPlayer;                    // 0x010
+    D2UnitStrc* hObject;                    // 0x008
+    D2UnitStrc* hPlayer;                    // 0x010
 };
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
 void sub_00000001403EBA10(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x00000001403EBA10
 void ACT3Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x00000001403EBF80
+// iblis: differs the same object, seen through the types this unit names
 
 // 0x0000000141578EC0
 const unsigned int g_dwBitMasks[32] =
@@ -148,7 +171,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
     D2_ASSERT(nQuestId >= 0);
     if (!pQuestControl)
         return nullptr;
-    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->pNext)
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->next)
     {
         if (pQuestData->id == nQuestId)
             return pQuestData;
@@ -169,51 +192,58 @@ inline void UNITS_SetDropItemCode(D2UnitStrc* pUnit, int dwCode)
     pUnit->dwDropItemCode = dwCode;
 }
 
-inline void SUNIT_AttachSound(D2UnitStrc* pUnit, unsigned short nSound, D2UnitStrc* pTarget)
+inline void SUNIT_AttachSound(D2UnitStrc* pUnit, unsigned short nSoundId, D2UnitStrc* pTarget)
 {
     D2_ASSERT(pUnit);
-    pUnit->pSoundTarget = pTarget;
-    pUnit->nSound = nSound;
+    pUnit->pSoundSync = pTarget;
+    pUnit->nSoundId = nSoundId;
     sub_0000000140262540(pUnit);
     pUnit->dwFlagEx |= 0x400;
 }
 
 // OBJECTS_OperateFunction28_LamEsenTome (1.14d, body from Iblis-Codex): opens the stand that holds Lam Esen's tome.
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x00000001403EC470
 int sub_00000001403EC470(D2ObjOperateFnStrc* pOp, int nOperate)
 {
-    if (pOp->pObject && pOp->pObject->mode != 0)
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
+    if (pOp->hObject && pOp->hObject->mode != 0)
         return 0;
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pOp->pGame, 15);
     D2Act3Quest1Strc* pQuestDataEx = GetDataEx(pQuestData);
     if (!pQuestData->bNotIntro)
         return 0;
-    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pOp->pGame, pOp->pPlayer);
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pOp->pGame, pOp->hPlayer);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 17, 0))
     {
-        SUNIT_AttachSound(pOp->pPlayer, 20, pOp->pPlayer);
+        SUNIT_AttachSound(pOp->hPlayer, 20, pOp->hPlayer);
         return 0;
     }
-    UNITS_SetDropItemCode(pOp->pObject, 0x20626262);
+    UNITS_SetDropItemCode(pOp->hObject, 0x20626262);
     int nItemLevel;
     // the fifth and sixth arguments are never read and the link removed them, so their values here are not known
-    if (!DropItem(pOp->pGame, pOp->pObject, 2, &nItemLevel, nullptr, 0, 0))
+    if (!D2GAME_DropItemAtUnit(pOp->pGame, pOp->hObject, 2, &nItemLevel, nullptr, 0, 0))
         return 0;
-    UNITS_ChangeAnimMode(pOp->pObject, 2);
+    UNITS_ChangeAnimMode(pOp->hObject, 2);
     ++pQuestDataEx->nTomesInGame;
+    pQuestDataEx->b21 = true;
     pQuestDataEx->bTomeActive = true;
-    pQuestDataEx->bTomeDropped = true;
     pQuestDataEx->nTomeObjectMode = 2;
-    pQuestDataEx->nTomeGUID = UNITS_GetUnitId(pOp->pObject);
+    pQuestDataEx->nTomeGUID = UNITS_GetUnitId(pOp->hObject);
     pQuestData->pfCallback[0] = sub_00000001403EBA10;
     pQuestData->pfCallback[11] = ACT3Q1_Callback11_ScrollMessage;
     if (pQuestData->fState != 3)
-        QUESTS_StateDebug(pQuestData, 3);
-    if (pQuestData->fLastState != 1)
+        QUESTS_SetState_Inline(pQuestData, 3);
+    if (pQuestData->nState != 1)
     {
         pQuestData->nStatusFlags = 0;
-        pQuestData->fLastState = 1;
+        pQuestData->nState = 1;
     }
-    D2_ASSERT(pOp->pObject && pOp->pObject->mode != 0);
+    D2_ASSERT(pOp->hObject && pOp->hObject->mode != 0);
     return 1;
 }
