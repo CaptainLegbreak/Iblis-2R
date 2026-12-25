@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140152D30",
+ "target": "sub_0000000140152D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_140758270::~Document_140758270, Document_140758270::HasParseError"
+ ],
+ "functions_verified": [
+  "0x0000000140152D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "674a7fc67ee4ed7766e17e8adf10198abe792593802ea3c29f82a9d9de166421",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:00:22",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
