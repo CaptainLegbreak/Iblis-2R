@@ -41,6 +41,14 @@ void sub_00000001404D6EC0(Map_1404D6EC0* pMap);   // 0x00000001404D6EC0
 extern const char g_000000014170B0E8[];   // 0x000000014170B0E8
 extern const char g_000000014170B1A0[];   // 0x000000014170B1A0
 
+struct D2FileTimeStrc
+{
+    unsigned long dwLowDateTime;            // 0x00
+    unsigned long dwHighDateTime;           // 0x04
+};
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
+extern D2GetSystemTimeFn g_0000000141C2D868;   // 0x0000000141C2D868
+
 struct Handler_1412AA270
 {
     virtual void Destroy(int nFlags);
@@ -127,13 +135,16 @@ struct Threads_1412AA270
     Map_1412AA270 tThreads;                 // 0x38
 };
 
-// Scalar deleting destructor: closes every thread handle under the lock, destroys the map and the callback, then
+// Scalar deleting destructor: closes every thread handle under the lock (the two times around it are read
+// and not used), destroys the map and the callback, then
 // frees the object when bit 0 is set.
 // 0x00000001412AA270
 Threads_1412AA270* sub_00000001412AA270(Threads_1412AA270* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_000000014170B0E8;
     AcquireSRWLockExclusive(&pThis->tLock);
+    D2FileTimeStrc tStart;
+    g_0000000141C2D868(&tStart);
     for (Iterator_1412AA270 tIt = pThis->tThreads.Begin(); tIt.pNode; ++tIt)
     {
         Thread_1412AA270* pThread = tIt.pNode->pThread;
@@ -143,6 +154,8 @@ Threads_1412AA270* sub_00000001412AA270(Threads_1412AA270* pThis, unsigned int n
             pThread->hThread = nullptr;
         }
     }
+    D2FileTimeStrc tEnd;
+    g_0000000141C2D868(&tEnd);
     ReleaseSRWLockExclusive(&pThis->tLock);
     sub_00000001404D6EC0(reinterpret_cast<Map_1404D6EC0*>(&pThis->tThreads));
     pThis->tCallback.Clear();
