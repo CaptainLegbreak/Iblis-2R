@@ -65,19 +65,19 @@ struct ChronicleMenuPanel_140C2CAF0
 {
     const void* pVtbl;                      // 0x000
     char unk0x008[0x160];
-    void* aWidgets[7];                      // 0x168
-    bool b1A0;                              // 0x1A0
-    bool b1A1;                              // 0x1A1
-    int n1A4;                               // 0x1A4
+    void* aWidgets[6];                      // 0x168
+    bool b198;                              // 0x198
+    bool b199;                              // 0x199
+    int n19C;                               // 0x19C
+    int n1A0;                               // 0x1A0
+    bool b1A4;                              // 0x1A4
     int n1A8;                               // 0x1A8
-    bool b1AC;                              // 0x1AC
-    int n1B0;                               // 0x1B0
-    int n1B4;                               // 0x1B4
-    InlineString16 aEntries[10];            // 0x1B8
-    Table_140C2E500 tPanelIndex;            // 0x348
-    String_1407496C0 tUniquesPanel;         // 0x368
-    String_1407496C0 tRunewordsPanel;       // 0x3B8
-    String_1407496C0 tSetsPanel;            // 0x408
+    int n1AC;                               // 0x1AC
+    InlineString16 aEntries[10];            // 0x1B0
+    Table_140C2E500 tPanelIndex;            // 0x340
+    String_1407496C0 tUniquesPanel;         // 0x360
+    String_1407496C0 tRunewordsPanel;       // 0x3B0
+    String_1407496C0 tSetsPanel;            // 0x400
 };
 
 inline ChronicleMenuPanel_140C2CAF0* Construct(ChronicleMenuPanel_140C2CAF0* pThis, void* pFirst, void* pSecond)
@@ -86,16 +86,15 @@ inline ChronicleMenuPanel_140C2CAF0* Construct(ChronicleMenuPanel_140C2CAF0* pTh
     pThis->aWidgets[0] = 0;
     pThis->aWidgets[1] = 0;
     pThis->aWidgets[2] = 0;
+    pThis->b198 = false;
+    pThis->b199 = true;
     pThis->aWidgets[3] = 0;
     pThis->aWidgets[4] = 0;
     pThis->aWidgets[5] = 0;
-    pThis->aWidgets[6] = 0;
-    pThis->b1A0 = false;
-    pThis->b1A1 = true;
     pThis->pVtbl = g_00000001416A6470;
-    pThis->n1A8 = 3;
-    pThis->b1AC = false;
-    pThis->n1B0 = 0;
+    pThis->n1A0 = 3;
+    pThis->b1A4 = false;
+    pThis->n1A8 = 0;
     new (pThis->aEntries) InlineString16[10];
     new (&pThis->tPanelIndex) Table_140C2E500;
     pThis->tUniquesPanel.Init("ChronicleUniquesListPanel");
@@ -104,11 +103,11 @@ inline ChronicleMenuPanel_140C2CAF0* Construct(ChronicleMenuPanel_140C2CAF0* pTh
     return pThis;
 }
 
-// Allocates the 0x458-byte chronicle menu panel from the shared allocator, runs the base constructor with the two arguments, then sets the
+// Allocates the 0x450-byte chronicle menu panel from the shared allocator, runs the base constructor with the two arguments, then sets the
 // vtable and members. Null when the allocation fails.
 // 0x0000000140C2CAF0
 ChronicleMenuPanel_140C2CAF0* sub_0000000140C2CAF0(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140C2CAF0*>((char*)&g_0000000141998D18)->Alloc(0x458, 4);
+    void* pMemory = reinterpret_cast<Allocator_140C2CAF0*>((char*)&g_0000000141998D18)->Alloc(0x450, 4);
     return pMemory ? Construct(static_cast<ChronicleMenuPanel_140C2CAF0*>(pMemory), pFirst, pSecond) : 0;
 }
