@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:39:50Z",
+  "released": "2026-12-25 05:45:19Z",
+  "reason": "32 instructions left: needs the reference returned by 0x1407CF2F0 kept in rbx and read again from its own slot after each locked instruction; the callee's verified body in the unit (LTCG) gives the re-reads, but rax is taken for the first one and the late save goes to rbx",
+  "compiles": 6,
+  "distance": 1011,
+  "last_problem": "sub_0000000140522910: ours is 639 bytes, the original is 628",
+  "best": true
+ }
+]
