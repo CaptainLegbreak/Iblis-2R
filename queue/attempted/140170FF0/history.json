@@ -19,5 +19,15 @@
   "compiles": 16,
   "distance": 11,
   "last_problem": "sub_0000000140170FF0: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:07:46Z",
+  "released": "2026-12-25 02:09:07Z",
+  "reason": "2 instructions off now: an empty loop behind (int)(long long)pHandle puts handle and record in the right registers; left is the order of mov rbx,[rdi] and movzx [rsi+0xC5] at +0x7C",
+  "compiles": 2,
+  "distance": 11,
+  "last_problem": "sub_0000000140170FF0: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9"
  }
 ]
