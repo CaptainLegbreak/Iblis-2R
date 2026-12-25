@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:07:42Z",
+  "released": "2026-12-25 01:07:52Z",
+  "reason": "equal but for the prologue: the original pushes rbp and rsi, ours saves them in the home slots of rdx and r9 (no source form found; the image leaves the rcx and r9 homes alone). Needs 0x140676420 argument 4 (fifth, [rsp+20h], never read) in the dropped-argument table first. Destructor form that fits: test and count through the member, then a local pointer for Destroy and the weak count, the member again for DeleteThis",
+  "compiles": 7,
+  "distance": 1008,
+  "last_problem": "World_1408E9180::sub_00000001408E9180: ours is 475 bytes, the original is 453",
+  "best": true
+ }
+]
