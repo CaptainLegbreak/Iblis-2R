@@ -10,7 +10,6 @@ struct JsonValue
     __forceinline JsonValue* End() const { return Begin() + *reinterpret_cast<const unsigned int*>(this); }
 
     __forceinline int GetInt() const { return nInt; }
-    __forceinline bool IsInt() const { return (nFlags >> 5) & 1; }
 };
 struct JsonMember
 {
@@ -47,7 +46,7 @@ static __forceinline int ReadInt(JsonObject* pObject, const char* szName)
     It t = Find(pObject, szName);
     if (t == MemberEnd(pObject))
         return 0;
-    return t->value.IsInt() ? t->value.nInt : 0;
+    return t->value.nInt;
 }
 static __forceinline bool ReadBool(JsonObject* pObject, const char* szName)
 {
@@ -67,7 +66,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 struct Record
 {
-    unsigned long long words[8];
+    unsigned long long words[7];
 };
 struct Object
 {
@@ -113,8 +112,8 @@ struct Difficulty;
 bool sub_000000014027D0A0(void* pContext, Object* pObject, const JsonValue* pValue);   // 0x000000014027D0A0
 struct ZonesConfig
 {
-    char unk0x000[0x238];
-    Vector_14027E660 m_groups;              // 0x238
+    char unk0x000[0x268];
+    Vector_14027E660 m_groups;              // 0x268
 };
 // What reads one zone group: the log, the configuration it fills, and the context for the zones.
 struct ReadZoneGroup
