@@ -50,5 +50,15 @@
   "compiles": 4,
   "distance": 0,
   "last_problem": "sub_00000001401077C0: ours is 351 bytes, the original is 354"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "seven instructions without the barrier: the new unit and the target pointer swap rax and rcx. 35 s of fastwalk and an empty loop around the last block move nothing.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001401077C0: ours is 351 bytes, the original is 354"
  }
 ]

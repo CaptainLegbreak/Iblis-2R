@@ -29,5 +29,15 @@
   "distance": 0,
   "last_problem": "sub_000000014099CEF0: ours is 555 bytes, the original is 565",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:06:25Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "equal itself, but it carries 0x14099CEF0, which only matches with a refused __restrict. Waits for it.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "sub_000000014099CEF0: ours is 555 bytes, the original is 565"
  }
 ]

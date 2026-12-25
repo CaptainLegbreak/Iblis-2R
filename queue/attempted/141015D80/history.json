@@ -50,5 +50,15 @@
   "compiles": 5,
   "distance": 0,
   "last_problem": "Watcher_141015D80::Update: 31 byte(s) differ, first at +0x27: ours 48 8b f1 48 8b cb ff 15 / original 4c 8b e1 48 8b cb ff 15"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "four instructions without the barrier: this stays in rsi, r12 in the original. Iterator from a map reference, Begin(), copies and an empty loop at 69 places move nothing.",
+  "compiles": 2,
+  "distance": 31,
+  "last_problem": "Watcher_141015D80::Update: 31 byte(s) differ, first at +0x27: ours 48 8b f1 48 8b cb ff 15 / original 4c 8b e1 48 8b cb ff 15"
  }
 ]

@@ -29,5 +29,15 @@
   "distance": 0,
   "last_problem": "sub_0000000140984E40: ours is 675 bytes, the original is 664",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:09:55Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "20 instructions without the refused __restrict (105 before): read all eight coordinates into local vectors first, then one empty loop. Left: the original keeps u2->x in eax and intersects with its home slots, ours uses ecx and 16 bytes of stack. Twenty minutes of fastwalk from three starts brought no more. 0x1409850E0 waits for this one, and 0x140985470 (which 0x140985700 and 0x1409858B0 need) has the same trouble.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140984E40: ours is 665 bytes, the original is 664"
  }
 ]

@@ -40,5 +40,15 @@
   "distance": 0,
   "last_problem": "sub_000000014007EE30: 10 byte(s) differ, first at +0xf: ours 50 33 f6 49 c7 43 d0 05 / original 60 33 f6 49 c7 43 d0 05",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "every instruction equal but two stack slots swapped (message at +20h, name at +30h in the original). Without the barrier: scopes, helper functions, aggregate initialisation and an empty loop at 36 places move nothing.",
+  "compiles": 2,
+  "distance": 11,
+  "last_problem": "sub_000000014007EE30: 11 byte(s) differ, first at +0x15: ours c0 05 00 00 00 48 8b f9 / original d0 05 00 00 00 48 8b f9"
  }
 ]

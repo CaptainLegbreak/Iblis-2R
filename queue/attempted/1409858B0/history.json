@@ -29,5 +29,15 @@
   "distance": 0,
   "last_problem": "sub_0000000140985470: ours is 516 bytes, the original is 648",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:06:25Z",
+  "released": "2026-12-25 04:33:42Z",
+  "reason": "equal itself, but it carries 0x140985470 and 0x140984E40, which only match with a refused __restrict. Waits for them.",
+  "compiles": 2,
+  "distance": 1132,
+  "last_problem": "sub_0000000140985470: ours is 516 bytes, the original is 648"
  }
 ]
