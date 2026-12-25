@@ -113,6 +113,9 @@ How it works:
   writes r9b before any read. With the entry 0x1405271C0 (791 bytes) is byte-equal in queue/attempted, but only when the source passes a value it reads from the third component; with 0 it is 18 bytes off (order of a few instructions
   before the third call). That value is picked to fit and the source says so. If only 0 is acceptable, take the entry alone and leave the function open.
 - 2026-12-25 00:18, 2r-l39k, `argument` (build 91923): `0x0000000140362F70` argument 0 (rcx). Its verified body frees the list it gets in rdx: the first thing it does is `mov rdi, rdx` and a call without arguments, and rcx is never read. Its one direct caller, 0x1403AB230, sets rdx and calls; rcx still holds a leftover. build/ltcg_proved_args.json already lists it. With the entry 0x1403AB230 (2,037 bytes) is byte-equal: `docs/handoff/lane39k/waiting/1403AB230.cpp`. The source passes nullptr.
+- 2026-12-25 01:20, 2r-l34k, `argument`, two entries on 91923: (1) `0x0000000140C3A9D0` argument 0 (rcx). It is the rehash of the global map at 0x14252A8C8, the same function as 0x1401547E0 (in the table) for another map: its source is
+  matched and takes `pUnused` first, the body writes rcx at +6 before any read, and neither call in 0x140C397D0 sets rcx. With the entry 0x140C397D0 (761 bytes) is byte-equal. (2) `0x0000000140C71C80` argument 0 (rcx). The body writes rcx at
+  +1Eh before any read and reads edx; 0x140C71FD0 sets edx and leaves another call's argument in rcx, while 0x140C71E40 (matched) passes its own `this`. With the entry 0x140C71FD0 (241 bytes) is byte-equal. Both sources wait in queue/attempted.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
