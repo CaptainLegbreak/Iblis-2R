@@ -39,8 +39,8 @@ struct Text_141303FE0
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_141303FE0& Append(const char* pText, unsigned long long nLength) { return *(Text_141303FE0*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_141303FE0& Append(const char* pText, unsigned long long nLength) { return *(Text_141303FE0*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 // The value that a setting starts with.
@@ -108,6 +108,14 @@ struct Entry_141303FE0
 {
     char aData[0x28];
 };
+// The same table with a flag of its own behind it.
+struct FlaggedTable_141303FE0
+{
+    Table_141303FE0 tTable;       // 0x00
+    bool b20;                               // 0x20
+
+    __forceinline FlaggedTable_141303FE0() : b20(false) {}
+};
 struct Part_141303FE0
 {
     char aData[0x28];
@@ -118,17 +126,17 @@ struct Filter_141303FE0
 {
     virtual void Slot0();   // 0x0000000141286910
     void* pFirst;                           // 0x08
-    Table_141303FE0 tFirst;                // 0x10
-    int nFirst;                             // 0x30
-    Text_141303FE0 tText;                  // 0x38
-    Table_141303FE0 tSecond;               // 0x60
-    bool a80[2];                            // 0x80
-    Table_141303FE0 tThird;                // 0x88
-    bool bA8;                               // 0xA8
-    long long nLast;                        // 0xB0
-    ConfigVar_141303FE0 tFilter;           // 0xB8
+    FlaggedTable_141303FE0 tFirst;         // 0x10
+    int nFirst;                             // 0x38
+    Text_141303FE0 tText;                  // 0x40
+    Table_141303FE0 tSecond;               // 0x68
+    bool a88[2];                            // 0x88
+    Table_141303FE0 tThird;                // 0x90
+    bool bB0;                               // 0xB0
+    long long nLast;                        // 0xB8
+    ConfigVar_141303FE0 tFilter;           // 0xC0
 
-    __forceinline Filter_141303FE0() : pFirst(nullptr), nFirst(0), a80{false,false}, bA8(false), nLast(-1),
+    __forceinline Filter_141303FE0() : pFirst(nullptr), nFirst(0), a88{false,false}, bB0(false), nLast(-1),
         tFilter(Text_141303FE0("Client.Local.Rpc.Filter", 23), Value_141303FE0("", 0), Text_141303FE0("", 0), 0x11) {}
 };
 struct Client_141303FE0
@@ -140,7 +148,7 @@ struct Client_141303FE0
     Part_141303FE0 tPart;                  // 0x20
     Text_141303FE0 tText;                  // 0x48
     Filter_141303FE0 tFilter;              // 0x70
-    Table_141303FE0 tTable;                // 0x138
+    Table_141303FE0 tTable;                // 0x140
 
     Client_141303FE0(void* pA, void* pB);
 };

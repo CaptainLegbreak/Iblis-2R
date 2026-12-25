@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141303FE0",
+ "target": "Client_141303FE0::Client_141303FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141303FE0::Text_141303FE0, Text_141303FE0::Text_141303FE0, Text_141303FE0::~Text_141303FE0, Value_141303FE0::Value_141303FE0, Value_141303FE0::Value_141303FE0, Value_141303FE0::~Value_141303FE0, ConfigVar_141303FE0::ConfigVar_141303FE0, Table_141303FE0::Table_141303FE0, FlaggedTable_141303FE0::FlaggedTable_141303FE0, Filter_141303FE0::Filter_141303FE0, Filter_141303FE0::~Filter_141303FE0"
+ ],
+ "functions_verified": [
+  "0x0000000141303FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "842c8337c8539df9f9a0d2a8de79396d6507b4f2be6e2cfb40bd85f052276ac1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:18:53",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Client_141303FE0::Client_141303FE0: ours is 645 bytes, the original is 644 bodies not compared (no marker and not used by the target): Text_141303FE0::Text_1413",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Client_141303FE0::Client_141303FE0: ours is 645 bytes, the original is 644 bodies not compared (no marker and not used by the target): Text_141303FE0::Text_1413"
+  }
+ ]
+}
