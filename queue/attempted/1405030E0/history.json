@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:10:56Z",
+  "released": "2026-12-25 04:43:44Z",
+  "reason": "1 byte once argument 4 of 0x1404EB430 is left out: base and index of one page load the other way round. See NOTES.md",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "Visitor_1405030E0::sub_00000001405030E0: ours is 676 bytes, the original is 673",
+  "best": true
+ }
+]
