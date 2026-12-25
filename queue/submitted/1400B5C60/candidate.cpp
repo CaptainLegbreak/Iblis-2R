@@ -1,5 +1,6 @@
 // 0x00000001400B5C60  send the move/use request for a unit and remember it on the player
 #include <intrin.h>
+#include <iso646.h>
 
 struct PlayerData_1400B5C60
 {
@@ -51,7 +52,7 @@ static inline unsigned int GetId_1400B5C60(Flags_1400B5C60 tFlags)
     unsigned int nId;
     if (tFlags.b1)
     {
-        volatile unsigned int nSeed = 0xF8D232CF;
+        unsigned int nSeed = 0xF8D232CF;
         nId = nSeed;
         nId ^= 0xEF3A97D2;
         nId += 0x5E856792;
@@ -61,7 +62,7 @@ static inline unsigned int GetId_1400B5C60(Flags_1400B5C60 tFlags)
     }
     else
     {
-        volatile unsigned int nSeed = 0x18547EC7;
+        unsigned int nSeed = 0x18547EC7;
         nId = nSeed;
         nId += 0x3A4E0703;
         nId ^= 0x92D2203F;
@@ -76,15 +77,9 @@ static inline bool IsAlive_1400B5C60(Unit_1400D95C0* pUnit)
 {
     return pUnit->nMode != 1 && pUnit->nMode != 5;
 }
-static inline bool IsAlive2_1400B5C60(int nMode)
+static inline bool IsAlive2_1400B5C60(unsigned int nMode)
 {
-    switch (nMode)
-    {
-    case 1:
-    case 5:
-        return false;
-    }
-    return true;
+    if (nMode == 1) return false; return nMode != 5;
 }
 
 // 0x00000001400B5C60
