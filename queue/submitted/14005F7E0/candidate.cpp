@@ -32,8 +32,7 @@ struct D2ActiveRoomStrc
 };
 struct D2UnitStrc;
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-unsigned char sub_000000014006B290();   // 0x000000014006B290
-// iblis: differs the difficulty, 0 to 2
+extern unsigned char g_0000000141C79044;   // 0x0000000141C79044
 
 struct Values_14005F7E0
 {
@@ -83,7 +82,7 @@ inline int GetStage_14005F7E0()
     if (g_0000000141E076A8 && !g_0000000141E076A8->bD8)
     {
         nStage = GetAct_14005F7E0() + 2;
-        switch (sub_000000014006B290())
+        switch (g_0000000141C79044)
         {
         case 1:
             nStage += 5;
@@ -99,7 +98,7 @@ inline int GetStage_14005F7E0()
 inline void PostValue_14005F7E0(int nCode, int nValue)
 {
     Presence_14005F7E0 tPresence(nCode, nValue);
-    sub_0000000140B92D40((char*)sub_0000000140B8B7B0() + 0x5089B0, tPresence);
+    sub_0000000140B92D40((char*)sub_0000000140B8B7B0() + 0x508980, tPresence);
 }
 
 // Posts how far the player is: 1 outside a game, else the act and the difficulty in one number.
