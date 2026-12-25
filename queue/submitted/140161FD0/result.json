@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140161FD0",
+ "target": "sub_0000000140161FD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140161FD0, Event_140161FD0::Clear, SetPanel_140161FD0, GetVersion_140161FD0"
+ ],
+ "functions_verified": [
+  "0x0000000140161FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0638b52bad0ad227a93139d020a27e54dc483cf380fe9b2bb5b55d57eb37c0e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:46:23",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140161FD0: ours is 1053 bytes, the original is 934 bodies not compared (no marker and not used by the target): HashName_140161FD0, Event_140161FD0::E",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140161FD0: ours is 1053 bytes, the original is 934 bodies not compared (no marker and not used by the target): HashName_140161FD0, Event_140161FD0::E"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:48:15Z",
+   "released": "2026-12-25 01:03:55Z",
+   "reason": "done with the packet struct at function scope but for one thing: the first case ends in a tail jump in the original, a call in ours (6 lines). With the packet in the inner scope both the first and the second case are tail jumps",
+   "compiles": 5,
+   "distance": 1010,
+   "last_problem": "sub_0000000140161FD0+0x8c: sub_0000000140162DC0 is marked 0x140162dc0 but the original uses 0x1b03a94eb. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+   "best": true
+  }
+ ]
+}

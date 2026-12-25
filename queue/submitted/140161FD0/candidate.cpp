@@ -25,20 +25,7 @@ struct Event_140161FD0
     unsigned long long nAction;
     void* pData;
     bool bEnabled;
-
-    Event_140161FD0(unsigned long long nTargetName, unsigned long long nActionName)
-    {
-        pData = nullptr;
-        bEnabled = true;
-        nTarget = nTargetName;
-        nAction = nActionName;
-    }
-
-    ~Event_140161FD0()
-    {
-        if (pData)
-            reinterpret_cast<Heap_140161FD0*>((char*)&g_0000000141998D18)->Free(pData);
-    }
+    void Clear() { if (pData) reinterpret_cast<Heap_140161FD0*>((char*)&g_0000000141998D18)->Free(pData); }
 };
 
 // The verified unit takes the buffer; the event keeps it at the same place.
@@ -62,7 +49,7 @@ struct UI;
 extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
 
 struct Unit;
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 
 struct Unit_140161FD0
@@ -100,17 +87,10 @@ enum
     PANEL_TOGGLE
 };
 
-// The event that says that a panel opened or closed, made whole in each arm.
-inline Event_140161FD0 MakePanelEvent(bool bOpen)
-{
-    if (bOpen)
-        return Event_140161FD0(HashName_140161FD0("PanelManager"), HashName_140161FD0("OpenPanel"));
-    return Event_140161FD0(HashName_140161FD0("PanelManager"), HashName_140161FD0("ClosePanel"));
-}
-
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140161FD0(int nPanel, int nMode, bool bNotify)
 {
+    Event_140161FD0 tEvent;                 // lives as long as the function: its address keeps the last call from being a jump
     const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
@@ -165,12 +145,15 @@ static __forceinline bool SetPanel_140161FD0(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        Event_140161FD0 tEvent = MakePanelEvent(bOpen);
-//
+        const unsigned long long nAction = HashName_140161FD0(bOpen ? "OpenPanel" : "ClosePanel");
+        const unsigned long long nTarget = HashName_140161FD0("PanelManager");
+        
+        tEvent.pData = nullptr; tEvent.bEnabled = true; tEvent.nTarget = nTarget; tEvent.nAction = nAction;
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
             reinterpret_cast<Manager_140161FD0*>(g_0000000141E076A8)->Send(&tEvent);
+        tEvent.Clear();
     }
     Manager_140161FD0* pManager = reinterpret_cast<Manager_140161FD0*>(g_0000000141E076A8);
     if (bWasOpen != bOpen)
@@ -197,9 +180,9 @@ static __forceinline unsigned char GetVersion_140161FD0()
     }
     return g_0000000141C78ABF;
 }
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 void sub_0000000140162DC0(Widget* pThis, int nValue);   // 0x0000000140162DC0
-void sub_0000000140120D50(const void* pPacket, int nSize);   // 0x0000000140120D50
+void sub_0000000140120D50(void* pPacket, int nSize);   // 0x0000000140120D50
 #pragma pack(push, 1)
 struct Packet_140161FD0
 {
@@ -242,7 +225,7 @@ void sub_0000000140161FD0(Widget* pThis, Message_140161FD0* pEvent)
             g_000000014189D08E = true;
             SetPanel_140161FD0(0x13, PANEL_CLOSE, false);
             Packet_140161FD0 tPacket = { 0x4B, nLevelId }; sub_0000000140120D50(&tPacket, sizeof(tPacket));
-            sub_00000001400F0180(0x8B7, nullptr, nullptr, nullptr, false);
+            SOUNDINST_PlaySound(0x8B7, nullptr, nullptr, nullptr, false);
         }
         break;
     }
