@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EA5D0",
+ "target": "IdList_1402EA5D0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::operator=, Entry_1402C4BD0::Entry_1402C4BD0, Entry_1402C4BD0::operator=, DestroyRange, CopyRange, ConstructRange, AllocateItems"
+ ],
+ "functions_verified": [
+  "0x00000001402EA5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "921a092e9340fd692e2c02b7742c9c956af85b5caa43d448aed65e1c97b5c795",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:52:56",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
