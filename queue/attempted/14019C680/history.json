@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:22:47Z",
+  "released": "2026-12-25 05:47:32Z",
+  "reason": "Decompiled (fills an empty belt column from the bags); 342 of 329 bytes. The set of empty places is a std::bitset<16> or its like: the original shifts by a byte (and al, 1Fh; movzx ecx, al; shl edx, cl; or [rsp+r8*4+48h], edx), ours addresses the word through a pointer. The original saves only rbx and rbp up front and rsi, rdi, r14 after the early returns; ours saves all at entry. Tried: bitset set, [], flip, |=, own bit array in five forms; four shapes of the early returns.",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "sub_000000014019C680: ours is 342 bytes, the original is 329",
+  "best": true
+ }
+]
