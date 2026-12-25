@@ -55,11 +55,47 @@ struct Unit_14014DB10
 };
 struct Unit;
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is the old build's
+inline Unit* GetUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+struct List_140296930;
+void sub_0000000140296930(List_140296930* pList);   // 0x0000000140296930
+extern List_140296930* g_0000000141DEAB88;   // 0x0000000141DEAB88
+struct HeapInit_14075F1C0;
+HeapInit_14075F1C0* sub_000000014075F1C0();   // 0x000000014075F1C0
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141C1BEE0
+
+inline void FreeList_14014DB10()
+{
+    List_140296930* const pList = g_0000000141DEAB88;
+    if (pList)
+    {
+        sub_0000000140296930(pList);
+        sub_000000014075F1C0();
+        reinterpret_cast<IAllocator*>((char*)&allocator)->Free(pList);
+        g_0000000141DEAB88 = nullptr;
+    }
+}
+#pragma pack(push, 1)
+struct Packet_14014DB10
+{
+    unsigned char nId;                      // 0x00
+    int nNpcId;                             // 0x01
+};
+#pragma pack(pop)
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern int g_0000000141DEBCF0;   // 0x0000000141DEBCF0
 void sub_0000000140149800();   // 0x0000000140149800
-void sub_0000000140120D50(char nCode, int nValue);   // 0x0000000140120D50
+void sub_0000000140120D50(void* pPacket, int nSize);   // 0x0000000140120D50
 void sub_00000001401181A0();   // 0x00000001401181A0
 void sub_00000001400909B0(int, int);   // 0x00000001400909B0
 
@@ -110,11 +146,15 @@ void sub_000000014014DB10(int nNpcId)
         }
     }
     sub_0000000140149800();
-    Unit_14014DB10* pNpc = (Unit_14014DB10*)sub_0000000140067470(nNpcId, 1);
+    Unit_14014DB10* pNpc = (Unit_14014DB10*)GetUnit(nNpcId, 1);
     if (pNpc)
         pNpc->nFlags |= 2;
-    sub_0000000140120D50(0x30, nNpcId);
+    Packet_14014DB10 tPacket;
+    tPacket.nId = 0x30;
+    tPacket.nNpcId = nNpcId;
+    sub_0000000140120D50(&tPacket, sizeof(tPacket));
     sub_00000001401181A0();
+    FreeList_14014DB10();
     g_0000000141DEBCF0 = 0;
     sub_00000001400909B0(8, 0);
     ClosePanel_14014DB10();
