@@ -1,18 +1,14 @@
 #include "D2Assert.h"
-template<class T> __forceinline T Hold1(T v) { T r = v; T& q = r; return q; }
-template<class T> __forceinline T Hold2(const T& v) { T r = v; const T& q = r; return q; }
 template<class T> struct HoldS { T v; };
 template<class T> __forceinline T Hold3(T v) { HoldS<T> s; s.v = v; const HoldS<T>& r = s; return r.v; }
-template<class T> __forceinline bool Hold4(T v) { bool b = !!v; bool& q = b; return q; }
-template<class T> __forceinline int Hold5(T v) { int n = (int)v; int& q = n; return q; }
 struct StatList_1400AC1A0
 {
     char unk0x00[0x1C];
     int dwFlags;                            // 0x1C
     char unk0x20[0x48];
     StatList_1400AC1A0* pPrevious;          // 0x68
-    char unk0x70[0x60];
-    StatList_1400AC1A0* pLastList;          // 0xD0
+    char unk0x70[0x20];
+    StatList_1400AC1A0* pLastList;          // 0x90
 };
 struct StatRecord;
 struct StatList;
@@ -23,9 +19,9 @@ void sub_000000014020E4E0(unsigned char version, List* list, int unused, int val
 
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x14F0];
-    int nChargeShift;                       // 0x14F0
-    int nChargeMask;                        // 0x14F4
+    char unk0x0000[0x14D0];
+    int skillShift;                       // 0x14D0
+    int skillMask;                        // 0x14D4
 };
 struct D2DataTablesSlotStrc
 {
@@ -51,7 +47,7 @@ struct Unit
     char unk0x04[0xC];
     ItemData_1400AC1A0* pItemData;          // 0x10
     char unk0x18[0x70];
-    StatList_1400AC1A0* pStatList;          // 0x88
+    StatList_1400AC1A0* stats;          // 0x88
     char unk0x90[0x12D];
     unsigned char nVersion;                 // 0x1BD
 };
@@ -65,7 +61,7 @@ void* sub_0000000140236970(Unit* pUnit);   // 0x0000000140236970
 
 static __forceinline StatList_1400AC1A0* FirstWithFlag(const Unit* pUnit)
 {
-    StatList_1400AC1A0* p = pUnit->pStatList;
+    StatList_1400AC1A0* p = pUnit->stats;
     if (p && p->dwFlags < 0)
         for (p = p->pLastList; p; p = p->pPrevious)
             if (p->dwFlags & 0x40)
@@ -74,9 +70,10 @@ static __forceinline StatList_1400AC1A0* FirstWithFlag(const Unit* pUnit)
 }
 static __forceinline StatList_1400AC1A0* NextWithFlag(StatList_1400AC1A0* p)
 {
-    for (p = p->pPrevious; p; p = p->pPrevious)
-        if (p->dwFlags & 0x40)
-            return p;
+    if (p)
+        for (p = p->pPrevious; p; p = p->pPrevious)
+            if (p->dwFlags & 0x40)
+                return p;
     return nullptr;
 }
 static __forceinline Unit* CheckItem(Unit* p) { return p->nType != 4 ? nullptr : p; }
@@ -96,7 +93,7 @@ int sub_00000001400AC1A0(Unit* pUnit, int nSkill, int nLevel, int nCharges)
     const unsigned char nVersion = pUnit ? pUnit->nVersion : 0;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     const D2DataTablesStrc* const pTables = g_aDataTables[nVersion].pDataTables;
-    const int nLayer = (nSkill << pTables->nChargeShift) + (nLevel & pTables->nChargeMask);
+    const int nLayer = (nSkill << pTables->skillShift) + (nLevel & pTables->skillMask);
     for (StatList_1400AC1A0* pList = Hold3(FirstWithFlag(pUnit)); pList; pList = NextWithFlag(pList))
     {
         const unsigned short nKey = (unsigned short)nLayer;
@@ -108,6 +105,8 @@ int sub_00000001400AC1A0(Unit* pUnit, int nSkill, int nLevel, int nCharges)
                 return 0;
             int n = nCharges > 0 ? nCharges : 0;
             n = n < nValue ? n : nValue;
+            // non-original: an empty loop, no code is left of it, so that the compiler keeps the order of the original here
+            for (int nOnce = 1; nOnce < 2; ++nOnce) {}
             nValue <<= 8;
             nValue += (unsigned char)n;
             sub_000000014020E4E0(nVersion, (List*)pList, 0, nValue, nKey, pUnit);
@@ -129,3 +128,4 @@ int sub_00000001400AC1A0(Unit* pUnit, int nSkill, int nLevel, int nCharges)
     }
     return 0;
 }
+
