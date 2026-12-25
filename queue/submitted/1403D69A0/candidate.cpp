@@ -3,10 +3,9 @@ struct D2MonsterDataStrc
 {
     char _unk0x00[0x1A];
     unsigned short wFlags;                  // +0x1A
-    char _unk0x1C[0x30 - 0x1C];
-    unsigned int dwFlags30;                 // +0x30
-    char _unk0x34[0x74 - 0x34];
-    int nOwnerIndex;                        // +0x74
+    char _unk0x1C[0x6C - 0x1C];
+    int nOwnerIndex;                        // +0x6C
+    unsigned int dwFlags70;                 // +0x70
 };
 
 struct D2UnitStrc
@@ -22,8 +21,8 @@ int STATLIST_GetUnitAlignment(int* pKind);   // 0x000000014020F240
 
 struct Tally_1403D69A0
 {
-    char _unk0x000[0x2D4];
-    int nCount;                             // +0x2D4
+    char _unk0x000[0x2C8];
+    int nCount;                             // +0x2C8
 };
 
 struct Game_1403D69A0
@@ -32,7 +31,7 @@ struct Game_1403D69A0
     Tally_1403D69A0* pTallies[1];           // +0x1D0
 };
 
-// Counts a monster once against the tally its +0x74 index picks (unless bit 2 of +0x30 is set, it is already counted
+// Counts a monster once against the tally its +0x6C index picks (unless bit 2 of +0x70 is set, it is already counted
 // or 0x14020F240 returns 2), then marks it counted with bit 8 of its flags.
 // 0x00000001403D69A0
 void sub_00000001403D69A0(Game_1403D69A0* pGame, D2UnitStrc* pUnit)
@@ -40,7 +39,7 @@ void sub_00000001403D69A0(Game_1403D69A0* pGame, D2UnitStrc* pUnit)
     if (!pUnit || pUnit->dwUnitType != 1)
         return;
     D2MonsterDataStrc* pMonsterData = pUnit->pMonsterData;
-    if (!pMonsterData || !(pMonsterData->dwFlags30 & 2))
+    if (!pMonsterData || !(pMonsterData->dwFlags70 & 2))
     {
         // zero when there is no data, taken from the null pointer itself
         int nIndex = (int)(long long)pMonsterData;

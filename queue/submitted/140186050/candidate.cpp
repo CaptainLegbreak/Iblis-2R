@@ -6,8 +6,8 @@ struct D2StatListStrc
 {
     char p00[0x1C];
     int nFlags;                             // 0x1C
-    char p20[0xB30 - 0x20];
-    unsigned int aStates[1];                // 0xB30
+    char p20[0xAF0 - 0x20];
+    unsigned int aStates[1];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -43,10 +43,10 @@ struct Record_1401B7560
 };
 struct Tables
 {
-    char p00[0x2D0];
-    int stateCount;                         // 0x2D0
-    char p2D4[0x1160 - 0x2D4];
-    int missileCount;                       // 0x1160
+    char p00[0x298];
+    int stateCount;                         // 0x298
+    char p29C[0x1128 - 0x29C];
+    int missileCount;                       // 0x1128
 };
 struct D2DataTablesSlotStrc
 {
@@ -70,7 +70,7 @@ struct D2MissileStrc
     int nSkillLevel;                              // 0x40
     int loops;                              // 0x44
     char p48[0x14];                         // 0x48
-    int range;                              // 0x5C
+    int nRange;                              // 0x5C
     char p60[0x08];                         // 0x60
     int context;                            // 0x68
     char p6C[0x04];                         // 0x6C
@@ -85,7 +85,7 @@ extern int g_PlayerIndex;                       // 0x0000000141DD2314
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 int sub_0000000140180A70(D2UnitStrc* pUnit, int* pX, int* pY);   // 0x0000000140180A70
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nId, int nLevel);   // 0x000000014028D240
-void* sub_0000000140110210(D2MissileStrc* pMissile, int nArg);   // 0x0000000140110210
+void* MISSILE_CreateClientMissile(D2MissileStrc* pMissile, int nArg);   // 0x0000000140110210
 D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
 
 inline unsigned char Version(D2UnitStrc* pUnit)
@@ -103,7 +103,7 @@ __forceinline Tables* GetTables(unsigned char v)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* p)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(p) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(p) + 0xAF0);
 }
 
 inline int CheckState(D2UnitStrc* pUnit, int nState)
@@ -158,8 +158,8 @@ int sub_0000000140186050(D2UnitStrc* pUnit, int nSkill, int nLevel)
         p.nSkillLevel = nLevel;
         p.nTargetX = nX;
         p.nTargetY = nY;
-        p.range = nRange < 1 ? 1 : nRange;
-        sub_0000000140110210(&p, 0);
+        p.nRange = nRange < 1 ? 1 : nRange;
+        MISSILE_CreateClientMissile(&p, 0);
     }
 
     if (sub_000000014006B290(g_PlayerIndex) != pUnit)
