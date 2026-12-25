@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403D76D0",
+ "target": "sub_00000001403D76D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1403D7030::~Map_1403D7030, GetStyle, GetTables, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, GetMonUModTxtRecord, GetMonUModConstant, MONSTERS_GetDataUMods, MONSTERS_SetTypeFlag, MONSTERS_AddUMod, MONSTERS_CountUMods"
+ ],
+ "functions_verified": [
+  "0x00000001403D76D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2c9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ef",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0b075627c1830dc5e4e04c4b98103ddc86bd4d6019ac580af1b4ec1d6654d467",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:48:00",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403D76D0: ours is 765 bytes, the original is 767 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403D76D0: ours is 751 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403D76D0: ours is 765 bytes, the original is 767 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403D76D0: ours is 751 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

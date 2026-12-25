@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403AA890",
+ "target": "sub_00000001403AA890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, D2MissileInitCallback::D2MissileInitCallback, D2MissileInitCallback::~D2MissileInitCallback, D2MissileInitCallback::Get, D2MissileInitCallback::IsEmpty, D2MissileInitCallback::Call, D2MissileInitCallback::operator(), <lambda_ff7307f3128341dbb18fd06d4ec932bf>::operator(), <lambda_ff7307f3128341dbb18fd06d4ec932bf>::<lambda_ff7307f3128341dbb18fd06d4ec932bf>, D2MissileBatch::D2MissileBatch, D2MissileBatch::~D2MissileBatch, D2MissileBatch::Flush, D2MissileBatch::Add, <lambda_a79dfc115f4e0131d82909b7da8b3b38>::operator(), <lambda_a79dfc115f4e0131d82909b7da8b3b38>::<lambda_a79dfc115f4e0131d82909b7da8b3b38>, UNITS_GetX, UNITS_GetY, UNITS_GetClassId, UNITS_GetCastId, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, DATATBLS_IsMissile, D2MissileAimMode::D2MissileAimMode, D2MissileAimParams::D2MissileAimParams, MISSILE_GetAimMode, MISSILE_GetAimParams, MakeSpec, <lambda_d77e50dfe2e991c14e36595b8b5f5d9c>::operator(), <lambda_d77e50dfe2e991c14e36595b8b5f5d9c>::<lambda_d77e50dfe2e991c14e36595b8b5f5d9c>"
+ ],
+ "functions_verified": [
+  "0x00000001403AA890"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5ee",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "548a6b769277bf14220e40637c8923500e717a82595efaa64d8cb3da30770c93",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:14:01",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

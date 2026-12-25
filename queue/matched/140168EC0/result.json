@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140168EC0",
+ "target": "sub_0000000140168EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140168EC0::Entry_140168EC0, Vector_140168EC0::Reserve, Vector_140168EC0::PushBack, CLIENT_GetOwnerId"
+ ],
+ "functions_verified": [
+  "0x00000001400F5790",
+  "0x0000000140168EC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "779406ce00cb0bb0df468e2c947ed26c54749c7a26d67b1fa2e0c84726a7bf5d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:20:13",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140168EC0+0x57: sub_00000001401682F0 is marked 0x1401682f0 but the original uses 0x1b03ad3e2. That is outside the image: not a real target, but other",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140168EC0+0x57: sub_00000001401682F0 is marked 0x1401682f0 but the original uses 0x1b03ad3e2. That is outside the image: not a real target, but other"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

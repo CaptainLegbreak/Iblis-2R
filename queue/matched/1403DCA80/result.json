@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DCA80",
+ "target": "sub_00000001403DCA80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStyle, Stat, Max"
+ ],
+ "functions_verified": [
+  "0x00000001403DCA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cacd50fd5b1ca6ddec1771bcb5bcd3aa2454fbfa8f818ee36d762e4d47d5106f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:38:11",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403DCA80: ours is 494 bytes, the original is 545 bodies not compared (no marker and not used by the target): Stat, Max",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403DCA80: ours is 494 bytes, the original is 545 bodies not compared (no marker and not used by the target): Stat, Max"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A4DB0",
+ "target": "sub_00000001403A4DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, UNITS_GetClassId, UNITS_GetCastId, UNITS_SetCastId, GAME_NewCastId, SUNIT_GetOwner, MISSILE_GetFlags, MISSILE_SetFlags, MISSILE_GetCurrentFrame"
+ ],
+ "functions_verified": [
+  "0x00000001403A4DB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10f",
+   "callee": "0x0000000140397910",
+   "name": "",
+   "argument": 2,
+   "removed": "lea edx, [r15 + 0x6a]",
+   "bytes": "418d576a"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x0000000140397910",
+   "name": "MISSMODE_FillDamageParams",
+   "argument": 2,
+   "zeros": 1,
+   "number": 107
+  }
+ ],
+ "imports": {},
+ "source_sha256": "62532f01f5ebb8e14f437708e256ddb532ecd3dffd53920f61335815b577e98a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:28:36",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

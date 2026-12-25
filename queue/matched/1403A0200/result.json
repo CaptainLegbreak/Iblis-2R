@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A0200",
+ "target": "MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, Random, Limited, Stat, UnitSeed, MONSTERS_CheckFlag, MONSTERS_IsDemon, MONSTERS_IsUndead"
+ ],
+ "functions_verified": [
+  "0x00000001403A0200"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x397",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "28327f708c5dd5b028d0f838670f4e3bebf213c911d23c691b8cdb93987e548a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:43:15",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:52:32",
+   "released": "2026-12-18 19:05:16",
+   "reason": "Whole true primary source six probes: raw927/normalized920/native942, native split undead tests/null-result join vs compiler combined TEST18 plus return/min phase. Numeric best938 is not4-byte operand hit; read full NOTES.",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt: ours is 927 bytes, the original is 942",
+   "best": true
+  },
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:26:11Z",
+   "released": "2026-12-24 08:26:23Z",
+   "reason": "HolyBolt hit: 9 bytes; the undead test of case 1 is shr/and in ours and two tests with xor al,al / mov al,1 in the original, and the last return 2 / return 4 blocks are in the other order. Walk no gain",
+   "compiles": 17,
+   "distance": 1002,
+   "last_problem": "MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt: ours is 940 bytes, the original is 942",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

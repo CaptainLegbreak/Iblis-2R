@@ -1,0 +1,77 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BA1B0",
+ "target": "sub_00000001403BA1B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2QuestEventStrc::D2QuestEventStrc, QUESTS_GetFlags, QUESTRECORD_SetQuestState, SUNIT_GetPartyId, QUESTS_TriggerFX, GetDataTables, DATATBLS_GetMissilesTxtRecord, QUESTS_GetQuestData, UNITS_GetClientX, UNITS_GetClientY, DUNGEON_ToggleHasPortalFlag, ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403BA1B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x286",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ac",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2f8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7a4d69f88557db2f2f062f04d1644cfe6885b7560cf55f77bb695367c396d94d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:27:19",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:49:26Z",
+   "released": "2026-12-24 00:12:06Z",
+   "reason": "four bytes: the order of the assert blocks (room, version, flags 1, flags 2 in the original)",
+   "compiles": 83,
+   "distance": 1017,
+   "last_problem": "sub_00000001403BA1B0: ours is 779 bytes, the original is 762",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

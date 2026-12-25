@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407FD4F0",
+ "target": "sub_00000001407FD4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DataNode_1407FD4F0::DataNode_1407FD4F0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001407FD4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1a",
+  "gave the guard read at +0x2d the registers of the original",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1a): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5c935e023419f99571a5550087bfc3d77eb20756a4db761d9075ff10547af48b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:03:28",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

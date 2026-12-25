@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400AE530",
+ "target": "sub_00000001400AE530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetRemoveCallback_1400AE530, GetStateList"
+ ],
+ "functions_verified": [
+  "0x00000001400AE530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1f796acd8255b5345fa49dd149c57d8a249e76d76e08fbdf9400535f87ea9e87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:34:14",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001400AE530: ours is 233 bytes, the original is 212 with 1 LTCG dropped-argument setup(s) removed: sub_00000001400AE530: ours is 226 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001400AE530: ours is 233 bytes, the original is 212 with 1 LTCG dropped-argument setup(s) removed: sub_00000001400AE530: ours is 226 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

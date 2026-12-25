@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014058C850",
+ "target": "Owner_14058C850::sub_000000014058C850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4_14058C850::Vec4_14058C850, Attachment_14058C850::SetLocal, ?8W4entity, entt::W4entity::?$basic_registry::valid, entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], Compose, MakeMatrix, get, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UAttachment_14058C850::?$vector::operator[], as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x000000014058C850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6f498c86ae1c4dfef844e85d0d1f783eb94251a1f6e654ded4cda7d08d5cd144",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:39:23",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

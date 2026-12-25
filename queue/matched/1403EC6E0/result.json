@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EC6E0",
+ "target": "sub_00000001403EC6E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2OptionalBoolStrc::D2OptionalBoolStrc, BITMANIP_GetBitState, QUESTRECORD_GetQuestState, UNITS_GetPlayerData, ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403EC6E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xeb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x111",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x137",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (local +0x8 -> +0x18, rbx +0x10 -> +0x8, rsi +0x18 -> +0x10; 7 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "29a9c5e50dfae1d07c046b540d06dd9c6d2cecea599b911d9abc86ffa171009b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:29:27",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:43:14Z",
+   "released": "2026-12-23 05:28:01Z",
+   "reason": "14 bytes left: order of the cold assert blocks (the type assert comes first in the original, before the two null asserts) and of the store of the flag at +0x25, which comes before the arguments of the call that follows.",
+   "compiles": 34,
+   "distance": 1018,
+   "last_problem": "sub_00000001403EC6E0: ours is 341 bytes, the original is 320",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

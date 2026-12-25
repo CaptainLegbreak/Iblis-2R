@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407AADE0",
+ "target": "sub_00000001407AADE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetOption"
+ ],
+ "functions_verified": [
+  "0x00000001407AADE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bd7f73fc7aa10802f4ec9ea97b99f4f0c856ada50f2e26399efa5564c33ec012",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:19:25",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_00000001407AADE0+0x71: import setsockopt, but the original uses ws2_32.dll!#21 bodies not compared (no marker and not used by the target): SetOption",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001407AADE0+0x71: import setsockopt, but the original uses ws2_32.dll!#21 bodies not compared (no marker and not used by the target): SetOption"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

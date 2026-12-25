@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F14A0",
+ "target": "ACT3Q4_Callback04_ItemPickedUp",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_SetState_Inline, QUESTS_UnitIterate, QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, SUNIT_AttachSound"
+ ],
+ "functions_verified": [
+  "0x00000001403F14A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x199",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1bf",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fbc5fe4ce21fc7d247b8bc2fb11a5356ee3b8a1e30dcef15989a5df814078380",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:37:15",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ACT3Q4_Callback04_ItemPickedUp: ours is 404 bytes, the original is 463 with 3 LTCG dropped-argument setup(s) removed: ACT3Q4_Callback04_ItemPickedUp: ours is 38",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT3Q4_Callback04_ItemPickedUp: ours is 404 bytes, the original is 463 with 3 LTCG dropped-argument setup(s) removed: ACT3Q4_Callback04_ItemPickedUp: ours is 38"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

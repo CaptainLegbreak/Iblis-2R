@@ -1,0 +1,93 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EDFE0",
+ "target": "ACT3Q2_Callback13_PlayerStartedGame",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, D2OptionalBoolStrc::D2OptionalBoolStrc, UNITS_GetQuestFlags, UNITS_GetPlayerQuestFlags, ACT3Q2_DeleteKhalimItems, ScopeObject::~ScopeObject, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x00000001403EDFE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x175",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1c1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x20d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x233",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "88ac729cb4028aaecc0ed2b9777ca6134c6190b05582ec179c310d60593ca96c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:23:21",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:43:35Z",
+   "released": "2026-12-24 03:50:52Z",
+   "reason": "only the order of the assert blocks differs (type assert of the difficulty loop first); body equal; see NOTES.md",
+   "compiles": 2,
+   "distance": 1042,
+   "last_problem": "ACT3Q2_Callback13_PlayerStartedGame: ours is 593 bytes, the original is 551",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403AD180",
+ "target": "sub_00000001403AD180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, IsTownLevel, IsInTown, UNITS_GetUnitId, OwnerOf, CheckOwner, TownFlag::TownFlag, D2GAME_SendPacket"
+ ],
+ "functions_verified": [
+  "0x00000001403AD180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1f08627491bfd7c749b126e5cee6293525fbadf2003ecf7d034909be56636a91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:56:09",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 02:50:20Z",
+   "released": "2026-12-24 02:55:42Z",
+   "reason": "one shared zero register (edi) where the original writes separate xors; everything else matches; NOTES.md",
+   "compiles": 14,
+   "distance": 1002,
+   "last_problem": "sub_00000001403AD180: ours is 607 bytes, the original is 605",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

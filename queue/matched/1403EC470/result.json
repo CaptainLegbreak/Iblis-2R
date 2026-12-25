@@ -1,0 +1,103 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EC470",
+ "target": "sub_00000001403EC470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_SetState_Inline, GetDataEx, QUESTRECORD_GetQuestState, QUESTS_GetQuestData, UNITS_GetUnitId, UNITS_SetDropItemCode, SUNIT_AttachSound, ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403EC470"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10a",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  },
+  {
+   "at": "+0x102",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], 0",
+   "bytes": "c744242800000000"
+  },
+  {
+   "at": "+0x1cb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1f1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x217",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x23d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e9361ba9397bc6bccd8f128aebf76003734730a3daa9106e917b37ce1909b0cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:25:58",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l26c",
+   "contributor": "claude",
+   "claimed": "2026-12-23 19:34:57Z",
+   "released": "2026-12-23 19:44:49Z",
+   "reason": "two home slots swapped",
+   "compiles": 7,
+   "distance": 1045,
+   "last_problem": "sub_00000001403EC470: ours is 538 bytes, the original is 493",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 23:44:15Z",
+   "released": "2026-12-25 00:07:25Z",
+   "reason": "All code equal once DropItem's two dropped stack arguments are left out; only the order of the three assert blocks differs. Same unsolved cause as 1403CA330.",
+   "compiles": 4,
+   "distance": 1045,
+   "last_problem": "sub_00000001403EC470: ours is 603 bytes, the original is 558"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

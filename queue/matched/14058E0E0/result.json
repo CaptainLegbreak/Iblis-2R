@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014058E0E0",
+ "target": "Callback_14058E0E0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4_14058E0E0::Vec4_14058E0E0, Compose, Translation, CreateModelEntity, SpawnAt"
+ ],
+ "functions_verified": [
+  "0x000000014058E0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2b718fa0cb14037ba24dfed5f6bac884f3bc1e903d21de81f7d2bf5d951afcba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:50:27",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140414E50",
+ "target": "sub_0000000140414E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, D2GAME_GetUnitStyle, DATATBLS_GetDifficultyLevelsTxtRecord, MONSTERS_GetAiControl, AIGENERAL_GetMinionOwner, SUNIT_IsAlive, DATATBLS_ApplyRatio, D2_Min"
+ ],
+ "functions_verified": [
+  "0x0000000140414E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9942322f17aa4227b10e04854a6050bc98618fae07b3f27afdf3671c3d1185cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:51:56",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "11 sub_0000000140414E50: ours is 1205 bytes, the original is 1174 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140414E50: ours is 1198 bytes, the orig",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 11 sub_0000000140414E50: ours is 1205 bytes, the original is 1174 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140414E50: ours is 1198 bytes, the orig"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

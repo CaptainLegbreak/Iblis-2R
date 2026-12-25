@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400B1730",
+ "target": "GFX_UpdateWeather",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, CUNIT_GetPlayerUnit, WEATHER_IsLevelWithoutWeather"
+ ],
+ "functions_verified": [
+  "0x00000001400B1730"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x238",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x25e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5579b8f52b351df5391f7169e1dac9440c0b121185467f5895beccb4edd7e831",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:07:32",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "GFX_UpdateWeather: ours is 625 bytes, the original is 622 with 2 LTCG dropped-argument setup(s) removed: GFX_UpdateWeather: ours is 611 bytes, the original is 6",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: GFX_UpdateWeather: ours is 625 bytes, the original is 622 with 2 LTCG dropped-argument setup(s) removed: GFX_UpdateWeather: ours is 611 bytes, the original is 6"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

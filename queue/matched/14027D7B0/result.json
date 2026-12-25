@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027D7B0",
+ "target": "ReadZoneGroup::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, JsonValue::Begin, JsonValue::End, It::It, It::It, It::It, It::operator==, It::operator!=, It::operator->, Find, MemberEnd, ReadInt, Object::Object, Object::~Object, HasArray"
+ ],
+ "functions_verified": [
+  "0x000000014027D7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1cf8204af3f68e67d69f2591d17bc8d0a1c37da37d11363bfe440714ce8bcae3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:38:11",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ReadZoneGroup::Read: ours is 595 bytes, the original is 579 with 2 LTCG dropped-argument setup(s) removed: ReadZoneGroup::Read: ours is 589 bytes, the original is 579",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ReadZoneGroup::Read: ours is 595 bytes, the original is 579 with 2 LTCG dropped-argument setup(s) removed: ReadZoneGroup::Read: ours is 589 bytes, the original is 579"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

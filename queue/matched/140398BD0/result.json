@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140398BD0",
+ "target": "sub_0000000140398BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetX, UNITS_GetY, UNITS_GetCastId, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, UNITS_GetPathRoom, DUNGEON_IsRoomInTown"
+ ],
+ "functions_verified": [
+  "0x0000000140398BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4f27da880f2c243f611826f28136fe9398f01b9e5d32d73e02431944f0fd9f18",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:20:24",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-24 04:58:32Z",
+   "released": "2026-12-24 05:04:01Z",
+   "reason": "Complete primary MissMode1243+distance helper and modern initialized batch5/count source adaptation: one full port943/native1003, broad difference; equiv refuses unmarked RoomOf helper, no proof claimed. All five inputs/152B descriptor/full6 hook byte-count API retained; full notes archived.",
+   "compiles": 1,
+   "distance": 1060,
+   "last_problem": "MISSMODE_CreateImmolationArrowHitSubmissiles: ours is 943 bytes, the original is 1003",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

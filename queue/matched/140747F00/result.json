@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140747F00",
+ "target": "sub_0000000140747F00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140747F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "12e1951cff59a8810ab0519d6a68e568768a98269ee2fba45c8cf1d60706e984",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:08:13",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140747F00: 14 byte(s) differ, first at +0xa1: ours 87 bb 80 03 00 00 80 7c / original 80 7c 24 40 00 48 8d 4b",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140747F00: 14 byte(s) differ, first at +0xa1: ours 87 bb 80 03 00 00 80 7c / original 80 7c 24 40 00 48 8d 4b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}

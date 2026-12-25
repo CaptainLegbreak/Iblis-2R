@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D0A00",
+ "target": "sub_00000001405D0A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1405D0A00::Name_1405D0A00, Info_1405D0A00::Info_1405D0A00"
+ ],
+ "functions_verified": [
+  "0x00000001405D0A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d463c53fcbc017f9a63c38c3852d2d47f082c9c00587fb0f9942cc6e66efc898",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:05:19",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "freebuff-cloud",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001405D0A00: ours is 196 bytes, the original is 200 bodies not compared (no marker and not used by the target): Name_1405D0A00::Name_1405D0A00, Info_14",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001405D0A00: ours is 196 bytes, the original is 200 bodies not compared (no marker and not used by the target): Name_1405D0A00::Name_1405D0A00, Info_14"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:43:15"
+}
