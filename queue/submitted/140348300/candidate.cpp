@@ -6,7 +6,7 @@ void sub_000000014037DFF0(void*,Unit*,int,int); // 0x14037DFF0
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0
 struct Unit_140185C60;
 int sub_0000000140255B30(Unit_140185C60*,int); // 0x140255B30
-void Animation(D2UnitStrc*,const char*,int); // 0x140238EB0
+void UnitUpdateAnimRateAndVel(D2UnitStrc*,const char*,int); // 0x140238EB0
 void sub_00000001402487B0(D2UnitStrc*,bool); // 0x1402487B0
 // iblis: differs this caller sets only dl
 void sub_0000000140318D70(D2GameStrc*,D2UnitStrc*); // 0x140318D70
@@ -37,8 +37,8 @@ struct StatRoot_140348300
 {
     char unk0x00[0x1C];
     int nFlags;                             // 0x1C, negative for a root list
-    char unk0x20[0xD0 - 0x20];
-    StatNode_140348300* pFirst;             // 0xD0
+    char unk0x20[0x90 - 0x20];
+    StatNode_140348300* pFirst;             // 0x90
 };
 bool sub_0000000140393590(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pList);   // 0x0000000140393590
 // iblis: differs the third argument is the state's number, which this function does not read
@@ -61,7 +61,6 @@ inline int CountState_140348300(D2UnitStrc* pUnit, int nState)
 // 0x0000000140348300
 void sub_0000000140348300(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pList)
 {
-    sub_0000000140393590(nVersion, pUnit, nState, pList);
     D2_ASSERT(pUnit);
     sub_000000014037DFF0(nullptr, reinterpret_cast<Unit*>(pUnit), 1, nState);
     if (Dead(pUnit) && sub_0000000140255B30(reinterpret_cast<Unit_140185C60*>(pUnit), nState))
@@ -69,7 +68,7 @@ void sub_0000000140348300(unsigned char nVersion, D2UnitStrc* pUnit, int nState,
     if (CountState_140348300(pUnit, nState) != 0)
         return;
     sub_00000001402554A0((D2UnitStrc*)pUnit, nState, 0);
-    Animation(pUnit, "", 0);
+    UnitUpdateAnimRateAndVel(pUnit, "", 0);
     sub_00000001402487B0(pUnit, true);
     if (pUnit->type == 0)
         sub_0000000140318D70(pUnit->game, pUnit);

@@ -100,8 +100,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -151,12 +151,12 @@ struct D2SkillStrc
     D2SkillsTxtId* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
     int nMode;                         // 0x10
-    char unk0x14[0x24];
-    int nSkillLevel;                        // 0x38
-    char unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
-    char unk0x48[0x4];
-    int bExcludeFromHighest;                // 0x4C
+    char unk0x14[0x2C];
+    int nSkillLevel;                        // 0x40
+    char unk0x44[0x8];
+    int nOwnerGUID;                         // 0x4C
+    char unk0x50[0x4];
+    int bExcludeFromHighest;                // 0x54
 };
 struct D2SkillListStrc
 {
@@ -167,16 +167,16 @@ struct StatList;
 struct Unit_14020EC20;
 struct Entry_14020EC20;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
-// iblis: differs the callback gets the data version first: 0x000000014041B460, passed here, is recorded with that parameter
+// Notes what to call when the list's state ends.
+template <class T> static __forceinline void SetRemove_140255AD0(D2StatListStrc* pList, T* pfnRemove) { *reinterpret_cast<T**>(reinterpret_cast<char*>(pList) + 0x80) = pfnRemove; }
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 unsigned int sub_0000000140255660(D2UnitStrc* pUnit, int nState);   // 0x0000000140255660
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 void D2GAME_SKILLS_SetDelay(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);   // 0x00000001403644E0
 void sub_0000000140364630(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames, int nSkillId);   // 0x0000000140364630
 int sub_0000000140364820(D2UnitStrc* pUnit, int nState, int bSelf);   // 0x0000000140364820
@@ -261,17 +261,17 @@ int sub_000000014041B8E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     D2StatListStrc* pStatList;
     if (nLength > 0)
-        pStatList = AllocState(2, pGame->dwGameFrame + nLength, UNITS_GetUnitType(pUnit), UNITS_GetUnitId(pUnit));
+        pStatList = FOG_AllocPool(2, pGame->dwGameFrame + nLength, UNITS_GetUnitType(pUnit), UNITS_GetUnitId(pUnit));
     else
-        pStatList = AllocState(8, 0, UNITS_GetUnitType(pUnit), UNITS_GetUnitId(pUnit));
+        pStatList = FOG_AllocPool(8, 0, UNITS_GetUnitType(pUnit), UNITS_GetUnitId(pUnit));
     if (!pStatList)
         return 0;
     pStatList->nState = pSkillsTxt->nState;
-    sub_0000000140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(sub_000000014041B460));
+    SetRemove_140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(sub_000000014041B460));
     Merge(pUnit, pStatList, 1);
     sub_00000001402554A0(pUnit, pSkillsTxt->nState, 1);
     if (nLength > 0)
-        Event(pGame, pUnit, 12, pGame->dwGameFrame + nLength, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pGame, pUnit, 12, pGame->dwGameFrame + nLength, nullptr, 0, 0, 0);
     sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 350, nSkillId, 0);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 351, nSkillLevel, 0);
