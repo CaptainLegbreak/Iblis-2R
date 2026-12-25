@@ -28,9 +28,9 @@ struct Unit_1400EE480
     char _unk0x00C[0x10 - 0x0C];
     MissileData_14010FEA0* pMissileData;            // 0x010
     char _unk0x018[0xA8 - 0x18];
-    sub_0000000140087B30_State* pPending;           // 0x0A8
+    sub_0000000140087B30_State* pA8;           // 0x0A8
     char _unk0x0B0[0x124 - 0xB0];
-    unsigned int dwFlags;                           // 0x124
+    unsigned int nFlags124;                           // 0x124
     char _unk0x128[0x1BD - 0x128];
     unsigned char nSlot;                            // 0x1BD
 };
@@ -44,9 +44,9 @@ struct Record_1400C5F30
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1158];
-    Record_1400C5F30* pRecords_1158;                    // 0x1158
-    unsigned long long nRecords_1160;
+    char unk0x00[0x1120];
+    Record_1400C5F30* pRecords_1120;                    // 0x1120
+    unsigned long long nRecords_1128;
 };
 
 struct D2DataTablesSlotStrc
@@ -65,8 +65,8 @@ static __declspec(noinline) Record_1400C5F30* sub_00000001400C5F30(uint8_t nVers
     if (nId >= 0)
     {
         D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
-        if ((unsigned long long)nId < pDataTables->nRecords_1160)
-            return &pDataTables->pRecords_1158[nId];
+        if ((unsigned long long)nId < pDataTables->nRecords_1128)
+            return &pDataTables->pRecords_1120[nId];
     }
     return nullptr;
 }
@@ -78,8 +78,17 @@ void sub_00000001400EE480(void* pKey, Unit_1400EE480* pUnit, int bForce);   // 0
 void sub_00000001400F0180(int nSoundId, void* pUnit, void* p3, int nFlags, bool b5);   // 0x00000001400F0180
 // iblis: differs the fourth argument is a 32-bit flag here (sbb r9d / and r9d,3), not a pointer
 void sub_0000000140087B30(sub_0000000140087B30_State* pState);   // 0x0000000140087B30
-void sub_0000000140067750(int, int);   // 0x0000000140067750
-void sub_0000000140067700(unsigned int dwUnitId, int nUnitType);   // 0x0000000140067700
+void CUNIT_RemoveServerSideUnit(int, int);   // 0x0000000140067750
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 // iblis: differs the type is passed as the whole dword here (mov edx, dword), not a zero-extended byte
 
 inline void* GetTarget_14010FEA0(Unit_1400EE480* pUnit)
@@ -122,13 +131,10 @@ void sub_000000014010FEA0(Unit_1400EE480* pUnit)
     if (pRecord && pRecord->nSound >= 0 && !sub_000000014011C0A0((Unit_1400EE480*)((Owner_14011C0A0*)pUnit), pRecord->nSound))
         sub_00000001400F0180(pRecord->nSound, pUnit, nullptr, GetTarget_14010FEA0(pUnit) ? 3 : 0, false);
 
-    sub_0000000140087B30_State* pPending = pUnit->pPending;
-    pUnit->pPending = 0;
-    if (pPending)
-        sub_0000000140087B30(pPending);
+    sub_0000000140087B30_State* pA8 = pUnit->pA8;
+    pUnit->pA8 = 0;
+    if (pA8)
+        sub_0000000140087B30(pA8);
 
-    if (pUnit->dwFlags & 0x200000)
-        sub_0000000140067750(pUnit->dwUnitId, pUnit->nType);
-    else
-        sub_0000000140067700(pUnit->dwUnitId, pUnit->nType);
+    const int nType = pUnit->nType; if (pUnit->nFlags124 & 0x200000) { CUNIT_RemoveServerSideUnit(pUnit->dwUnitId, nType); return; } CLIENT_RemoveUnit(*(volatile int*)&pUnit->dwUnitId, nType);   // non-original: volatile keeps the id's read in this branch, as the original has it
 }
