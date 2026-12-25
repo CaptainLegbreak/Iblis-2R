@@ -27,7 +27,7 @@ struct Text_140B954C0
 };
 struct Object_140B8AA90
 {
-    void* a00[52];                          // 0x00
+    void* a00[48];                          // 0x00
 
     Object_140B8AA90(const Object_140B8AA90& other);   // 0x0000000140B8AA90
 };

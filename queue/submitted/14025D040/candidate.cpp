@@ -13,7 +13,7 @@ struct Allocator_14025D040
 };
 struct Element_14025D040
 {
-    unsigned int aWords[101];
+    unsigned int aWords[99];
 };
 struct Array_14025D040
 {
