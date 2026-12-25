@@ -56,7 +56,8 @@ void sub_0000000140B8F7D0(Map_140B8F7D0* pMap);   // 0x0000000140B8F7D0
 struct String_1400357E0;
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 struct Param2_1400648B0 { unsigned long long value; };
-String_1400357E0* sub_00000001400648B0(String_1400357E0* pString, const char* pText, Param2_1400648B0 nCount);   // 0x00000001400648B0
+String_1400357E0* assign(String_1400357E0* pString, const char* pText, Param2_1400648B0 nCount);   // 0x00000001400648B0
+// iblis: differs the length is passed in a struct of its own, which keeps its register
 
 // A string with a 15-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_14007A040
@@ -197,8 +198,8 @@ struct Impl_14106CB90 : Holder_14106CB90
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // The held callable of one message.   0x000000014162FAC8
@@ -336,7 +337,7 @@ __forceinline void Register1_14106CB90(unsigned int nChannel)
     Service_14106CB90 tService;
     tService.nHash = 0x890AB85F;
     Param2_1400648B0 tLength = { g_0000000141704FE0[0] ? sizeof(g_0000000141704FE0) - 1 : 0 };
-    sub_00000001400648B0((String_1400357E0*)&tService.tName, g_0000000141704FE0, tLength);
+    assign((String_1400357E0*)&tService.tName, g_0000000141704FE0, tLength);
     tService.tMethods.Reserve(2);
     tService.tMethods.Set(1, Value_1411ECD80("OnSubscribe", 11, 0x890AB85F80000001ull, 1));
     tService.tMethods.Set(2, Value_1411ECD80("OnStateChanged", 14, 0x890AB85F80000002ull, 1));
