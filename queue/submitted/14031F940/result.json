@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014031F940",
+ "target": "sub_000000014031F940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, D2OptionalBoolStrc::D2OptionalBoolStrc, QUESTS_DeleteItem, UNITS_GetClient, QUESTS_UpdatePlayerFlags, SCMD_SendPacket0x61, CLIENTS_SendPacket, QUESTS_SendMovie"
+ ],
+ "functions_verified": [
+  "0x000000014031F940"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x121",
+   "callee": "0x00000001403130A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x13c",
+   "callee": "0x00000001403130A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x1b2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "870b465646721b27ad399fadf0e3402b9f47fe3ea0fb59f898861e13c7dc4054",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:38:46",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
