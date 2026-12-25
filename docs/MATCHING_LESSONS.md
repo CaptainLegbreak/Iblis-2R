@@ -5728,3 +5728,21 @@ About 40 open functions inline this getter (91923). It takes the game's difficul
 - **Registers of parameters that are only passed on, in the wrong order** (rbx for the last one instead of the first): one of them is a struct with one member, an id. Try each parameter in turn (0x140E81A00, all ten registers at once).
 - **The original reads a parameter's own register after a call**: the small callee's body belongs in the unit, `static __declspec(noinline)` with its address (0x140168EC0 with 0x1400F5790).
 - **`[rdi+rax]` where ours has `[rax+rdi]`** settled by where a second table pointer is read, not by the expression itself (0x14078E0E0).
+
+## Repairing sources ported from build 95032 (2r-l31k, 2026-12-25)
+
+About 370 functions in `queue/attempted/` have a history entry by `port-91923`: their source matched on 95032 and the build changed the function. Most need one or two of these edits.
+
+- **`cmp byte [0x141DDF000+n]` where ours calls 0x1400A03E0**: `inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }`.
+- **`mov rax,[0x141DEBD08]` / `[0x141DEBD10]` where ours calls 0x140180070 / 0x140180360**: read the global; the getters are inlined.
+- **`lea rax,[0x141DCF310]; shl rcx,0xA; and edx,0x7F` before 0x140067470 or 0x140067700**: pass the table of the unit's type, the bucket, the id and the type (`CLIENT_FindUnit`, `CLIENT_RemoveUnit` in 0x1401B4240, 0x1400FE030).
+- **`mov byte [rsp+30h],0x4A; lea rcx,[rsp+30h]; mov edx,1; call 0x140120D50`**: a plain `inline` function (not `__forceinline`, not a local of the caller) that takes the message by value and sends its address and size: the message then sits in the home slot, and the tail call after it stays (0x14012D9C0, 0x140144890, 0x140147B00).
+- **0x140111770 returns the link now**: `inline unsigned int GetFlags(a, b, mask) { unsigned int n = 0; if (pLink) n = pLink->dwFlags & mask; return n; }`. With `? :` the compiler makes `test byte [rax+4],8` (0x1400E5190, 0x1400D24E0).
+- **0x1400F5790 returns the record** (type at +4, owner at +0xC). A caller that keeps r8 or edx across the call needs its body in the unit (0x1401071F0, 0x140181AC0).
+- **Data tables moved**: missiles 0x1158/0x1160 to 0x1120/0x1128, pet types 0x12F8/0x1300 to 0x12D8/0x12E0. State lists: 0xD0/0xD8 to 0x90/0x98. A skill has eight more bytes before its level (level at 0x40).
+- **An assert instead of a null check, or the other way round**: `je` to a halt block at the end of the function is `D2_ASSERT(p)`; ours returned 0 (0x1402D7610, 0x14018D6D0).
+- **Type-erased storage managers** (`case 3`): `*(void**)p->pFunctor == *(void**)pDst` against `p->pFunctor == pDst`; the two swapped places (0x1405D0A00 and its family).
+- **The panel event: `je; movabs rdx,A; lea rcx,...; jmp; movabs rdx,B; lea rcx,...` where ours has two `cmove`**: don't choose the text and its hash; make the whole event in each arm and return it
+  (`inline Event Make(bool bOpen) { if (bOpen) return Event(Hash("PanelManager"), Hash("OpenPanel")); return Event(Hash("PanelManager"), Hash("ClosePanel")); }`). The arms are merged after the compiler has decided about the `cmov`.
+  The constructor sets the names, then `bEnabled`, then `pData`; where that puts the zero in a register, leave `pData` out of the constructor and set it, then `bEnabled`, after the call (0x140166740, 0x140165340).
+- **A global pointer kept in a register before a loop and read again only after the call that changes it**: declare it `static T* g_...; // 0x...` instead of `extern` (0x140934310).
