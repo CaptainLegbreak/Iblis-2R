@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B7FFE0",
+ "target": "stbi__psd_load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__skip, stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad3sizes_valid, stbi__malloc_mad3, stbi__get32be"
+ ],
+ "functions_verified": [
+  "0x0000000140B7FFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0d1b6d15e47b38bcbf0dd6bec85402a3445206645a2af52c982ee39bc73edcbb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:03:36",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:24:26Z",
+   "released": "2026-12-21 05:34:50Z",
+   "reason": "stb_image stbi__psd_load: same instructions, original spills into dead req_comp/bpc parameter slots (LTCG); see NOTES",
+   "compiles": 5,
+   "distance": 1032,
+   "last_problem": "stbi__psd_load: ours is 2838 bytes, the original is 2870",
+   "best": true
+  }
+ ]
+}

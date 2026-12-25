@@ -1,3 +1,4 @@
+#include <iso646.h>
 typedef unsigned char stbi_uc;
 typedef unsigned int stbi__uint32;
 
@@ -122,7 +123,7 @@ static int stbi__addsizes_valid(int a, int b)
 // negative factors are considered invalid.
 static int stbi__mul2sizes_valid(int a, int b)
 {
-    if (a < 0 || b < 0) return 0;
+    if (a < 0  or  b < 0) return 0;
     if (b == 0) return 1; // mul-by-0 is always safe
     // portable way to check for no overflows in a*b
     return a <= INT_MAX / b;
@@ -180,7 +181,21 @@ void* stbi__psd_load(stbi__context* s, int* x, int* y, int* comp, int req_comp_f
 {
     const int req_comp = 0;
     const int bpc = 8;
+    // non-original: an empty loop (no code is left of it), for the weight of bpc_folded in the choice of registers
+    if ((int)(long long)bpc_folded)
+    {
+        for (int nOnce = 1; nOnce; --nOnce)
+        {
+        }
+    }
     int pixelCount;
+    // non-original: an empty loop (no code is left of it), for the weight of req_comp_folded in the choice of registers
+    if ((int)(long long)req_comp_folded)
+    {
+        for (int nOnce = 1; nOnce; --nOnce)
+        {
+        }
+    }
     int channelCount, compression;
     int channel, i;
     int bitdepth;
@@ -200,7 +215,7 @@ void* stbi__psd_load(stbi__context* s, int* x, int* y, int* comp, int req_comp_f
 
     // Read the number of channels (R, G, B, A, etc).
     channelCount = stbi__get16be(s);
-    if (channelCount < 0 || channelCount > 16)
+    if (channelCount < 0  or  channelCount > 16)
         return 0;
 
     // Read the rows and columns of the image.
@@ -345,3 +360,5 @@ void* stbi__psd_load(stbi__context* s, int* x, int* y, int* comp, int req_comp_f
 
     return out;
 }
+
+
