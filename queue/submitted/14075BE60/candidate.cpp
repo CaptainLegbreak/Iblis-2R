@@ -100,7 +100,7 @@ bool sub_000000014075BE60(const char* szName, int* pValue)
     SettingsLock tLock;
     Object_140066420* pSettings = TheSettings();
     MemberIterator_140066420 tMember = pSettings->FindMember(szName);
-    if (tMember != pSettings->MemberEnd() && tMember->value.IsUint())
+    if (tMember != pSettings->MemberEnd())
     {
         *pValue = tMember->value.nInt;
         return true;
