@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E8BB0",
+ "target": "Callable_1404E8BB0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount::AddUse, Decrement, Handle_140170660::Copy, Map_14050DDD0::Hash, Map_14050DDD0::Find, Set, UValue_1404E8BB0::?$Shared::?$Shared, UValue_1404E8BB0::?$Shared::~?$Shared, UObject_1404E8BB0::?$Shared::~?$Shared"
+ ],
+ "functions_verified": [
+  "0x0000000140170660",
+  "0x00000001404E8BB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6f",
+   "callee": "0x00000001404EB430",
+   "name": "sub_00000001404EB430",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9d448ca6de506fed020cec49140de682b259ec26c3910bb9475c190bee74ab1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:51:00",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:20:34",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source.",
+   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source."
+  }
+ ]
+}
