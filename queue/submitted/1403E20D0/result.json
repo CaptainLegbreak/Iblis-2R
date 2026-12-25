@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E20D0",
+ "target": "sub_00000001403E20D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, D2TerrorChangesStrc::begin, D2TerrorChangesStrc::end, D2TerrorChangesStrc::size, DATATBLS_GetDataTables, DATATBLS_GetNumStates, UNITS_GetVersion, MONSTERS_GetData, MONSTERS_SetTypeFlag, MONSTERS_GetAiControl, DUNGEON_GetLevelIdFromRoom, MONSTERREGION_Get, HasLevel, GAME_IsLevelDesecrated, BlzIntHashNode::BlzIntHashNode, BLZ_AllocNode, CopyList, BlzIntHashTable::BlzIntHashTable, BlzIntHashTable::BlzIntHashTable, BlzIntHashTable::~BlzIntHashTable, BlzIntHashTable::reserve, UNITS_SetSecondaryFlag, STATLIST_ToggleState, STATES_ToggleState, MinionBonusBind::MinionBonusBind, MinionCallable::At, MinionCallable::MinionCallable, MinionFunction::MinionFunction, GAME_SendPacketToAll, DATATBLS_GetMaxHeraldTier, TERROR_AddChanges, MONSTERUNIQUE_SetStates, MONSTERUNIQUE_BoostMinions, AI_SetFlag, MONSTERUNIQUE_SetAiFlag, Max, Min"
+ ],
+ "functions_verified": [
+  "0x00000001403E20D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x500",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x526",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f0937342756aeb9f83140a41393b415dcc9b9c96ad9d49eb1bcc120a93fbf663",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:50:40",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": []
+}
