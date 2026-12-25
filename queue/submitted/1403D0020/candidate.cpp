@@ -1,0 +1,209 @@
+#include "D2Assert.h"
+
+struct D2QuestDataStrc;
+struct D2UnitStrc;
+struct D2TextHeaderStrc;
+struct D2ClientStrc;
+
+struct D2SeedStrc
+{
+    unsigned int nLowSeed;                  // 0x00
+    unsigned int nHighSeed;                 // 0x04
+};
+
+struct Inventory;
+struct BlzIntHashTable;
+
+struct D2BitBufferStrc
+{
+    unsigned char* pBuffer;                 // 0x00
+};
+
+struct D2QuestInfoStrc
+{
+    D2QuestDataStrc* pLastQuest;            // 0x000
+    int bExecuting;                         // 0x008
+    int bPickedSet;                         // 0x00C
+    D2BitBufferStrc* pQuestFlags;           // 0x010
+};
+
+struct D2GameStrc
+{
+    char p000[0x104];
+    unsigned char nSlot;                    // 0x104
+    char p105[0x1];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char p107[0x20D1];
+    D2QuestInfoStrc* pQuestControl;         // 0x21D8
+    char p21E0[0x15480];
+    int bPandemoniumPortal[3];              // 0x17660
+    char p1766C[0x4C4];
+    BlzIntHashTable* tPortals[1];           // 0x17B30
+};
+
+struct D2PlayerDataStrc
+{
+    char p000[0x40];
+    D2BitBufferStrc* pQuestFlags[3];        // 0x040
+    char p058[0x98];
+    D2ClientStrc* pClient;                  // 0x0F0
+};
+
+struct D2ObjectDataStrc
+{
+    char p000[0x8];
+    unsigned char nInteractType;            // 0x08
+};
+
+struct D2CoordStrc
+{
+    int nX;                                 // 0x00
+    int nY;                                 // 0x04
+};
+
+struct D2DynamicPathStrc
+{
+    unsigned short unk0x00;
+    unsigned short nX;                      // 0x02
+    unsigned short unk0x04;
+    unsigned short nY;                      // 0x06
+    int unk0x08;
+    int unk0x0C;
+    D2CoordStrc tStatic;                    // 0x10
+};
+
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x000
+    int dwClassId;                          // 0x004
+    int id;                                 // 0x008
+    char p00C[0x4];
+    union
+    {
+        D2PlayerDataStrc* pPlayerData;      // 0x010
+        D2ObjectDataStrc* pObjectData;      // 0x010
+    };
+    char p018[0x10];
+    D2SeedStrc pSeed;                       // 0x028
+    char p030[0x8];
+    D2DynamicPathStrc* pDynamicPath;        // 0x038
+    char p040[0x72];
+    unsigned short nSoundId;                // 0x0B2
+    char p0B4[0x4];
+    D2UnitStrc* pSoundSync;                 // 0x0B8
+    char p0C0[0x64];
+    unsigned int dwFlagEx;                  // 0x124
+};
+
+struct D2DrlgLevelStrc
+{
+    char unk0x000[0x1F8];
+    int nLevelId;                           // 0x1F8
+};
+
+struct D2DrlgRoomStrc
+{
+    char unk0x00[0x90];
+    D2DrlgLevelStrc* pLevel;                // 0x90
+};
+
+struct D2ActiveRoomStrc
+{
+    char unk0x00[0x18];
+    D2DrlgRoomStrc* data;                   // 0x18
+};
+
+
+
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+int D2GAME_CreatePortalObject(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nDestLevel, D2UnitStrc** ppSourceUnit, int nObjectId, int nUnused, int bPermanent);   // 0x0000000140368700
+void QUESTS_GetFreePosition(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom);   // 0x000000014031FB80
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
+
+inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+{
+    return pRoom->data->pLevel->nLevelId;
+}
+
+inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
+{
+    D2_ASSERT(pUnit);
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        *pCoord = pUnit->pDynamicPath->tStatic;
+        return;
+    }
+    if (pUnit->pDynamicPath)
+    {
+        pCoord->nX = pUnit->pDynamicPath->nX;
+        pCoord->nY = pUnit->pDynamicPath->nY;
+        return;
+    }
+    pCoord->nX = 0;
+    pCoord->nY = 0;
+}
+
+__forceinline void SUNIT_AttachSound(D2UnitStrc* pUnit, unsigned short nSoundId, D2UnitStrc* pSync)
+{
+    D2_ASSERT(pUnit);
+    pUnit->nSoundId = nSoundId;
+    pUnit->pSoundSync = pSync;
+    sub_0000000140262540(pUnit);
+    pUnit->dwFlagEx |= 0x400;
+}
+
+int* sub_00000001403D3EC0(BlzIntHashTable* pTable, const int* pKey);   // 0x00000001403D3EC0
+
+inline bool DUNGEON_IsTownLevelId(int nLevelId)
+{
+    switch (nLevelId)
+    {
+    case 1:
+    case 40:
+    case 75:
+    case 103:
+    case 109:
+        return true;
+    }
+    return false;
+}
+
+inline D2ObjectDataStrc* UNITS_GetObjectData(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit->dwUnitType == 2);
+    return pUnit->pObjectData;
+}
+
+// Opens a portal in a town for the player, up to so many of each destination in the game.
+// 0x00000001403D0020
+int sub_00000001403D0020(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPortalId, int nDestLevel, int nMaxPortals)
+{
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    if (pRoom && DUNGEON_IsTownLevelId(DUNGEON_GetLevelIdFromRoom(pRoom)))
+    {
+        if (nMaxPortals > 0 && nMaxPortals <= *sub_00000001403D3EC0(reinterpret_cast<BlzIntHashTable*>(&pGame->tPortals), &nPortalId))
+            return 0;
+
+        D2ActiveRoomStrc* pFreeRoom = nullptr;
+        D2CoordStrc tCoord;
+        UNITS_GetCoords(pUnit, &tCoord);
+        // The callee never reads its game (LTCG dropped it).
+        QUESTS_GetFreePosition(nullptr, pRoom, &tCoord, 3, 0x400, &pFreeRoom);
+        if (pFreeRoom && D2GAME_CreatePortalObject(pGame, pUnit, pFreeRoom, tCoord.nX, tCoord.nY, nDestLevel, reinterpret_cast<D2UnitStrc**>(&pFreeRoom), 60, 0, 1))
+        {
+            // The portal comes back in the room's variable.
+            D2UnitStrc* pPortal = reinterpret_cast<D2UnitStrc*>(pFreeRoom);
+            if (pPortal)
+            {
+                UNITS_GetObjectData(pPortal)->nInteractType = static_cast<unsigned char>(nDestLevel);
+                ++*sub_00000001403D3EC0(reinterpret_cast<BlzIntHashTable*>(&pGame->tPortals), &nPortalId);
+            }
+            return 1;
+        }
+    }
+    SUNIT_AttachSound(pUnit, 21, pUnit);
+    return 0;
+}
