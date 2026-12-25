@@ -249,23 +249,15 @@ struct Lock_141090630
     __forceinline ~Lock_141090630() { ReleaseSRWLockExclusive(pLock); }
 };
 
-struct Array_C2D740;
-void sub_0000000140BB2850(Array_C2D740* pArray, unsigned long long nCapacity);   // 0x0000000140BB2850
 
-struct Jobs_141090630
+struct Vector_141094FA0
 {
     Function_14007FF80* pData;                  // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
-    __forceinline void PushBack(const Function_14007FF80& tJob)
-    {
-        if (nSize == nCapacity)
-            sub_0000000140BB2850((Array_C2D740*)this, nCapacity + 1);
-        ::new (pData + nSize) Function_14007FF80(tJob);
-        ++nSize;
-    }
+    Function_14007FF80& EmplaceBack(const Function_14007FF80& tJob);   // 0x0000000141094FA0
 };
 
 struct Service_141090630
@@ -298,7 +290,7 @@ struct Owner_141090630
     _RTL_SRWLOCK tStateLock;                    // 0x398
     char aUnknown3A0[0x18];                     // 0x3A0
     _RTL_SRWLOCK tJobLock;                      // 0x3B8
-    Jobs_141090630 tJobs;                       // 0x3C0
+    Vector_141094FA0 tJobs;                       // 0x3C0
 
     __forceinline void WithState(const Function_14007FF80& tVisitor)
     {
@@ -308,7 +300,7 @@ struct Owner_141090630
     __forceinline void AddJob(const Function_14007FF80& tJob)
     {
         Lock_141090630 tLock(&tJobLock);
-        tJobs.PushBack(tJob);
+        tJobs.EmplaceBack(tJob);
     }
     void sub_0000000141090630(unsigned long long nId, Function_14007FF80 tCallback);
 };

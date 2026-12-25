@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141090630",
+ "target": "Owner_141090630::sub_0000000141090630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, google::protobuf::MessageLite::MessageLite, google::protobuf::MessageLite::~MessageLite, google::protobuf::Message::Message, google::protobuf::Message::~Message, ??_GMessage@protobuf@google@@UEAAPEAXI@Z, google::protobuf::UnknownFieldSet::UnknownFieldSet, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::Function_14007FF80, Function_14007FF80::~Function_14007FF80, ??_GFunction_14007FF80@@QEAAPEAXI@Z, KeptCallback_141090630::KeptCallback_141090630, KeptCallback_141090630::KeptCallback_141090630, KeptCallback_141090630::KeptCallback_141090630, KeptCallback_141090630::~KeptCallback_141090630, UnknownFields_141090630::UnknownFields_141090630, UnknownFields_141090630::~UnknownFields_141090630, FriendRequest_141090630::FriendRequest_141090630, FriendRequest_141090630::FriendRequest_141090630, FriendRequest_141090630::SharedCtor, FriendRequest_141090630::~FriendRequest_141090630, FriendRequest_141090630::set_18, CheckImpl_141090630::CheckImpl_141090630, Pending_141090630::Pending_141090630, Pending_141090630::Pending_141090630, Pending_141090630::~Pending_141090630, PendingImpl_141090630::PendingImpl_141090630, Kept_141090630::Kept_141090630, Call_141090630::Call_141090630, HeldCall_141090630::HeldCall_141090630, HeldCall_141090630::~HeldCall_141090630, CallImpl_141090630::CallImpl_141090630, Lock_141090630::Lock_141090630, Lock_141090630::~Lock_141090630, Owner_141090630::WithState, Owner_141090630::AddJob, ?0UPendingImpl_141090630, ?0UCallImpl_141090630"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x0000000141090630",
+  "0x00000001411BD110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9375a119e0dcf2505b260e1ca2c72021e289096cbeb8c613a269116593d6afdc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:34:53",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Owner_141090630::sub_0000000141090630: ours is 1028 bytes, the original is 964 bodies not compared (no marker and not used by the target): operator delete, oper",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_141090630::sub_0000000141090630: ours is 1028 bytes, the original is 964 bodies not compared (no marker and not used by the target): operator delete, oper"
+  }
+ ]
+}
