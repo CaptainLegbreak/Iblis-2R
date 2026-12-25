@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412D7070",
+ "target": "sub_00000001412D7070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412D7070::Get, Callback_1412D7070::Reset, Callback_1412D7070::Callback_1412D7070, Callback_1412D7070::~Callback_1412D7070, Callback_1412D7070::operator=, ImplBase_1412D7070::ImplBase_1412D7070, Capture_1412D7070::Capture_1412D7070, Impl_1412D7070::Impl_1412D7070, Callback2_1412D7070::Callback2_1412D7070, Callback2_1412D7070::~Callback2_1412D7070, Client_1412D7070::Connect"
+ ],
+ "functions_verified": [
+  "0x00000001412D7070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "355e9f46318c85366918c7f1e4794b47c81ceaacbdf336a2cc47db41e57ef0ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:41:08",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
