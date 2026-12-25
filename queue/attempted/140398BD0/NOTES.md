@@ -1,6 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-24 05:04:01Z
-
-# Complete source baseline: Immolation sub-missiles
-Complete primary MissMode.cpp1243..1295 and distance helper500..522; independent exact parent3F8DA0 proves all five inputs. All six direct APIs remain opaque known ordinary gameplay APIs. Modern source-local additions are cast ID propagation, second owner lookup, initialized five-pointer batch, unsigned-byte count, flush at five and final nonempty flush. Count only increments on successful factory return; no uninitialized batch entries consumed. Actual hook third argument is a byte count (five), not the bool view found in single-missile callers; all six inputs retained. Descriptor is full152 bytes, range5C/cast68. Loop sums/products explicitly preserve low32 hardware wrap, no invented input bounds.
-One substantive complete source compile: 943 versus1003 bytes, broad difference. Stock read-only equiv refuses unmarked RoomOf helper; no workaround, file proof, or EQUAL claimed. All target actual asserts inventory is zero. No protected/network/loader/callee-body work. No previous attempt source/tries found; starter only before grant. Claim terminal0 and separate ownJSON were verified before authored writes/compile.
