@@ -200,6 +200,7 @@ How it works:
   For 0x14007D700 (741 bytes, EQUAL otherwise, source in queue/attempted), whose three calls set only rdx, r8 and r9.
 - 2026-12-25 06:45, 2r-l35k, `tool`, no code, one more case for 2r-l31k's line of 2026-12-24 07:45 (a dropped register argument of a callee that also takes one on
   the stack): 0x14053F8B0 (423 bytes) differs by 2 bytes (r10 for r9) only because argument 3 of 0x140550320 still holds r9 while argument 4 is on the stack.
+- 2026-12-25 05:31, 2r-l39k, `argument` (build 91923): `0x00000001403E51F0` argument 0 (rcx, the game). Its verified body (queue/matched/1403E51F0) never reads it: it starts from the room in rdx. The one caller 0x1403E3D80 sets rdx, r8 and r9 and calls while rcx still holds the monster's class id from the compare just before. In the Debug program the same call passes the game. With the entry 0x1403E3D80 (2,240 bytes, the main monster spawn) is byte-equal: `docs/handoff/lane39k/waiting/1403E3D80.cpp`. The source passes nullptr and says so.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
