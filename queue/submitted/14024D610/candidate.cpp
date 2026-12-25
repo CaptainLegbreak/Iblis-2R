@@ -45,7 +45,7 @@ struct D2StatStrc
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x1370];
+    char _unk0x00[0x1350];
     int nItemTypesTxtRecordCount;           // 0x1370
     char _unk0x1374[0x1380 - 0x1374];
     int nItemTypesEquivStride;                    // 0x1380
