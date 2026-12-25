@@ -9,8 +9,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 __declspec(noreturn) void sub_000000014130A780(const char* pszExpression, const char* pszFile, int nLine);   // 0x000000014130A780
 // iblis: differs the callee ignores its arguments, but the original passes them
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 #pragma intrinsic(memcmp, memset)
@@ -91,10 +89,7 @@ public:
         pField58 = nullptr;
         nField64 = 0;
         pString68 = g_0000000141CFBD30;
-        nField80 = 0;
         nField70 = 0;
-        nField74 = 0;
-        pField78 = nullptr;
         memset(aHasBits, 0, sizeof(aHasBits));
     }
     ~Message_141352F20();   // 0x00000001413481E0
@@ -115,9 +110,6 @@ public:
     int nField64;        // 0x64
     ProtoString_14132B2C0* pString68;        // 0x68
     int nField70;        // 0x70
-    int nField74;        // 0x74
-    void* pField78;        // 0x78
-    int nField80;        // 0x80
 };
 struct MessageVtbl_141352F20
 {
@@ -178,7 +170,6 @@ void sub_0000000141352F20(Callback_141352F20* pCallback, Status_141352F20 tStatu
         (*pCallback)(tStatus, *pResponse);
     else
     {
-        _ReadWriteBarrier();   // keeps the heap-bit test in this branch, where the original has it
         (*pCallback)(Status_141352F20(0, 2), Message_141352F20());
     }
 }
