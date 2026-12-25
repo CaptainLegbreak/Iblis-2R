@@ -1,6 +1,3 @@
-
-## 2r-l41k (claude), 2026-12-25 05:35:02Z
-
 # 0x1402D7880 notes (2r-l41k)
 Whether the player stands within 0x32 of a preset object 0x10B (the stash); the only caller is the constructor 0x1402D5000. Debug pair: C6B6F0.
 candidate.cpp has everything right but the place of nDistance: the original stores r8d to its home slot at entry, never reads it, compares with the constant 0x32 and

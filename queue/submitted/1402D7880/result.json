@@ -1,0 +1,83 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D7880",
+ "target": "sub_00000001402D7880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetUnitType, UNITS_GetVersion, STATES_CheckState, CLIENTS_GetFromPlayer, CLIENTS_GetPlayer, DUNGEON_GetAdjacentRooms, DRLG_StreamRoom, DATATBLS_GetObjectsTxtRecordCount, DATATBLS_GetObjectsTxtRecord, UNITS_IsNear"
+ ],
+ "functions_verified": [
+  "0x00000001402D7880"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x351",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x377",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x39d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3c3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3e9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f1e5061c699c94682fe6926a54d39f3b80e562d6afb63b00faad0c4faee5b45e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:39:48",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:29:07Z",
+   "released": "2026-12-25 05:35:02Z",
+   "reason": "one constant: the original compares with 0x32 and still stores the dropped r8d to its home slot, whose place the room count then takes; see NOTES.md",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001402D7880: ours is 1032 bytes, the original is 996",
+   "best": true
+  }
+ ]
+}

@@ -47,8 +47,8 @@ struct D2InventoryStrc;
 struct D2ClientStrc
 {
     char unk0x000[0x26C];
-    int dwUnitType;                         // 0x26C
-    int dwUnitGUID;                         // 0x270
+    int nUnitType;                         // 0x26C
+    int nUnitId;                         // 0x270
     char unk0x274[4];
     D2UnitStrc* pPlayer;                    // 0x278
     char unk0x280[0x2B0 - 0x280];
@@ -77,7 +77,7 @@ struct D2DrlgRoomStrc
     char unk0x00[0x50];
     unsigned int dwFlags;                   // 0x50
     char unk0x54[0x74 - 0x54];
-    int nType;                              // 0x74
+    int nRoomType;                        // 0x74
     char unk0x78[0x98 - 0x78];
     D2PresetUnitStrc* pPresetUnits;         // 0x98
 };
@@ -85,7 +85,7 @@ struct D2ActiveRoomStrc
 {
     D2ActiveRoomStrc** ppRoomList;          // 0x00
     char unk0x08[0x18 - 0x08];
-    D2DrlgRoomStrc* pDrlgRoom;              // 0x18
+    D2DrlgRoomStrc* data;                   // 0x18
     char unk0x20[0x40 - 0x20];
     int nNumRooms;                          // 0x40
     char unk0x44[0x80 - 0x44];
@@ -98,7 +98,8 @@ D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* game, int type, int id);   // 0x0000
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 void DRLGROOMTILE_LoadDT1FilesForRoom(unsigned char nVersion, D2DrlgRoomStrc* pDrlgRoom);   // 0x00000001402B3C30
 void DRLGPRESET_SpawnHardcodedPresetUnits(unsigned char nVersion, D2DrlgRoomStrc* pDrlgRoom);   // 0x00000001402A18F0
-void sub_000000014027FA30(unsigned char v, D2DrlgRoomStrc* r);   // 0x000000014027FA30
+void DRLGACTIVATE_CreateRoom(unsigned char v, D2DrlgRoomStrc* r);   // 0x000000014027FA30
+// iblis: differs the same object, seen through the types this unit names
 int sub_0000000140281670(D2UnitStrc* u, int x, int y, int targetSize);   // 0x0000000140281670
 
 struct Storage
@@ -163,7 +164,7 @@ inline D2UnitStrc* CLIENTS_GetPlayer(D2ClientStrc* pClient, int bAny)
         return pClient->pPlayer;
     if (!pClient->pPlayer)
         return nullptr;
-    D2UnitStrc* pPlayer = SUNIT_GetServerUnit(pClient->pGame, pClient->dwUnitType, pClient->dwUnitGUID);
+    D2UnitStrc* pPlayer = SUNIT_GetServerUnit(pClient->pGame, pClient->nUnitType, pClient->nUnitId);
     if (!pPlayer)
         pClient->pPlayer = pPlayer;
     return pPlayer;
@@ -180,10 +181,10 @@ inline void DRLG_StreamRoom(unsigned char nVersion, D2DrlgRoomStrc* pDrlgRoom)
 {
     if (!(pDrlgRoom->dwFlags & 0x1000000))
         DRLGROOMTILE_LoadDT1FilesForRoom(nVersion, pDrlgRoom);
-    if (!(pDrlgRoom->dwFlags & 0x2000000) && pDrlgRoom->nType == 2)
+    if (!(pDrlgRoom->dwFlags & 0x2000000) && pDrlgRoom->nRoomType == 2)
         DRLGPRESET_SpawnHardcodedPresetUnits(nVersion, pDrlgRoom);
     if (!(pDrlgRoom->dwFlags & 0x100000))
-        sub_000000014027FA30(nVersion, pDrlgRoom);
+        DRLGACTIVATE_CreateRoom(nVersion, pDrlgRoom);
 }
 
 inline int DATATBLS_GetObjectsTxtRecordCount(unsigned char nVersion)
@@ -198,13 +199,27 @@ inline D2ObjectsTxt* DATATBLS_GetObjectsTxtRecord(unsigned char nVersion, int nO
     return &pDataTables->pObjectsTxt[nObjectId];
 }
 
-// Whether the player stands near a preset object of the kind; the one caller asks for the stash.
+// Whether a place is within a distance of the unit. The distance comes in as an argument, but the link put in 0x32, the
+// one value it saw.
+inline bool UNITS_IsNear(D2UnitStrc* pUnit, int nX, int nY, int nSize, unsigned int nDistance)
+{
+    return (unsigned int)sub_0000000140281670(pUnit, nX, nY, nSize) <= 0x32;
+}
+
+inline bool PRESET_IsObject(D2PresetUnitStrc* pPresetUnit, int nObjectId)
+{
+    return pPresetUnit->nUnitType == 2 && pPresetUnit->nIndex == 0x10B;
+}
+
+// Whether the player stands near a preset object of the kind; the one caller asks for the stash (object 0x10B) within
+// 0x32, and the link put both numbers into the code.
 // 0x00000001402D7880
 bool sub_00000001402D7880(Storage* pThis, int nObjectId, unsigned int nDistance)
 {
-    __assume(nObjectId == 0x10B);
+    const unsigned int nMaxDistance = nDistance;
 
-    D2ActiveRoomStrc** ppRooms = nullptr;
+    D2ActiveRoomStrc** ppRoomList = nullptr;
+    D2ActiveRoomStrc**& ppRooms = ppRoomList;
     unsigned int nRooms = 0;
     if (UNITS_GetUnitType(pThis->pUnit) != 0 || STATES_CheckState(pThis->pUnit, 7))
         return false;
@@ -214,19 +229,20 @@ bool sub_00000001402D7880(Storage* pThis, int nObjectId, unsigned int nDistance)
     DUNGEON_GetAdjacentRooms(UNITS_GetRoom(CLIENTS_GetPlayer(pClient, 0)), &ppRooms, &nRooms);
     for (unsigned int i = 0; i < nRooms; ++i)
     {
-        DRLG_StreamRoom(pThis->pGame->nItemFormat, ppRooms[i]->pDrlgRoom);
-        for (D2PresetUnitStrc* pPresetUnit = ppRooms[i]->pDrlgRoom->pPresetUnits; pPresetUnit; pPresetUnit = pPresetUnit->pNext)
+        DRLG_StreamRoom(pThis->pGame->nItemFormat, ppRooms[i]->data);
+        for (D2PresetUnitStrc* pPresetUnit = ppRooms[i]->data->pPresetUnits; pPresetUnit; pPresetUnit = pPresetUnit->pNext)
         {
-            if (pPresetUnit->nUnitType == 2 && pPresetUnit->nIndex == nObjectId && pPresetUnit->nIndex >= 0
+            if (pPresetUnit->nUnitType == 2 && pPresetUnit->nIndex == 0x10B && pPresetUnit->nIndex >= 0
                 && pPresetUnit->nIndex < DATATBLS_GetObjectsTxtRecordCount(pThis->pGame->nItemFormat))
             {
                 const int nX = ppRooms[i]->nSubtileX + pPresetUnit->nXpos;
                 const int nY = ppRooms[i]->nSubtileY + pPresetUnit->nYpos;
                 const int nSize = DATATBLS_GetObjectsTxtRecord(pThis->pGame->nItemFormat, pPresetUnit->nIndex)->nSizeX;
-                if ((unsigned int)sub_0000000140281670(CLIENTS_GetPlayer(pClient, 0), nX, nY, nSize) <= nDistance)
+                if (UNITS_IsNear(CLIENTS_GetPlayer(pClient, 0), nX, nY, nSize, nMaxDistance))
                     return true;
             }
         }
     }
     return false;
 }
+
