@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "12 Store_1412D1720::sub_00000001412D1720: ours is 461 bytes, the original is 485 bodies not compared (no marker and not used by the target): String_1400357E0::Stri",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 12 Store_1412D1720::sub_00000001412D1720: ours is 461 bytes, the original is 485 bodies not compared (no marker and not used by the target): String_1400357E0::Stri"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:08:06Z",
+  "released": "2026-12-25 05:20:10Z",
+  "reason": "every instruction equal but the frame: the original saves rbx, rsi and r15 in the home slots (3, 4 and 1) and pushes rbp, rdi, r14; ours finds only slot 4 free and pushes five registers. Tried const member and argument, an index loop, C++17, the text made in the loop.",
+  "compiles": 1,
+  "distance": 1024,
+  "last_problem": "Store_1412D1720::sub_00000001412D1720: ours is 461 bytes, the original is 485",
+  "best": true
  }
 ]

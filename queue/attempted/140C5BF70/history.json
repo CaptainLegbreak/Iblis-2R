@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "0 CharacterStatsPanel::GetChanceToHitText: ours is 523 bytes, the original is 555 bodies not compared (no marker and not used by the target): Localize, NewString:",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 CharacterStatsPanel::GetChanceToHitText: ours is 523 bytes, the original is 555 bodies not compared (no marker and not used by the target): Localize, NewString:"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:08:06Z",
+  "released": "2026-12-25 05:20:10Z",
+  "reason": "every instruction equal; two compares in the search for the last ']' take base and index the other way round ([rax+rcx] in the original, [rcx+rax] in ours). The bool for \"found\" gives the jump past the second test. Tried ten spellings of the element, a string view, a helper that returns the place, char* for the name, an empty loop at 57 places.",
+  "compiles": 7,
+  "distance": 2,
+  "last_problem": "CharacterStatsPanel::GetChanceToHitText: 2 byte(s) differ, first at +0x102: ours 01 5d 74 0c 48 83 e9 01 / original 08 5d 74 0c 48 83 e9 01",
+  "best": true
  }
 ]

@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "0 ??_GClient_1410797A0@@UEAAPEAXI@Z: ours is 445 bytes, the original is 433 with 2 LTCG dropped-argument setup(s) removed: ??_GClient_1410797A0@@UEAAPEAXI@Z: ours",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 ??_GClient_1410797A0@@UEAAPEAXI@Z: ours is 445 bytes, the original is 433 with 2 LTCG dropped-argument setup(s) removed: ??_GClient_1410797A0@@UEAAPEAXI@Z: ours"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:08:06Z",
+  "released": "2026-12-25 05:20:10Z",
+  "reason": "waits for the checker: equal except for the stale entry 0x14107D4E0:0 of approved_args.json, which strips a setup that this build needs (docs/handoff/verifier-requests.md, Dec 25 05:18). Match it again when the entry is out.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "??_GClient_1410797A0@@UEAAPEAXI@Z: ours is 435 bytes, the original is 433",
+  "best": true
  }
 ]

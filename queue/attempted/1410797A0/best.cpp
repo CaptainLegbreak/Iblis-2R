@@ -112,11 +112,8 @@ void sub_000000014005CC40(Array_14005CC40* pArray);   // 0x000000014005CC40
 void sub_0000000140084B00(Map_140084B00* pMap);   // 0x0000000140084B00
 void sub_000000014107D3C0(Owner* pOwner);   // 0x000000014107D3C0
 void sub_000000014107D840(D2Object14107D840Strc* pObject);   // 0x000000014107D840
-void sub_000000014107D4E0(void* pUnused, Object_14107D4E0* pObject);   // 0x000000014107D4E0
-struct Deleter_14107D6A0
-{
-    void operator()(Session_14107D6A0* pSession) const;   // 0x000000014107D6A0
-};
+void sub_000000014107D4E0(Object_14107D4E0** ppObject);   // 0x000000014107D4E0
+void sub_000000014107D6A0(const void* pUnused, Session_14107D6A0* pSession);   // 0x000000014107D6A0
 
 struct Handlers_1410797A0
 {
@@ -142,7 +139,7 @@ struct SessionPointer
     ~SessionPointer()
     {
         if (p)
-            Deleter_14107D6A0()(p);
+            sub_000000014107D6A0(nullptr, p);   // the value of the unused first argument isn't known
     }
 };
 struct ObjectPointer
@@ -150,8 +147,7 @@ struct ObjectPointer
     Object_14107D4E0* p;                    // 0x00
     ~ObjectPointer()
     {
-        if (p)
-            sub_000000014107D4E0(nullptr, p);
+        sub_000000014107D4E0(&p);
     }
 };
 struct Interface_1410797A0
