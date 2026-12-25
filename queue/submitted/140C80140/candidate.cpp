@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Selects an entry of the loot filter list: shows its name in the editor, and sets the color of its state.
 extern "C" unsigned long long __cdecl strlen(const char* szText);
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned long long nSize);
@@ -115,6 +116,7 @@ struct Toggle_140C80140
     char padA8C[0xBD0 - 0xA8C];
     unsigned short nCategory;               // 0xBD0
     void SetState(int n);
+    void SetCategory(unsigned short n) { nCategory = n; }
 };
 inline void Toggle_140C80140::SetState(int n)
 {
@@ -140,7 +142,8 @@ struct Panel_140C80140
     Icon_140C80140* pIcon;                          // 0x868
     float fOn;                              // 0x870
     float fOff;                             // 0x874
-    Entry_140C80140* pSelected;                     // 0x878
+    unsigned short GetCategory() const { return nCategory; }
+    void SetToggle() { pToggle->nCategory = nCategory; }
 };
 struct FilterRow;
 void sub_0000000140C80380(FilterRow* pRow, unsigned char bShow);   // 0x0000000140C80380
@@ -157,23 +160,24 @@ void sub_0000000140C80140(Panel_140C80140* pPanel, Entry_140C80140* pEntry)
         return;
     if (!pEntry->p10)
         return;
-    if (pPanel->pSelected != pEntry)
+    sub_0000000140C80380(reinterpret_cast<FilterRow*>(pPanel), pEntry->b08);
+    Text_140C80140* pText = pPanel->pText;
+    reinterpret_cast<String_1400357E0*>(pText->tText)->assign(pEntry->pName, pEntry->nName);
+    reinterpret_cast<Panel_140607800*>(pText)->sub_0000000140607800();
     {
-        sub_0000000140C80380(reinterpret_cast<FilterRow*>(pPanel), pEntry->b08);
-        Text_140C80140* pText = pPanel->pText;
-        reinterpret_cast<String_1400357E0*>(pText->tText)->assign(pEntry->pName, pEntry->nName);
-        reinterpret_cast<Panel_140607800*>(pText)->sub_0000000140607800();
+        String_140C80140 tFilter(pPanel->pText->b1F7 && pEntry->nName ? pEntry->pName : "");
+        reinterpret_cast<String_1400357E0*>(pPanel->tFilter)->assign(tFilter.pData, tFilter.nSize);
+    }
+    pPanel->SetToggle();
+    Icon_140C80140* pIcon = pPanel->pIcon;
+    pIcon->SetAlpha(!pEntry->nState ? pPanel->fOff : pPanel->fOn);
+    void* pEditor = pPanel->pEditor;
+    if (pEditor)
+    {
+        unsigned short nCategory = pPanel->nCategory;
+        auto nEvent = HashName("ExpandCategory");
+        auto nTarget = HashName("LootFilterItemPanelMessage");
         {
-            String_140C80140 tFilter(pPanel->pText->b1F7 && pEntry->nName ? pEntry->pName : "");
-            reinterpret_cast<String_1400357E0*>(pPanel->tFilter)->assign(tFilter.pData, tFilter.nSize);
-        }
-        pPanel->pToggle->nCategory = pPanel->nCategory;
-        void* pEditor = pPanel->pEditor;
-        if (pEditor)
-        {
-            unsigned short nCategory = pPanel->nCategory;
-            auto nEvent = HashName("ExpandCategory");
-            auto nTarget = HashName("LootFilterItemPanelMessage");
             Event_140C80140 tEvent;
             tEvent.pData = nullptr;
             tEvent.nManager = nTarget;
@@ -184,11 +188,9 @@ void sub_0000000140C80140(Panel_140C80140* pPanel, Entry_140C80140* pEntry)
             if (tEvent.pData)
                 (&g_0000000141998D18)->Free(tEvent.pData);
         }
-        pPanel->pSelected = pEntry;
-    }
-    Icon_140C80140* pIcon = pPanel->pIcon;
-    pIcon->SetAlpha(!pEntry->nState ? pPanel->fOff : pPanel->fOn);
-    pPanel->pToggle->SetState(pEntry->nState % 3u);
-    if (Object* pObject = static_cast<Object*>(pPanel->pEditor))
+        Object* pObject = static_cast<Object*>(pPanel->pEditor);
         sub_000000014060C1B0(pObject, pEntry->IsEditable());
+    }
+    if (pPanel->pToggle)
+        pPanel->pToggle->SetState(pEntry->nState % 3u);
 }
