@@ -1,0 +1,65 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DCFE0",
+ "target": "sub_00000001403DCFE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetAnimMode, UNITS_GetClassId, UNITS_GetX, UNITS_GetY, GAME_NewCastId, DATATBLS_GetMissilesTxtRecord, UNITS_SetItemCode, QUESTFX_Andariel, QUESTFX_Radament, QUESTFX_Summoner, QUESTFX_Mephisto, QUESTFX_Izual, QUESTFX_Ancient, QUESTFX_Nihlathak, QUESTFX_PandemoniumFinale"
+ ],
+ "functions_verified": [
+  "0x00000001403DCFE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3e0, +0x425",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x3e0, +0x425",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x475",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x49b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0c57a9474de8a28f569c2cd7082167105ec8d5baab52f2a82b9b03ff8b3a795f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:17:00",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
