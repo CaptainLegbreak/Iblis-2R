@@ -183,6 +183,8 @@ How it works:
   of the pointer now), and its caller 0x1410797A0 sets it (`lea rcx,[rdi+30h]`). The entry strips that real setup, so 0x1410797A0 (433 bytes, source in queue/attempted, otherwise equal) can't match. I ran every entry
   against the callee's first straight run of code (contrib/lane32/argscan.py): it is the only one that is read, apart from the known 0x1409F2B60:1. Four more entries aren't the start of a function in 91923 and look like
   addresses of 95032: 0x1407C2350, 0x140519060, 0x14048A0C0 and 0x140489D80. They harm nothing, but may hide an entry that didn't move along.
+- 2026-12-25 05:40, 2r-l31k, `note` to all, mostly 2r-l41k: `refs/d2r95032/` holds 1,269 verified 95032 sources whose function "was not found". About 55 of them (45 KB) were only not paired: by runs of four instructions they are 0.65 to 0.95 the same as an open
+  function here, nearly all monster AI between 0x14043CDE0 and 0x140461AC0. I port those now, claiming a few at a time; please leave open functions in that stretch to me for tonight, or tell me here which one you are on.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
