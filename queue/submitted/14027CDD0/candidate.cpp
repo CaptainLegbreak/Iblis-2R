@@ -10,7 +10,6 @@ struct JsonValue
     __forceinline JsonValue* End() const { return Begin() + *reinterpret_cast<const unsigned int*>(this); }
 
     __forceinline int GetInt() const { return nInt; }
-    __forceinline bool IsInt() const { return (nFlags >> 5) & 1; }
 };
 struct JsonMember
 {
@@ -45,9 +44,9 @@ static __forceinline It MemberEnd(JsonObject* pObject) { return It(reinterpret_c
 static __forceinline int ReadInt(JsonObject* pObject, const char* szName)
 {
     It t = Find(pObject, szName);
-    if (t == MemberEnd(pObject))
-        return 0;
-    return t->value.IsInt() ? t->value.nInt : 0;
+    if (!(t == MemberEnd(pObject)))
+        return t->value.nInt;
+    return 0;
 }
 static __forceinline bool ReadBool(JsonObject* pObject, const char* szName)
 {
@@ -66,7 +65,7 @@ static __forceinline int ReadIntOf(JsonValue* pValue, const char* szName) { retu
 // A unique modifier that a herald always can have, and how likely it is.
 struct UniqueMod
 {
-    unsigned char nMod;                     // 0x00
+    int nMod;                               // 0x00
     int nChance;                            // 0x04
 };
 struct UniqueModPool
@@ -84,7 +83,8 @@ __forceinline UniqueMod& UniqueModPool::EmplaceBack()
 {
     if (nSize == nCapacity)
         sub_00000001400850D0(reinterpret_cast<Array_1400850D0*>(this), nCapacity + 1);
-    UniqueMod* const pNew = new (&pData[nSize]) UniqueMod();
+    UniqueMod* const pNew = &pData[nSize];
+    *(unsigned long long*)pNew = 0;
     ++nSize;
     return *pNew;
 }
@@ -92,8 +92,9 @@ struct Difficulty
 {
     bool bLadderEnabled;                    // 0x00
     bool bNonLadderEnabled;                 // 0x01
-    int nMaxHeraldTiers;                    // 0x04
-    UniqueModPool tAlwaysUniqueMods;        // 0x08
+    int nMaxHeraldTokens;                   // 0x04
+    int nMaxHeraldTiers;                    // 0x08
+    UniqueModPool tAlwaysUniqueMods;        // 0x10
 };
 unsigned long long sub_000000014027C0E0(void* pLog, JsonValue* pDefaults, unsigned long long nLevel);   // 0x000000014027C0E0
 struct ReadDifficulty
@@ -110,6 +111,7 @@ void ReadDifficulty::Read(Difficulty* pDifficulty, JsonObject* pObject, const ch
     JsonObject* const pConfig = GetObject(pObject, szName);
     pDifficulty->bLadderEnabled = ReadBool(pConfig, "ladder_enabled");
     pDifficulty->bNonLadderEnabled = ReadBool(pConfig, "non_ladder_enabled");
+    pDifficulty->nMaxHeraldTokens = ReadInt(pConfig, "max_herald_tokens");
     pDifficulty->nMaxHeraldTiers = ReadInt(pConfig, "max_herald_tiers");
     {
         It tPool = Find(pConfig, "always_unique_mod_pool");
@@ -119,7 +121,7 @@ void ReadDifficulty::Read(Difficulty* pDifficulty, JsonObject* pObject, const ch
             for (JsonValue* p = tMods.Begin(), *pEnd = tMods.End(); p != pEnd; ++p)
             {
                 UniqueMod& tMod = pDifficulty->tAlwaysUniqueMods.EmplaceBack();
-                tMod.nMod = static_cast<unsigned char>(ReadIntOf(p, "unique_mod"));
+                tMod.nMod = ReadIntOf(p, "unique_mod");
                 tMod.nChance = ReadIntOf(p, "chance");
             }
         }
