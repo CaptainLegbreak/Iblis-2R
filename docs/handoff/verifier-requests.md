@@ -204,6 +204,10 @@ How it works:
 - 2026-12-25 05:34, 2r-l41k, `dropped argument`: 0x1402D7880 arguments 1 and 2 (counted from 0). It asks whether the player stands near a preset object of a kind; its one caller, the constructor 0x1402D5000, sets
   only rcx, and the constants (object 0x10B, distance 0x32, as the Debug build passes them) stand in the callee's body. The callee never reads edx, and stores r8d to its home slot without reading it back. With the
   entry (tried in a private copy) 0x1402D5000 is EQUAL (615 bytes, docs/handoff/lane41/waiting/1402D5000.cpp).
+- 2026-12-25 06:55, 2r-l33k, `argument`, three entries on 91923. The sources pass nullptr and are otherwise equal; both wait in `docs/handoff/lane33b/waiting/`.
+  - `0x0000000140C9D6F0` argument 0 (rcx). The body overwrites it before any read (`lea rcx, [0x141DD0310]` in its first line), and its only direct call, 0x140C9D971 in 0x140C9D850 (329 bytes), sets rdx and r8d and leaves rcx as the call before left it.
+  - `0x0000000140C233F0` argument 0 (rcx). The body starts with `lea rcx, [0x141C334C8]` before any read. Both direct calls (0x140C242DD, 0x140C244FD) should be looked at; the one in 0x140C24210 (320 bytes) sets rdx and r8 only.
+  - `0x0000000140C20E50` argument 2 (r8). The body writes r8 (`lea r8, [rbp*4]`) before it reads it; the call in 0x140C24210 (0x140C24300) sets rcx, rdx and r9b and leaves r8 alone. The other direct call is 0x140C21836, which I haven't looked at.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
