@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x86 (51 bytes)): sub_0000000140114C80: ours is 317 bytes, the original is 308",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:38:51Z",
+  "released": "2026-12-25 01:11:05Z",
+  "reason": "source is right; needs a pgo.py case: epoch offset in the pointer register then add of the slot (mov esi,0x18; add rsi,[rax]) with a nop-aligned loop",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x23; moved the static guard's initialiser inline at +0x6c (47 bytes); moved the static guard's initialiser inline at +0x86 (51 bytes); the initialiser at +0x67 shares the unwind entry around it): sub_0000000140114C80: ours is 301 bytes, the original i",
+  "best": true
  }
 ]

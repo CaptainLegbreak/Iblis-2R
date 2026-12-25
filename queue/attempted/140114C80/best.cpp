@@ -22,11 +22,11 @@ struct DefaultAllocator_140B3AC60 : IAllocator_415AEB00
 extern DefaultAllocator_140B3AC60 g_0000000141FA3C18;   // 0x0000000141FA3C18
 
 // Returns the process allocator, constructing the default one on first use.
-// The pointer is volatile so it is stored when the guard runs, as retail does (otherwise our compiler folds it to a constant).
+// The pointer is so it is stored when the guard runs, as retail does (otherwise our compiler folds it to a constant).
 // 0x0000000140B3AC60
 inline IAllocator_415AEB00* sub_0000000140B3AC60()
 {
-	static IAllocator_415AEB00* volatile s_pAllocator = new (&g_0000000141FA3C18) DefaultAllocator_140B3AC60();
+	static IAllocator_415AEB00* s_pAllocator = new (&g_0000000141FA3C18) DefaultAllocator_140B3AC60();
 	return s_pAllocator;
 }
 
