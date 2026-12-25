@@ -94,7 +94,7 @@ struct Input_1401AD800
     char pad14[0x18 - 0x14];
     bool bRepeat;                           // 0x18
 };
-int sub_000000014015FE80();   // 0x000000014015FE80
+extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
 struct Owner_1401ADA80;
 void sub_00000001401ADB00(Owner_1401ADA80* pOwner, int nValue, bool bNow);   // 0x00000001401ADB00
 const char* sub_000000014008FF60(int nPanel);   // 0x000000014008FF60
@@ -119,7 +119,7 @@ void sub_00000001401AD800(Widget* pPanel, Event_1401AD800* pEvent)
         {
         case 9:
         case 23:
-            if (sub_000000014015FE80() != 5 && !pInput->bRepeat)
+            if (g_0000000141DEBBA8 != 5 && !pInput->bRepeat)
             {
                 Event_1401AD800 tEvent;
                 CLOSE_PANEL(tEvent, "UISwitcher");
@@ -146,8 +146,7 @@ void sub_00000001401AD800(Widget* pPanel, Event_1401AD800* pEvent)
             break;
         }
     }
-    else if (pEvent->nEvent == HashName("LeftMouseButtonDown")
-        && !(g_0000000141E076A8 && g_0000000141E076A8->pending))
+    else if (pEvent->nEvent == HashName("LeftMouseButtonDown"))
     {
         if (pPanel->nSelected != -1 && g_0000000141E076A8)
         {
