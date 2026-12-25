@@ -9,5 +9,16 @@
   "distance": 54,
   "last_problem": "sub_00000001407B9C70: 54 byte(s) differ, first at +0x1b: ours cf 48 c1 e9 08 44 8b c7 / original d7 48 c1 ea 08 44 8b c7",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:25:24Z",
+  "released": "2026-12-25 01:25:38Z",
+  "reason": "only the two constants' registers are swapped (the original has the minimum in xmm1 and the maximum in xmm0). EnTT's own patch() over the pool of 0x1404E8380; 60 spellings of the default value and an empty loop at each place change nothing",
+  "compiles": 11,
+  "distance": 8,
+  "last_problem": "sub_00000001407B9C70: 8 byte(s) differ, first at +0x74: ours 05 00 00 00 00 0f 28 0d / original 0d 87 fe db 00 0f 28 05",
+  "best": true
  }
 ]

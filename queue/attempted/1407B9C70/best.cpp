@@ -1,62 +1,65 @@
-#include <xmmintrin.h>
+// iblis: std:c++17
+// EnTT 3.6 (MIT): gives an entity its component of three empty boxes.
+#include <intrin.h>
+#include <cstdint>
+#include <cfloat>
+#include <vector>
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
 
-extern const __m128 g_0000000141579B70;   // 0x0000000141579B70
-extern const __m128 g_0000000141579B80;   // 0x0000000141579B80
-
-// A 0x60-byte component: three pairs of vectors, reset to the defaults below.
-struct Component_1407B9C70
+struct alignas(16) Vec4_1404E8380
 {
-    __m128 a[6];
+    float x, y, z, w;
 };
-
-struct Delegate_1407B9C70
+// The corners of a box that nothing is in yet.
+static constexpr Vec4_1404E8380 kEmptyMin = { FLT_MAX, FLT_MAX, FLT_MAX, 1.0f };
+static constexpr Vec4_1404E8380 kEmptyMax = { -FLT_MAX, -FLT_MAX, -FLT_MAX, 1.0f };
+struct Box_1404E8380
 {
-    void (*pFn)(void* pInstance, void* pRegistry, unsigned int nEntity);   // 0x00
-    void* pInstance;                                                       // 0x08
+    Vec4_1404E8380 vMin = kEmptyMin;        // 0x00
+    Vec4_1404E8380 vMax = kEmptyMax;        // 0x10
 };
-
-struct Pool_140173C70
+struct Component_1407C81D0
 {
-    char _unk0x00[0x8];
-    unsigned int** ppPages;                 // 0x08
-    unsigned int** ppPagesEnd;              // 0x10
-    char _unk0x18[0x38 - 0x18];
-    Component_1407B9C70* pValues;           // 0x38
-    char _unk0x40[0x80 - 0x40];
-    Delegate_1407B9C70* pUpdateBegin;       // 0x80
-    Delegate_1407B9C70* pUpdateEnd;         // 0x88
+    Box_1404E8380 tFirst;                   // 0x00
+    Box_1404E8380 tSecond;                  // 0x20
+    Box_1404E8380 tThird;                   // 0x40
+};
+// The component's pool, as EnTT lays it out: the sparse set, the components, and who is told about new, removed and changed ones.
+struct Storage_1404E8380 : entt::basic_sparse_set<entt::entity>
+{
+    std::vector<Component_1407C81D0> tInstances;            // 0x38
+    entt::sigh<void(entt::registry&, const entt::entity)> tConstruction;   // 0x50
+    entt::sigh<void(entt::registry&, const entt::entity)> tDestruction;    // 0x68
+    entt::sigh<void(entt::registry&, const entt::entity)> tUpdate;         // 0x80
+
+    Component_1407C81D0& Emplace(entt::registry& tRegistry, const entt::entity nEntity);   // 0x00000001404E8380
+    Component_1407C81D0& Get(const entt::entity nEntity) 
+    {
+        return tInstances[index(nEntity)];
+    }
+    template <class F> decltype(auto) Patch(entt::registry& tRegistry, const entt::entity nEntity, F&& fn)
+    {
+        fn(Get(nEntity));
+        tUpdate.publish(tRegistry, nEntity);
+        return Get(nEntity);
+    }
 };
 struct Registry_140173C70
 {
-    Pool_140173C70& sub_000000014051F3D0();   // 0x000000014051F3D0
+    Storage_1404E8380& sub_000000014051F3D0();   // 0x000000014051F3D0
 };
-Component_1407B9C70* sub_00000001404E8380(Pool_140173C70* pPool, Registry_140173C70* pRegistry, unsigned int nEntity);   // 0x00000001404E8380
 
-static __forceinline bool Contains_1407B9C70(Pool_140173C70* pPool, unsigned int nEntity)
-{
-    unsigned long long nPage = (nEntity >> 8) & 0xFFF;
-    unsigned int** ppPages = pPool->ppPages;
-    return nPage < (unsigned long long)(pPool->ppPagesEnd - ppPages) && ppPages[nPage]
-        && (ppPages[nPage][nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF;
-}
-
-static __forceinline Component_1407B9C70& Get_1407B9C70(Pool_140173C70* pPool, unsigned int nEntity)
-{
-    return pPool->pValues[pPool->ppPages[(nEntity >> 8) & 0xFFF][nEntity & 0xFF]];
-}
-
-// emplace_or_replace with the default value: resets the entity's component and tells the update delegates when it
-// has one, otherwise adds it.
+// Empties the entity's three boxes and tells who listens, or gives it the component when it has none.
 // 0x00000001407B9C70
-Component_1407B9C70* sub_00000001407B9C70(Registry_140173C70* pRegistry, unsigned int nEntity)
+Component_1407C81D0& sub_00000001407B9C70(Registry_140173C70* pRegistry, const entt::entity nEntity)
 {
-    Pool_140173C70* pPool = &pRegistry->sub_000000014051F3D0();
-    if (!Contains_1407B9C70(pPool, nEntity))
-        return sub_00000001404E8380(pPool, pRegistry, nEntity);
-    Component_1407B9C70& tValue = Get_1407B9C70(pPool, nEntity);
-    tValue = Component_1407B9C70{ { g_0000000141579B70, g_0000000141579B80, g_0000000141579B70, g_0000000141579B80, g_0000000141579B70, g_0000000141579B80 } };
-    Delegate_1407B9C70* pEnd = pPool->pUpdateEnd;
-    for (Delegate_1407B9C70* pDelegate = pPool->pUpdateBegin; pDelegate != pEnd; ++pDelegate)
-        pDelegate->pFn(pDelegate->pInstance, pRegistry, nEntity);
-    return &Get_1407B9C70(pPool, nEntity);
+    Storage_1404E8380& tStorage = pRegistry->sub_000000014051F3D0();
+    entt::registry& tRegistry = reinterpret_cast<entt::registry&>(*pRegistry);
+    return tStorage.contains(nEntity)
+        ? tStorage.Patch(tRegistry, nEntity, [](Component_1407C81D0& t)
+        {
+            t = Component_1407C81D0{};
+        })
+        : tStorage.Emplace(tRegistry, nEntity);
 }
