@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404FA580",
+ "target": "Spawn_1404FA580::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::operator=, Weak_1404FA580::operator=, DroppedBuffer_1404FA580"
+ ],
+ "functions_verified": [
+  "0x00000001404FA580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "558cae7123c4f944eae52a95cc29fa6e2dad090d953f0867a64d92dbb58df82d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:42:20",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:28:26Z",
+   "released": "2026-12-24 08:31:33Z",
+   "reason": "16 bytes off: argument setup register for one call, notes in NOTES.md",
+   "compiles": 15,
+   "distance": 16,
+   "last_problem": "Spawn_1404FA580::Run: 16 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 18 48 89 74 24 20 57 48",
+   "best": true
+  }
+ ]
+}

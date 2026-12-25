@@ -11,8 +11,8 @@ public:
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    long volatile nUses;                        // 0x08
-    long volatile nWeaks;                       // 0x0C
+    long nUses;                        // 0x08
+    long nWeaks;                       // 0x0C
 };
 
 struct String_1400357E0
@@ -109,9 +109,20 @@ struct Spawn_1404FA580
     void Run(const Matrix_1404BA490* pMatrix);
 };
 
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
+// non-original: stands for inlined code whose byte buffer the compiler dropped again; it frees the home slots as the original has them.
+__forceinline void DroppedBuffer_1404FA580(int n) { char aBuffer[16]; aBuffer[n & 15] = 0; }
+
 // 0x00000001404FA580
 void Spawn_1404FA580::Run(const Matrix_1404BA490* pMatrix)
 {
+    DroppedBuffer_1404FA580(3);
+       // non-original: no code, see ScopeObject
     const unsigned char nLayer = !pDesc->bHidden;
     Instance_14152C930* pInstance = sub_00000001407EA880();
     const Desc_1404FA580& tDesc = *pDesc;
