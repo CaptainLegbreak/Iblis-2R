@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141280C50",
+ "target": "compile_bracket_backtrackingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_get_compiler_error, sljit_set_compiler_memory_error, sljit_alloc_memory, sljit_set_label, bracketend, no_alternatives, set_jumps, add_jump, add_label_addr, free_stack, allocate_read_only_data"
+ ],
+ "functions_verified": [
+  "0x0000000141280C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9daa2885df0151b9f05875e5575533c460a8d4847d43f01e9b91de9fe7a5e48c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:38:47",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 compile_bracket_backtrackingpath: ours is 6445 bytes, the original is 6397 bodies not compared (no marker and not used by the target): sljit_get_compiler_error,",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 compile_bracket_backtrackingpath: ours is 6445 bytes, the original is 6397 bodies not compared (no marker and not used by the target): sljit_get_compiler_error,"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140755C00",
+ "target": "sub_0000000140755C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalFile_14012F310::Get, OptionalFile_14012F310::~OptionalFile_14012F310, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, GetInterfaceSlot_140755C00, FileLock_140755C00::FileLock_140755C00, FileLock_140755C00::~FileLock_140755C00, Lock_140755C00::Lock_140755C00, Lock_140755C00::~Lock_140755C00, IsBusy"
+ ],
+ "functions_verified": [
+  "0x0000000140755C00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb5",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xfb",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e8987f83b4db8890544d2b3675188a0aa159147ccb806b6d44fdbd4617126d97",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:38:07",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

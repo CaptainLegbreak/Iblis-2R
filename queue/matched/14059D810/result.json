@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059D810",
+ "target": "sub_000000014059D810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, JsonValue::End, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, FindAt, JsonDocument::HasParseError, JsonDocument::JsonDocument, JsonDocument::~JsonDocument, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, MemoryFile::MemoryFile, EncodedInputStream::EncodedInputStream, ReadFloat, ReadNumber, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x000000014059D810"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d4",
+   "callee": "0x000000014059C390",
+   "name": "sub_000000014059C390",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0",
+   "bytes": "c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "66fd5257ad034051ab8c735f835a5a5ed869e2f573580e8cc7889ae41126ae36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:46:46",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

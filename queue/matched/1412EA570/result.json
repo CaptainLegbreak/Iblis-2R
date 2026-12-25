@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412EA570",
+ "target": "sub_00000001412EA570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, Timer_141286450::Timer_141286450, Iterator_1412EA570::SkipEmpty, Iterator_1412EA570::operator++, VisitScope_1412EA570::VisitScope_1412EA570, VisitScope_1412EA570::~VisitScope_1412EA570, Map_1412EA570::begin, Listeners_1412EA570::CallAll"
+ ],
+ "functions_verified": [
+  "0x0000000140EE5BE8",
+  "0x00000001412EA570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2e78fb21785c60243ad03e6a859b376a6e43b61c0b889d45df709fa8b631552f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:34:32",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 sub_00000001412EA570: ours is 195 bytes, the original is 323 bodies not compared (no marker and not used by the target): Iterator_1412EA570::SkipEmpty, Iterator",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_00000001412EA570: ours is 195 bytes, the original is 323 bodies not compared (no marker and not used by the target): Iterator_1412EA570::SkipEmpty, Iterator"
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:51:11Z",
+   "released": "2026-12-25 01:53:16Z",
+   "reason": "1 byte: this in rbp and the third argument in r14 where the original has r13 and rbp (this last in line). The same source shape is EQUAL for one, two and four arguments (0x1412AB2E0, 0x141286640, 0x1412EA800) and for the general form (0x1412D5250). Copies of the arguments, references, a template, a member function, guard and iterator forms change nothing",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001412EA570: ours is 322 bytes, the original is 323",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

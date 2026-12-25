@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014045D7D0",
+ "target": "sub_000000014045D7D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_ChangeModeAndTargetCoordinates, DATATBLS_GetDataTables, StateBits, GetVersion, EnableState, UNITS_GetRoomAt, D2GAME_SpawnMonster, EVENT_FreeThinkEvents, AITACTICS_Idle, AITACTICS_IdleInNeutralMode"
+ ],
+ "functions_verified": [
+  "0x000000014045D7D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3e9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x40f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "01cf89c406a2756880db901a5dca75332b767333fd62673889f53c7e2d812574",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:34:04",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

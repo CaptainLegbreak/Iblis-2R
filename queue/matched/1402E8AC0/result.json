@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402E8AC0",
+ "target": "sub_00000001402E8AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::operator=, Account_1402E8AC0::operator=, H::?$Array_1402E8AC0::clear, ClientQueue::Reset, CLIENTS_Allocate, GetSystemTimeNanoseconds"
+ ],
+ "functions_verified": [
+  "0x00000001402E8AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9287551f2908ab6db56512ef2eb24455af592bb1433d50ac2a3d03f1e099966f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:45:10",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

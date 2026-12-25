@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014128E230",
+ "target": "Registry_14128E230::sub_000000014128E230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, Handler_14128E230::Handler_14128E230, UHandler_14128E230::?$SharedRef::?$SharedRef, UHandler_14128E230::?$SharedRef::?$SharedRef, UHandler_14128E230::?$SharedRef::~?$SharedRef, UHandler_14128E230::?$SharedRef::Swap, UHandler_14128E230::?$SharedRef::operator=, State_14128E230::State_14128E230, State_14128E230::~State_14128E230, Text_14128D760::~Text_14128D760, ObjectRef_14128E230::ObjectRef_14128E230, UState_14128E230::?$SharedRef::?$SharedRef, UState_14128E230::?$SharedRef::?$SharedRef, UState_14128E230::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, PEAX::?$ParamHold::?$ParamHold, PEAUContext_14128E230::?$ParamHold::?$ParamHold, MakeShared, MakeShared, ?0$$V, ?0PEAUSource_141314000"
+ ],
+ "functions_verified": [
+  "0x000000014128E230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0bfe319b9b3bd9bbaa1fa0766b74d14cac26660dbbae905bc18499ce4fe0af67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:48:38",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "claimed": "2026-12-22T11:03:30Z",
+   "released": "2026-12-22T11:25:00Z",
+   "reason": "reads stack args from locals at entry (hoisted copies) + r12/rdi swap; best 847/821 vs 815",
+   "compiles": 12,
+   "distance": 1005,
+   "last_problem": "Registry_14128E230::sub_000000014128E230: ours is 501 bytes, the original is 815",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

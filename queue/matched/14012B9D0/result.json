@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012B9D0",
+ "target": "sub_000000014012B9D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMode"
+ ],
+ "functions_verified": [
+  "0x000000014012B9D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3704a7deb1c8f6055f1832e286522215634b1fdf7296d7b25bbc2076a66d27e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:36:34",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E0050",
+ "target": "sub_00000001401E0050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, UnitRef_1401E0050::Get, CursorOf, GetCursorItem, ITEMS_GetPage, UPosition_1401B23C0::?$_Optional_destruct_base::?$_Optional_destruct_base, UPosition_1401B23C0::?$_Optional_construct_base::?$_Optional_construct_base, UPosition_1401B23C0::?$optional::?$optional"
+ ],
+ "functions_verified": [
+  "0x00000001401E0050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7811f6383931d5889408fcb7904bc094e6b375e3c653b3c9ad7494496c5919cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:48:22",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012D240",
+ "target": "sub_000000014012D240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_14012D240, Event_14012D240::Event_14012D240, Event_14012D240::~Event_14012D240, MakePanelEvent, SetPanel_14012D240, GetPetUnitId"
+ ],
+ "functions_verified": [
+  "0x000000014012D240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "85c02c85ab6789d57e818cc8d83a90d954962ee7e0f1dfec87f70402b3130d4b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:43:06",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:12:06Z",
+   "released": "2026-12-22 13:20:32Z",
+   "reason": "1 to 4 instructions off, see notes",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_000000014012D240+0x7f: g_0000000141D22448 is marked 0x141d22448 but the original uses 0x128cb9204. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}

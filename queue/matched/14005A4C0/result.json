@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014005A4C0",
+ "target": "sub_000000014005A4C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, Shared_141299B40::Shared_141299B40"
+ ],
+ "functions_verified": [
+  "0x000000014005A4C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x73",
+   "callee": "0x0000000141299B40",
+   "name": "",
+   "argument": 4,
+   "removed": "mov r9d, dword ptr [rax]",
+   "bytes": "448b08"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "512c265c352b7c412040eb53d0db9701f21cb4fb292c6a8acfb5ea44ff7b8c6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:48:40",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 18,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:10:24Z",
+   "released": "2026-12-22 11:17:21Z",
+   "reason": "5 bytes off: 0x141299B40 arg 3 is unused and dropped by LTCG (r9 never set at 0x14005A633, written before read in the callee); not yet in ltcg_dropped_args.json",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_000000014005A4C0: ours is 240 bytes, the original is 235",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:54:08"
+}
