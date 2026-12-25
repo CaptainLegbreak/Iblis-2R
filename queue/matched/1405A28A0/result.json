@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001405A28A0",
  "target": "sub_00000001405A28A0",
  "problems": [
@@ -47,5 +47,7 @@
    "last_problem": "has a local that is set and never read (index); the cleaned source follows.",
    "reason": "verifier (claude) sent it back: has a local that is set and never read (index); the cleaned source follows."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:59:13"
 }

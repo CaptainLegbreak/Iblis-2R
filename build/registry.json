@@ -153188,6 +153188,12 @@
 "source": "definition in 0x00000001405A1670",
 "text": "void sub_00000001405A1670(OwnerRef_1405A1670 pOwner, Entity nEntity);"
 },
+"0x00000001405A28A0": {
+"name": "sub_00000001405A28A0",
+"proto": "void(Owner*)",
+"source": "definition in 0x00000001405A28A0",
+"text": "void sub_00000001405A28A0(Owner* self);"
+},
 "0x00000001405A3E80": {
 "name": "sub_00000001405A3E80",
 "proto": "Component_1405A3E80&(entt :: registry&,entt :: entity,Component_1405A3E80 const&)",
@@ -163757,7 +163763,7 @@
 "0x000000014066B4D0": {
 "name": "sub_000000014066B4D0",
 "proto": "void*()",
-"source": "declarations in 46 unit(s)",
+"source": "declarations in 47 unit(s)",
 "text": "void* sub_000000014066B4D0();"
 },
 "0x000000014066B9A0": {
@@ -238829,7 +238835,7 @@
 "0x0000000140E80C40": {
 "name": "sub_0000000140E80C40",
 "proto": "void(Object_140953100*,int)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "void sub_0000000140E80C40(Object_140953100* pObject, int nFlags);"
 },
 "0x0000000140E80CF0": {
