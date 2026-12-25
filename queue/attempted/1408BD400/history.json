@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:22:01Z",
+  "released": "2026-12-25 01:22:14Z",
+  "reason": "8 instructions off: the callback's node pointer sits in rdi, the original keeps it in r14 and loads the node over it (mov r14,[r14]); and the string body's length store stands two instructions early. noalias on 0x1408E0E50 gives the tail call; extern text at 0x14166F798 keeps strlen",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_00000001408BD400: ours is 436 bytes, the original is 438",
+  "best": true
+ }
+]
