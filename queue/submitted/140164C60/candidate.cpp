@@ -16,25 +16,28 @@ struct Heap_140164C60
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141998D18[];   // 0x0000000141998D18
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 
 struct Event_140164C60
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140164C60(unsigned long long nTargetName, unsigned long long nActionName)
     {
         nTarget = nTargetName;
+        pData = nullptr;
+        bEnabled = true;
         nAction = nActionName;
     }
 
     ~Event_140164C60()
     {
         if (pData)
-            reinterpret_cast<Heap_140164C60*>(g_0000000141998D18)->Free(pData);
+            reinterpret_cast<Heap_140164C60*>(&g_0000000141998D18)->Free(pData);
     }
 };
 
@@ -73,7 +76,6 @@ struct Unit_140164C60
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -98,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_140164C60 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140164C60(HashName_140164C60("PanelManager"), HashName_140164C60("OpenPanel"));
+    return Event_140164C60(HashName_140164C60("PanelManager"), HashName_140164C60("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140164C60(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -122,7 +132,7 @@ static __forceinline bool SetPanel_140164C60(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -155,21 +165,8 @@ static __forceinline bool SetPanel_140164C60(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140164C60("PanelManager");
-        Event_140164C60 tEvent(nTarget, nAction);
+        Event_140164C60 tEvent = MakePanelEvent(bOpen);
+//
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -187,18 +184,18 @@ struct PanelState_140164C60
     int bRemember;                          // 0x04
     int bOpen;                              // 0x08
 };
-extern PanelState_140164C60 g_00000001419EB870[32];   // 0x00000001419EB870
-bool sub_0000000140090750(int nPanel, bool bNotify);   // 0x0000000140090750
+extern PanelState_140164C60 g_00000001418FC800[32];   // 0x00000001418FC800
+void sub_0000000140090750(int nPanel, int bOpen);   // 0x0000000140090750
 
 // Closes panel 9 and opens every panel that was remembered as open.
 // 0x0000000140164C60
 void sub_0000000140164C60()
 {
-    if (sub_00000001400A03E0(9))
+    if (g_0000000141DDF000[9])
         SetPanel_140164C60(9, PANEL_CLOSE, false);
     for (unsigned int i = 0; i < 32; ++i)
     {
-        if (g_00000001419EB870[i].bOpen)
+        if (g_00000001418FC800[i].bOpen)
             sub_0000000140090750(i, false);
     }
 }
