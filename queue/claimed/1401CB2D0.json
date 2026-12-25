@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001401CB2D0",
+ "chat": "2r-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 06:36:35Z",
+ "batch": "2r-c104-20261225063635",
+ "size": 490,
+ "name": "SKILLDESC_AddAttackInfo",
+ "file": "Source/D2Client/UI/SkillDesc.cpp",
+ "via": "va"
+}
