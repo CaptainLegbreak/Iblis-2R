@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141286640",
+ "target": "sub_0000000141286640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, Timer_141286450::Timer_141286450, Iterator_141286640::SkipEmpty, Iterator_141286640::operator++, VisitScope_141286640::VisitScope_141286640, VisitScope_141286640::~VisitScope_141286640"
+ ],
+ "functions_verified": [
+  "0x00000001404ABB48",
+  "0x0000000141286640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4392b6f92015e5eb850846952203bd9269421a4ee093980b714fa994e61f2455",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:49:20",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "1 sub_0000000141286640: ours is 193 bytes, the original is 298 bodies not compared (no marker and not used by the target): Iterator_141286640::SkipEmpty, Iterator",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 sub_0000000141286640: ours is 193 bytes, the original is 298 bodies not compared (no marker and not used by the target): Iterator_141286640::SkipEmpty, Iterator"
+  }
+ ]
+}

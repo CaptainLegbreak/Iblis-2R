@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412D5710",
+ "target": "sub_00000001412D5710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, Timer_141286450::Timer_141286450, Iterator_1412D5710::SkipEmpty, Iterator_1412D5710::operator++, VisitScope_1412D5710::VisitScope_1412D5710, VisitScope_1412D5710::~VisitScope_1412D5710"
+ ],
+ "functions_verified": [
+  "0x00000001409E9B8C",
+  "0x00000001412D5710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "499a4635d5c216806e5ab379b8acc63754fabaa0c1c38b90c452c699710225bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:49:24",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
