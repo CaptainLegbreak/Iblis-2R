@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140166740",
+ "target": "sub_0000000140166740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140166740, Event_140166740::Event_140166740, Event_140166740::~Event_140166740, IsFeatureEnabled, SetPanel_140166740"
+ ],
+ "functions_verified": [
+  "0x0000000140166740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c7e8df1eccb790ec7c3afaeeb952a118bf199450e14ee6def230b95e9935d44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:21:26",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane10",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140166740: ours is 452 bytes, the original is 450 bodies not compared (no marker and not used by the target): HashName_140166740, Event_140166740::Ev",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140166740: ours is 452 bytes, the original is 450 bodies not compared (no marker and not used by the target): HashName_140166740, Event_140166740::Ev"
+  }
+ ]
+}
