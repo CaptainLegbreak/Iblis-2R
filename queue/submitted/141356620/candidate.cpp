@@ -479,7 +479,7 @@ struct Object_14135BD00
 };
 struct Object15_141356620
 {
-    virtual void* sub_00000001413EADC0(unsigned int nFlags);   // 0x00000001413EADC0
+    virtual void* sub_000000014135C0D0(unsigned int nFlags);   // 0x000000014135C0D0
     ProtoString_ProtoMerge tUnknownFields;  // 0x08
     unsigned int nHasBits;                           // 0x30
     int nCachedSize;                        // 0x34
@@ -503,7 +503,7 @@ struct Object15_141356620
 };
 struct Object16_141356620
 {
-    virtual void* sub_00000001413EB580(unsigned int nFlags);   // 0x00000001413EB580
+    virtual void* sub_000000014135C870(unsigned int nFlags);   // 0x000000014135C870
     ProtoString_ProtoMerge tUnknownFields;  // 0x08
     unsigned int nHasBits;                           // 0x30
     int nCachedSize;                        // 0x34
@@ -519,37 +519,27 @@ struct Object16_141356620
 void sub_0000000141356470();   // 0x0000000141356470
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
-static struct IProvider* g_0000000141D21618;   // 0x0000000141D21618
-static struct IProvider* g_0000000141D21598;   // 0x0000000141D21598
-static struct IProvider* g_0000000141D215B8;   // 0x0000000141D215B8
-static struct IProvider* g_0000000141D215E0;   // 0x0000000141D215E0
-static struct IProvider* g_0000000141D21610;   // 0x0000000141D21610
-static struct IProvider* g_0000000141D215F0;   // 0x0000000141D215F0
-static struct IProvider* g_0000000141D21600;   // 0x0000000141D21600
-static struct IProvider* g_0000000141D215A8;   // 0x0000000141D215A8
-static struct IProvider* g_0000000141D215F8;   // 0x0000000141D215F8
+static struct Message_141356470* g_0000000141D21618;   // 0x0000000141D21618
+static struct Message_141356470* g_0000000141D21598;   // 0x0000000141D21598
+static struct Message_141356470* g_0000000141D215B8;   // 0x0000000141D215B8
+static struct Message_141356470* g_0000000141D215E0;   // 0x0000000141D215E0
+static struct Message_141356470* g_0000000141D21610;   // 0x0000000141D21610
+static struct Message_141356470* g_0000000141D215F0;   // 0x0000000141D215F0
+static struct Message_141356470* g_0000000141D21600;   // 0x0000000141D21600
+static struct Message_141356470* g_0000000141D215A8;   // 0x0000000141D215A8
+static struct Message_141356470* g_0000000141D215F8;   // 0x0000000141D215F8
 static struct Message_141356470* g_0000000141D21620;   // 0x0000000141D21620
-static struct IProvider* g_0000000141D215B0;   // 0x0000000141D215B0
-static struct IProvider* g_0000000141D215D0;   // 0x0000000141D215D0
-static struct IProvider* g_0000000141D215C0;   // 0x0000000141D215C0
-static struct IProvider* g_0000000141D21628;   // 0x0000000141D21628
+static struct Message_141356470* g_0000000141D215B0;   // 0x0000000141D215B0
+static struct Message_141356470* g_0000000141D215D0;   // 0x0000000141D215D0
+static struct Message_141356470* g_0000000141D215C0;   // 0x0000000141D215C0
+static struct Message_141356470* g_0000000141D21628;   // 0x0000000141D21628
 static struct Message_141356470* g_0000000141D215D8;   // 0x0000000141D215D8
-static struct IProvider* g_0000000141D21608;   // 0x0000000141D21608
+static struct Message_141356470* g_0000000141D21608;   // 0x0000000141D21608
 static struct Message_1413EAA70* default_instance_;   // 0x0000000141D215A0
-static struct IProvider* g_0000000141D215C8;   // 0x0000000141D215C8
-static struct IProvider* g_0000000141D215E8;   // 0x0000000141D215E8
+static struct Message_141356470* g_0000000141D215C8;   // 0x0000000141D215C8
+static struct Message_141356470* g_0000000141D215E8;   // 0x0000000141D215E8
 void protobuf_AddDesc_rpc_external_2fv1_2fcharacter_2eproto();   // 0x0000000141356620
 
-// Points the default instance at the default instances of its message fields.
-struct Links1_141356620
-{
-    __forceinline void InitAsDefaultInstance()
-    {
-        if (g_0000000141D215D8 == nullptr)
-            protobuf_AddDesc_rpc_external_2fv1_2fcharacter_2eproto();
-        *(void**)((char*)this + 0x38) = (void*)g_0000000141D215D8;
-    }
-};
 extern bool g_0000000141E828D4;   // 0x0000000141E828D4
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
@@ -564,25 +554,24 @@ void protobuf_AddDesc_rpc_external_2fv1_2fcharacter_2eproto()
 #line 55
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     protobuf_AddDesc_rpc_external_2fheader_2eproto();
-    g_0000000141D21618 = (IProvider*)new Object_141356FA0;
-    g_0000000141D21598 = (IProvider*)new Object1_141356620;
-    g_0000000141D215B8 = (IProvider*)new Object2_141356620;
-    g_0000000141D215E0 = (IProvider*)new Object3_141356620;
-    g_0000000141D21610 = (IProvider*)new Object4_141356620;
-    g_0000000141D215F0 = (IProvider*)new Object5_141356620;
-    g_0000000141D21600 = (IProvider*)new Object_1413586C0;
-    g_0000000141D215A8 = (IProvider*)new Object6_141356620;
-    g_0000000141D215F8 = (IProvider*)new Object7_141356620;
+    g_0000000141D21618 = (Message_141356470*)new Object_141356FA0;
+    g_0000000141D21598 = (Message_141356470*)new Object1_141356620;
+    g_0000000141D215B8 = (Message_141356470*)new Object2_141356620;
+    g_0000000141D215E0 = (Message_141356470*)new Object3_141356620;
+    g_0000000141D21610 = (Message_141356470*)new Object4_141356620;
+    g_0000000141D215F0 = (Message_141356470*)new Object5_141356620;
+    g_0000000141D21600 = (Message_141356470*)new Object_1413586C0;
+    g_0000000141D215A8 = (Message_141356470*)new Object6_141356620;
+    g_0000000141D215F8 = (Message_141356470*)new Object7_141356620;
     g_0000000141D21620 = (Message_141356470*)new Object8_141356620;
-    g_0000000141D215B0 = (IProvider*)new Object9_141356620;
-    g_0000000141D215D0 = (IProvider*)new Object10_141356620;
-    g_0000000141D215C0 = (IProvider*)new Object11_141356620;
-    g_0000000141D21628 = (IProvider*)new Object12_141356620;
+    g_0000000141D215B0 = (Message_141356470*)new Object9_141356620;
+    g_0000000141D215D0 = (Message_141356470*)new Object10_141356620;
+    g_0000000141D215C0 = (Message_141356470*)new Object11_141356620;
+    g_0000000141D21628 = (Message_141356470*)new Object12_141356620;
     g_0000000141D215D8 = (Message_141356470*)new Object13_141356620;
-    g_0000000141D21608 = (IProvider*)new Object14_141356620;
+    g_0000000141D21608 = (Message_141356470*)new Object14_141356620;
     default_instance_ = (Message_1413EAA70*)new Object_14135BD00;
-    g_0000000141D215C8 = (IProvider*)new Object15_141356620;
-    g_0000000141D215E8 = (IProvider*)new Object16_141356620;
-    ((Links1_141356620*)default_instance_)->InitAsDefaultInstance();
+    g_0000000141D215C8 = (Message_141356470*)new Object15_141356620;
+    g_0000000141D215E8 = (Message_141356470*)new Object16_141356620;
     sub_00000001409F2570((void (*)())&sub_0000000141356470);
 }
