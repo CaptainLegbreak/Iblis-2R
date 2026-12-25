@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F70DF0",
+ "target": "sub_0000000140F70DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Offset3_140F70DF0::Offset3_140F70DF0, Region_140F70DF0::Region_140F70DF0"
+ ],
+ "functions_verified": [
+  "0x0000000140F70DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fa23ae90d75d5096b0dcc565b72f74aae4a36b52431841464349df6ff4a115c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:40:09",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
