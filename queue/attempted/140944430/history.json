@@ -9,5 +9,16 @@
   "distance": 15,
   "last_problem": "sub_0000000140944430: 15 byte(s) differ, first at +0x56: ours 79 63 49 8b 07 48 89 74 / original 49 8b 17 79 60 48 89 74",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:55Z",
+  "released": "2026-12-25 04:40:45Z",
+  "reason": "8 left (was 11): pair address in rcx for rax and the inner loop's counter and pointer in rdi/rbx swapped; an empty loop behind (int)(long long)pThis helped",
+  "compiles": 1,
+  "distance": 8,
+  "last_problem": "sub_0000000140944430: 8 byte(s) differ, first at +0x62: ours cb 48 03 cd 48 89 7c 24 / original c3 48 03 c5 48 89 7c 24",
+  "best": true
  }
 ]

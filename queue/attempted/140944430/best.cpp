@@ -1,5 +1,6 @@
 // Sets the pair array's count. Growing reserves room first (half again plus 8 once it has storage) and constructs
 // the new pairs in place; shrinking only lowers the count. Returns false when the room can't be had.
+#include <iso646.h>
 void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
 
 struct Entry_14077ED80
@@ -57,6 +58,7 @@ bool sub_0000000140944430(PairArray_0000000140944430* pThis, unsigned int nCount
     construct:
         int nDiff = (int)(nSize - nCount);
         Pair_0000000140944430* pData = pThis->pData;
+if ((int)(long long)pThis) { for (int nOnce = 1; nOnce < 2; ++nOnce) { } }
         if (nDiff < 0)
         {
             Pair_0000000140944430* pPair = pData + nCount + nDiff;
@@ -73,3 +75,4 @@ bool sub_0000000140944430(PairArray_0000000140944430* pThis, unsigned int nCount
     pThis->nSize = nCount;
     return true;
 }
+
