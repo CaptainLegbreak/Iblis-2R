@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "Sender_14131CB90::Send: ours is 646 bytes, the original is 644 bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_orde",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Sender_14131CB90::Send: ours is 646 bytes, the original is 644 bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_orde"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:14:06Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "91923 calls virtual slot 4 of the client (returns {8 bytes, string}) and 0x1412E87A0 to print it: done in best.cpp. Left: the original loads tShared.p into rcx and the vtable into rdx, ours p into r9 (8 lines). Its sibling 14131CE20 is matched. Tried operator->, get(), references, helper functions, a local pointer",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "Sender_14131CB90::Send: ours is 647 bytes, the original is 644",
+  "best": true
  }
 ]

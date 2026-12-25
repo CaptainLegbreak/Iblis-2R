@@ -26,10 +26,10 @@ extern D2GetSystemTimeFn g_0000000141C2D868; // 0x0000000141C2D868
 
 struct Manager
 {
-    unsigned char pad0[0x554418];
-    int64_t nDelay; // 0x554418
+    unsigned char pad0[0x553F48];
+    int64_t nDelay; // 0x553F48
     unsigned char pad1[0x08];
-    int64_t nBaseTime; // 0x554428
+    int64_t nBaseTime; // 0x553F58
 };
 struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
@@ -45,7 +45,7 @@ int64_t sub_0000000140B89830()
     tTime.dwLow = tFileTime.dwLowDateTime;
     const uint64_t nNow = (tTime.qwValue - 0x19DB1DED53E8000) * 100;
     struct { int64_t v; } o_nLeftHeld;   // non-original: a one-member struct decides the register
-    o_nLeftHeld.v = pManager->nBaseTime + pManager->nDelay - nNow; int64_t nLeftLocal = o_nLeftHeld.v;
+    o_nLeftHeld.v = pManager->nDelay + pManager->nBaseTime - nNow; int64_t nLeftLocal = o_nLeftHeld.v;
     int64_t& nLeft = nLeftLocal;
     { if (nLeft > 0) return nLeft; return 0; }
 }

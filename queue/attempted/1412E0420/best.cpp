@@ -85,11 +85,12 @@ struct Object_1412E0420 : Base_1412E0420, SecondBase_1412E0420, ThirdBase_1412E0
     char unk0x028[8];
     Member30_1412E0420 t030;                // 0x30
     MemberA_1412E0420 t040;                 // 0x40
-    Registry_1412D66C0* pRegistry;          // 0x60
-    char unk0x068[8];
-    Vector_1412E0420 t070;                  // 0x70
-    MemberB_1412E0420 t088;                 // 0x88
-    MemberA_1412E0420 t0A8;                 // 0xA8
+    char unk0x060[8];
+    Registry_1412D66C0* pRegistry;          // 0x68
+    char unk0x070[8];
+    Vector_1412E0420 t070;                  // 0x78
+    MemberB_1412E0420 t088;                 // 0x90
+    MemberA_1412E0420 t0A8;                 // 0xB0
 
     Object_1412E0420();
     ~Object_1412E0420() override { sub_00000001412D66C0(pRegistry, (unsigned long long)static_cast<ThirdBase_1412E0420*>(this)); }

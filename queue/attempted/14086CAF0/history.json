@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_000000014086CAF0: ours is 421 bytes, the original is 422 bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Fu",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014086CAF0: ours is 421 bytes, the original is 422 bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Fu"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:14:06Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "one byte off: the original keeps pRef in rbx and pushes rsi in the prologue; ours swaps them. Tried order of locals, structs of one member, the copy as a function",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_000000014086CAF0: ours is 421 bytes, the original is 422",
+  "best": true
  }
 ]

@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_000000014135BD00: ours is 93 bytes, the original is 89",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014135BD00: ours is 93 bytes, the original is 89"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:24:04Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "only the store n30 = 0 is one instruction too late (the original has it before the default string's load). Tried order of statements; the old source used a barrier",
+  "compiles": 4,
+  "distance": 16,
+  "last_problem": "sub_000000014135BD00: 16 byte(s) differ, first at +0x41: ours 89 43 38 48 89 43 40 48 / original c7 43 30 00 00 00 00 48",
+  "best": true
  }
 ]

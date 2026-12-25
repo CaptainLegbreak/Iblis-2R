@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "??_GObject_1412DE110@@UEAAPEAXI@Z: 2 byte(s) differ, first at +0x8d: ours 50 e8 00 00 00 00 48 8d / original 48 e8 7d 8f d9 fe 48 8d",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ??_GObject_1412DE110@@UEAAPEAXI@Z: 2 byte(s) differ, first at +0x8d: ours 50 e8 00 00 00 00 48 8d / original 48 e8 7d 8f d9 fe 48 8d"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:59:02Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "the old source needed volatile in the base destructors; without it the vtable stores of the bases fall away",
+  "compiles": 5,
+  "distance": 1,
+  "last_problem": "data ??_7SecondBase_1412DE110@@6B@ would sit at 0x151856cd4, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
  }
 ]

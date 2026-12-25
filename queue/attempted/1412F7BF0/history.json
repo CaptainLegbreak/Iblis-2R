@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "??_GObject_1412F7BF0@@UEAAPEAXI@Z: 4 byte(s) differ, first at +0x8b: ours e8 00 00 00 e8 00 00 00 / original f0 00 00 00 e8 7c ce d8",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ??_GObject_1412F7BF0@@UEAAPEAXI@Z: 4 byte(s) differ, first at +0x8b: ours e8 00 00 00 e8 00 00 00 / original f0 00 00 00 e8 7c ce d8"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:04:23Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "the old source used volatile; members from 0x160 on are 8 higher in 91923",
+  "compiles": 1,
+  "distance": 9,
+  "last_problem": "??_GObject_1412F7BF0@@UEAAPEAXI@Z: 9 byte(s) differ, first at +0x45: ours 60 01 00 00 e8 00 00 00 / original 68 01 00 00 e8 12 c3 d6",
+  "best": true
  }
 ]

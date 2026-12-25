@@ -114,26 +114,33 @@ struct Text_14131CB90
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_14131CB90& Append(const char* pText, unsigned long long nLength) { return *(Text_14131CB90*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Text_14131CB90& tText)
 {
     return *sub_00000001402DD770(&tStream, tText.pData, tText.nSize);
 }
 
+// Where a client is: a kind and its text.
+struct Address_14131CB90
+{
+    unsigned long long n00;                 // 0x00
+    Text_14131CB90 tText;                   // 0x08
+};
+sub_00000001402DD770_Stream* sub_00000001412E87A0(sub_00000001402DD770_Stream* pStream, void* pSource);   // 0x00000001412E87A0
+inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Address_14131CB90& tAddress)
+{
+    return *sub_00000001412E87A0(&tStream, (void*)&tAddress);
+}
 struct Client_14131CB90
 {
     virtual bool IsConnected();
     virtual void Close();
     virtual void Send(const char* pData, unsigned long long nSize);
     virtual void Slot3();
-    virtual void Slot4();
+    virtual Address_14131CB90 GetAddress();
     virtual void Slot5();
     virtual unsigned long long GetPending();
 };
-Text_14131CB90 sub_00000001413AA450(Client_14131CB90* pClient);   // 0x00000001413AA450
-// iblis: differs written as the function that returns the string, which is the same call
 
 // The shared counts of a client.
 struct Counts_14131CB90
@@ -192,6 +199,8 @@ struct Shared_14131CB90
         if (pCounts)
             pCounts->Release();
     }
+    __forceinline Client_14131CB90* operator->() const { return p; }
+    __forceinline Client_14131CB90& operator*() const { return *p; }
 };
 struct FunctionStorage;
 extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
@@ -268,6 +277,9 @@ struct Sender_14131CB90
     void Send(const StringView& tData);
 };
 // Sends the data when the client is still there and connected.
+static __forceinline Address_14131CB90 Describe(const Shared_14131CB90& t) { return t.p->GetAddress(); }
+static __forceinline Address_14131CB90 Describe2(Client_14131CB90* p) { return p->GetAddress(); }
+static __forceinline Address_14131CB90 Describe3(Client_14131CB90& t) { return t.GetAddress(); }
 // 0x000000014131CB90
 void Sender_14131CB90::Send(const StringView& tData)
 {
@@ -276,7 +288,7 @@ void Sender_14131CB90::Send(const StringView& tData)
         return;
     if (!tShared.p->IsConnected())
     {
-        LOG_ERROR_14131CB90 << "Client " << sub_00000001413AA450(tShared.p) << " attempted to send while disconnected";
+        LOG_ERROR_14131CB90 << "Client " << Describe3(*tShared.p) << " attempted to send while disconnected";
         return;
     }
     Slot_14131CB90 tCallback(Bound_14131CB90{ this, &tShared });

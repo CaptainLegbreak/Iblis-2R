@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:59:02Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "only the order of the two loads 553F58 and 553F48 differs (2 bytes). Tried every order and signedness of the sum; the one-member struct is what fixes the rest",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48",
+  "best": true
  }
 ]

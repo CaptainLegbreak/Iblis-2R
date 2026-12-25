@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_0000000140B86250: 11 byte(s) differ, first at +0x3a: ours 8b 88 9c 81 50 00 41 83 / original 0f b6 88 9c 81 50 00 45 bodies not compared (no marker and not ",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B86250: 11 byte(s) differ, first at +0x3a: ours 8b 88 9c 81 50 00 41 83 / original 0f b6 88 9c 81 50 00 45 bodies not compared (no marker and not "
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:04:23Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "only registers r9/r10/r11 rotate in 7 bytes; the state at 0x50819C is a bool now. Tried one-member structs for each parameter and the callee's body in the unit",
+  "compiles": 3,
+  "distance": 7,
+  "last_problem": "sub_0000000140B86250: 7 byte(s) differ, first at +0x28: ours d8 48 8b 80 f8 b1 50 00 / original d0 48 8b 80 f8 b1 50 00",
+  "best": true
  }
 ]

@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_0000000140C56DC0: ours is 199 bytes, the original is 192 bodies not compared (no marker and not used by the target): Construct_140C56DC0",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140C56DC0: ours is 199 bytes, the original is 192 bodies not compared (no marker and not used by the target): Construct_140C56DC0"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:24:04Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "the store at +0x180 comes before the vtable in the original; exact only with a volatile vtable member, which the verifier refuses",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_0000000140C56DC0+0x55: g_00000001416AA158 is marked 0x1416aa158 but the original uses 0x140c56f99",
+  "best": true
  }
 ]

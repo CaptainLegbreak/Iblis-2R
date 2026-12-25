@@ -107,8 +107,9 @@ struct Object_1412DE110 : Base_1412DE110, SecondBase_1412DE110
     MemberV_1412DE110 t038;                 // 0x38
     MemberA_1412DE110 t048;                 // 0x48
     Message_141370340 t068;                 // 0x68
-    String_1412DE110 t0B0;                  // 0xB0
-    Function_1412DE110 t0D8;                // 0xD8
+    char unk0x0B0[8];
+    String_1412DE110 t0B8;                  // 0xB8
+    Function_1412DE110 t0E0;                // 0xE0
 
     Object_1412DE110();
     ~Object_1412DE110() override {}

@@ -56,15 +56,14 @@ struct Session_140B86250
     HashMap_140B95100 tServices;            // 0x00
     char pad48[0xF0 - 0x48];
     char aRequests[0x50819C - 0xF0];        // 0xF0
-    // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5).
-    std::atomic<int> nState;                // 0x50819C
+    std::atomic<bool> bActive;              // 0x50819C
 };
 struct Manager_140B86250
 {
-    char pad000000[0x50B4A8];
-    Session_140B86250* pSession;            // 0x50B4A8
-    char pad50B4B0[0x50B4D0 - 0x50B4B0];
-    void* pTarget;                          // 0x50B4D0
+    char pad000000[0x50B1F8];
+    Session_140B86250* pSession;            // 0x50B1F8
+    char pad50B200[0x50B220 - 0x50B200];
+    void* pTarget;                          // 0x50B220
 };
 
 // The manager's target, or the default instance's when it has none.
@@ -74,13 +73,13 @@ inline void* GetTarget(const Manager_140B86250* pManager)
     return pTarget ? pTarget : *(void**)((char*)Identity_default_instance_ + 0x20);
 }
 
-// When the manager's session is active (state 1) and the name isn't empty, hands the request on with the session's
+// When the manager's session is active and the name isn't empty, hands the request on with the session's
 // current service and the manager's target.
 // 0x0000000140B86250
 void sub_0000000140B86250(const Name_140B86250* pName, void* pArg2, int nArg3, bool bArg4, unsigned short nArg5, bool bArg6, bool bArg7, void* pArg8)
 {
     Manager_140B86250* pManager = (Manager_140B86250*)sub_0000000140B8B7B0();
-    if (pManager->pSession && pManager->pSession->nState.load() - 1 == 0 && pName->nSize)
+    if (pManager->pSession && pManager->pSession->bActive.load() && pName->nSize)
     {
         Session_140B86250* pSession = pManager->pSession;
         void* pService = sub_0000000140B95100(&pSession->tServices);

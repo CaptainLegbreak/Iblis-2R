@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_000000014086FF90: ours is 669 bytes, the original is 668 bodies not compared (no marker and not used by the target): Path_14086FF90::Path_14086FF90, Path_14",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014086FF90: ours is 669 bytes, the original is 668 bodies not compared (no marker and not used by the target): Path_14086FF90::Path_14086FF90, Path_14"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:14:06Z",
+  "released": "2026-12-25 00:41:15Z",
+  "reason": "same handle copy as 14086CAF0 inside a larger body: one register saved differently (668 against 669 bytes)",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_000000014086FF90: ours is 669 bytes, the original is 668",
+  "best": true
  }
 ]
