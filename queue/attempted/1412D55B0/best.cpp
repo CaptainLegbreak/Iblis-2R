@@ -1,29 +1,68 @@
-// Calls a virtual slot of the owner's first object and then of every object in its hash table, with the same three
-// arguments each time.
+struct D2FileTimeStrc
+{
+    unsigned int dwLowDateTime;
+    unsigned int dwHighDateTime;
+};
+union D2LargeIntegerStrc
+{
+    struct
+    {
+        unsigned int dwLowPart;
+        unsigned int dwHighPart;
+    };
+    long long nQuadPart;
+};
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
+extern D2GetSystemTimeFn g_0000000141C2D868;   // 0x0000000141C2D868
 
-void sub_00000001404ABB2C(void* pObject, void* pFirst, void* pSecond, int nThird);   // 0x00000001404ABB2C
-// iblis: differs the original reaches this call through a compiler vcall thunk
+inline long long GetSystemTimeNanoseconds()
+{
+    D2FileTimeStrc tTime;
+    g_0000000141C2D868(&tTime);
+    D2LargeIntegerStrc tValue;
+    tValue.dwHighPart = tTime.dwHighDateTime;
+    tValue.dwLowPart = tTime.dwLowDateTime;
+    return (tValue.nQuadPart - 116444736000000000ll) * 100;
+}
+
+// Measures how long an event's handlers take and logs a slow one when it goes out of scope.
+struct Timer_141286450
+{
+    const char* szEvent;                    // 0x00
+    unsigned int nStart;                    // 0x08: in milliseconds
+
+    Timer_141286450() : szEvent(nullptr), nStart((unsigned int)(GetSystemTimeNanoseconds() / 1000000)) {}
+    ~Timer_141286450();   // 0x0000000141286450
+};
+
+// The visited objects: slot 8 takes the arguments (called through its vcall thunk at 0x1404ABB2C).
+struct C_1404ABB2C
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8(void* pFirst, void* pSecond, int nThird);
+};
 
 struct Node_1412D55B0
 {
     Node_1412D55B0* pNext;                  // 0x00
-    void* pObject;                          // 0x08
+    C_1404ABB2C* pValue;                    // 0x08
 };
 
-// Walks every node of a chained hash table, bucket by bucket.
+// A bucket iterator: the node, its bucket and the end of the bucket array.
 struct Iterator_1412D55B0
 {
     Node_1412D55B0* pNode;
     Node_1412D55B0** ppBucket;
     Node_1412D55B0** ppEnd;
 
-    Iterator_1412D55B0(Node_1412D55B0** ppBuckets, unsigned long long nBuckets)
-        : pNode(*ppBuckets), ppBucket(ppBuckets), ppEnd(ppBuckets + nBuckets)
-    {
-        if ((unsigned long long)pNode <= 0)
-            Skip();
-    }
-    void Skip()
+    void SkipEmpty()
     {
         for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
@@ -32,36 +71,61 @@ struct Iterator_1412D55B0
                 break;
         }
     }
-    void Next()
+    Iterator_1412D55B0& operator++()
     {
-        Node_1412D55B0* pNextNode = pNode->pNext;
-        if (pNextNode)
-            pNode = pNextNode;
-        else
-        {
-            pNode = nullptr;
-            Skip();
-        }
+        if (pNode)
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
+        return *this;
     }
 };
 
-struct Owner_1412D55B0
+// Marks the group as being visited while it lives.
+struct VisitScope_1412D55B0
 {
-    char _unk0x00[8];
-    void* pFirst;                           // 0x08
-    unsigned long long nBuckets;            // 0x10
-    Node_1412D55B0** ppBuckets;             // 0x18
+    bool& bVisiting;
 
-    void Visit(void* pFirstArg, void* pSecondArg, int nThirdArg);
+    VisitScope_1412D55B0(bool& b) : bVisiting(b) { bVisiting = true; }
+    ~VisitScope_1412D55B0() { bVisiting = false; }
 };
 
-// 0x00000001412D55B0
-void Owner_1412D55B0::Visit(void* pFirstArg, void* pSecondArg, int nThirdArg)
+struct Group_1412D55B0
 {
-    if (pFirst)
-        sub_00000001404ABB2C(pFirst, pFirstArg, pSecondArg, nThirdArg);
-    if (!ppBuckets)
-        return;
-    for (Iterator_1412D55B0 it(ppBuckets, nBuckets); it.pNode; it.Next())
-        sub_00000001404ABB2C(it.pNode->pObject, pFirstArg, pSecondArg, nThirdArg);
+    void* pVtbl;                            // 0x00
+    C_1404ABB2C* pFirst;                    // 0x08
+    unsigned long long nBuckets;            // 0x10
+    Node_1412D55B0** ppBuckets;             // 0x18
+    char aUnknown20[0x10];
+    bool bVisiting;                         // 0x30
+};
+
+// Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
+__forceinline void CallAll_1412D55B0(Group_1412D55B0* pThis, void (C_1404ABB2C::*pfnVisit)(void*, void*, int), void* const& pFirst, void* const& pSecond, const int& nThird)
+{
+    Timer_141286450 tTimer;
+    if (pThis->pFirst)
+        (pThis->pFirst->*pfnVisit)(pFirst, pSecond, nThird);
+    VisitScope_1412D55B0 tScope(pThis->bVisiting);
+    if (pThis->ppBuckets)
+    {
+        Iterator_1412D55B0 it;
+        it.pNode = *pThis->ppBuckets;
+        it.ppBucket = pThis->ppBuckets;
+        it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+        // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+        if (it.pNode <= (Node_1412D55B0*)0)
+            it.SkipEmpty();
+        while (it.pNode)
+        {
+            (it.pNode->pValue->*pfnVisit)(pFirst, pSecond, nThird);
+            ++it;
+        }
+    }
+}
+
+// 0x00000001412D55B0
+void sub_00000001412D55B0(Group_1412D55B0* pThis, void* pFirst, void* pSecond, int nThird)
+{
+    CallAll_1412D55B0(pThis, &C_1404ABB2C::Slot8, pFirst, pSecond, nThird);
 }

@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "2 sub_00000001412EA570: ours is 195 bytes, the original is 323 bodies not compared (no marker and not used by the target): Iterator_1412EA570::SkipEmpty, Iterator",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_00000001412EA570: ours is 195 bytes, the original is 323 bodies not compared (no marker and not used by the target): Iterator_1412EA570::SkipEmpty, Iterator"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:51:11Z",
+  "released": "2026-12-25 01:53:16Z",
+  "reason": "1 byte: this in rbp and the third argument in r14 where the original has r13 and rbp (this last in line). The same source shape is EQUAL for one, two and four arguments (0x1412AB2E0, 0x141286640, 0x1412EA800) and for the general form (0x1412D5250). Copies of the arguments, references, a template, a member function, guard and iterator forms change nothing",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001412EA570: ours is 322 bytes, the original is 323",
+  "best": true
  }
 ]

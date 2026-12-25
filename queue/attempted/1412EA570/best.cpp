@@ -1,3 +1,40 @@
+struct D2FileTimeStrc
+{
+    unsigned int dwLowDateTime;
+    unsigned int dwHighDateTime;
+};
+union D2LargeIntegerStrc
+{
+    struct
+    {
+        unsigned int dwLowPart;
+        unsigned int dwHighPart;
+    };
+    long long nQuadPart;
+};
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
+extern D2GetSystemTimeFn g_0000000141C2D868;   // 0x0000000141C2D868
+
+inline long long GetSystemTimeNanoseconds()
+{
+    D2FileTimeStrc tTime;
+    g_0000000141C2D868(&tTime);
+    D2LargeIntegerStrc tValue;
+    tValue.dwHighPart = tTime.dwHighDateTime;
+    tValue.dwLowPart = tTime.dwLowDateTime;
+    return (tValue.nQuadPart - 116444736000000000ll) * 100;
+}
+
+// Measures how long an event's handlers take and logs a slow one when it goes out of scope.
+struct Timer_141286450
+{
+    const char* szEvent;                    // 0x00
+    unsigned int nStart;                    // 0x08: in milliseconds
+
+    Timer_141286450() : szEvent(nullptr), nStart((unsigned int)(GetSystemTimeNanoseconds() / 1000000)) {}
+    ~Timer_141286450();   // 0x0000000141286450
+};
+
 // The visited objects: slot 9 takes the arguments (called through its vcall thunk at 0x140EE5BE8).
 struct C_140EE5BE8
 {
@@ -45,34 +82,51 @@ struct Iterator_1412EA570
     }
 };
 
+// Marks the group as being visited while it lives.
+struct VisitScope_1412EA570
+{
+    bool& bVisiting;
+
+    VisitScope_1412EA570(bool& b) : bVisiting(b) { bVisiting = true; }
+    ~VisitScope_1412EA570() { bVisiting = false; }
+};
+
 struct Group_1412EA570
 {
     void* pVtbl;                            // 0x00
     C_140EE5BE8* pFirst;                    // 0x08
     unsigned long long nBuckets;            // 0x10
     Node_1412EA570** ppBuckets;             // 0x18
+    char aUnknown20[0x10];
+    bool bVisiting;                         // 0x30
 };
 
-// Passes the arguments on to the first member and then to every value in the map.
-// 0x00000001412EA570
-void sub_00000001412EA570(Group_1412EA570* pThis, void* pFirst, int nSecond, unsigned short nThird)
+// Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
+__forceinline void CallAll_1412EA570(Group_1412EA570* pThis, void (C_140EE5BE8::*pfnVisit)(void*, int, unsigned short), void* const& pFirst, const int& nSecond, const unsigned short& nThird)
 {
-    void (C_140EE5BE8::*pfnVisit)(void*, int, unsigned short) = &C_140EE5BE8::Slot9;
+    Timer_141286450 tTimer;
     if (pThis->pFirst)
         (pThis->pFirst->*pfnVisit)(pFirst, nSecond, nThird);
-    if (!pThis->ppBuckets)
-        return;
-    Iterator_1412EA570 it;
-    it.pNode = *pThis->ppBuckets;
-    it.ppBucket = pThis->ppBuckets;
-    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
-    // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
-    if (it.pNode <= (Node_1412EA570*)0)
-        it.SkipEmpty();
-    while (it.pNode)
+    VisitScope_1412EA570 tScope(pThis->bVisiting);
+    if (pThis->ppBuckets)
     {
-        (it.pNode->pValue->*pfnVisit)(pFirst, nSecond, nThird);
-        ++it;
+        Iterator_1412EA570 it;
+        it.pNode = *pThis->ppBuckets;
+        it.ppBucket = pThis->ppBuckets;
+        it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+        // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+        if (it.pNode <= (Node_1412EA570*)0)
+            it.SkipEmpty();
+        while (it.pNode)
+        {
+            (it.pNode->pValue->*pfnVisit)(pFirst, nSecond, nThird);
+            ++it;
+        }
     }
 }
 
+// 0x00000001412EA570
+void sub_00000001412EA570(Group_1412EA570* pThis, void* pFirst, int nSecond, unsigned short nThird)
+{
+    CallAll_1412EA570(pThis, &C_140EE5BE8::Slot9, pFirst, nSecond, nThird);
+}
