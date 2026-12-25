@@ -72,11 +72,29 @@ struct List_140296930;
 extern List_140296930* g_0000000141DEAB88;   // 0x0000000141DEAB88
 struct HashMap_1401406C0;
 void sub_000000014014ED20(void* pContext, void* pUnused, unsigned long long* pValue);   // 0x000000014014ED20
-void* sub_0000000140067470();   // 0x0000000140067470
+// iblis: differs its callers' view: the map, a value it never reads, and the value
 bool sub_0000000140143DA0(void*, void*, void*);   // 0x0000000140143DA0
 typedef void (*Callback_1401448C0)();
+struct Unit;
+struct UnitHashTable_140067470
+{
+    Unit* apBuckets[0x80];                  // 0x000
+};
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is the old build's
+extern UnitHashTable_140067470 g_0000000141DCF310[6];   // 0x0000000141DCF310
+extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
+extern int g_0000000141DEBCF0;   // 0x0000000141DEBCF0
 void sub_0000000140115DC0(void* pPanel, unsigned short nId, Callback_1401448C0 pfnCallback);   // 0x0000000140115DC0
-void sub_0000000140115DC0(Callback_1401448C0 pfnCallback);   // 0x0000000140115DC0
+
+inline Unit* GetUnit(int nId, int nType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nType], nId & 0x7F, nId, nType);
+}
+inline Unit* GetPanelUnit()
+{
+    return g_0000000141DEBCF0 ? GetUnit(g_0000000141DEBCEC, 1) : nullptr;
+}
 
 inline unsigned short FindId_140144720(List_140144720* pList, int nIndex)
 {
@@ -102,16 +120,15 @@ bool sub_0000000140144720(void* pUnused)
     int nMinimum = static_cast<Mode_140144720*>(g_0000000141D25648)[g_0000000141DEBC48].bExtended ? 2 : 3;
     if (sub_00000001401406C0(reinterpret_cast<HashMap_1401406C0*>((HashMap_1401406C0*)g_0000000141E076B0), nKey) < nMinimum)
         return false;
-    if (!sub_0000000140067470())
+    if (!GetPanelUnit())
         return false;
     int nIndex = sub_00000001401406C0(reinterpret_cast<HashMap_1401406C0*>((HashMap_1401406C0*)g_0000000141E076B0), nKey) - nMinimum;
     if (!g_0000000141DEAB88)
         return false;
     unsigned short nId = FindId_140144720(reinterpret_cast<List_140144720*>(g_0000000141DEAB88), nIndex);
     g_0000000141DEBC3C = nId;
-    sub_0000000140115DC0(sub_0000000140067470(), nId, reinterpret_cast<void(*)()>(sub_0000000140143DA0));
+    sub_0000000140115DC0(GetPanelUnit(), nId, reinterpret_cast<void(*)()>(sub_0000000140143DA0));
     g_0000000141DEBC30 = true;
-    sub_0000000140115DC0(reinterpret_cast<void(*)()>(sub_0000000140143DA0));
     sub_0000000140B3AC60()->Free(g_0000000141DEBE58);
     g_0000000141DEBE58 = nullptr;
     unsigned long long nValue = 0;
