@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A7A810",
+ "target": "RuleBasedBreakIterator::sub_0000000140A7A810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): utext_nativeLength, Access, MapNativeIndexToUTF16, MapOffsetToNative, utext_previous32From"
+ ],
+ "functions_verified": [
+  "0x0000000140A7A810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e4b8dc3b8ae6c81d43737fd7a99d744697f7df563c2e16cd666bac8e6add7466",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:01:30",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
