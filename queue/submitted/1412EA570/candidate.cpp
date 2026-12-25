@@ -91,42 +91,57 @@ struct VisitScope_1412EA570
     ~VisitScope_1412EA570() { bVisiting = false; }
 };
 
-struct Group_1412EA570
+// The handlers by their number.
+struct Map_1412EA570
 {
-    void* pVtbl;                            // 0x00
-    C_140EE5BE8* pFirst;                    // 0x08
-    unsigned long long nBuckets;            // 0x10
-    Node_1412EA570** ppBuckets;             // 0x18
-    char aUnknown20[0x10];
-    bool bVisiting;                         // 0x30
-};
+    unsigned long long nBuckets;            // 0x00
+    Node_1412EA570** ppBuckets;             // 0x08
+    char aUnknown10[0x10];                  // 0x10
 
-// Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
-__forceinline void CallAll_1412EA570(Group_1412EA570* pThis, void (C_140EE5BE8::*pfnVisit)(void*, int, unsigned short), void* const& pFirst, const int& nSecond, const unsigned short& nThird)
-{
-    Timer_141286450 tTimer;
-    if (pThis->pFirst)
-        (pThis->pFirst->*pfnVisit)(pFirst, nSecond, nThird);
-    VisitScope_1412EA570 tScope(pThis->bVisiting);
-    if (pThis->ppBuckets)
+    __forceinline Iterator_1412EA570 begin()
     {
         Iterator_1412EA570 it;
-        it.pNode = *pThis->ppBuckets;
-        it.ppBucket = pThis->ppBuckets;
-        it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+        if (!ppBuckets)
+        {
+            it.pNode = nullptr;
+            it.ppBucket = ppBuckets + nBuckets;
+            it.ppEnd = ppBuckets + nBuckets;
+            return it;
+        }
+        it.pNode = *ppBuckets;
+        it.ppBucket = ppBuckets;
+        it.ppEnd = ppBuckets + nBuckets;
         // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
         if (it.pNode <= (Node_1412EA570*)0)
             it.SkipEmpty();
-        while (it.pNode)
-        {
-            (it.pNode->pValue->*pfnVisit)(pFirst, nSecond, nThird);
-            ++it;
-        }
+        return it;
     }
-}
+};
+struct Listeners_1412EA570
+{
+    C_140EE5BE8* pFirstListener;            // 0x00
+    Map_1412EA570 tHandlers;                // 0x08
+    bool bVisiting;                         // 0x28
+
+    // Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
+    __forceinline void CallAll(void (C_140EE5BE8::*pfnVisit)(void*, int, unsigned short), void* const& pFirst, const int& nSecond, const unsigned short& nThird)
+    {
+        Timer_141286450 tTimer;
+        if (pFirstListener)
+            (pFirstListener->*pfnVisit)(pFirst, nSecond, nThird);
+        VisitScope_1412EA570 tScope(bVisiting);
+        for (Iterator_1412EA570 it = tHandlers.begin(); it.pNode; ++it)
+            (it.pNode->pValue->*pfnVisit)(pFirst, nSecond, nThird);
+    }
+};
+struct Group_1412EA570
+{
+    void* pVtbl;                            // 0x00
+    Listeners_1412EA570 tListeners;         // 0x08
+};
 
 // 0x00000001412EA570
 void sub_00000001412EA570(Group_1412EA570* pThis, void* pFirst, int nSecond, unsigned short nThird)
 {
-    CallAll_1412EA570(pThis, &C_140EE5BE8::Slot9, pFirst, nSecond, nThird);
+    pThis->tListeners.CallAll(&C_140EE5BE8::Slot9, pFirst, nSecond, nThird);
 }
