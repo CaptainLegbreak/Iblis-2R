@@ -75,6 +75,7 @@ struct CodedOutput_141344420
     bool bHadError;                  // 0x18
     bool bAliasing;                  // 0x19
 
+    CodedOutput_141344420() {}
     CodedOutput_141344420(StringOutput_141344420* pStream)
         : pOutput(pStream), pBuffer(nullptr), nBufferSize(0), nTotalBytes(0), bHadError(false), bAliasing(false)
     {
@@ -124,8 +125,6 @@ struct Message_14133D7C0
     ::google::protobuf::uint32 field11_;                                      // 0x84
     ::google::protobuf::RepeatedPtrField<Msg_14133C670> field12_;             // 0x88
     ::google::protobuf::RepeatedPtrField<Msg_14133CE10> field13_;             // 0xA0
-    ::google::protobuf::string* field14_;                                     // 0xB8
-    ::google::protobuf::uint32 field15_;                                      // 0xC0
 
     inline ::google::protobuf::string* add_field1()
     {
@@ -211,28 +210,6 @@ struct Message_14133D7C0
     {
         return static_cast<Msg_14133CE10*>(sub_0000000141343670(&field13_));
     }
-    inline void set_has_field14()
-    {
-        _has_bits_[0] |= 0x00001000u;
-    }
-    inline ::google::protobuf::string* mutable_field14()
-    {
-        set_has_field14();
-        if (field14_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited())
-        {
-            void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-            field14_ = pMemory == NULL ? NULL : new (pMemory)::google::protobuf::string;
-        }
-        return field14_;
-    }
-    inline const ::google::protobuf::string& field14() const
-    {
-        return *field14_;
-    }
-    inline void set_has_field15()
-    {
-        _has_bits_[0] |= 0x00002000u;
-    }
 };
 
 // 0x000000014133D7C0
@@ -240,9 +217,29 @@ bool sub_000000014133D7C0(Message_14133D7C0* pThis, ::google::protobuf::io::Code
 {
     StringOutput_141344420 tUnknownString;
     tUnknownString.pVtbl = g_00000001416836C0;
-    // non-original: a volatile store, which keeps its place and its register
-    *(std::remove_reference_t<decltype((tUnknownString.pTarget))> volatile*)&tUnknownString.pTarget = &pThis->pMetadata;
-    CodedOutput_141344420 tUnknown(&tUnknownString);
+    tUnknownString.pTarget = &pThis->pMetadata;
+    CodedOutput_141344420 tUnknown;
+    void* pData;
+    tUnknown.pOutput = &tUnknownString;
+    tUnknown.pBuffer = nullptr;
+    tUnknown.nBufferSize = 0;
+    tUnknown.nTotalBytes = 0;
+    tUnknown.bHadError = false;
+    tUnknown.bAliasing = false;
+    {
+        OutputNext_141344420 pfNext = (OutputNext_141344420)tUnknown.pOutput->pVtbl[1];
+        if (pfNext(tUnknown.pOutput, &pData, &tUnknown.nBufferSize))
+        {
+            tUnknown.pBuffer = (unsigned char*)pData;
+            tUnknown.nTotalBytes += tUnknown.nBufferSize;
+        }
+        else
+        {
+            tUnknown.pBuffer = nullptr;
+            tUnknown.nBufferSize = 0;
+        }
+        tUnknown.bHadError = false;
+    }
 #define DO_(EXPRESSION) \
     if (!(EXPRESSION))  \
     goto failure
@@ -476,42 +473,6 @@ bool sub_000000014133D7C0(Message_14133D7C0* pThis, ::google::protobuf::io::Code
             }
             if (input->ExpectTag(106))
                 goto parse_field13;
-            if (input->ExpectTag(114))
-                goto parse_field14;
-            break;
-        }
-
-        // field 14 (string)
-        case 14:
-        {
-            if (tag == 114)
-            {
-            parse_field14:
-                DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                    input, pThis->mutable_field14()));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (input->ExpectTag(120))
-                goto parse_field15;
-            break;
-        }
-
-        // field 15 (UInt32)
-        case 15:
-        {
-            if (tag == 120)
-            {
-            parse_field15:
-                DO_((sub_00000001406A2250(input, &pThis->field15_)));
-                pThis->set_has_field15();
-            }
-            else
-            {
-                goto handle_unusual;
-            }
             if (input->ExpectAtEnd())
                 goto success;
             break;
