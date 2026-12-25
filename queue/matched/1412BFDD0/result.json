@@ -1,0 +1,103 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412BFDD0",
+ "target": "Queue_1412BFDD0::Queue_1412BFDD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Store_1412BFDD0, Node_1412BFDD0::Node_1412BFDD0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001412BFDD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2",
+   "loads": [
+    "lea r9d, [rdx + 0x10] -> 41b910000000"
+   ]
+  },
+  {
+   "at": "+0x21",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 4,
+   "removed": "lea r9d, [rdx + 0x10]",
+   "bytes": "448d4a10"
+  },
+  {
+   "at": "+0xc",
+   "callee": "0x0000000140B911F0",
+   "name": "sub_0000000140B911F0",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0x80",
+   "bytes": "48c744242080000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4d41120a3a30a603a2f687d1823b3353d2684f450ca8ba259a2b78a6031fe12b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:32:38",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:33:59Z",
+   "released": "2026-12-22 08:43:15Z",
+   "reason": "CAS temps at rsp+0x20 vs +0x30: the dropped allocator argument local of 140B911F0 is placed below them; see NOTES.md",
+   "compiles": 11,
+   "distance": 1032,
+   "last_problem": "Queue_1412BFDD0::Queue_1412BFDD0+0x1c: sub_0000000140B911F0 is marked 0x140b911f0 but the original uses 0x12954ba6d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:32:18Z",
+   "released": "2026-12-22 12:32:36Z",
+   "reason": "EQUAL with arguments 3 and 4 (counted from 0, r9 and [rsp+0x20]) of 0x0000000140B911F0 dropped, which is not reviewed yet: all ten call sites keep the fifth argument's slot (every frame is 0x10 larger than its locals) and store nothing in it; none sets r9; the callee writes the constants 0x80 (block count) and 0x10 (alignment) into the pool where it takes the block size from r8, so the link put the two constants every caller passes into it; agrees with the proposal for 0x140B9DF70; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "Queue_1412BFDD0::Queue_1412BFDD0: ours is 244 bytes, the original is 228",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 07:39:09Z",
+   "released": "2026-12-24 07:42:21Z",
+   "reason": "equal with 0x140B911F0 argument 1 in the dropped-argument table (requested); pass 0x80 and 0x10 for the last two",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Store_1412BFDD0, Node_1412BFDD0::Node_1412BFDD0, operator new"
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:01:03Z",
+   "released": "2026-12-24 08:02:31Z",
+   "reason": "equal; waits only for 0x140B911F0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Store_1412BFDD0, Node_1412BFDD0::Node_1412BFDD0, operator new"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:34:42"
+}

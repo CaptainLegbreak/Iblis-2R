@@ -1,0 +1,105 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E69260",
+ "target": "Builder_140E69260::sub_0000000140E69260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140E69260, operator new, Dest_140E69260::Dest_140E69260, Dest_140E69260::Dest_140E69260, SmallArray_140E6B8E0::SmallArray_140E6B8E0, SmallArray_140E6B8E0::~SmallArray_140E6B8E0, SmallArray_140E6B8E0::IsHeap, SmallArray_140E6B8E0::Count, SmallArray_140E6B8E0::SetCount, SmallArray_140E6B8E0::Capacity, SmallArray_140E6B8E0::Elements, SmallArray_140E6B8E0::Reserve, SmallArray_140E6B8E0::Grow, SmallArray_140E6B8E0::Add, Slice_140E69260::Slice_140E69260, Slice_140E69260::At, Slice_140E69260::Slice_140E69260, DestSlice_140E69260::DestSlice_140E69260, DestSlice_140E69260::DestSlice_140E69260, CopyArgs_140E6B150::CopyArgs_140E6B150, Source_140E69260::Find, Outs_140E69260::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140E69260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2b9",
+   "callee": "0x0000000140E6B150",
+   "name": "sub_0000000140E6B150",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5dc440f627b56eee85f26715cb1da146a946e774fbae43b83fe5996adbab39c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:32:16",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x0000000140E69260",
+   "chat": "2r-dup",
+   "contributor": "buffy",
+   "reason": "140E69260 (duplicate group g1123, 827 B; reopened; seed attempted 140E68BA0): 6 attempts, all DIFF. Best is attempts 1/3/5: 828 B, 224 instructions vs target 827 B, 221 instructions (size diff 1 B). The three extra instructions are register-allocation spill/setup instructions: ours uses rsi/rdi and has an extra rdi save at [rsp+0x2d8] plus an extra mov rcx,r14 before the last call, while the target keeps nCount/dests in r14/r15 and needs 221 instructions; the semantic instruction stream is otherwise the same. Attempts: 1) baseline port of seed source with callee marker 140E6ADA0->140E6B150 -> 828 B/224, DIFF; 2) replaced manual Where/Dest loop body with Make_140E69260 helper -> 815 B, DIFF (helper not inlined, worse); 3) removed pTheSection local and used pSection directly -> 828 B, DIFF; 4) replaced pointer-min with plain ternary -> 830 B, DIFF; 5) removed tOut local and indexed tOuts[nOut] directly -> 828 B, DIFF; 6) combined Make helper and removed pTheSection -> 815 B, DIFF. None removed the three extra spill/setup instructions. Released.",
+   "released": "2026-12-23T16:13:42Z",
+   "attempts": 6,
+   "tries": [
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 828 bytes, the original is 827",
+     "change": "baseline port"
+    },
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 815 bytes, the original is 827",
+     "change": "Make_140E69260 helper"
+    },
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 828 bytes, the original is 827",
+     "change": "remove pTheSection local"
+    },
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 830 bytes, the original is 827",
+     "change": "plain ternary min"
+    },
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 828 bytes, the original is 827",
+     "change": "remove tOut local"
+    },
+    {
+     "time": "2026-12-23 08:13:42",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Builder_140E69260::sub_0000000140E69260: ours is 815 bytes, the original is 827",
+     "change": "Make helper + remove pTheSection"
+    }
+   ]
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:14:31Z",
+   "released": "2026-12-25 01:28:48Z",
+   "reason": "byte-equal, waits only for the review of dropped argument 0 of 0x140E6B150 (docs/handoff/verifier-requests.md); submit best.cpp as it is once that is in the table",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): FreeMemory_140E69260, operator new, Dest_140E69260::Dest_140E69260, Dest_140E69260::Dest_140E69260, SmallArray_140E6B8E0::SmallArray_140E6B8E0, SmallArray_140E6B8E0::~SmallArray_140E6B8E0, SmallArray_140E6B8E0::IsHeap, SmallArray_140E6B8E0:",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:34:42"
+}

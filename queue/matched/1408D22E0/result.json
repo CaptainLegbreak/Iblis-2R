@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408D22E0",
+ "target": "Renderer_1408D22E0::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, DroppedBuffer_1408D22E0, Vector3_1408D22E0::operator*, Vector3_1408D22E0::operator-=, ViewsRef_1408D22E0::ViewsRef_1408D22E0, Pair_1408D22E0::Pair_1408D22E0, Pair_1408D22E0::HasFirst, Pair_1408D22E0::HasSecond, Pair_1408D22E0::HasAny, Pair_1408D22E0::HasBoth, Pair_1408D22E0::HasOne, Sizes_1408D22E0::Sizes_1408D22E0, Jobs_1408D22E0::Jobs_1408D22E0, Tasks_1408D22E0::CanRun"
+ ],
+ "functions_verified": [
+  "0x00000001408D22E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe1",
+   "callee": "0x00000001409586D0",
+   "name": "sub_00000001409586D0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "362933d7b623158c31bf7b11c0d59424a27646e8e7e26268137ec1a6d2676e1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:30:32",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:14:31Z",
+   "released": "2026-12-25 01:28:48Z",
+   "reason": "byte-equal, waits only for the review of dropped argument 2 of 0x1409586D0 and 0x140953FD0 (docs/handoff/verifier-requests.md); submit best.cpp as it is once both are in the table",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, DroppedBuffer_1408D22E0, Vector3_1408D22E0::operator*, Vector3_1408D22E0::operator-=, ViewsRef_1408D22E0::ViewsRef_1408D22E0, Pair_1408D22E0::Pair_1408D22E0, Pair_1408D22E0::HasFirst, Pair_1408D22E0::HasSecond, Pair_1408D22E0:",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:34:42"
+}
