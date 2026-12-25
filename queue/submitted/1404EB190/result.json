@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404EB190",
+ "target": "Owner_1404EB430::sub_00000001404EB190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Decrement, String_1400357E0::operator=, Map_1404EB190::Hash, Map_1404EB190::Find, Registry_1404EB190::size, Registry_1404EB190::Assure, Registry_1404EB190::TryGet, W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::contains, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::size, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, UComponent_1404EB190::?$vector::operator[], UObject_1404EB190::?$Shared::?$Shared, UObject_1404EB190::?$Shared::operator=, UObject_1404EB190::?$Shared::~?$Shared, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4Entity@@U?$default_delete@$$BY0A@W4Entity@@@std@@@std@@QEBA_NXZ, ?9W4Entity, ?8W4Entity, ?BW4Entity"
+ ],
+ "functions_verified": [
+  "0x00000001404EB190"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x88",
+   "callee": "0x00000001404EB430",
+   "name": "sub_00000001404EB430",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0",
+   "bytes": "c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a20b57dca31ecc4061ec47e4011b9f5ca7f7132f87c4af294bf9d66c0e90dd55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:42:11",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
