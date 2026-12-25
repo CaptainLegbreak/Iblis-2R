@@ -5886,3 +5886,5 @@ Shapes:
 - **A flag cleared in the middle of a destructor**: a member of its own type, whose destructor clears it, between its neighbours (0x140077490).
 - **`mov reg, [flag]` early and the state stored after it**: take the flag into a `const int` before the store (0x1401660D0).
 - **`if (row->x < 0) Default(u);`** next to an inlined `Default`: the second one is a call of the out-of-line function (0x1400F88A0, 0x1400F79B0).
+- **`call f; <epilogue>; ret` in the original where ours ends in `jmp f`**, while another branch of the same function does end in a jump: a local whose address was handed out is still in scope at that call. Declare it at the
+  top of the inlined helper, not in the block that uses it (0x140161FD0, the panel event).
