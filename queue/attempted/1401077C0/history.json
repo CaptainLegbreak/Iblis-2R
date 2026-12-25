@@ -40,5 +40,15 @@
   "distance": 0,
   "last_problem": "sub_00000001401077C0: ours is 351 bytes, the original is 354",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:38:51Z",
+  "released": "2026-12-25 01:11:15Z",
+  "reason": "size on 91923 354: original keeps the sub-missile in rcx (mov rcx,rax) and the source x pointer in rax; ours the other way round",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "sub_00000001401077C0: ours is 351 bytes, the original is 354"
  }
 ]
