@@ -9,5 +9,15 @@
   "distance": 23,
   "last_problem": "Map_140BEE500::operator[]: 23 byte(s) differ, first at +0x11d: ours 83 88 00 00 00 49 89 53 / original 53 60 49 89 53 68 49 89",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:25:45Z",
+  "released": "2026-12-25 05:41:11Z",
+  "reason": "One store is left: the second string's data pointer (+88h) is stored after the four zeros and the size in the original, before them in ours. Tried every order in the string's and the list's constructors, inner objects, base classes, member initialisers, bit-field capacity, an empty loop at 107 places, 45 s of fastwalk.",
+  "compiles": 3,
+  "distance": 23,
+  "last_problem": "Map_140BEE500::operator[]: 23 byte(s) differ, first at +0x11d: ours 83 88 00 00 00 49 89 53 / original 53 60 49 89 53 68 49 89"
  }
 ]
