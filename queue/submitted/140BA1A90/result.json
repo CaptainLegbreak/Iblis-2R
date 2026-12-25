@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BA1A90",
+ "target": "Client_140BA1A90::Request",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback_140BA1A90::Callback_140BA1A90, Callback_140BA1A90::Callback_140BA1A90, Callback_140BA1A90::Get, Callback_140BA1A90::~Callback_140BA1A90, Lambda_140BA1A90::Lambda_140BA1A90, Lambda_140BA1A90::~Lambda_140BA1A90, FunctorBase_140BA1A90::FunctorBase_140BA1A90, Functor_140BA1A90::Functor_140BA1A90, Handler_140BA1A90::Handler_140BA1A90, Handler_140BA1A90::~Handler_140BA1A90, EmptyPayload_141326950::EmptyPayload_141326950, String_1400357E0::String_1400357E0, Shared_141326950::Shared_141326950, Request_141326950::Request_141326950, Guard_140BA1A90::Guard_140BA1A90, Guard_140BA1A90::~Guard_140BA1A90"
+ ],
+ "functions_verified": [
+  "0x0000000140BA1A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f51868e3406a7cb7676c89ef19d6f26eebb576626b952eb7957486fc9a8b896a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:23:52",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
