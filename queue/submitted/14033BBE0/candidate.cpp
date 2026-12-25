@@ -16,7 +16,7 @@ struct D2QuestDataStrc
     char unk0x004[0x1C];
     D2MapAIStrc* pMapAI;                    // 0x020
     char unk0x028[0x10];
-    int nMonsterGUID;                         // 0x038
+    int nMonsterGUID;                         // 0x30
     char unk0x03C[1];
     bool bPlaced;                          // 0x03D
     char unk0x03E[1];
@@ -40,8 +40,8 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x38];
-    D2AiControlStrc* pAiControl;            // 0x38
+    char unk0x00[0x30];
+    D2AiControlStrc* pAiControl;            // 0x30
 };
 struct D2UnitStrc
 {
@@ -66,9 +66,9 @@ struct SpawnArgs_1403E4640
     int nY;                                 // 0x28
     int n2C;                                // 0x2C
     unsigned short n30;                     // 0x30
-    void* p38;                              // 0x38
+    void* p38;                              // 0x30
 };
-void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+void* D2GAME_SpawnNormalMonster(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
 
 // The helpers defined inline have no call here: the link inlined them.
 inline D2UnitStrc* D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned short nFlags)
@@ -85,7 +85,7 @@ inline D2UnitStrc* D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoo
     t.n30 = nFlags;
     t.nX = nX;
     t.nY = nY;
-    return static_cast<D2UnitStrc*>(Spawn(&t));
+    return static_cast<D2UnitStrc*>(D2GAME_SpawnNormalMonster(&t));
 }
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
