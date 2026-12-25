@@ -8,7 +8,7 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 struct Object_140AA21A0
 {
     void* pPrev;                            // 0x00
-    Object_140AA21A0* volatile pNext;       // 0x08  bit 0 set: the list's end
+    Object_140AA21A0* pNext;       // 0x08  bit 0 set: the list's end
     char unk0x10[0x10];
     volatile long nRefs;                    // 0x20
 };
@@ -44,6 +44,8 @@ inline Object_140AA21A0* Find_140AA21A0(void* hObject)
     while (!IsEnd_140AA21A0(p))
     {
         Object_140AA21A0* pNext = p->pNext;
+    // non-original, no code: an empty loop. It settles where the thread index is loaded; statement orders and locals didn't.
+    for (int nOnce = 1; nOnce; --nOnce) {}
         if (p == hObject)
         {
             _InterlockedExchangeAdd(&p->nRefs, 1);
