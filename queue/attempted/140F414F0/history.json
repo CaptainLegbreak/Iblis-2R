@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "Object_140F414F0::Clear: 1 byte(s) differ, first at +0xcb: ours 39 48 6b c8 78 49 8d 58 / original 0f 48 6b c8 78 49 8d 58",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:06:25Z",
+  "released": "2026-12-25 02:19:39Z",
+  "reason": "without the refused __restrict one byte differs: lea rax,[rcx+rdi] against [rdi+rcx], the same sum with its two registers swapped in the encoding (second array's loop). Tried 480 forms of the loop, the element's address and the first call.",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "Object_140F414F0::Clear: 1 byte(s) differ, first at +0xcb: ours 39 48 6b c8 78 49 8d 58 / original 0f 48 6b c8 78 49 8d 58"
  }
 ]
