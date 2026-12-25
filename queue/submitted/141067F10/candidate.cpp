@@ -146,12 +146,12 @@ void Session_141067F10::OnReply(const Reply_141067F10& tReply)
         pTarget->Set(tReply.settings().first(), tReply.settings().second(), String_141067F10(g_0000000141568C30, 0));
         LeaveCriticalSection(&tLock);
     }
+    Event_1410684A0* pEvent = &tOnReply;
+    pEvent->Broadcast(tReply.nStatus, (Argument_1410684A0&)tReply.settings(), *(Argument_1410684A0*)tReply.pReason);
     if (tPending)
     {
         Function_141067F10 tCall((Function_141067F10&&)tPending);
         tPending.Clear();
         tCall(tReply.nStatus, tReply.settings());
     }
-    Event_1410684A0* pEvent = &tOnReply;
-    pEvent->Broadcast(tReply.nStatus, (Argument_1410684A0&)tReply.settings(), *(Argument_1410684A0*)tReply.pReason);
 }
