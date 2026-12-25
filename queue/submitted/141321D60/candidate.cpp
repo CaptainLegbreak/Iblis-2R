@@ -1,16 +1,17 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentProcessId();
-void sub_0000000141322870();   // 0x0000000141322870
-void sub_0000000141322750();   // 0x0000000141322750
-void sub_0000000141322910();   // 0x0000000141322910
+bool sub_0000000141322870(void** ppTag, void* pBuffer, int* pSize);   // 0x0000000141322870
+void sub_0000000141322750(void* pUnused, void* pA, int nB);   // 0x0000000141322750
+struct Result_141321F90;
+void sub_0000000141322910(void* pTarget, Result_141321F90* pResult);   // 0x0000000141322910
 unsigned char sub_00000001413229E0();   // 0x00000001413229E0
 struct Context_141321D60
 {
     int nMagic;                             // 0x00
     int nProcessId;                          // 0x04
     void* p08;                              // 0x08
-    void (*pfn10)();                        // 0x10
-    void (*pfn18)();                        // 0x18
-    void (*pfn20)();                        // 0x20
+    void (*pfn10)(void*, void*, int);                        // 0x10
+    bool (*pfn18)(void**, void*, int*);                        // 0x18
+    void (*pfn20)(void*, Result_141321F90*);                        // 0x20
     unsigned char (*pfn28)();                        // 0x28
     int n30;                                // 0x30
 };

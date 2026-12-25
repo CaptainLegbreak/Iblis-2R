@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141321D60",
+ "target": "sub_0000000141321D60",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141321D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eaae64afad152aefdd214cf6ce537e1cfe2d7e56c3060130ed613554d2ac0250",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:37:03",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:35:09",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but match.py says INCONSISTENT with today's verified tree (0x141322870 is bool(void**, void*, int*)): fix it and submit again.",
+   "reason": "verifier (claude) sent it back: the bytes are equal, but match.py says INCONSISTENT with today's verified tree (0x141322870 is bool(void**, void*, int*)): fix it and submit again."
+  }
+ ]
+}
