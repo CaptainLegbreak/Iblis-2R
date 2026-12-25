@@ -19,5 +19,15 @@
   "compiles": 10,
   "distance": 1002,
   "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:54:54Z",
+  "released": "2026-12-25 01:59:46Z",
+  "reason": "Exact but for a gap in the judge: compiled without the dropped argument 4 of 0x1404EB430 all registers and instructions are right (docs/handoff/lane38b/waiting/1404F0210.cpp), but the frame then grows from 0x40 to 0x50 and the original restores its registers through r11 (lea r11, [rsp+50h] ... mov rsp, r11) because a slot lies past 7Fh. tools/stackargs.py room() doesn't make that epilogue again.",
+  "compiles": 26,
+  "distance": 1002,
+  "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
  }
 ]
