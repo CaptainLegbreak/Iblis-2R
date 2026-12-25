@@ -9,5 +9,16 @@
   "distance": 1017,
   "last_problem": "sub_0000000140867C80: ours is 176 bytes, the original is 159",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:13:22Z",
+  "released": "2026-12-25 01:25:20Z",
+  "reason": "All 159 bytes long, 32 of 32 instructions; only the order of the two multiplications (x first, both loaded before anything else) and xmm3/xmm2 against xmm1/xmm2 differ. Solved: 0x140B51B50 and 0x140928F50 as bodies in the unit (r9, r10 kept), Matrix with a constructor (else the result is copied), a dead char buffer (the 8 byte result then sits at [rsp+20h], not in a home slot). mulss by 2.0 instead of addss x,x needs the constant as an extern; no literal form gives it.",
+  "compiles": 18,
+  "distance": 6,
+  "last_problem": "Render_140867C80::sub_0000000140867C80+0x49: g_0000000141735A60 is marked 0x141735a60 but the original uses 0x133a6a129. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one);",
+  "best": true
  }
 ]
