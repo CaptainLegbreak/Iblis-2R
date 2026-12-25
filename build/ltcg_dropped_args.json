@@ -27,19 +27,6 @@
     0
    ]
   },
-  "0x00000001407C2350": {
-   "name": "",
-   "dropped": [
-    1
-   ],
-   "sites": 42,
-   "set_counts": [
-    42,
-    0,
-    42,
-    41
-   ]
-  },
   "0x000000014014ED20": {
    "name": "",
    "dropped": [
@@ -1977,16 +1964,6 @@
    "sites": 2,
    "manual": true,
    "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites or 1 tail call(s) sets r8 for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
-  },
-  "0x0000000140519060": {
-   "name": "",
-   "dropped": [
-    1,
-    2
-   ],
-   "sites": 1,
-   "manual": true,
-   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rdx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead Argument 2: Reviewed by the verifier: the one call site never sets r8 for the call and the body never reads it."
   },
   "0x0000000140FCA760": {
    "name": "",
@@ -4614,15 +4591,6 @@
    "manual": true,
    "evidence": "The body never reads rcx. The only calls, 0x14003A11F and 0x14003A20C, leave in it what was there. The recorded definition declares it and never reads it. Found by 2r-cx7a and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 18:46)."
   },
-  "0x000000014107D4E0": {
-   "name": "sub_000000014107D4E0",
-   "dropped": [
-    0
-   ],
-   "sites": 2,
-   "manual": true,
-   "evidence": "The body never reads rcx (it is overwritten from a global first). The only calls, 0x1410FDD5F and 0x1410FE3F0, leave rcx. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
-  },
   "0x000000014107D6A0": {
    "name": "sub_000000014107D6A0",
    "dropped": [
@@ -4814,24 +4782,6 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads rdx, and the import it calls takes one argument. Neither call sets rdx. The value isn't known: pass 0 and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
-  },
-  "0x000000014048A0C0": {
-   "name": "sub_000000014048A0C0",
-   "dropped": [
-    0
-   ],
-   "sites": 2,
-   "manual": true,
-   "evidence": "The body never reads rcx. Neither call (0x14048A4EA, 0x14048A501) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
-  },
-  "0x0000000140489D80": {
-   "name": "sub_0000000140489D80",
-   "dropped": [
-    5
-   ],
-   "sites": 2,
-   "manual": true,
-   "evidence": "The body never reads the slot at [rsp+28h] of the caller. Neither call (0x14048A69F, 0x14048A6DA) stores it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 00:55)."
   },
   "0x0000000140AFC130": {
    "name": "sub_0000000140AFC130",
@@ -5607,6 +5557,160 @@
    "sites": 1,
    "manual": true,
    "evidence": "The body only uses the slot of rdx as scratch space and its call site sets nothing. Passed by the verifier (2r-c104, Dec 25 05:51 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140125EE0": {
+   "name": "sub_0000000140125EE0",
+   "dropped": [
+    4
+   ],
+   "sites": 16,
+   "manual": true,
+   "evidence": "The body never touches the slot at [rsp+28h] and none of its 16 call sites stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140284430": {
+   "name": "sub_0000000140284430",
+   "dropped": [
+    10
+   ],
+   "sites": 23,
+   "manual": true,
+   "evidence": "The body never touches the slot and none of its 23 call sites stores it; three callers keep room for it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014020E4E0": {
+   "name": "sub_000000014020E4E0",
+   "dropped": [
+    2
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads r8 and none of its 3 call sites sets it for the call (one leaves a used sum there). Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001401CA740": {
+   "name": "SKILLDESC_AddPhysDamage",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body reads the slots of arguments 5 to 7 and never this one; neither call site stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001412E35E0": {
+   "name": "sub_00000001412E35E0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its only call site leaves a bucket mask there. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014032F5E0": {
+   "name": "sub_000000014032F5E0",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 3 call sites sets it for the call. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014007D9F0": {
+   "name": "sub_000000014007D9F0",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 3 call sites sets it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001403E51F0": {
+   "name": "MONSTERSPAWN_FindFloorPosition",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its only call site leaves the class id of a comparison there. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001402D7880": {
+   "name": "sub_00000001402D7880",
+   "dropped": [
+    1,
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads edx, and writes the home slot of r8d over before it reads it; its only call site sets neither. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140C9D6F0": {
+   "name": "sub_0000000140C9D6F0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its only call site leaves a used value there. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140C233F0": {
+   "name": "sub_0000000140C233F0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx and neither call site sets it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140C20E50": {
+   "name": "sub_0000000140C20E50",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads r8 and neither call site sets it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140AA1240": {
+   "name": "sub_0000000140AA1240",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx and neither call site sets it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140211440": {
+   "name": "sub_0000000140211440",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx (the function it calls first writes it before reading) and neither call site sets it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014007F2D0": {
+   "name": "sub_000000014007F2D0",
+   "dropped": [
+    0
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 10 call sites sets it for the call. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014007F3F0": {
+   "name": "sub_000000014007F3F0",
+   "dropped": [
+    0
+   ],
+   "sites": 17,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 17 call sites sets it for the call; what is left there is used by the code around it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014007ACB0": {
+   "name": "sub_000000014007ACB0",
+   "dropped": [
+    4
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body never reads the slot at [rsp+28h] and none of its 5 call sites stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
   }
  }
 }
