@@ -30,5 +30,15 @@
   "compiles": 1,
   "distance": 23,
   "last_problem": "sub_000000014053F8B0: 23 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 60 83 39 / original 10 57 48 83 ec 60 83 39"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:16:00Z",
+  "released": "2026-12-25 02:16:59Z",
+  "reason": "equal but for arguments 3 and 4 of 0x140550320 (r9 and the 5th on the stack), dropped at link time: with them declared and 0, 0 passed the frame is the image's; waits for the table entries (docs/handoff/verifier-requests.md, 2025-12-25 2r-l35k)",
+  "compiles": 2,
+  "distance": 23,
+  "last_problem": "sub_000000014053F8B0: ours is 431 bytes, the original is 423"
  }
 ]
