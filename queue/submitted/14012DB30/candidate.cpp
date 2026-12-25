@@ -5,6 +5,7 @@ static __forceinline unsigned long long HashName_14012DB30(const char* szName)
     return sub_000000014005FAB0(szName + 1, (0xcbf29ce484222325ull ^ (unsigned char)*szName) * 0x100000001b3ull);
 }
 
+#include <intrin.h>
 extern "C" unsigned long long strlen(const char* pString);
 #pragma intrinsic(strlen)
 
@@ -72,7 +73,8 @@ struct Unit_14012DB30
     unsigned int nFlags;                    // 0x124
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -84,7 +86,6 @@ struct Settings_077F30
     unsigned char n5C;                      // 0x05C
 };
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
-extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
 
 enum
 {
@@ -96,7 +97,7 @@ enum
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_14012DB30(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = IsFeatureEnabled(nPanel);
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -117,7 +118,7 @@ static __forceinline bool SetPanel_14012DB30(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = IsFeatureEnabled(nPanel);
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -136,6 +137,7 @@ static __forceinline bool SetPanel_14012DB30(int nPanel, int nMode, bool bNotify
         {
             nHash = 0xaf63fe4c86022652ull;
             szAction = "ClosePanel";
+            _ReadWriteBarrier();   // non-original: keeps the branch, which the original has where the compiler makes two cmovs
         }
         const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
         const unsigned long long nTarget = HashName_14012DB30("PanelManager");
@@ -157,7 +159,7 @@ void sub_000000014012DB30()
 {
     if (!g_0000000141D22448 || g_0000000141D22448->n5C != 3)
         return;
-    if (sub_00000001400A03E0(9))
+    if (IsFeatureEnabled(9))
         return;
     if (!SetPanel_14012DB30(0x1F, PANEL_TOGGLE, true))
         return;
