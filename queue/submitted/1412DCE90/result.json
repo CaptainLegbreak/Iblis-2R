@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412DCE90",
+ "target": "Authorize_1412DCE90::OnDone",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, std::E$00::?$_Atomic_storage::load, Sink_1412DCE90::IsOverride, LogMessage_1412DCE90::LogMessage_1412DCE90, LogMessage_1412DCE90::Stream, MinLevel_1412DCE90, IsLogged_1412DCE90, Slot_1412DCE90::Get, Slot_1412DCE90::operator(), Assign_1412DCE90, ?6$0BK, ?6$0BE, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412DCE90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "552ac22625b044ebd082fa8a824b88b629ef56ddd9e85c8a0f0980f59207ea9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:27:06",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Authorize_1412DCE90::OnDone: ours is 696 bytes, the original is 699 bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Authorize_1412DCE90::OnDone: ours is 696 bytes, the original is 699 bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357"
+  }
+ ]
+}

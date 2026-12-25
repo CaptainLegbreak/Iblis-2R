@@ -112,8 +112,8 @@ struct Text_1412DCE90
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_1412DCE90& Append(const char* pText, unsigned long long nLength) { return *(Text_1412DCE90*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_1412DCE90& Append(const char* pText, unsigned long long nLength) { return *(Text_1412DCE90*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 // Bit 0 set: the callback is on the heap (1 alone: none); clear: it lives in the slot itself.
@@ -147,11 +147,7 @@ struct Slot_1412DCE90
 
 struct JsonValue_1412DD920
 {
-    union
-    {
-        const char* pString;
-        unsigned long long nValue;
-    };                                      // 0x00
+    unsigned long long nValue;              // 0x00
     unsigned char nType;                    // 0x08  4: string
     unsigned char nAllocated;               // 0x09
     unsigned short nPad0A;
@@ -171,8 +167,8 @@ __forceinline void Assign_1412DCE90(void* pString, const char* szText)
 }
 struct Agent_1412DCE90
 {
-    char pad00[0x80];
-    char aAuthorization[0x28];              // 0x80
+    char pad00[0x88];
+    char aAuthorization[0x28];              // 0x88
 };
 struct Authorize_1412DCE90
 {
@@ -194,7 +190,7 @@ void Authorize_1412DCE90::OnDone(unsigned long long nError, const JsonValue_1412
     JsonValue_1412DD920 tValue(tAnswer["authorization"]);
     if (tValue.nType == 4)
     {
-        Assign_1412DCE90(pAgent->aAuthorization, tValue.pString);
+        Assign_1412DCE90(pAgent->aAuthorization, reinterpret_cast<const char*>(tValue.nValue));
         tCallback(0);
     }
     else

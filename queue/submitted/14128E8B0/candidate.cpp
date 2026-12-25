@@ -105,7 +105,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -192,9 +192,10 @@ struct Service_14128E8B0
     const void* pListenerVtbl;    // 0x10
     void* p18;                    // 0x18
     HashTable_14128E8B0 tTable;   // 0x20
-    unsigned char b40;            // 0x40
+    unsigned char b40;            // 0x40  the table's own flag
+    __declspec(align(8)) unsigned char b48; // 0x48
 
-    Service_14128E8B0() : pVtbl(g_0000000141709C08), p08(nullptr), pListenerVtbl(g_0000000141709B38), p18(nullptr), b40(0) {}
+    Service_14128E8B0() : pVtbl(g_0000000141709C08), p08(nullptr), pListenerVtbl(g_0000000141709B38), p18(nullptr), b40(0), b48(0) {}
 };
 // The service's control block; its Destroy calls the service's own.
 struct ServiceCount_14128E8B0 : RefCount_14128D6C0
@@ -202,7 +203,7 @@ struct ServiceCount_14128E8B0 : RefCount_14128D6C0
     union { Service_14128E8B0 tObject; };         // 0x10
 
     ServiceCount_14128E8B0() : tObject() {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -213,7 +214,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
