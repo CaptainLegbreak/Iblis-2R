@@ -9,5 +9,16 @@
   "distance": 9,
   "last_problem": "sub_0000000140FDFCF0: 9 byte(s) differ, first at +0x54: ours 48 8b 0f 8b 54 24 38 48 / original 8b 44 24 38 48 8b 0f 48",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:00:58Z",
+  "released": "2026-12-25 05:02:18Z",
+  "reason": "the same one instruction as 0x140FDFBB0, see the note there.",
+  "compiles": 1,
+  "distance": 7,
+  "last_problem": "sub_0000000140FDFCF0: 7 byte(s) differ, first at +0x5b: ours 89 73 08 48 83 e1 f0 48 / original 48 83 e1 f0 89 73 08 48",
+  "best": true
  }
 ]

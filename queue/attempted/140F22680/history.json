@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140F22680: 2 byte(s) differ, first at +0x90: ours 44 24 30 8b 44 24 38 f2 / original 5c 24 30 8b 44 24 38 f2",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:00:58Z",
+  "released": "2026-12-25 05:02:18Z",
+  "reason": "without the refused barrier: only the register of the 8-byte copy of the result differs, xmm3 against our xmm0 (2). The original's choice needs the used-register set of 0x140E84A40, which isn't matched yet; its verified body in the unit should settle it.",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_0000000140F22680: 2 byte(s) differ, first at +0x90: ours 44 24 30 8b 44 24 38 f2 / original 5c 24 30 8b 44 24 38 f2"
  }
 ]
