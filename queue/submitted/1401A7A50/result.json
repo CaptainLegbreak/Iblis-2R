@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401A7A50",
+ "target": "sub_00000001401A7A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TabBar_1405FB840::SetBadgeVisible, TIME_GetNanoseconds, BankPanel_GetFlashTime"
+ ],
+ "functions_verified": [
+  "0x00000001401A7A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9dbbad590edab7fd1570bb4e99d24f62fa89f9f7cf79a3a43742b78cb535cfde",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:05:00",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
