@@ -12,9 +12,8 @@ D2UnitStrc*sub_0000000140180B80(D2UnitStrc*,int,int,int,int); // 0x0000000140180
 inline unsigned char Version(D2UnitStrc*u){return u?u->version:0;}
 inline unsigned Extra(D2UnitStrc*u){if(!u)return ~0u;return u->castId;}
 inline int MissileType(D2UnitStrc*item){if(item&&item->type==4)return sub_0000000140214DE0(Version(item),unsigned(item->cls))->missile;return -1;}
-// Complete primaryItems1333 has precisely this direct validated-item record dereference, no rowcheck/assert removed for matching.
-inline unsigned ItemType(D2UnitStrc*item){D2_ASSERT(item);if(item->type!=4)return 0;auto row=sub_0000000140214DE0(Version(item),unsigned(item->cls));if(row)return row->kind;return 0;}
-// Actualmodern local ItemTypeFromId nullreturns0, unlike classicItems1276 debugrowassert; zero actualFOGsites inthiscaller. Original Unitassert retained andfolds from the real weapon guard.
+inline unsigned ItemType(D2UnitStrc*item){D2_ASSERT(item);if(item->type!=4)return 0;auto row=sub_0000000140214DE0(Version(item),unsigned(item->cls));D2_ASSERT(row);return row->kind;}
+// Both asserts are the original's: the item's and its record's.
 // Full primaryClientSkills.cpp1153 ThrowWeapon, validatedCltDo2 table source. TargetPosition NORMAL-RETURN postcondition independently proved by existingMATCHED1B7730: BOTH outputs assigned inboth target/elsearms before itssole return1; optionalfallback comesAFTER bothstores. Thus original uninitializedlocal declaration has no uninitializedread here, without nonempty/unitpath assumptions. API staysopaque, no downstreamprotectedbodywork.
 inline int Impl_140181D30(D2UnitStrc*u,int skill,int unused)
 {if(u)u->flags|=0x40;auto item=static_cast<D2UnitStrc*>(Weapon(u));if(!item)return 0;int missile=MissileType(item);if(ItemType(item)==38){unsigned x,y;sub_0000000140180A70(reinterpret_cast<Unit*>(u),reinterpret_cast<int*>(&x),reinterpret_cast<int*>(&y));sub_0000000140111390(u,missile,0,0,int(x),int(y),skill,1,int(Extra(u)),0);return 1;}sub_0000000140180B80(u,missile,skill,1,int(Extra(u)));return 1;}

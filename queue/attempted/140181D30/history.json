@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "0 SKILLS_ThrowWeapon: ours is 283 bytes, the original is 318 bodies not compared (no marker and not used by the target): Version, Extra, MissileType, ItemType, Im",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 SKILLS_ThrowWeapon: ours is 283 bytes, the original is 318 bodies not compared (no marker and not used by the target): Version, Extra, MissileType, ItemType, Im"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:01:07Z",
+  "released": "2026-12-25 02:01:23Z",
+  "reason": "the record is asserted now (both asserts); then the constants 1 and 0 go to edi, the original keeps them immediate",
+  "compiles": 6,
+  "distance": 1025,
+  "last_problem": "SKILLS_ThrowWeapon: ours is 343 bytes, the original is 318",
+  "best": true
  }
 ]
