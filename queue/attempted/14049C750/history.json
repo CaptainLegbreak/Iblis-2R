@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:37:18Z",
+  "released": "2026-12-25 05:43:39Z",
+  "reason": "Whole function decompiled; 365 of 359 bytes. The original has an rbp frame (push rbp; mov rbp, rsp; saves rbx and rdi at +18h and +20h), as when an inlined helper's by-value parameter keeps its home slot. A one-member union passed by value to an Init member gives that frame, but then its bit-field initialiser is not folded (8 instructions left). The compare of the text with 0 is an immediate there, ours uses the zeroed rax.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_000000014049C750: ours is 365 bytes, the original is 359",
+  "best": true
+ }
+]

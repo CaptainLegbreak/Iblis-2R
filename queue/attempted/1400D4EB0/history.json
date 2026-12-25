@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:37:18Z",
+  "released": "2026-12-25 05:43:39Z",
+  "reason": "Decompiled; 351 of 357 bytes. The original keeps the group in eax on every path to one shared exit, with -1 for the ids in esi; ours keeps it in ebx. Tried: plain returns, a goto exit, helpers for the special cases and for the type, unsigned ids.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_00000001400D4EB0: ours is 351 bytes, the original is 357",
+  "best": true
+ }
+]
