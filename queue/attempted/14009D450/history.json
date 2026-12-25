@@ -39,5 +39,15 @@
   "compiles": 5,
   "distance": 0,
   "last_problem": "sub_000000014009D450: ours is 444 bytes, the original is 447"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 02:01:50Z",
+  "reason": "four instructions without barriers, plain Mix() for the last number: the original loads p[0] first and stores nAt = 0 between the two reads of p[623]. Tried 60 forms (nAt first, between and last, both operand orders, Mix with values and references, an index variable), 40 s of fastwalk.",
+  "compiles": 3,
+  "distance": 30,
+  "last_problem": "sub_000000014009D450: 30 byte(s) differ, first at +0x17e: ours 81 bc 09 00 00 44 33 01 / original 01 44 33 81 bc 09 00 00"
  }
 ]
