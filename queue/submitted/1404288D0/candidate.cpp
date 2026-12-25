@@ -35,7 +35,7 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill;                // 0x08
     char unk0x10[0x4];
     int nFlags;                             // 0x14
-    char unk0x18[0x20];
+    char unk0x18[0x28];
     int nSkillLevel;                        // 0x38
     char unk0x3C[0x8];
     int nOwnerGUID;                         // 0x44
@@ -179,7 +179,7 @@ struct D2OptionalAreaStrc
 
     D2OptionalAreaStrc() : bHasValue(false) {}
 };
-struct D2RoomPositionStrc
+struct D2AuraPositionStrc
 {
     D2ActiveRoomStrc* pRoom;                // 0x00
     int nX;                                 // 0x08
@@ -190,12 +190,12 @@ struct D2AreaDamageArgsStrc
     D2DamageStrc* pDamage;                  // 0x00
     D2OptionalAreaStrc tArea;               // 0x08
 };
-int sub_0000000140428550(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140428550
-struct Unit_140427B70;
-int sub_0000000140427B70(void* pGame, Unit_140427B70* pUnit, void* pSkill);   // 0x0000000140427B70
-void sub_0000000140361830();   // 0x0000000140361830
+int SKILLS_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140428550
+int sub_0000000140427B70(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140427B70
 struct D2AuraCallbackStrc;
-void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, int(*)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403612D0
+int sub_0000000140361830(D2AuraCallbackStrc* pCallback, D2UnitStrc* pUnit);   // 0x0000000140361830
+struct D2AuraCallbackStrc;
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, int(*)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags, const char* szFile, int nLine);   // 0x00000001403612D0
 
 inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromUnitAndId(D2UnitStrc* pUnit, int nSkillId, int nVariant)
 {
@@ -242,13 +242,13 @@ inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int 
         return;
     D2AreaDamageArgsStrc tArgs;
     tArgs.pDamage = pDamage;
-    D2RoomPositionStrc tPosition;
+    D2AuraPositionStrc tPosition;
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = nX;
     tPosition.nY = nY;
     // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
     // passed isn't known, 0 and 1 are what the solved callers of the same helper use
-    sub_00000001403612D0(pGame, pUnit, tPosition, nRange, nFilter ? nFilter : 0x8583, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(sub_0000000140361830), &tArgs, 0, 0, 0);
+    SKILLS_IterateAuraTargets(pGame, pUnit, tPosition, nRange, nFilter ? nFilter : 0x8583, sub_0000000140361830, &tArgs, 0, 0, 0);
 }
 
 // Leap: in the air it moves the unit and, on landing, a player deals the calc's damage around itself; before that it sets
@@ -267,7 +267,7 @@ int SKILLS_SrvDo077_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nSkillFlags = pSkill->nFlags;
     if (nSkillFlags & 0x100)
     {
-        if (sub_0000000140428550(pGame, pUnit, pSkill) && !bMonster)
+        if (SKILLS_Leap(pGame, pUnit, pSkill) && !bMonster)
         {
             D2DamageStrc tDamage = {};
             tDamage.wResultFlags = 9;
@@ -279,7 +279,7 @@ int SKILLS_SrvDo077_Leap(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (nSkillFlags & 0x80)
         // the callee never reads its first argument and the image doesn't set it. The other solved caller passes the game;
         // What was passed here is not known, so it is null.
-        return sub_0000000140427B70(nullptr, reinterpret_cast<Unit_140427B70*>(pUnit), pSkill);
+        return sub_0000000140427B70(nullptr, pUnit, pSkill);
     if (!bMonster)
         pSkill->nFlags = 0;
     return 1;
