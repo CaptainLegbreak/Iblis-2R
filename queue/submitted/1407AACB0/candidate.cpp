@@ -1,10 +1,6 @@
 // 0x00000001407AACB0  a socket address as text ("address:port" by sub_1407AB7E0) in a new engine string
 #include <xmmintrin.h>
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-// non-original: a load that keeps its place, as an atomic load does.
-template<class T> __forceinline T Load_1407AACB0(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 struct IAllocator_415AEB00
@@ -79,9 +75,15 @@ int sub_000000014005FAE0(void* pFirst, void* pSecond, const char* szFormat, ...)
 
 inline unsigned short Port_1407AACB0(const SockAddr_1407AACB0* pAddr)
 {
-    if (pAddr->nFamily == 2 || Load_1407AACB0(pAddr->nFamily) == 23)
+    switch (pAddr->nFamily)
+    {
+    case 2:
         return ntohs(pAddr->nPort);
-    return 0;
+    case 23:
+        return ntohs(pAddr->nPort);
+    default:
+        return 0;
+    }
 }
 
 // 0x00000001407AACB0
