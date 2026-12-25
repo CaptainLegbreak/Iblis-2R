@@ -129,7 +129,6 @@ inline bool AreSameItems(const TradeItems_1403C4970& tItems, const AgreedItems_1
 
 struct D2TradeStrc_1403C2BB0
 {
-    int nTradeId;                           // 0x00
     int unk0x04;                            // 0x04
     int nUnitGUID;                          // 0x08
     int unk0x0C;                            // 0x0C

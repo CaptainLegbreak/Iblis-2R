@@ -5,7 +5,6 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 
 struct _RTL_SRWLOCK
 {
-    void* Ptr;
 };
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -31,13 +30,32 @@ struct ItemList_14011F9E0
 {
     Item_14011F9E0* pData;                  // 0x00
     unsigned long long nSize;               // 0x08
-    long long nCapacity;                    // 0x10
+    union                                   // 0x10
+    {
+        struct
+        {
+            unsigned long long nCapacity : 63;
+            unsigned long long bNotOwned : 1;
+        };
+        unsigned long long nWord;
+    };
     Item_14011F9E0 aInline[64];             // 0x18
 
-    ItemList_14011F9E0() : pData(aInline), nSize(0), nCapacity((long long)0x8000000000000040ull) {}
+    ItemList_14011F9E0()
+    {
+        nSize = 0;
+        nWord = 0x8000000000000040ull;
+        pData = aInline;
+    }
+    void Init()
+    {
+        pData = aInline;
+        nWord = 0x8000000000000040ull;
+        nSize = 0;
+    }
     ~ItemList_14011F9E0()
     {
-        if (nCapacity >= 0)
+        if (!bNotOwned)
         {
             void* pMemory = pData;
             sub_0000000140B3AC60()->Free(pMemory);
@@ -60,18 +78,24 @@ struct Record_14011F9E0
 struct Unit_14011F9E0
 {
     int dwUnitType;                         // 0x00
-    char _unk0x04[0x74];
+    int id;                                 // 0x08
+    int mode;                               // 0x0C
+    char pad10[0x68];
     Record_14011F9E0* pRecord;              // 0x78
 };
 
-void sub_00000001400CB3B0(Unit_14011F9E0* pUnit);   // 0x00000001400CB3B0
+void sub_00000001400CB3B0(Unit_14011F9E0* pUnit, int nMode);   // 0x00000001400CB3B0
+// iblis: differs the same parameters, under the types this unit uses
 
 struct sub_0000000140B4D810_Object;
 void* sub_0000000140B4DC60(sub_0000000140B4D810_Object* pPool);   // 0x0000000140B4DC60
 extern sub_0000000140B4D810_Object g_0000000141D22D10;   // 0x0000000141D22D10
 extern _RTL_SRWLOCK g_0000000141D22DA8;   // 0x0000000141D22DA8
 
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+inline int UNITS_GetUnitType(Unit_14011F9E0* pUnit)
+{
+    return pUnit ? pUnit->dwUnitType : 6;
+}
 
 // Gives the unit a fresh record from the pool, resets it, and refreshes the graphics of players, monsters and objects.
 // 0x000000014011F9E0
@@ -80,18 +104,20 @@ void sub_000000014011F9E0(Unit_14011F9E0* pUnit)
     AcquireSRWLockExclusive(&g_0000000141D22DA8);
     void* pMemory = sub_0000000140B4DC60(&g_0000000141D22D10);
     ReleaseSRWLockExclusive(&g_0000000141D22DA8);
-    Record_14011F9E0* pRecord = new (pMemory) Record_14011F9E0();
+    Record_14011F9E0* pRecord = (Record_14011F9E0*)pMemory;
+    memset(pRecord, 0, sizeof(Record_14011F9E0));
+    pRecord->tItems.Init();
     D2_ASSERT(pRecord);
-    *pRecord = Record_14011F9E0();
+    *pRecord = Record_14011F9E0{};
     pRecord->n450 = 2;
     pRecord->n454 = 2;
     pUnit->pRecord = pRecord;
-    switch (pUnit->dwUnitType)
+    switch (UNITS_GetUnitType(pUnit))
     {
     case 0:
     case 1:
     case 2:
-        sub_00000001400CB3B0(pUnit);
+        sub_00000001400CB3B0(pUnit, pUnit->mode);
         break;
     case 3:
     case 4:

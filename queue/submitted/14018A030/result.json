@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014018A030",
+ "target": "sub_000000014018A030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, OverlayId, Count, Variants"
+ ],
+ "functions_verified": [
+  "0x000000014018A030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd6, +0x116, +0x156, +0x1a7, +0x1e7, +0x227, +0x277, +0x2b7, +0x2f7, +0x347, +0x397",
+   "callee": "0x00000001400CB260",
+   "name": "sub_00000001400CB260",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1730972ba07b3b2da392cd7e83c252f53d86196c31b216ee2668596440ca82d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:00:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 02:43:35",
+   "released": "2026-12-20 02:45:37",
+   "reason": "Complete pure StateOverlays951 source2groundedbodies, normalized39operandbytes overlay2/countR12R15 save/NOPphase; all11three-formalRemoveOverlaycalls retained, no EQUAL/no RAgrammar.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_000000014018A030: ours is 953 bytes, the original is 951",
+   "best": true
+  }
+ ]
+}

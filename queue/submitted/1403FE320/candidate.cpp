@@ -157,7 +157,7 @@ int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
 int sub_00000001403FE140(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x00000001403FE140
 int sub_000000014028D240(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
 // iblis: differs the same object under the type this unit uses
-void sub_000000014036A060(D2UnitStrc*, D2DamageStrc*, int, int);   // 0x000000014036A060
+void D2GAME_RollPhysicalDamage(D2UnitStrc*, D2DamageStrc*, int, int);   // 0x000000014036A060
 struct Unit;
 struct Damage_140369EF0;
 int RollElements(Unit* pUnit, Damage_140369EF0* pDamage, int nSkill, int nLevel);   // 0x0000000140369EF0
@@ -242,7 +242,7 @@ int SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2(D2GameStrc* pGame, D2
     }
 
     D2DamageStrc damage = {};
-    sub_000000014036A060(pUnit, &damage, nSkillId, nSkillLevel);
+    D2GAME_RollPhysicalDamage(pUnit, &damage, nSkillId, nSkillLevel);
     RollElements((Unit*)pUnit, (Damage_140369EF0*)&damage, nSkillId, nSkillLevel);
     damage.wResultFlags |= 1;
     damage.dwHitFlags |= 1;

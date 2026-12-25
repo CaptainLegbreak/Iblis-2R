@@ -74,6 +74,7 @@ extern void* g_0000000141DEBB30;   // 0x0000000141DEBB30
 // iblis: differs the same object under the type this unit uses
 
 __declspec(noalias) Unit* sub_00000001401B10E0(Widget_140164EE0* pWidget, int nIndex);   // 0x00000001401B10E0
+// iblis: differs the same parameters, under the types this unit uses
 __declspec(noalias) void sub_0000000140165050(void* pCursor, int nFlags);   // 0x0000000140165050
 __declspec(noalias) void sub_0000000140164DD0(int nX, int nY, void* pCursor, void* pArg, int nFlag);   // 0x0000000140164DD0
 
