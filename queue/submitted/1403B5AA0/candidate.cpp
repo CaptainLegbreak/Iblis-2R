@@ -44,7 +44,7 @@ struct D2PlayerDataStrc
     D2BitBufferStrc* pQuestData[3];         // 0x040
     char p058[0x98];
     D2ClientStrc* pClient;                  // 0x0F0
-    int dwInteractId;                       // 0x0F8
+    int nOwnerId;                       // 0x0F8
 };
 struct D2UnitStrc
 {
@@ -134,7 +134,27 @@ using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the same objects under the type names this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x000000014032D5F0
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 struct D2DrlgLevelStrc
@@ -177,12 +197,12 @@ void sub_00000001402F48B0(D2GameStrc* pGame, UnitCallback pfnCallback, D2UnitStr
 void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 struct D2ClientStrc
 {
-    char p000[0x2A8];
-    D2UnitStrc* pPlayer;                    // 0x2A8
+    char p000[0x278];
+    D2UnitStrc* pPlayer;                    // 0x278
 };
 int sub_00000001403B4F00(D2GameStrc* pGame,D2UnitStrc* pUnit);   // 0x00000001403B4F00
 int sub_00000001403B4F80(D2GameStrc* pGame,D2UnitStrc* pUnit);   // 0x00000001403B4F80
-void sub_00000001403B5790(D2QuestDataStrc* pQuestData, D2ActiveRoomStrc* pFreeRoom, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord);   // 0x00000001403B5790
+void ACT2Q4_InitializeJerhynMonster(D2QuestDataStrc* pQuestData, D2ActiveRoomStrc* pFreeRoom, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord);   // 0x00000001403B5790
 void sub_000000014031FB10(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x000000014031FB10
 // iblis: differs the same objects under the type names this unit uses
 
@@ -287,7 +307,7 @@ __forceinline unsigned long long MONSTERAI_CountInteractUnits(D2UnitStrc* pUnit)
                     int nId = -1;
                     if (pUnit)
                         nId = pUnit->id;
-                    if (pData->dwInteractId == nId)
+                    if (pData->nOwnerId == nId)
                         ++nCount;
                 }
             }
@@ -303,11 +323,7 @@ inline bool MONSTERAI_HasInteractUnit(D2UnitStrc* pUnit)
     return nCount != 0;
 }
 
-inline void GAME_RemoveUnit(D2UnitStrc* pUnit, D2GameStrc* pGame)
-{
-    sub_00000001402F48B0(pGame, reinterpret_cast<UnitCallback>(sub_00000001402C4210), pUnit, nullptr);
-    Remove(pGame, pUnit);
-}
+void GAME_RemoveUnit(D2UnitStrc* pUnit, D2GameStrc* pGame);   // 0x00000001402C4330
 
 inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
 {
@@ -349,7 +365,7 @@ void sub_00000001403B5AA0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (pQuestData->fState < 4)
         {
             bChanged = true;
-            QUESTS_StateDebug(pQuestData, 4);
+            QUESTS_SetState_Inline(pQuestData, 4);
         }
         if (pQuestData->nState < 4)
         {
@@ -387,7 +403,7 @@ void sub_00000001403B5AA0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             D2CoordStrc tCoords;
             UNITS_GetCoords(pObject, &tCoords);
             // the second argument is never read and the link removed it, so its value here is not known
-            sub_00000001403B5790(pQuestData, nullptr, UNITS_GetRoom(pObject), &tCoords);
+            ACT2Q4_InitializeJerhynMonster(pQuestData, nullptr, UNITS_GetRoom(pObject), &tCoords);
         }
     }
     sub_000000014031FB10(pQuestData, pQuestArg);
@@ -398,7 +414,7 @@ void sub_00000001403B5AA0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         return;
     if (pQuestData->fState == 3)
     {
-        QUESTS_StateDebug(pQuestData, 4);
+        QUESTS_SetState_Inline(pQuestData, 4);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<UnitCallback>(sub_00000001403B4F80));
     }
 }
