@@ -139,6 +139,9 @@ How it works:
 - 2026-12-25 03:40, 2r-l34k, `argument`, two entries on 91923: (1) `0x00000001409586D0` argument 2 (r8). Already in build/ltcg_proved_args.json. The body tests r9 and writes r8 at +0x28 before any read, all four call sites
   (0x1408D13B0, 0x1408D1920, 0x1408D1C60, 0x1408D22E0, each at +0xE1) set rcx, rdx, r9 and [rsp+20h] and not r8. (2) `0x0000000140953FD0` argument 2 (r8). The same step for the fifth particle batch: the body reads rcx, rdx, r9 and
   [rsp+70h], never r8, and its one caller, 0x1408D1FA0 (+0xE1), sets the other four only. With them those five functions (832 bytes each, 4,160 in all) are byte-equal; their sources wait in queue/attempted and pass nullptr.
+- 2026-12-25 03:00, 2r-l34k, `argument`, four entries on 91923: arguments 1 and 2 (rdx, r8) of `0x00000001409583B0` and `0x00000001409580F0` (they hand out the buffers of a particle batch; arguments 0, 3 and
+  4 are read). All four are in build/ltcg_proved_args.json. Every direct caller (two and three) sets rcx, r9 and [rsp+20h] only; after the loop before the call rdx and r8 hold its counters.
+  Frees 0x1408D40A0 and 0x1408D50B0 (455 bytes each, sources in queue/attempted); the other three callers are still one swapped base and index off.
 - 2026-12-25 02:06, 2r-l34k, `argument`, six entries on 91923, one shape: argument 1 (rdx) of `0x00000001408DA540`, `0x00000001408DB290`, `0x00000001408DBFE0`, `0x00000001408D9F70`, `0x00000001408DACC0` and
   `0x00000001408DBA10` (they start the jobs of a particle batch, three batch types; all six are matched, with the parameter declared as unread). All six are in build/ltcg_proved_args.json. Each has one direct
   caller, which sets rcx, r8 and r9 and leaves rdx as the last call left it.
