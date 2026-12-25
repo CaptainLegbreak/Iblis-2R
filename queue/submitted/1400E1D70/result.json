@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E1D70",
+ "target": "sub_00000001400E1D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit, FreeMemory_1400E1D70"
+ ],
+ "functions_verified": [
+  "0x00000001400E1D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f5b3be9a6fdbb74939156437763c25190c1a8633e9c573112af4e37bc3e6ca90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:00:45",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
