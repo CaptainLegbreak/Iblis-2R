@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DE1C0",
+ "target": "sub_00000001403DE1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_GetNumStates, UNITS_GetUnitType, UNITS_GetAnimMode, UNITS_GetUnitId, UNITS_GetVersion, UNITS_CheckFlag, UNITS_CheckFlagEx, UNITS_IsDead, STATLIST_CheckState, STATES_CheckState, MONSTERS_GetAiControl, MONSTERS_GetMinionOwner"
+ ],
+ "functions_verified": [
+  "0x00000001403DE1C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1b5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ce2e0215353e2592d824d642da138712e80d40e3099fad03832da4406dc12142",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:01:42",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
