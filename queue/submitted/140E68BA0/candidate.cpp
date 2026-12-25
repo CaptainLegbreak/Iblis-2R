@@ -17,8 +17,6 @@ struct Place_140E68BA0 {};
 __forceinline void* operator new(unsigned long long, void* pMemory, Place_140E68BA0) noexcept { return pMemory; }
 __forceinline void operator delete(void*, void*, Place_140E68BA0) noexcept {}
 
-__forceinline const unsigned int& Min_140E68BA0(const unsigned int& a, const unsigned int& b) { return b < a ? b : a; }
-__forceinline const unsigned int& Min2_140E68BA0(const unsigned int& a, const unsigned int& b) { return a < b ? a : b; }
 
 // Where one target writes: the start and the stride.
 struct Dest_140E68BA0
@@ -82,7 +80,7 @@ struct SmallArray_140E6B8E0
     {
         if (nNeed <= 32 && !IsHeap())
             return true;
-        unsigned int nGrown = nNeed + (nNeed >> 1) + 8;
+        unsigned int nGrown = nNeed ? nNeed + (nNeed >> 1) + 8 : 8;
         return nGrown >= nNeed && sub_0000000140E6B8E0(nGrown);
     }
     __forceinline void Add(const Dest_140E68BA0& tNew)
@@ -187,23 +185,6 @@ struct Source_140E68BA0
     char pad48[8];
     Shared_140E68BA0* pShared;              // 0x50
 
-    __forceinline Lookup_140E68BA0* begin() { return pLookups; }
-    __forceinline Lookup_140E68BA0* end() { return pLookups + nLookups; }
-    __forceinline Lookup_140E68BA0* FindLookup(unsigned int nKey)
-    {
-        for (Lookup_140E68BA0 *p = pLookups, *pEnd = p + nLookups; p != pEnd; ++p)
-            if (p->nKey == nKey)
-                return p;
-        return nullptr;
-    }
-    __forceinline Lookup_140E68BA0* FindIt(unsigned int nKey)
-    {
-        Lookup_140E68BA0 *p = pLookups, *pEnd = p + nLookups;
-        for (; p != pEnd; ++p)
-            if (p->nKey == nKey)
-                return p;
-        return pEnd;
-    }
     __forceinline long long* Find(unsigned int nKey)
     {
         Lookup_140E68BA0* pEnd = pLookups + nLookups;
@@ -268,20 +249,11 @@ struct Builder_140E68BA0
     void sub_0000000140E68BA0(Outs_140E68BA0& tOuts, unsigned int nOut, unsigned int nStream);
 };
 
-__forceinline void* Where_140E68BA0(Target_140E68BA0* pTarget, unsigned int nStream)
+// Which of a target's streams the section reads.
+struct Index_140E68BA0
 {
-    Source_140E68BA0* pSource = pTarget->pSource;
-    unsigned int nKey = pTarget->nKey;
-    long long nWhere = pSource->Find(nKey)[nStream];
-    if (nWhere < 0)
-        return &pSource->pShared[(unsigned int)~nWhere];
-    return pTarget->pMemory->pData + nWhere;
-}
-__forceinline Dest_140E68BA0 Make_140E68BA0(Targets_140E68BA0* pTargets, Target_140E68BA0* pTarget, unsigned int nStream)
-{
-    void* pWhere = Where_140E68BA0(pTarget, nStream);
-    return Dest_140E68BA0(pWhere, pTarget->nStride, pTargets->pStreams[nStream].nOffset);
-}
+    unsigned int n;
+};
 
 // 0x0000000140E68BA0
 void Builder_140E68BA0::sub_0000000140E68BA0(Outs_140E68BA0& tOuts, unsigned int nOut, unsigned int nStream)
@@ -303,8 +275,10 @@ void Builder_140E68BA0::sub_0000000140E68BA0(Outs_140E68BA0& tOuts, unsigned int
     if (!tSlice.pData || !tSlice.nCount)
         return;
 
-    unsigned int nSource = pSection->pLayout->pStreams[nStream].nStream;
+    Layout_140E68BA0* pLayout = pSection->pLayout;
     SmallArray_140E6B8E0 tDests;
+    Index_140E68BA0 tSource;
+    tSource.n = pLayout->pStreams[nStream].nStream;
     tDests.Reserve(pTargets->nTargets);
     for (unsigned int i = 0; i < pTargets->nTargets; ++i)
     {
@@ -313,17 +287,18 @@ void Builder_140E68BA0::sub_0000000140E68BA0(Outs_140E68BA0& tOuts, unsigned int
             continue;
         Source_140E68BA0* pSource = pTarget->pSource;
         unsigned int nKey = pTarget->nKey;
-        long long nWhere = pSource->Find(nKey)[nSource];
+        long long nWhere = pSource->Find(nKey)[tSource.n];
         void* pWhere = nWhere < 0 ? (void*)&pSource->pShared[(unsigned int)~nWhere] : (void*)(pTarget->pMemory->pData + nWhere);
-        tDests.Add(Dest_140E68BA0(pWhere, pTarget->nStride, pTargets->pStreams[nSource].nOffset));
+        tDests.Add(Dest_140E68BA0(pWhere, pTarget->nStride, pTargets->pStreams[tSource.n].nOffset));
     }
 
     unsigned int nDests = tDests.Count();
     DestSlice_140E68BA0 tDestSlice(tDests.Elements(), nDests, sizeof(Dest_140E68BA0));
     Records_140E68BA0* pRecords = pSection->pRecords;
-    Slice_140E68BA0 tRecordSlice(pRecords->pData + pRange->nFirstRecord * pRecords->nStride, pRange->nRecords, pRecords->nStride);
-    Slice_140E68BA0 tOutSlice(tSlice.At(pRange->nFirst + pRange->pHeader->nBase), nCount, tSlice.nStride);
+    Range_140E68BA0* pTheRange = pRange;
+    Slice_140E68BA0 tRecordSlice(pRecords->pData + pTheRange->nFirstRecord * pRecords->nStride, pTheRange->nRecords, pRecords->nStride);
+    Slice_140E68BA0 tOutSlice(tSlice.At(pTheRange->nFirst + pTheRange->pHeader->nBase), nCount, tSlice.nStride);
     CopyArgs_140E6ADA0 tArgs(tOutSlice, tRecordSlice, tDestSlice);
-    // the callee never reads its first argument; the original sets nothing for it
-    sub_0000000140E6ADA0(this, tArgs);
+    // non-original: the callee never reads its first argument and the original sets nothing for it, so its value is not known
+    sub_0000000140E6ADA0(nullptr, tArgs);
 }
