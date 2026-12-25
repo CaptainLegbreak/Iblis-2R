@@ -15,8 +15,6 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x140B3AC60
-struct Object_0000000140CAA430;
-void sub_0000000140CAA430(Object_0000000140CAA430* pThis);   // 0x140CAA430
 struct D2BucketTable;
 void Member_14006EFD0(D2BucketTable* pTable);   // 0x140077120
 void Release(void* pMember);   // 0x1405F4490
@@ -41,9 +39,7 @@ struct Object_140C2E750
     char pad1F8[0x08];
     long long nCapacity2;           // 0x200
     char pad208[0x60];
-    char member268[0x20];           // 0x268
-    char member288[0x28];           // 0x288
-    char member2B0[0x50];           // 0x2B0
+    char member268[0x28];           // 0x268
 };
 // iblis: differs This caller supplies the object and allocation size.
 
@@ -51,8 +47,6 @@ struct Object_140C2E750
 Object_140C2E750* sub_0000000140C2E750(Object_140C2E750* pThis, unsigned int nFlags)
 {
     auto allocator = reinterpret_cast<Allocator_140C2E750*>((char*)&g_0000000141998D18);
-    sub_0000000140CAA430(reinterpret_cast<Object_0000000140CAA430*>(pThis->member2B0));
-    Member_14006EFD0(reinterpret_cast<D2BucketTable*>(pThis->member288));
     Member_14006EFD0(reinterpret_cast<D2BucketTable*>(pThis->member268));
     if (pThis->nCapacity2 >= 0)
     {
