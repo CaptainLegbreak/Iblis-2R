@@ -95,7 +95,8 @@ struct Object_14027F790
     unsigned char n00;                      // 0x00
     unsigned char n01;                      // 0x01
     int n04;                                // 0x04
-    SmallArray_14027F790 tItems;            // 0x08
+    int n08;                                // 0x08
+    SmallArray_14027F790 tItems;            // 0x10
 
     Object_14027F790(Object_14027F790&& tOther);
 };
