@@ -63,13 +63,12 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char unk00[0x38];
-    D2AiControlStrc* pAiControl;            // 0x38
+    char unk00[0x30];
+    D2AiControlStrc* pAiControl;            // 0x30
 };
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x00
-    int dwClassId;                          // 0x04
     char unk08[8];
     D2MonsterDataStrc* pMonsterData;        // 0x10
     char unk18[0x10];
@@ -90,8 +89,7 @@ inline int Max(const int& a, const int& b)
 inline int ITEMS_GetItemTypeFromItemId(unsigned char nVersion, unsigned int nItemId)
 {
     Record_140214DE0* pItemsTxtRecord = sub_0000000140214DE0(nVersion, nItemId);
-    if (!pItemsTxtRecord)
-        return -1;
+    D2_ASSERT(pItemsTxtRecord); 
     return pItemsTxtRecord->wType;
 }
 inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)

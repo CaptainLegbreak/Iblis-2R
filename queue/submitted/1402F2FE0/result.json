@@ -1,0 +1,74 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F2FE0",
+ "target": "PLRMSG_SelectDualWieldSkill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): INVENTORY_GetItemFromBodyLoc, ITEMS_CheckItemFlag, ITEMS_GetItemType, ITEMS_CanBeEquipped, SKILLS_GetSkillById"
+ ],
+ "functions_verified": [
+  "0x00000001402F2FE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1f2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x218",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x23e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x264",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e4a033a4770e7dd40f338284182cb650a843b67182ccd007fcb92d278638466c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:40:15",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "PLRMSG_SelectDualWieldSkill: ours is 559 bytes, the original is 614 with 2 LTCG dropped-argument setup(s) removed: PLRMSG_SelectDualWieldSkill: ours is 545 byte",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: PLRMSG_SelectDualWieldSkill: ours is 559 bytes, the original is 614 with 2 LTCG dropped-argument setup(s) removed: PLRMSG_SelectDualWieldSkill: ours is 545 byte"
+  }
+ ]
+}

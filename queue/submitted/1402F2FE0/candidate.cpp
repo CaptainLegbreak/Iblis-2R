@@ -14,8 +14,8 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill;                // 0x08
     char pad10[0x20];
     int nTargetGUID;                            // 0x30
-    char pad34[0x10];
-    int nOwnerGUID;                         // 0x44
+    char pad34[0x18];
+    int nOwnerGUID;                         // 0x4C
 };
 struct D2SkillListStrc
 {
@@ -97,8 +97,7 @@ inline int ITEMS_GetItemType(D2UnitStrc* pItem)
     if (pItem && pItem->type == 4)
     {
         Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->classId);
-        if (pRecord)
-            return pRecord->wType;
+        D2_ASSERT(pRecord); return pRecord->wType;
     }
     return 0;
 }

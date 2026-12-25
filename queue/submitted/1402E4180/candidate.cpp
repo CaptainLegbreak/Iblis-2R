@@ -11,12 +11,12 @@ Record*sub_0000000140214DE0(unsigned char,unsigned); // 0x0000000140214DE0
 Record_1400DD5D0*sub_00000001400DD5D0(unsigned char,int); // 0x00000001400DD5D0
 int sub_000000014020BB70(StatList*,unsigned,Record_1400DD5D0*); // 0x000000014020BB70
 // iblis: differs same actual total-stat opaque entry, three physical slots and statcostrecord identity retained.
-struct Tables{char gap[0x15c0];Record*items;unsigned count;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
+struct Tables{char gap[0x15A0];Record*items;unsigned count;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline Tables*Table(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t;}
 __forceinline Record*InlineRecord(unsigned char v,unsigned id){auto t=Table(v);const unsigned& idRef = id;
 if(idRef>=t->count)return nullptr;return&t->items[idRef];}
-__forceinline unsigned InlineCode(Unit*u){D2_ASSERT(u);D2_ASSERT(u->type==4);auto r=sub_0000000140214DE0(u->version,u->classId);if(!r)return 0;return r->code;}
+__forceinline unsigned InlineCode(Unit*u){D2_ASSERT(u);D2_ASSERT(u->type==4);auto r=sub_0000000140214DE0(u->version,u->classId);D2_ASSERT(r); return r->code;}
 __forceinline int Difficulty(Unit*u){auto list=u->stats;if(!list)return 0;auto record=sub_00000001400DD5D0(u->version,356);if(!record)return 0;return sub_000000014020BB70(list,356u<<16,record);}
 __forceinline bool Qualifies(Unit*u,Record*r,unsigned char diff){if(r->quest&&r->diff&&Difficulty(u)==diff)return true;return !r->quest||!r->diff;}
 __forceinline Inventory*Valid(Inventory*i){if(!i||i->signature!=0x1020304)return nullptr;return i;}

@@ -19,8 +19,7 @@ __forceinline int Code(Unit_1403C5820* u)
     D2_ASSERT(u);
     D2_ASSERT(u->type == 4);
     auto record = sub_0000000140214DE0(u->tableIndex, u->id);
-    if (!record)
-        return 0;
+    D2_ASSERT(record); 
     return record->normal;
 }
 // 0x00000001403C5820

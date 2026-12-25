@@ -64,8 +64,7 @@ void sub_00000001404AE2C0(Target_1404AE2C0* pTarget, D2UnitStrc* pItem)
     D2_ASSERT(pItemData);
     int nLevel = pItemData->nValue34;
     D2ItemsTxt* pTxt = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId);
-    int nValue = 0;
-    if (pTxt)
-        nValue = pTxt->dwCode;
+    D2_ASSERT(pTxt);
+    int nValue = pTxt->dwCode;
     pTarget->sub_00000001404AE400(nValue, nQuality, nLevel, CheckFlag(pItem, 0x10) != 0);
 }

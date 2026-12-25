@@ -1,0 +1,66 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E4180",
+ "target": "ITEMS_FindQuestItemInInventory",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table, InlineRecord, InlineCode, Difficulty, Qualifies, Valid, First, Next"
+ ],
+ "functions_verified": [
+  "0x00000001402E4180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x209",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x255",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2f1ccce5e04b3ee852f9932dcf4938e44c2c222cb43154ae1de42df7530d5f4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:40:12",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ITEMS_FindQuestItemInInventory: ours is 587 bytes, the original is 606 with 2 LTCG dropped-argument setup(s) removed: ITEMS_FindQuestItemInInventory: ours is 57",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ITEMS_FindQuestItemInInventory: ours is 587 bytes, the original is 606 with 2 LTCG dropped-argument setup(s) removed: ITEMS_FindQuestItemInInventory: ours is 57"
+  }
+ ]
+}
