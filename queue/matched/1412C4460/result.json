@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001412C4510",
- "target": "sub_00000001412C4510",
+ "status": "MATCHED",
+ "va": "0x00000001412C4460",
+ "target": "sub_00000001412C4460",
  "problems": [
-  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_00000001412C4510"
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_00000001412C4460"
  ],
  "functions_verified": [
-  "0x00000001412C4510"
+  "0x00000001412C4460"
  ],
  "restored": [],
  "ltcg": [],
@@ -15,14 +15,14 @@
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "aaa076e6426688e19aad74b21b82628adb41d91d65a381f9b81d2dce12a4dc12",
+ "source_sha256": "542efd493a515a30341eaf36250dc48ece971b7d57ff69849c864f9003e83a77",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
  "tls": null,
  "tls_unneeded": null,
- "time": "2026-12-25 04:05:38",
+ "time": "2026-12-25 04:05:37",
  "contributor": "claude",
  "chat": "2r-c104",
  "attempts": 2,
@@ -57,5 +57,7 @@
    "last_problem": "withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake.",
    "reason": "verifier (claude) sent it back: withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:07:00"
 }

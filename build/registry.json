@@ -2799,7 +2799,7 @@
 "0x000000014162B7F8": {
 "name": "g_000000014162B7F8",
 "proto": "void*[]",
-"source": "declarations in 1048 unit(s)",
+"source": "declarations in 1050 unit(s)",
 "text": "extern void* g_000000014162B7F8[];"
 },
 "0x000000014162B828": {
@@ -19401,8 +19401,8 @@
 "0x000000014170C848": {
 "name": "g_000000014170C848",
 "proto": "void const*[]",
-"source": "declarations in 2 unit(s)",
-"text": "extern const void* g_000000014170C848[];"
+"source": "declarations in 3 unit(s)",
+"text": "extern const void* const g_000000014170C848[];"
 },
 "0x000000014170C878": {
 "name": "g_000000014170C878",
@@ -19431,8 +19431,8 @@
 "0x000000014170C978": {
 "name": "g_000000014170C978",
 "proto": "void const*[]",
-"source": "declarations in 2 unit(s)",
-"text": "extern const void* g_000000014170C978[];"
+"source": "declarations in 3 unit(s)",
+"text": "extern const void* const g_000000014170C978[];"
 },
 "0x000000014170C9A8": {
 "name": "g_000000014170C9A8",
@@ -292640,6 +292640,12 @@
 "source": "definition in 0x00000001412C4420",
 "text": "sub_00000001412C4420_Callable* sub_00000001412C4420(sub_00000001412C4420_Callable* pThis, sub_00000001412C4420_Callable* pWhere);"
 },
+"0x00000001412C4460": {
+"name": "sub_00000001412C4460",
+"proto": "Callable_00000001412C4460*(Callable_00000001412C4460 const*,Callable_00000001412C4460*)",
+"source": "definition in 0x00000001412C4460",
+"text": "Callable_00000001412C4460* sub_00000001412C4460(const Callable_00000001412C4460* pThis, Callable_00000001412C4460* pWhere);"
+},
 "0x00000001412C44C0": {
 "name": "sub_00000001412C44C0",
 "proto": "void(char*,void*,void*,void*)",
@@ -292651,6 +292657,12 @@
 "proto": "sub_00000001412C44D0_Callable*(sub_00000001412C44D0_Callable*,sub_00000001412C44D0_Callable*)",
 "source": "definition in 0x00000001412C44D0",
 "text": "sub_00000001412C44D0_Callable* sub_00000001412C44D0(sub_00000001412C44D0_Callable* pThis, sub_00000001412C44D0_Callable* pWhere);"
+},
+"0x00000001412C4510": {
+"name": "sub_00000001412C4510",
+"proto": "Callable_00000001412C4510*(Callable_00000001412C4510 const*,Callable_00000001412C4510*)",
+"source": "definition in 0x00000001412C4510",
+"text": "Callable_00000001412C4510* sub_00000001412C4510(const Callable_00000001412C4510* pThis, Callable_00000001412C4510* pWhere);"
 },
 "0x00000001412C4570": {
 "name": "sub_00000001412C4570",
