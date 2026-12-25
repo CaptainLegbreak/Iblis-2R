@@ -9,5 +9,16 @@
   "distance": 1076,
   "last_problem": "sub_00000001403B8420: ours is 1652 bytes, the original is 1564",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:26:17Z",
+  "released": "2026-12-25 00:32:19Z",
+  "reason": "Source complete on 91923 (state setter inlined, ScopeObject for the assert order): every instruction equal, the jump table sits 2 bytes early because the padding before it isn't made again after the dropped halt arguments are cut out. Waits for the jump-table padding in tools/ltcg.py strip() (as 0x140344D40, 0x140101970, 0x14043BE40).",
+  "compiles": 10,
+  "distance": 1068,
+  "last_problem": "sub_00000001403B8420: ours is 1780 bytes, the original is 1712",
+  "best": true
  }
 ]
