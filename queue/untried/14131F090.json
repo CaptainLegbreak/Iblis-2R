@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-25 04:38:33Z",
+  "reason": "an adjustor thunk to the deleting destructor 0x14131E0B0, needs the thunk form for a destructor"
+ }
+]

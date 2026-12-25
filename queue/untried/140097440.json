@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-25 04:38:33Z",
+  "reason": "returned after a look; the original loads the pointer before the value (mov rax,[rcx+8]; mov ecx,[rdx]; jmp rax), our compiler jumps through [rax+8] in 630 spellings"
+ }
+]
