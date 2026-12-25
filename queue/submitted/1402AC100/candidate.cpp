@@ -13,11 +13,9 @@ extern "C" int abs(int);
 __forceinline U32 Random(Seed*s){U64 n=s->high+0x6AC690C5ull*s->low;s->high=U32(n>>32);s->low=U32(n);return U32(n);}
 __forceinline U32 Limited(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return Random(s)%max;return Random(s)&(max-1);}
 // 0x00000001402AC100
-int sub_00000001402AC100(unsigned char version, Level* level, Coord* coords, int preset, int sourcePickedFile_p, int sourceOffset_p, int sourceFlags_p){
-    int sourcePickedFile = sourcePickedFile_p;
-    int sourceOffset = sourceOffset_p;
-    int sourceFlags = sourceFlags_p;
-
+int sub_00000001402AC100(unsigned char version, Level* level, Coord* coords, int preset, int p_nPickedFile, int p_nOffset, int p_nFlags){
+ // non-original: the only call passes these three values, and the link put them in place of the parameters
+ int nPickedFile = p_nPickedFile = -1; int nOffset = p_nOffset = 1; int nFlags = p_nFlags = 15;
  Outdoor*out=level->out;
  const int posX=level->coord.x;const int posY=level->coord.y;
  const int width=out->gridWidth-2;const int height=out->gridHeight-2;
@@ -26,12 +24,12 @@ int sub_00000001402AC100(unsigned char version, Level* level, Coord* coords, int
  int bestX=-1;int bestY=-1;
  for(int j=0;j<=height;++j){for(int i=0;i<=width;++i){
  const int y=(j+offsetY)%height+1;const int x=(i+offsetX)%width+1;
- if(sub_00000001402ABBF0(version,level,x,y,preset,1,15)){
+ if(sub_00000001402ABBF0(version,level,x,y,preset,nOffset,nFlags)){
  const int dx=abs(8*x-centerX+posX+4);const int dy=abs(8*y-centerY+posY+4);
  const int distance=(dx>dy?dy+2*dx:dx+2*dy)/2;
  if(bestDistance<distance){bestDistance=distance;bestX=x;bestY=y;}
  }
  }}
- if(bestX!=-1&&bestY!=-1){sub_00000001402ABD90(version,level,bestX,bestY,preset,-1,false);return 1;}
+ if(bestX!=-1&&bestY!=-1){sub_00000001402ABD90(version,level,bestX,bestY,preset,nPickedFile,false);return 1;}
  return 0;
 }
