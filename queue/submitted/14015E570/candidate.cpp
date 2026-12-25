@@ -73,7 +73,8 @@ __forceinline void PanelEvent_14015E570(Event_14015E570& tEvent, const char* szE
 #define CLOSE_PANEL(tEvent, szPanel) PanelEvent_14015E570(tEvent, "ClosePanel", szPanel, sizeof(szPanel))
 #define UNLOAD_PANEL(tEvent, szPanel) PanelEvent_14015E570(tEvent, "UnloadPanel", szPanel, sizeof(szPanel))
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 void sub_00000001400909B0(int nPanel, int nMode);   // 0x00000001400909B0
 struct Unit
 {
@@ -95,6 +96,7 @@ void sub_00000001400DCEF0(void* pMap, unsigned long long nKey, bool* pValue);   
 // iblis: differs the map is handed over as the plain pointer that the global holds
 void sub_0000000140090BB0(int nPanel, bool bOpen);   // 0x0000000140090BB0
 bool sub_000000014015B990();   // 0x000000014015B990
+// iblis: differs this caller tests the returned bool
 typedef unsigned int (*TickCount_14015E570)();
 extern TickCount_14015E570 g_000000014154E420;   // 0x000000014154E420
 extern unsigned int g_0000000141DEBE54;   // 0x0000000141DEBE54
@@ -117,7 +119,7 @@ void sub_000000014015E570(int nBack)
     }
     if (g_0000000141DEBE38 == 7)
         return;
-    if (sub_00000001400A03E0(22))
+    if (IsFeatureEnabled(22))
     {
         sub_00000001400909B0(22, 0);
         bool bOpen = false;
@@ -134,7 +136,7 @@ void sub_000000014015E570(int nBack)
             else
                 sub_0000000140090BB0(1, false);
         }
-        if (sub_00000001400A03E0(5))
+        if (IsFeatureEnabled(5))
             sub_00000001400909B0(5, 0);
     }
     if (g_0000000141DEBE38 != 0 && sub_000000014015B990())
