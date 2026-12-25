@@ -29,5 +29,15 @@
   "compiles": 2,
   "distance": 1020,
   "last_problem": "sub_0000000140141860: ours is 192 bytes, the original is 172"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:40:37Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "the source of its twin 0x1407497B0 ports to 177 bytes against 172, with three dropped arguments: not the same function on 91923.",
+  "compiles": 2,
+  "distance": 1020,
+  "last_problem": "sub_0000000140141860: ours is 192 bytes, the original is 172"
  }
 ]

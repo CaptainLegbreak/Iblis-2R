@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "Request_1412C6A50::~Request_1412C6A50: 2 byte(s) differ, first at +0x50: ours 03 c7 80 b0 00 00 00 ff / original 0b c7 81 b0 00 00 00 ff",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:48Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "without the refused barrier: the original reads the handle twice into rcx, ours into rax the second time, and the -1 store comes one later (3 instructions). Tried member functions, a reference, operator->, loops.",
+  "compiles": 2,
+  "distance": 16,
+  "last_problem": "Request_1412C6A50::~Request_1412C6A50: 16 byte(s) differ, first at +0x50: ours 03 48 8d 4c 24 30 c7 80 / original 0b c7 81 b0 00 00 00 ff"
  }
 ]

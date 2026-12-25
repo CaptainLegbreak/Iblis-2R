@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:49:36Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "the copy of 0x141285DB0, same three instructions; see the note there.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001413141F0+0x12: g_0000000141DCE268 is marked 0x141dce268 but the original uses 0x18a0acd4e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

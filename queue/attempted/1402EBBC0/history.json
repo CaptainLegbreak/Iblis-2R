@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:49:36Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "runs the timed events of a list; 6 instructions, twice the same three: the original reads the event's type byte separately in the handler arm and in the table arm. With an unsigned char member the compiler hoists the load above the test; with (wType & 0xFF) for the handler's argument it doesn't, but loads a word. Tried bitfields, unions, enum, five parameter types. 0x1402EBE20 is a copy.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001402EBBC0: ours is 313 bytes, the original is 310",
+  "best": true
+ }
+]

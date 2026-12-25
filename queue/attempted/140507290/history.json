@@ -30,5 +30,15 @@
   "compiles": 31,
   "distance": 4,
   "last_problem": "sub_0000000140507290: 4 byte(s) differ, first at +0x30: ours 78 f0 48 8b 58 e8 48 8b / original 58 f0 48 8b 78 e8 48 8b"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:41:47Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "every instruction equal but the order of two loads (2 instructions). Tried six forms of the move constructor (values taken first, Take(), swaps) with both orders of the assignment operator.",
+  "compiles": 2,
+  "distance": 4,
+  "last_problem": "sub_0000000140507290: 4 byte(s) differ, first at +0x30: ours 78 e8 48 8b 58 f0 48 8b / original 58 f0 48 8b 78 e8 48 8b"
  }
 ]

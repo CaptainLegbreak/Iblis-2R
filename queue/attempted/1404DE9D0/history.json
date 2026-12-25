@@ -30,5 +30,15 @@
   "compiles": 1,
   "distance": 2,
   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:48Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "one register: the original copies the object pointer through rcx, ours through rax (2 instructions). Tried six forms of the copy (member-wise, aggregate, inline helper), the mask at the call, an empty loop at 87 places.",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 11,
   "last_problem": "sub_0000000140AB3900: 11 byte(s) differ, first at +0x8c: ours 48 8b 7c 24 50 40 0f b6 / original 40 0f b6 c6 48 8b 74 24",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:48Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "without the refused barrier: two register restores stand before the movzx of the result, in the original after (4 instructions).",
+  "compiles": 2,
+  "distance": 19,
+  "last_problem": "sub_0000000140AB3900: 19 byte(s) differ, first at +0x89: ours 48 8b 7c 24 50 48 8b 6c / original 88 43 09 40 0f b6 c6 48"
  }
 ]

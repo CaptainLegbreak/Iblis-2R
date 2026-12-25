@@ -9,5 +9,15 @@
   "distance": 17,
   "last_problem": "sub_00000001403336A0: 17 byte(s) differ, first at +0x3d: ours 40 10 48 85 ff 74 03 8b / original 50 10 48 85 ff 74 03 8b",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:48Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "without the refused volatile: the flag goes through al and is stored first, in the original through dl and last (3 instructions). Tried five types for the flag, four ways to fill the packet.",
+  "compiles": 2,
+  "distance": 17,
+  "last_problem": "sub_00000001403336A0: 17 byte(s) differ, first at +0x3d: ours 40 10 48 85 ff 74 03 8b / original 50 10 48 85 ff 74 03 8b"
  }
 ]

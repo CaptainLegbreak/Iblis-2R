@@ -60,5 +60,15 @@
   "compiles": 5,
   "distance": 0,
   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140604990\\candidate.cpp(5): error C2059: syntax error: 'for'"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "five instructions with empty loops in place of the two barriers around the atomic load; 22 s of fastwalk moves nothing.",
+  "compiles": 1,
+  "distance": 5,
+  "last_problem": "Control_140604990::SetPosition: 5 byte(s) differ, first at +0x3c: ours 54 24 3c 39 97 48 05 00 / original 4c 24 3c 39 8f 48 05 00"
  }
 ]

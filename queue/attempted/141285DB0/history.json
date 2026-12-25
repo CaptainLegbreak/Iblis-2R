@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:49:36Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "three instructions (the same three as its copy 0x1413141F0): the volatile load of 0x141DCE268 comes before the two parameters are saved, in the original after. The single exit comes from do { break } while (false). The two verified siblings (0x1412879C0, 0x1412A3C40) get the order from a barrier. Tried std::atomic, a non-volatile global, keys as locals and references, a check object, empty loops at every place.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000141285DB0+0x12: g_0000000141DCE268 is marked 0x141dce268 but the original uses 0x18a01e90e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]

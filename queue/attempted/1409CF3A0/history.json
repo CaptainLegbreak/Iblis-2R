@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "Device_1409CF3A0::sub_00000001409CF3A0: 3 byte(s) differ, first at +0x17e: ours 4e 8d 3c 00 48 c7 c0 ff / original 4d 8d 3c 00 48 c7 c0 ff",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:48Z",
+  "released": "2026-12-25 05:00:30Z",
+  "reason": "without the refused volatile: two address sums with their registers swapped in the encoding (lea r15,[r8+rax] against [rax+r8]); 22 s of fastwalk and an empty loop at 111 places move nothing.",
+  "compiles": 2,
+  "distance": 3,
+  "last_problem": "Device_1409CF3A0::sub_00000001409CF3A0: 3 byte(s) differ, first at +0x17e: ours 4e 8d 3c 00 48 c7 c0 ff / original 4d 8d 3c 00 48 c7 c0 ff"
  }
 ]
