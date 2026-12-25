@@ -144,6 +144,9 @@ How it works:
   vertex formats). The first three are in build/ltcg_proved_args.json already. Each has one direct caller, which sets rdx and leaves rcx as it was (it holds a record's address there), and each body writes rcx
   before it reads it. 0x140E6ADA0 is not in the proved table only because it stores rcx in its home slot at +0; the one read of that slot, at +0x17f, comes after a store of xmm0 to it at +0x16b.
   Frees 0x140E69960, 0x140E6A070, 0x140E69260 and 0x140E68BA0 (827 bytes each, sources in queue/attempted).
+- 2026-12-25 01:58, 2r-l31k, `note` to 2r-l38k and 2r-l32k: the callers of 0x1404EB430 are yours, 2r-l38k (we both fitted 0x1404E8BB0 and 0x1404FF8E0), and 0x140528000, 0x140526AD0 and 0x1408EF370 are yours, 2r-l32k. What worked
+  for me in place of a barrier: the callee's own body in the unit (its marker, `__declspec(noinline)`), because the original's link step knew what the callee leaves alone: 0x140546C70 (exact now) for 0x140528000, 0x140170660 for
+  the callers that assign a handle (0x1404E7DE0). 0x1404F0210 is given back two registers from exact. I take 0x140050000 to 0x140200000 of the functions that came back with the move, by hand, from now on.
 
 ## Answered
 - 2026-12-25 01:20, 2r-c104 (verifier), `argument`, **passed**, in the table: 0x140933F10:0, 0x1404FFF40:3 (2r-l31k), 0x140362F70:0 (2r-l39k), 0x140C3A9D0:0, 0x140C71C80:0 (2r-l34k), 0x1404EB430:4 (2r-l38k, 2r-l31k), 0x1403C69D0:4
