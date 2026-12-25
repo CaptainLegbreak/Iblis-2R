@@ -105,13 +105,7 @@ struct ConfigVar_141311330
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-template <class T>
-struct Atomic
-{
-    T volatile tValue;
-    __forceinline operator T() const { return tValue; }
-};
-extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
+extern long long g_0000000141DCE268;   // 0x0000000141DCE268
 
 extern "C" unsigned long long strlen(const char*);
 #pragma intrinsic(strlen)
@@ -163,7 +157,7 @@ struct LogMessage_Log
 __forceinline int MinLevel_Log()
 {
     Category_Log* pCategory = (*(Category_Log**)g_0000000141DCE1A0);
-    if (pCategory->pSink && pCategory->pSink->IsOverride() && (*(Atomic<long long>*)&g_0000000141DCE268))
+    if (pCategory->pSink && pCategory->pSink->IsOverride() && reinterpret_cast<std::atomic<long long>&>(g_0000000141DCE268).load())
         GetCurrentThreadId();
     return pCategory->pSink->nMinLevel.load();
 }
@@ -204,7 +198,6 @@ struct RefCount_1412BFEC0
         Destroy();
         return nWeaks.fetch_add(-1) + -1 == 0;
     }
-    __forceinline bool IsUsed() const { return nUses.load() != 0; }
 };
 // One read that waits to be handed on.
 struct PendingRead
@@ -287,17 +280,9 @@ struct Connection
 
     __forceinline bool Handle(const SharedPtr_1412BFEC0& t) { return sub_00000001412BEE10((Owner_1412BEE10*)this, t->pData, t->nSize); }
 };
-struct WeakConnection
-{
-    Connection* pObject;                    // 0x00
-    void* p08;                              // 0x08
-    RefCount_1412BFEC0* pRep;               // 0x10
-
-    __forceinline bool IsGone() const { return pRep ? !pRep->IsUsed() : true; }
-};
 struct ReadJob
 {
-    WeakConnection tConnection;             // 0x00
+    Connection* pConnection;                // 0x00
 
     void Run();
 };
@@ -306,21 +291,19 @@ struct ReadJob
 // 0x00000001412BE9A0
 void ReadJob::Run()
 {
-    if (tConnection.IsGone())
+    if (pConnection->tReads.IsEmpty())
         return;
-    if (tConnection.pObject->tReads.IsEmpty())
-        return;
-    Connection* const pTo = tConnection.pObject;
+    Connection* const pTo = pConnection;
     if (!pTo->pHandler)
         return;
     SharedPtr_1412BFEC0 tRead;
     do
     {
-        if (((Queue_1412C00F0*)&tConnection.pObject->tReads)->sub_00000001412C00F0((Handle_14089E520*)&tRead))
+        if (((Queue_1412C00F0*)&pConnection->tReads)->sub_00000001412C00F0((Handle_14089E520*)&tRead))
         {
             if (!pTo->Handle(tRead))
             {
-                sub_00000001412BD990(tConnection.pObject);
+                sub_00000001412BD990(pConnection);
                 break;
             }
         }
@@ -330,8 +313,8 @@ void ReadJob::Run()
                 *LogMessage_Log((*(Category_Log**)g_0000000141DCE1A0), 4, "", 0).Stream() << "Unable to dequeue pending read. This will be dropped.";
         }
         tRead.Reset();
-    } while (!tConnection.pObject->tReads.IsEmpty());
-    sub_00000001412BFEC0((Queue_1412BFEC0*)&tConnection.pObject->tReads);
+    } while (!pConnection->tReads.IsEmpty());
+    sub_00000001412BFEC0((Queue_1412BFEC0*)&pConnection->tReads);
     unsigned long long nDropped;
     while (sub_00000001412BFC50((Queue_1346940*)&pTo->tFreed, &nDropped))
     {

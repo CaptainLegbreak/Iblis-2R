@@ -103,7 +103,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void Slot1() = 0;
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -197,8 +197,8 @@ struct Listeners
 };
 struct Dispatcher
 {
-    char a00[0x138];
-    Listeners tListeners;                   // 0x138
+    char a00[0x140];
+    Listeners tListeners;                   // 0x140
 
     __forceinline void Add(IListener* pListener) { tListeners.Insert(pListener); }
 };
@@ -219,8 +219,9 @@ struct Queue_141292D10
     const void* pVtbl;                      // 0x00
     void* p08;                              // 0x08
     Table_141292D10 tTable;                         // 0x10
+    bool b30;                               // 0x30
 
-    __forceinline Queue_141292D10() : p08(nullptr) { pVtbl = g_000000014170B460; }
+    __forceinline Queue_141292D10() : p08(nullptr), b30(false) { pVtbl = g_000000014170B460; }
 };
 // The class's own vtable pointers are stored by hand where the compiler would.
 struct Part_141292D10 : Interface_141292D10, Listener_141292D10
@@ -240,15 +241,15 @@ struct Bases_141292D10 : Part_141292D10, Queue_141292D10
 };
 struct Service_141292D10 : Bases_141292D10
 {
-    bool b58;                               // 0x58
-    long long n60;                          // 0x60
-    List_141292D10 tList;                           // 0x68
-    Table_141292D10 tFirst;                         // 0x80
-    void* pA0;                              // 0xA0
-    Table_141292D10 tSecond;                        // 0xA8
+    bool b60;                               // 0x60
+    long long n68;                          // 0x68
+    List_141292D10 tList;                           // 0x70
+    Table_141292D10 tFirst;                         // 0x88
+    void* pA8;                              // 0xA8
+    Table_141292D10 tSecond;                        // 0xB0
 
     __forceinline Service_141292D10(Context_141292D10* pOwner, void* pTheSecond, Dispatcher* pTheDispatcher)
-        : Bases_141292D10(pOwner, pTheSecond, pTheDispatcher), b58(false), n60(-1), pA0(nullptr)
+        : Bases_141292D10(pOwner, pTheSecond, pTheDispatcher), b60(false), n68(-1), pA8(nullptr)
     {
         pDispatcher->Add((IListener*)static_cast<Listener_141292D10*>(this));
     }
@@ -259,7 +260,8 @@ struct ServiceCount_141292D10 : RefCount_14128D6C0
     union { Service_141292D10 tObject; };         // 0x10
 
     __forceinline ServiceCount_141292D10(Context_141292D10*& pOwner, void*& pSecond, Dispatcher*& pDispatcher) : tObject(pOwner, pSecond, pDispatcher) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
+    void Slot1() override;   // 0x0000000140078600
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -270,7 +272,8 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
+    void Slot1() override;   // 0x0000000140078600
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
