@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:29:07Z",
+  "released": "2026-12-25 05:35:02Z",
+  "reason": "one constant: the original compares with 0x32 and still stores the dropped r8d to its home slot, whose place the room count then takes; see NOTES.md",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001402D7880: ours is 1032 bytes, the original is 996",
+  "best": true
+ }
+]
