@@ -1,12 +1,13 @@
-struct String_14005CEA0
+#include <iso646.h>
+struct String_1400357E0
 {
     char* pData;                                // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
-};
 
-void sub_000000014005CEA0(String_14005CEA0* pString, unsigned long long nRequired);   // 0x000000014005CEA0
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEA0
+};
 
 struct StreamBuffer_140CBA7E0
 {
@@ -33,14 +34,12 @@ struct StreamBuffer_140CBA7E0
 
     int BumpC()
     {
-        return pNext == pEnd ? Uflow() : *pNext++;
+        if (pNext == pEnd) return Uflow(); unsigned char c = *pNext; ++pNext; return c;
     }
 
     int NextC()
     {
-        if (BumpC() == -1)
-            return -1;
-        return GetC();
+        int c = BumpC(); if (c == -1) return c; return GetC();
     }
 };
 
@@ -70,7 +69,7 @@ struct Stream_140CBA7E0
 
 // Reads characters up to the next newline (which is consumed but not stored) into the string.
 // 0x0000000140CBA7E0
-Stream_140CBA7E0* sub_0000000140CBA7E0(Stream_140CBA7E0* pStream, String_14005CEA0* pString)
+Stream_140CBA7E0* sub_0000000140CBA7E0(Stream_140CBA7E0* pStream, String_1400357E0* pString)
 {
     bool bAny = false;
     if (pStream->Base()->nState)
@@ -94,10 +93,18 @@ Stream_140CBA7E0* sub_0000000140CBA7E0(Stream_140CBA7E0* pStream, String_14005CE
                 pStream->Base()->pBuffer->BumpC();
                 return pStream;
             }
+            // non-original: an empty loop (no code is left of it), for the weight of pStream in the choice of registers
+            if ((int)(long long)pStream)
+            {
+                for (int nOnce = 1; nOnce < 2; ++nOnce)
+                {
+                }
+            }
             unsigned long long nSize = pString->nSize + 1;
             bAny = true;
-            sub_000000014005CEA0(pString, nSize);
-            pString->pData[pString->nSize] = (char)c;
+            pString->reserve(nSize);
+            char* pData = pString->pData; char* const& pText = pData;   // non-original: read through a reference, for the order of base and index
+            pText[pString->nSize] = (char)c;
             pString->pData[nSize] = 0;
             pString->nSize = nSize;
             c = pStream->Base()->pBuffer->NextC();
@@ -107,3 +114,4 @@ Stream_140CBA7E0* sub_0000000140CBA7E0(Stream_140CBA7E0* pStream, String_14005CE
         pStream->Base()->SetState(4);
     return pStream;
 }
+
