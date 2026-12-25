@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BE610",
+ "target": "sub_00000001412BE610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412BE610::Callback_1412BE610, Callback_1412BE610::~Callback_1412BE610"
+ ],
+ "functions_verified": [
+  "0x00000001412BE610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9e2117a6914f609797a3bb4a99d9ba0fdbc13a5938393cab056efbefc7e29ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:10:55",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "3 sub_00000001412BE610: ours is 327 bytes, the original is 238 bodies not compared (no marker and not used by the target): RefCount_00000001407D5F40::AddWeak, Ref",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 3 sub_00000001412BE610: ours is 327 bytes, the original is 238 bodies not compared (no marker and not used by the target): RefCount_00000001407D5F40::AddWeak, Ref"
+  }
+ ]
+}

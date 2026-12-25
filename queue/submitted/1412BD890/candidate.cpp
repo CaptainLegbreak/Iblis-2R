@@ -39,16 +39,6 @@ struct Counts
         }
     }
 };
-struct Uses
-{
-    Counts* pCounts;                        // 0x00
-
-    __forceinline ~Uses()
-    {
-        if (pCounts)
-            pCounts->Release();
-    }
-};
 struct Weaks
 {
     Counts* pCounts;                        // 0x00
@@ -138,8 +128,6 @@ struct Worker_1412BD890 : Base_1412BD890
     Queue aQueues170;                       // 0x170
     Handover tHandover;                     // 0x210
     Section tSection;                       // 0x2C0
-    void* p2E8;                             // 0x2E8
-    Uses tShared;                           // 0x2F0
 
     ~Worker_1412BD890();
 };

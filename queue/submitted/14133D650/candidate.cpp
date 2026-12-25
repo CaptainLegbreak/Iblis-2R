@@ -84,8 +84,6 @@ struct Message_14133D650
     char a80[8];                         // 0x80
     RepeatedMessage_ProtoMerge t88;      // 0x88
     RepeatedMessage_ProtoMerge tA0;      // 0xA0
-    ProtoString_14132B2C0* pB8;          // 0xB8
-    int nC0;                             // 0xC0
 };
 
 
@@ -93,9 +91,9 @@ struct Message_14133D650
 // 0x000000014133D650
 void sub_000000014133D650(Message_14133D650* pThis)
 {
-    ProtoString_14132B2C0* pEmpty = g_0000000141CFBD30;
     if (pThis->nHasBits & 0xFE)
     {
+        ProtoString_14132B2C0* pEmpty = g_0000000141CFBD30;
         memset(&pThis->a58, 0, 24);
         if (HasBit(pThis->nHasBits, 1))
         {
@@ -117,16 +115,7 @@ void sub_000000014133D650(Message_14133D650* pThis)
                 pThis->p78->Clear();
         }
     }
-    if (pThis->nHasBits & 0x3300)
-    {
-        memset(&pThis->a80, 0, 8);
-        if (HasBit(pThis->nHasBits, 12))
-        {
-            if (pThis->pB8 != pEmpty)
-                pThis->pB8->Clear();
-        }
-        pThis->nC0 = 0;
-    }
+    memset(&pThis->a80, 0, 8);
     pThis->t38.Clear();
     pThis->t88.Clear();
     pThis->tA0.Clear();

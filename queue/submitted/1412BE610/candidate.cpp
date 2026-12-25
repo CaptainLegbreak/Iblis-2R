@@ -1,5 +1,4 @@
 // iblis: std:c++17
-#include <new>
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -9,38 +8,6 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
-
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
-
-class RefCount_00000001407D5F40
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Destroy();
-    virtual void DeleteThis();
-
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
-
-    void AddWeak() { _InterlockedExchangeAdd(&nWeaks, 1); }
-    void ReleaseWeak()
-    {
-        const long nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
-        if (nLeft - 1 == 0)
-            DeleteThis();
-    }
-    void Release()
-    {
-        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
-        {
-            Destroy();
-            ReleaseWeak();
-        }
-    }
-};
 
 struct String_1400357E0;
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
@@ -65,28 +32,6 @@ struct String_1400357E0
     }
 };
 
-// A counted pointer that doesn't keep its object alive.
-struct Weak_1412BE610
-{
-    void* pObject;                          // 0x00
-    RefCount_00000001407D5F40* pRep;        // 0x08
-
-    Weak_1412BE610(const Weak_1412BE610& t)
-    {
-        void* pO = t.pObject;
-        RefCount_00000001407D5F40* p = t.pRep;
-        if (p)
-            p->AddWeak();
-        pObject = pO;
-        pRep = p;
-    }
-    ~Weak_1412BE610()
-    {
-        if (pRep)
-            pRep->ReleaseWeak();
-    }
-};
-
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -95,7 +40,6 @@ union Tagged14005F1C0
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 struct Connection_1412BE610;
-struct Weak_1412BE610;
 struct Target_1412BE610
 {
     virtual void Destroy(int nFlags);
@@ -106,7 +50,7 @@ struct Callback_1412BE610
     unsigned long long aWords[5];           // 0x00
 
     Callback_1412BE610() {}
-    Callback_1412BE610(Connection_1412BE610* p, const Weak_1412BE610& t);
+    Callback_1412BE610(Connection_1412BE610* p);
     ~Callback_1412BE610()
     {
         Target_1412BE610* pTarget = (*reinterpret_cast<const unsigned char*>(aWords) & 1)
@@ -122,15 +66,6 @@ struct Callback_1412BE610
 
 extern void* g_000000014170C928[];   // 0x000000014170C928
 
-struct Connection_1412BE610;
-// What to call: the connection, held weakly.
-struct Bound_1412BE610
-{
-    Connection_1412BE610* pConnection;      // 0x00
-    Weak_1412BE610 tAlive;                  // 0x08
-
-    Bound_1412BE610(Connection_1412BE610* p, const Weak_1412BE610& t) : tAlive(t) { pConnection = p; }
-};
 struct Loop_1412BE610
 {
     virtual void Slot0();
@@ -148,26 +83,16 @@ struct Connection_1412BE610
     Loop_1412BE610* pLoop;                  // 0x018
     char unk0x020[0xB0];
     Queue_1412BFAC0 tPosted;                // 0x0D0
-    char unk0x170[0x178];
-    Weak_1412BE610 tAlive;                  // 0x2E8
 };
-inline Callback_1412BE610::Callback_1412BE610(Connection_1412BE610* p, const Weak_1412BE610& t)
+inline Callback_1412BE610::Callback_1412BE610(Connection_1412BE610* p)
 {
-    Bound_1412BE610* pBound = reinterpret_cast<Bound_1412BE610*>(aWords + 1);
-    void* pObject = t.pObject;
-    RefCount_00000001407D5F40* pRep = t.pRep;
-    if (pRep)
-        pRep->AddWeak();
-    pBound->pConnection = p;
-    pBound->tAlive.pObject = pObject;
-    pBound->tAlive.pRep = pRep;
+    aWords[1] = reinterpret_cast<unsigned long long>(p);
     aWords[0] = (unsigned long long)g_000000014170C928;
 }
 // The socket went away: tells the loop, under the name of the original's method, and keeps the number that the loop gives.
 // 0x00000001412BE610
 void sub_00000001412BE610(Connection_1412BE610* pConnection)
 {
-    Weak_1412BE610 tAlive(pConnection->tAlive);
-    const unsigned long long nId = pConnection->pLoop->Post(String_1400357E0("TcpClientImpl::bsSocketDisconnected", 0x23), Callback_1412BE610(pConnection, tAlive));
+    const unsigned long long nId = pConnection->pLoop->Post(String_1400357E0("TcpClientImpl::bsSocketDisconnected", 0x23), Callback_1412BE610(pConnection));
     pConnection->tPosted.Push(nId);
 }
