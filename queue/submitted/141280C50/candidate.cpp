@@ -511,7 +511,9 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 
 static void sljit_set_label(struct sljit_jump *jump, struct sljit_label* label);
 
-static sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw);
+// PCRE's emit_ijump stands on its own here
+#define emit_ijump sub_0000000141267A90
+sljit_s32 sub_0000000141267A90(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw);   // 0x0000000141267A90
 
 static void sljit_set_compiler_memory_error(struct sljit_compiler *compiler)
 {
@@ -538,63 +540,8 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 	return ensure_abuf(compiler, size);
 }
 
-static __forceinline void set_jump(struct sljit_jump *jump, struct sljit_compiler *compiler, sljit_s32 flags)
-{
-	jump->next = NULL;
-	jump->flags = flags;
-	if (compiler->last_jump)
-		compiler->last_jump->next = jump;
-	else
-		compiler->jumps = jump;
-	compiler->last_jump = jump;
-}
-
 #define CMP		(  7 << 3)
 
-static sljit_s32 emit_ijump(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src, sljit_sw srcw)
-{
-	sljit_u8 *inst;
-	struct sljit_jump *jump;
-
-	CHECK_ERROR();
-	CHECK(check_sljit_ijump(compiler, type, src, srcw));
-	ADJUST_LOCAL_OFFSET(src, srcw);
-
-	CHECK_EXTRA_REGS(src, srcw, (void)0);
-
-	if (type >= SLJIT_CALL1) {
-		if ((src & SLJIT_MEM) || IS_REG_CHANGED_BY_CALL(src, type)) {
-			EMIT_MOV(compiler, TMP_REG2, 0, src, srcw);
-			src = TMP_REG2;
-		}
-		FAIL_IF(call_with_args(compiler, type));
-	}
-
-	if (src == SLJIT_IMM) {
-		jump = (struct sljit_jump*)ensure_abuf(compiler, sizeof(struct sljit_jump));
-		FAIL_IF_NULL(jump);
-		set_jump(jump, compiler, JUMP_ADDR);
-		jump->u.target = srcw;
-
-		/* Worst case size. */
-		compiler->size += 10 + 3;
-
-		inst = (sljit_u8*)ensure_buf(compiler, 2);
-		FAIL_IF_NULL(inst);
-
-		*inst++ = 0;
-		*inst++ = type + 2;
-	}
-	else {
-		/* REX_W is not necessary (src is not immediate). */
-		compiler->mode32 = 1;
-		inst = emit_x86_instruction(compiler, 1, 0, 0, src, srcw);
-		FAIL_IF(!inst);
-		*inst++ = GROUP_FF;
-		*inst |= (type >= SLJIT_FAST_CALL) ? CALL_rm : JMP_rm;
-	}
-	return SLJIT_SUCCESS;
-}
 
 #undef CMP
 
