@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403221C0",
+ "target": "sub_00000001403221C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GameCallback::IsRemote, GameCallback::Address, GameCallback::Impl, ??BGameCallback@@QEAA_NXZ, GameCallback::operator(), GAME_HasClient, CLIENTS_FindInTable, GAME_GetFromClientId, CLIENTS_GetFromId, CLIENTS_GetPlayer, CLIENTS_GetId, CLIENTS_QueueMessage"
+ ],
+ "functions_verified": [
+  "0x00000001403221C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x220",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x246",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "99f4aa7ca15699e545b98bb48f49a401d93486eb0cd945dcaa63926c12f87115",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:47:28",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
