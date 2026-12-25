@@ -3,7 +3,6 @@ typedef HWND__* HWND;
 struct HMENU__ { int unused; };
 typedef HMENU__* HMENU;
 struct tagRECT { long left, top, right, bottom; };
-struct tagPOINT { long x, y; };
 struct tagSIZE { long cx, cy; };
 struct WindowSize : tagSIZE { WindowSize(long nWidth, long nHeight) { cx = nWidth; cy = nHeight; } };
 
@@ -13,25 +12,17 @@ extern "C" __declspec(dllimport) HMENU __stdcall GetMenu(HWND hWnd);
 extern "C" __declspec(dllimport) int __stdcall AdjustWindowRectEx(tagRECT* pRect, unsigned long nStyle, int bMenu, unsigned long nExStyle);
 extern "C" __declspec(dllimport) int __stdcall SetWindowPos(HWND hWnd, HWND hWndInsertAfter, int x, int y, int cx, int cy, unsigned int nFlags);
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(HWND hWnd, tagRECT* pRect);
-extern "C" __declspec(dllimport) HWND __stdcall GetActiveWindow();
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(HWND hWnd, tagPOINT* pPoint);
-extern "C" __declspec(dllimport) int __stdcall ClipCursor(const tagRECT* pRect);
-
-extern bool g_0000000141E3F3F7;   // 0x0000000141E3F3F7
 
 struct WindowData_140B3C160
 {
     char pad0[0x3C];
     tagRECT tClient;                        // 0x3C
-    tagRECT tClip;                          // 0x4C
-    char pad5C[0x7C - 0x5C];
+    char pad4C[0x7C - 0x4C];
     int bFullscreen;                        // 0x7C
-    char pad80[0xBC - 0x80];
-    bool bClipCursor;                       // 0xBC
 };
 
-// Resizes a windowed window so its client area is the given size, refreshes the cached client rectangle and, when
-// cursor clipping is on and the window is in front, clips the cursor to the clip rectangle.
+// Resizes a windowed window so its client area is the given size and refreshes the cached client
+// rectangle.
 // 0x0000000140B3C160
 void sub_0000000140B3C160(HWND hWnd, WindowSize tSize)
 {
@@ -43,20 +34,5 @@ void sub_0000000140B3C160(HWND hWnd, WindowSize tSize)
     tagRECT tRect = { 0, 0, tSize.cx, tSize.cy };
     AdjustWindowRectEx(&tRect, nStyle, bMenu, nExStyle);
     SetWindowPos(hWnd, 0, 0, 0, tRect.right - tRect.left, tRect.bottom - tRect.top, 0xE);
-    WindowData_140B3C160* pData = (WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21);
-    GetClientRect(hWnd, &pData->tClient);
-    if (pData->bClipCursor && GetActiveWindow() == hWnd)
-    {
-        WindowData_140B3C160* pCurrent = (WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21);
-        if (pCurrent->bClipCursor)
-        {
-            tagRECT tClip = pCurrent->tClip;
-            ClientToScreen(hWnd, (tagPOINT*)&tClip.left);
-            ClientToScreen(hWnd, (tagPOINT*)&tClip.right);
-            ClipCursor(&tClip);
-        }
-        else
-            ClipCursor(0);
-        g_0000000141E3F3F7 = false;
-    }
+    GetClientRect(hWnd, &((WindowData_140B3C160*)GetWindowLongPtrW(hWnd, -21))->tClient);
 }

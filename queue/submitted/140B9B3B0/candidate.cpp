@@ -29,6 +29,7 @@ struct Optional_140B9B3B0
 {
     void* pValue;
     bool bHas;
+    Optional_140B9B3B0() { bHas = false; }
     explicit Optional_140B9B3B0(void* p)
     {
         bHas = true;
@@ -56,8 +57,8 @@ struct OptionalString_140B9B3B0
 void sub_0000000140B9B4C0(void* pFirst, void* pSecond, Optional_140B9B3B0* pThird, OptionalString_140B9B3B0* pText,
                           Optional_140B9B3B0* pFourth, Optional_140B9B3B0* pFifth, Optional_140B9B3B0* pSixth, void* pSeventh, bool bFlag); // 0x0000000140B9B4C0
 
-// The 0x140B9B2D0 wrapper's sibling: passes the text as an optional string, the fourth argument twice and the fifth
-// and sixth as optionals.
+// The 0x140B9B2D0 wrapper's sibling: passes no value for the third, the text as an optional string and the fourth,
+// fifth and sixth arguments as optionals.
 // 0x0000000140B9B3B0
 void sub_0000000140B9B3B0(void* pFirst, void* pSecond, const StringView_140B9B3B0& tText, void* pFourth, void* pFifth, void* pSixth, void* pSeventh)
 {
@@ -65,6 +66,6 @@ void sub_0000000140B9B3B0(void* pFirst, void* pSecond, const StringView_140B9B3B
     Optional_140B9B3B0 tFifth(pFifth);
     Optional_140B9B3B0 tFourth(pFourth);
     OptionalString_140B9B3B0 tString(tText);
-    Optional_140B9B3B0 tThird(pFourth);
+    Optional_140B9B3B0 tThird;
     sub_0000000140B9B4C0(pFirst, pSecond, &tThird, &tString, &tFourth, &tFifth, &tSixth, pSeventh, false);
 }
