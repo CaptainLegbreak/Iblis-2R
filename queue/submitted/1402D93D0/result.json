@@ -1,0 +1,88 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D93D0",
+ "target": "Lambda_1402D93D0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, ITEMS_GetParentInventory, ITEMS_GetParentInventoryChecked, ITEMS_SetBodyLoc, ITEMS_SetInvPage, ITEMS_GetBodyLoc, ITEMS_GetInvPage, UNITS_GetXPosition, UNITS_GetYPosition, INVENTORY_PlaceItemAtInventoryPage, INVENTORY_PlaceItemInBodyLoc, GetPosition"
+ ],
+ "functions_verified": [
+  "0x00000001402D93D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x178, +0x21e",
+   "callee": "0x000000014023E300",
+   "name": "sub_000000014023E300",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x337",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x35d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x383",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3a9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3cf",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3f5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1baea1ce2af657ac2ff039216bbb120e8840a3a14c2146a3d628999245924dc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:03:03",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": []
+}
