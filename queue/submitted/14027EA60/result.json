@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027EA60",
+ "target": "sub_000000014027EA60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Nested::~Nested, Small::~Small, ??_GSmall@@QEAAPEAXI@Z, Large::~Large, ??_GLarge@@QEAAPEAXI@Z, RawBuffer::~RawBuffer, USmall::?$Array::~?$Array, ULarge::?$Array::~?$Array, Record::~Record, ??_GRecord@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014027EA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "265e7f3f50180a22f10f38c5e29078cc9facaa3d65b1a333f39bf89a75b9bf6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:08:10",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014027EA60: 8 byte(s) differ, first at +0x23: ours 48 02 00 00 4c 89 74 24 / original 78 02 00 00 4c 89 74 24 bodies not compared (no marker and not u",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014027EA60: 8 byte(s) differ, first at +0x23: ours 48 02 00 00 4c 89 74 24 / original 78 02 00 00 4c 89 74 24 bodies not compared (no marker and not u"
+  }
+ ]
+}

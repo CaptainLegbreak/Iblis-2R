@@ -154,10 +154,10 @@ BuildInfo::BuildInfo()
       tBranch(Text_141311330("Build.Branch", 12), BuildText(g_0000000141715A8C, 5), Text_141311330("", 0), 0x14),
       tArchitecture(Text_141311330("Build.Architecture", 18), Value_141311330("x86_64", 6), Text_141311330("", 0), 0x14),
       tPlatform(Text_141311330("Build.Platform", 14), Value_141311330("win32", 5), Text_141311330("", 0), 0x14),
-      tType(Text_141311330("Build.Type", 10), Value_141311330("DEBUG", 5), Text_141311330("", 0), 0x14),
+      tType(Text_141311330("Build.Type", 10), Value_141311330("RELEASE", 7), Text_141311330("", 0), 0x14),
       tRepository(Text_141311330("Build.Repository", 16), BuildText(g_0000000141715A70, 26), Text_141311330("", 0), 0x14),
       tOptions(Text_141311330("Build.Options", 13), Value_141311330("", 0), Text_141311330("", 0), 0x14),
-      tNumberInt(Text_141311330("Build.Number.Int", 16), 95032u, Text_141311330("", 0), 0x14),
-      tTime(Text_141311330("Build.Time", 10), ToTime(DateTime_14130A3A0(2026, 10, 20, 17, 59, 21)), Text_141311330("", 0), 0x14)
+      tNumberInt(Text_141311330("Build.Number.Int", 16), 91923u, Text_141311330("", 0), 0x14),
+      tTime(Text_141311330("Build.Time", 10), ToTime(DateTime_14130A3A0(2026, 3, 3, 15, 48, 24)), Text_141311330("", 0), 0x14)
 {
 }
