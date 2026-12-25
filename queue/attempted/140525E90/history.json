@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:01:43Z",
+  "released": "2026-12-25 00:01:58Z",
+  "reason": "Right size apart from the dropped argument (0x14053FC50 argument 1 needs a table entry; no call site sets rdx). Only left: rsi/r14 swapped between the view (this) and the visitor parameter. Settled: visitor holds a moved shared pointer with inline destructor, old-count helper 'n = xadd; return n - 1', noalias callee.",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "each: ours is 714 bytes, the original is 712",
+  "best": true
+ }
+]
