@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140546C70",
+ "target": "Handler_140546C70::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Decrement_140546C70, SetFlag_140546C70, UEntityList_140546C70::?$SharedPtr_140546C70::~?$SharedPtr_140546C70, UEntityList_140546C70::?$SharedPtr_140546C70::operator->, ??B?$SharedPtr_140546C70@UEntityList_140546C70@@@@QEBA_NXZ"
+ ],
+ "functions_verified": [
+  "0x0000000140546C70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5a",
+   "callee": "0x00000001404EB430",
+   "name": "sub_00000001404EB430",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0",
+   "bytes": "c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e9badb9db7f875ccd819bd2c94e73391270f11d8671c6ffa75f6b2ac9cc2e85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:17:01",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:58:22Z",
+   "released": "2026-12-22 11:07:18Z",
+   "reason": "Everything matches except two things. (1) Frame: original sub rsp,0x40, ours 0x30, so the shared_ptr temp sits at rsp+0x30 instead of +0x20 (an unused 0x10 below it). (2) Weak-count release: original does lock xadd [rep+0xC],edi then lea eax,[rdi-1]; test eax,eax (decrement result not folded), ours folds it to cmp edi,1 for every spelling tried (_InterlockedDecrement ==0, !, ExchangeAdd-1, std::atomic --, std::shared_ptr). The candidate's hand-written SharedPtr dtor already gets the original's reloads of the rep pointer right; std::shared_ptr does not.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "Handler_140546C70::operator(): ours is 289 bytes, the original is 291",
+   "best": true
+  },
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:49:22Z",
+   "released": "2026-12-25 00:49:37Z",
+   "reason": "Byte-equal once 0x1404EB430 argument 4 (the fifth, [rsp+20h]) is in build/ltcg_dropped_args.json; asked in docs/handoff/verifier-requests.md. Submit as is then.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "Handler_140546C70::operator(): ours is 307 bytes, the original is 291",
+   "best": true
+  }
+ ]
+}
