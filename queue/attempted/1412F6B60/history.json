@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "0 IgrConnection::IgrConnection: ours is 657 bytes, the original is 708 bodies not compared (no marker and not used by the target): operator new, Text_141311330::T",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 IgrConnection::IgrConnection: ours is 657 bytes, the original is 708 bodies not compared (no marker and not used by the target): operator new, Text_141311330::T"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:25:29Z",
+  "released": "2026-12-25 05:33:24Z",
+  "reason": "one instruction in another place: the test of the once-flag 0x141E828B1 stands after the four zeros of the queue in the original; with an extern flag ours has it just before its jump, with a static one at the top of the block. Everything new in 91923 is in (the two once-flags, the thread's id, the job's name). Tried eleven ways to clear the queue, a loop at every place, 80 s of fastwalk.",
+  "compiles": 3,
+  "distance": 1051,
+  "last_problem": "IgrConnection::IgrConnection+0x151: g_0000000141E828B1 is marked 0x141e828b1 but the original uses 0x1a7b8b8fd. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look the",
+  "best": true
  }
 ]
