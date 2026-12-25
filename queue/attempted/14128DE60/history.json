@@ -9,5 +9,16 @@
   "distance": 1032,
   "last_problem": "Registry_14128DE60::sub_000000014128DE60: ours is 783 bytes, the original is 959",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:12Z",
+  "released": "2026-12-25 01:05:45Z",
+  "reason": "ported to the 91923 layout (all stores equal); left: the original keeps this in r13 and spills the context, ours the other way round",
+  "compiles": 8,
+  "distance": 1016,
+  "last_problem": "Registry_14128DE60::sub_000000014128DE60+0x36: g_DefaultAllocator is marked 0x141e3f448 but the original uses 0x18d2999af. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one",
+  "best": true
  }
 ]

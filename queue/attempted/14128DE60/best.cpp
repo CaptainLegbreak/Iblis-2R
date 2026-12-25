@@ -1,8 +1,165 @@
-// 0x000000014128DE60  builds a listener state with its shared handler and queues a record that refers to it weakly
 // iblis: std:c++17
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
+// Registers a protobuf service with the transport: its id and names, then each of its messages with the function that
+// fills in the message's callbacks.
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct String_1400357E0
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10, the top bit is set while the text is in aBuffer
+    char aBuffer[16];                       // 0x18
+
+    String_1400357E0(const char* pText, unsigned long long nLength) { sub_000000014005CDB0(this, pText, nLength); }
+    ~String_1400357E0()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
+    }
+};
+
+struct ServiceInfo_141370950
+{
+    unsigned int nId;                       // 0x00
+    String_1400357E0 tName;                 // 0x08
+    String_1400357E0 tFullName;             // 0x30
+    String_1400357E0 tUnknown58;            // 0x58
+    bool bUnknown80;                        // 0x80
+};
+
+struct Object_1412CCED0;
+struct Object_141326A60;
+void sub_00000001412CCED0(Object_1412CCED0* pThis);   // 0x00000001412CCED0
+struct Slice_141324DE0
+{
+    const char* text;
+    unsigned long long length;
+};
+struct Owner_141324DE0
+{
+    unsigned int first;                     // 0x00
+    unsigned int second;                    // 0x04
+    char aUnknown08[0x120];
+
+    Owner_141324DE0(unsigned int nService, unsigned int nMethod, const Slice_141324DE0* pName);   // 0x0000000141324DE0
+    ~Owner_141324DE0() { sub_00000001412CCED0((Object_1412CCED0*)this); }
+};
+
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
+
+struct Callable_141370950
+{
+    virtual void Destroy(int nFlags);
+};
+extern void* g_0000000141717638[];   // 0x0000000141717638
+extern void* g_000000014171CFF0[];   // 0x000000014171CFF0
+
+// The callback a message goes to: a function object in place that carries the service.
+struct Callback_141370950
+{
+    unsigned long long nValue;              // 0x00
+    void* pService;                         // 0x08
+    void* aUnused[3];                       // 0x10
+
+    Callback_141370950(void** pVtbl, void* pOwner) { nValue = (unsigned long long)pVtbl; pService = pOwner; }
+    ~Callback_141370950()
+    {
+        Callable_141370950* pObject = (*(const unsigned char*)&nValue & 1) ? (Callable_141370950*)(nValue & ~1ull) : (Callable_141370950*)this;
+        if (pObject)
+        {
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)&nValue);
+        }
+    }
+};
+
+struct ITransport_141325B70
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void AddService(const ServiceInfo_141370950& tInfo);
+    virtual void AddRequest(Owner_141324DE0& tMessage);
+    virtual void AddHandler(Owner_141324DE0& tMessage);
+};
+void sub_0000000141370D80(Object_141326A60* pMessage);   // 0x0000000141370D80
+void sub_0000000141370F20(Owner_141324DE0* pMessage, ITransport_141325B70* pTransport, Callback_141370950* pCallback);   // 0x0000000141370F20
+void sub_0000000141371220(Owner_141324DE0* pMessage, ITransport_141325B70* pTransport, Callback_141370950* pCallback);   // 0x0000000141371220
+extern char g_000000014171D050[];   // 0x000000014171D050
+
+// What every service has: its id and transport, and the call that announces its names.
+struct ServiceBase_141370950
+{
+    void** pVtbl;                           // 0x00
+    unsigned int nId;                       // 0x08
+    ITransport_141325B70* pTransport;       // 0x10
+
+    __forceinline ServiceBase_141370950(ITransport_141325B70* p, unsigned int n) : nId(n)
+    {
+        // the original converts the pointer with its null test
+        if (p)
+            pTransport = p;
+        else
+            pTransport = nullptr;
+        pVtbl = (void**)g_000000014171D050;
+        pTransport->AddService(ServiceInfo_141370950{ n, String_1400357E0("gameversion", 11), String_1400357E0("classic.protocol.v1.game_version.GameVersion", 44), String_1400357E0("", 0), false });
+    }
+};
+
+// The callee, whose body the link knew here.
+namespace
+{
+struct Service_141370950 : ServiceBase_141370950
+{
+    __declspec(noinline) Service_141370950(ITransport_141325B70* p);
+};
+}
+
+// 0x0000000141370950
+Service_141370950::Service_141370950(ITransport_141325B70* p) : ServiceBase_141370950(p, 0x3D930F0E)
+{
+    {
+        unsigned int nService = nId;
+        Owner_141324DE0 tMessage(nService, 0xD48DE460, (const Slice_141324DE0*)&(const String_1400357E0&)String_1400357E0("SetGameVersion", 14));
+        sub_0000000141370D80((Object_141326A60*)&tMessage);
+        pTransport->AddRequest(tMessage);
+    }
+    {
+        unsigned int nService = nId;
+        Owner_141324DE0 tMessage(nService, 0x1B1B8B2, (const Slice_141324DE0*)&(const String_1400357E0&)String_1400357E0("GameUpdateRequired", 18));
+        sub_0000000141370F20(&tMessage, pTransport, &(Callback_141370950&)Callback_141370950(g_0000000141717638, this));
+        pTransport->AddHandler(tMessage);
+    }
+    {
+        unsigned int nService = nId;
+        Owner_141324DE0 tMessage(nService, 0xAA1A02D0, (const Slice_141324DE0*)&(const String_1400357E0&)String_1400357E0("GameUpdateCanceled", 18));
+        sub_0000000141371220(&tMessage, pTransport, &(Callback_141370950&)Callback_141370950(g_000000014171CFF0, this));
+        pTransport->AddHandler(tMessage);
+    }
+}
+
+// 0x000000014128DE60  builds a listener state with its shared handler and queues a record that refers to it weakly
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct IAllocator
@@ -29,11 +186,6 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-union Tagged14005F1C0
-{
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
-};
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 unsigned long long* sub_000000014007FF80(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014007FF80
 
@@ -102,7 +254,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -165,7 +317,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> __forceinline RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
@@ -184,20 +336,13 @@ template <class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
     return tResult;
 }
 
-struct Source_141370950;
-struct Service_141370950
-{
-    const void* pVtbl;            // 0x00
-    void* a08[2];
-
-    Service_141370950(Source_141370950* pSource);   // 0x0000000141370950
-};
 struct Context_14128DE60 { void* p00; void* p08; };
 struct Other_14128DE60;
 
 extern const char g_0000000141672B70[];   // 0x0000000141672B70
 extern const char g_0000000141711BB8[];   // 0x0000000141711BB8
 extern const char g_0000000141711B60[];   // 0x0000000141711B60
+extern const char g_0000000141711C80[];   // 0x0000000141711C80
 extern const char g_0000000141711BF0[];   // 0x0000000141711BF0
 
 struct Interface_14128DE60
@@ -210,8 +355,9 @@ struct ServiceImpl_14128DE60 : Service_141370950
 {
     void* pContext;               // 0x18
     Other_14128DE60* pOther;      // 0x20
+    void* pLast;                  // 0x28
 
-    __forceinline ServiceImpl_14128DE60(Source_141370950* pSource)
+    __forceinline ServiceImpl_14128DE60(ITransport_141325B70* pSource)
         : Service_141370950(pSource) {}
 };
 struct Listener_14128DE60
@@ -254,27 +400,44 @@ struct String_14128DE60
     }
 };
 
+struct D2Message1413FF0E0Strc;
+void* sub_00000001413702E0(D2Message1413FF0E0Strc* pObject);   // 0x00000001413702E0
+struct Message_14128DE60
+{
+    const void* pVtbl;            // 0x00
+    char a08[0x40];
+
+    Message_14128DE60()
+    {
+        sub_00000001413702E0((D2Message1413FF0E0Strc*)this);
+        pVtbl = g_0000000141711BF0;
+    }
+};
+
 struct HandlerBase_14128DE60 : Interface_14128DE60, ServiceImpl_14128DE60, Listener_14128DE60
 {
-    __forceinline HandlerBase_14128DE60(Source_141370950* pSource, Context_14128DE60* pOwner, Other_14128DE60* pOther_)
+    __forceinline HandlerBase_14128DE60(ITransport_141325B70* pSource, Context_14128DE60* pOwner, Other_14128DE60* pOther_, void* pLast_)
         : ServiceImpl_14128DE60(pSource)
     {
         Interface_14128DE60::pVtbl = g_0000000141711BB8;
         pOther = pOther_;
+        pLast = pLast_;
         p08 = nullptr;
-        ServiceImpl_14128DE60::pVtbl = g_0000000141711B60;
+        ServiceImpl_14128DE60::pVtbl = (void**)g_0000000141711C80;
         pContext = &pOwner->p08;
-        Listener_14128DE60::pVtbl = g_0000000141711BF0;
+        Listener_14128DE60::pVtbl = g_0000000141711B60;
     }
 };
 struct Handler_14128DE60 : HandlerBase_14128DE60
 {
-    HashTable_14128DE60 tFirst;   // 0x40
-    HashTable_14128DE60 tSecond;  // 0x60
-    String_14128DE60 sName;       // 0x80
+    HashTable_14128DE60 tFirst;   // 0x48
+    bool b68;                     // 0x68
+    Message_14128DE60 tMessage;   // 0x70
+    String_14128DE60 sName;       // 0xB8
+    Slot_14128DA80 tCallback;     // 0xE0
 
-    __forceinline Handler_14128DE60(Source_141370950* pSource, Context_14128DE60* pOwner, Other_14128DE60* pOther)
-        : HandlerBase_14128DE60(pSource, pOwner, pOther) {}
+    __forceinline Handler_14128DE60(ITransport_141325B70* pSource, Context_14128DE60* pOwner, Other_14128DE60* pOther, void* pLast)
+        : HandlerBase_14128DE60(pSource, pOwner, pOther, pLast), b68(false) {}
 };
 
 extern const char g_0000000141709820[];   // 0x0000000141709820
@@ -337,14 +500,14 @@ struct Registry_14128DE60
     char pad00[0x48];
     Vector_14128D920 tList;         // 0x48
 
-    Handler_14128DE60* sub_000000014128DE60(Source_141370950* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther);
+    Handler_14128DE60* sub_000000014128DE60(ITransport_141325B70* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther, void* pLast);
 };
 
 // 0x000000014128DE60
-Handler_14128DE60* Registry_14128DE60::sub_000000014128DE60(Source_141370950* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther)
+Handler_14128DE60* Registry_14128DE60::sub_000000014128DE60(ITransport_141325B70* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther, void* pLast)
 {
     SharedRef<State_14128DE60> tState = MakeShared<State_14128DE60>();
-    tState.pObject->tHandler = MakeShared<Handler_14128DE60>(pSource, pContext, pOther);
+    tState.pObject->tHandler = MakeShared<Handler_14128DE60>(pSource, pContext, pOther, pLast);
     tList.EmplaceBack(Owner_14128D6C0(tState));
     return tState.pObject->tHandler.pObject;
 }
