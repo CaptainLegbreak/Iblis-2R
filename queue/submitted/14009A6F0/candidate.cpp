@@ -95,7 +95,7 @@ __forceinline bool TryGet(const char* szName, unsigned int& nValue)
     SettingsLock tLock;
     Object_140066420* pSettings = TheSettings();
     MemberIterator_140066420 tMember = pSettings->FindMember(szName);
-    if (tMember != pSettings->MemberEnd() && tMember->value.IsUint())
+    if (tMember != pSettings->MemberEnd())
     {
         nValue = tMember->value.nUint;
         return true;
