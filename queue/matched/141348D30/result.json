@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141348D30",
  "target": "Object_141348D30::ByteSize",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "0 Object_141348D30::ByteSize: ours ends after 855 bytes, but the original continues (next byte 55) bodies not compared (no marker and not used by the target): ope",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Object_141348D30::ByteSize: ours ends after 855 bytes, but the original continues (next byte 55) bodies not compared (no marker and not used by the target): ope"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:24:34"
 }

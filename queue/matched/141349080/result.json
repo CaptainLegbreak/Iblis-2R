@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141349080",
  "target": "Message_0000000141349080::MergeFrom",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "2 Message_0000000141349080::MergeFrom: ours is 1137 bytes, the original is 1077 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 Message_0000000141349080::MergeFrom: ours is 1137 bytes, the original is 1077 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 03:24:34"
 }
