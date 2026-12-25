@@ -1,21 +1,19 @@
 #include "D2Assert.h"
-struct D2StatListStrc{char p0[0x1C];int flags,state;float expiry;char p28[0x40];D2StatListStrc*next;char p70[0x60];D2StatListStrc*first,*second;};
+struct D2UnitStrc;struct D2StatListStrc{char p0[0x1C];int flags,state;float expiry;char p28[0x40];D2StatListStrc*next;char p70[0x10];void(*callback)(unsigned char,D2UnitStrc*,int,D2StatListStrc*);char p88[8];D2StatListStrc*first,*second;};
 struct D2UnitStrc{int type,cls,id,mode;char p10[0x3C];unsigned sequenceFrame,frame;char p54[0x10];unsigned frameCount;char p68[0x20];D2StatListStrc*stats;char p90[0x98];unsigned flagsEx;char p12C[0x91];unsigned char version;};
 struct Record_1401B7560{char p0[0x162];short overlay,sound;};
 struct Record_140180910{char p0[0x12];unsigned char flags;};
-struct Tables{char p0[0x2D0];int states;char p2D4[0xF94];int overlays;};
+struct Tables{char p0[0x298];int states;char p29C[0xF94];int overlays;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 Record_1401B7560*sub_0000000140067390(unsigned char,int); // 0x0000000140067390
 Record_140180910*sub_0000000140180910(unsigned char,int); // 0x0000000140180910
 void sub_00000001400CAD10(D2UnitStrc*,int,int,int,int,int,int); // 0x00000001400CAD10
 // iblis: differs modern seven-slot overlay API independently established by complete current callers; all actual seven retained.
-void sub_00000001400F0180(int,void*,void*,void*,bool); // 0x00000001400F0180
-D2StatListStrc*AllocState(unsigned,unsigned,int,unsigned); // 0x000000014020D7D0
+void SOUNDINST_PlaySound(int,void*,void*,void*,bool); // 0x00000001400F0180
+D2StatListStrc*FOG_AllocPool(unsigned,unsigned,int,unsigned); // 0x000000014020D7D0
 void Merge(D2UnitStrc*,D2StatListStrc*,int); // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc*,void(*)(unsigned char,D2UnitStrc*,int,D2StatListStrc*)); // 0x0000000140255AD0
-// iblis: differs supplied ordinary213000/430240/4509B0 parent typedefs prove leading dataset, unit, state, statlist FOUR callback slots; old three-slot declarations omit leading dataset. Setter remains opaque unchanged.
-void ToggleStateOff(unsigned char,D2UnitStrc*,int,D2StatListStrc*); // 0x00000001401BD060
+void ToggleStateOff(unsigned char,D2UnitStrc*,int,D2StatListStrc*); // 0x00000001400AE520
 // iblis: differs complete matched callback forwards physical second input as unit and third as state, ignoring first and any fourth. Full four-slot dataset/unit/state/list type independently proved by ordinary callback-registration parents; fourth ignored by this existing body. No callback body rework.
 // ADDRESS only: source SkillDesc preceding callback and ordinary stat-removal typedefs prove four-slot signature; no callback body included.
 void sub_0000000140262540(D2UnitStrc*); // 0x0000000140262540
@@ -23,7 +21,7 @@ struct Unit_14006C8A0;struct Room_14006C8A0;
 Room_14006C8A0* sub_000000014006C8A0(Unit_14006C8A0*); // 0x000000014006C8A0
 __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
-__forceinline unsigned*StateBits(D2StatListStrc*p){return reinterpret_cast<unsigned*>(reinterpret_cast<unsigned char*>(p)+0xB30);}
+__forceinline unsigned*StateBits(D2StatListStrc*p){return reinterpret_cast<unsigned*>(reinterpret_cast<unsigned char*>(p)+0xAF0);}
 inline int CheckState(D2UnitStrc*u,int state){if(!u)return 0;switch(u->type){case 0:case 1:case 3:if(state<GetTables(u->version)->states){auto p=u->stats;return p&&p->flags<0&&(StateBits(p)[unsigned(state)>>5]&(1u<<(unsigned(state)&31)))!=0;}default:return 0;}}
 inline D2StatListStrc*GetStateList(D2UnitStrc*u,int state){D2_ASSERT(u);auto p=u->stats;if(p&&p->flags<0&&state){for(auto it=p->first;it;it=it->next)if(it->state==state)return it;for(auto it=p->second;it;it=it->next)if(it->state==state)return it;}return nullptr;}
 __forceinline void EnableState(D2UnitStrc*u,int state){if(state<0)return;D2_ASSERT(u);if(state<GetTables(u->version)->states){auto list=u->stats;if(list&&list->flags<0&&state<511){unsigned long long index=static_cast<unsigned long long>(state)>>5;unsigned mask=1u<<(unsigned(state)&31);unsigned old=StateBits(list)[index];StateBits(list)[index]=old|mask;if(!(old&mask)){auto version=u->version;unsigned long long offset=(GetTables(version)->states+31)/32;StateBits(list)[index+offset]|=mask;auto record=sub_0000000140180910(version,state);if(record&&(record->flags&2))u->flagsEx|=8;}}sub_0000000140262540(u);}}
@@ -34,6 +32,6 @@ inline void Expiry(D2StatListStrc*p,int frame){if(frame>0)p->flags|=2;p->expiry=
 // 0x0000000140185CE0
 int sub_0000000140185CE0(D2UnitStrc*u,int skill,int level){auto version=Version(u);auto row=sub_0000000140067390(version,skill);if(!row)return 0;
  if(!sub_000000014006C8A0(reinterpret_cast<Unit_14006C8A0*>(u)))return 0;
- if(!CheckState(u,216)){if(row->overlay>0&&row->overlay<GetTables(version)->overlays)sub_00000001400CAD10(u,row->overlay,2,0,0,0,0);if(row->sound>0)sub_00000001400F0180(row->sound,0,0,0,0);}
- auto list=GetStateList(u,216);if(!list){list=AllocState(2,20,u?u->type:6,u?unsigned(u->id):~0u);if(!list)return 0;Merge(u,list,1);sub_0000000140255AD0(list,ToggleStateOff);list->state=216;EnableState(u,216);return 1;}
+ if(!CheckState(u,216)){if(row->overlay>0&&row->overlay<GetTables(version)->overlays)sub_00000001400CAD10(u,row->overlay,2,0,0,0,0);if(row->sound>0)SOUNDINST_PlaySound(row->sound,0,0,0,0);}
+ auto list=GetStateList(u,216);if(!list){list=FOG_AllocPool(2,20,u?u->type:6,u?unsigned(u->id):~0u);if(!list)return 0;Merge(u,list,1);list->callback=ToggleStateOff;list->state=216;EnableState(u,216);return 1;}
  AnimationFrame(u,8);u->frameCount=0x700;Expiry(list,7);return 1;}
