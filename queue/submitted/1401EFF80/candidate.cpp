@@ -1,0 +1,134 @@
+// The link knew which registers this one leaves alone.
+namespace Known_1400932B0
+{
+struct Flag_1400932B0
+{
+    char unk0x00[0x10];
+    unsigned char* pValue;                      // 0x10
+};
+
+struct Node_1400932B0
+{
+    Node_1400932B0* pNext;                      // 0x00
+    unsigned long long nKey;                    // 0x08
+    Flag_1400932B0* pEntry;                     // 0x10
+};
+
+struct Map_1400932B0
+{
+    unsigned long long nBuckets;                // 0x00
+    Node_1400932B0** pBuckets;                  // 0x08
+
+    static unsigned long long Hash(unsigned long long k)
+    {
+        k ^= k >> 33;
+        k *= 0xFF51AFD7ED558CCDull;
+        k ^= k >> 33;
+        k *= 0xC4CEB9FE1A85EC53ull;
+        k ^= k >> 33;
+        return k;
+    }
+
+    Node_1400932B0* Find(unsigned long long nKey) const
+    {
+        if (!pBuckets)
+            return 0;
+        Node_1400932B0** ppSlot = &pBuckets[Hash(nKey) & (nBuckets - 1)];
+        for (Node_1400932B0* pNode = *ppSlot; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
+            ppSlot = &pNode->pNext;
+        return *ppSlot;
+    }
+};
+
+// Looks the key up in the hash map and returns the byte its entry points at, or 0 when absent.
+// 0x00000001400932B0
+static __declspec(noinline) unsigned char sub_00000001400932B0(const Map_1400932B0* pMap, unsigned long long nKey)
+{
+    Node_1400932B0* pNode = pMap->Find(nKey);
+    if (!pNode)
+        return 0;
+    return *pNode->pEntry->pValue;
+}
+}
+struct OptionalInt_140C567B0
+{
+    int nValue;                             // 0x00
+    bool bHasValue;                         // 0x04
+
+    OptionalInt_140C567B0() : bHasValue(false) {}
+};
+struct WidgetType
+{
+    char unk0x00[0x10];
+    WidgetType* pParent;                    // 0x10
+};
+struct Widget
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual WidgetType* GetType();          // +0x58
+    char pad008[0x6E8 - 0x08];
+    int nFrame;                             // 0x6E8
+    int nPressedFrame;                      // 0x6EC
+};
+struct Panel_1401EFF80
+{
+    char pad000[0x189];
+    bool bWaiting;                          // 0x189
+};
+Widget* sub_00000001405F7C10(Widget* pObject, const char* szName);   // 0x00000001405F7C10
+// iblis: differs the same object under the type this unit uses
+WidgetType* sub_00000001405FC760();   // 0x00000001405FC760
+void sub_00000001405FE410(Widget* pObject, int nFirst, int nSecond, const OptionalInt_140C567B0& tThird, const OptionalInt_140C567B0& tFourth);   // 0x00000001405FE410
+// iblis: differs the same object under the type this unit uses
+extern void* g_0000000141E076B0;   // 0x0000000141E076B0
+struct IdObjectMap_1400DD120;
+void sub_00000001400DCEF0(IdObjectMap_1400DD120& tMap, unsigned long long nKey, const void* pSource);   // 0x00000001400DCEF0
+void sub_000000014015FAD0();   // 0x000000014015FAD0
+
+inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
+{
+    if (pWidget)
+    {
+        WidgetType* pWanted = pfnType();
+        for (WidgetType* pType = pWidget->GetType(); pType; pType = pType->pParent)
+        {
+            if (pType == pWanted)
+                return pWidget;
+        }
+    }
+    return nullptr;
+}
+
+inline void SetFlag(void* pMap, unsigned long long nKey, bool bValue)
+{
+    sub_00000001400DCEF0(*static_cast<IdObjectMap_1400DD120*>(pMap), nKey, &bValue);
+}
+
+// Answers the trade when our side was ready, and shows the button as not pressed again.
+// 0x00000001401EFF80
+void sub_00000001401EFF80(Panel_1401EFF80* pPanel)
+{
+    void* pMap = g_0000000141E076B0;
+    const unsigned long long nKey = 0x69d7b777a08f2e84ull;
+    if (Known_1400932B0::sub_00000001400932B0((const Known_1400932B0::Map_1400932B0*)pMap, nKey))
+    {
+        SetFlag(pMap, nKey, false);
+        sub_000000014015FAD0();
+        if (pPanel->bWaiting)
+        {
+            if (Widget* pReady = UI_CastWidget(sub_00000001405F7C10(reinterpret_cast<Widget*>(pPanel), "ready_us"), sub_00000001405FC760))
+                sub_00000001405FE410(pReady, pReady->nPressedFrame, pReady->nFrame, OptionalInt_140C567B0(), OptionalInt_140C567B0());
+            pPanel->bWaiting = false;
+        }
+    }
+}
