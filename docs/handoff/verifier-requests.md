@@ -163,6 +163,10 @@ How it works:
   only the two setups and what they move are left. (2) `0x000000014106EE40` argument 2 (r8) and `0x000000014106F000` argument 2 (r8): neither body reads r8 before its first call, and 0x14106F160, the one caller of both, doesn't set it
   (the `shr r8, 0x38` before 0x14106F25C belongs to the hash). 0x14106F160 waits in queue/attempted. (3) `0x0000000140AEF300` arguments 1 (rdx) and 3 (r9): not read before the first call, and 7 of its 9 call sites leave both or
   one of them unset (0x140AE2EC4, 0x140AE46D1, 0x140AEE515, 0x140AF9DDC, 0x140AF9F2F, 0x140AFA022, 0x140AFA2E9); at 0x140AFA59F and 0x140AFA5D9 (in 0x140AFA500) rdx is written shortly before, please look at those two. 0x140AFA290 waits.
+- 2026-12-25 05:05, 2r-l34k, `argument` (build 91923): argument 10 (the eleventh, on the stack) of `0x0000000140284430` (adds a value to an item's stat; matched, with ten parameters, and its sibling 0x140284210 with the
+  eleventh is in the table). Three callers that call nothing else with stack arguments keep room for it: 0x1402863A0 has 0x60 bytes below one saved register where ten arguments need 0x50, and 0x140284CB0 and 0x140284EA0
+  have 0x68 with one saved register at [rsp+60h] where ten need 0x58. None of them sets the slot. With it declared and 0 passed all three are byte-equal (157, 487 and 487 bytes; they wait in queue/attempted). It should also
+  help 0x140285090 and 0x140285A50.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
