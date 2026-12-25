@@ -19,10 +19,8 @@ struct RefCount_1405A1670
         {
             long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
             if (nOld == nCount)
-                return true;
             nCount = nOld;
         }
-        return false;
     }
     __forceinline void ReleaseLast()
     {
@@ -54,7 +52,25 @@ struct Component_1404DD630
 };
 struct Registry_140511600;
 Component_1404DD630* sub_00000001404DD630(Registry_140511600* pRegistry, Entity nEntity);   // 0x00000001404DD630
-int sub_00000001400677B0(void* pHandle);   // 0x00000001400677B0
+extern int g_0000000141C79000[8];   // 0x0000000141C79000
+// iblis: differs the same object, under the type this unit uses
+struct Player_1405A1670
+{
+    int nUnitType;                          // 0x00
+    int nClassId;                           // 0x04
+    int nId;                                // 0x08
+};
+// The player's place among the eight, -1 when it has none (0x00000001400677B0, inlined here).
+__forceinline int CLIENT_GetPlayerSlot(const Player_1405A1670* pUnit)
+{
+    if (pUnit && pUnit->nUnitType == 0)
+    {
+        for (unsigned int i = 0; i < 8; ++i)
+            if (g_0000000141C79000[i] == pUnit->nId)
+                return i;
+    }
+    return -1;
+}
 struct Registry_1400BD800;
 Registry_1400BD800* sub_00000001400BD800();   // 0x00000001400BD800
 void sub_00000001400C0740(Registry_1400BD800* pState, unsigned int nHandle, int nValue, int nFlags);   // 0x00000001400C0740
@@ -145,7 +161,7 @@ void sub_00000001405A1670(OwnerRef_1405A1670 pOwner, Entity nEntity)
         Component_1404DD630* pComponent = sub_00000001404DD630((Registry_140511600*)pRegistry, nEntity);
         if (pComponent)
         {
-            unsigned int nHandle = sub_00000001400677B0(*(void**)(pComponent->aData + 8));
+            unsigned int nHandle = CLIENT_GetPlayerSlot(*(Player_1405A1670**)(pComponent->aData + 8));
             if (nHandle != -1)
             {
                 Registry_1400BD800* pState = sub_00000001400BD800();
