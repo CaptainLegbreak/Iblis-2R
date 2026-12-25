@@ -39,5 +39,15 @@
   "compiles": 2,
   "distance": 1020,
   "last_problem": "sub_0000000140141860: ours is 192 bytes, the original is 172"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:59:18Z",
+  "released": "2026-12-25 05:59:32Z",
+  "reason": "equal but for the setups of rcx, a dropped argument of 0x140140CC0: asked in verifier-requests.md, submit as it stands when the entry is there",
+  "compiles": 11,
+  "distance": 1008,
+  "last_problem": "sub_0000000140141860: ours is 180 bytes, the original is 172"
  }
 ]
