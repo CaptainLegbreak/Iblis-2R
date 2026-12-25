@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141349080",
+ "target": "Message_0000000141349080::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, ProtoString_Typed::Append, Message_0000000141349080::has_70, Message_0000000141349080::has_61, Message_0000000141349080::has_68, Message_0000000141349080::has_64, Message_0000000141349080::has_5C, Message_0000000141349080::has_58, Message_0000000141349080::has_60, Message_0000000141349080::has_50, Message_0000000141349080::has_4C, Message_0000000141349080::has_40, Message_0000000141349080::has_48, Message_0000000141349080::has_38, Message_0000000141349080::set_38, Message_0000000141349080::set_48, Message_0000000141349080::set_40, Message_0000000141349080::set_4C, Message_0000000141349080::set_50, Message_0000000141349080::set_60, Message_0000000141349080::set_58, Message_0000000141349080::set_5C, Message_0000000141349080::set_64, Message_0000000141349080::set_68, Message_0000000141349080::set_61, Message_0000000141349080::set_70, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x0000000141349080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "adc2676fde8d4b4f5b7674579166898e815c75298e6cc1cdda9f8094389e09d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 03:24:12",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 Message_0000000141349080::MergeFrom: ours is 1137 bytes, the original is 1077 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 Message_0000000141349080::MergeFrom: ours is 1137 bytes, the original is 1077 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer"
+  }
+ ]
+}

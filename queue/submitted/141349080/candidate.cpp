@@ -222,13 +222,9 @@ struct Message_0000000141349080
     unsigned char pad_62[0x2];
     unsigned int f_64;                          // 0x64
     ProtoString_14132B2C0* f_68;                // 0x68
-    unsigned long long f_70;                    // 0x70
-    unsigned long long f_78;                    // 0x78
-    unsigned int f_80;                          // 0x80
+    unsigned int f_70;                          // 0x70
 
-    bool has_78() const { return (has_bits[0] & 0x2000u) != 0; }
-    bool has_70() const { return (has_bits[0] & 0x1000u) != 0; }
-    bool has_80() const { return (has_bits[0] & 0x800u) != 0; }
+    bool has_70() const { return (has_bits[0] & 0x800u) != 0; }
     bool has_61() const { return (has_bits[0] & 0x400u) != 0; }
     bool has_68() const { return (has_bits[0] & 0x200u) != 0; }
     bool has_64() const { return (has_bits[0] & 0x100u) != 0; }
@@ -299,9 +295,7 @@ struct Message_0000000141349080
         }
     }
     void set_61(unsigned char value) { has_bits[0] |= 0x400u; f_61 = value; }
-    void set_80(unsigned int value) { has_bits[0] |= 0x800u; f_80 = value; }
-    void set_70(unsigned long long value) { has_bits[0] |= 0x1000u; f_70 = value; }
-    void set_78(unsigned long long value) { has_bits[0] |= 0x2000u; f_78 = value; }
+    void set_70(unsigned int value) { has_bits[0] |= 0x800u; f_70 = value; }
 
     void MergeFrom(const Message_0000000141349080& from);
 };
@@ -310,7 +304,7 @@ struct Message_0000000141349080
 // 0x0000000141349080
 void Message_0000000141349080::MergeFrom(const Message_0000000141349080& from)
 {
-#line 2502 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\game_management.pb.cc"
+#line 2444 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\game_management.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
     if (from.has_bits[0] & 0xFFu)
     {
@@ -361,17 +355,9 @@ void Message_0000000141349080::MergeFrom(const Message_0000000141349080& from)
         {
             set_61(from.f_61);
         }
-        if (from.has_80())
-        {
-            set_80(from.f_80);
-        }
         if (from.has_70())
         {
             set_70(from.f_70);
-        }
-        if (from.has_78())
-        {
-            set_78(from.f_78);
         }
     }
     field_8.Append(from.field_8);
