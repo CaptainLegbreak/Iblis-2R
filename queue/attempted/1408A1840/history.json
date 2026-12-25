@@ -41,5 +41,16 @@
   "compiles": 1,
   "distance": 17,
   "last_problem": "sub_00000001408A1840: 17 byte(s) differ, first at +0xce: ours 0f 11 40 10 0f 11 40 20 / original 33 c0 0f 11 47 10 0f 11"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:41:39Z",
+  "released": "2026-12-25 05:41:52Z",
+  "reason": "one instruction off: the first 16 byte clear of the new value is trimmed to its upper half (mov [18h],rax) where the original keeps the whole movups; value is u64, int, short, int, 2 x u64",
+  "compiles": 17,
+  "distance": 3,
+  "last_problem": "sub_00000001408A1840: 3 byte(s) differ, first at +0xd0: ours 48 89 47 18 0f 11 47 20 / original 0f 11 47 10 0f 11 47 20",
+  "best": true
  }
 ]

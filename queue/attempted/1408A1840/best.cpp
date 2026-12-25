@@ -1,53 +1,117 @@
-#include <cstring>
-#include <intrin.h>
-// Non-original physical ABI view: generic rehash shares the observed header and node next/key prefix across mapped-value instantiations; its canonical declaration is retained. Allocator slot has the observed allocate(this,bytes,alignment) contract.
-// iblis: std:c++17
-using Size=unsigned long long;
+// Blizzard chained hash map: finds the value for a signed 16-bit key, adding a zeroed one when it is missing.
+struct DamageAllocator;
+struct DamageAllocatorVTable
+{
+    void (*pfUnk00)();
+    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DamageAllocator
+{
+    const DamageAllocatorVTable* pVTable;
+};
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
-struct Allocator;
-struct AllocatorTable{void(*slot0)();void*(*allocate)(Allocator*,Size,Size);};
-struct Allocator{const AllocatorTable*table;};
-// Value-initialised: zeroed as a whole, then each member by its own initialiser. The link kept both; the barrier (non-original) shows it.
-struct Info_88AEA0 { void*volatile a;int b;bool c,d;int e;void*volatile f; void Zero(){ const __m128 z=_mm_setzero_ps();_mm_storeu_ps((float*)this,z);_mm_storeu_ps((float*)this+4,z); } };
-struct Value_88AEA0 { Info_88AEA0 info; Size g; Value_88AEA0(){ info.Zero(); ; info.a=nullptr; *(unsigned short *)&info.c=0; info.e=0; info.f=nullptr; g=0; } };
-struct Node_88AEA0{Node_88AEA0*next;int key;Value_88AEA0 value;};
-struct BlzIntHashTable;
-void sub_0000000140086A40_Rehash(BlzIntHashTable*,Size); // 0x0000000140086A40
-// iblis: differs This instantiation has the same hash-table header and signed-int key, but a 24-byte mapped value rather than the canonical int mapped value.
-struct Map_88AEA0{Size bucketsCount;Node_88AEA0**buckets;Size count;float maxLoad;};
-#include <new>
-static inline Size Hash_88AEA0(long long key){Size h=key;h=(h^(h>>33))*0xFF51AFD7ED558CCDull;h=(h^(h>>33))*0xC4CEB9FE1A85EC53ull;return h^(h>>33);}
-static inline void Rehash_88AEA0(Map_88AEA0*p,Size n){sub_0000000140086A40_Rehash(reinterpret_cast<BlzIntHashTable*>(p),n);}
-static __forceinline Node_88AEA0** Locate_88AEA0(Node_88AEA0**link,int key){Node_88AEA0*node=*link;while(node){if(key==node->key)break;link=&node->next;node=node->next;}return link;}
-static __forceinline Node_88AEA0* FindOrInsert_88AEA0(Map_88AEA0*self,const int*key){
- if(!self->buckets)Rehash_88AEA0(self,self->bucketsCount);
- Node_88AEA0**bucket=&self->buckets[Hash_88AEA0(*key)&(self->bucketsCount-1)];
- Node_88AEA0**link=Locate_88AEA0(bucket,*key);
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
- if(!*link){
- auto allocator=reinterpret_cast<Allocator*>(sub_0000000140B3AC60());
- auto allocate=allocator->table->allocate;
- auto m=static_cast<Node_88AEA0*>(allocate(allocator,sizeof(Node_88AEA0),16)); auto node=reinterpret_cast<Node_88AEA0*>(reinterpret_cast<Size>(m)|0);
- node->next=*bucket;node->key=*key;
- new((char*)node+16)Value_88AEA0;
- *bucket=node;++self->count;
- if(float(self->count)/float(self->bucketsCount)>self->maxLoad)Rehash_88AEA0(self,self->bucketsCount*2);
- return node;
- }return *link;
+struct Q { void* p; void Clear() { p = nullptr; } };
+struct Value_1408A1840
+{
+    unsigned long long n00 = 0;                     // +0x00
+    int n08;                                        // +0x08
+    short n0C = 0;                                  // +0x0C
+    int n10 = 0;                                    // +0x10
+    unsigned long long n18 = 0;                     // +0x18
+    unsigned long long n20 = 0;                     // +0x20
+    void Init2() { n0C = 0; n10 = 0; n18 = 0; n20 = 0; }
+    void Init3() { n10 = 0; n18 = 0; n20 = 0; }
+    void Init4() { n00 = 0; n0C = 0; n10 = 0; struct P { unsigned long long a, b; }; *(P*)&n18 = P{}; }
+    void Init5() { reinterpret_cast<Q*>(this)->Clear(); n0C = 0; n10 = 0; n18 = 0; n20 = 0; }
+    void Init6() { *reinterpret_cast<int*>(&n00) = 0; reinterpret_cast<int*>(&n00)[1] = 0; n0C = 0; n10 = 0; n18 = 0; n20 = 0; }
+    void Init7() { reinterpret_cast<float*>(&n00)[0] = 0; reinterpret_cast<float*>(&n00)[1] = 0; n0C = 0; n10 = 0; n18 = 0; n20 = 0; }
+    void Init() { n00 = 0; n0C = 0; n10 = 0; n18 = 0; n20 = 0; }
+};
+
+struct Node_1408A1840
+{
+    Node_1408A1840* pNext;                 // +0x00
+    int nKey;                                       // +0x08
+    Value_1408A1840 tValue;                         // +0x10
+};
+
+struct BlzIntHashTable
+{
+    unsigned long long nBucketCount;                // +0x00
+    Node_1408A1840** ppBuckets;            // +0x08
+    unsigned long long nSize;                       // +0x10
+    float fMaxLoadFactor;                           // +0x18
+};
+void sub_0000000140086A40_Rehash(BlzIntHashTable* pMap, unsigned long long nRequested);   // 0x0000000140086A40
+
+extern "C" void* memset(void*, int, unsigned long long);
+#pragma intrinsic(memset)
+inline void Clear(unsigned long long* p) { *p = 0; }
+struct BlkI { void* a; int b; short c; };
+struct BlkJ { int a; void* b; };
+struct Blk { unsigned long long a, b; };
+struct Blk2 { Blk a, b; };
+struct Blk3 { Blk a, b; unsigned long long c; };
+
+static __forceinline unsigned long long HashKey(long long nKey)
+{
+    unsigned long long h = nKey;
+    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
+    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
+    return h ^ (h >> 33);
 }
 
+static __forceinline bool RehashIfFull(BlzIntHashTable* pMap)
+{
+    if ((float)pMap->nSize / (float)pMap->nBucketCount > pMap->fMaxLoadFactor)
+    {
+        sub_0000000140086A40_Rehash(pMap, pMap->nBucketCount * 2);
+        return true;
+    }
+    return false;
+}
 
+inline Node_1408A1840** FindLink(Node_1408A1840** ppLink, int nKey)
+{
+    Node_1408A1840* pNode = *ppLink;
+    while (pNode)
+    {
+        if (nKey == pNode->nKey)
+            break;
+        ppLink = &pNode->pNext;
+        pNode = *ppLink;
+    }
+    return ppLink;
+}
 
+inline Node_1408A1840* GetNode(BlzIntHashTable* pMap, const int* pKey)
+{
+    if (!pMap->ppBuckets)
+        sub_0000000140086A40_Rehash(pMap, pMap->nBucketCount);
+    Node_1408A1840** ppBucket = &pMap->ppBuckets[HashKey(*pKey) & (pMap->nBucketCount - 1)];
+    Node_1408A1840** ppLink = FindLink(ppBucket, *pKey);
+    if (!*ppLink)
+    {
+        DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
+        void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
+        Node_1408A1840* pNode = static_cast<Node_1408A1840*>(pfAlloc(pAllocator, sizeof(Node_1408A1840), 16));
+        pNode->pNext = *ppBucket;
+        pNode->nKey = *pKey;
+        memset(&pNode->tValue.n00, 0, 16);
+        memset(&pNode->tValue.n10, 0, 16);
+        pNode->tValue.Init();
+        *ppBucket = pNode;
+        ++pMap->nSize;
+        RehashIfFull(pMap);
+        return pNode;
+    }
+    return *ppLink;
+}
 
 // 0x00000001408A1840
-Value_88AEA0* sub_00000001408A1840(Map_88AEA0*self,const int*key){return &FindOrInsert_88AEA0(self,key)->value;}
-
-
-
-
-
-
-
-
-
+Value_1408A1840* sub_00000001408A1840(BlzIntHashTable* pMap, const int* pKey)
+{
+    return &GetNode(pMap, pKey)->tValue;
+}
