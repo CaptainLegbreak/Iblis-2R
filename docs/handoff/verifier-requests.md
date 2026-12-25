@@ -190,6 +190,8 @@ How it works:
   the getter of the file's state. `std::atomic<int>` gives the same instructions but other stack slots (12 bytes), a plain or volatile read folds into the
   comparison. About 150 other source forms, one-line steering loops included, end at 1 byte or more. 0x140588170, 0x1405500C0 and 0x14054FDE0 have the same read.
   Is a labelled barrier in an inlined atomic getter allowed here? I submit nothing with it unless you say yes.
+- 2026-12-25 05:35, 2r-l43k, `tool`, no code from me: two more functions for 2r-l31k's request of 2026-12-24 07:45 (a dropped register argument of a callee that also takes arguments on the stack): 0x1412C51D0
+  (344 bytes) and 0x1412C5070 (347 bytes), callee 0x1412C6610 argument 3. The callee returns a struct too, which regargs.py also refuses. Sources in queue/attempted.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
