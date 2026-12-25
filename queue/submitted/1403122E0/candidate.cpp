@@ -45,39 +45,52 @@ struct D2GSPacketSrv3E
 
 extern const int g_0000000141578E90[];   // 0x0000000141578E90
 
+// non-original: the parameter is a one-member struct, for its register (as in the verified 0x14075C470).
+struct Writer_14075C470
+{
+    BitWriter_14075C470* pWriter;
+};
+
 // Writes the low nBits of nValue, least significant first; when they don't fit, it marks the buffer full and moves
 // to its end instead.
 // 0x000000014075C470
-static __declspec(noinline) void sub_000000014075C470(BitWriter_14075C470* pWriter, int nValue, unsigned long long nBits)
+static __declspec(noinline) void sub_000000014075C470(Writer_14075C470 tWriter, int nValue, unsigned long long nBits)
 {
-    if (pWriter->nBytePos * 8 + pWriter->nBitPos + nBits > pWriter->nCapacityBits)
+    if (tWriter.pWriter->nBytePos * 8 + tWriter.pWriter->nBitPos + nBits > tWriter.pWriter->nCapacityBits)
     {
-        pWriter->nBytePos = static_cast<int>(pWriter->nCapacityBits >> 3);
-        pWriter->nBitPos = 0;
-        pWriter->bFull = 1;
+        tWriter.pWriter->nBytePos = static_cast<int>(tWriter.pWriter->nCapacityBits >> 3);
+        tWriter.pWriter->nBitPos = 0;
+        tWriter.pWriter->bFull = 1;
         return;
     }
 
-    if (!pWriter->nBitPos)
-        *pWriter->pCurrent = 0;
+    if (!tWriter.pWriter->nBitPos)
+        *tWriter.pWriter->pCurrent = 0;
 
     while (nBits)
     {
-        unsigned long long nFree = 8 - pWriter->nBitPos;
+        unsigned long long nFree = 8 - tWriter.pWriter->nBitPos;
         unsigned long long nCount = nFree <= nBits ? nFree : nBits;
-        *pWriter->pCurrent |= static_cast<unsigned char>((g_0000000141578E90[nCount] & nValue) << pWriter->nBitPos);
-        pWriter->nBitPos += nCount;
-        if (pWriter->nBitPos != 8)
+        *tWriter.pWriter->pCurrent |= static_cast<unsigned char>((g_0000000141578E90[nCount] & nValue) << tWriter.pWriter->nBitPos);
+        tWriter.pWriter->nBitPos += nCount;
+        if (tWriter.pWriter->nBitPos != 8)
             return;
-        ++pWriter->nBytePos;
-        unsigned char* pNext = pWriter->pCurrent + 1;
-        pWriter->pCurrent = pNext;
-        pWriter->nBitPos = 0;
-        if (static_cast<unsigned long long>(pWriter->nBytePos * 8) < pWriter->nCapacityBits)
+        ++tWriter.pWriter->nBytePos;
+        unsigned char* pNext = tWriter.pWriter->pCurrent + 1;
+        tWriter.pWriter->pCurrent = pNext;
+        tWriter.pWriter->nBitPos = 0;
+        if (static_cast<unsigned long long>(tWriter.pWriter->nBytePos * 8) < tWriter.pWriter->nCapacityBits)
             *pNext = 0;
         nValue >>= nCount;
         nBits -= nCount;
     }
+}
+
+// non-original: calls it with the plain pointer, so that no struct is made for the argument.
+inline void BITMANIP_Write(BitWriter_14075C470* pWriter, int nValue, unsigned long long nBits)
+{
+    typedef void (*WriteFn)(BitWriter_14075C470* pWriter, int nValue, unsigned long long nBits);
+    reinterpret_cast<WriteFn>(sub_000000014075C470)(pWriter, nValue, nBits);
 }
 
 extern char g_0000000141915830[];   // 0x0000000141915830
@@ -102,21 +115,21 @@ inline void SCMD_WriteVariableValue(BitWriter_14075C470* pWriter, unsigned int n
 {
     if (nValue < 0x100)
     {
-        sub_000000014075C470(pWriter, 0, 1);
-        sub_000000014075C470(pWriter, nValue, 8);
+        BITMANIP_Write(pWriter, 0, 1);
+        BITMANIP_Write(pWriter, nValue, 8);
     }
     else
     {
-        sub_000000014075C470(pWriter, 1, 1);
+        BITMANIP_Write(pWriter, 1, 1);
         if (nValue < 0x10000)
         {
-            sub_000000014075C470(pWriter, 0, 1);
-            sub_000000014075C470(pWriter, nValue, 16);
+            BITMANIP_Write(pWriter, 0, 1);
+            BITMANIP_Write(pWriter, nValue, 16);
         }
         else
         {
-            sub_000000014075C470(pWriter, 1, 1);
-            sub_000000014075C470(pWriter, nValue, 32);
+            BITMANIP_Write(pWriter, 1, 1);
+            BITMANIP_Write(pWriter, nValue, 32);
         }
     }
 }
@@ -141,18 +154,18 @@ void D2GAME_PACKETS_SendPacket0x3E(Target_140313930* pTarget, D2UnitStrc* pItem,
     tPacket.nHeader = 0x3E;
     BITMANIP_Initialize(&tWriter, tPacket.aBuffer, sizeof(tPacket.aBuffer));
     SCMD_WriteVariableValue(&tWriter, !pItem ? -1 : pItem->dwUnitId);
-    sub_000000014075C470(&tWriter, 1, 1);
-    sub_000000014075C470(&tWriter, nStatId, 9);
+    BITMANIP_Write(&tWriter, 1, 1);
+    BITMANIP_Write(&tWriter, nStatId, 9);
     SCMD_WriteVariableValue(&tWriter, nValue);
     if (nStatLayer < 0x100)
     {
-        sub_000000014075C470(&tWriter, 0, 1);
-        sub_000000014075C470(&tWriter, nStatLayer, 8);
+        BITMANIP_Write(&tWriter, 0, 1);
+        BITMANIP_Write(&tWriter, nStatLayer, 8);
     }
     else
     {
-        sub_000000014075C470(&tWriter, 1, 1);
-        sub_000000014075C470(&tWriter, nStatLayer, 16);
+        BITMANIP_Write(&tWriter, 1, 1);
+        BITMANIP_Write(&tWriter, nStatLayer, 16);
     }
     const unsigned long long nSize = static_cast<unsigned long long>(BITMANIP_GetSize(&tWriter)) + 2;
     tPacket.nSize = static_cast<unsigned char>(nSize);
