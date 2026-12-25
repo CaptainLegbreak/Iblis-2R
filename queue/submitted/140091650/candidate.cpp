@@ -75,7 +75,6 @@ void sub_0000000140091650()
 {
     sub_0000000140091AD0();
     g_0000000141DDEFF8 = 0;
-    sub_00000001407EA880()->bLoading = true;
     auto action = sub_000000014005FAB0("penPanel", 0xaf64024c86022d1eull);
     auto target = sub_000000014005FAB0("anelManager", 0xaf640d4c86023fcfull);
     Message m;

@@ -35,30 +35,26 @@ void sub_0000000140607D00(WidgetRef_140607D00 panel, WidgetEvent* event)
 {
     if (event->target == sub_000000014005FAB0(g_0000000141630E01, 0xaf64044c86023084ull))
     {
-        UI* ui = g_0000000141E076A8;
-        if (!ui || !ui->pending)
+        InputPayload* pData = event->data;
+        Point_140607D00 tPoint;
+        if (event->action == sub_000000014005FAB0(g_0000000141631E81, 0xaf64014c86022b6bull))
         {
-            InputPayload* pData = event->data;
-            Point_140607D00 tPoint;
-            if (event->action == sub_000000014005FAB0(g_0000000141631E81, 0xaf64014c86022b6bull))
-            {
-                tPoint.x = pData->x;
-                tPoint.y = pData->y;
-                if (ui->group->pHovered != panel.pWidget)
-                    goto Base;
-            }
-            else
-            {
-                if (event->action != sub_000000014005FAB0(g_0000000141631E99, 0xaf63fe4c86022652ull) || pData->nAction != 0
-                    || ui->group->pFocused != panel.pWidget)
-                    goto Base;
-                tPoint = {};
-            }
-            sub_0000000140607F00(panel.pWidget, tPoint);
-            if (g_0000000141E076A8)
-                g_0000000141E076A8->pending = true;
-            return;
+            tPoint.x = pData->x;
+            tPoint.y = pData->y;
+            if (g_0000000141E076A8->group->pHovered != panel.pWidget)
+                goto Base;
         }
+        else
+        {
+            if (event->action != sub_000000014005FAB0(g_0000000141631E99, 0xaf63fe4c86022652ull) || pData->nAction != 0
+                || g_0000000141E076A8->group->pFocused != panel.pWidget)
+                goto Base;
+            tPoint = {};
+        }
+        sub_0000000140607F00(panel.pWidget, tPoint);
+        if (g_0000000141E076A8)
+            g_0000000141E076A8->pending = true;
+        return;
     }
 Base:
     sub_0000000140604180(panel.pWidget, (unsigned long long*)event);
