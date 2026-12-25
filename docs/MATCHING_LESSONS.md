@@ -4917,6 +4917,17 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
 - **A flag that ours keeps in the shared zero register**: as the only member of a small struct with a default value (`struct TownFlag { int bInTown = 0; };`) it gets a register of its own (0x1403AD180, 25 to 7 bytes off).
 - **A reloaded pointer tested again** (`rpTarget` read once per use): `if (rpTarget) { id = GetId(rpTarget); type = GetType(rpTarget); } else { id = 0xFFFFFFFF; type = 6; }`.
 - When many registers are renamed, rank the variants with register names masked first: the right shape shows long before the registers fall into place.
+**Missile functions, fourth round (2r-l39k, 2026-12-25; 0x1403AAEA0, 0x1403AA890, 0x140398BD0, 0x1403A4DB0)**
+- **-1 defaults share a register with other -1s in ours**: declare the small getters `UNITS_GetClassId` and `UNITS_GetCastId` as `unsigned int` with `return -1;`. The constants then get their own registers (0x1403AA890 went from 16 instructions off to equal).
+  Name level, missile id, `const int nCalc` and owner as locals in that order before the formula call.
+- **`D2DamageStrc` (0x180)**: head and tail are plain structs that the constructor clears (`D2DamageStrc() : D2DamageHeadStrc{}, tTail{} {}`), the list and the callback construct themselves. With `// iblis: std:c++17` and the list's allocation
+  pointer read through a one-member struct, `const DamageAllocationRef t = { pData };`, two swapped registers come right (0x1403A4DB0). In some functions head and tail stay uncleared.
+- **A /GS buffer on the wrong side of a struct**: `void* aStorage[0x81]` and not `char aStorage[0x408]` (0x1403AAEA0). A 12-byte object that the callee fills gets the original's slot as `long long aWhere[2]` (0x1403AA890).
+- **`mov r8, a; cmove r8, b`**: `T* p = a; if (!a) p = b;`. **`cmovs` that stores back to the parameter's home**: `n = n < 0 ? 0 : n;` on the parameter itself (0x140398BD0). The operand order of a `lea` for a sum turns when one side comes from a struct.
+- **A new cast id**: `if (!pGame) return ~0u; const unsigned n = pGame->nCounter; const unsigned nId = n == 0x7FFFFFFEu ? 1 : n + 1;` with an unsigned field.
+- **`cond; jne L; test b; je end; jmp call; L: test b; jne call; send; call:`** is `if (cond || b) { if (!b) Send(); Call(); }` (0x1403ADB20).
+- **`mov edx, [unit]; cmp edx, 3` with the data pointer in rcx, ours the other way round**: test the type through `UNITS_GetType(p)`, whose null answer is 6, and not `p && p->dwUnitType == 3` (0x1403A3B70).
+- **A flag pointer kept in a register (`lea rsi, [unit+124h]`)**: a getter that returns `const unsigned int*` after a null check, for reads and for the write (0x1403ADB20).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
