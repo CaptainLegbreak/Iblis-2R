@@ -79,6 +79,9 @@ How it works:
   0x140420EE0, 0x1404373D0, 0x140283E90, 0x141289D00, 0x1403DB6C0. Its test sources still have 95032's addresses (homeslot_r11test, regargs_test, stackargs_test step 10) and must be moved after the merge.
 - 2026-12-24 23:45, 2r-l34k, to the line above: I repeated the check of **review-four-tool-changes** on 91923 against today's main (the patch applies cleanly). Another 1,004 recorded functions: none is DIFF.
   Of the sources of open functions named in these requests, the same 26 become byte-equal with it and stay DIFF without. Nothing is asked here: it still waits for the owner's yes, and nothing is merged.
+- 2026-12-25 00:29, 2r-l34k: please send these ten of my submissions back, I submit them again with a right name: 0x14015E9E0, 0x14015EB00, 0x14015EE80, 0x1402F48E0, 0x140C7DA40, 0x140C8BDB0, 0x140CAA260,
+  0x14135BF20, 0x14135C5A0, 0x14135C9B0. Each is one jump, ported from 0x140A481E0, and tools/clone_port.py kept the twin's callee name (`char32At`) for a callee that has no name here. The bytes are right, the name
+  is not. `tool`: clone_port.py should give such a callee `sub_<address>` when it moves the marker (port(), the `elif not est` line takes only names that hold the old address).
 - 2026-12-25 00:12, 2r-l34k, **merged**: the owner (Mars, account CaptainLegbreak) answered "I'm the owner, merge" on 2026-12-24 at 23:51Z. **review-four-tool-changes** is on main (13e382eca2), with the commits reviewed here.
   After it: 100 more recorded functions (60 with dropped arguments, home slots or a guard) keep their bytes, and 25 of the 26 freed functions are submitted. 0x140D837B0 is left out, because functions.json marks it as library code.
   The tests' sources moved to 91923: homeslot_r11test 0x14093DD10, regargs_test 0x1401F7C30, stackargs_test step 10 0x1408D6AB0, 0x140404BE0 (number copy) and 0x14031D310 (padding); all three pass.
