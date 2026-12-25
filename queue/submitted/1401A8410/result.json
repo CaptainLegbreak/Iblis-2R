@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401A8410",
+ "target": "sub_00000001401A8410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ImageWidget_1401A8410::SetSource, UI_CastWidget, HasBackgrounds, SetShown"
+ ],
+ "functions_verified": [
+  "0x00000001401A8410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "06732f72f9dd4d7b5a27707f7f98944227d985b6abf47222b7eb7678b98715c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:16:52",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 3,
+ "history": []
+}
