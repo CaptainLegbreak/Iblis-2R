@@ -6,7 +6,7 @@ struct LockedObject
 {
     char unk0x00[0x20];
     void* pResource;                        // 0x20
-    void* volatile pLock;                   // 0x28: holds its own address while taken
+    void* pLock;                   // 0x28: holds its own address while taken
 };
 
 void sub_0000000140B438A0(void* pResource);   // 0x0000000140B438A0

@@ -6,7 +6,7 @@ extern void* g_00000001416D0390[];   // 0x00000001416D0390
 struct Message_000000014119DF80
 {
     void MergeFrom(const Message_000000014119DF80& from);   // 0x000000014119DF80
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     unsigned long long n08;
     unsigned long long n10;
     unsigned long long n18;
@@ -19,7 +19,7 @@ struct Message_000000014119DF80
 
 struct Callable_0000000141070DC0
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     Message_000000014119DF80 tObject;        // 0x08
 };
 

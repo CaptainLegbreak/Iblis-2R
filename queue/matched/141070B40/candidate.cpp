@@ -7,7 +7,7 @@ extern void* g_00000001416D0360[];   // 0x00000001416D0360
 struct Message_00000001410F2100
 {
     void MergeFrom(const Message_00000001410F2100& from);   // 0x00000001410F2100
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
+    void** pVtbl;
     void* pFirst;   // 0x08
     int nCount;   // 0x10
     void* pSecond;   // 0x14
@@ -18,7 +18,7 @@ struct Message_00000001410F2100
 
 struct Callable_0000000141070B40
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     Message_00000001410F2100 tObject;   // 0x08
 };
 

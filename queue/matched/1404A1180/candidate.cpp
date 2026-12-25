@@ -14,7 +14,7 @@ struct Text_00000001404A1180
 
 struct Callable_00000001404A1180
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     bool bFlag;              // 0x08
     Text_00000001404A1180 tText;     // 0x10
     void* pContext;          // 0x38

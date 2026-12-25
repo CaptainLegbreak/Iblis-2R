@@ -11,7 +11,7 @@ struct sub_00000001406494A0_String
 
 struct sub_00000001406494A0_Callable
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     void* pField_8;                         // 0x08
     unsigned char nField_10;                // 0x10
     const char* pData;                      // 0x18

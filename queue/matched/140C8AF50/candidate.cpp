@@ -36,7 +36,7 @@ struct String_140C8AF50
 
 struct Object_140C8AF50
 {
-    const void* volatile pVtbl;             // 0x000
+    const void* pVtbl;             // 0x000
     char aBase[0x160];                      // 0x008
     String_140C8AF50 sFirst;                // 0x168
     char pad190[0x30];                      // 0x190

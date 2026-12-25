@@ -6,7 +6,7 @@ void String_140B46CB0(void* pMember);   // 0x0000000140B46FA0
 
 struct Named_00000001413B8F00
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     const char* pName;
     char tMember[8];
 };

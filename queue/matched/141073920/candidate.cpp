@@ -39,7 +39,7 @@ struct Bound_141073920
 
 struct Callable_141073920
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     void* p08;                              // 0x08
     bool b10;                               // 0x10
     char aUnk11[0x07];

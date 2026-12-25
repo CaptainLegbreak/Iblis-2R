@@ -10,7 +10,7 @@ void sub_0000000140A02FE0(void* pThis);   // 0x0000000140A02FE0
 
 struct Object_0000000140C19760
 {
-    void** volatile pVtbl;    // +0x00
+    void** pVtbl;    // +0x00
     char aBase[0x40];         // +0x08
     char aMember[0x68];       // +0x48
 };

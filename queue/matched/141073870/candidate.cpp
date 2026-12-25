@@ -29,7 +29,7 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
 
 struct Callable_141073870
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     void* p08;                              // 0x08
     bool b10;                               // 0x10
     char aUnk11[0x07];

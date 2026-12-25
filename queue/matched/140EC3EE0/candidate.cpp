@@ -34,18 +34,18 @@ inline void FreeMemory_140EC3EE0(void* pMemory)
 
 struct Object_140EC3EE0
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     char pad08[0x10];
-    void** volatile pSecondVtbl;            // 0x18
+    void** pSecondVtbl;            // 0x18
     char pad20[0x10];
     char tMember[8];                        // 0x30
     char pad38[0x60 - 0x38];
     Releasable_140EC3EE0* pRef;             // 0x60
     char pad68[0x98 - 0x68];
-    void* volatile pItems;                  // 0x98
+    void* pItems;                  // 0x98
     int nItemSize;                          // 0xA0 (item count)
     char padA4[4];
-    void* volatile pBuffer;                 // 0xA8
+    void* pBuffer;                 // 0xA8
 };
 
 // Destructor: frees the buffer at 0xA8, clears and frees the block at 0x98, drops the reference at 0x60, then runs

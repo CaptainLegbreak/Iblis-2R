@@ -13,7 +13,7 @@ void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned
 
 struct Callable_0000000140CA9FF0
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     bool bFlag;
     void* pValue;
     Text_0000000140CA9FF0 tText;

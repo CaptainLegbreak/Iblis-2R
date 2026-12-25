@@ -44,9 +44,9 @@ struct FixedList_140EC3B80
 
 struct Object_140EC3B80
 {
-    const void* volatile pVtbl;        // 0x00
+    const void* pVtbl;        // 0x00
     char pad08[0x18 - 0x08];
-    const void* volatile pVtbl18;      // 0x18
+    const void* pVtbl18;      // 0x18
     char pad20[0x30 - 0x20];
     Member30_140E5A4E0 tMember;        // 0x30
     RefCounted_140EC3B80* pHeld;       // 0x60

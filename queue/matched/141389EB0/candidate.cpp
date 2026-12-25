@@ -32,7 +32,7 @@ extern void* g_0000000141714F18[];   // 0x0000000141714F18
 // The object (base constructor out of line at 0x141388030).
 struct Object_1413881E0
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     char aData[0x70];                       // 0x08
 };
 struct Message_141388030;
@@ -42,7 +42,7 @@ void* sub_0000000141388030(Message_141388030* pThis);   // 0x0000000141388030
 // derived constructor).
 struct Block_141389EB0
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     long volatile nUses;                    // 0x08
     long volatile nWeaks;                   // 0x0C
     union

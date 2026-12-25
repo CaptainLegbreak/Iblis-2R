@@ -11,7 +11,7 @@ struct sub_000000014049CFB0_String
 
 struct sub_000000014049CFB0_Callable
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     unsigned char nField_8;                 // 0x08
     void* pField_10;                        // 0x10
     const char* pData;                      // 0x18

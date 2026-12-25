@@ -8,9 +8,9 @@ void sub_0000000140E86320(void* pMember);
 
 struct sub_0000000140E5A020_Object
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     char pad0x08[0x10];
-    void** volatile pSecondVtbl;            // 0x18
+    void** pSecondVtbl;            // 0x18
     char pad0x20[0x10];
     char tMember[8];                        // 0x30
 };

@@ -10,7 +10,7 @@ struct Message_00000001410F2100
 {
     void MergeFrom(const Message_00000001410F2100& from);   // 0x00000001410F2100
 
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
+    void** pVtbl;
     void* internal_metadata;   // 0x08
     int has_bits;   // 0x10
     void* pSecond;   // 0x14

@@ -22,7 +22,7 @@ extern void* g_00000001416505D0[];   // 0x00000001416505D0
 
 struct Record_140B879B0
 {
-    void** volatile pVtbl;                  // 0x000
+    void** pVtbl;                  // 0x000
     unsigned char nKind;                    // 0x008
     Text58_140B879B0 tName;                 // 0x010
     Text118_140B879B0 tPath;                // 0x068

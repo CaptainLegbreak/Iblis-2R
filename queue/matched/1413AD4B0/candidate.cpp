@@ -21,7 +21,7 @@ struct Capture_1413AD4B0
 
 struct InlineCallable_1413AD4B0
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr
+    void** pVtbl;
     Capture_1413AD4B0 tCapture;
 
     __forceinline explicit InlineCallable_1413AD4B0(const Capture_1413AD4B0& tSource) : tCapture(tSource)

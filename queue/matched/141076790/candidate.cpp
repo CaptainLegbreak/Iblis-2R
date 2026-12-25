@@ -17,7 +17,7 @@ struct Message_000000014119FAD0
 
 struct Callable_141076790
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
     Message_000000014119FAD0 tLocale;               // 0x18

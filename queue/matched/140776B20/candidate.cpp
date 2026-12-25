@@ -8,7 +8,7 @@ struct NameRef_00000001405A4F80
 
 struct Backend_140776B20
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     void* tName;                            // 0x08
     const char* szId;                       // 0x10
     const char* szDescription;              // 0x18

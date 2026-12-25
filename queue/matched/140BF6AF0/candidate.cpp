@@ -14,7 +14,7 @@ extern void* g_00000001416A4118[];   // 0x00000001416A4118
 
 struct Callable_0000000140BF6AF0
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pField_8;
     RefCount_0000000140BF6AF0* pRep_10;
     void* pField_18;

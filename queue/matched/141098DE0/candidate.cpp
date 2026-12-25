@@ -20,7 +20,7 @@ struct Member_141098DE0
 
 struct Callable_141098DE0
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     void* pObject;                          // 0x08
     Member_141098DE0 tMember;               // 0x10
 };

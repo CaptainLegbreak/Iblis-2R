@@ -12,7 +12,7 @@ struct LockedObject
 {
     char unk0x00[0x20];
     Control_140B431C0* pResource;           // 0x20
-    void* volatile pLock;                   // 0x28: holds its own address while taken
+    void* pLock;                   // 0x28: holds its own address while taken
 };
 
 struct SpinLockGuard_140751010

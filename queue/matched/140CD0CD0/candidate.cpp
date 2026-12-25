@@ -15,7 +15,7 @@ struct String_000000014005D040
 
 struct sub_0000000140CD0CD0_Callable
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     bool bFlag;                             // 0x08
     String_000000014005D040 tPayload;             // 0x10
     char pad20[0x18];

@@ -17,7 +17,7 @@ struct Array_1406B4820
 // The error a generic-resource request reports to its callback.
 struct ResourceError_140BB0A80
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     String_1400357E0 tMessage;              // 0x08
     unsigned long long n30;                 // 0x30
     Array_1406B4820 tDetails;               // 0x38

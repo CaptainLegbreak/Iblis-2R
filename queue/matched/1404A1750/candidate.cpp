@@ -34,7 +34,7 @@ struct String_1404A1750
 
 struct Object_1404A1750
 {
-    const void* volatile pVtbl;             // 0x00000
+    const void* pVtbl;             // 0x00000
     String_1404A1750 sFirst;                // 0x00008
     char pad030[0xFFF0];
     String_1404A1750 sSecond;               // 0x10020

@@ -20,7 +20,7 @@ struct Payload_140BB2AB0
 
 struct Callable_0000000140493440
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     bool bFlag;              // 0x08
     Payload_140BB2AB0 tPayload;   // 0x10
     unsigned char pad20[0x18];    // 0x20

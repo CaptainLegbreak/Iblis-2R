@@ -17,7 +17,7 @@ struct Message_00000001411C2970
 
 struct Callable_1410963B0
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     void* pObject;                          // 0x08
     Message_00000001411C2970 tInner;                       // 0x10
 };

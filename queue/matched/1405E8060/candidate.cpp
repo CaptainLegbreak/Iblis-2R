@@ -30,7 +30,7 @@ struct Buffer_1405E8060
 struct Object_1405E8060
 {
     ~Object_1405E8060();   // 0x00000001405F7690
-    void** volatile pVtbl;
+    void** pVtbl;
     char aUnk08[0x98 - 0x08];
     Buffer_1405E8060 tBuffer;               // 0x98
 };

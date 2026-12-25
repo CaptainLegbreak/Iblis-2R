@@ -46,7 +46,7 @@ struct Slot_140F2A580
 
 struct Object_140F2A580
 {
-    void** volatile pVtbl; // 0x000
+    void** pVtbl; // 0x000
     char pad008[0x148];
     Shared_00000001405A5060* pShared150; // 0x150
     char pad158[0x858];

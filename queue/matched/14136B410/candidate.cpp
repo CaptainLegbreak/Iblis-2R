@@ -40,7 +40,7 @@ struct String_14136A390
 // The object (constructor out of line at 0x14136A390).
 struct Object_14136A390
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     String_14136A390 tName;                 // 0x08
     void* pUnk30;                           // 0x30
     void* pUnk38;                           // 0x38
@@ -54,7 +54,7 @@ struct Object_14136A390
 // derived constructor).
 struct Block_14136B410
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     long volatile nUses;                    // 0x08
     long volatile nWeaks;                   // 0x0C
     union

@@ -12,7 +12,7 @@ void* sub_00000001401597E0(void* pMemory, void* pFirst, void* pSecond);   // 0x0
 #pragma pack(push, 4)
 struct Object_140C39310
 {
-    const void* volatile pVtbl;             // 0x000 (volatile: the original keeps the order of this store and the members set after it)
+    const void* pVtbl;             // 0x000 
     char unk0x008[0x1A0 - 0x8];
     void* p1A0;                             // 0x1A0
     void* p1A8;                             // 0x1A8

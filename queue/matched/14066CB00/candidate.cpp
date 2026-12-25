@@ -28,7 +28,7 @@ struct Buffer_14066CB00
 
 struct Object_14066CB00
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     char aMember08[0x70 - 0x08];            // 0x08, destroyed by sub_000000014066B430
     Buffer_14066CB00 tBuffer;               // 0x70
     char aUnk88[0x130 - 0x88];

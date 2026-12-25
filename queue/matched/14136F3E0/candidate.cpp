@@ -42,7 +42,7 @@ struct ProtoString_14132B2C0;
 // The object (constructor out of line at 0x141340D00).
 struct Object_141340D00
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     String_141340D00 tName;                 // 0x08
     void* pUnk30;                           // 0x30
     void* pUnk38;                           // 0x38
@@ -58,7 +58,7 @@ struct Object_141340D00
 // derived constructor).
 struct Block_14136F3E0
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     long volatile nUses;                    // 0x08
     long volatile nWeaks;                   // 0x0C
     union

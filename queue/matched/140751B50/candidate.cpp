@@ -31,7 +31,7 @@ extern void* g_0000000141557B60[];   // 0x0000000141557B60
 
 struct Object_140751B50
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     char pad08[0x10];
     void* pAt18;                            // 0x18
     int nMode;                              // 0x20

@@ -55,7 +55,7 @@ extern const char g_0000000141645A60[];   // 0x0000000141645A60
 
 struct Object_140BF3480
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     char a08[0x30];
     Buffer_140BF3480 tFirst;                // 0x38
     char a50[0x10];

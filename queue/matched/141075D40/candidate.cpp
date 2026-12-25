@@ -41,7 +41,7 @@ struct IObject_141075D40
 
 struct Object_141075D40
 {
-    const void* volatile pVtbl;             // 0x00
+    const void* pVtbl;             // 0x00
     char unk0x08[8];
     char aArray[0x18];                      // 0x10
     char aFirst[0x18];                      // 0x28

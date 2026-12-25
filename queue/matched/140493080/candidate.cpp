@@ -50,7 +50,7 @@ struct Array_140493080
 
 struct Base_140493080
 {
-    const void* volatile pVtbl;                 // 0x00
+    const void* pVtbl;                 // 0x00
     // iblis: differs volatile stands in for the compiler-written vptr stores, keeping them in their place
     int n08;                                    // 0x08
     unsigned long long n10;                     // 0x10

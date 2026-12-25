@@ -5,7 +5,7 @@ extern "C" void* _InterlockedExchangePointer(void* volatile* pTarget, void* pVal
 struct LockedObject
 {
     char unk0x00[0x28];
-    void* volatile pLock;                   // 0x28: holds its own address while taken
+    void* pLock;                   // 0x28: holds its own address while taken
 };
 
 // 0x0000000140750F40

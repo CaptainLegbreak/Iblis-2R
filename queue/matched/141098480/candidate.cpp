@@ -11,7 +11,7 @@ Storage_14006E5A0* sub_000000014006E5A0(Storage_14006E5A0* pDest, Storage_14006E
 
 struct Callable_0000000141098480
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pValue;
     Storage_14006E5A0 tObject;
 };

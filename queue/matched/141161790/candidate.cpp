@@ -9,7 +9,7 @@ struct IMessage1411E5FD0
 };
 struct Message1411E5FD0
 {
-    const void* volatile pVTable;
+    const void* pVTable;
     char tMetadata[0x8];
     unsigned int nHasBits;
     char _unk0x14[0x4];

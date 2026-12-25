@@ -41,7 +41,7 @@ struct Captures_140BF0E40
 
 struct Callable_140BF0E40
 {
-    void** volatile pVtbl;           // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     Captures_140BF0E40 tCaptures;    // 0x08
 };
 

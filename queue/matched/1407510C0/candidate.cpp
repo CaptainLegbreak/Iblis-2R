@@ -10,7 +10,7 @@ struct sub_00000001407510C0_Object
 {
     char aUnk00[0x20];
     void* pTable;            // 0x20
-    void* volatile pLock;    // 0x28
+    void* pLock;    // 0x28
 };
 
 // 0x00000001407510C0

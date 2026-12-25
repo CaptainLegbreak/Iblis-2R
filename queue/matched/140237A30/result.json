@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140237A30",
+ "target": "sub_0000000140237A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, UpdateSizeCache, GetCachedSizeX, GetCachedSizeY"
+ ],
+ "functions_verified": [
+  "0x0000000140237A30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9317231242a6c69f2425c16e9f72760dae5e92e241a6426ad4ef61362897b862",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:42:27",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:14:39Z",
+   "released": "2026-12-21 03:22:54Z",
+   "reason": "4 bytes: unit type held in ecx vs edx across the two inlined size-cache blocks (regalloc); logic and call order match (sizes Y then X, then Y/X coords)",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "sub_0000000140237A30: ours is 313 bytes, the original is 317",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:44:47"
+}

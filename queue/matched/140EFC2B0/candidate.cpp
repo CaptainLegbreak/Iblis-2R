@@ -23,9 +23,9 @@ struct RefCounted_140EFC2B0
 
 struct Object_140EFC2B0
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     char pad0x08[0x10];
-    void** volatile pSecondVtbl;            // 0x18
+    void** pSecondVtbl;            // 0x18
     char pad0x20[0x10];
     Member30_140E5A4E0 tMember;             // 0x30
     char pad0x38[0x78 - 0x38];

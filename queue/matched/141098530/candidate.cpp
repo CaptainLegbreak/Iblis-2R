@@ -11,7 +11,7 @@ unsigned long long* sub_000000014007FF80(unsigned long long* pTo, const unsigned
 
 struct Callable_0000000141098530
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pValue;
     Object_0000000141098530 tObject;
 };
