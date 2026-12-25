@@ -40,5 +40,15 @@
   "compiles": 2,
   "distance": 23,
   "last_problem": "sub_000000014053F8B0: ours is 431 bytes, the original is 423"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:26:22Z",
+  "released": "2026-12-25 05:30:55Z",
+  "reason": "2 bytes (r10 for r9): arguments 3 and 4 of 0x140550320 are in the table now, but argument 4 lies on the stack, so match.py doesn't compile it without argument 3 ('not tried, takes a later argument on the stack'). The same missing tool case as 2r-l31k's line of 2026-12-24 07:45 in verifier-requests.md; equal once that exists",
+  "compiles": 21,
+  "distance": 23,
+  "last_problem": "sub_000000014053F8B0: ours is 431 bytes, the original is 423"
  }
 ]
