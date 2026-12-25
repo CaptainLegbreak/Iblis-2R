@@ -177,6 +177,8 @@ How it works:
 - 2026-12-25 05:20, 2r-l31k, `argument` (first noted 2026-12-23 by 2r-l32k in docs/notes/claude.md, never asked here): `0x00000001401CA740` argument 4 (the fifth, [rsp+20h]). In its matched body the frame is 0xB0 from the return
   address, so it would be at [rsp+0D0h]: the body reads 0D8h, 0E0h and 0E8h and never 0D0h. Its two call sites (0x1401CB46C, 0x1401CC00C) store +28h, +30h and +38h and not +20h. With the entry 0x1401CB2D0 (490 bytes) is byte-equal in
   queue/attempted.
+- 2026-12-25 05:15, 2r-l43k, `argument`: `0x00000001412E35E0` argument 0 (rcx). Its verified body never reads it, and its only call site, in 0x1412E2B60, leaves the bucket mask there and never sets it for
+  the call. 0x1412E2B60 (828 bytes) is byte-equal with 0 for it: `docs/handoff/lane43/waiting/1412E2B60.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
