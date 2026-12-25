@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402DB2A0",
+ "target": "sub_00000001402DB2A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ReleaseCounts, Matchers::Matchers, Matchers::~Matchers, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::~?$Shared, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::operator=, MatcherArray::MatcherArray, MatcherArray::MatcherArray, MatcherArray::~MatcherArray, RulesArray::RulesArray, URules::?$initializer_list::?$initializer_list, URules::?$initializer_list::begin, URules::?$initializer_list::size, GetRules, MakeMatchers, NameCheck::NameCheck, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x00000001402DB2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x3a",
+  "gave the index register to the guard read at +0x40",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5e615072f426453eeed9dc09e2235cc27a5dd30c2fd90e3b40861ae38ef37091",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:50:16",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x00000001402DB2A0",
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "reason": "1402DB2A0 not matched: first reconstruction is 805 bytes vs 844; guarded static charset-table init, allocator/fill and helper call shapes not exact.",
+   "released": "2026-12-23T13:26:37Z",
+   "attempts": 1,
+   "tries": [
+    {
+     "time": "2026-12-23 05:26:37",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_00000001402DB2A0: ours is 805 bytes, the original is 844"
+    }
+   ]
+  }
+ ]
+}
