@@ -18,5 +18,16 @@
   "distance": null,
   "last_problem": "steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code.",
   "reason": "verifier (claude) sent it back: steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code."
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:52:02Z",
+  "released": "2026-12-25 01:59:01Z",
+  "reason": "byte-equal without a barrier once the visitor's body (0x1405409F0, noinline) stands in the unit: contrib/lane32/near/140526AD0.cpp. The judge then compares that body too, and it is still two instructions off, so this waits for 0x1405409F0. The same recipe matched 0x140528000 and 0x1408EF370.",
+  "compiles": 2,
+  "distance": 8,
+  "last_problem": "Visit_1405409F0::Step: 8 byte(s) differ, first at +0x73: ours 41 0f 11 70 20 0f 58 d8 / original 0f 58 d8 41 0f 11 70 20",
+  "best": true
  }
 ]

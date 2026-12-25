@@ -20,5 +20,15 @@
   "distance": 8,
   "last_problem": "Visit_1405409F0::Step: 8 byte(s) differ, first at +0x73: ours 41 0f 11 70 20 0f 58 d8 / original 0f 58 d8 41 0f 11 70 20",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:57:37Z",
+  "released": "2026-12-25 01:59:01Z",
+  "reason": "one addps stands before the store of the third row in the original, after it in ours. Tried: matrix as rows, floats, union, member-wise and loop copies, by value, r3 built first or in locals, operand orders, IsRoot as a helper, 40 s of fastwalk. 0x140526AD0 waits for this one.",
+  "compiles": 1,
+  "distance": 8,
+  "last_problem": "Visit_1405409F0::Step: 8 byte(s) differ, first at +0x73: ours 41 0f 11 70 20 0f 58 d8 / original 0f 58 d8 41 0f 11 70 20"
  }
 ]
