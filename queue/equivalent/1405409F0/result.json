@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001405409F0",
+ "target": "Visit_1405409F0::Step",
+ "bytes": 242,
+ "instructions": 51,
+ "states": 5,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "time": "2026-12-25 00:50:40Z"
+}
