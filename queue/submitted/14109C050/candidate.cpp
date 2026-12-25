@@ -117,8 +117,8 @@ struct Impl1_14109C050 : Holder_14109C050
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // A held callable.   0x000000014162FAC8
@@ -139,8 +139,8 @@ struct Impl3_14109C050 : Holder_14109C050
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // A held callable.   0x000000014162FAC8
@@ -150,8 +150,8 @@ struct Impl4_14109C050 : Holder_14109C050
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // A held callable.   0x000000014162FAC8
@@ -161,8 +161,8 @@ struct Impl5_14109C050 : Holder_14109C050
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // blz::function
