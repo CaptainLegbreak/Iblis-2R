@@ -19,5 +19,15 @@
   "compiles": 8,
   "distance": 1014,
   "last_problem": "sub_00000001403D8640: ours is 446 bytes, the original is 427"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:54:04Z",
+  "released": "2026-12-25 04:59:16Z",
+  "reason": "right but for the player data pointer: the original reads it again in the second half (rcx reused for the version), ours keeps it in rax; 21 off, no barrier",
+  "compiles": 5,
+  "distance": 1015,
+  "last_problem": "sub_00000001403D8640: ours is 446 bytes, the original is 427"
  }
 ]
