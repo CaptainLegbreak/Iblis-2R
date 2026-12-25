@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAB280",
+ "target": "sub_0000000140CAB280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message::~Message, String_140CAB280::String_140CAB280, String_140CAB280::~String_140CAB280, IsA_140CAB280, SetName, Send"
+ ],
+ "functions_verified": [
+  "0x0000000140CAB280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d88249e859830676d76a41492ec4045204e521a429e0e23f246f5b887da55b3d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:39:05",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 6,
+ "history": []
+}
