@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412C5330",
+ "target": "Timers_1412C5330::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_1412C5330::Callback_1412C5330, Callback_1412C5330::Get, Callback_1412C5330::~Callback_1412C5330, Lambda_1412C6830::Lambda_1412C6830, Lambda_1412C6830::~Lambda_1412C6830, Counts_1412C5330::Release, Shared_1412C6830::~Shared_1412C6830, Lock_1412C5330::Lock_1412C5330, Lock_1412C5330::~Lock_1412C5330"
+ ],
+ "functions_verified": [
+  "0x00000001412C5330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "aff7554ac4d229dff626d4b2970cd2916452524817ac345b67e15042054275c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:22:10",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
