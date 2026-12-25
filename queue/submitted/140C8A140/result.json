@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8A140",
+ "target": "sub_0000000140C8A140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindItemList_140C8A140"
+ ],
+ "functions_verified": [
+  "0x0000000140C8A140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6094e932c8ae8872b73ac89eecd70ff5ececedeb78b31d1c68016fcb401a0d73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:56:43",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
