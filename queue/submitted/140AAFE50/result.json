@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AAFE50",
+ "target": "Client_140AAFE50::GetResult",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Status_140AAFE50::Status_140AAFE50"
+ ],
+ "functions_verified": [
+  "0x0000000140AAFE50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6a0bc7680dd399d7203e463ada3d3aa8385ecc14824bf89c11d9104fd5614a2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:14:15",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
