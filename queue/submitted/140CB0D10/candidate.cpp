@@ -27,7 +27,7 @@ struct Widget
 };
 // non-original: a length passed as a one-member class, which settles the order the registers are given out in.
 struct Length { unsigned long long n; Length(unsigned long long x) : n(x) {} };
-void sub_00000001400648B0(void* pString, const char* pText, Length nLength);   // 0x00000001400648B0
+void assign(void* pString, const char* pText, Length nLength);   // 0x00000001400648B0
 // iblis: differs the length is passed as a one-member class
 
 struct Panel_140607800 : Widget
@@ -94,7 +94,7 @@ void sub_0000000140CB0D10(Panel_140CB0D10* pPanel)
     }
     if (Panel_140607800* pVersion = FindTextBox(pPanel, "BuildVersionTextBox"))
     {
-        sub_00000001400648B0(pVersion->tText, "3.4.95032", Length(9));
+        assign(pVersion->tText, "3.0.91923", Length(9));
         pVersion->sub_0000000140607800();
     }
     if (Panel_140607800* pPrompt = FindTextBox(pPanel, "InputPrompt"))

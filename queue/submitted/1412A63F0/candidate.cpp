@@ -111,8 +111,8 @@ struct Text_1412A63F0
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_1412A63F0& Append(const char* pText, unsigned long long nLength) { return *(Text_1412A63F0*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_1412A63F0& Append(const char* pText, unsigned long long nLength) { return *(Text_1412A63F0*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 struct WideText_1412A63F0
@@ -162,7 +162,7 @@ void sub_00000001412A63F0(const wchar_t* szProgram)
 {
     Text_1412A63F0 tDirectory = sub_000000014130AF90();
     sub_0000000140B47280_String tArguments(L"-allow \"%s\"", szProgram);
-    unsigned long long nResult = RunAs_1412A63F0(L"ClientSdkFirewallHelper.exe", tArguments, tDirectory);
+    unsigned long long nResult = RunAs_1412A63F0(L"ClientSdkFirewallHelper-ra.exe", tArguments, tDirectory);
     if (nResult < 32)
         LOG_ERROR_1412A63F0 << "Failed to start firewall helper: " << nResult;
 }

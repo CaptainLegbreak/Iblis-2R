@@ -26,13 +26,13 @@ struct Context_1412F4960
 {
     char pad000[0x200];
     Settings_1412F4960* pSettings;          // 0x200
-    char pad208[0x328 - 0x208];
-    unsigned int nValue;                    // 0x328
-    char pad32C[0x398 - 0x32C];
-    unsigned long long nBucketCount;        // 0x398
-    Node_140C2E2D0** ppBuckets;             // 0x3A0
-    char pad3A8[0x3B8 - 0x3A8];
-    int nRetries;                           // 0x3B8
+    char pad208[0x330 - 0x208];
+    unsigned int nValue;                    // 0x330
+    char pad334[0x3A0 - 0x334];
+    unsigned long long nBucketCount;        // 0x3A0
+    Node_140C2E2D0** ppBuckets;             // 0x3A8
+    char pad3B0[0x3C0 - 0x3B0];
+    int nRetries;                           // 0x3C0
 };
 struct Request_1412F4960
 {
