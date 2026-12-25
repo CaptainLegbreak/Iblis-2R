@@ -4929,6 +4929,23 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
 - **`mov edx, [unit]; cmp edx, 3` with the data pointer in rcx, ours the other way round**: test the type through `UNITS_GetType(p)`, whose null answer is 6, and not `p && p->dwUnitType == 3` (0x1403A3B70).
 - **A flag pointer kept in a register (`lea rsi, [unit+124h]`)**: a getter that returns `const unsigned int*` after a null check, for reads and for the write (0x1403ADB20).
 
+## Quest callbacks that start or join a game, party screen, portals (2r-l39k, 2026-12-25)
+
+- **Callback 13 (player started game) and 14 (player joined game)**: this build puts a loop over the three difficulties in front of the 1.14d body
+  that takes the quest's items (`QUESTS_DeleteItemEx` with the difficulty as its optional byte). Loop first, then the Iblis-Codex body as it is, and
+  an object with an empty destructor in scope for the order of the assert blocks. These matched this way, most on the first or second compile:
+  0x1403B1500, 0x1403B2830, 0x1403CB450, 0x1403CED60, 0x1403EA100, 0x1403EC820, 0x1403EFEF0, 0x1403F1760, 0x1403F1AB0. Copy the header of 0x1403B1500.
+  - The optional byte: an inline helper with the struct as its own local (`D2OptionalByteStrc t(nDifficulty); QUESTS_DeleteItemEx(..., &t);`). A delete
+    without a difficulty needs a helper of its own too, or the saved registers move.
+  - The player's flags of the current difficulty: assert the player and its type, then `pPlayer->pPlayerData->pQuestFlags[pGame->nSlot]` in one expression.
+- **A constant argument that ours copies from the compare (`mov r8d, ecx` for `movzx r8d, di`)**: only one of the calls has the constant. Pick the
+  message index in a variable, `if (a && !b) n = 3; else if (c) { ...; return; } else n = 2;`, and call once after it (0x1403F0A50).
+- **An inventory loop whose rbx is restored right after it**: `if (p) { do { ... } while (p); }`, and an assert on the item in the "next item" getter (0x1403C27B0).
+- **An item's page**: `if (type == 4) { if (!pItemData) return 0xFF; return pItemData->nInvPage; } return 0xFF;` returning int; the body location the same way as unsigned char.
+- **`sub_0000000140333350` never reads its game**: pass nullptr where the image sets no rcx (0x1403BDEF0, as in 0x1403BE070).
+- **A 64-bit counter beside a 32-bit one in a loop that fills an array**: one `int nItems` used as the index and in the condition; two variables don't match (0x1403BF7F0).
+- **A portal comes back in the room's variable**: `D2GAME_CreatePortalObject` gets the address of the same local that held the free room (0x1403D0020).
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
