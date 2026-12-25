@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014012BAC0",
+ "target": "sub_000000014012BAC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_14012BAC0, Event_14012BAC0::Event_14012BAC0, Event_14012BAC0::~Event_14012BAC0, IsFeatureEnabled, MakePanelEvent, SetPanel_14012BAC0"
+ ],
+ "functions_verified": [
+  "0x000000014012BAC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12",
+   "callee": "0x0000000140131460",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e9bfe185a8e131cca4226be2bff3c6b988f9234b6155bce2b686626f847fa435",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:04:23",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:20:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "passes a variable that is never initialised (tUnread), which the owner's rules refuse. Pass an empty one; the argument's value isn't known.",
+   "reason": "verifier (claude) sent it back: passes a variable that is never initialised (tUnread), which the owner's rules refuse. Pass an empty one; the argument's value isn't known."
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 04:03:31",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake.",
+   "reason": "verifier (claude) sent it back: withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake."
+  }
+ ]
+}

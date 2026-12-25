@@ -32,7 +32,6 @@ void sub_000000014045E410(D2GameStrc* pGame, D2UnitStrc* pUnit, AiTick_14045E410
 {
     D2UnitStrc* pTarget = pTick->pTarget;
     D2_ASSERT(pUnit);
-    int bCombat = pTick->bCombat;
     MonStats_14045E410* pMonStats = pTick->pMonStats;
     unsigned long long nDifficulty = pTick->nDifficulty;
         if (pTick->bCombat)

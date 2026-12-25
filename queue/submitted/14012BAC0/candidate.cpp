@@ -142,7 +142,6 @@ struct IdObjectMap_1400DD120;
 // non-original: an unread argument that the image still stores.
 struct Unread_140131460
 {
-    unsigned long long n;
 };
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
 void sub_0000000140131460(IdObjectMap_1400DD120& tMap, Unread_140131460 tUnread, const void* pSource);   // 0x0000000140131460
@@ -152,7 +151,7 @@ void sub_0000000140131460(IdObjectMap_1400DD120& tMap, Unread_140131460 tUnread,
 void sub_000000014012BAC0()
 {
     int nKind = 2;
-    Unread_140131460 tUnread;
+    Unread_140131460 tUnread = {};
     sub_0000000140131460(*reinterpret_cast<IdObjectMap_1400DD120*>(g_0000000141E076B0), tUnread, &nKind);
     SetPanel_14012BAC0(3, PANEL_TOGGLE, true);
 }

@@ -57,7 +57,6 @@ struct Callback_14058E290
     void operator()(void* const pUnused, Registry_14080BA10* const& pWorld) const;   // 0x000000014058E290
 };
 
-inline void Touch(void* const& p) { const void* q = p; }
 // Makes the entity of the model that the callback asks for.
 // 0x000000014058E290
 void Callback_14058E290::operator()(void* const pUnused, Registry_14080BA10* const& pWorld) const
