@@ -23,11 +23,13 @@ struct Event_140161FD0
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140161FD0(unsigned long long nTargetName, unsigned long long nActionName)
     {
+        pData = nullptr;
+        bEnabled = true;
         nTarget = nTargetName;
         nAction = nActionName;
     }
@@ -74,7 +76,6 @@ struct Unit_140161FD0
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -99,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_140161FD0 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140161FD0(HashName_140161FD0("PanelManager"), HashName_140161FD0("OpenPanel"));
+    return Event_140161FD0(HashName_140161FD0("PanelManager"), HashName_140161FD0("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140161FD0(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -123,7 +132,7 @@ static __forceinline bool SetPanel_140161FD0(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -156,21 +165,8 @@ static __forceinline bool SetPanel_140161FD0(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140161FD0("PanelManager");
-        Event_140161FD0 tEvent(nTarget, nAction);
+        Event_140161FD0 tEvent = MakePanelEvent(bOpen);
+//
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -203,7 +199,15 @@ static __forceinline unsigned char GetVersion_140161FD0()
 }
 void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 void sub_0000000140162DC0(Widget* pThis, int nValue);   // 0x0000000140162DC0
-void sub_0000000140120D50(char nCode, int nValue);   // 0x0000000140120D50
+void sub_0000000140120D50(const void* pPacket, int nSize);   // 0x0000000140120D50
+#pragma pack(push, 1)
+struct Packet_140161FD0
+{
+    unsigned char nCode;                    // 0x00
+    int nLevelId;                           // 0x01
+};
+#pragma pack(pop)
+inline void Send_140161FD0(Packet_140161FD0 tPacket) { sub_0000000140120D50(&tPacket, sizeof(tPacket)); }
 unsigned char DATATBLS_GetActFromLevel(unsigned char version, int level);   // 0x0000000140212520
 extern int g_0000000141C813D0;   // 0x0000000141C813D0
 struct Waypoint_140161FD0 { int nLevelId; int n04; };
@@ -237,7 +241,7 @@ void sub_0000000140161FD0(Widget* pThis, Message_140161FD0* pEvent)
             DATATBLS_GetActFromLevel(nVersion, nLevelId);
             g_000000014189D08E = true;
             SetPanel_140161FD0(0x13, PANEL_CLOSE, false);
-            sub_0000000140120D50(0x4B, nLevelId);
+            Packet_140161FD0 tPacket = { 0x4B, nLevelId }; sub_0000000140120D50(&tPacket, sizeof(tPacket));
             sub_00000001400F0180(0x8B7, nullptr, nullptr, nullptr, false);
         }
         break;

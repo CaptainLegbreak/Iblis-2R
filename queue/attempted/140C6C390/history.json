@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "sub_0000000140C6C390: 3 byte(s) differ, first at +0x87: ours 05 00 00 00 00 45 0f b7 / original 0d 5c 47 12 01 45 0f b7",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:55:34Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "91923: 0x1400F5790 returns the owned unit's record, the hireling is at +0x24, and the stat getter takes the version. Left: the original has lea r14,[rax+24h]; cmove r14,rdi and then tests r14; ours threads the null case (every form tried: ternary both ways, early return, a one-member struct, an empty loop)",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_0000000140C6C390: ours is 649 bytes, the original is 638"
  }
 ]

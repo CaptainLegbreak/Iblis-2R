@@ -9,5 +9,16 @@
   "distance": 1016,
   "last_problem": "sub_00000001401E5C30: ours is 785 bytes, the original is 758",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:15Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "reads the panel table directly now; the first loop (skipping spaces) keeps 1 in ebp in the original and tests the size at its end",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001401E5C30: ours is 689 bytes, the original is 687",
+  "best": true
  }
 ]

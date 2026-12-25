@@ -9,5 +9,15 @@
   "distance": 1013,
   "last_problem": "sub_00000001401E5390: ours is 693 bytes, the original is 706",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:15Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "all but the frame: the original gives the second event its own slot (frame 0x68), ours shares it with the first one's (0x48)",
+  "compiles": 4,
+  "distance": 1025,
+  "last_problem": "sub_00000001401E5390: ours is 614 bytes, the original is 639"
  }
 ]

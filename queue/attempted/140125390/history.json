@@ -9,5 +9,16 @@
   "distance": 1021,
   "last_problem": "sub_0000000140125390: ours is 319 bytes, the original is 340",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:55:34Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "91923 reads the slot entry three times. Left: the first read is lea rax,[image base]; lea rax,[rax+offset]; add in both arms, then cmp [rax],-1, the two later reads are lea of the field and one load. Tried the choice of entry as pointer, reference, value in each arm",
+  "compiles": 5,
+  "distance": 1011,
+  "last_problem": "sub_0000000140125390: ours is 314 bytes, the original is 330",
+  "best": true
  }
 ]

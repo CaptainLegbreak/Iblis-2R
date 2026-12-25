@@ -9,5 +9,15 @@
   "distance": 10,
   "last_problem": "data ??_C@_09DEJEGKEM@OpenPanel@: 10 byte(s) differ, first at +0x0: ours 4f 70 65 6e 50 61 6e 65 / original ff ff 49 bc 52 26 02 86",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:15Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "the event made whole in each arm brings it near; the hash of ClosePanel is kept in r12 through both panels in the original, ours loads it again",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_0000000140C36D10: ours is 827 bytes, the original is 823"
  }
 ]

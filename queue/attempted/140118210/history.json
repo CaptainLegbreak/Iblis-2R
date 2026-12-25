@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140118210: ours is 806 bytes, the original is 805",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:15Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "the event made whole in each arm (evt.py) brings it to registers r12/r15 against r15/r13 for the two hashes, and the second event's store order",
+  "compiles": 6,
+  "distance": 25,
+  "last_problem": "sub_0000000140118210: 35 byte(s) differ, first at +0x39: ours 68 f8 4c 89 70 f0 4c 89 / original 60 f8 4c 89 70 f0 4c 89",
+  "best": true
  }
 ]

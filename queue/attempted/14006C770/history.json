@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014006C770: ours is 125 bytes, the original is 124",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:55:34Z",
+  "released": "2026-12-25 01:03:55Z",
+  "reason": "the flag table is 0x141DDF000 now. Left: the original keeps the type in edx (loaded before the flags are stored) and rcx for the unit; ours uses ecx and rbx (11 lines)",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_000000014006C770: ours is 122 bytes, the original is 120"
  }
 ]
