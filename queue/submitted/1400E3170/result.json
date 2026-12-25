@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E3170",
+ "target": "sub_00000001400E3170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeText, ITEMS_GetExtraData, INVENTORY_ClearCursorItem, NPC_CloseService, IMBUE_HandlePacket"
+ ],
+ "functions_verified": [
+  "0x00000001400E3170"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94",
+   "callee": "0x000000014014ED20",
+   "name": "",
+   "argument": 2,
+   "removed": "mov edx, 0x2b7e1516",
+   "bytes": "ba16157e2b"
+  },
+  {
+   "at": "+0x155",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x000000014014ED20",
+   "name": "sub_000000014014ED20",
+   "argument": 2,
+   "zeros": 1,
+   "number": 729683222
+  }
+ ],
+ "imports": {},
+ "source_sha256": "ef16ac94aba86b33ee4b8393a775e30c23adce29f80e8d361ab1350ecd93889f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:59:55",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
