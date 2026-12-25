@@ -91,42 +91,57 @@ struct VisitScope_1412D3F90
     ~VisitScope_1412D3F90() { bVisiting = false; }
 };
 
-struct Group_1412D3F90
+// The handlers by their number.
+struct Map_1412D3F90
 {
-    void* pVtbl;                            // 0x00
-    C_140EE5BE8* pFirst;                    // 0x08
-    unsigned long long nBuckets;            // 0x10
-    Node_1412D3F90** ppBuckets;             // 0x18
-    char aUnknown20[0x10];
-    bool bVisiting;                         // 0x30
-};
+    unsigned long long nBuckets;            // 0x00
+    Node_1412D3F90** ppBuckets;             // 0x08
+    char aUnknown10[0x10];                  // 0x10
 
-// Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
-__forceinline void CallAll_1412D3F90(Group_1412D3F90* pThis, void (C_140EE5BE8::*pfnVisit)(void*, void*, void*), void* const& pFirst, void* const& pSecond, void* const& pThird)
-{
-    Timer_141286450 tTimer;
-    if (pThis->pFirst)
-        (pThis->pFirst->*pfnVisit)(pFirst, pSecond, pThird);
-    VisitScope_1412D3F90 tScope(pThis->bVisiting);
-    if (pThis->ppBuckets)
+    __forceinline Iterator_1412D3F90 begin()
     {
         Iterator_1412D3F90 it;
-        it.pNode = *pThis->ppBuckets;
-        it.ppBucket = pThis->ppBuckets;
-        it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+        if (!ppBuckets)
+        {
+            it.pNode = nullptr;
+            it.ppBucket = ppBuckets + nBuckets;
+            it.ppEnd = ppBuckets + nBuckets;
+            return it;
+        }
+        it.pNode = *ppBuckets;
+        it.ppBucket = ppBuckets;
+        it.ppEnd = ppBuckets + nBuckets;
         // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
         if (it.pNode <= (Node_1412D3F90*)0)
             it.SkipEmpty();
-        while (it.pNode)
-        {
-            (it.pNode->pValue->*pfnVisit)(pFirst, pSecond, pThird);
-            ++it;
-        }
+        return it;
     }
-}
+};
+struct Listeners_1412D3F90
+{
+    C_140EE5BE8* pFirstListener;            // 0x00
+    Map_1412D3F90 tHandlers;                // 0x08
+    bool bVisiting;                         // 0x28
+
+    // Calls a member of the first handler and then of every handler in the map with the arguments, and times it.
+    __forceinline void CallAll(void (C_140EE5BE8::*pfnVisit)(void*, void*, void*), void* const& pFirst, void* const& pSecond, void* const& pThird)
+    {
+        Timer_141286450 tTimer;
+        if (pFirstListener)
+            (pFirstListener->*pfnVisit)(pFirst, pSecond, pThird);
+        VisitScope_1412D3F90 tScope(bVisiting);
+        for (Iterator_1412D3F90 it = tHandlers.begin(); it.pNode; ++it)
+            (it.pNode->pValue->*pfnVisit)(pFirst, pSecond, pThird);
+    }
+};
+struct Group_1412D3F90
+{
+    void* pVtbl;                            // 0x00
+    Listeners_1412D3F90 tListeners;         // 0x08
+};
 
 // 0x00000001412D3F90
 void sub_00000001412D3F90(Group_1412D3F90* pThis, void* pFirst, void* pSecond, void* pThird)
 {
-    CallAll_1412D3F90(pThis, &C_140EE5BE8::Slot9, pFirst, pSecond, pThird);
+    pThis->tListeners.CallAll(&C_140EE5BE8::Slot9, pFirst, pSecond, pThird);
 }
