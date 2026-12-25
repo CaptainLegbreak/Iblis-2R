@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001404F0210: ours is 375 bytes, the original is 363",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:50:16Z",
+  "released": "2026-12-25 01:50:26Z",
+  "reason": "every instruction right without the dropped argument of 0x1404EB430 except that the item is in r13 and the pool in r15 (original: item r15, pool r13); emplace with a real entt registry gives the right registers but reads the value too early",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
  }
 ]
