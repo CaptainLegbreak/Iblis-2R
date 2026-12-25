@@ -20,7 +20,7 @@ struct Buffer_14027E140
     void* pData;                            // 0x08
     unsigned long long nCount;              // 0x10
     unsigned long long nCapacity;           // 0x18
-    unsigned long long aInline[6];          // 0x20
+    unsigned long long aInline[7];          // 0x20
 
     Buffer_14027E140();   // 0x000000014027ED40
 };
@@ -36,19 +36,19 @@ struct Record
     unsigned long long n018 = 0;            // 0x018
     unsigned long long n020 = 0;            // 0x020
     Slot_14027E140 at028[3] = {};                   // 0x028
-    Slot_14027E140 at118[3] = {};                   // 0x118
-    unsigned long long n208 = 0;            // 0x208
-    unsigned long long n210 = 0;            // 0x210
-    unsigned long long n218 = 0;            // 0x218
-    unsigned long long n220 = 0;            // 0x220
-    unsigned long long n228 = 0;            // 0x228
-    unsigned long long n230 = 0;            // 0x230
+    Slot_14027E140 at130[3] = {};                   // 0x130
     unsigned long long n238 = 0;            // 0x238
     unsigned long long n240 = 0;            // 0x240
     unsigned long long n248 = 0;            // 0x248
     unsigned long long n250 = 0;            // 0x250
     unsigned long long n258 = 0;            // 0x258
     unsigned long long n260 = 0;            // 0x260
+    unsigned long long n268 = 0;            // 0x268
+    unsigned long long n270 = 0;            // 0x270
+    unsigned long long n278 = 0;            // 0x278
+    unsigned long long n280 = 0;            // 0x280
+    unsigned long long n288 = 0;            // 0x288
+    unsigned long long n290 = 0;            // 0x290
 
     Record() = default;
     Record(Record&& tOther);   // 0x000000014027F1F0
