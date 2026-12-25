@@ -10,8 +10,8 @@ struct D2MonsterDataStrc
 struct D2StaticPathStrc
 {
     char pad00[8];
-    int nScreenX;                           // 0x08
-    int nScreenY;                           // 0x0C
+    int nTargetX;                           // 0x08
+    int nTargetY;                           // 0x0C
 };
 struct D2DynamicPathStrc
 {
@@ -68,13 +68,36 @@ int sub_0000000140237420(D2UnitStrc* pUnit);   // 0x0000000140237420
 int sub_00000001402374A0(D2UnitStrc* pUnit);   // 0x00000001402374A0
 D2ObjectsTxt* sub_0000000140254330(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140254330
 // iblis: differs the same object, seen through the types this unit names
-int sub_0000000140254330();   // 0x0000000140254330
-int sub_000000014008FDB0();   // 0x000000014008FDB0
+extern int g_0000000141DD23B8;   // 0x0000000141DD23B8
+extern int g_0000000141DD23BC;   // 0x0000000141DD23BC
+extern int g_0000000141DD23C0;   // 0x0000000141DD23C0
+extern int g_000000014189D3E0;   // 0x000000014189D3E0
 int sub_00000001400CA7C0(D2UnitStrc* pUnit, int nArg, int nX, int nY, int bFlag, int bFlat);   // 0x00000001400CA7C0
 Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nClassId);   // 0x00000001400C5F30
 void sub_00000001401895F0(D2UnitStrc* pUnit, int nArg);   // 0x00000001401895F0
 void sub_00000001401896D0(D2UnitStrc* pUnit, int nArg);   // 0x00000001401896D0
 
+// How far an open panel moves the view: a quarter of the width to one side, to the other, or not at all.
+inline int GetPanelShift()
+{
+    switch (g_0000000141DD23B8)
+    {
+    case 1:
+        return -(g_000000014189D3E0 / 4);
+    case 2:
+        return g_000000014189D3E0 / 4;
+    default:
+        return 0;
+    }
+}
+inline int GetViewX()
+{
+    return g_0000000141DD23C0 - GetPanelShift();
+}
+inline int GetViewY()
+{
+    return g_0000000141DD23BC - 8;
+}
 inline int D2GFX_GetPerspective()
 {
     return g_0000000141999C2C ? g_0000000141999C28 : 0;
@@ -120,7 +143,7 @@ inline int UNITS_GetClientCoordX(D2UnitStrc* pUnit)
     case 2:
     case 4:
     case 5:
-        return pUnit->pStaticPath->nScreenX;
+        return pUnit->pStaticPath->nTargetX;
     default:
         return PATH_GetClientCoordX(pUnit->pDynamicPath);
     }
@@ -137,7 +160,7 @@ inline int UNITS_GetClientCoordY(D2UnitStrc* pUnit)
     case 2:
     case 4:
     case 5:
-        return pUnit->pStaticPath->nScreenY;
+        return pUnit->pStaticPath->nTargetY;
     default:
         return PATH_GetClientCoordY(pUnit->pDynamicPath);
     }
@@ -163,6 +186,30 @@ inline void D3D_PerspectiveTransformScale(int nX, int nY, int nUnused, int* pScr
         g_0000000141DFF36C = (nValue * 0x466) >> 10;
 }
 
+static __forceinline void Draw(D2UnitStrc* pUnit, int nArg, int nX, int nY, int bFlag)
+{
+    if (sub_00000001400CA7C0(pUnit, nArg, nX, nY, bFlag, 1))
+        UNITS_SetFlag(pUnit, 0x10000000);
+}
+static __forceinline void DrawAnim(D2UnitStrc* pUnit, int nArg, int nX, int nY, int bFlag)
+{
+    sub_00000001401895F0(pUnit, nArg);
+    Draw(pUnit, nArg, nX, nY, bFlag);
+    sub_00000001401896D0(pUnit, nArg);
+}
+static __forceinline int IsFlagged(D2UnitStrc* pUnit)
+{
+    if (pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData)
+        return pUnit->pMonsterData->nTypeFlag >> 6 & 1;
+    return 0;
+}
+static __forceinline void DrawMissile(D2UnitStrc* pUnit, int nArg, int nX, int nY)
+{
+    Record_1400C5F30* pRecord = sub_00000001400C5F30(!pUnit ? (unsigned char)0 : pUnit->nVersion, !pUnit ? 0xFFFFFFFF : pUnit->dwClassId);
+    if (pRecord)
+        Draw(pUnit, nArg, nX + pRecord->nXOffset, nY + pRecord->nZOffset + pRecord->nYOffset, 0);
+}
+
 // 0x000000014011FEC0
 void sub_000000014011FEC0(D2UnitStrc* pUnit, int nArg, int bForce)
 {
@@ -172,12 +219,11 @@ void sub_000000014011FEC0(D2UnitStrc* pUnit, int nArg, int bForce)
     int nX = sub_0000000140237420(pUnit);
     int nY = sub_00000001402374A0(pUnit);
     const int nType = UNITS_GetUnitType(pUnit);
-    int bFlag = 0;
     if (nPerspective)
     {
         D3D_PerspectiveTransformScale(nX, nY, 0, &nX, &nY, UNITS_IsFlatObject(pUnit));
-        nX += sub_0000000140254330();
-        nY += sub_000000014008FDB0();
+        nX += GetViewX();
+        nY += GetViewY();
     }
     else
     {
@@ -188,33 +234,20 @@ void sub_000000014011FEC0(D2UnitStrc* pUnit, int nArg, int bForce)
     switch (nType)
     {
     default:
-        if (sub_00000001400CA7C0(pUnit, nArg, nX, nY, 0, 1))
-            UNITS_SetFlag(pUnit, 0x10000000);
+        Draw(pUnit, nArg, nX, nY, 0);
         break;
     case 3:
-    {
-        Record_1400C5F30* pRecord = sub_00000001400C5F30(!pUnit ? (unsigned char)0 : pUnit->nVersion, !pUnit ? 0xFFFFFFFF : pUnit->dwClassId);
-        if (pRecord)
-        {
-            if (sub_00000001400CA7C0(pUnit, nArg, nX + pRecord->nXOffset, nY + pRecord->nZOffset + pRecord->nYOffset, 0, 1))
-                UNITS_SetFlag(pUnit, 0x10000000);
-        }
+        DrawMissile(pUnit, nArg, nX, nY);
         break;
-    }
     case 0:
-        sub_00000001401895F0(pUnit, nArg);
-        if (sub_00000001400CA7C0(pUnit, nArg, nX, nY, 0, 1))
-            UNITS_SetFlag(pUnit, 0x10000000);
-        sub_00000001401896D0(pUnit, nArg);
+        DrawAnim(pUnit, nArg, nX, nY, 0);
         break;
     case 1:
-        if (pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData)
-            bFlag = pUnit->pMonsterData->nTypeFlag >> 6 & 1;
-        sub_00000001401895F0(pUnit, nArg);
-        if (sub_00000001400CA7C0(pUnit, nArg, nX, nY, bFlag, 1))
-            UNITS_SetFlag(pUnit, 0x10000000);
-        sub_00000001401896D0(pUnit, nArg);
+    {
+        const int bFlag = IsFlagged(pUnit);
+        DrawAnim(pUnit, nArg, nX, nY, bFlag);
         break;
+    }
     }
     if (nPerspective)
         g_0000000141DFF36C = 0x100;
