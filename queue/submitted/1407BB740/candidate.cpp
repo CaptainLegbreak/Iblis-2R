@@ -33,7 +33,9 @@ struct Resource_1407BB740
     char a00[0x8];
     void* pSource;                             // 0x08
     char a10[0xB8];
-    volatile State_1407BB740 nState;            // 0xC8 (volatile stands in for a likely atomic: the image loads it with movzx)
+    // Atomic: the loader (0x1407CE280) takes a use at +0xC4 and changes this byte with locked instructions, `lock cmpxchg`
+    // at 0x1407CE415 and `xchg` at 0x1407CE436 and 0x1407CE536. std::atomic's load() puts the value in al, not cl.
+    volatile State_1407BB740 nState;            // 0xC8
 
     void* GetSource() const { return pSource; }
     bool IsLoaded() const { return nState == State_1407BB740::Ready; }
