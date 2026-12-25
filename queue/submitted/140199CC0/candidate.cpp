@@ -35,7 +35,17 @@ void sub_00000001401B09F0(Panel_1401B3F70* pPanel, Message_1401B3F70* pMessage);
 struct Object_14019AE10;
 bool sub_000000014019C680(Object_14019AE10* pObject);   // 0x000000014019C680
 struct Unit;
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is the old build's
+inline Unit* GetUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 struct Unit_140236970;
 struct ItemData_140199CC0
 {
@@ -45,11 +55,42 @@ struct ItemData_140199CC0
 };
 ItemData_140199CC0* sub_0000000140236970(Unit* pUnit);   // 0x0000000140236970
 // iblis: differs returns the item's record, which this caller checks
-struct Name_140199CC0 { void* aWords[8]; };
-struct Extra_140199CC0 { char aData[16]; };
-int sub_0000000140240DF0(Unit* pUnit, Name_140199CC0* pName, Name_140199CC0* pDesc, Extra_140199CC0* pExtra, int* pCount);   // 0x0000000140240DF0
-void sub_0000000140120D50(Name_140199CC0* pName, Name_140199CC0* pDesc, Extra_140199CC0* pExtra, unsigned char nCount);   // 0x0000000140120D50
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+struct Position_140199CC0
+{
+    unsigned short nX;                      // 0x00
+    unsigned short nY;                      // 0x02
+};
+int sub_0000000140240DF0(Unit* pUnit, int* pIds, Position_140199CC0* pPositions, unsigned char* pPages, int* pCount);   // 0x0000000140240DF0
+#pragma pack(push, 1)
+struct PacketItem_140199CC0
+{
+    int nId;                                // 0x00
+    unsigned char nPosition;                // 0x04
+    unsigned char nPage;                    // 0x05
+};
+// Client packet 0x5D: up to sixteen items to move, with the place each goes to.
+struct Packet_140199CC0
+{
+    unsigned char nPacketId;                // 0x00
+    unsigned char nItems;                   // 0x01
+    PacketItem_140199CC0 aItems[16];        // 0x02
+};
+#pragma pack(pop)
+void sub_0000000140120D50(void* pPacket, int nSize);   // 0x0000000140120D50
+inline void SendItems_140199CC0(const int* pIds, const Position_140199CC0* pPositions, const unsigned char* pPages, unsigned char nItems)
+{
+    Packet_140199CC0 tPacket;
+    tPacket.nPacketId = 0x5D;
+    tPacket.nItems = nItems;
+    for (unsigned long long i = 0; i < nItems; ++i)
+    {
+        tPacket.aItems[i].nId = pIds[i];
+        tPacket.aItems[i].nPosition = (unsigned char)((pPositions[i].nY << 4) + pPositions[i].nX);
+        tPacket.aItems[i].nPage = pPages[i];
+    }
+    sub_0000000140120D50(&tPacket, sizeof(tPacket));
+}
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 char* sub_00000001400BD800();   // 0x00000001400BD800
 // iblis: differs the registry object, as bytes
 void sub_00000001400C0520(void* pFirst, void* pUnused, void* pSecond);   // 0x00000001400C0520
@@ -62,8 +103,8 @@ struct Inventory_140199CC0
     int nUnitType;                          // 0x5C8
 };
 
-// Controller button 4 on a focused inventory panel: reads the hovered item's name and description and shows them in
-// the item tooltip, playing the open sound. Other messages go to the base panel.
+// Controller button 4 on a focused inventory panel: finds where the pointed-at item's contents can go and asks the
+// server to move them, with a sound. Other messages go to the base panel.
 // 0x0000000140199CC0
 void sub_0000000140199CC0(Inventory_140199CC0* pThis, Message_1401B3F70* pMessage)
 {
@@ -80,18 +121,18 @@ void sub_0000000140199CC0(Inventory_140199CC0* pThis, Message_1401B3F70* pMessag
             {
                 Unit* pUnit = nullptr;
                 if (pThis->nUnitId != -1 || pThis->nUnitType != 6)
-                    pUnit = sub_0000000140067470(pThis->nUnitId, pThis->nUnitType);
+                    pUnit = GetUnit(pThis->nUnitId, pThis->nUnitType);
                 ItemData_140199CC0* pData = sub_0000000140236970(pUnit);
                 if (!pData || pData->nMagic != 0x1020304 || !pData->p40)
                 {
-                    Name_140199CC0 tName;
-                    Name_140199CC0 tDesc;
-                    Extra_140199CC0 tExtra;
+                    int aIds[16];
+                    Position_140199CC0 aPositions[16];
+                    unsigned char aPages[16];
                     int nCount = 0;
-                    if (sub_0000000140240DF0(pUnit, &tName, &tDesc, &tExtra, &nCount) && nCount > 0)
+                    if (sub_0000000140240DF0(pUnit, aIds, aPositions, aPages, &nCount) && nCount > 0)
                     {
-                        sub_0000000140120D50(&tName, &tDesc, &tExtra, (unsigned char)nCount);
-                        sub_00000001400F0180(0xEB, nullptr, nullptr, nullptr, false);
+                        SendItems_140199CC0(aIds, aPositions, aPages, (unsigned char)nCount);
+                        SOUNDINST_PlaySound(0xEB, nullptr, nullptr, nullptr, false);
                         char* pState = sub_00000001400BD800();
                         if (g_0000000141DCF25F)
                             sub_00000001400C0520(pState + 0x13F4, nullptr, pState + 0xDF40);
