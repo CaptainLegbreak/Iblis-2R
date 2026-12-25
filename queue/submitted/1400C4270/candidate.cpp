@@ -41,6 +41,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+// iblis: differs the member function that returns an iterator, with the pointer to its result written out, so that one iterator is filled each time
 
 // The iterator over an object's members.
 struct It
@@ -94,13 +95,13 @@ void sub_00000001400C4270(JsonObject* pObject, const char* szName, Vibration_140
         if (tMember != MemberEnd(tRef.pObject))
             pVibration->fDecayLength = static_cast<float>(tMember->value.GetDouble());
         Find(tRef.pObject, "lowFrequencyPriority", tMember);
-        if (tMember != MemberEnd(tRef.pObject) && tMember->value.IsInt())
+        if (tMember != MemberEnd(tRef.pObject))
             pVibration->nLowFrequencyPriority = tMember->value.n.nInt;
         Find(tRef.pObject, "lowFrequencyIntensity", tMember);
         if (tMember != MemberEnd(tRef.pObject))
             pVibration->fLowFrequencyIntensity = static_cast<float>(tMember->value.GetDouble());
         Find(tRef.pObject, "highFrequencyPriority", tMember);
-        if (tMember != MemberEnd(tRef.pObject) && tMember->value.IsInt())
+        if (tMember != MemberEnd(tRef.pObject))
             pVibration->nHighFrequencyPriority = tMember->value.n.nInt;
         Find(tRef.pObject, "highFrequencyIntensity", tMember);
         if (tMember != MemberEnd(tRef.pObject))
