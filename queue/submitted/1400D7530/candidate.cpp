@@ -86,7 +86,9 @@ bool sub_00000001400BFB10(Registry_1400BD800* pRegistry, int nPlayer);   // 0x00
 void sub_0000000140120E80(unsigned char nMode, unsigned short nX, unsigned short nY, void* pPath, bool bFlag);   // 0x0000000140120E80
 
 extern int g_0000000141D25698;   // 0x0000000141D25698
+// iblis: differs the same address; read as a number here
 extern int g_0000000141D25690;   // 0x0000000141D25690
+// iblis: differs the same address; read as a number here
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 extern char g_0000000141DCF2EF;   // 0x0000000141DCF2EF
@@ -102,7 +104,7 @@ struct ModeFlags
 };
 
 
-static __forceinline unsigned int Unscramble(volatile unsigned int& nScrambled)
+static __forceinline unsigned int Unscramble(unsigned int& nScrambled)
 {
     return _rotr(_rotl(nScrambled ^ 0xBAF70638, 3), 14) - 0x3F35B01B;
 }
@@ -111,10 +113,10 @@ static __forceinline unsigned int GetMode(ModeFlags tFlags)
 {
     if (tFlags.bHigh)
     {
-        volatile unsigned int nScrambled = 0x1777F7C1;
+        unsigned int nScrambled = 0x1777F7C1;
         return Unscramble(nScrambled);
     }
-    volatile unsigned int nScrambled = 0x1777E7C1;
+    unsigned int nScrambled = 0x1777E7C1;
     return Unscramble(nScrambled);
 }
 
