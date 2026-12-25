@@ -20,14 +20,14 @@ struct D2StaticPathStrc
 struct D2AiControlStrc
 {
     char unk0x00[0x44];
-    int nOwnerId;                           // 0x44
+    int n44;                                // 0x44
 };
 struct D2MonsterDataStrc
 {
     char unk0x00[0x1A];
     unsigned char nTypeFlag;                // 0x1A
-    char unk0x1B[0x30 - 0x1B];
-    struct D2AiControlStrc* pAiControl;     // 0x30
+    char unk0x1B[0x15];
+    struct D2AiControlStrc* pAiControl;     // 0x38
 };
 struct D2UnitStrc
 {
@@ -36,28 +36,28 @@ struct D2UnitStrc
     int dwUnitId;                           // 0x08
     int mode;                               // 0x0C
     D2MonsterDataStrc* pMonsterData;        // 0x10
-    char unk0x18[0x38 - 0x18];
+    char unk0x18[0x20];
     D2PathStrc* pPath;                      // 0x38
-    char unk0x40[0x88 - 0x40];
+    char unk0x40[0x48];
     struct StatList* stats;                 // 0x88
-    char unk0x90[0xE8 - 0x90];
-    int dwOwnerType;                        // 0xE8
-    int dwOwnerId;                          // 0xEC
-    char unk0xF0[0x124 - 0xF0];
+    char unk0x90[0x58];
+    int nOwnerType;                         // 0xE8
+    int nOwnerId;                           // 0xEC
+    char unk0xF0[0x34];
     unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlagEx;                  // 0x128
-    char unk0x12C[0x1BD - 0x12C];
+    unsigned int secondaryFlags;                // 0x128
+    char unk0x12C[0x91];
     unsigned char nVersion;                 // 0x1BD
 };
 struct D2AiFindArgsStrc
 {
     D2UnitStrc* pResult;                    // 0x00
     D2UnitStrc* pSecond;                    // 0x08
-    char unk0x10[0x18 - 0x10];
+    char unk0x10[0x8];
     int nDistance;                          // 0x18
     int nSecondDistance;                    // 0x1C
     int nMaxDistance;                       // 0x20
-    char unk0x24[0x30 - 0x24];
+    char unk0x24[0xC];
     int nLifePercent;                       // 0x30
     int nCount;                             // 0x34
     int nLife;                              // 0x38
@@ -68,13 +68,13 @@ int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403B
 int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D8];
-    const unsigned int* pStateMask_310;     // 0x2D8
-    const unsigned int* pStateMask_318;     // 0x2E0
-    char unk0x320[0x3D8 - 0x2E8];
-    const unsigned int* pAiTable;     // 0x3D8
-    char unk0x418[0xF60 - 0x3E0];
-    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0x000[0x310];
+    const unsigned int* pStateMask_310;     // 0x310
+    const unsigned int* pStateMask_318;     // 0x318
+    char unk0x320[0xF0];
+    const unsigned int* pAiTable;     // 0x410
+    char unk0x418[0xB48];
+    int nMonStatsTxtRecordCount;            // 0xF98
 };
 struct D2DataTablesSlotStrc
 {
@@ -82,8 +82,6 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
-int sub_0000000140255A00(D2UnitStrc* pUnit, const unsigned int* pStateMask);   // 0x0000000140255A00
-// iblis: differs the caller tests eax, so the result is an int, and the second argument is a mask of states
 struct Record_1400670E0
 {
     char unk0x00[0x32];
@@ -144,48 +142,34 @@ inline int MONSTERS_GetBaseId(D2UnitStrc* pUnit)
         nId = pRecord->nBaseId;
     return nId;
 }
-inline int MONSTERS_GetValidBaseId(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline int MONSTERS_GetValidId(unsigned char nVersion, short nId)
 {
-    const int nId = MONSTERS_GetBaseId(pUnit);
-    if (nId < 0 || nId >= DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)
-        return -1;
-    return nId;
+    return nId >= 0 && nId < DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount ? nId : -1;
 }
-
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
-
 inline D2AiControlStrc* MONSTERS_GetAiControl(D2UnitStrc* pUnit)
 {
-    D2AiControlStrc* pControl = nullptr;
-    if (pUnit->dwUnitType == 1 && pUnit->pMonsterData)
-        pControl = pUnit->pMonsterData->pAiControl;
-    return pControl;
+    if (pUnit->dwUnitType != 1)
+        return nullptr;
+    D2MonsterDataStrc* pMonsterData = pUnit->pMonsterData;
+    return pMonsterData ? pMonsterData->pAiControl : nullptr;
 }
 
-inline int MONSTERS_CheckBaseId(D2GameStrc* pGame, int nBaseId)
-{
-    if (nBaseId < 0 || nBaseId >= DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)
-        return -1;
-    return nBaseId;
-}
-
-// Search callback: the first living ally of one monster kind in reach that nobody leads yet, when this unit has no owner.
+// Search callback: finds a living monster of base type 492 on the unit's side whose AI has no target slot yet, within range.
 // 0x0000000140460A00
 D2UnitStrc* sub_0000000140460A00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs)
 {
     if (pUnit == pTarget)
         return nullptr;
-    if (!pTarget || pTarget->dwUnitType != 1)
+    if (!pTarget || pTarget->dwUnitType != 1 || pTarget->mode == 0 || pTarget->mode == 12)
         return nullptr;
-    if (pTarget->mode == 0 || pTarget->mode == 12)
-        return nullptr;
-    if (MONSTERS_GetBaseId(pTarget) != MONSTERS_CheckBaseId(pGame, 492))
+    if (MONSTERS_GetBaseId(pTarget) != MONSTERS_GetValidId(pGame->nVersion, 492))
         return nullptr;
     if (!sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget))
         return nullptr;
-    if (pUnit && (pUnit->dwFlagEx & 0x400) && sub_000000014032BC80(pGame, pUnit->dwOwnerType, pUnit->dwOwnerId))
+    if (pUnit && (pUnit->secondaryFlags & 0x400) && sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId))
         return nullptr;
-    if (MONSTERS_GetAiControl(pTarget)->nOwnerId != -1)
+    if (MONSTERS_GetAiControl(pTarget)->n44 != -1)
         return nullptr;
     if (AITHINK_GetSquaredDistance(pUnit, pTarget) > pArgs->nMaxDistance)
         return nullptr;
