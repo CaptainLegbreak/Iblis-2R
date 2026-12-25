@@ -9,5 +9,15 @@
   "distance": 55,
   "last_problem": "Registry_1412896C0::sub_00000001412896C0: 55 byte(s) differ, first at +0x5: ours 57 41 56 41 57 49 8d 6b / original 56 41 56 41 57 49 8d 6b",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:44:05Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "rsi and rdi swapped for the whole function: the constant zero wants rdi, the first parameter and the old count rsi. An empty loop with one more use of the zero does not move it, nor do ParamHold and its orders.",
+  "compiles": 2,
+  "distance": 55,
+  "last_problem": "Registry_1412896C0::sub_00000001412896C0: 55 byte(s) differ, first at +0x5: ours 57 41 56 41 57 49 8d 6b / original 56 41 56 41 57 49 8d 6b"
  }
 ]

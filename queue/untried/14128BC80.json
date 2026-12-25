@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 18:07:58Z",
   "reason": "no time before the limit; family of 0x141292340"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "time": "2026-12-25 05:50:52Z",
+  "reason": "same family as 0x141288E20 with a certificate; the choice of rdi for the constant zero is not solved there"
  }
 ]

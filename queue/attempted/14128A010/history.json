@@ -9,5 +9,15 @@
   "distance": 1021,
   "last_problem": "Registry_14128A010::sub_000000014128A010: ours is 772 bytes, the original is 751",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:44:05Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "The parameter forms (ParamHold in every order) don't move it; ours is 772 bytes with the service's constructor inline.",
+  "compiles": 1,
+  "distance": 1021,
+  "last_problem": "Registry_14128A010::sub_000000014128A010: ours is 772 bytes, the original is 751"
  }
 ]

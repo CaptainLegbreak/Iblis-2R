@@ -9,5 +9,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:44:05Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "Like 0x1412896C0. With the parameters held in a small class (pContext first) the size is right (741) and 38 lines are left, all the choice of rdi for the constant zero.",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "Registry_141289100::sub_0000000141289100: ours is 751 bytes, the original is 741",
+  "best": true
  }
 ]

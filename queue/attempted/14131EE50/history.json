@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "Counted_14131EE50::Counted_14131EE50: 4 byte(s) differ, first at +0x4c: ours 51 20 48 8b f2 48 89 41 / original 41 10 48 8b f2 48 89 51",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:46:25Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "4 bytes, one store's place: `mov [rcx+20h],rdx` stands behind the vtable store and `mov rsi,rdx` in the original. The layout is brought up to 91923: the listener group has a flag at +30h. About 120 more constructor forms, an empty loop at 23 places.",
+  "compiles": 3,
+  "distance": 4,
+  "last_problem": "Counted_14131EE50::Counted_14131EE50: 4 byte(s) differ, first at +0x4c: ours 51 20 48 8b f2 48 89 41 / original 41 10 48 8b f2 48 89 51"
  }
 ]

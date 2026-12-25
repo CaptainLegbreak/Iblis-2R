@@ -20,5 +20,15 @@
   "distance": 21,
   "last_problem": "Registry_14128E560::sub_000000014128E560: 21 byte(s) differ, first at +0x29: ours 3d 00 00 00 00 48 89 4c / original 35 aa 3f 47 00 48 89 4c",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:44:05Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "21 bytes: r14 and r15 swapped (the allocator table and second block want r14, the holder r15). New: the constructor 0x1412EBAE0 needs no body in the unit; the first two register parameters held in a small class (ParamHold) give the frame and the home slot, as in the now matched siblings 0x14128E230 and 0x14128F580. Tried 144 forms of make_shared and the assignment, types of the stack parameters, an empty loop at 57 places.",
+  "compiles": 4,
+  "distance": 21,
+  "last_problem": "Registry_14128E560::sub_000000014128E560: 21 byte(s) differ, first at +0x29: ours 3d 00 00 00 00 48 89 4c / original 35 92 d2 40 00 48 89 4c"
  }
 ]

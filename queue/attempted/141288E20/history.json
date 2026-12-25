@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "Registry_141288E20::sub_0000000141288E20+0x16: __security_cookie is marked 0x14189c178 but the original uses 0x1a8ee412f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 05:44:05Z",
+  "released": "2026-12-25 05:50:52Z",
+  "reason": "Only the constant zero (rdi) and the parameter's group (r14) are swapped. Without the old volatile lines it is 27 lines. Another 200 forms: a template around the body, lambdas, parts as inline helpers, empty loops that use the zero.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Registry_141288E20::sub_0000000141288E20+0x16: __security_cookie is marked 0x14189c178 but the original uses 0x1a25bcb3f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
  }
 ]
