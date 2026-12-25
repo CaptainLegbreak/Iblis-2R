@@ -35,9 +35,9 @@ struct D2GameStrc
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                               // +0x00
-    D2UnitStrc* pObject;                             // +0x08
-    D2UnitStrc* pPlayer;                             // +0x10
-    D2ObjectControlStrc* pObjectregion;              // +0x18
+    D2UnitStrc* hObject;                             // +0x08
+    D2UnitStrc* hPlayer;                             // +0x10
+    D2ObjectControlStrc* pSeed;              // +0x18
     int nObjectIdx;                                  // +0x20
 };
 
@@ -49,13 +49,20 @@ extern OBJOPERATEFN const g_0000000141573530[75];   // 0x0000000141573530
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 
-// 0x0000000140393F20
-int sub_0000000140393F20(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pObject)
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
 {
-    D2_ASSERT(pObject);
-    D2_ASSERT(pObject->dwUnitType == UNIT_OBJECT);
+    ~ScopeObject() {}
+};
+// 0x0000000140393F20
+int sub_0000000140393F20(D2GameStrc* pGame, D2UnitStrc* hPlayer, D2UnitStrc* hObject)
+{
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
+    D2_ASSERT(hObject);
+    D2_ASSERT(hObject->dwUnitType == UNIT_OBJECT);
 
-    unsigned char nOperateFn = pObject->pObjectData->pObjectTxt->nOperateFn;
+    unsigned char nOperateFn = hObject->pObjectData->pObjectTxt->nOperateFn;
     if (nOperateFn < 75)
     {
         OBJOPERATEFN pfOperate = g_0000000141573530[nOperateFn];
@@ -63,11 +70,11 @@ int sub_0000000140393F20(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pOb
         {
             D2ObjOperateFnStrc tOperate;
             tOperate.pGame = pGame;
-            tOperate.pObject = pObject;
-            tOperate.pPlayer = pPlayer;
-            UNITS_GetRoom(pObject);
-            tOperate.pObjectregion = pGame->pObjectControl;
-            tOperate.nObjectIdx = pObject->dwClassId;
+            tOperate.hObject = hObject;
+            tOperate.hPlayer = hPlayer;
+            UNITS_GetRoom(hObject);
+            tOperate.pSeed = pGame->pObjectControl;
+            tOperate.nObjectIdx = hObject->dwClassId;
             if (pfOperate(&tOperate))
                 return 0;
         }
