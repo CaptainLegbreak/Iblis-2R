@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408D16F0",
+ "target": "Renderer_1408D16F0::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DroppedBuffer_1408D16F0, Vector3_1408D16F0::operator*, Vector3_1408D16F0::operator-=, Batch_1408D16F0::HasStreams, Batch_1408D16F0::HasBillboards, Batch_1408D16F0::Start, Batch_1408D16F0::Wait"
+ ],
+ "functions_verified": [
+  "0x00000001408D16F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x99",
+   "callee": "0x00000001408DBFE0",
+   "name": "sub_00000001408DBFE0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0xaf",
+   "callee": "0x00000001408DBA10",
+   "name": "sub_00000001408DBA10",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3c82c3340795fd3cc0d5182f2dc7b6835bb051ce8f1e7155f6c38f680f626373",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:30:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:01:30Z",
+   "released": "2026-12-25 02:05:24Z",
+   "reason": "Byte-equal; waits for the review of argument 1 of the two job starters it calls (docs/handoff/verifier-requests.md, 2026-12-25 02:06). Submit best.cpp as it is once those entries are in build/ltcg_dropped_args.json.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): DroppedBuffer_1408D16F0, Vector3_1408D16F0::operator*, Vector3_1408D16F0::operator-=, Batch_1408D16F0::HasStreams, Batch_1408D16F0::HasBillboards, Batch_1408D16F0::Start, Batch_1408D16F0::Wait",
+   "best": true
+  }
+ ]
+}

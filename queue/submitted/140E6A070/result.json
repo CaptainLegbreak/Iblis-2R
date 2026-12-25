@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E6A070",
+ "target": "Builder_140E6A070::sub_0000000140E6A070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140E6A070, operator new, Dest_140E6A070::Dest_140E6A070, Dest_140E6A070::Dest_140E6A070, SmallArray_140E6B8E0::SmallArray_140E6B8E0, SmallArray_140E6B8E0::~SmallArray_140E6B8E0, SmallArray_140E6B8E0::IsHeap, SmallArray_140E6B8E0::Count, SmallArray_140E6B8E0::SetCount, SmallArray_140E6B8E0::Capacity, SmallArray_140E6B8E0::Elements, SmallArray_140E6B8E0::Reserve, SmallArray_140E6B8E0::Grow, SmallArray_140E6B8E0::Add, Slice_140E6A070::Slice_140E6A070, Slice_140E6A070::At, Slice_140E6A070::Slice_140E6A070, DestSlice_140E6A070::DestSlice_140E6A070, DestSlice_140E6A070::DestSlice_140E6A070, CopyArgs_140E6B5A0::CopyArgs_140E6B5A0, Source_140E6A070::Find, Outs_140E6A070::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140E6A070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2b9",
+   "callee": "0x0000000140E6B5A0",
+   "name": "sub_0000000140E6B5A0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bfa2186a7df2ad789bd47d960527807b8f03072786a4fa1d32f1faa6a7a056ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:30:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:14:31Z",
+   "released": "2026-12-25 01:28:48Z",
+   "reason": "byte-equal, waits only for the review of dropped argument 0 of 0x140E6B5A0 (docs/handoff/verifier-requests.md); submit best.cpp as it is once that is in the table",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): FreeMemory_140E6A070, operator new, Dest_140E6A070::Dest_140E6A070, Dest_140E6A070::Dest_140E6A070, SmallArray_140E6B8E0::SmallArray_140E6B8E0, SmallArray_140E6B8E0::~SmallArray_140E6B8E0, SmallArray_140E6B8E0::IsHeap, SmallArray_140E6B8E0:",
+   "best": true
+  }
+ ]
+}
