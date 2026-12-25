@@ -1,11 +1,7 @@
 // A JSON value (the old jsoncpp layout: value, type byte, comments).
 struct JsonValue_1412DD920
 {
-    union
-    {
-        const char* pString;
-        unsigned long long nValue;
-    };                                      // 0x00
+    unsigned long long nValue;              // 0x00
     unsigned char nType;                    // 0x08  4: string
     unsigned char nAllocated;               // 0x09
     unsigned short nPad0A;
@@ -40,8 +36,8 @@ struct Client_1412DD920
 {
     char pad0[0x20];
     Listener_1412DD920* pListener;          // 0x20  (an object whose vtable is at +0x20)
-    char pad28[0x50 - 0x28];
-    bool bBusy;                             // 0x50
+    char pad28[0x58 - 0x28];
+    bool bBusy;                             // 0x58
 };
 
 struct Request_1412DD920
@@ -62,7 +58,7 @@ void Request_1412DD920::OnResponse(const Status_1412DD920* pStatus, const JsonVa
     pClient->bBusy = false;
     if (tStatus.nValue)
     {
-        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnFailed(nRequest, tStatus, "");
+        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnFailed(nRequest, tStatus, "[INTERNAL] Failed agent request");
         return;
     }
     ReadLocales(tRoot);
@@ -74,12 +70,12 @@ void Request_1412DD920::ReadLocales(const JsonValue_1412DD920& tRoot)
     JsonValue_1412DD920 tAssetLocale(tRoot["selected_asset_locale"]);
     if (tLocale.nType == 4 && tAssetLocale.nType == 4)
     {
-        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnLocales(nRequest, tLocale.pString, tAssetLocale.pString);
+        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnLocales(nRequest, reinterpret_cast<const char*>(tLocale.nValue), reinterpret_cast<const char*>(tAssetLocale.nValue));
     }
     else
     {
         Status_1412DD920 tParse;
         tParse.nValue = 0xA00000009ull;   // code 9, category 10
-        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnFailed(nRequest, tParse, "");
+        reinterpret_cast<Listener_1412DD920*>(&pClient->pListener)->OnFailed(nRequest, tParse, "[INTERNAL] Invalid JSON format");
     }
 }

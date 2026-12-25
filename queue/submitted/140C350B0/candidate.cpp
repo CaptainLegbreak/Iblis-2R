@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+void assign(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 // iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
 
 extern "C" unsigned long long strlen(const char* sz);
@@ -47,7 +47,7 @@ struct LongString_140C350B0
         nCapacity = 0x80000000000001FFull;
         nSize = 0;
         aBuffer[0] = 0;
-        sub_00000001400648B0(this, sz, Length_140C350B0(sz));
+        assign(this, sz, Length_140C350B0(sz));
     }
     ~LongString_140C350B0()
     {
@@ -72,14 +72,14 @@ void* sub_0000000140477D70(const StringView_1401A9400* pName);   // 0x0000000140
 // The game that is waiting to be created, when there is one.
 struct Pending_140486D80
 {
-    char aValue[0x120];                     // 0x000  starts with the game name
-    bool bEngaged;                          // 0x120
+    char aValue[0x100];                     // 0x000  starts with the game name
+    bool bEngaged;                          // 0x100
 };
 
 struct Registry_140B8B7B0
 {
-    char pad000000[0x5162F0];
-    Pending_140486D80 tPending;             // 0x5162F0
+    char pad000000[0x515E40];
+    Pending_140486D80 tPending;             // 0x515E40
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 
@@ -104,6 +104,6 @@ void sub_0000000140C350B0(Panel_140C350B0* pPanel)
     {
         StringView_1401A9400 tKey("CensorGameNameAndPassword", 0x19);
         const char* szText = (const char*)sub_0000000140477D70(&tKey);
-        sub_00000001400648B0(&pPanel->tName, szText, Length_140C350B0(szText));
+        assign(&pPanel->tName, szText, Length_140C350B0(szText));
     }
 }

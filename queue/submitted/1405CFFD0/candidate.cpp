@@ -1,21 +1,21 @@
-int sub_00000001405C89A0();   // 0x00000001405C89A0
+int sub_00000001405C8940();   // 0x00000001405C89A0
 
-struct Name_1405CFE20
+struct Name_1405CFFD0
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 
-    Name_1405CFE20() : pData(nullptr), nSize(0) {}
+    Name_1405CFFD0() : pData(nullptr), nSize(0) {}
 };
-struct Info_1405CFE20
+struct Info_1405CFFD0
 {
     int nTypeId;                            // 0x00
     int nSignatureId;                       // 0x04
-    Name_1405CFE20 tName;                   // 0x08
+    Name_1405CFFD0 tName;                   // 0x08
 
-    Info_1405CFE20(int nSignature, int nType, Name_1405CFE20 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
+    Info_1405CFFD0(int nSignature, int nType, Name_1405CFFD0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
 };
-struct Storage_1405CFE20
+struct Storage_1405CFFD0
 {
     void* pfManager;                        // 0x00
     void* pFunctor;                         // 0x08
@@ -24,18 +24,18 @@ struct Storage_1405CFE20
 // The manager of a type-erased callable that keeps its functor pointer in place: copies or moves it (0, 1),
 // compares the tag (3), hands out the functor (5), installs itself with the functor (6, 7) and describes the
 // type (8). Other operations do nothing.
-// 0x00000001405CFE20
-void* sub_00000001405CFE20(int nOp, Storage_1405CFE20* pSrc, void* pDst)
+// 0x00000001405CFFD0
+void* sub_00000001405CFFD0(int nOp, Storage_1405CFFD0* pSrc, void* pDst)
 {
     switch (nOp)
     {
     case 6:
     case 7:
-        static_cast<Storage_1405CFE20*>(pDst)->pfManager = (void*)&sub_00000001405CFE20;
+        static_cast<Storage_1405CFFD0*>(pDst)->pfManager = (void*)&sub_00000001405CFFD0;
         // fall through
     case 0:
     case 1:
-        static_cast<Storage_1405CFE20*>(pDst)->pFunctor = pSrc->pFunctor;
+        static_cast<Storage_1405CFFD0*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
         return *static_cast<char*>(pSrc->pFunctor) == *static_cast<char*>(pDst) ? pDst : nullptr;
@@ -43,7 +43,7 @@ void* sub_00000001405CFE20(int nOp, Storage_1405CFE20* pSrc, void* pDst)
         return pSrc->pFunctor;
     case 8:
     {
-        *static_cast<Info_1405CFE20*>(pDst) = Info_1405CFE20(sub_00000001405C89A0(), sub_00000001405C89A0(), Name_1405CFE20());
+        *static_cast<Info_1405CFFD0*>(pDst) = Info_1405CFFD0(sub_00000001405C8940(), sub_00000001405C8940(), Name_1405CFFD0());
         return nullptr;
     }
     }
