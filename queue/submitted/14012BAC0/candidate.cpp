@@ -55,8 +55,6 @@ struct Manager_14012BAC0
     virtual void Send(Event_14012BAC0* pEvent);
     char pad008[0xD0 - 0x08];
     void* p0D0;                             // 0x0D0
-    char pad0D8;
-    bool bD9;                               // 0x0D9
 };
 
 struct UI;

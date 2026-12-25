@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407BB740",
+ "target": "sub_00000001407BB740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_1408BC4F0::Ref_1408BC4F0, Resource_1407BB740::IsLoaded, GetSource"
+ ],
+ "functions_verified": [
+  "0x00000001407BB740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c3121faf34af61791546fd68a7d1965e0383dec2ff067efaea468dd6a9f84c2c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 03:59:10",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 00:39:05",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would.",
+   "reason": "verifier (claude) sent it back: steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would."
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 02:20:34",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form.",
+   "reason": "verifier (claude) sent it back: matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form."
+  }
+ ]
+}
