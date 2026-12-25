@@ -69,7 +69,7 @@ extern unsigned char g_0000000141DEBDB8[0x29];   // 0x0000000141DEBDB8
 extern unsigned short g_000000014189D814;   // 0x000000014189D814
 void sub_0000000140149A20();   // 0x0000000140149A20
 void sub_0000000140149900();   // 0x0000000140149900
-extern bool g_0000000141EDAEA1;   // 0x0000000141EDAEA1
+extern bool g_0000000141DEBC31;   // 0x0000000141DEBC31
 extern void* g_0000000141D25648;   // 0x0000000141D25648
 extern unsigned long long g_0000000141D25650;   // 0x0000000141D25650
 void sub_000000014015E570(int nValue);   // 0x000000014015E570
@@ -77,22 +77,8 @@ void sub_0000000140123720(unsigned int nPlayer);   // 0x0000000140123720
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 bool sub_000000014075BF80(const char* szName, unsigned int nValue);   // 0x000000014075BF80
 extern int g_0000000141DD2398;   // 0x0000000141DD2398
-struct ScrambledPtr_140091360
-{
-    unsigned long long nValue;
-
-    static unsigned long long Scramble(unsigned long long n) { return (n - 0x2E146168FAE811E3ull) ^ 0xE0A9CE9A68C4DDF4ull; }
-    static unsigned long long Unscramble(unsigned long long n) { return (n ^ 0xE0A9CE9A68C4DDF4ull) + 0x2E146168FAE811E3ull; }
-
-    void* Exchange(void* pNew)
-    {
-        unsigned long long nOld = nValue;
-        nValue = Scramble(reinterpret_cast<unsigned long long>(pNew));
-        return reinterpret_cast<void*>(Unscramble(nOld));
-    }
-};
-static ScrambledPtr_140091360 g_0000000141DEBBA0;   // 0x0000000141DEBBA0
-// iblis: differs the same object under the type this unit uses
+static void* g_0000000141DEBBA0;   // 0x0000000141DEBBA0
+// iblis: differs the pointer itself; the other units wrap it in the slot of the old build
 static int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
 static float g_0000000141DEBBB0;   // 0x0000000141DEBBB0
 static char g_0000000141DCF25F;   // 0x0000000141DCF25F
@@ -105,11 +91,12 @@ bool sub_00000001400C0520(const ObjectDesc_1400C0520* pDesc, void* pUnused, Obje
 void sub_0000000140133B10();   // 0x0000000140133B10
 
 // The same steps as the function 0x1400915E0.
-// Clears the scrambled pointer and the timer, sets the mode to 7 (0 when the
+// Clears the held pointer and the timer, sets the mode to 7 (0 when the
 // feature is off), refreshes the two panels when a pointer was held, then runs the update.
 inline void ClearHeld_140091360()
 {
-    void* pOld = g_0000000141DEBBA0.Exchange(nullptr);
+    void* pOld = g_0000000141DEBBA0;
+    g_0000000141DEBBA0 = nullptr;
     g_0000000141DEBBB0 = 0.0f;
     if (!g_0000000141DCF25F)
     {
@@ -166,7 +153,7 @@ void sub_0000000140091360()
     g_000000014189D814 = 0xFFFF;
     sub_0000000140149A20();
     sub_0000000140149900();
-    g_0000000141EDAEA1 = false;
+    g_0000000141DEBC31 = false;
     for (unsigned long long i = 0; i < g_0000000141D25650; ++i)
     {
         static_cast<Row_140091360*>(g_0000000141D25648)[i].b18 = false;
