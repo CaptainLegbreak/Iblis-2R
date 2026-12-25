@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E2C00",
+ "target": "sub_00000001401E2C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetCount, GetCursorItem, IsKeyDown, Take, IsSharedTab, Min"
+ ],
+ "functions_verified": [
+  "0x00000001401E2C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "056f1e946f11d3a59727dde5e8dc8d27df3087da22f04a679bb45b8b5c1ffdc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:42:27",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
