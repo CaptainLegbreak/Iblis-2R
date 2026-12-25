@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001400E01F0: ours is 228 bytes, the original is 232",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: the id and the type are read first and the unit starts as null. Left: the original keeps a zero in edi for the whole function (all the zero stores use it), ours uses immediates",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001400E01F0: ours is 252 bytes, the original is 256"
  }
 ]

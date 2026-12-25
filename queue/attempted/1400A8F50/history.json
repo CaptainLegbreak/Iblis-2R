@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001400A8F50: ours is 1181 bytes, the original is 1180",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: unit lookup by table; the item place call takes one more argument (0x69 is the sixth now for the second call)",
+  "compiles": 2,
+  "distance": 1164,
+  "last_problem": "sub_00000001400A8F50: ours is 1213 bytes, the original is 1017"
  }
 ]

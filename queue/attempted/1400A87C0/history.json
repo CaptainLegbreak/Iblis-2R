@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "ITEM_HandleDropToGround: ours is 491 bytes, the original is 484",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "only the order of two argument moves before 0x1402328B0: the original has xor r9d,r9d before lea r8,[rbx-8] (7 bytes)",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "ITEM_HandleDropToGround: ours is 521 bytes, the original is 514"
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_00000001400CB560: ours is 676 bytes, the original is 669",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: owner lookup by table; the flag argument is stored in its home at the start (62 lines)",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_00000001400CB560: ours is 703 bytes, the original is 697"
  }
 ]

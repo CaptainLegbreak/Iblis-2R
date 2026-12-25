@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001400E3DF0: ours is 321 bytes, the original is 319",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: unit lookup by table and bucket; the erase takes (begin + size) - last. Left: the original turns the count back into bytes (imul rdi, count, 100) before the copy and reuses it, ours keeps the count",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_00000001400E3DF0: ours is 261 bytes, the original is 327"
  }
 ]

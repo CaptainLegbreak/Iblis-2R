@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001400E1420: ours is 309 bytes, the original is 301",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: unit lookup by table and bucket, the packet is a byte array of 9 (hence the cookie). Left: the original sets esi to -1 anew after the test of 0x140125080's result, ours reuses eax, and lea edx,[rbp+9] for the size",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001400E1420: ours is 362 bytes, the original is 360"
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140104030: ours is 742 bytes, the original is 752",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: the target getter's null tests are branches in the original, cmovne in ours",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000140104030: ours is 776 bytes, the original is 779"
  }
 ]

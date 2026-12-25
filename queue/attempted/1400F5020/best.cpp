@@ -45,9 +45,18 @@ struct Unit_1400C5DD0;
 int sub_00000001400C5DD0(Unit_1400C5DD0* pUnit);   // 0x00000001400C5DD0
 int sub_0000000140255BE0(D2UnitStrc* pUnit, int nStateMask);   // 0x0000000140255BE0
 // iblis: differs the same object under the type name this unit uses; the caller tests the result as a flag
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* GetUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 // iblis: differs this caller uses the unit it returns (rax is tested and passed on)
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
 Inventory_1400F5020* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 // iblis: differs the same objects under the type names this unit uses
 D2UnitStrc* INVENTORY_GetCompositItem(Inventory_1400F5020* pInventory, unsigned char nComponent);   // 0x000000014023FD90
@@ -74,8 +83,8 @@ inline D2UnitStrc* CUNIT_GetOwnerUnit(D2UnitStrc* pUnit)
     const int nType = pUnit->nOwnerType;
     const int nId = pUnit->nOwnerId;
     if (nType == 3)
-        return sub_0000000140067470(nId, nType);
-    return sub_0000000140067470(nId, nType);
+        return GetUnit_140067470(nId, nType);
+    return GetUnit_140067470(nId, nType);
 }
 
 inline int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int nFlag)

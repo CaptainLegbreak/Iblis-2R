@@ -9,5 +9,16 @@
   "distance": 1025,
   "last_problem": "sub_00000001400E3670: ours is 383 bytes, the original is 355",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "only the class test differs: the original compares with 3Bh and 3Ch, ours with a switch subtracts 3Bh first (2 bytes); every if form gives a range test",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_00000001400E3670: ours is 398 bytes, the original is 370",
+  "best": true
  }
 ]

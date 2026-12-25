@@ -20,5 +20,16 @@
   "distance": 1010,
   "last_problem": "sub_00000001400F5020: ours is 526 bytes, the original is 516",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: owner lookup by table; the class id is read again after the lookup (33 lines)",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_00000001400F5020: ours is 558 bytes, the original is 535",
+  "best": true
  }
 ]

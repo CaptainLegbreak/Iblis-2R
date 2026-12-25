@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140089B50: ours is 427 bytes, the original is 421",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:04:25Z",
+  "released": "2026-12-25 01:14:02Z",
+  "reason": "91923: a light's unit comes from 0x141DD0B10 or 0x141DCF310 by its flag. Left: x is in r14d and the radius in ebp, ours has them the other way round (12 lines)",
+  "compiles": 6,
+  "distance": 1006,
+  "last_problem": "sub_0000000140089B50: ours is 473 bytes, the original is 467"
  }
 ]
