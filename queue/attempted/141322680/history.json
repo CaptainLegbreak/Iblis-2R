@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:40:29Z",
+  "released": "2026-12-25 04:47:28Z",
+  "reason": "4 off: the two flag stores fall between the first steps of the second hash (after pData[0] and pData[1]), ours puts both before the first; tried stores first, atomics, hash first (then the two hashes share loads), other loops",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000141322680: ours ends after 160 bytes, but the original continues (next byte 00)"
+ }
+]

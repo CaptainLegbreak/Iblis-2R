@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:40:29Z",
+  "released": "2026-12-25 04:47:28Z",
+  "reason": "differs in registers only: the original holds the two body locations in al and cl (it copies the type record to rcx first) and the slot's location in edx, ours r8b/dl/ecx; also mov rcx,rax before mov edx,35h. Tried a two-byte struct by value, two out references, an inline fits test, getters around the cursor call",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_00000001401DA5F0: ours is 202 bytes, the original is 195",
+  "best": true
+ }
+]

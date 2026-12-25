@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:40:29Z",
+  "released": "2026-12-25 04:47:28Z",
+  "reason": "6 off: the original copies the room to rcx in the arm and has jmp / xor ecx,ecx, ours keeps it in rax and merges; tried ternary, if/else, null first, out pointers, a room+version struct, inline getters. \"if (Unit* p = GetPlayer())\" with the getter inline gives the original's mov rcx,rax before UNITS_GetRoom",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001400DE430+0x64: g_0000000141C790A8 is marked 0x141c790a8 but the original uses 0x10d99289d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]

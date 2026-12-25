@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:40:29Z",
+  "released": "2026-12-25 04:47:28Z",
+  "reason": "sibling of 1400DE430 (same body, then an event under 140244490). The callee 1401F76E0 is called without its second argument (needs a dropped-arguments entry for it); the rest as in 1400DE430",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_00000001400DE360: ours is 206 bytes, the original is 201",
+  "best": true
+ }
+]
