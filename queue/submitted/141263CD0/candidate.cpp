@@ -48,11 +48,11 @@ struct Compiler_141263CD0
 
 struct Pool_1412635A0;
 struct Pool_141263620;
-struct Compiler_141263C50;
+struct sljit_compiler;
 
 void* sub_00000001412635A0(Pool_1412635A0* pPool, unsigned long long nSize);   // 0x00000001412635A0
 void* sub_0000000141263620(Pool_141263620* pPool, unsigned long long nSize);   // 0x0000000141263620
-int sub_0000000141264760(Compiler_141263C50* pCompiler, int nOp);   // 0x0000000141264760
+int sub_0000000141264760(sljit_compiler* pCompiler, int nOp);   // 0x0000000141264760
 void sub_0000000141263BF0(unsigned __int64 nSize);   // 0x0000000141263BF0
 void sub_00000001414F7728();   // 0x00000001414F7728
 
@@ -72,11 +72,11 @@ void sub_00000001414F7728();   // 0x00000001414F7728
         (saveds < SLJIT_NUMBER_OF_SAVED_REGISTERS ? saveds : SLJIT_NUMBER_OF_SAVED_REGISTERS) + \
         extra) * (sljit_s32)sizeof(sljit_uw))
 
-static const sljit_u8 reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
-    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
-};
 static const sljit_u8 reg_lmap[SLJIT_NUMBER_OF_REGISTERS + 4] = {
     0, 0, 2, 1, 2, 3, 4, 5, 5, 6, 7, 7, 6, 3, 4, 0, 1
+};
+static const sljit_u8 reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
+    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
 };
 
 #define REX_W 0x48
@@ -142,7 +142,7 @@ static __forceinline sljit_s32 sljit_ijump_imm(Compiler_141263CD0* compiler, slj
         return compiler->nError;
 
     if (type >= SLJIT_CALL1)
-        FAIL_IF(sub_0000000141264760(reinterpret_cast<Compiler_141263C50*>(compiler), type));
+        FAIL_IF(sub_0000000141264760(reinterpret_cast<sljit_compiler*>(compiler), type));
 
     jump = (Jump_141263CD0*)sub_0000000141263620(reinterpret_cast<Pool_141263620*>(compiler), sizeof(Jump_141263CD0));
     FAIL_IF_NULL(jump);

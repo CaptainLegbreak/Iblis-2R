@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412651E0",
+ "target": "emit_clz",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): get_cpu_features"
+ ],
+ "functions_verified": [
+  "0x0000000141264C50",
+  "0x00000001412651E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0157762a504d5056fab3ba5b1b980b4759a0adabe6ce312ca3876518aba52092",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:12:35",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 helper data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33 bodies not compared (no marker and not used by the target): get_c",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 helper data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33 bodies not compared (no marker and not used by the target): get_c"
+  }
+ ]
+}
