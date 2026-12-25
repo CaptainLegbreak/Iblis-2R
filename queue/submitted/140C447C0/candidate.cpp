@@ -1,4 +1,22 @@
-// Scalar deleting destructor: destroys the array, the 7 members and the base, then frees the object when asked.
+// Scalar deleting destructor: a visible object leaves the count of open ones, then the array, the 7 members and the base
+// are destroyed and the object is freed when asked.
+extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
+struct Slot_00000001415222E0
+{
+    char aData[0x1C8];
+};
+void sub_0000000140135760();   // 0x0000000140135760
+// iblis: differs the static's constructor; LTCG folded its this pointer to the global
+void sub_00000001415222E0();   // 0x00000001415222E0
+extern Slot_00000001415222E0 g_0000000141E9ACD0[];   // 0x0000000141E9ACD0
+struct Initializer_140C447C0
+{
+    Initializer_140C447C0()
+    {
+        sub_0000000140135760();
+        atexit(sub_00000001415222E0);
+    }
+};
 
 class Heap_140C447C0
 {
@@ -18,7 +36,9 @@ void sub_0000000140063C80(void* pMemory, unsigned long long nSize);   // 0x00000
 struct Widget_1405FEA90
 {
     virtual ~Widget_1405FEA90();   // 0x00000001405FEA90
-    char aPad[0x160];
+    char pad08[0x51 - 0x08];
+    bool visible;                   // 0x51
+    char pad52[0x168 - 0x52];
 };
 
 struct Elem_140C447C0
@@ -62,7 +82,15 @@ struct Obj_140C447C0 : Widget_1405FEA90
     Array_140C447C0 tArray;         // 0xCA0
     char aTail[0x10];
 
-    __forceinline ~Obj_140C447C0() { *reinterpret_cast<const void**>(this) = g_00000001416A8728; }
+    __forceinline ~Obj_140C447C0()
+    {
+        *reinterpret_cast<const void**>(this) = g_00000001416A8728;
+        if (visible)
+        {
+            static Initializer_140C447C0 s_tInit;
+            --*reinterpret_cast<int*>(g_0000000141E9ACD0);
+        }
+    }
 };
 
 // 0x0000000140C447C0
