@@ -123,8 +123,6 @@ struct Text_14131CE20
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_14131CE20& Append(const char* pText, unsigned long long nLength) { return *(Text_14131CE20*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Text_14131CE20& tText)
 {
@@ -137,18 +135,27 @@ inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStr
     return (sub_00000001402DD770_Stream&)*sub_00000001402DD390((OutStream_1402DD390*)&tStream, nValue);
 }
 
+// Where a client is: a kind and its text.
+struct Address_14131CE20
+{
+    unsigned long long n00;                 // 0x00
+    Text_14131CE20 tText;                   // 0x08
+};
+sub_00000001402DD770_Stream* sub_00000001412E87A0(sub_00000001402DD770_Stream* pStream, void* pSource);   // 0x00000001412E87A0
+inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Address_14131CE20& tAddress)
+{
+    return *sub_00000001412E87A0(&tStream, (void*)&tAddress);
+}
 struct Client_14131CE20
 {
     virtual bool IsConnected();
     virtual void Close();
     virtual void Send(const char* pData, unsigned long long nSize);
     virtual void Slot3();
-    virtual void Slot4();
+    virtual Address_14131CE20 GetAddress();
     virtual void Slot5();
     virtual unsigned long long GetPending();
 };
-Text_14131CE20 sub_00000001413AA450(Client_14131CE20* pClient);   // 0x00000001413AA450
-// iblis: differs written as the function that returns the string, which is the same call
 
 struct Handle_141298CD0
 {
@@ -220,7 +227,7 @@ void ClientWriter_14131CE20::Write(const char* pData, unsigned long long nSize)
     unsigned long long nPending = (*ppClient)->GetPending();
     if (nPending > pOwner->pServer->tLimit.Get())
     {
-        LOG_ERROR_14131CE20 << "Client " << sub_00000001413AA450(*ppClient) << " has too much data pending for writes (" << nPending << ")";
+        LOG_ERROR_14131CE20 << "Client " << (*ppClient)->GetAddress() << " has too much data pending for writes (" << nPending << ")";
         (*ppClient)->Close();
     }
 }
