@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 05:59:37",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "_ReadBarrier() in the target only settles the order of the rbp save (its own comment says so); barriers under any name are refused. Try an ordinary shape, or release it with this source",
+  "reason": "verifier (claude) sent it back: _ReadBarrier() in the target only settles the order of the rbp save (its own comment says so); barriers under any name are refused. Try an ordinary shape, or release it with this source"
+ }
+]
