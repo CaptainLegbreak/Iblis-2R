@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076B0E0",
+ "target": "Chapters::ParseEdition",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z, __empty_global_delete, __empty_global_delete, GetAllocator, ParseElementHeader, Edition::Edition, Edition::Init, Edition::ShallowCopy, Edition::operator new[], Edition::Parse, ??_EEdition@@QEAAPEAXI@Z, Chapters::Expand"
+ ],
+ "functions_verified": [
+  "0x000000014076B0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d99ffda8e018d0d79eed72db13ee51bc2e62e7680c6f9f3a3f14beac5010d477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:20:33",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
