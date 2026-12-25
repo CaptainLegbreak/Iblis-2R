@@ -19,5 +19,15 @@
   "distance": 1,
   "last_problem": "data ??_7SecondBase_1412DE110@@6B@ would sit at 0x151856cd4, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:33:39Z",
+  "released": "2026-12-25 05:43:24Z",
+  "reason": "Same as 0x1412E0420: needs the base destructor's dead vtable store kept. The old source is also one byte off at +0x84: a member sits at 70h in 91923, not 68h.",
+  "compiles": 7,
+  "distance": 1,
+  "last_problem": "??_GObject_1412DE110@@UEAAPEAXI@Z: 1 byte(s) differ, first at +0x84: ours 68 e8 00 00 00 00 48 8d / original 70 e8 a6 21 09 00 48 8d"
  }
 ]
