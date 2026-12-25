@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:47:19Z",
+  "released": "2026-12-25 04:47:49Z",
+  "reason": "Byte-equal once argument 10 of 0x140284430 is reviewed (docs/handoff/verifier-requests.md, 2026-12-25 05:05). Submit best.cpp as it is then.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
+ }
+]
