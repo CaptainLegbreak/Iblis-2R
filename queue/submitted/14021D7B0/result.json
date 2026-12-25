@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014021D7B0",
+ "target": "DATATBLS_LoadItemUICategoriesTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, GetTables, ScopeObject::~ScopeObject, <lambda_f5a985373bddc959c30ae31e95ce7988>::operator(), <lambda_f5a985373bddc959c30ae31e95ce7988>::<lambda_f5a985373bddc959c30ae31e95ce7988>, ForEachCategory"
+ ],
+ "functions_verified": [
+  "0x000000014021D7B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x293",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2b9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "094cf6af7ac8d731d2a6a83f477a310ac5a5098cb0f0f2669ff1a34bf5700085",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:36:56",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 06:42:16",
+   "released": "2026-12-19 06:49:55",
+   "reason": "Complete source-positive ItemUICategories713normalized/17bytes: swapped identical version/linker assert cold blocks force near/shortJE and NOP/displacement residue. All6columns,12B rows, initial-count snapshot,2asserts intact. Rawloop716unswitched; capturedrange action713. No flags/checker/guard changes.",
+   "compiles": 4,
+   "distance": 1014,
+   "last_problem": "DATATBLS_LoadItemUICategoriesTxt: ours is 727 bytes, the original is 713",
+   "best": true
+  }
+ ]
+}

@@ -31,7 +31,7 @@ struct D2TxtRowVector
 };
 
 struct D2TxtRowCallback {
- struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
+ struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){} };
  union{Functor object;void*words[5];};
  // Proven active16B functor within40B callable, real rows-before-vtable construction boundary.
  __forceinline D2TxtRowCallback(void*v,D2TxtRowVector*r):object(){object.rows=r;object.vtable=v;}
@@ -44,10 +44,14 @@ static_assert(sizeof(ItemUICategory)==12,"category row extent");
 struct ItemUICategoryLinker {char otherMetadata[0x28];Size nameCount;};
 extern void* gpUICategoryVTable[]; // 0x000000014163BFD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,D2TxtRowCallback*); // 0x0000000140203F60
+// iblis: differs the same address and registers; this unit uses its own names for the types
 void MoveCategoryRows(D2TxtRowVector*,D2TxtRowVector*); // 0x00000001402201C0
+// iblis: differs the same address and registers; this unit uses its own names for the types
 void* CreateLinker(); // 0x0000000140761F90
+// iblis: differs the same address and registers; this unit uses its own names for the types
 int AddLinkerName(ItemUICategoryLinker*,const char*,int); // 0x00000001407623F0
-struct D2DataTables {char otherTables[0x1320];D2TxtRowVector categories;ItemUICategoryLinker*uiLinker;};
+// iblis: differs the same address and registers; this unit uses its own names for the types
+struct D2DataTables {char otherTables[0x1300];D2TxtRowVector categories;ItemUICategoryLinker*uiLinker;};
 struct D2DataTablesSlotStrc {D2DataTables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline D2DataTables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
@@ -57,8 +61,15 @@ template<class Iterator,class Action>__forceinline void ForEachCategory(Iterator
 // Standard supported32B schema/40B typed callback/24B row vector loader.
 // All current ordinary metadata columns retained, and empty-linker postpass is
 // corroborated by the existing Unique/Items name-linker reconstruction pattern.
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x000000014021D7B0
 void DATATBLS_LoadItemUICategoriesTxt(unsigned char version){
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
  auto table=GetTables(version);auto&link=table->uiLinker;
  D2BinFieldStrc fields[]={
   {"Name",19,5,0,&link},
@@ -83,6 +94,5 @@ void DATATBLS_LoadItemUICategoriesTxt(unsigned char version){
  Size nameCount=link->nameCount;
  auto first=static_cast<ItemUICategory*>(target->pData);
  auto last=first+target->nSize;
- if(first==last)return;
  ForEachCategory(first,last,[nameCount,&link](ItemUICategory&row){if(!nameCount)AddLinkerName(link,row.name,0);});
 }
