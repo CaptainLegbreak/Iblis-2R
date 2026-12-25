@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:09:03Z",
+  "released": "2026-12-25 05:13:31Z",
+  "reason": "all right but one pair: mov rdx,rbx and mov [rsp+20h],ebp before the call of 0x1403122E0 are swapped, because the source sets its unused argument 2 (which the pass takes out) in a slot of its own; also needs argument 2 of 0x14020E4E0 (asked 2026-12-25 05:20)",
+  "compiles": 8,
+  "distance": 1017,
+  "last_problem": "sub_00000001403626B0: ours is 666 bytes, the original is 642",
+  "best": true
+ }
+]
