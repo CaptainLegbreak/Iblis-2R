@@ -32,7 +32,7 @@ struct D2ActiveRoomStrc
 struct WeatherLevel_1400B1730
 {
     int nLevelId;                           // 0x00
-    int unk0x04[3];
+    int unk0x04[4];
 };
 
 struct Settings_077F30
@@ -57,7 +57,7 @@ extern unsigned int g_0000000141E79294;   // 0x0000000141E79294
 extern const float g_0000000141735624;   // 0x0000000141735624
 
 D2UnitStrc* sub_000000014006B290(int nUnitId);   // 0x000000014006B290
-void sub_00000001400AFBE0();   // 0x00000001400AFBE0
+void GFX_ResetPhaseState();   // 0x00000001400AFBE0
 void sub_00000001400AFE10(int nState);   // 0x00000001400AFE10
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 
@@ -124,7 +124,7 @@ void GFX_UpdateWeather(D2SeedStrc* pSeed)
             return;
         g_0000000141DE2FF4 = 2;
         CUNIT_GetPlayerUnit();
-        sub_00000001400AFBE0();
+        GFX_ResetPhaseState();
         return;
     }
 
