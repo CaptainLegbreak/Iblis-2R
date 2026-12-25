@@ -9,10 +9,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 
-// A 0x194-byte element.
+// A 0x18C-byte element.
 struct Element_14025CF60
 {
-    unsigned int aWords[101];
+    unsigned int aWords[99];
 };
 
 // The array's storage, count and capacity.
