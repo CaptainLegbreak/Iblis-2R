@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7DC20",
+ "target": "sub_0000000140C7DC20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_1405F8000::?A0xf210cb7a::D2UIPointStrc::D2UIPointStrc, callee_1405F8000::?A0xf210cb7a::D2UIRectStrc::D2UIRectStrc, Box_140C7DC20::GetRect, FindTyped_140C7DC20, FindTyped_140C7DC20, FindTyped_140C7DC20, FindTyped_140C7DC20"
+ ],
+ "functions_verified": [
+  "0x00000001405F8000",
+  "0x0000000140C7DC20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ef87afb1c4ea3427e9d544b18833e4e8b89a963d9bf59b7ef81490d2e54cd2a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:10:30",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
