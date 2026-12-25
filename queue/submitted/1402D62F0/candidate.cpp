@@ -22,8 +22,8 @@ struct GridSize_1402D62F0
 struct Inventory_1402D62F0
 {
     D2UnitStrc* pOwner;                     // 0x00
-    char _unk0x008[0xB0 - 0x08];
-    GridSize_1402D62F0 tGridSize4;          // 0xB0
+    char _unk0x008[0x4C - 0x08];
+    GridSize_1402D62F0 tGridSize4;          // 0x4C
     char _unk0x0B2[0xC8 - 0xB2];
     GridSize_1402D62F0 tGridSize0;          // 0xC8
     char _unk0x0CA[0xE0 - 0xCA];
