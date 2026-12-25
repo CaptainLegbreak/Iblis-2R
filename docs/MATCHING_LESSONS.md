@@ -5663,6 +5663,9 @@ For the functions that came back with the move. `contrib/port91923/shared_change
 - **0x1400F5790** gives back a record, or null: the owner's id is at +0xC, and without a record it is -1.
 - **0x14015FE80 and 0x140180070 are inlined**: they read `g_0000000141DEBBA8` and `g_0000000141DEBD08`.
 - **An item record from 0x140226B90 is asserted** where 95032 fell back to -1: `D2_ASSERT(pRecord); int n = pRecord->nX;`.
+- **An item's record from 0x140214DE0 is asserted too**, most often in a small getter that had `if (!pRecord) return -1;` (or 0), `pRecord && ...` or `pRecord ? ... : 0`: write
+  `D2_ASSERT(pRecord); return pRecord->nType;`. The sign: every instruction is there but one more `FOG_GetReturnAddress, FOG_DisplayHalt, exit(-1)` at the original's end. The item's type (+0x12E) is a short that
+  the getter gives back as an int (`movsx edx`), and the call for its type record is `sub_0000000140226B90(nVersion, nItemType)`. 11 functions matched with nothing else changed (2r-c104).
 - **Times for 0x140127B10** are `nFrames * 40`, not `nFrames * 1000 / 25`.
 - **A vector's PushBack** calls the growing one, 0x141094FA0 `(this, &tElem)`, where 95032 had it inlined with 0x140BB2850.
 - **Nothing is scrambled.** The pointers and constants that 95032 kept scrambled are plain here (0x141DEBBA0; the screen mode is
