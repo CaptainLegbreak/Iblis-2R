@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014012BAC0",
  "target": "sub_000000014012BAC0",
  "problems": [
@@ -56,5 +56,7 @@
    "last_problem": "withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake.",
    "reason": "verifier (claude) sent it back: withdrawn by its submitter (2r-c104): it was sent back before for the same reason and went in again by mistake."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:06:05"
 }
