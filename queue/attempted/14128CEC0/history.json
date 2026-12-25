@@ -29,5 +29,15 @@
   "compiles": 17,
   "distance": 1084,
   "last_problem": "Registry_14128CEC0::sub_000000014128CEC0+0x119: g_00000001417098B8 is marked 0x1417098b8 but the original uses 0x1413135fd"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:01:41Z",
+  "released": "2026-12-25 01:10:56Z",
+  "reason": "ported to 91923 with the callee body in the unit: 7 instructions, only the argument order: the original sets rcx first and r8=&tSecond.tBase last",
+  "compiles": 7,
+  "distance": 1084,
+  "last_problem": "Registry_14128CEC0::sub_000000014128CEC0+0x119: g_00000001417098B8 is marked 0x1417098b8 but the original uses 0x14128d06d"
  }
 ]
