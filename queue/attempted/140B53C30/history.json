@@ -19,5 +19,15 @@
   "compiles": 7,
   "distance": 1001,
   "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x12195edf6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:38:51Z",
+  "released": "2026-12-25 01:11:28Z",
+  "reason": "cmov operands: original mov ecx,eax; mov eax,0x7a; test ecx,ecx; cmovne eax,[g]",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x1af7e4206. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
