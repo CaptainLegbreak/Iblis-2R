@@ -9,8 +9,8 @@ struct D2StatListStrc
 {
     char p000[0x1C];
     int nFlags;                             // 0x01C
-    char p020[0xB10];
-    unsigned int aStates[8];                // 0xB30
+    char p020[0xAD0];
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -43,8 +43,8 @@ struct D2ItemsTxt
 };
 struct D2DataTablesStrc
 {
-    char p000[0x2D0];
-    int nStates;                            // 0x2D0
+    char p000[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -73,12 +73,26 @@ struct Unit;
 
 int sub_0000000140255BE0(D2UnitStrc* pUnit, int nStateMask);   // 0x0000000140255BE0
 // iblis: differs the same object under the type name this unit uses; the caller tests the result as a flag
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* GetUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+// The second set of tables, which holds the units that the client makes for itself.
+inline D2UnitStrc* GetOtherUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType + 6], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 // iblis: differs this caller uses the unit it returns (rax is tested and passed on)
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
 Inventory_1400F37E0* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 // iblis: differs the same objects under the type names this unit uses
-void sub_000000014024CFD0(Unit2D69D0*, int*, int*, int*);   // 0x000000014024CFD0
+void D2COMMON_11013_ConvertMode(Unit2D69D0*, int*, int*, int*);   // 0x000000014024CFD0
 int sub_000000014028EE00(Unit*, unsigned int, unsigned int, int, void*, int*, unsigned char);   // 0x000000014028EE00
 // iblis: differs this caller uses the weapon class code it returns in eax
 Grid_1400F37E0* INVENTORY_GetGrid(Inventory_1400F37E0* pInventory, size_t nIndex, const Info* pInfo);   // 0x000000014023E110
@@ -101,9 +115,12 @@ inline D2UnitStrc* CUNIT_GetOwnerUnit(D2UnitStrc* pUnit)
 {
     const int nType = pUnit->nOwnerType;
     const int nId = pUnit->nOwnerId;
+    UnitHashTable_140067470* pTable;
     if (nType == 3)
-        return sub_0000000140067470(nId, nType);
-    return sub_0000000140067470(nId, nType);
+        pTable = &g_0000000141DCF310[9];
+    else
+        pTable = &g_0000000141DCF310[nType];
+    return sub_0000000140067470(pTable, nId & 0x7F, nId, nType);
 }
 
 inline int UNITS_GetAnimOrSeqMode(D2UnitStrc* pUnit)
@@ -125,7 +142,7 @@ __forceinline int COMPOSIT_GetWeaponClassId(D2UnitStrc* pUnit, Inventory_1400F37
     else
         nMode = pUnit->mode;
     if (pUnit->secondaryFlags & 8)
-        sub_000000014024CFD0(reinterpret_cast<Unit2D69D0*>(pUnit), reinterpret_cast<int*>(&nUnitType), reinterpret_cast<int*>(&nClassId), &nMode);
+        D2COMMON_11013_ConvertMode(reinterpret_cast<Unit2D69D0*>(pUnit), reinterpret_cast<int*>(&nUnitType), reinterpret_cast<int*>(&nClassId), &nMode);
     return sub_000000014028EE00(reinterpret_cast<Unit*>(pUnit), nUnitType, nClassId, nMode, pInventory, pWeaponClassId, pUnit->tableIndex);
 }
 

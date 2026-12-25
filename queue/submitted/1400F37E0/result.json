@@ -1,0 +1,66 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F37E0",
+ "target": "sub_00000001400F37E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATES_IsUnitShapeShifted, CUNIT_GetOwnerUnit, COMPOSIT_GetWeaponClassId, ITEMS_GetItemsTxtRecord, INVENTORY_GetCompositItem, GetType, GetTables, GetExtended, CheckState"
+ ],
+ "functions_verified": [
+  "0x00000001400F37E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2d5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2fb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x321",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eb7bf907b5591aa6ee5cdfc7a0bc0987e6918b7ac945a3051da76f50c58307d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:08:44",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001400F37E0: ours is 799 bytes, the original is 810 with 3 LTCG dropped-argument setup(s) removed: sub_00000001400F37E0: ours is 778 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001400F37E0: ours is 799 bytes, the original is 810 with 3 LTCG dropped-argument setup(s) removed: sub_00000001400F37E0: ours is 778 bytes, the origina"
+  }
+ ]
+}
