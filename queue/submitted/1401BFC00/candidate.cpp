@@ -11,14 +11,14 @@ int sub_0000000140180A70(Unit*,int*,int*); // 0x140180A70
 int sub_000000014028D240(unsigned char,Object_1401B5340*,int,int,int); // 0x14028D240
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;unsigned unused48,unused4C;int frame,activate,attack,range,light;char gap64[4];int castId;char gap6C[4];int initializer,initArg;char payload78[0x20];};
 static_assert(sizeof(D2MissileStrc)==0x98,"actual standard spawn descriptor");
-void*sub_0000000140110210(D2MissileStrc*,int); // 0x140110210
+void*MISSILE_CreateClientMissile(D2MissileStrc*,int); // 0x140110210
 // Known modern local CreateClientMissile API, observed second zero input preserved.
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
 inline int Evaluate(unsigned char v,Unit*u,int calc,int id,int level){return sub_000000014028D240(v,reinterpret_cast<Object_1401B5340*>(u),calc,id,level);}
 __forceinline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return u->path->x;return 0;}}
 __forceinline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;}}
-struct Tables{char gap[0x1160];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
-// iblis: differs actual16B slots/missileCount1160.
+struct Tables{char gap[0x1128];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
+// iblis: differs actual16B slots/missileCount1128.
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->missiles;}
 struct Unit_14006C8A0;struct Room_14006C8A0;
 Room_14006C8A0*sub_000000014006C8A0(Unit_14006C8A0*); // 0x14006C8A0
@@ -30,7 +30,7 @@ inline int*TargetYValue(Unit*u){if(Type(u)!=3||!u->data)return nullptr;return &u
 inline void TargetX(Unit*u,int v){auto p=TargetXValue(u);if(p)*p=v;}
 inline void TargetY(Unit*u,int v){auto p=TargetYValue(u);if(p)*p=v;}
 // Ordinary Unit initial-seed accessor role proven by full primary TwinMissiles target-X publication; API kept opaque.
-int sub_000000014027D780(Unit*); // 0x14027D780
+inline int InitSeed(Unit*u){D2_ASSERT(u);return *reinterpret_cast<int*>(reinterpret_cast<char*>(u)+0x30);}
 // Complete primary Unknown004F1430.cpp337. Current build reverses source missileA/B visitation; both actual calls and live seed read retained.
 // 0x1401BFC00
-int sub_00000001401BFC00(Unit*u,int id,int level){auto v=Version(u);auto row=sub_0000000140067390(v,id);if(!row)return 0;int x,y;if(!sub_0000000140180A70(u,&x,&y))return 0;D2MissileStrc p={};p.flags=1;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.x=x;p.y=y;p.skill=id;p.level=level;short b=row->missileB;if(b>=0&&b<Count(v)){p.missile=b;sub_0000000140110210(&p,0);}short a=row->missileA;if(a>=0&&a<Count(v)){p.missile=a;auto made=reinterpret_cast<Unit*>(sub_0000000140110210(&p,0));if(made)TargetX(made,sub_000000014027D780(u));}return 1;}
+int sub_00000001401BFC00(Unit*u,int id,int level){auto v=Version(u);auto row=sub_0000000140067390(v,id);if(!row)return 0;int x,y;if(!sub_0000000140180A70(u,&x,&y))return 0;D2MissileStrc p={};p.flags=1;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.x=x;p.y=y;p.skill=id;p.level=level;short b=row->missileB;if(b>=0&&b<Count(v)){p.missile=b;MISSILE_CreateClientMissile(&p,0);}short a=row->missileA;if(a>=0&&a<Count(v)){p.missile=a;auto made=reinterpret_cast<Unit*>(MISSILE_CreateClientMissile(&p,0));if(made)TargetX(made,InitSeed(u));}return 1;}
