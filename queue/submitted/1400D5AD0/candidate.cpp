@@ -7,7 +7,7 @@ inline int GetX(D2UnitStrc* unit) { switch (unit->type) { case 2: case 4: case 5
 
 int sub_000000014024D8F0(int x, int y, D2UnitStrc* unit, unsigned mask);   // 0x000000014024D8F0
 int sub_00000001402817F0(D2UnitStrc* first, D2UnitStrc* second);   // 0x00000001402817F0
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 
 struct Owner_1400D5AD0
 {
@@ -22,10 +22,11 @@ bool sub_00000001400D5AD0(Owner_1400D5AD0* pOwner, D2UnitStrc* pUnit, D2UnitStrc
     int nX = GetX(pTarget);
     if (sub_000000014024D8F0(nX, nY, pUnit, 1))
     {
+        const int nRange = pOwner->nRange;
         int nDistance = sub_00000001402817F0(pUnit, pTarget);
         int nExtra = 0;
-        sub_000000014023C6E0(pUnit, pTarget, 0, &nExtra);
-        return nDistance < pOwner->nRange + nExtra;
+        UNITS_IsInMeleeRange(pUnit, pTarget, 0, &nExtra);
+        return nDistance < nRange + nExtra;
     }
     return false;
 }
