@@ -103,7 +103,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -212,8 +212,8 @@ struct Dispatcher
 {
     char a00[0x20];
     ILock* pLock;                           // 0x20
-    char a28[0x50];
-    Listeners tListeners;                   // 0x78
+    char a28[0x58];
+    Listeners tListeners;                   // 0x80
 
     __forceinline void Add(IListener* pListener)
     {
@@ -251,11 +251,18 @@ struct Part_14128F8A0
         pContext = &pOwner->p08;
     }
 };
+// The same table with the flag that newer builds have behind it.
+struct FlaggedTable_14128F8A0 : Table_14128F8A0
+{
+    bool bFlag;                             // 0x20
+
+    __forceinline FlaggedTable_14128F8A0() { bFlag = false; }
+};
 struct Queue_14128F8A0
 {
     const void* pVtbl;                      // 0x00
     void* p08;                              // 0x08
-    Table_14128F8A0 tTable;                         // 0x10
+    FlaggedTable_14128F8A0 tTable;                  // 0x10
 
     __forceinline Queue_14128F8A0() : p08(nullptr) {}
 };
@@ -266,10 +273,10 @@ struct Bases_14128F8A0 : Part_14128F8A0, Queue_14128F8A0
 };
 struct Service_14128F8A0 : Bases_14128F8A0
 {
-    Dispatcher* pDispatcher;                // 0xD0
-    bool bD8;                               // 0xD8
-    bool bD9;                               // 0xD9
-    void* pE0;                              // 0xE0
+    Dispatcher* pDispatcher;                // 0xD8
+    bool bD8;                               // 0xE0
+    bool bD9;                               // 0xE1
+    void* pE0;                              // 0xE8
 
     __forceinline Service_14128F8A0(Context_14128F8A0* pOwner, Dispatcher* pTheDispatcher, void* p6, void* p7, void* p8, void* p9)
         : Bases_14128F8A0(pOwner, p6, p7, p8, p9), pDispatcher(pTheDispatcher), bD8(false), bD9(false), pE0(nullptr)
@@ -283,7 +290,7 @@ struct ServiceCount_14128F8A0 : RefCount_14128D6C0
     union { Service_14128F8A0 tObject; };         // 0x10
 
     __forceinline ServiceCount_14128F8A0(Context_14128F8A0*& pOwner, Dispatcher*& pDispatcher, void*& p6, void*& p7, void*& p8, void*& p9) : tObject(pOwner, pDispatcher, p6, p7, p8, p9) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -294,7 +301,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     

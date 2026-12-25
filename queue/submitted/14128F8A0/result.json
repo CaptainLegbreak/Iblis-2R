@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128F8A0",
+ "target": "Registry_14128F8A0::sub_000000014128F8A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, Table_14128F8A0::Table_14128F8A0, List_14128F8A0::List_14128F8A0, ScopedLock::ScopedLock, ScopedLock::~ScopedLock, Dispatcher::Add, RwLock_14128F8A0::RwLock_14128F8A0, Part_14128F8A0::Part_14128F8A0, FlaggedTable_14128F8A0::FlaggedTable_14128F8A0, Queue_14128F8A0::Queue_14128F8A0, Bases_14128F8A0::Bases_14128F8A0, Service_14128F8A0::Service_14128F8A0, ServiceCount_14128F8A0::ServiceCount_14128F8A0, UService_14128F8A0::?$SharedRef::?$SharedRef, UService_14128F8A0::?$SharedRef::?$SharedRef, UService_14128F8A0::?$SharedRef::~?$SharedRef, UService_14128F8A0::?$SharedRef::Swap, UService_14128F8A0::?$SharedRef::operator=, Holder_14128F8A0::Holder_14128F8A0, Holder_14128F8A0::~Holder_14128F8A0, Text_14128D760::~Text_14128D760, ObjectRef_14128F8A0::ObjectRef_14128F8A0, UHolder_14128F8A0::?$SharedRef::?$SharedRef, UHolder_14128F8A0::?$SharedRef::?$SharedRef, UHolder_14128F8A0::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x000000014128F8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c442a38e55be43b1b59fb1d7162b5fd3d97f2329143a49ce704affd095798905",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:25:39",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "5 Registry_14128F8A0::sub_000000014128F8A0: ours is 1023 bytes, the original is 1039 bodies not compared (no marker and not used by the target): operator new, Get",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 5 Registry_14128F8A0::sub_000000014128F8A0: ours is 1023 bytes, the original is 1039 bodies not compared (no marker and not used by the target): operator new, Get"
+  }
+ ]
+}
