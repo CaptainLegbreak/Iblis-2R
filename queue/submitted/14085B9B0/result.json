@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085B9B0",
+ "target": "sub_000000014085B9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x88577713::GetX_140B51B50, ?A0x88577713::GetY_140B51B50, ?A0x88577713::GetZ_140B51B50, ?A0x88577713::GetW_140B51B50, ?A0x88577713::SetW_140B51B50, ?A0x88577713::Scale_140B51B50, ?A0x88577713::Vec4_140B51B50::Vec4_140B51B50, MakeVec3, Load_14085B9B0, Compose"
+ ],
+ "functions_verified": [
+  "0x000000014085B9B0",
+  "0x0000000140B51B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a4da3fd755fd1730d75749930199a6545c2063201c3f705bc4f1a9a395bb35b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:12:49",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
