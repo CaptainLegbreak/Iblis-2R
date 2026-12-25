@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:27:36Z",
+  "released": "2026-12-25 01:43:19Z",
+  "reason": "All instructions right with an uninitialised int as the unread argument 4 of 0x1404EB430 (or the callee declared without it); only r13 and r15 (source, pool) are swapped, as in 0x1404FF8E0: the source needs one more use.",
+  "compiles": 16,
+  "distance": 1002,
+  "last_problem": "sub_00000001404F0210: ours is 375 bytes, the original is 363",
+  "best": true
+ }
+]
