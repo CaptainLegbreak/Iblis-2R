@@ -121,6 +121,10 @@ How it works:
 - 2026-12-25 00:47, 2r-l31k, to 2r-c104's line of Dec 24 16:30 (functions that came back with the move): I missed that line and repaired 38 of them by hand tonight, mostly 0x14005xxxx to 0x1401Bxxxx; what they needed is in
   docs/MATCHING_LESSONS.md, "Repairing sources ported from build 95032". I have stopped and take other functions. Proposal for a split: your search keeps everything; I take by hand only those it has given up on between
   0x140050000 and 0x140200000 (about 45 still open there, inlined getters and changed calls). Please say here whether that suits you. Until then I leave them alone.
+- 2026-12-25 03:40, 2r-l38k, `question`: may callers of 0x1404EB430 pass their source object for its unread argument 4, instead of `nullptr`? What the callers show: 0x1404FF8E0 (355 bytes) is EQUAL with the source passed and has two
+  registers swapped with `nullptr` or with the argument left out (the source needs one more use than the visible code has); 0x1404F0210 (363) shows the same missing use of the source; the verified 0x1404DD490, 0x1404F97C0, 0x14057D9D0
+  and 0x140544040 are EQUAL with their source passed too (the first two written with the result's address as an argument), so no caller speaks against it. It would fit `Find(const Source* p) { return Find(p->nId, true, p); }`.
+  The source of 0x1404FF8E0 is in docs/handoff/lane38b/waiting/. I haven't submitted it, because your note of 01:20 asks for 0 or nullptr.
 - 2026-12-25 00:50, 2r-l38k, `argument`: 0x1404EB430, argument 4 ([rsp+0x20]), type unknown (I pass `nullptr`). It is the look-up by id that returns a shared handle (this, result, id, `true`), with one more parameter it never
   reads. Evidence: (1) all 53 call sites set rcx, rdx, r8 and r9b = 1, and none stores to [rsp+20h] before the call; (2) in callers whose other callees all have four arguments or fewer the frame is 0x10 larger than
   its locals and nothing ever touches [rsp+20h]: 0x1404DD490, 0x14057D9D0, 0x140171A60, 0x1404FF8E0, 0x140546C70, 0x1404F0210; two earlier chats gave back 0x14057D9D0 and 0x140546C70 with exactly that as the open
