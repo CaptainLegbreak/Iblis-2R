@@ -5,9 +5,14 @@ Element140C0E440* sub_0000000140076E30(Owner_140076E30* self);   // 0x0000000140
 struct Manager_C84210;
 Manager_C84210* sub_0000000140C088E0();   // 0x0000000140C088E0
 
-struct Sub_14006E7E0;
-struct Message_14006E7E0;
-Sub_14006E7E0* sub_000000014006E7E0(Message_14006E7E0* pThis);   // 0x000000014006E7E0
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client {
+class ActUpdated_ActSessionDetails;
+class ActUpdated
+{
+public:
+    ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x000000014006E7E0
+};
+} } } }
 
 void sub_0000000140C1A160(unsigned long long nIndex);   // 0x0000000140C1A160
 
@@ -42,7 +47,8 @@ struct Input_1400729B0
     Buttons_1400729B0* pButtons;            // 0x00
 };
 
-void* sub_0000000140180070();   // 0x0000000140180070
+extern Input_1400729B0* g_0000000141DEBD08;   // 0x0000000141DEBD08
+// iblis: differs the same object, under the type this unit uses
 
 // The sub-message fields this function sets.
 struct SubView_1400729B0
@@ -68,7 +74,7 @@ static __forceinline bool Pressed_1400729B0(unsigned char nDown, unsigned char n
 // 0x00000001400729B0
 void sub_00000001400729B0()
 {
-    Input_1400729B0* pInput = static_cast<Input_1400729B0*>(sub_0000000140180070());
+    Input_1400729B0* pInput = g_0000000141DEBD08;
     if (g_0000000141C79078 && pInput)
     {
         Buttons_1400729B0* pButtons = pInput->pButtons;
@@ -76,7 +82,7 @@ void sub_00000001400729B0()
             || Pressed_1400729B0(pButtons->nDown2, pButtons->nHeld2) || Pressed_1400729B0(pButtons->nDown3, pButtons->nHeld3))
         {
             Element140C0E440* pSlot = NextSlot_1400729B0();
-            SubView_1400729B0* pSub = reinterpret_cast<SubView_1400729B0*>(sub_000000014006E7E0(reinterpret_cast<Message_14006E7E0*>(pSlot)));
+            SubView_1400729B0* pSub = reinterpret_cast<SubView_1400729B0*>(reinterpret_cast<Blizzard::Telemetry::Fenway::Client::ActUpdated*>(pSlot)->mutable_act_session_details());
             pSub->nHasBits |= 2;
             pSub->bValue = true;
             pSlot->state = 2;
