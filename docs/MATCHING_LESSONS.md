@@ -4946,6 +4946,30 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
 - **A 64-bit counter beside a 32-bit one in a loop that fills an array**: one `int nItems` used as the index and in the condition; two variables don't match (0x1403BF7F0).
 - **A portal comes back in the room's variable**: `D2GAME_CreatePortalObject` gets the address of the same local that held the free room (0x1403D0020).
 
+## Reading the Debug program first: spawn, explosion and missile functions (2r-l39k, 2026-12-25)
+
+The Debug program of 91923 inlines nothing, so it shows every helper, its null checks and the order of the locals. With it, functions of 850 to 2,240 bytes in MonsterUnique.cpp and MonsterSpawn.cpp
+matched in one to five compiles. How to work with it:
+
+- No 7z here: join the parts and unpack them with Python's `py7zr`. `tools/debugdis.py VA` finds the twin; without a pairing, look for it through pointer tables (the neighbouring slots), through source-file asserts, or
+  through the Debug twin of a caller, whose calls come in the same order.
+- Write each helper exactly as the listing has it: `if (!p) return 0; ...`, `x ? 0 : 1`, a local for every value that Debug stores before a call. Values that Debug computes before the call and the release computes later are
+  still locals. `mov eax,[off]; mov ecx,[x]; add ecx,eax; mov eax,ecx; mov [x],eax` is `x += off`.
+- **BC_ASSERT leaves nothing in the release, but a real assert (a call with text, file and line) does**, even when it can never fire: `D2_ASSERT(pCoords)` in `DUNGEON_GetRoomCoordinates` on `&tCoords` keeps the struct in memory
+  (`mov edx,[rbp-2Dh]`), while without it the compiler reads it as two 8-byte halves (`mov r9, qword; shr r8, 20h`) (0x1403E3D80).
+- **A callee that gets the address of locals: put its matched body in the unit as `static __declspec(noinline)`** with its marker. The locals live in registers again after the call, share their slots with later ones and the frame
+  shrinks by 16 bytes (0x1403E3D80 with 0x1403E51F0).
+- **A dropped register argument that moves the setups of the others**: pass `nullptr`, not the real value. The load of the real value changed the order of `lea r8` and `mov rdx`; `xor ecx, ecx` doesn't.
+- **Four rolls in a row on one seed** (0x1403E3D80): the 64-bit product with `>> 32` (high half stored first). Whether the helper returns the value or reads the low half back from the seed decides the order of the last two stores, and
+  it may differ per roll. `if (roll & 1)` through a helper that returns `bool` gives `test dl, 1` and `and dl, 1`; an `int` keeps a copy.
+- **A cast counter reached through a reference** (`const unsigned int& nCounter = pGame->nSkillUseCounter; n = nCounter == 0x7FFFFFFE ? 1 : nCounter + 1;`) puts the game in the last saved register (0x1403DEAC0).
+- **`UNITS_GetClassId` with one shared -1** (`mov esi, -1; mov eax, esi`): `unsigned int n = -1; if (p) n = p->dwClassId; return n;` (0x1403DEAC0).
+- **A table getter whose null path stands first** (`ja; mov eax, 0BCh; jmp`): early returns (`if (id >= count) return nullptr; return &p[id];`), not a nested if (0x1403DCFE0).
+- **Zeroes passed for dropped stack arguments take the zero register away from what follows**: for shaping only, compile with uninitialised stand-ins and look at the rest; put the zeroes back before you submit (0x1403DEAC0).
+- **`const int n = (a ? 0 : 1) + (b ? 0 : 1) + (c ? 0 : 1); if (n > 0)`** keeps three tests in their order (0x1403CFB40).
+- **Bit masks from the constant table**: `static const int g_aMasks[]` with its values in the source gives `test byte, 80h` as the link did; an immediate 0x80 gives `cmp; jl` (0x1403E1120).
+- **`__FILE__, line` as arguments nobody reads** let the pass for dropped stack arguments run on 0x1403612D0.
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
