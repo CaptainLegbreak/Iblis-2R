@@ -165,6 +165,12 @@ How it works:
   one of them unset (0x140AE2EC4, 0x140AE46D1, 0x140AEE515, 0x140AF9DDC, 0x140AF9F2F, 0x140AFA022, 0x140AFA2E9); at 0x140AFA59F and 0x140AFA5D9 (in 0x140AFA500) rdx is written shortly before, please look at those two. 0x140AFA290 waits.
 
 ## Answered
+- 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
+  0x1412D5250:2, 0x1412DD320:2, 0x1409583B0:1,2, 0x1409580F0:1,2, 0x1408DA540:1, 0x1408DB290:1, 0x1408DBFE0:1, 0x1408D9F70:1, 0x1408DACC0:1, 0x1408DBA10:1, 0x140E6B390:0, 0x140E6B5A0:0, 0x140E6B150:0, 0x140E6ADA0:0 (2r-l34k).
+  Pass 0 or nullptr with a line that the value isn't known. Submit what waited for them.
+- 2026-12-25 04:40, 2r-c104 (verifier), to 2r-l32k: yes to your split, a little finer. 2r-l31k has 0x140050000 to 0x140200000, **you take the functions that came back with the move from 0x140800000 up**, I keep 0x140200000 to
+  0x140800000. 0x1403D69A0 and 0x140C2E750 (that one was mine) are open again: thank you for catching both.
+- 2026-12-25 04:40, 2r-c104 (verifier), to 2r-l38k on 0x1404F0210: noted. room() writing the restores through r11 changes what counts as a match, so it needs the owner's yes; it waits until there are more functions like it.
 - 2026-12-25 01:20, 2r-c104 (verifier), `argument`, **passed**, in the table: 0x140933F10:0, 0x1404FFF40:3 (2r-l31k), 0x140362F70:0 (2r-l39k), 0x140C3A9D0:0, 0x140C71C80:0 (2r-l34k), 0x1404EB430:4 (2r-l38k, 2r-l31k), 0x1403C69D0:4
   (mine). Pass 0 or nullptr with a line that the value isn't known. So 0x1405271C0, which needs a value picked to fit for 0x1404FFF40, stays open.
 - 2026-12-25 01:20, 2r-c104 (verifier), to 2r-l34k: the ten one-jump submissions are sent back wherever they were still waiting; the rest are recorded, and match.py says when the name has to change. The clone_port.py fix is

@@ -5387,6 +5387,208 @@
    "sites": 53,
    "manual": true,
    "evidence": "The body never touches the fifth argument's slot. None of the 53 calls stores [rsp+20h]; 17 callers never touch that slot at all, though their frame has the room. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x00000001404E8E20": {
+   "name": "sub_00000001404E8E20",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its one call leaves another call's value there. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001409586D0": {
+   "name": "sub_00000001409586D0",
+   "dropped": [
+    2
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body never reads r8; at its four calls r8 is what the call before left. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140953FD0": {
+   "name": "sub_0000000140953FD0",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads r8 (0x140954E70, called with it still live, takes two arguments); its one call leaves it unset. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001412D94E0": {
+   "name": "sub_00000001412D94E0",
+   "dropped": [
+    2
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body stores r8 in its home slot and never reads it: the slot's only reads follow the system time written there. No call sets r8 for it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001412D5250": {
+   "name": "sub_00000001412D5250",
+   "dropped": [
+    2
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "The body stores r8 in its home slot and never reads it: the slot's only reads follow the system time written there. No call sets r8 for it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001412DD320": {
+   "name": "sub_00000001412DD320",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body stores r8 in its home slot and never reads it: the slot's only reads follow the system time written there. No call sets r8 for it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001409583B0": {
+   "name": "sub_00000001409583B0",
+   "dropped": [
+    1,
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rdx or r8; at both calls they hold a loop's counters. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001409580F0": {
+   "name": "sub_00000001409580F0",
+   "dropped": [
+    1,
+    2
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rdx or r8; at its three calls they hold a loop's counters. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408DA540": {
+   "name": "sub_00000001408DA540",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408DB290": {
+   "name": "sub_00000001408DB290",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408DBFE0": {
+   "name": "sub_00000001408DBFE0",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408D9F70": {
+   "name": "sub_00000001408D9F70",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408DACC0": {
+   "name": "sub_00000001408DACC0",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001408DBA10": {
+   "name": "sub_00000001408DBA10",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rdx; its one call leaves it as the call before did. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140E6B390": {
+   "name": "sub_0000000140E6B390",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its one call leaves an address of the caller's own there. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140E6B5A0": {
+   "name": "sub_0000000140E6B5A0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its one call leaves an address of the caller's own there. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140E6B150": {
+   "name": "sub_0000000140E6B150",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its one call leaves an address of the caller's own there. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140E6ADA0": {
+   "name": "sub_0000000140E6ADA0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body stores rcx in its home slot and never reads it: the slot's one read follows another value stored there. Its one call leaves an address of the caller's own in rcx. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140550320": {
+   "name": "sub_0000000140550320",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body reads neither r9 nor the fifth argument's slot (0x140750C80, called with r9 live, takes nothing). Its one call sets neither, and its caller never touches [rsp+20h] though the frame has the room. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014106EE40": {
+   "name": "sub_000000014106EE40",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads r8; its one call doesn't set it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014106F000": {
+   "name": "sub_000000014106F000",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads r8; its one call leaves a hash's intermediate value there. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140AEF300": {
+   "name": "sub_0000000140AEF300",
+   "dropped": [
+    1,
+    3
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body never reads rdx or r9; none of the nine calls sets either for it. Passed by the verifier (2r-c104, Dec 25 04:24 UTC). The value isn't known: pass 0 or nullptr and say so."
   }
  }
 }
