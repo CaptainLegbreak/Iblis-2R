@@ -39,8 +39,8 @@ struct Text_141311330
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_141311330& Append(const char* pText, unsigned long long nLength) { return *(Text_141311330*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_141311330& Append(const char* pText, unsigned long long nLength) { return *(Text_141311330*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 // The value that a setting starts with.
@@ -133,8 +133,8 @@ struct LogSource_141311330
 {
     void* aData[2];
 
-    __forceinline LogSource_141311330(const Text_141311330& tName, int nLevel) { sub_00000001412A3200(this, (String_1400357E0*)&tName, nLevel); }
-    static void sub_00000001412A3200(void* pObject, String_1400357E0* pName, int nFlags);   // 0x00000001412A3200
+    __forceinline LogSource_141311330(const Text_141311330& tName) { sub_00000001412A3200(this, (String_1400357E0*)&tName); }
+    static void sub_00000001412A3200(void* pObject, String_1400357E0* pName);   // 0x00000001412A3200
 };
 
 struct IAllocator
@@ -167,7 +167,7 @@ struct __declspec(novtable) Counts_141311330
 {
     __forceinline Counts_141311330() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -183,7 +183,7 @@ struct NatPunch_141311330
     Table_141311330 t38;                   // 0x38
     Table_141311330 t58;                   // 0x58
 
-    __forceinline NatPunch_141311330(void* pRouter) : tLog(String_0000000140B47220("NatPunch-%X", pRouter), 1), p10(nullptr) {}
+    __forceinline NatPunch_141311330(void* pRouter) : tLog(String_0000000140B47220("NatPunch-%X", pRouter)), p10(nullptr) {}
 };
 
 struct Holder_141311330 : Counts_141311330
@@ -192,7 +192,7 @@ struct Holder_141311330 : Counts_141311330
 
     __forceinline Holder_141311330(void* pRouter) : tObject(pRouter) {}
     ~Holder_141311330();
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x0000000141314180
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -230,7 +230,7 @@ struct Router_141311330
 // Sets up the UDP router.
 // 0x0000000141311330
 Router_141311330::Router_141311330(void* p)
-    : tLog(String_0000000140B47220("UdpRouter-%X", this), 1), p100(p), tNatPunch(Text_141311330("Client.GameMaster.NatPunch.Enabled", 34), true, Text_141311330("", 0), 0x11),
+    : tLog(String_0000000140B47220("UdpRouter-%X", this)), p100(p), tNatPunch(Text_141311330("Client.GameMaster.NatPunch.Enabled", 34), true, Text_141311330("", 0), 0x11),
       tViaProxy(Text_141311330("Client.GameMaster.MultiplexViaProxy.Enabled", 43), true, Text_141311330("", 0), 0x11), tPunch(this)
 {
 }
