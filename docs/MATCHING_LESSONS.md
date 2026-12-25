@@ -5768,3 +5768,24 @@ About 370 functions in `queue/attempted/` have a history entry by `port-91923`: 
 `contrib/permute/fastwalk.py VA source.cpp 40` makes the edits of `steps.py`, but compiles 16 at once and ranks them by differing instructions only: 1,500 to 2,000 sources in 40 seconds on four cores, where `walk.py` manages about 80 in
 nine minutes. 40 seconds show whether a function moves at all. It took 0x1403DADD0 from 5 to 3 (the loop's form did the rest). `fastwalk_reduce.py VA good.cpp base.cpp out.cpp` takes back every edit that isn't needed; do that before you
 submit, and label an empty loop that has to stay. The score doesn't know the judge's dropped arguments, so a score above 0 can be EQUAL: ask `match.py --scratch`.
+
+## Finishing old near misses on build 91923 (2r-l35k, 2026-12-25)
+
+- **The callee's body in the unit.** When a function's registers differ around the one call to a constructor or helper of ours that is already verified, put that function's
+  whole body in the unit, its class in an unnamed namespace and the function `__declspec(noinline)`: the compiler then knows which registers the callee leaves alone, as the
+  link did. 0x141290B40 (805 bytes) went from 90 differing lines to equal, 0x141289D00 needs it too. `contrib/callee_body.py TARGET CALLEE` builds such a source from the two
+  recorded ones. It does nothing for the swap of the constant zero and the parameter in the 0x14128DB80 family.
+- **Markers that the port left wrong.** `is marked X but the original uses Y` with no differing instruction is often a folded function or a moved table: the deleting destructor
+  0x1400784A0 is 0x14006E660 now (0x141288780, 0x141289D00), two tables of 0x1402BACD0 had moved. Read the table in the image before you change it, and declare it without its
+  values if the unit's copies stand next to each other.
+- **A drop in size with the right shape can be the new build's own change**: an object 8 bytes larger, one more member, a flag behind a table. Compare the stores one by one.
+- **Parameters that the link replaced by constants**, whose home slots the original still uses for spills: `int nFlags = p_nFlags = 15;` and use the local (0x1402AC100, 716 bytes).
+  Assigning the parameter, or a reference to it, does not do it.
+- **A use that leaves no code**: `if ((int)(long long)this) { for (int nOnce = 1; nOnce; --nOnce) {} }`. The narrowing cast is what makes it count; `if (this)` does nothing (0x1412A6AB0).
+  So when `contrib/automut.py` ends at 0 with a `di:` rewrite, try this in place of its barrier.
+- **Take old steering out first.** Many sources that hold `volatile`, a barrier or `__restrict` from build 95032 are equal without it now, or close (0x14069CFA0, 0x14029F9F0, 0x1400D7530).
+- **A 64-bit seed stored as two halves**: through a union of `unsigned long long` and two `unsigned int` (0x140323D70).
+- **`if (first == last) return;` in front of a loop helper** makes the captured values load after the compare; without it they load before (0x14021D7B0).
+- **`x*x + y*y` with the two products in each other's registers**: `float f = x * x; f += y * y;` (0x1400EEF00). `lea ecx,[rax]; cmp 1; cmp 5` against `sub`: two early returns,
+  `if (n == 1) return false; return n != 5;`, not a switch (0x1400B5C60).
+- **Table entries come in all the time.** A source that only waited for one is equal the day it lands: match.py over your own old near misses again (0x1403AB230, 2,037 bytes).
