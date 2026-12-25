@@ -42,7 +42,7 @@ struct D2SkillsTxt
 {
     char unk0x00[0x70];
     unsigned int dwAuraFilter;              // 0x070
-    short aAuraStat[6];                     // 0x074
+    short wAuraStat[6];                     // 0x074
     int dwAuraLenCalc;                      // 0x080
     int dwAuraRangeCalc;                    // 0x084
     int dwAuraStatCalc[6];                   // 0x088
@@ -54,10 +54,10 @@ struct D2SkillsTxt
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x2D0];
-    int nStateCount;                        // 0x2D0
+    char unk0x00[0x298];
+    int nStateCount;                        // 0x298
     char unk0x2D4[0xFC4];
-    int nItemStatCostCount;                 // 0x1298
+    int nItemStatCostCount;                 // 0x1260
 };
 struct D2DataTablesSlotStrc
 {
@@ -144,7 +144,7 @@ int sub_0000000140420EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     D2SkillsTxt* pSkillsTxt = reinterpret_cast<D2SkillsTxt*>(sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxt || !DATATBLS_IsState(pGame, pSkillsTxt->wAuraTargetState))
         return 0;
-    if (!DATATBLS_IsStat(pGame, pSkillsTxt->aAuraStat[0]))
+    if (!DATATBLS_IsStat(pGame, pSkillsTxt->wAuraStat[0]))
         return 0;
     SkillAuraStats tStats;
     tStats.nSkillId = nSkillId;
@@ -153,7 +153,7 @@ int sub_0000000140420EE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     tStats.state = pSkillsTxt->wAuraTargetState;
     for (int i = 0; i < 6; ++i)
     {
-        tStats.aStat[i] = pSkillsTxt->aAuraStat[i];
+        tStats.aStat[i] = pSkillsTxt->wAuraStat[i];
         tStats.aValue[i] = SKILLS_EvalCalc(pGame, pUnit, pSkillsTxt->dwAuraStatCalc[i], nSkillId, nSkillLevel);
     }
     const int nRange = SKILLS_EvalCalc(pGame, pUnit, pSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
