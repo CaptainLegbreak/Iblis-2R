@@ -283,7 +283,7 @@ extern int g_0000000141DD23B8;   // 0x0000000141DD23B8
 extern int g_000000014190A1C4;   // 0x000000014190A1C4
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 extern unsigned long long g_00000001418FC788;   // 0x00000001418FC788
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
 struct Panel_0000000140C5D790;
 int sub_0000000140C5D810(Panel_0000000140C5D790* pPanel);   // 0x0000000140C5D810
 void sub_00000001405FD830(void* pObject);   // 0x00000001405FD830
@@ -312,7 +312,7 @@ struct D2UIPointStrc
     D2UIPointStrc(int nNewX, int nNewY) : nX(nNewX), nY(nNewY) {}
     D2UIPointStrc operator-() const { return D2UIPointStrc(-nX, -nY); }
 };
-inline D2UIPointStrc operator+(const D2UIPointStrc& a, const D2UIPointStrc& b) { return D2UIPointStrc(a.nX + b.nX, a.nY + b.nY); }
+inline D2UIPointStrc operator+(const D2UIPointStrc& a, const D2UIPointStrc& b) { return D2UIPointStrc(b.nX + a.nX, a.nY + b.nY); }
 struct D2UIRectStrc
 {
     D2UIPointStrc tPosition;                // 0x00
@@ -445,7 +445,7 @@ inline D2UIPointStrc Back3(const D2UIPointStrc& tPoint)
 
 // Keeps the skill panel clear of the other panels, and shows the name and the timer of what it stands for.
 // 0x0000000140C5E050
-void sub_0000000140C5E050(Panel_140C5E050* pThis, long long nUnused2, long long nUnused3, long long nUnused4)
+void sub_0000000140C5E050(Panel_140C5E050* pThis)
 {
     const int nMode = g_0000000141DD23B8;
     Panel_140620140* pHire = UI_GetPanel("HireMenuPanel");
@@ -456,22 +456,20 @@ void sub_0000000140C5E050(Panel_140C5E050* pThis, long long nUnused2, long long 
     {
         D2UIPointStrc tOffset = pThis->tHireOffset;
         if (nBig)
-            tOffset = tOffset + pThis->tHireExtra;
+            tOffset = pThis->tHireExtra + tOffset;
         pThis->MoveBy(!bMoveHire ? Copy(-tOffset) : tOffset);
         pThis->bHireMoved = bMoveHire;
     }
-    // non-original: the flag lives in an unused argument's home, which only changes two scratch registers below
-    bool& bMoveMap = *reinterpret_cast<bool*>(&nUnused4);
-    bMoveMap = nMode == 1 && pThis->bActive;
+    const bool bMoveMap = nMode == 1 && pThis->bActive;
     if (pThis->bMapMoved != bMoveMap)
     {
         D2UIPointStrc tOffset = pThis->tMapOffset;
         if (nBig)
-            tOffset = tOffset + pThis->tMapExtra;
+            tOffset = D2UIPointStrc(tOffset.nX + pThis->tMapExtra.nX, tOffset.nY + pThis->tMapExtra.nY);
         pThis->MoveBy(!bMoveMap ? Copy(-tOffset) : tOffset);
         pThis->bMapMoved = bMoveMap;
     }
-    const bool bMoveChat = sub_00000001400A03E0(6) && pThis->bActive;
+    const bool bMoveChat = g_0000000141DDF000[6] && pThis->bActive;
     if (pThis->bChatMoved != bMoveChat)
     {
         pThis->MoveBy(bMoveChat ? pThis->tChatOffset : Copy(-pThis->tChatOffset));
@@ -491,6 +489,7 @@ void sub_0000000140C5E050(Panel_140C5E050* pThis, long long nUnused2, long long 
             pThis->pPortrait->bRunning = false;
         pThis->bHovered = false;
     }
+    reinterpret_cast<Widget*>(pThis)->SetVisible(!pThis->bDisabled);
     if (static_cast<unsigned int>(pThis->nState) < 8)
     {
         if (pThis->bActive && pThis->pText)
