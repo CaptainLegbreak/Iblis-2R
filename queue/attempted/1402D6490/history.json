@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 06:38:19",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "equal bytes, one prototype: 0x1402D7C70 is bool(Context_1402D7C70*, Position*, bool) in the verified tree; declare it so and submit again",
+  "reason": "verifier (claude) sent it back: equal bytes, one prototype: 0x1402D7C70 is bool(Context_1402D7C70*, Position*, bool) in the verified tree; declare it so and submit again"
+ }
+]

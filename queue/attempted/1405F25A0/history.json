@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 06:38:19",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "equal bytes, two names: 0x1405F31D0 is Ring_1405F31D0::CloseGapFromFront and 0x1405F33A0 is Ring_1405F33A0::CloseGapFromBack in the verified tree; declare them so and submit again",
+  "reason": "verifier (claude) sent it back: equal bytes, two names: 0x1405F31D0 is Ring_1405F31D0::CloseGapFromFront and 0x1405F33A0 is Ring_1405F33A0::CloseGapFromBack in the verified tree; declare them so and submit again"
+ }
+]
