@@ -9,5 +9,15 @@
   "distance": 9,
   "last_problem": "Owner::Create: 9 byte(s) differ, first at +0xc5: ours 48 89 43 10 4c 8d 7b 10 / original 4c 8d 7b 10 4c 89 73 28",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:38:24Z",
+  "released": "2026-12-25 01:40:00Z",
+  "reason": "addresses fixed for 91923 (0x14006E660); left: the effect's vtable store and the zero floats stand a few stores later/earlier. 192 forms of the bases, Param and Callback constructors and 400 random edits do not move it",
+  "compiles": 7,
+  "distance": 9,
+  "last_problem": "Owner::Create: 9 byte(s) differ, first at +0xc5: ours 48 89 43 10 4c 8d 7b 10 / original 4c 8d 7b 10 4c 89 73 28"
  }
 ]
