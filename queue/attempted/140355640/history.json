@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:35:14Z",
+  "released": "2026-12-25 05:50:06Z",
+  "reason": "logic complete, registers differ: ours takes rbp as frame pointer, the original keeps the bit capacity in it; see NOTES.md",
+  "compiles": 1,
+  "distance": 1049,
+  "last_problem": "sub_0000000140355640: ours is 1046 bytes, the original is 997",
+  "best": true
+ }
+]
