@@ -94,7 +94,6 @@ struct Widget
     const char* name;                       // 0x08
     char pad10[0x50 - 0x10];
     bool active;                            // 0x50
-    bool visible;                           // 0x51
     char pad52[6];
     Widget** ppChildren;                    // 0x58
     unsigned long long nChildren;           // 0x60
@@ -157,8 +156,17 @@ struct Key_140C79500
     Key_140C79500() : bFlag(false) {}
 };
 void sub_0000000140C79E50(Panel_140C79500* pPanel);   // 0x0000000140C79E50
-void* sub_0000000140067470();   // 0x0000000140067470
-const char* sub_000000014006C9C0(void* pItem);   // 0x000000014006C9C0
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nIndex, unsigned int nUnitId, unsigned int nUnitType);   // 0x0000000140067470
+// iblis: differs the look-up takes the list, the index, the id and the type (the matched body)
+extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
+extern int g_0000000141DEBCF0;   // 0x0000000141DEBCF0
+const char* CUNIT_GetUnitName(void* pItem);   // 0x000000014006C9C0
+// iblis: differs the same function, seen through the types this unit uses
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x00000001405F7C10
 // iblis: differs the root and the found child are widgets here
 WidgetType* sub_00000001406063D0();   // 0x00000001406063D0
@@ -194,7 +202,7 @@ void sub_0000000140C79500(Panel_140C79500* pPanel)
 {
     pPanel->pSlots = g_0000000141DEBC4C;
     sub_0000000140C79E50(pPanel);
-    const char* szText = sub_000000014006C9C0(sub_0000000140067470());
+    const char* szText = CUNIT_GetUnitName(g_0000000141DEBCF0 ? sub_0000000140067470(&g_0000000141DCF310[1], g_0000000141DEBCEC & 0x7F, g_0000000141DEBCEC, 1) : nullptr);
     Widget* pChild = UI_FindDescendantByName(pPanel, "Title");
     if (pChild)
     {
