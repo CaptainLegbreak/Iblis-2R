@@ -43,8 +43,9 @@ struct D2TxtRowCallback {
 extern void* gpRowFunctorVTable[];   // 0x0000000141639C20
 
 void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x0000000140203F60
+// iblis: differs the same parameters, under the types this unit uses
 
-struct D2DataTables {char prefix[0x38];void*bodyLocLink;char gap1[0x1200-0x40];void*skillLink;char gap2[0x1278-0x1208];D2TxtRowVector tTable;char gap3[0x1360-0x1290];void*itemTypeLink;};
+struct D2DataTables {char prefix[0x38];void*bodyLocLink;char gap1[0x11C8-0x40];void*skillLink;char gap2[0x1240-0x11D0];D2TxtRowVector tTable;};
 
 struct D2DataTablesSlotStrc { D2DataTables* tables; void* other; };
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
@@ -146,15 +147,13 @@ void sub_00000001401FABD0(unsigned char nDataSet)
         { "item10", 9, 0, 0xA8, nullptr },
         { "item10count", 4, 0, 0xAD, nullptr },
         { "item10quality", 4, 0, 0xAE, nullptr },
-        { "TwoHandedOffHandRestrictItemType",15,0,0xD0,&pDataTables->itemTypeLink },
-        { "TwoHandedDamageAsOneHanded",4,0,0xD2,nullptr },
         { "end", 0, 0, 0x00, nullptr },
     };
 
     // Actual supportedCharStats reference keeps publication pointer in the outer lifecycle scope.
         D2TxtRowVector tRows;
         D2TxtRowCallback tCallback(gpRowFunctorVTable, &tRows);
-        DATATBLS_CompileTxt(nDataSet, "charstats", "charstats", "charstats", pTbl, 0xD4, &tCallback);
+        DATATBLS_CompileTxt(nDataSet, "charstats", "charstats", "charstats", pTbl, 0xD0, &tCallback);
 
         D2TxtRowVector tResult;
         D2TxtRowVector_MoveFrom((Array_140207610*)&tResult, (Array_140207610*)&tRows);
