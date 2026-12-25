@@ -73,7 +73,7 @@ struct Initializer_00000001406060E0
     }
 };
 
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 struct Widget_1405FEBE0;
 struct Screen_1405FEBE0;
 Widget_1405FEBE0* sub_00000001405FEBE0(Screen_1405FEBE0* pThis);   // 0x00000001405FEBE0
@@ -95,7 +95,7 @@ void sub_00000001406060E0(Screen_1406060E0* pScreen)
         if (g_0000000141E076A8)
             reinterpret_cast<Manager_1406060E0*>(g_0000000141E076A8)->Send(&pScreen->tMessage);
     }
-    sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pScreen);
+    sub_00000001405FED20((IObject_1405FED20*)pScreen);
     Widget* pChild = pScreen->pCached;
     if (pChild)
     {

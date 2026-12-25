@@ -12,7 +12,7 @@ struct Record_1401B7560
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x11E8];
+    char unk0x00[0x11B0];
     Record_1401B7560* pRecords_11E8;                    // 0x11E8
     unsigned long long nRecords_11F0;
 };
@@ -70,7 +70,7 @@ namespace Known_14028D240
 struct Object_1401B5340;
 struct SkillFormulaContext {
  virtual void* Evaluate(bool,void*); // 0x000000014028D1D0
- virtual void EvaluateOther(unsigned char,unsigned char); // 0x00000001402C20A0
+ virtual void EvaluateOther(unsigned char,unsigned char); // 0x000000014028D6D0
  Object_1401B5340* owner0;Object_1401B5340* owner1;Object_1401B5340* owner2;Object_1401B5340* owner3;Object_1401B5340* owner4;Object_1401B5340* owner5;Object_1401B5340* owner6;
  int level;bool enabled;int skillId,skillLevel;
  void BindOwner(Object_1401B5340* owner){owner0=owner;owner2=owner;owner4=owner;owner5=owner;}
@@ -94,7 +94,17 @@ namespace Known_1400B2DC0
 {
 
 struct Unit;
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* GetUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 
 // The unit's type-specific data, holding a cached pointer to its target unit and that unit's id and type.
 struct UnitData_1400B2DC0
@@ -120,7 +130,7 @@ static __declspec(noinline) void sub_00000001400B2DC0(Unit_1400B2DC0* pUnit)
     D2_ASSERT(pUnit->dwUnitType != 5);
     UnitData_1400B2DC0* pData = pUnit->pUnitData;
     D2_ASSERT(pData);
-    if (pData->pTarget && sub_0000000140067470(pData->nTargetId, pData->nTargetType) != pData->pTarget)
+    if (pData->pTarget && GetUnit_140067470(pData->nTargetId, pData->nTargetType) != pData->pTarget)
         pData->pTarget = nullptr;
 }
 }

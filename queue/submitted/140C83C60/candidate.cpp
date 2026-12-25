@@ -7,7 +7,7 @@ struct Slot_00000001415222E0
 
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 struct Panel_140C76E60;
 void sub_0000000140C76E60(Panel_140C76E60* pPanel);   // 0x0000000140C76E60
 
@@ -56,7 +56,7 @@ struct Widget_140C83C60
 void Widget_140C83C60::sub_0000000140C83C60()
 {
     if (g_0000000141DCF25F)
-        sub_00000001405FED20(g_0000000141E076A8->group, reinterpret_cast<IObject_1405FED20*>(this));
+        sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(this));
     static Initializer_0000000140C83C60 s_tInit;
     --*(int*)g_0000000141E9ACD0;
     sub_0000000140C76E60(pTooltip);
