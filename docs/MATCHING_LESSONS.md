@@ -5789,3 +5789,17 @@ submit, and label an empty loop that has to stay. The score doesn't know the jud
 - **`x*x + y*y` with the two products in each other's registers**: `float f = x * x; f += y * y;` (0x1400EEF00). `lea ecx,[rax]; cmp 1; cmp 5` against `sub`: two early returns,
   `if (n == 1) return false; return n != 5;`, not a switch (0x1400B5C60).
 - **Table entries come in all the time.** A source that only waited for one is equal the day it lands: match.py over your own old near misses again (0x1403AB230, 2,037 bytes).
+
+## All known changes at once for the functions that came back (2r-l32k, 2026-12-25)
+
+`contrib/lane32/scan.py` puts every open function ported from 95032 in /tmp/scan/work, applies each edit it knows (panel table, unit tables, packets, atomics, bodies that are verified by now, moved offsets), compiles each once and writes
+`distance VA size area`, nearest first, to /tmp/scan/result.txt; about 220 functions in two minutes. `offs.py VA` moves a displacement in the source where the listings differ only in it. The scripts look for each other in /root/s, so copy the folder
+there (with `vary.py` from contrib). What its list needed beyond the lines above:
+
+- **A callback stored at +0x80 of the state list where ours calls 0x140255AD0**: the setter is inlined.
+- **Data tables from +0x298 up are 0x38 lower** (0x2D0 to 0x298, 0x1160 to 0x1128, 0x1298 to 0x1260, 0x11E8 to 0x11B0), the ones from +0x1300 up 0x20.
+- **A test of `(flags >> 6) & 1` on a JSON value that the original lacks**: the unsigned and int getters no longer check the kind.
+- **A hash table with a `bool` behind it**: 0x28 bytes where ours has 0x20, and everything after it 8 higher (the session and service classes at 0x14128xxxx).
+- **`mov r8d,1` before 0x1412A3200 and a zero third argument before 0x1410C9270**: the callee lost a parameter.
+- **A long call to `InitAsDefaultInstance` at the end of a generated `AddDesc` that the original lacks**: the message lost its one sub-message; leave the call out.
+- Before you submit a source that has waited in queue/attempted, look for `_ReadWriteBarrier();`, `__restrict` and `volatile` in it: many old ones hold a form that has been refused since. `contrib/lane32/clean.py VA` looks.
