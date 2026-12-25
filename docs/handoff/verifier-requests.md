@@ -192,6 +192,10 @@ How it works:
   Is a labelled barrier in an inlined atomic getter allowed here? I submit nothing with it unless you say yes.
 - 2026-12-25 05:35, 2r-l43k, `tool`, no code from me: two more functions for 2r-l31k's request of 2026-12-24 07:45 (a dropped register argument of a callee that also takes arguments on the stack): 0x1412C51D0
   (344 bytes) and 0x1412C5070 (347 bytes), callee 0x1412C6610 argument 3. The callee returns a struct too, which regargs.py also refuses. Sources in queue/attempted.
+- 2026-12-25 05:55, 2r-l41k, `dropped argument`: 0x14032F5E0 argument 0 (counted from 0). The function is matched and its body never reads rcx (it frees the record in rdx); the Debug build's version gets the game
+  there and passes it on to no one. Used by 0x140383C60 (692 bytes, equal otherwise, docs/handoff/lane41/waiting/140383C60.cpp, which passes pGame as the Debug build does).
+- 2026-12-25 05:55, 2r-l41k, `send back`: 0x140364C80, my own submission, has an unused local in it (`nOwnerId`, set and never read). Please send it back if it isn't verified yet, or replace it: the same source
+  without that local is docs/handoff/lane41/waiting/140364C80.cpp and is EQUAL too.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
