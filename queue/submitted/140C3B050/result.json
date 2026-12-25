@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C3B050",
+ "target": "sub_0000000140C3B050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_140C3B050, Text_140C3B050::SetText, String_140C3B050::String_140C3B050, String_140C3B050::~String_140C3B050, GetTitle_140C3B050, FindTyped_140C3B050"
+ ],
+ "functions_verified": [
+  "0x0000000140C3B050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b50a3c2e730fe1c0bab7af72c4140f9d4697282adf59dda7359f007011ded026",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:35:54",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140C3B050: ours is 617 bytes, the original is 607 bodies not compared (no marker and not used by the target): Length_140C3B050, Text_140C3B050::SetTe",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140C3B050: ours is 617 bytes, the original is 607 bodies not compared (no marker and not used by the target): Length_140C3B050, Text_140C3B050::SetTe"
+  }
+ ]
+}

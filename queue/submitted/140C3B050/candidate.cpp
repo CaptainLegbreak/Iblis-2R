@@ -35,7 +35,7 @@ struct Widget
 struct Entry_00000001405F7C10;
 struct Object_00000001405F7C10;
 Entry_00000001405F7C10* sub_00000001405F7C10(Object_00000001405F7C10* pObject, const char* szName);   // 0x00000001405F7C10
-unsigned char sub_000000014006B290();   // 0x000000014006B290
+extern unsigned char g_0000000141C79044;   // 0x0000000141C79044
 // iblis: differs its value has three cases here, not two
 extern unsigned short g_0000000141C7874C;   // 0x0000000141C7874C
 extern unsigned char g_0000000141D2227E;   // 0x0000000141D2227E
@@ -136,7 +136,7 @@ inline int GetTitle_140C3B050(int nProgress, unsigned char nKind, bool bSecond)
 // 0x0000000140C3B050
 void sub_0000000140C3B050(Widget* pPanel)
 {
-    const unsigned char nDifficulty = sub_000000014006B290();
+    const unsigned char nDifficulty = g_0000000141C79044;
     const bool bSecond = (g_0000000141C7874C >> 2) & 1;
     const unsigned char nKind = g_0000000141D2227E;
     const unsigned char nClass = g_0000000141D2227D;
