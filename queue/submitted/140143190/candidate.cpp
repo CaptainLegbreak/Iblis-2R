@@ -73,22 +73,14 @@ struct Names_140143190
     U64 nCount;                             // 0x10
 };
 
+static inline const float& Clamp_140143190(const float& v, const float& lo, const float& hi) { return v < lo ? lo : hi < v ? hi : v; }
+
 // Sets the volume of every sound category the slider names, from the slider's percent clamped to 0..1.
 // 0x0000000140143190
 void sub_0000000140143190(Names_140143190* pNames, int* pValue)
 {
-    const float oneHome = 1.0f;
-    const float zero = 0.0f;
     float ratio = static_cast<float>(*pValue) / 100.0f;
-    const float ratioHome = ratio;
-    float value;
-    if (ratio < zero)
-        value = zero;
-    else
-    {
-        const volatile float* selected = ratio > 1.0f ? &oneHome : &ratioHome;
-        value = *selected;
-    }
+    const float value = Clamp_140143190(ratio, 0.0f, 1.0f);
     for (const char** ppName = pNames->ppNames, **ppEnd = pNames->ppNames + pNames->nCount; ppName != ppEnd; ++ppName)
     {
         Text32_140143190 name(*ppName);
