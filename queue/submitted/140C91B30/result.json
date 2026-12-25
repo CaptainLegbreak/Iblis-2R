@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C91B30",
+ "target": "sub_0000000140C91B30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, UI_CastWidget, GetKey"
+ ],
+ "functions_verified": [
+  "0x0000000140C91B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5ab725581ea22762cb82c4e2f8eebafee275286262480d7460a9ddb4e320f23d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:47:21",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
