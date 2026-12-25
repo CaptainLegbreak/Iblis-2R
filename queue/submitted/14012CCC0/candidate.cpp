@@ -26,14 +26,19 @@ extern int g_0000000141DD231C;   // 0x0000000141DD231C
 extern unsigned char g_0000000141C79061;   // 0x0000000141C79061
 D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
 // iblis: differs the protected getter returns the player unit, seen here as D2UnitStrc
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int nUnused);   // 0x000000014006C1A0
+int STATLIST_DeactivateTemporaryStates(D2UnitStrc* pUnit, int nUnused);   // 0x000000014006C1A0
 void sub_00000001400B6300(D2UnitStrc* pUnit, int nValue);   // 0x00000001400B6300
-void sub_00000001400CB3B0(sub_00000001400D03A0_Object* pObject);   // 0x00000001400CB3B0
+void sub_00000001400CB3B0(D2UnitStrc* pUnit, int nUnused);   // 0x00000001400CB3B0
 StatRecord* sub_00000001400DD5D0(unsigned char, int); // 0x1400DD5D0
 int GetTotal(StatList*,int,StatRecord*); // 0x000000014020BB70
-void sub_000000014011DF10(D2UnitStrc* pUnit, int nValue, int nExtra);   // 0x000000014011DF10
-void sub_0000000140120D50(char nCode);   // 0x0000000140120D50
+void UNITSND_UpdateUnitSound(D2UnitStrc* pUnit, int nValue, int nExtra);   // 0x000000014011DF10
+void sub_0000000140120D50(void* pPacket, int nSize);   // 0x0000000140120D50
 void sub_0000000140261EE0(Object* o);   // 0x0000000140261EE0
+
+static inline void SendPacket_14012CCC0(unsigned char nPacket)
+{
+    sub_0000000140120D50(&nPacket, sizeof(nPacket));
+}
 
 // Marks the change and, for a living local player in mode 2 whose stat 0xA0000 (record 0xA of its version) is set,
 // clears flag 0x40 and refreshes it (modes, effects and its path record).
@@ -56,13 +61,14 @@ void sub_000000014012CCC0()
     if (!pRecord || !GetTotal(pStats, 0xA0000, pRecord))
         return;
     pPlayer->dwFlagEx &= ~0x40u;
-    if (sub_000000014006C1A0(pPlayer, 3))
+    if (STATLIST_DeactivateTemporaryStates(pPlayer, 3))
     {
-        sub_00000001400CB3B0((sub_00000001400D03A0_Object*)pPlayer);
+        // non-original: 0 stands for the second argument, which the original leaves out.
+        sub_00000001400CB3B0(pPlayer, 0);
         sub_00000001400B6300(pPlayer, 3);
-        sub_000000014011DF10(pPlayer, 3, 0);
+        UNITSND_UpdateUnitSound(pPlayer, 3, 0);
     }
-    sub_0000000140120D50(0x49);
+    SendPacket_14012CCC0(0x49);
     D2_ASSERT(pPlayer->dwUnitType != 5);
     sub_0000000140261EE0(pPlayer->pPath);
 }
