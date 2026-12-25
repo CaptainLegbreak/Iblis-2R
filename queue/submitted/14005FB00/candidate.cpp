@@ -18,9 +18,16 @@ struct Buffer_14005FB00
 	~Buffer_14005FB00();
 };
 
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x000000014005FB00
 Buffer_14005FB00::~Buffer_14005FB00()
 {
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
 	if (nCapacity < 0)
 		return;
 	void* pMemory = pData;
