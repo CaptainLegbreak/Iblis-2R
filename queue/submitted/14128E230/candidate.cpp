@@ -15,18 +15,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
-extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141E3F510)
+    if (!g_pAllocator)
     {
-        g_0000000141E3F448.pVtbl = g_000000014169B820;
-        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141E3F510;
+    return g_pAllocator;
 }
 
 union Tagged14005F1C0
@@ -101,7 +101,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* Slot0();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -175,13 +175,13 @@ template <class Block, class T, class... A> __forceinline SharedRef<T> MakeShare
 struct Source_141314000;
 struct Context_14128E230 { void* p00; void* p08; };
 
-void sub_00000001412D5F70(void* pThis, void* pSource, void* pContext, void* p4, void* p5, void* p6, void* p7, void* p8);   // 0x00000001412D5F70
+void sub_00000001412D5F70(void* pThis, void* pSource, void* pContext, void* p4, unsigned long long p5, unsigned long long p6, unsigned long long p7, unsigned long long p8);   // 0x00000001412D5F70
 
 struct Handler_14128E230
 {
-    char aData[0x3a8];            // 0x00
+    char aData[0x3a0];            // 0x00
 
-    Handler_14128E230(Source_141314000* pSource, Context_14128E230* pOwner, void* p4, void* p5, void* p6, void* p7, void* p8)
+    Handler_14128E230(Source_141314000* pSource, Context_14128E230* pOwner, void* p4, unsigned long long p5, unsigned long long p6, unsigned long long p7, unsigned long long p8)
     {
         sub_00000001412D5F70(this, pSource, &pOwner->p08, p4, p5, p6, p7, p8);
     }
@@ -193,8 +193,8 @@ struct HandlerBlock_14128E230 : RefCount_14128D6C0
     union { Handler_14128E230 tObject; };         // 0x10
 
     template <class... A> HandlerBlock_14128E230(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
-    void Destroy() override;   // 0x0000000141295070
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
+    void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
 
@@ -204,7 +204,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -255,28 +255,40 @@ struct Owner_14128D6C0
     ~Owner_14128D6C0();   // 0x000000014128D6C0
 };
 
-struct List_14128D920
+struct Entry_14128D920;
+struct Vector_14128D920
 {
     void* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
 
-    void Push(Owner_14128D6C0&& tRecord);   // 0x000000014128D920
+    Entry_14128D920& EmplaceBack(const Entry_14128D920& tValue);   // 0x000000014128D920
 };
 
 struct Registry_14128E230
 {
     char pad00[0x48];
-    List_14128D920 tList;         // 0x48
+    Vector_14128D920 tList;         // 0x48
 
-    Handler_14128E230* sub_000000014128E230(Source_141314000* pSource, Context_14128E230* pContext, void* p4, void* p5, void* p6, void* p7, void* p8);
+    Handler_14128E230* sub_000000014128E230(Source_141314000* pSource, Context_14128E230* pContext, void* p4, unsigned long long p5, unsigned long long p6, unsigned long long p7, unsigned long long p8);
+};
+
+// The parameter goes to its uses through a small class with a constructor, which leaves its argument slot free: a register is saved there.
+template <class T> struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
 };
 
 // 0x000000014128E230
-Handler_14128E230* Registry_14128E230::sub_000000014128E230(Source_141314000* pSource, Context_14128E230* pContext, void* p4, void* p5, void* p6, void* p7, void* p8)
+Handler_14128E230* Registry_14128E230::sub_000000014128E230(Source_141314000* pSource, Context_14128E230* pContext, void* p4, unsigned long long p5, unsigned long long p6, unsigned long long p7, unsigned long long p8)
 {
+    ParamHold<void*> t_p4(p4);
+    ParamHold<Context_14128E230*> t_pContext(pContext);
     SharedRef<State_14128E230> tState = MakeShared<RefCountObject<State_14128E230>, State_14128E230>();
-    tState.pObject->tHandler = MakeShared<HandlerBlock_14128E230, Handler_14128E230>(pSource, pContext, p4, p5, p6, p7, p8);
-    tList.Push(Owner_14128D6C0(tState));
+    tState.pObject->tHandler = MakeShared<HandlerBlock_14128E230, Handler_14128E230>(pSource, t_pContext.v, t_p4.v, p5, p6, p7, p8);
+    tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tState))));
     return tState.pObject->tHandler.pObject;
 }
+
