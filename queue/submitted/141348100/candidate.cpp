@@ -28,9 +28,7 @@ struct D2Message1413D68D0Strc
     bool b61;                           // 0x61
     int n64;                            // 0x64
     ProtoString_14132B2C0* p68;         // 0x68
-    long long n70;                      // 0x70
-    long long n78;                      // 0x78
-    int n80;                            // 0x80
+    int n70;                            // 0x70
 };
 
 // Message constructor: empty inline name, shared defaults initialised, then its fields cleared or set to the default string.
@@ -56,8 +54,6 @@ void* sub_0000000141348100(D2Message1413D68D0Strc* pObject)
     pObject->n58 = 0;
     pObject->n64 = 0;
     pObject->p68 = pDefault;
-    pObject->n80 = 0;
     pObject->n70 = 0;
-    pObject->n78 = 0;
     return pObject;
 }
