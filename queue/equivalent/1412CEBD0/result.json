@@ -1,0 +1,38 @@
+{
+ "va": "0x00000001412CEBD0",
+ "target": "WebsocketRpcClient::WebsocketRpcClient",
+ "bytes": 1788,
+ "instructions": 394,
+ "states": 45,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  },
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  },
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  },
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  },
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  },
+  {
+   "callee": "0x0000000141298AF0",
+   "argument": 3
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "time": "2026-12-25 01:37:50Z"
+}
