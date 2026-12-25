@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 06:38:37",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "an unused local (bOne); equal without it, submitted again clean by the verifier",
+  "reason": "verifier (claude) sent it back: an unused local (bOne); equal without it, submitted again clean by the verifier"
+ }
+]
