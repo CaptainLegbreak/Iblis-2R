@@ -29,24 +29,24 @@ struct D2UnitStrc
     int dwUnitId;                           // 0x08
     int mode;                               // 0x0C
     D2MonsterDataStrc* pMonsterData;        // 0x10
-    char unk0x18[0x38 - 0x18];
+    char unk0x18[0x20];
     D2PathStrc* pPath;                      // 0x38
-    char unk0x40[0x88 - 0x40];
+    char unk0x40[0x48];
     struct StatList* stats;                 // 0x88
-    char unk0x90[0x124 - 0x90];
+    char unk0x90[0x94];
     unsigned int dwFlags;                   // 0x124
-    char unk0x128[0x1BD - 0x128];
+    char unk0x128[0x95];
     unsigned char nVersion;                 // 0x1BD
 };
 struct D2AiFindArgsStrc
 {
     D2UnitStrc* pResult;                    // 0x00
     D2UnitStrc* pSecond;                    // 0x08
-    char unk0x10[0x18 - 0x10];
+    char unk0x10[0x8];
     int nDistance;                          // 0x18
     int nSecondDistance;                    // 0x1C
     int nMaxDistance;                       // 0x20
-    char unk0x24[0x30 - 0x24];
+    char unk0x24[0xC];
     int nLifePercent;                       // 0x30
     int nCount;                             // 0x34
     int nLife;                              // 0x38
@@ -57,13 +57,13 @@ int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403B
 int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D8];
-    const unsigned int* pStateMask_310;     // 0x2D8
-    const unsigned int* pStateMask_318;     // 0x2E0
-    char unk0x320[0x3D8 - 0x2E8];
-    const unsigned int* pAiTable;     // 0x3D8
-    char unk0x418[0xF60 - 0x3E0];
-    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0x000[0x310];
+    const unsigned int* pStateMask_310;     // 0x310
+    const unsigned int* pStateMask_318;     // 0x318
+    char unk0x320[0xF0];
+    const unsigned int* pAiTable;     // 0x410
+    char unk0x418[0xB48];
+    int nMonStatsTxtRecordCount;            // 0xF98
 };
 struct D2DataTablesSlotStrc
 {
@@ -71,20 +71,17 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
-int sub_0000000140255A00(D2UnitStrc* pUnit, const unsigned int* pStateMask);   // 0x0000000140255A00
-// iblis: differs the caller tests eax, so the result is an int, and the second argument is a mask of states
 struct Record_1400670E0
 {
     char unk0x00[0x32];
     short nBaseId;                          // 0x32
 };
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
-struct Linked_140067150
+struct Linked_14006CB50
 {
     char unk0x00[5];
     unsigned char nFlags;                   // 0x05
 };
-Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -133,28 +130,31 @@ inline int MONSTERS_GetBaseId(D2UnitStrc* pUnit)
         nId = pRecord->nBaseId;
     return nId;
 }
-inline int MONSTERS_GetValidBaseId(D2GameStrc* pGame, D2UnitStrc* pUnit)
+inline short MONSTERS_GetValidBaseId(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    const int nId = MONSTERS_GetBaseId(pUnit);
-    if (nId < 0 || nId >= DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)
-        return -1;
-    return nId;
+    if (pUnit->dwUnitType == 1)
+    {
+        const int nId = MONSTERS_GetBaseId(pUnit);
+        if (nId >= 0 && nId < DATATBLS_GetDataTables(pGame->nVersion)->nMonStatsTxtRecordCount)
+            return nId;
+    }
+    return -1;
 }
-
-// Search callback: keeps the living ally of two monster kinds, in reach and at 60 percent life or less, that has the least life.
+inline int UNITS_IsDeadMonster(D2UnitStrc* pTarget)
+{
+    return pTarget->dwUnitType == 1 && (pTarget->mode == 0 || pTarget->mode == 12);
+}
+// Search callback of the Zealot: counts the wounded Zealots and Cantors of its side in reach and keeps the weakest.
 // 0x0000000140455F20
 int sub_0000000140455F20(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2AiFindArgsStrc* pArgs)
 {
     if (pUnit == pTarget)
         return 0;
-    if (!pTarget || pTarget->dwUnitType != 1)
+    if (!pTarget || pTarget->dwUnitType != 1 || !sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2)
         return 0;
-    if (!sub_000000014020FD60(pUnit, pTarget) || STATLIST_GetUnitAlignment(pTarget) == 2)
+    if (UNITS_IsDeadMonster(pTarget))
         return 0;
-    if (pTarget->dwUnitType == 1 && (pTarget->mode == 0 || pTarget->mode == 12))
-        return 0;
-    const int nBaseId = MONSTERS_GetValidBaseId(pGame, pTarget);
-    switch ((short)nBaseId)
+    switch (MONSTERS_GetValidBaseId(pGame, pTarget))
     {
     case 235:
     case 238:
@@ -168,10 +168,16 @@ int sub_0000000140455F20(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarg
     if (nLife > 60)
         return 0;
     ++pArgs->nCount;
-    if (pArgs->nLife <= 0 || nLife < pArgs->nLife)
+    if (pArgs->nLife > 0)
     {
-        pArgs->pResult = pTarget;
-        pArgs->nLife = nLife;
+        if (nLife < pArgs->nLife)
+        {
+            pArgs->pResult = pTarget;
+            pArgs->nLife = nLife;
+        }
+        return 0;
     }
+    pArgs->nLife = nLife;
+    pArgs->pResult = pTarget;
     return 0;
 }
