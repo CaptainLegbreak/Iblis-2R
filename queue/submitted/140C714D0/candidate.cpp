@@ -1,6 +1,4 @@
 // 0x0000000140C714D0  selects an entry in a list panel: stores it, refreshes the panel and passes its text on
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -72,6 +70,8 @@ struct Panel_140C714D0
     char pad170[0x3E0 - 0x170];
     List_140C714D0* pList;                  // 0x3E0
     Label_140C714D0* pLabel;                // 0x3E8
+    char pad3F0[0xC];
+    int nIndex;                             // 0x3FC
 
     void Select(Entry_140C714D0* pEntry, int nIndex);
     void SetLabel(const Entry_140C714D0* pEntry)
@@ -95,8 +95,6 @@ void Panel_140C714D0::Select(Entry_140C714D0* pEntry, int nIndex)
     if (!pCurrent || !pEntry)
         return;
     pCurrent->pEntry = pEntry;
-    // Non-original, no code: one more use, which settles the order in which the registers are given out.
-    if (nIndex) { _ReadWriteBarrier(); }
 
     sub_0000000140C9A6A0(pCurrent);
     sub_0000000140C71EB0(nIndex);
@@ -104,7 +102,7 @@ void Panel_140C714D0::Select(Entry_140C714D0* pEntry, int nIndex)
     SetLabel(pEntry);
     if (pList)
     {
-        sub_00000001405FADC0(reinterpret_cast<Widget*>(pList), nIndex, 0);
+        sub_00000001405FADC0(reinterpret_cast<Widget*>(pList), this->nIndex, 0);
         sub_0000000140C71640(0);
         sub_0000000140C71640(1);
     }
