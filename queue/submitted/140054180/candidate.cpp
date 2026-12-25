@@ -111,7 +111,7 @@ __forceinline void Insert(BlzHashTable* pMap, const Element_140B905F0& tPair)
 void sub_0000000140054180()
 {
     {
-        const Element_140B905F0 aPairs[2] = { { "Equipment", 0 }, { "Misc", 1 } };
+        const Element_140B905F0 aPairs[2] = { { "LootFilterEquipmentPanel", 0 }, { "LootFilterMiscItemPanel", 1 } };
         g_0000000141DBBC80.nBucketCount = 8;
         g_0000000141DBBC80.nSize = 0;
         g_0000000141DBBC80.ppBuckets = nullptr;
