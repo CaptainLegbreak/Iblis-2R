@@ -5841,3 +5841,31 @@ there (with `vary.py` from contrib). What its list needed beyond the lines above
 - **`mov r8d,1` before 0x1412A3200 and a zero third argument before 0x1410C9270**: the callee lost a parameter.
 - **A long call to `InitAsDefaultInstance` at the end of a generated `AddDesc` that the original lacks**: the message lost its one sub-message; leave the call out.
 - Before you submit a source that has waited in queue/attempted, look for `_ReadWriteBarrier();`, `__restrict` and `volatile` in it: many old ones hold a form that has been refused since. `contrib/lane32/clean.py VA` looks.
+
+## Old-build sources on 91923, shared handles without a barrier, state in one object (2r-l31k, 2026-12-25)
+
+What the move changed, seen in 30 repairs in 0x140050000 to 0x140200000. Try these first on a source that matched before the move:
+
+- **`D2DataTables` is shorter.** The moncalc table and one 0x20-byte table are gone, so all behind them moved: skills 0x1A0, events 0x1C0, compcode 0x1E0, monai 0x200, colors 0xD50, MonPlace 0xFB8,
+  skill link 0x11C8, charstats 0x1240, overlays count 0x1230, states count 0x298 (0x1401F8B00, 0x1401FA080, 0x1401FABD0). charstats lost its last two columns (record 0xD0).
+- **A state list** has its callback at +0x80, set directly (it was 0x140255AD0), its two lists at +0x90 and +0x98, and its state bits at +0xAF0 (0x140179D00, 0x140185CE0, 0x1401B4C40). A skill's level, owner and
+  charges are at +0x40, +0x4C and +0x54.
+- **0x140067470 and 0x140067700** take the table and the bucket as well: `f(&g_0000000141DCF310[nType], nId & 0x7F, nId, nType)`. A getter without arguments that is gone was inlined: the panel's unit is
+  `g_0000000141DEBCF0 ? GetUnit(g_0000000141DEBCEC, 1) : nullptr` as a `?:`, not as an early return (0x140143DA0).
+- **The scrambled pointer at 0x141DEBBA0** is a plain pointer now, and the byte codec with its table in callbacks is gone (0x140091360, 0x140143DA0).
+- **0x140120D50** takes a packet and its size; its callers build the packet in place, `#pragma pack(1)`, in an inline function of their own, which lets it share a stack slot with another local (0x140147BA0, 0x140199CC0).
+
+Shapes:
+
+- **A global read again after a store to an array element**, where the source had a barrier: the globals are one object. With the flags, the ids and the stack of closed ids as members of one struct at 0x141DEBC30 the
+  compiler reloads by itself (0x140147BA0). Try it before anything else when globals lie close together.
+- **A count kept in a register across a call that was given its object's address**: put the callee's own body in the unit, with its marker and `__declspec(noinline)` (0x140170660 in 0x1404E7DE0 and 0x1404E8BB0,
+  0x1401406C0 in 0x140144720). The original's link step knew what the callee leaves alone.
+- **The shared count's release**: `static int Decrement(long* p) { const int n = _InterlockedExchangeAdd(p, -1); return n - 1; }` compared with 0, for both counts. Everything through one local, or, when the object was
+  handed to a callee, the first test through the member and a local only from `Destroy` on.
+- **A returned handle that is read through rax**: bind it to a `const Shared<T>&` parameter of an inline function (0x1404E8BB0). For a callee with a dropped stack argument, a free function with the result's address written
+  out lets match.py compile the copy without the argument.
+- **A key loaded before the null-bucket test**: `const int n = nKey;` as the first line of the inline `Find(const int& nKey)`; after the test: the same line below it (0x1404EB190, 0x1404EE3E0).
+- **A flag cleared in the middle of a destructor**: a member of its own type, whose destructor clears it, between its neighbours (0x140077490).
+- **`mov reg, [flag]` early and the state stored after it**: take the flag into a `const int` before the store (0x1401660D0).
+- **`if (row->x < 0) Default(u);`** next to an inlined `Default`: the second one is a call of the out-of-line function (0x1400F88A0, 0x1400F79B0).
