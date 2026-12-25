@@ -9,5 +9,16 @@
   "distance": 34,
   "last_problem": "each: 34 byte(s) differ, first at +0x130: ours 3c 40 43 8b 04 8a 48 69 / original 34 40 43 8b 04 8a 48 69",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:33:50Z",
+  "released": "2026-12-25 01:33:59Z",
+  "reason": "4 instructions in another order: the original loads the address of the scale (r9) last, after the other three arguments; the rest is equal. A named constant for the scale (not _mm_set1_ps) and Compose() with by-value parameters and a named result are needed for the registers",
+  "compiles": 7,
+  "distance": 9,
+  "last_problem": "each: 9 byte(s) differ, first at +0x17a: ours 4c 24 20 0f 29 44 24 40 / original 44 24 30 0f 29 44 24 40",
+  "best": true
  }
 ]

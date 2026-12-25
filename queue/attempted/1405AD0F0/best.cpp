@@ -20,6 +20,11 @@ inline Matrix_1405AD0F0 Compose(__m128 vPosition, __m128 qRotation, __m128 vScal
 __m128 sub_00000001406F22C0(unsigned long long nHandle);   // 0x00000001406F22C0
 __m128 sub_00000001406F2330(unsigned long long nHandle);   // 0x00000001406F2330
 
+static const __m128 kOne = { 1.0f, 1.0f, 1.0f, 1.0f };
+struct Vec4 { __m128 v; Vec4(__m128 a) : v(a) {} };
+struct Trs { __m128 p, q, s; };
+inline Matrix_1405AD0F0 Compose2(const Vec4& p, const Vec4& q, const Vec4& s) { return sub_0000000140B51B50(p.v, q.v, s.v); }
+inline Matrix_1405AD0F0 Compose3(__m128 p, __m128 q, __m128 s = kOne) { return sub_0000000140B51B50(p, q, s); }
 struct Attachment_14069B910
 {
     Matrix_1405AD0F0 tLocal;                   // 0x00
@@ -54,7 +59,7 @@ struct Visit_1405AD0F0
     void operator()(const entt::entity nEntity, Attachment_14069B910& tAttachment, Body_1405AD0F0& tBody) const
     {
         tAttachment.SetParent(*pRegistry, nEntity, entt::null);
-        tAttachment.SetLocal(Compose(sub_00000001406F2330(tBody.nHandle), sub_00000001406F22C0(tBody.nHandle), _mm_set1_ps(1.0f)));
+        tAttachment.SetLocal(Compose(sub_00000001406F2330(tBody.nHandle), sub_00000001406F22C0(tBody.nHandle), kOne));
     }
 };
 
