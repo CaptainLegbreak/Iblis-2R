@@ -3,7 +3,7 @@
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-struct Record_14008A1A0
+struct Record_14008A210
 {
     char unk0x00[0x30];
     int nCount30;                             // 0x30
@@ -46,7 +46,7 @@ struct Entry_1402D73A0
     uint8_t nFlag;                          // 0x04
 };
 
-Record_14008A1A0* sub_000000014008A1A0(uint8_t nVersion, int nId); // 0x000000014008A1A0
+Record_14008A210* sub_000000014008A210(uint8_t nVersion, int nId); // 0x000000014008A210
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex); // 0x0000000140214DE0
 
 inline Record_140214DE0* UNITS_GetMonStatsRecord(Unit_1402D73A0* pUnit)
@@ -66,12 +66,12 @@ inline UnitData_1402D73A0* UNITS_GetItemData(Unit_1402D73A0* pUnit)
 // The lists that a unit's id and entry are taken out of.
 struct Lists_1402D73A0
 {
-    char unk0x0000[0x2364];
-    Entry_1402D73A0 aEntries[0x31E];        // 0x2364
-    char unk0x3C54[4];
-    unsigned long long nEntryCount;         // 0x3C58
-    unsigned short aIds[0x640];             // 0x3C60
-    unsigned long long nIdCount;            // 0x48E0
+    char unk0x0000[0x2304];
+    Entry_1402D73A0 aEntries[0x31E];        // 0x2304
+    char unk0x3BF4[4];
+    unsigned long long nEntryCount;         // 0x3BF8
+    unsigned short aIds[0x640];             // 0x3C00
+    unsigned long long nIdCount;            // 0x4880
 };
 
 // Takes the unit's id out of the id list when its owner record has entries, then takes its value and flag
@@ -91,7 +91,7 @@ void sub_00000001402D73A0(Lists_1402D73A0* pLists, Unit_1402D73A0* pUnit)
         nVersion = pUnit->nVersion;
         if (pUnit->dwUnitType == 4 && pUnit->pData && pUnit->pData->nType == 7 && pUnit->pData->nId >= 0)
         {
-            Record_14008A1A0* pOwner = sub_000000014008A1A0(nVersion, pUnit->pData->nId);
+            Record_14008A210* pOwner = sub_000000014008A210(nVersion, pUnit->pData->nId);
             if (pOwner && pOwner->nCount30 > 0)
             {
                 const int nId = UNITS_GetItemData(pUnit)->nId;
@@ -118,11 +118,8 @@ void sub_00000001402D73A0(Lists_1402D73A0* pLists, Unit_1402D73A0* pUnit)
     if (pRecord && pRecord->nFlag13A)
     {
         Record_140214DE0* pOwn = UNITS_GetMonStatsRecord(pUnit);
-        int nValue;
-        if (!pOwn)
-            nValue = 0;
-        else
-            nValue = pOwn->nValueA;
+        D2_ASSERT(pOwn);
+        int nValue = pOwn->nValueA;
         const uint8_t nFlag = pRecord->nFlag13A;
         Entry_1402D73A0* const pEnd = pLists->aEntries + pLists->nEntryCount;
         --pLists->nEntryCount;
