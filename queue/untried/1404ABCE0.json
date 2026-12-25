@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-25 01:30:47Z",
   "reason": "function-local static of 0x158 zeroed bytes with an atexit destructor; the image alternates two zero registers across the stores"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-25 06:17:23Z",
+  "reason": "matching moves to Iblis-2R-Debug"
  }
 ]

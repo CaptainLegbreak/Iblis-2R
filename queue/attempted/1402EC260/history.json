@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:34:13Z",
+  "released": "2026-12-25 06:17:23Z",
+  "reason": "One order: the original stores nArg3 (+0x20) before the null at +0x48, ours after; same size. All 840 orders of the seven assignments, an inline SetArgs and C++17 tried. Debug names it in Event.cpp (line 1043).",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "sub_00000001402EC260: 6 byte(s) differ, first at +0x50: ours 4c 89 40 48 89 48 20 41 / original 89 48 20 4c 89 40 48 41",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:34:13Z",
+  "released": "2026-12-25 06:17:23Z",
+  "reason": "Same size and instructions, registers: the original has the object in rdi and the reference count in rbx, and saves rbp without using it.",
+  "compiles": 1,
+  "distance": 31,
+  "last_problem": "sub_00000001405DE130: 31 byte(s) differ, first at +0x1: ours 56 48 83 ec 40 48 8b 31 / original 57 48 83 ec 40 48 8b 39",
+  "best": true
+ }
+]

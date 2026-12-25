@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:34:13Z",
+  "released": "2026-12-25 06:17:23Z",
+  "reason": "Same size, registers: the original walks the handlers in rcx, ours in rax. Helper, loop with break, returns inside the loop all give rax.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001402F45C0: ours is 221 bytes, the original is 214",
+  "best": true
+ }
+]
