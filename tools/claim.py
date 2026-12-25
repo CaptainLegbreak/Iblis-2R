@@ -54,7 +54,7 @@ ap.add_argument('--fresh', action='store_true', help='only functions nobody has 
 ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
 ap.add_argument('--waiting', action='store_true', help='only functions whose last two attempts stopped at the same place '
                 '(for a new idea or a tool change)')
-ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
+ap.add_argument('--rework', metavar='VA', nargs='+', help='claim verified functions to rewrite their sources closer to the original '
                 'form; the verified source stays until the new one verifies')
 ap.add_argument('--order', choices=('bottom-up', 'size'), help='hand-out order for this claim (default: claim_order '
                 'in build/config.json, bottom-up)')
@@ -115,11 +115,13 @@ def apply():
         if state == 'claimed' and expired(info):
             release(info['va'], 'claim expired after %g hours' % CLAIM_HOURS, expired_claim=True)
     if a.rework:
-        va = va_key(a.rework)
-        st = queue_state().get(va)
-        if not st or st[0] != 'matched':
-            die('%s is not verified: --rework is for improving a verified source (claim open functions with --va)' % va)
-        cands = [(functions()[va]['size'], va, {}, 0)]
+        want, st = list(dict.fromkeys(va_key(v) for v in a.rework)), queue_state()
+        if len(want) > room:
+            die('at most %d functions at a time: %s holds %d, so it can take %d more' % (CLAIM_SIZE, chat, len(held), room))
+        for va in want:
+            if va not in st or st[va][0] != 'matched':
+                die('%s is not verified: --rework is for improving a verified source (claim open functions with --va)' % va)
+        cands = [(functions()[va]['size'], va, {}, 0) for va in want]
     elif a.va:
         want = list(dict.fromkeys(va_key(v) for v in a.va))
         if len(want) > room:
