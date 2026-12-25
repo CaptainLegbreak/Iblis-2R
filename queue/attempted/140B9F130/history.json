@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:39:42Z",
+  "released": "2026-12-25 05:57:18Z",
+  "reason": "same instructions, one stack slot shared where the original has two; see NOTES.md",
+  "compiles": 20,
+  "distance": 1002,
+  "last_problem": "Ring_140B9FDF0::PushBack: ours is 404 bytes, the original is 407",
+  "best": true
+ }
+]
