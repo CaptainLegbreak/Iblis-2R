@@ -6,7 +6,6 @@ struct RefCount_00000001412C4510
 {
     void** pVtbl;
     volatile long nUses;
-    long nWeaks;
 };
 
 inline bool IncrementIfNonZero_00000001412C4510(RefCount_00000001412C4510* pRep)

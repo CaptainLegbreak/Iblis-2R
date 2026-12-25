@@ -161,8 +161,6 @@ struct RepeatedPtrField_14135C5B0
 {
     void** elements_;               // 0x00
     int current_size_;              // 0x08
-    int allocated_size_;            // 0x0C
-    int total_size_;                // 0x10
 
     static Message_000000014135BF30* cast(void* element) { return reinterpret_cast<Message_000000014135BF30*>(element); }
     static void Merge(const Message_000000014135BF30& from, Message_000000014135BF30* to) { to->MergeFrom(from); }
@@ -189,7 +187,6 @@ struct Message_14135C5B0
     const void* pVtbl;                          // 0x00
     void* _unknown_fields_[5];                  // 0x08
     unsigned int _has_bits_[1];                 // 0x30
-    int _cached_size_;                          // 0x34
     RepeatedPtrField_14135C5B0 f38_;            // 0x38
 
 
