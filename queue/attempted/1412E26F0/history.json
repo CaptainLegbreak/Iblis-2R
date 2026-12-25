@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 04:53:05Z",
+  "released": "2026-12-25 05:43:50Z",
+  "reason": "LobbyV1Impl::SendChatMessage. Best form passes the iterator by value with its own copy constructor, which gives the size and stack order; left are `cmp [rsp+70h],0` (ours goes through rax) and the store of the string pointer before the allocator is loaded. The siblings 0x1412E1570 and 0x1412E1900 are matched.",
+  "compiles": 6,
+  "distance": 1016,
+  "last_problem": "LobbyV1Impl::SendChatMessage: ours is 488 bytes, the original is 472",
+  "best": true
+ }
+]

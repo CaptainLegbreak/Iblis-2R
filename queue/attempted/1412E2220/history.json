@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 04:53:05Z",
+  "released": "2026-12-25 05:43:50Z",
+  "reason": "LobbyV1Impl::SetLobbyMetaInfo (name from the Debug build). Four instructions are in another order in the request's constructor: `lea rax,[rbp-59h]` and `mov rax,[r12]` come earlier in the original. Reading the list through a reference (or a lambda with [&]) puts `this` in r14 and the index in r15 as wanted but moves those two; without it only the two registers are swapped (26 lines). Its twin 0x1412E24A0 is matched with the plain source. Tried about 400 forms of the loop, the error branches, the end, an empty loop at 49 places and 40 s of fastwalk.",
+  "compiles": 14,
+  "distance": 26,
+  "last_problem": "LobbyV1Impl::SetLobbyMetaInfo: 32 byte(s) differ, first at +0x107: ours 4c 89 7d b7 48 8d 45 a7 / original 48 8d 45 a7 4c 89 7d b7",
+  "best": true
+ }
+]

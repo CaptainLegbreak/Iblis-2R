@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 04:53:05Z",
+  "released": "2026-12-25 05:43:50Z",
+  "reason": "LobbyV1Impl::CreateTemporaryLobby. 12 lines left: the original makes the address of the shared vtable again where ours keeps it in rdi, and wants this in r15, the request in r13, the list in r12. The siblings 0x1412E24A0 and 0x1412E1050 are matched and give all the types. Tried reference and value forms of the list, constructor orders, an empty loop at 39 places.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "LobbyV1Impl::CreateTemporaryLobby+0x93: g_0000000141711EF8 is marked 0x141711ef8 but the original uses 0xf8739c1f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look ",
+  "best": true
+ }
+]
