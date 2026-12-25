@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the pass that leaves a dropped register argument out of a call (tools/regargs.py). Run after any change to it.
 
-0x14023CDA0 calls FOG_DisplayHalt twice, whose second argument (rdx) the reviewed table drops; two more follow it.
+0x1401F7C30 calls FOG_DisplayHalt twice, whose second argument (rdx) the reviewed table drops; two more follow it.
 1. The right source is EQUAL, and the result names the argument.
 2. Must fail, each a small mistake in the same source: another value in the first, third or fourth argument, the arguments on
    either side of the dropped one swapped, the two after it swapped, an argument that is left out by the source itself.
@@ -18,8 +18,8 @@ sys.path.insert(0, HERE)
 from common import *
 import ltcg, match, regargs, standin
 
-VA, CALLEE = '0x14023CDA0', 0x1407C0350
-BASE = open(os.path.join(HERE, 'regargs_tests', 'left_14023CDA0.cpp')).read()
+VA, CALLEE = '0x1401F7C30', 0x14074FB60
+BASE = open(os.path.join(HERE, 'regargs_tests', 'left_1401F7C30.cpp')).read()
 tmp, fails, img = tempfile.mkdtemp(prefix='iblis-regargs-test-'), [], Image(settings()['image'])
 CALL = '6, nullptr, FOG_GetReturnAddress(), 0'
 
@@ -115,8 +115,8 @@ try:
     left_as_it_is = 'without the dropped register arguments: not tried'
     for what, old, new in (
             ('a call in the place of the dropped argument', CALL, '6, FOG_GetReturnAddress(), FOG_GetReturnAddress(), 0'),
-            ('a body in the unit', 'struct Item_14023CDA0', 'inline void FOG_DisplayHalt(int n, const char* a, const char* b, int c) { if (n) exit(n); }\nstruct Item_14023CDA0'),
-            ('two functions of the name', 'struct Item_14023CDA0', 'void FOG_DisplayHalt(int, const char*, const char*, int, int);\nstruct Item_14023CDA0')):
+            ('a body in the unit', 'struct Item_1401F7C30', 'inline void FOG_DisplayHalt(int n, const char* a, const char* b, int c) { if (n) exit(n); }\nstruct Item_1401F7C30'),
+            ('two functions of the name', 'struct Item_1401F7C30', 'void FOG_DisplayHalt(int, const char*, const char*, int, int);\nstruct Item_1401F7C30')):
         res = run(BASE.replace(old, new, 1))
         if res['status'] in ('EQUAL', 'INCONSISTENT') or left_as_it_is not in str(res['problems']):
             fails.append('6: %s: %s %s' % (what, res['status'], str(res['problems'])[:400]))

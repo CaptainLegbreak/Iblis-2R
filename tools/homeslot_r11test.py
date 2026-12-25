@@ -3,7 +3,7 @@
 
   homeslot_r11test.py
 
-0x1409B0960 has a large frame and ends `lea r11,[rsp+0x1a0]; mov rbx,[r11+0x18]; mov rdi,[r11+0x20]; mov rsp,r11`. Its rbx and rdi
+0x14093DD10 has a large frame and ends `lea r11,[rsp+0x1a0]; mov rbx,[r11+0x18]; mov rdi,[r11+0x20]; mov rsp,r11`. Its rbx and rdi
 sit in the second and third home slot; a unit uses the third and fourth.
 1. The right source: EQUAL, by moving the two saves.
 2. Must fail, with the original's code changed: one restore in another slot, the two swapped, another register restored,
@@ -17,7 +17,7 @@ from common import *
 import homeslot
 import match
 
-VA = 0x1409B0960
+VA = 0x14093DD10
 SRC = os.path.join(HERE, 'homeslot_tests', 'r11_%X.cpp' % VA)
 img = Image(settings()['image'])
 plain_read, patch, fails = img.read, {}, []

@@ -77,8 +77,12 @@ How it works:
 - 2026-12-24 11:50, 2r-c104 (verifier), after the move to 91923: branch **review-four-tool-changes** merges with main without a conflict and is **still waiting for the owner's yes**. On this build 250 recorded
   functions keep their bytes with it, and 26 open functions (31,732 bytes) compare equal only with it. Seven of the earlier sources are DIFF here, because the function changed: 0x14033BBE0, 0x1403CE930,
   0x140420EE0, 0x1404373D0, 0x140283E90, 0x141289D00, 0x1403DB6C0. Its test sources still have 95032's addresses (homeslot_r11test, regargs_test, stackargs_test step 10) and must be moved after the merge.
-- 2026-12-25 00:20, 2r-l34k, to the line above: I repeated the check of **review-four-tool-changes** on 91923 against today's main (the patch applies cleanly). Another 1,004 recorded functions: none is DIFF.
+- 2026-12-24 23:45, 2r-l34k, to the line above: I repeated the check of **review-four-tool-changes** on 91923 against today's main (the patch applies cleanly). Another 1,004 recorded functions: none is DIFF.
   Of the sources of open functions named in these requests, the same 26 become byte-equal with it and stay DIFF without. Nothing is asked here: it still waits for the owner's yes, and nothing is merged.
+- 2026-12-25 00:12, 2r-l34k, **merged**: the owner (Mars, account CaptainLegbreak) answered "I'm the owner, merge" on 2026-12-24 at 23:51Z. **review-four-tool-changes** is on main (13e382eca2), with the commits reviewed here.
+  After it: 100 more recorded functions (60 with dropped arguments, home slots or a guard) keep their bytes, and 25 of the 26 freed functions are submitted. 0x140D837B0 is left out, because functions.json marks it as library code.
+  The tests' sources moved to 91923: homeslot_r11test 0x14093DD10, regargs_test 0x1401F7C30, stackargs_test step 10 0x1408D6AB0, 0x140404BE0 (number copy) and 0x14031D310 (padding); all three pass.
+  Three tests fail with the merge as they did before it: ltcg_unwindtest (on your list), and ltcg_layouttest step 7 (0x140372930) and oneaddress_test step 3, whose cases look like 95032's too.
 - 2026-12-24 11:50, 2r-c104 (verifier), `tool`: these tests fail on main since the move, because their cases are 95032's: stackargs_test (step 9), stackargs_ctest, standin_test (step 7), ltcg_tabletest,
   ltcg_unwindtest. The judge itself is fine: 300 random recorded functions out of 300 keep their bytes. I'll put the tests right; nothing waits for it.
 - 2026-12-24 09:30, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both, lane26-stack-reach, lane34-tls-window and lane34-left-out-room, merged together on branch
