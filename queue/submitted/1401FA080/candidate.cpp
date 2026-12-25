@@ -65,15 +65,13 @@ struct D2DataTablesStrc
     Table_1401FA080 tTable_168;                 // 0x168
     char unk0x188[0x18];
     Table_1401FA080 tTable_1A0;                 // 0x1A0
-    char unk0x1C0[0x18];
-    Table_1401FA080 tTable_1D8;                 // 0x1D8
-    Table_1401FA080 tTable_1F8;                 // 0x1F8
-    Table_1401FA080 tTable_218;                 // 0x218
-    Table_1401FA080 tTable_238;                 // 0x238
-    char unk0x258[0xB30];
-    Table_1401FA080 tTable_D88;                 // 0xD88
-    char unk0xDA8[0x248];
-    Table_1401FA080 tTable_FF0;                 // 0xFF0
+    Table_1401FA080 tTable_1C0;                 // 0x1C0
+    Table_1401FA080 tTable_1E0;                 // 0x1E0
+    Table_1401FA080 tTable_200;                 // 0x200
+    char unk0x220[0xB30];
+    Table_1401FA080 tTable_D50;                 // 0xD50
+    char unk0xD70[0x248];
+    Table_1401FA080 tTable_FB8;                 // 0xFB8
 };
 struct D2DataTablesSlotStrc { D2DataTablesStrc* pDataTables; void* pUnused; };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
@@ -145,9 +143,9 @@ void sub_00000001401FA080(unsigned char nVersion)
     pDataTables->tTable_E0.tRecords.size = 0;
     sub_0000000140206C90(&pDataTables->tTable_E0.tRecords);
     FreeLinkTable(pDataTables->tTable_E0.pLinkTable);
-    pDataTables->tTable_218.tRecords.size = 0;
-    sub_0000000140206C90(&pDataTables->tTable_218.tRecords);
-    FreeLinkTable(pDataTables->tTable_218.pLinkTable);
+    pDataTables->tTable_1E0.tRecords.size = 0;
+    sub_0000000140206C90(&pDataTables->tTable_1E0.tRecords);
+    FreeLinkTable(pDataTables->tTable_1E0.pLinkTable);
     pDataTables->tTable_0.tRecords.size = 0;
     Shrink(reinterpret_cast<IntArray_1401FA080*>(&pDataTables->tTable_0.tRecords));
     FreeLinkTable(pDataTables->tTable_0.pLinkTable);
@@ -163,21 +161,21 @@ void sub_00000001401FA080(unsigned char nVersion)
     pDataTables->tTable_80.tRecords.size = 0;
     sub_0000000140206C90(&pDataTables->tTable_80.tRecords);
     FreeLinkTable(pDataTables->tTable_80.pLinkTable);
-    pDataTables->tTable_D88.tRecords.size = 0;
-    sub_0000000140206C90(&pDataTables->tTable_D88.tRecords);
-    FreeLinkTable(pDataTables->tTable_D88.pLinkTable);
+    pDataTables->tTable_D50.tRecords.size = 0;
+    sub_0000000140206C90(&pDataTables->tTable_D50.tRecords);
+    FreeLinkTable(pDataTables->tTable_D50.pLinkTable);
     pDataTables->tTable_A0.tRecords.size = 0;
     sub_0000000140206C90(&pDataTables->tTable_A0.tRecords);
     FreeLinkTable(pDataTables->tTable_A0.pLinkTable);
     pDataTables->tTable_C0.tRecords.size = 0;
     sub_0000000140206C90(&pDataTables->tTable_C0.tRecords);
     FreeLinkTable(pDataTables->tTable_C0.pLinkTable);
-    pDataTables->tTable_238.tRecords.size = 0;
-    sub_00000001402068B0(&pDataTables->tTable_238.tRecords);
-    FreeLinkTable(pDataTables->tTable_238.pLinkTable);
-    pDataTables->tTable_FF0.tRecords.size = 0;
-    sub_00000001402068B0(&pDataTables->tTable_FF0.tRecords);
-    FreeLinkTable(pDataTables->tTable_FF0.pLinkTable);
+    pDataTables->tTable_200.tRecords.size = 0;
+    sub_00000001402068B0(&pDataTables->tTable_200.tRecords);
+    FreeLinkTable(pDataTables->tTable_200.pLinkTable);
+    pDataTables->tTable_FB8.tRecords.size = 0;
+    sub_00000001402068B0(&pDataTables->tTable_FB8.tRecords);
+    FreeLinkTable(pDataTables->tTable_FB8.pLinkTable);
     pDataTables->tTable_118.tRecords.size = 0;
     sub_0000000140206C90(&pDataTables->tTable_118.tRecords);
     FreeLinkTable(pDataTables->tTable_118.pLinkTable);
@@ -185,12 +183,9 @@ void sub_00000001401FA080(unsigned char nVersion)
     sub_0000000140206C90(&pDataTables->tTable_168.tRecords);
     FreeLinkTable(pDataTables->tTable_168.pLinkTable);
     pDataTables->tTable_1A0.tRecords.size = 0;
-    sub_0000000140206C90(&pDataTables->tTable_1A0.tRecords);
+    sub_00000001402068B0(&pDataTables->tTable_1A0.tRecords);
     FreeLinkTable(pDataTables->tTable_1A0.pLinkTable);
-    pDataTables->tTable_1D8.tRecords.size = 0;
-    sub_00000001402068B0(&pDataTables->tTable_1D8.tRecords);
-    FreeLinkTable(pDataTables->tTable_1D8.pLinkTable);
-    pDataTables->tTable_1F8.tRecords.size = 0;
-    sub_00000001402068B0(&pDataTables->tTable_1F8.tRecords);
-    FreeLinkTable(pDataTables->tTable_1F8.pLinkTable);
+    pDataTables->tTable_1C0.tRecords.size = 0;
+    sub_00000001402068B0(&pDataTables->tTable_1C0.tRecords);
+    FreeLinkTable(pDataTables->tTable_1C0.pLinkTable);
 }
