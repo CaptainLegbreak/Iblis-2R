@@ -67,7 +67,7 @@ struct JsonObject
 static __forceinline void ReadInt(JsonValue& tObject, const char* szName, int& nValue)
 {
     const JsonMemberIterator<true> t = tObject.FindMember(szName);
-    if (t != tObject.MemberEnd() && t->value.IsInt())
+    if (t != tObject.MemberEnd())
         nValue = t->value.GetInt();
 }
 
