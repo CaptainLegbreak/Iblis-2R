@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DDD40",
+ "target": "sub_00000001403DDD40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetUnitType, UNITS_GetAnimMode, UNITS_GetClassId, UNITS_GetVersion, UNITS_CheckFlag, UNITS_CheckFlagEx, UNITS_IsDead, MONSTERS_GetData, MONSTERS_CheckMonsterFlag, MONSTERS_GetInfo, SUNIT_GetGameInfo, UNITS_GetX, UNITS_GetY, UNITS_GetEvents, EVENT_RemoveAll, MONSTERS_CheckTypeFlag, MONSTERS_GetAiControl, AI_GetParam, AI_SetParam, UNITS_SetFlagEx, STATES_CheckCorpseState, SKILLS_CanUseCorpse"
+ ],
+ "functions_verified": [
+  "0x00000001403DDD40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x341",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f0c8f25827ee40393d076c6ae40d70157e917d15c23f7b4ced617a8bb2ea43ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:14:36",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
