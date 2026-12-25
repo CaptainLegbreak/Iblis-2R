@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403EDE80",
+ "target": "ACT3Q2_Callback14_PlayerJoinedGame",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, D2OptionalBoolStrc::D2OptionalBoolStrc, UNITS_GetQuestFlags, ACT3Q2_DeleteKhalimItems, ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403EDE80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x125",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "125c55e272a8c1f7fd5686cd12636eb771445d4ec9d88c86f46440a4dbdbea5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:23:03",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:43:35Z",
+   "released": "2026-12-24 03:50:52Z",
+   "reason": "only the order of two assert blocks differs (type assert of the difficulty loop before the null assert); body equal; see NOTES.md",
+   "compiles": 37,
+   "distance": 1021,
+   "last_problem": "ACT3Q2_Callback14_PlayerJoinedGame: ours is 364 bytes, the original is 340",
+   "best": true
+  }
+ ]
+}
