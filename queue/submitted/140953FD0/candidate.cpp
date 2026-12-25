@@ -63,6 +63,10 @@ bool sub_00000001409588D0(Object_140953FD0* pThis, void* pContext, Flags_140953F
 
 static inline View_140953FD0 MakeView(const void* pData, unsigned int nSize, unsigned int nKind)
 {
+    // non-original: an empty loop that leaves no code, for the order in which the last view's size is read and its address stored.
+    for (int nOnce = 1; nOnce < 2; ++nOnce)
+    {
+    }
     View_140953FD0 tView;
     tView.pData = pData;
     tView.nSize = nSize;
