@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001405AEE40",
+ "target": "traverse",
+ "bytes": 541,
+ "instructions": 116,
+ "states": 15,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "time": "2026-12-25 01:34:05Z"
+}
