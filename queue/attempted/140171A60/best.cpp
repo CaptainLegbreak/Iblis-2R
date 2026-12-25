@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nNew, long nOld);
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedCompareExchange, _InterlockedExchangeAdd)

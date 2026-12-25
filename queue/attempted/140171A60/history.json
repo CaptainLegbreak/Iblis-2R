@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source.",
   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source."
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:51:22Z",
+  "released": "2026-12-25 04:57:14Z",
+  "reason": "exact without the barrier (it was only declared); what is left is the volatile on the state byte: the image has movzx eax,[+0xC8]; cmp al,4 and a plain read folds into cmp byte [..],4 (190 forms, empty loops included)",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): RefCount_140171A60::IncrementIfNonZero, RefCount_140171A60::Release, Handle_14089E520::~Handle_14089E520, Items_140171A60::begin, Items_140171A60::end, Entries_140171A60::end, Resource_1408869A0::AddRef, Resource_1408869A0::GetItems, Resour",
+  "best": true
  }
 ]
