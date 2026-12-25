@@ -66,19 +66,59 @@ void Clear(void* pObject);   // 0x0000000140064970
 struct Pool_140063E90;
 Pool_140063E90* sub_0000000140063E90(Pool_140063E90* pPool);   // 0x0000000140063E90
 struct Object_0000000140755B80;
-bool sub_0000000140758270(Object_0000000140755B80* pObject, void* p2, void* p3, void* p4);   // 0x0000000140758270
+void* sub_0000000140758270(Object_0000000140755B80* pObject, void* pStream);   // 0x0000000140758270
+// iblis: differs the document and the stream are under the types this unit names
 // A JSON document.
 struct JsonDocument
 {
     JsonObject tRoot;                       // 0x00
     char unk0x10[0x10];
-    char aAllocator[0x38];                  // 0x20
+    char aAllocator[0x30];                  // 0x20
+    int nParseError;                        // 0x50
+    char unk0x54[0x4];
+
+    __forceinline bool HasParseError() const { return nParseError != 0; }
 
     __forceinline JsonDocument() { sub_0000000140063E90(reinterpret_cast<Pool_140063E90*>(this)); }
     __forceinline ~JsonDocument()
     {
         Clear(this);
         sub_0000000140064AF0(reinterpret_cast<Object_140064AF0*>(aAllocator));
+    }
+};
+
+// RapidJSON's stream over a block of memory.
+struct MemoryStream
+{
+    const char* src_;                       // 0x00
+    const char* begin_;                     // 0x08
+    const char* end_;                       // 0x10
+    unsigned long long size_;               // 0x18
+
+    __forceinline MemoryStream(const char* const& src, unsigned long long size) : src_(src), begin_(src), end_(size + src), size_(size) {}
+    __forceinline char Peek() const { return src_ == end_ ? '\0' : *src_; }
+    __forceinline char Take() { return src_ == end_ ? '\0' : *src_++; }
+};
+
+// The memory stream with eight bytes behind it that nothing here reads.
+struct MemoryFile
+{
+    MemoryStream tStream;                   // 0x00
+    long long unk0x20;                      // 0x20
+
+    __forceinline MemoryFile(const char* src, unsigned long long size) : tStream(src, size) {}
+};
+
+// RapidJSON's input stream for UTF-8: skips the byte order mark.
+struct EncodedInputStream
+{
+    MemoryStream& is_;                      // 0x00
+
+    __forceinline EncodedInputStream(MemoryStream& is) : is_(is)
+    {
+        if (static_cast<unsigned char>(is_.Peek()) == 0xEFu) is_.Take();
+        if (static_cast<unsigned char>(is_.Peek()) == 0xBBu) is_.Take();
+        if (static_cast<unsigned char>(is_.Peek()) == 0xBFu) is_.Take();
     }
 };
 struct VfxRules;
@@ -100,12 +140,16 @@ struct BackInserter_14059C390 { Array_0000000140492A60* pArray; };
 BackInserter_14059C390* sub_000000014059C390(BackInserter_14059C390* pResult, const JsonValue* pFirst, const JsonValue* pLast, Array_0000000140492A60* pArray, int nUnused);   // 0x000000014059C390
 // iblis: differs the entries, the array and the empty callable (written as 0) are under the types this unit names
 void sub_000000014059C100(Array_0000000140492A60* pArray);   // 0x000000014059C100
+struct MemoryStream;
 struct FileSource
 {
+    __forceinline MemoryStream Open() const;
+
     void* p00;                              // 0x00
     void* p08;                              // 0x08
-    void* p10;                              // 0x10
+    unsigned long long nSize;               // 0x10
 };
+__forceinline MemoryStream FileSource::Open() const { return MemoryStream(static_cast<const char*>(p08), nSize); }
 struct Loader_14059A570
 {
     FileSource* pSource;                    // 0x00
@@ -113,18 +157,22 @@ struct Loader_14059A570
 
 // Loads which effects an attack shows: for an attempt, a hit and a miss, with and without blood, and on which bones.
 // 0x000000014059A570
-void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
+void sub_000000014059A570(void* pUnused, Loader_14059A570* pLoader)
 {
-    void** ppPath = p_ppPath;
     JsonDocument tDocument;
-    void* const pPath = *ppPath;
-    void* const p10 = pLoader->pSource->p10;
-    void* const p08 = pLoader->pSource->p08;
-    if (!sub_0000000140758270(reinterpret_cast<Object_0000000140755B80*>(&tDocument), p08, p10, pPath))
-        return;
-    It tFound;
-    ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
+    const FileSource* pSource = pLoader->pSource;
     {
+        const char* const pData = static_cast<const char*>(pSource->p08);
+        const char* const& pBytes = pData;   // non-original: read through a reference, for the order of the two loads
+        MemoryFile tFile(pBytes, pSource->nSize);
+        EncodedInputStream tStream(tFile.tStream);
+    sub_0000000140758270(reinterpret_cast<Object_0000000140755B80*>(&tDocument), &tStream);
+    }
+    if (tDocument.HasParseError())
+        return;
+    {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackAttemptVfxBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -134,6 +182,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackSuccessVfxBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -143,6 +193,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackFailVfxBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -152,6 +204,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackAttemptVfxNoBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -161,6 +215,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackSuccessVfxNoBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -170,6 +226,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     {
+        It tFound;
+        ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
         const It t = FindAt(&tDocument.tRoot, "attackFailVfxNoBlood", tFound);
         if (t != MemberEnd(&tDocument.tRoot))
         {
@@ -179,6 +237,8 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
         }
     }
     sub_0000000140492A60(&g_0000000141D37E28);
+    {
+    It tFound;
     It t = FindAt(&tDocument.tRoot, "defaultVfxBones", tFound);
     if (!(t == MemberEnd(&tDocument.tRoot)))
     {
@@ -188,5 +248,6 @@ void sub_000000014059A570(void** p_ppPath, Loader_14059A570* pLoader)
     else
     {
         sub_000000014059C100(&g_0000000141D37E28);
+    }
     }
 }
