@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140277910",
+ "target": "Owner_140277910::sub_0000000140277910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_140277910::Element_140277910, Erase_140277910"
+ ],
+ "functions_verified": [
+  "0x0000000140277910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0fc35c0e0e6f1192588ea13ad84d8568123c2cb68755ccbbe75564e1e21c2dc0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:22:31",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Owner_140277910::sub_0000000140277910: ours is 337 bytes, the original is 333 bodies not compared (no marker and not used by the target): operator new, Element_",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Owner_140277910::sub_0000000140277910: ours is 337 bytes, the original is 333 bodies not compared (no marker and not used by the target): operator new, Element_"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // iblis: std:c++17
-// Resizes the owner's array of 0x78-byte records, setting up the ones it adds, and returns the data.
+// Resizes the owner's array of 0x44-byte records, setting up the ones it adds, and returns the data.
 #include <cstring>
 #include <new>
 #include <cstring>
@@ -9,13 +9,20 @@ struct Element_140277910
 {
     unsigned short nFirst;          // 0x00
     unsigned short nLast;           // 0x02
-    unsigned char aRest[0x74];      // 0x04
+    struct Pair { int a; int b; };
+    Pair aRest[8];                  // 0x04
 
     Element_140277910()
     {
-        memset(aRest, 0, sizeof(aRest));
-        nFirst = 0;
-        nLast = 0xFFFF;
+        aRest[0].a = 0; aRest[0].b = 0;
+        aRest[1].a = 0; aRest[1].b = 0;
+        aRest[2].a = 0; aRest[2].b = 0;
+        aRest[3].a = 0; aRest[3].b = 0;
+        aRest[4].a = 0; aRest[4].b = 0;
+        aRest[5].a = 0; aRest[5].b = 0;
+        aRest[6].a = 0; aRest[6].b = 0;
+        aRest[7].a = 0; aRest[7].b = 0;
+        nFirst = 0; nLast = 0xFFFF;
     }
 };
 #pragma pack(pop)
@@ -28,8 +35,10 @@ struct Array_140277910
     unsigned long long bExternal : 1;
 };
 
-struct Grow_0000000140277530;
-void sub_0000000140277530(Grow_0000000140277530* pThis, unsigned long long nCount);   // 0x0000000140277530
+struct Array_140207DC0
+{
+    void Reserve(unsigned long long nCount);   // 0x000000014020A8C0
+};
 
 inline void Erase_140277910(Array_140277910* pArray, Element_140277910* pFirst, Element_140277910* pLast)
 {
@@ -60,7 +69,7 @@ Element_140277910* Owner_140277910::sub_0000000140277910(const unsigned long lon
     }
     else if (nNew > pVec->nSize)
     {
-        sub_0000000140277530(reinterpret_cast<Grow_0000000140277530*>(pVec), nNew);
+        reinterpret_cast<Array_140207DC0*>(pVec)->Reserve(nNew);
         for (Element_140277910* p = pVec->pData + pVec->nSize, *pEnd = pVec->pData + nNew; p != pEnd; ++p)
             ::new (p) Element_140277910();
         pVec->nSize = nNew;
