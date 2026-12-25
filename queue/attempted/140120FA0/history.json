@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:52:42Z",
+  "released": "2026-12-25 05:12:54Z",
+  "reason": "the loop that packs 16-byte entries to seven bytes loads and shifts in another order; the packet, count and size are right. 0x140121090 has the same loop",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_0000000140120FA0: ours is 236 bytes, the original is 234",
+  "best": true
+ }
+]

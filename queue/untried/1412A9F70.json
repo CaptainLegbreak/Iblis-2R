@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-25 05:12:54Z",
+  "reason": "RSA verify; the last call leaves r8 unset, so it needs a dropped-arguments entry"
+ }
+]

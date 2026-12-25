@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:59:48Z",
+  "released": "2026-12-25 05:12:54Z",
+  "reason": "4 off: the original has mov rcx,rax before mov edx,35h for the item test right after the cursor call, ours the other way round; same in 0x1401DA5F0. Tried wrappers, references, assignment inside the call",
+  "compiles": 2,
+  "distance": 12,
+  "last_problem": "sub_00000001401DA6C0: 12 byte(s) differ, first at +0x26: ours ba 35 00 00 00 48 8b c8 / original 48 8b c8 ba 35 00 00 00",
+  "best": true
+ }
+]

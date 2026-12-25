@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:59:48Z",
+  "released": "2026-12-25 05:12:54Z",
+  "reason": "14 off, same size: the count (at most 50) lives in dil and the size is computed from al again; tried min as function, macro and template, int and byte counts",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_0000000140120E80: ours is 271 bytes, the original is 276",
+  "best": true
+ }
+]

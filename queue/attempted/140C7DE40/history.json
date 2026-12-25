@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:06:34Z",
+  "released": "2026-12-25 05:12:54Z",
+  "reason": "the original keeps the filter pointer in rsi all along, also the second time it is read, ours in rax/rcx; tried one variable, c++17 init, helpers",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140C7DE40: ours is 287 bytes, the original is 278",
+  "best": true
+ }
+]
