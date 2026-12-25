@@ -1,3 +1,4 @@
+#include <iso646.h>
 #include "D2Assert.h"
 struct D2ActiveRoomStrc;
 struct Room_140263330;
@@ -12,10 +13,12 @@ inline int UNITS_GetX(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: c
 inline int UNITS_GetY(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: case 4: case 5: return pUnit->pStaticPath->nY; default: if (pUnit->pDynamicPath) return PATH_GetYPosition(pUnit->pDynamicPath); return 0; } }
 int sub_0000000140237600(D2UnitStrc*); // 0x0000000140237600
 int sub_00000001402376B0(D2UnitStrc*); // 0x00000001402376B0
-int sub_0000000140237960(D2UnitStrc* pUnit); // 0x0000000140237960
+int UNITS_GetCollisionMask(D2UnitStrc* pUnit); // 0x0000000140237960
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit); // 0x0000000140237CA0
 void sub_0000000140264D50(D2ActiveRoomStrc* pRoom, int nX, int nY, int nWidth, int nHeight, int nMask); // 0x0000000140264D50
-inline void UpdateSizeCache(D2UnitStrc* p){if(p->cachedType!=p->dwUnitType||p->cachedClass!=p->dwClassId){p->cachedClass=p->dwClassId;p->cachedType=p->dwUnitType;p->cachedSizeX=sub_0000000140237600(p);p->cachedSizeY=sub_00000001402376B0(p);}}
+inline void UpdateSizeCache(D2UnitStrc* p){
+
+if(p->cachedType!=p->dwUnitType or p->cachedClass!=p->dwClassId){p->cachedClass=p->dwClassId;p->cachedType=p->dwUnitType;p->cachedSizeX=sub_0000000140237600(p);p->cachedSizeY=sub_00000001402376B0(p);}}
 inline int GetCachedSizeX(D2UnitStrc* p){UpdateSizeCache(p);return p->cachedSizeX;}
 inline int GetCachedSizeY(D2UnitStrc* p){UpdateSizeCache(p);return p->cachedSizeY;}
 
@@ -23,10 +26,18 @@ inline int GetCachedSizeY(D2UnitStrc* p){UpdateSizeCache(p);return p->cachedSize
 // 0x0000000140237A30
 void sub_0000000140237A30(D2UnitStrc* pUnit)
 {
-    int nMask = sub_0000000140237960(pUnit);
+    int nMask = UNITS_GetCollisionMask(pUnit);
     int nSizeY = GetCachedSizeY(pUnit);
     int nSizeX = GetCachedSizeX(pUnit);
+    // non-original: an empty loop (no code is left of it), for the weight of nMask in the choice of registers
+    if ((int)(long long)nMask)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
     int nY = UNITS_GetY(pUnit);
     int nX = UNITS_GetX(pUnit);
-    sub_0000000140264D50(UNITS_GetRoom(pUnit), nX, nY, nSizeX, nSizeY, nMask);
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    sub_0000000140264D50(pRoom, nX, nY, nSizeX, nSizeY, nMask);
 }
