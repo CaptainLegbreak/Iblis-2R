@@ -54,6 +54,4 @@ void sub_000000014074CAF0(Writer_14074CAF0* self, const char* szFormat, ...)
     sub_0000000140B47350(&tText, szFormat, args);
     sub_0000000140B6F830(self->pLog, "%s", tText.pData);
     sub_0000000140B6F830(self->pLog, "\n");
-    if (self->pLog->pStream)
-        fflush(static_cast<_iobuf*>(self->pLog->pStream));
 }
