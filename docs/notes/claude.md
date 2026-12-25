@@ -28,6 +28,9 @@ Treat this whole band as library/asm residue unless the owner identifies a
 source form; recommend the survey exclude it from the queue.
 
 ## 2026-12-16 — Arxan code the survey missed; IPRA stubs in match.py
+- **Sent back every time, so don't submit it (verifier, 2026-12-25; the rules are the owner's):** `_ReadWriteBarrier()` in the target or its helpers, a `volatile` member, vptr or read that no locked instruction in the image
+  proves, `__restrict` without evidence, a local that is set and never read. match.py says EQUAL to these; the audit before verifying doesn't. Release the function with your source instead (`release.py`), and never submit again what
+  came back for one of these in the same form. Reference counts and lock words with locked instructions are fine.
 - 0x14008FB30 (524 B, 82 callers): after its switch, several cases call the protected 0x140179E00 and run into Arxan
   junk (rdtsc, opaque jumps, `mov bl,bl`). Released untried; it should be state `protected`.
 - 0x1406D0BA0 (protobuf ByteSize) matches instruction for instruction, but only with the middleware helper
