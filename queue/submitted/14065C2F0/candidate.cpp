@@ -33,8 +33,8 @@ void sub_000000014063D8A0(void*);   // 0x000000014063D8A0
 int sub_00000001407550B0();   // 0x00000001407550B0
 struct Registry_140B8B7B0
 {
-    char aUnk000000[0x51641A];
-    bool bConsolePlayPending;               // 0x51641A
+    char aUnk000000[0x515F49];
+    bool bJoinSessionPending;               // 0x515F49
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 
@@ -48,6 +48,10 @@ struct Child_14065C2F0
     bool bActive;                           // 0x50
 };
 
+struct Bar_14065C440
+{
+    void SetStatus(int nNewStatus);   // 0x000000014065C440
+};
 struct MainMenu_14065C2F0
 {
     char aUnk000[0x50];
@@ -59,7 +63,7 @@ struct MainMenu_14065C2F0
     int nMode;                              // 0x190
 
     void Update();
-    void SetMode(int nMode);                // 0x000000014065C440
+    void SetMode(int nMode) { reinterpret_cast<Bar_14065C440*>(this)->SetStatus(nMode); }
     void Refresh();                         // 0x000000014065C6E0
 };
 
@@ -74,14 +78,14 @@ void MainMenu_14065C2F0::Update()
     sub_000000014063D8A0(sub_000000014063D720());
     if (sub_00000001400A62C0(false))
         Refresh();
-    if (sub_00000001400A62C0(false) && sub_0000000140B8B7B0()->bConsolePlayPending)
+    if (sub_00000001400A62C0(false) && sub_0000000140B8B7B0()->bJoinSessionPending)
     {
         Widget* pBlocking;
         if (!g_0000000141E076A8 || (pBlocking = sub_0000000140620140(g_0000000141E076A8, "BlockingPanel")) == nullptr || !pBlocking->visible)
         {
             UI* pUI = g_0000000141E076A8;
-            auto action = sub_000000014005FAB0("onsolePlay", 0xaf63fe4c86022652ull);
-            auto target = sub_000000014005FAB0("ainMenuHD", 0xaf64004c860229b8ull);
+            auto action = sub_000000014005FAB0("oinSession", 0xaf64074c8602359dull);
+            auto target = sub_000000014005FAB0("obby", 0xaf64014c86022b6bull);
             Message m;
             m.data = nullptr;
             m.flag = true;

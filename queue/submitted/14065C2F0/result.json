@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065C2F0",
+ "target": "MainMenu_14065C2F0::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MainMenu_14065C2F0::SetMode"
+ ],
+ "functions_verified": [
+  "0x000000014065C2F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2d",
+   "callee": "0x00000001400A62C0",
+   "name": "sub_00000001400A62C0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x40",
+   "callee": "0x00000001400A62C0",
+   "name": "sub_00000001400A62C0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b800a4d7a02ce6acdb9690838a1ccbf6a0cddb996892202040f00c6164823d8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:44:14",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "MainMenu_14065C2F0::Update: ours is 339 bytes, the original is 328 with 2 LTCG dropped-argument setup(s) removed: data ??_C@_0L@LCLLAJIJ@onsolePlay@: 9 byte(s) ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: MainMenu_14065C2F0::Update: ours is 339 bytes, the original is 328 with 2 LTCG dropped-argument setup(s) removed: data ??_C@_0L@LCLLAJIJ@onsolePlay@: 9 byte(s) "
+  }
+ ]
+}
