@@ -1,5 +1,0 @@
-Twin loader: 14069D320 calls 1405222A0(rcx,rdx) with 2 args; 14069D6A0 calls 14051C170 with r9d=1,r8d=1; 14069CFA0 calls 14051C170 with r9d=3,r8d=1; 14069D6A0/14069CFA0 also call 140061370 on [rbp+0x58]; rest same.
-
-## 2r-cx7a (claude), 2026-12-24 05:45:52Z
-
-Everything equal but the join after the handle copy (14 bytes at the IncrefNz loop's exits): the original reloads the result's count (mov rbx,[rsp+28h]) on the loop's failing exit before it clears the copy's object, and once more in a block of its own on the success exit that jumps back; ours has one reload after the join. Twins 14069D320/14069D6A0/14069CFA0: one solves all three. The loader must be noalias (LTCG knew it keeps no pointer to its result). Tried: about 120 spellings of IncrefNz and the copy constructor (loops, returns, flags, goto, phi of the object), empty loops at each exit, both destructor forms, PushBack by value/reference, one 240 s walk; a success path that stores pObject = t.pObject again gives the original's two reloads but keeps the store
