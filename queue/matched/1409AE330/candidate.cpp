@@ -6,7 +6,7 @@ struct Node_1409AE330;
 struct Owner_1409AE330
 {
 	char pad0[0xE0];
-	Node_1409AE330* volatile pFree;   // 0xE0
+	Node_1409AE330* pFree;   // 0xE0
 };
 
 struct Node_1409AE330

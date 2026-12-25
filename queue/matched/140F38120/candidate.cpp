@@ -32,7 +32,7 @@ inline void FreeMemory_140F38120(void* pMemory)
 
 struct Object_140F38120
 {
-    void** volatile pVtbl;                      // 0x000
+    void** pVtbl;                      // 0x000
     char pad008[0x148 - 0x008];
     void* pBuffer148;                           // 0x148
     char pad150[0x158 - 0x150];

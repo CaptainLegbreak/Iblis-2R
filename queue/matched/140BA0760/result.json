@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BA0760",
+ "target": "Ring_140BA0760::CloseGapFromBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ring_140BA0760::Next, Ring_140BA0760::At, Ring_140BA0760::Make, DestroyRange_140BA0760"
+ ],
+ "functions_verified": [
+  "0x0000000140BA0760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "da07a3177d290d357aaad1b8e3b5867ed2e1895e90ca008af6d5271130051fb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:06:40",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:32Z",
+   "released": "2026-12-22 21:39:56",
+   "reason": "Array initializer bound 0x10 (+0x11), stride 0xf0, callees 140BB3B20/140BB3C90/140B89DF0 (vs sibling 1405F3930 bound 0x12, stride 0x2e8, 1405EE4E0/1405EE790/1405E8EB0); shared helper 1405E8EB0/140B89DF0.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:11:30"
+}

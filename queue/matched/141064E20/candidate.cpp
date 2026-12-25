@@ -37,7 +37,7 @@ void sub_0000000141066500(Table_141066500* pThis);   // 0x0000000141066500
 
 struct Object_141064E20
 {
-    const void* volatile pVtbl;             // 0x00; volatile stands in for the compiler-written derived then base vptr stores
+    const void* pVtbl;             // 0x00;
     char unk0x08[8];
     char aArray[0x18];                      // 0x10
     char aMember[1];                        // 0x28

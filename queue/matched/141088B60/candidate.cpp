@@ -20,7 +20,7 @@ extern void* g_00000001416D1380[];   // 0x00000001416D1380
 struct Message_00000001410F2100
 {
     void MergeFrom(const Message_00000001410F2100& from);   // 0x00000001410F2100
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
+    void** pVtbl;
     void* pFirst;   // 0x08
     int nCount;   // 0x10
     void* pSecond;   // 0x14

@@ -19,7 +19,7 @@ extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
 struct Object_000000014108E560
 {
     char aUnk00[0x08];
-    void** volatile pVtbl;    // +0x08
+    void** pVtbl;    // +0x08
     char aBase[0x10];         // +0x10
     Tagged14005F1C0 tSlot;    // +0x20
 };

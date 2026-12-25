@@ -34,7 +34,7 @@ struct Member08_000000014119FCF0
 
 struct Object_000000014119FCF0
 {
-    void* volatile pVtbl;                   // 0x00
+    void* pVtbl;                   // 0x00
     Member08_000000014119FCF0 tMember08;    // 0x08
     void* pBuffer;                          // 0x18
 };

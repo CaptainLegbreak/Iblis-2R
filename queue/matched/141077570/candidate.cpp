@@ -33,7 +33,7 @@ struct Text_0000000141077570
 
 struct Callable_0000000141077570
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pContext;                         // 0x08
     unsigned char tFirst[0x30];             // 0x10
     Text_0000000141077570 tText;                // 0x40

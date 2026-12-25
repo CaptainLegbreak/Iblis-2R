@@ -25,7 +25,7 @@ struct Buffer_140ABD510
     unsigned char aUnknownAC[0xC8 - 0xAC];
     int nSize;                     // 0xC8
     unsigned char aUnknownCC[4];
-    void* volatile pData;          // 0xD0
+    void* pData;          // 0xD0
     unsigned char aUnknownD8[0xE4 - 0xD8];
     Range_140ABD570 tLimit;        // 0xE4
     Range_140ABD570 tWanted;       // 0xEC

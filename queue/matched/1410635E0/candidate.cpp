@@ -47,7 +47,7 @@ struct Buffer_1410635E0
 
 struct Object_1410635E0
 {
-    void** volatile pVtbl;                  // 0x00
+    void** pVtbl;                  // 0x00
     char aBase[0x30];                       // 0x08
     char aMember38[0x28];                   // 0x38
     char aMember60[0x20];                   // 0x60

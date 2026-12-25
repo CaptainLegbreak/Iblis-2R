@@ -12,7 +12,7 @@ void sub_0000000140C9C780(List_140C9C660* pThis, const List_140C9C660* pOther); 
 
 struct Object_140C9C660
 {
-    const void* volatile pVtbl;      // 0x00
+    const void* pVtbl;      // 0x00
     bool b08;                        // 0x08
     void* p10;                       // 0x10
     void* p18;                       // 0x18

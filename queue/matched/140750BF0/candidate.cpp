@@ -13,7 +13,7 @@ struct ListHead_140750BF0
 struct Queue_140750BF0
 {
     char unk0x00[0x10];
-    void* volatile pLock;                   // 0x10: holds its own address while taken
+    void* pLock;                   // 0x10: holds its own address while taken
     ListHead_140750BF0 aLists[3];           // 0x18
 };
 

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110A220",
+ "target": "WireFormatLite::WriteMessageNoVirtualToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::empty, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, bgs::protocol::account::v1::ProgramTag::unknown_fields, bgs::protocol::account::v1::ProgramTag::SerializeWithCachedSizesToArray, bgs::protocol::account::v1::ProgramTag::GetCachedSize, bgs::protocol::account::v1::ProgramTag::has_program, bgs::protocol::account::v1::ProgramTag::program, bgs::protocol::account::v1::ProgramTag::has_tag, bgs::protocol::account::v1::ProgramTag::tag, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32ToArray, google::protobuf::io::?A0x1a4b406a::ReadVarint32FromArray, google::protobuf::?A0x1a4b406a::UnknownFieldSet_field_count, google::protobuf::io::?A0x1a4b406a::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x1a4b406a::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x1a4b406a::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteBoolToArray, google::protobuf::internal::?A0x1a4b406a::Inline_WriteStringToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x1a4b406a::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F2A10",
+  "0x000000014110A220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0fcf7cc2cd300f4219451ca452b9934f68b3b09306812fd41f03d5998c1307b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:07:46",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 8,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x000000014110A220\" line directly above the definition of the function",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: no \"// 0x000000014110A220\" line directly above the definition of the function"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:11:30"
+}

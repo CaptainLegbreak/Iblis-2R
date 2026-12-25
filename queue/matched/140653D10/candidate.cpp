@@ -22,7 +22,7 @@ void sub_00000001405F7690(Object_00000001405F7690*); // 0x1405F7690
 // iblis: differs This caller supplies the object and allocation size.
 struct Object_140653D10
 {
-    void** volatile vtable;     // 0x00
+    void** vtable;     // 0x00
     char pad08[0x88];
     unsigned char bAt90;        // 0x90
     char pad91[0x0f];
@@ -31,7 +31,7 @@ struct Object_140653D10
     unsigned char bAtB0;        // 0xB0
     char padB1[0x0f];
     char memberC0[0x28];        // 0xC0
-    void* volatile pAtE8;       // 0xE8
+    void* pAtE8;       // 0xE8
     char padF0[0x10];
     char member100[0x230];      // 0x100
     char member330[0x238];      // 0x330

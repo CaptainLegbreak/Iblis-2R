@@ -8,7 +8,7 @@ struct Value_141070BA0
 {
     void MergeFrom(const Value_141070BA0* pOther);   // 0x00000001410F1350
 
-    void** volatile pVtable;   // volatile stands in for the compiler-written vptr store
+    void** pVtable;
     void* pData;   // 0x08
     int nFlags;   // 0x10
     int nSize;   // 0x14
@@ -36,7 +36,7 @@ struct Bound_0000000141097180
 
 struct Callable_0000000141097180
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pFirst;   // 0x08
     Bound_0000000141097180 tBound;   // 0x10
 };

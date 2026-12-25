@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9B3B0",
+ "target": "sub_0000000140B9B3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Optional_140B9B3B0::Optional_140B9B3B0, Optional_140B9B3B0::Optional_140B9B3B0, OptionalString_140B9B3B0::OptionalString_140B9B3B0, OptionalString_140B9B3B0::~OptionalString_140B9B3B0"
+ ],
+ "functions_verified": [
+  "0x0000000140B9B3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5ddc647c7552bfc38d0e834c9b5689a70807075d38acf2fe882608d8ebc226b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:09:29",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "1 sub_0000000140B9B3B0: ours is 286 bytes, the original is 263 bodies not compared (no marker and not used by the target): Optional_140B9B3B0::Optional_140B9B3B0,",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 sub_0000000140B9B3B0: ours is 286 bytes, the original is 263 bodies not compared (no marker and not used by the target): Optional_140B9B3B0::Optional_140B9B3B0,"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:11:30"
+}

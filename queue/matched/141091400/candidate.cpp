@@ -19,7 +19,7 @@ struct Slot_141091400
 {
     Tagged14005F1C0 tHolder;          // 0x00
     unsigned char aUnknown08[0x20];
-    const void* volatile pMemberVtbl;   // 0x28, volatile keeps both vtable stores in place
+    const void* pMemberVtbl;   // 0x28
     unsigned char aMember[0x10];        // 0x30
 };
 

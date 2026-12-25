@@ -36,7 +36,7 @@ struct Bound_1410A0A50
 
 struct Callable_1410A0A50
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     Bound_1410A0A50 tBound;  // 0x08
 };
 

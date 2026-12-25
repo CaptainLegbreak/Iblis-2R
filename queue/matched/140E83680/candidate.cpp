@@ -27,7 +27,7 @@ struct Body_140E83680
 
 struct Node_140E83680
 {
-    const void* volatile pVtbl;     // 0x00; volatile stands in for the compiler-written base then derived vptr stores
+    const void* pVtbl;     // 0x00;
     unsigned int nFlags;            // 0x08
     void* pUser;                    // 0x10
     void* pStorage;                 // 0x18

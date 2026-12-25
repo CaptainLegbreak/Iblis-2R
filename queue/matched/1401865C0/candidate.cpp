@@ -29,7 +29,7 @@ struct Buffer_1401865C0
 
 struct Object_1401865C0
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     char aUnk08[0x108 - 0x08];
     Buffer_1401865C0 tBuffer;               // 0x108
     char aUnk120[0x130 - 0x120];

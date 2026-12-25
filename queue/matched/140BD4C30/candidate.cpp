@@ -12,7 +12,7 @@ void sub_0000000140A02FE0(void* pField);   // 0x0000000140A02FE0
 
 struct Message_140BD4C30
 {
-    void** volatile pVtbl;                  // 0x00  volatile stands in for the compiler-written vptr store
+    void** pVtbl;                  // 0x00
     Field_140BD4C30 tField;                 // 0x08
 };
 

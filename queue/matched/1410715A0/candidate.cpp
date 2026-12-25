@@ -43,7 +43,7 @@ struct Table_141072C30
 
 struct Object_1410715A0
 {
-    const void* volatile pVtbl;             // 0x00; volatile stands in for the compiler-written derived then base vptr stores
+    const void* pVtbl;             // 0x00;
     char unk0x08[8];
     char aArray[0x18];                      // 0x10
     char aFirst[0x20];                      // 0x28

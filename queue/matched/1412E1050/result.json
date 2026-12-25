@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E1050",
+ "target": "LobbyV1Impl::AcceptLobbyInvite",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412E1050::Get, Callback_1412E1050::~Callback_1412E1050, Capture_1412E1050::Capture_1412E1050, ImplBase_1412E1050::ImplBase_1412E1050, Functor_1412E1050::Functor_1412E1050, Handler_1412E1050::Handler_1412E1050, Handler_1412E1050::~Handler_1412E1050, GenericRequest_1412E1050::GenericRequest_1412E1050, GenericRequest_1412E1050::set_lobby_id, Guard_1412E1050::Guard_1412E1050, Guard_1412E1050::~Guard_1412E1050, Map_1404A9D50::Hash, Map_1404A9D50::FindLink, Map_1404A9D50::Find, GetUnixTime"
+ ],
+ "functions_verified": [
+  "0x00000001412E1050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "01b4544721a4e1d12739da3a4031713dbdae02134988db91384dcd2523cdd5c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:08:47",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:11:30"
+}

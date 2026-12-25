@@ -28,15 +28,15 @@ extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 struct Object_140C4F8D0
 {
     char pad000[0x168];             // 0x00
-    void* volatile pData1;          // 0x168
+    void* pData1;          // 0x168
     char pad170[0x08];
     long long nCapacity1;           // 0x178
     char pad180[0x10];
-    void* volatile pData2;          // 0x190
+    void* pData2;          // 0x190
     char pad198[0x08];
     long long nCapacity2;           // 0x1A0
     char pad1A8[0x10];
-    void* volatile pData3;          // 0x1B8
+    void* pData3;          // 0x1B8
     char pad1C0[0x08];
     long long nCapacity3;           // 0x1C8
     char pad1D0[0x20];

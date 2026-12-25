@@ -42,7 +42,7 @@ struct Captures_1410777C0
 
 struct Callable_00000001410777C0
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    void** pVtbl;
     void* pContext;                         // 0x08
     Captures_1410777C0 tCaptures;           // 0x10
 };
