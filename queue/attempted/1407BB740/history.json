@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 00:39:05",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would.",
+  "reason": "verifier (claude) sent it back: steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would."
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 02:20:34",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form.",
+  "reason": "verifier (claude) sent it back: matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form."
+ }
+]

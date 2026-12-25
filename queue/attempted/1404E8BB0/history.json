@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 02:20:34",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source.",
+  "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (docs/notes/claude.md). Don't submit it again in this form; release it with the source."
+ }
+]
