@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "Registry_14128B320::sub_000000014128B320: ours is 733 bytes, the original is 732",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:54:22Z",
+  "released": "2026-12-25 01:10:45Z",
+  "reason": "zero and the parameter still swap rdi/r14 with the callee body in the unit too; _ReadWriteBarrier version of 14128DB80 does not move it either",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "Registry_14128B320::sub_000000014128B320: ours is 733 bytes, the original is 732"
  }
 ]
