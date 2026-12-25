@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141199460",
+ "chat": "2r-l34k",
+ "contributor": "claude",
+ "claimed": "2026-12-25 00:03:30Z",
+ "batch": "2r-l34k-20261225000330",
+ "size": 577,
+ "name": "bgs::protocol::presence::v1::SubscribeRequest::MergePartialFromCodedStream",
+ "file": "",
+ "via": "va"
+}
