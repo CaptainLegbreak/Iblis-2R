@@ -173,7 +173,33 @@ void sub_0000000140675930(Handle_140804790 instance, entt::meta_type type, JsonO
 struct Member_0000000140064AF0
 {
     ~Member_0000000140064AF0();   // 0x0000000140064AF0
-    char aData[0x38];
+    char aData[0x30];
+};
+// RapidJSON's stream over a buffer, and the one that skips a UTF-8 byte order mark on top of it.
+struct MemoryStream
+{
+    const char* pSource;                    // 0x00
+    const char* pBegin;                     // 0x08
+    const char* pEnd;                       // 0x10
+    unsigned long long nSize;               // 0x18
+
+    MemoryStream(const char* p, unsigned long long n) : pSource(p), pBegin(p), pEnd(pSource + n), nSize(n) {}
+    char Peek() const { return pSource == pEnd ? '\0' : *pSource; }
+    char Take() { return pSource == pEnd ? '\0' : *pSource++; }
+};
+struct EncodedInputStream
+{
+    MemoryStream& tStream;                  // 0x00
+
+    EncodedInputStream(MemoryStream& t) : tStream(t)
+    {
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xEF)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBB)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBF)
+            tStream.Take();
+    }
 };
 // rapidjson::Document
 struct Object_0000000140755B80
@@ -181,12 +207,14 @@ struct Object_0000000140755B80
     Object_0000000140755B80();   // 0x0000000140063E90
     __forceinline ~Object_0000000140755B80() { Clear(); }
     void Clear();   // 0x0000000140064970
+    Object_0000000140755B80& ParseStream(EncodedInputStream& tInput);   // 0x0000000140758270
 
     JsonValue_140675930 tValue;             // 0x00
     char aHead[0x10];                       // 0x10
     Member_0000000140064AF0 tMember;        // 0x20
+    int nParseError;                        // 0x50
+    unsigned long long nErrorOffset;        // 0x58
 };
-bool sub_0000000140758270(Object_0000000140755B80* pObject, void* p2, void* p3, void* p4);   // 0x0000000140758270
 struct Palette_140804790
 {
     void Load(const char* pPath, Transform_140804790* pTransforms, unsigned long long nCount);
@@ -200,7 +228,12 @@ void Palette_140804790::Load(const char* pPath, Transform_140804790* pTransforms
     if (pResource->nState.load(std::memory_order_relaxed) == 3)
     {
         Object_0000000140755B80 tDocument;
-        if (sub_0000000140758270(&tDocument, (void*)pResource->pData, (void*)pResource->nSize, (void*)"unknown file") && tDocument.tValue.IsObject())
+        const char* const pData = pResource->pData;
+        const unsigned long long nSize = pResource->nSize;
+        MemoryStream tBuffer(pData, nSize);
+        EncodedInputStream tStream(tBuffer);
+        tDocument.ParseStream(tStream);
+        if (!tDocument.nParseError && tDocument.tValue.IsObject())
         {
             const JsonIterator_140804790 it = JsonIterator_140804790(tDocument.tValue.FindMember("transforms").pMember);
             if (it != tDocument.tValue.MemberEnd() && it->value.IsArray())
