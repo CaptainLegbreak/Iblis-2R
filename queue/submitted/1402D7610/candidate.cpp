@@ -3,7 +3,7 @@
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
-struct Record_14008A1A0
+struct Record_14008A210
 {
     char unk0x00[0x30];
     int nCount30;                             // 0x30
@@ -46,7 +46,7 @@ struct Entry_1402D7610
     uint8_t nFlag;                          // 0x04
 };
 
-Record_14008A1A0* sub_000000014008A1A0(uint8_t nVersion, int nId); // 0x000000014008A1A0
+Record_14008A210* sub_000000014008A210(uint8_t nVersion, int nId); // 0x000000014008A210
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex); // 0x0000000140214DE0
 
 inline Record_140214DE0* UNITS_GetMonStatsRecord(Unit_1402D7610* pUnit)
@@ -81,7 +81,7 @@ void sub_00000001402D7610(Unit_1402D7610* pUnit, unsigned short* pIds, unsigned 
         nVersion = pUnit->nVersion;
         if (pUnit->dwUnitType == 4 && pUnit->pData && pUnit->pData->nType == 7 && pUnit->pData->nId >= 0)
         {
-            Record_14008A1A0* pOwner = sub_000000014008A1A0(nVersion, pUnit->pData->nId);
+            Record_14008A210* pOwner = sub_000000014008A210(nVersion, pUnit->pData->nId);
             if (pOwner && pOwner->nCount30 > 0)
             {
                 pIds[*pIdCount] = UNITS_GetItemData(pUnit)->wId;
@@ -95,11 +95,8 @@ void sub_00000001402D7610(Unit_1402D7610* pUnit, unsigned short* pIds, unsigned 
     if (pRecord && pRecord->nFlag13A)
     {
         Record_140214DE0* pOwn = UNITS_GetMonStatsRecord(pUnit);
-        int nValue;
-        if (!pOwn)
-            nValue = 0;
-        else
-            nValue = pOwn->nValueA;
+        D2_ASSERT(pOwn);
+        int nValue = pOwn->nValueA;
         uint8_t nFlag = pRecord->nFlag13A;
         Entry_1402D7610* pEntry = &pEntries[(*pEntryCount)++];
         pEntry->nValue = nValue;
