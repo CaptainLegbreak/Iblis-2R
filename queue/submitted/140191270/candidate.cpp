@@ -105,7 +105,6 @@ struct HeapInit_14075F1C0;
 HeapInit_14075F1C0* sub_000000014075F1C0();   // 0x000000014075F1C0
 struct Unit_140213940;               // the verified callers' name for Unit
 void sub_000000014020DA40(Unit_140213940* pUnit, void* pUnused, int nCallback, int nArg);   // 0x000000014020DA40
-void sub_00000001402E1970(unsigned char nVersion, Unit* pUnit, int nUnknown);   // 0x00000001402E1970
 Unit* sub_000000014006B290(int nId);        // 0x000000014006B290
 void sub_00000001402865D0(void* pOwner, Unit_140213940* pItem);   // 0x00000001402865D0
 
@@ -173,7 +172,6 @@ UnitHolder_140191270 sub_0000000140191270(int nQuality, int nClassId, int nFileI
     SetItemLevel(pItem, nItemLevel);
     if (bRequirements)
     {
-        sub_00000001402E1970(nVersion, pItem, 0);
         sub_00000001402865D0(sub_000000014006B290(g_PlayerIndex), (Unit_140213940*)pItem);
     }
     return tItem;
