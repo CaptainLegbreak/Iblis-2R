@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014065C2F0",
  "target": "MainMenu_14065C2F0::Update",
  "problems": [
@@ -54,5 +54,7 @@
    "last_problem": "MainMenu_14065C2F0::Update: ours is 339 bytes, the original is 328 with 2 LTCG dropped-argument setup(s) removed: data ??_C@_0L@LCLLAJIJ@onsolePlay@: 9 byte(s) ",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: MainMenu_14065C2F0::Update: ours is 339 bytes, the original is 328 with 2 LTCG dropped-argument setup(s) removed: data ??_C@_0L@LCLLAJIJ@onsolePlay@: 9 byte(s) "
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:46:11"
 }

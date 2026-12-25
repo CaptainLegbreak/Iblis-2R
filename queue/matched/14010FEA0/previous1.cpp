@@ -136,7 +136,5 @@ void sub_000000014010FEA0(Unit_1400EE480* pUnit)
     if (pA8)
         sub_0000000140087B30(pA8);
 
-    const int nType = pUnit->nType;
-    if (pUnit->nFlags124 & 0x200000) CUNIT_RemoveServerSideUnit(pUnit->dwUnitId, nType); else { for (int nOnce = 1; nOnce; --nOnce) {}   // non-original: an empty loop, no code; keeps the read of the id in each branch
-    CLIENT_RemoveUnit(pUnit->dwUnitId, nType); }
+    const int nType = pUnit->nType; if (pUnit->nFlags124 & 0x200000) { CUNIT_RemoveServerSideUnit(pUnit->dwUnitId, nType); return; } CLIENT_RemoveUnit(*(volatile int*)&pUnit->dwUnitId, nType);   // non-original: volatile keeps the id's read in this branch, as the original has it
 }
