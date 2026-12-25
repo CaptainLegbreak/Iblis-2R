@@ -172,6 +172,11 @@ How it works:
   eleventh is in the table). Three callers that call nothing else with stack arguments keep room for it: 0x1402863A0 has 0x60 bytes below one saved register where ten arguments need 0x50, and 0x140284CB0 and 0x140284EA0
   have 0x68 with one saved register at [rsp+60h] where ten need 0x58. None of them sets the slot. With it declared and 0 passed all three are byte-equal (157, 487 and 487 bytes; they wait in queue/attempted). It should also
   help 0x140285090 and 0x140285A50.
+- 2026-12-25 05:20, 2r-l31k, `argument`: `0x000000014020E4E0` argument 2 (r8). Its matched source names the parameter `unused`, and the body never reads r8. Of its three call sites (0x1400AC378, 0x140283D78, 0x140362897) none sets r8;
+  at the last one r8d holds a leftover of the sum. With the entry 0x1400AC1A0 (518 bytes) is byte-equal as it stands in queue/attempted. The source passes 0.
+- 2026-12-25 05:20, 2r-l31k, `argument` (first noted 2026-12-23 by 2r-l32k in docs/notes/claude.md, never asked here): `0x00000001401CA740` argument 4 (the fifth, [rsp+20h]). In its matched body the frame is 0xB0 from the return
+  address, so it would be at [rsp+0D0h]: the body reads 0D8h, 0E0h and 0E8h and never 0D0h. Its two call sites (0x1401CB46C, 0x1401CC00C) store +28h, +30h and +38h and not +20h. With the entry 0x1401CB2D0 (490 bytes) is byte-equal in
+  queue/attempted.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
