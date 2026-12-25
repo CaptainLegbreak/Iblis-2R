@@ -133,9 +133,7 @@ __forceinline int Message_14133E3F0_a0::ByteSize() const {
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
     // optional string
     if (has_field_38()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_38());
+      const int nSize = static_cast<int>(this->field_38().size()); total_size += 1 + nSize + ::google::protobuf::io::CodedOutputStream::VarintSize32(nSize);
     }
 
     // optional uint64
@@ -177,10 +175,6 @@ public:
     inline ::google::protobuf::uint32 field_80() const { return field_80_; }
     inline bool has_field_84() const { return (_has_bits_[0] & 0x00000200u) != 0; }
     inline ::google::protobuf::uint32 field_84() const { return field_84_; }
-    inline bool has_field_b8() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline const ::google::protobuf::string& field_b8() const { return *field_b8_; }
-    inline bool has_field_c0() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline ::google::protobuf::uint32 field_c0() const { return field_c0_; }
     inline int field_38_size() const { return field_38_.size(); }
     inline const ::google::protobuf::string& field_38(int index) const { return field_38_.Get(index); }
     inline int field_88_size() const { return field_88_.size(); }
@@ -206,8 +200,6 @@ private:
     ::google::protobuf::uint32 field_84_;   // 0x84
     ::google::protobuf::RepeatedPtrField< Message_14133E3F0_88 > field_88_;   // 0x88
     ::google::protobuf::RepeatedPtrField< Message_14133E3F0_a0 > field_a0_;   // 0xA0
-    ::google::protobuf::string* field_b8_;   // 0xB8
-    ::google::protobuf::uint32 field_c0_;   // 0xC0
 };
 
 // 0x000000014133E3F0
@@ -278,20 +270,6 @@ int Message_14133E3F0::ByteSize() const {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
           this->field_84());
-    }
-
-    // optional string
-    if (has_field_b8()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_b8());
-    }
-
-    // optional uint32
-    if (has_field_c0()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_c0());
     }
 
   }

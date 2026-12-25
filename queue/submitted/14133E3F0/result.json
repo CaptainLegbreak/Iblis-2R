@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014133E3F0",
+ "target": "Message_14133E3F0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_1400357E0::?$RepeatedPtrField::size, UString_1400357E0::?$RepeatedPtrField::Get, google::protobuf::io::?A0x6e036c98::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0x6e036c98::UnknownFieldSet_field_count, google::protobuf::internal::?A0x6e036c98::WireFormat_ComputeUnknownFieldsSize, Message_14133E3F0_70::has_field_38, Message_14133E3F0_70::field_38, Message_14133E3F0_70::has_field_3c, Message_14133E3F0_70::field_3c, Message_14133E3F0_70::has_field_40, Message_14133E3F0_70::field_40, Message_14133E3F0_70::unknown_fields, Message_14133E3F0_70::ByteSize, Message_14133E3F0_88::has_field_40, Message_14133E3F0_88::field_40, Message_14133E3F0_88::has_field_38, Message_14133E3F0_88::field_38, Message_14133E3F0_88::unknown_fields, Message_14133E3F0_88::ByteSize, Message_14133E3F0_a0::has_field_38, Message_14133E3F0_a0::field_38, Message_14133E3F0_a0::has_field_40, Message_14133E3F0_a0::field_40, Message_14133E3F0_a0::unknown_fields, Message_14133E3F0_a0::ByteSize, Message_14133E3F0::has_field_50, Message_14133E3F0::field_50, Message_14133E3F0::has_field_68, Message_14133E3F0::field_68, Message_14133E3F0::has_field_58, Message_14133E3F0::field_58, Message_14133E3F0::has_field_60, Message_14133E3F0::field_60, Message_14133E3F0::has_field_70, Message_14133E3F0::field_70, Message_14133E3F0::has_field_6c, Message_14133E3F0::field_6c, Message_14133E3F0::has_field_78, Message_14133E3F0::field_78, Message_14133E3F0::has_field_80, Message_14133E3F0::field_80, Message_14133E3F0::has_field_84, Message_14133E3F0::field_84, Message_14133E3F0::field_38_size, Message_14133E3F0::field_38, Message_14133E3F0::field_88_size, Message_14133E3F0::field_88, Message_14133E3F0::field_a0_size, Message_14133E3F0::field_a0, Message_14133E3F0::unknown_fields, VMessage_14133E3F0_88::?$RepeatedPtrField::size, VMessage_14133E3F0_88::?$RepeatedPtrField::Get, VMessage_14133E3F0_a0::?$RepeatedPtrField::size, VMessage_14133E3F0_a0::?$RepeatedPtrField::Get, Get, Get, Get, cast, cast, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x000000014133E3F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "172b842e81d4fb5f1b8fbe806d60d321b13e6e85f932c212c84ee9f5522d9017",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:22:02",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 Message_14133E3F0::ByteSize: ours is 1584 bytes, the original is 1424 bodies not compared (no marker and not used by the target): operator delete, operator new,",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 Message_14133E3F0::ByteSize: ours is 1584 bytes, the original is 1424 bodies not compared (no marker and not used by the target): operator delete, operator new,"
+  }
+ ]
+}
