@@ -1,8 +1,11 @@
+#include <iso646.h>
+#include <xmmintrin.h>
+#include <string.h>
 struct Offset_140196B30
 {
     int nX;
     int nY;
-    int nUnused[2];
+    int nZ; int nW; Offset_140196B30() {} Offset_140196B30(int a, int b, int c, int d) : nX(a), nY(b), nZ(c), nW(d) { } 
 };
 
 struct Source_140196B30
@@ -18,6 +21,7 @@ struct Origin_140196B30
     Offset_140196B30 tOffset;               // 0x80
 };
 
+inline void GetOffset(const Origin_140196B30* pOrigin, Offset_140196B30* pOut) { if (!pOrigin) memset(pOut, 0, sizeof(*pOut)); else memcpy(pOut, &pOrigin->tOffset, sizeof(*pOut)); }
 struct Node_140196B30
 {
     int nType;                              // 0x00
@@ -54,12 +58,9 @@ void sub_0000000140196B30(Pool_140196B30* pPool, List_140196B30* pList, Source_1
     pNode->nType = 1;
     pNode->pSource = pSource;
     pNode->pNext = nullptr;
-    Offset_140196B30 tOffset;
-    if (!pOrigin)
-        tOffset = Offset_140196B30();
-    else
-        tOffset = pOrigin->tOffset;
+    struct { Offset_140196B30 a; Offset_140196B30 b; } t; GetOffset(pOrigin, &t.a); Offset_140196B30& tOffset = t.a;
     pNode->nX = (pSource->nX * 5 + tOffset.nX) * 8;
+if ((int)(long long)pPool) { for (int nOnce = 1; nOnce < 2; ++nOnce) { } }
     pNode->nY = (pSource->nY * 5 + tOffset.nY) * 8;
     pPool->nFlags |= 8;
     if (!pList->pHead)
@@ -72,3 +73,5 @@ void sub_0000000140196B30(Pool_140196B30* pPool, List_140196B30* pList, Source_1
         pLast = pLast->pNext;
     pLast->pNext = pNode;
 }
+
+

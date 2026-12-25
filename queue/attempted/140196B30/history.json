@@ -9,5 +9,16 @@
   "distance": 98,
   "last_problem": "sub_0000000140196B30: 98 byte(s) differ, first at +0x5: ours 10 4c 8b d1 4d 8b d9 8b / original 20 4c 8b d9 4d 8b d1 8b",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:55Z",
+  "released": "2026-12-25 04:36:44Z",
+  "reason": "only r10/r11 left (pool and origin swapped, 7 instructions): the offset goes through an out pointer with memset/memcpy into a pair of offsets (frame 0x20, movups); an empty loop behind (int)(long long)pPool frees the rest",
+  "compiles": 7,
+  "distance": 7,
+  "last_problem": "sub_0000000140196B30: 7 byte(s) differ, first at +0x8: ours d1 4d 8b d9 8b 89 08 77 / original d9 4d 8b d1 8b 89 08 77",
+  "best": true
  }
 ]
