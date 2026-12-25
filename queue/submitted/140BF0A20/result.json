@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF0A20",
+ "target": "sub_0000000140BF0A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bound_0000000140BF0A20::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000140BF0A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c5a5c268cf171ff385de43a67caa06f0b2e6a30a50a03558df9ecfdf9bfef012",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:07:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
