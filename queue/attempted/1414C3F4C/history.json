@@ -8,5 +8,15 @@
   "distance": null,
   "last_problem": "0 error: /home/claude/iblis-nw/work/_shift/1414C3F4C/candidate.cpp: \"// iblis: opt:s\" is closed to new use (owner, 2026-12-22); it is kept only for the units alre",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 error: /home/claude/iblis-nw/work/_shift/1414C3F4C/candidate.cpp: \"// iblis: opt:s\" is closed to new use (owner, 2026-12-22); it is kept only for the units alre"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:02:43Z",
+  "released": "2026-12-25 05:03:30Z",
+  "reason": "the source needs \"opt:s\", which is closed to new use since 2026-12-22 (a size-optimised unit); without the owner's yes this can't be submitted.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "error: /home/claude/iblis-2r/work/1414C3F4C/candidate.cpp: \"// iblis: opt:s\" is closed to new use (owner, 2026-12-22); it is kept only for the units already recorded with it (0x0000000141552414, 0x00000001415524D0, 0x000000014155258C, 0x0000000141552648, 0x00000001415AC441). Remove the line and matc"
  }
 ]
