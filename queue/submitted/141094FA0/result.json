@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141094FA0",
+ "target": "Vector_141094FA0::EmplaceBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Tagged14005F1C0::Get, Entry_141094FA0::Entry_141094FA0, Entry_141094FA0::Entry_141094FA0, Entry_141094FA0::~Entry_141094FA0, ??_GEntry_141094FA0@@QEAAPEAXI@Z, Vector_141094FA0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000141094FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "56c0b116b777641bc5899edd4daa0b3ee3e295b778831616cbd85a417db8d9cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:42:40",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
