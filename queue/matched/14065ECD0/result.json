@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014065ECD0",
  "target": "Table_14065ECD0::sub_000000014065ECD0",
  "problems": [],
@@ -35,5 +35,7 @@
    "last_problem": "0 Table_14065ECD0::sub_000000014065ECD0: ours is 119 bytes, the original is 184",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Table_14065ECD0::sub_000000014065ECD0: ours is 119 bytes, the original is 184"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:57:34"
 }
