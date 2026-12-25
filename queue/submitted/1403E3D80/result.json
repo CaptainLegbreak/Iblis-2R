@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E3D80",
+ "target": "sub_00000001403E3D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, UNITS_GetClassId, MONSTERS_GetData, UNITS_GetSeed, SEED_Roll, SEED_RollRead, SEED_RollLimited, UNITS_GetX, UNITS_GetY, UNITS_SetFlagEx, MonsterInit_1403E3D80::MonsterInit_1403E3D80, UnitInit_1403E3D80::UnitInit_1403E3D80, D2BoundingBoxStrc::D2BoundingBoxStrc, DUNGEON_GetRoomCoordinates, DUNGEON_GameTileToSubtileCoords, DUNGEON_GetRoomSeed, DUNGEON_GetLevelIdFromRoom, SEED_RollBit, SEED_RollBitRead, SEED_RollUnion, SEED_RollFloat, PointInRect, COLLISION_CheckMaskWithSize, MONSTERS_SetMonsterFlag, MONSTERREGION_Get, MONSTERREGION_RegisterSpawnedMonster, MONSTERS_SetRoomCoordList, HasLevel, GAME_IsLevelDesecrated, GAME_GetHeraldChance, DATATBLS_GetMaxHeralds, MONSTERUNIQUE_RollHerald, MONSTERUNIQUE_SpawnHeraldAt, MONSTERUNIQUE_SpawnHerald, SEED_RollLimitedUnion, DUNGEON_GetRoomCoordinatesIf"
+ ],
+ "functions_verified": [
+  "0x00000001403E3D80",
+  "0x00000001403E51F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1dd",
+   "callee": "0x00000001403E51F0",
+   "name": "MONSTERSPAWN_FindFloorPosition",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ae3338064be864e47d6ef1a577238965a8904d5c41c674fb754c5a9d4768cf4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 06:37:18",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
