@@ -39,9 +39,36 @@ unsigned long long sub_0000000140232AF0(D2UnitStrc* pItem, const void* pData, un
 D2UnitStrc* sub_0000000140236D60(unsigned char nVersion, int nType);   // 0x0000000140236D60
 // iblis: differs the original extends the byte only at each call, and the result goes on as a unit
 D2UnitStrc* sub_0000000140067E60(void* pUnit, int nId, int nClassId, int nX, int nY, int nType, int nMode, bool bFlag);   // 0x0000000140067E60
-void sub_0000000140067700(unsigned int dwUnitId, int nUnitType);   // 0x0000000140067700
-// iblis: differs one full-width 4 is set for both calls before the branch
-void sub_0000000140067750(int nUnitId, int nUnitType);   // 0x0000000140067750
+struct Unit_140067700
+{
+    int nUnitType;                          // 0x00
+    int nClassId;                           // 0x04
+    int nUnitId;                            // 0x08
+    char aUnk0C[0x158 - 0x0C];
+    Unit_140067700* pListNext;              // 0x158
+};
+void sub_0000000140069B10(Unit_140067700* pUnit);   // 0x0000000140069B10
+void sub_0000000140067700(Unit_140067700** ppTable, int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+struct UnitHashTable_140067470
+{
+    Unit_140067700* apFirst[128];           // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+extern UnitHashTable_140067470 g_0000000141DD0B10[];   // 0x0000000141DD0B10
+inline void RemoveServerSideUnit(int nUnitId, int nUnitType)
+{
+    Unit_140067700** pBucket = &g_0000000141DD0B10[nUnitType].apFirst[nUnitId & 0x7F];
+    Unit_140067700* pPrevious = nullptr;
+    for (Unit_140067700* pUnit = *pBucket; pUnit; pPrevious = pUnit, pUnit = pUnit->pListNext)
+    {
+        if (pUnit->nUnitId == nUnitId && pUnit->nUnitType == nUnitType)
+        {
+            if (!pPrevious) *pBucket = pUnit->pListNext; else pPrevious->pListNext = pUnit->pListNext; 
+            sub_0000000140069B10(pUnit);
+            return;
+        }
+    }
+}
 
 inline void NextLocalUnitId()
 {
@@ -89,9 +116,9 @@ D2UnitStrc* sub_00000001400A6CF0(unsigned char nVersion, const ItemPacket_1400A6
     if (nError)
     {
         if (bLocal)
-            sub_0000000140067750(pPacket->nUnitId, 4);
+            RemoveServerSideUnit(pPacket->nUnitId, 4);
         else
-            sub_0000000140067700(pPacket->nUnitId, 4);
+            sub_0000000140067700(g_0000000141DCF310[4].apFirst, pPacket->nUnitId & 0x7F, pPacket->nUnitId, 4);
         return nullptr;
     }
     return pItem;
