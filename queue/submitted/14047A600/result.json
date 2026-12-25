@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047A600",
+ "target": "sub_000000014047A600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_14047A600::Decwref, RefCount_14047A600::Decref, File_14047A600::~File_14047A600, StringBase::StringBase, $0BAA::?$FixedString::?$FixedString, $0EAA::?$FixedString::?$FixedString, Entry_14047E1D0::Entry_14047E1D0, Array_141525470::begin, Array_141525470::end, GetSystemTimeNanoseconds, SortEntries"
+ ],
+ "functions_verified": [
+  "0x000000014047A600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xea",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x30]",
+   "bytes": "488d4c2430"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ecb90f1b11f7b408ee2ae076c7b721e086e474526feaeb9f0e0b7d5351636367",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:16:58",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014047A600+0x31: sub_0000000140759C80 is marked 0x140759c80 but the original uses 0x19756a662. That is outside the image: not a real target, but other",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014047A600+0x31: sub_0000000140759C80 is marked 0x140759c80 but the original uses 0x19756a662. That is outside the image: not a real target, but other"
+  }
+ ]
+}

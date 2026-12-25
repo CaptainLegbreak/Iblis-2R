@@ -66,7 +66,7 @@ struct Store_14047A600
 {
     File_14047A600 sub_000000014075ABC0(int nFolder, const char* szName);   // 0x000000014075ABC0
 };
-void sub_0000000140759C80(Store_14047A600* pStore, bool bWait);   // 0x0000000140759C80
+void sub_0000000140759C80(Store_14047A600* pStore);   // 0x0000000140759C80
 struct State_140759B70;
 State_140759B70* sub_0000000140759B70();   // 0x0000000140759B70
 void sub_0000000140080280(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140080280
@@ -191,7 +191,7 @@ inline void SortEntries(Entry_14047E1D0* first, Entry_14047E1D0* last)
 void sub_000000014047A600()
 {
     Store_14047A600* const pStore = static_cast<Store_14047A600*>(((void*)sub_0000000140759B70()));
-    sub_0000000140759C80(pStore, true);
+    sub_0000000140759C80(pStore);
     char szFile[66] = {};
     File_14047A600 tFile = static_cast<Store_14047A600*>(((void*)sub_0000000140759B70()))->sub_000000014075ABC0(g_PlayerIndex, "Settings");
     for (Entry_14047E1D0& tEntry : g_000000014190A440)
