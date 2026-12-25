@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076C800",
+ "target": "sub_000000014076C800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, ReadID, UnserializeUInt, ParseElementHeader, ParseElementHeaderInto, FreeArray, Read, SafeArrayAlloc, ContentEncoding_14076C800::ParseAesSettings"
+ ],
+ "functions_verified": [
+  "0x000000014076C800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4cb4bcba4bb3623d424266c1065dc19d7c52d349d5dd645e35c5f8fb75ee8d89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:32:47",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
