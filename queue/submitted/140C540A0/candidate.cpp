@@ -1,21 +1,24 @@
 #include "D2Assert.h"
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+#include <stddef.h>
+#include "D2R/SkillLevel.h"
 
 struct Record_1401B7560
 {
     short nId;                              // 0x000
-    char unk0x002[0x210 - 0x002];
+    char unk0x002[0x184 - 0x002];
+    short nMostLevel;                       // 0x184
+    char unk0x186[0x210 - 0x186];
     int nPointsCalc;                        // 0x210
+    char unk0x214[0x2EC - 0x214];
 };
 struct Skill_140C540A0
 {
     Record_1401B7560* pRecord;              // 0x00
     Skill_140C540A0* pNext;                 // 0x08
-    char unk0x10[0x38 - 0x10];
-    int nLevel;                             // 0x38
-    char unk0x3C[0x44 - 0x3C];
-    int nOwner;                             // 0x44
+    char unk0x10[0x40 - 0x10];
+    int nLevel;                             // 0x40
+    char unk0x44[0x4C - 0x44];
+    int nOwner;                             // 0x4C
 };
 struct SkillList_140C540A0
 {
@@ -25,8 +28,8 @@ struct StatList_140C540A0
 {
     char unk0x00[0x1C];
     int nFlags;                             // 0x1C
-    char unk0x20[0xB30 - 0x20];
-    unsigned int aStates[2];                // 0xB30
+    char unk0x20[0xAF0 - 0x20];
+    unsigned int aStates[2];                // 0xAF0
 };
 struct Unit_140C540A0
 {
@@ -40,10 +43,13 @@ struct Unit_140C540A0
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nFlagCount;                            // 0x2D0
-    char unk0x2D4[0x1500 - 0x2D4];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x000[0x298];
+    int nFlagCount;                         // 0x298
+    char unk0x29C[0x11B0 - 0x29C];
+    Record_1401B7560* pRecords_11E8;        // 0x11B0
+    unsigned long long nRecords_11F0;       // 0x11B8
+    char unk0x11C0[0x14E0 - 0x11C0];
+    int* pLimit_1500;                       // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -56,12 +62,11 @@ extern int g_PlayerIndex;   // 0x0000000141DD2314
 
 struct Unit;
 struct StatList;
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 struct StatRecord;
 StatRecord* sub_00000001400DD5D0(unsigned char, int);   // 0x00000001400DD5D0
 int BaseStat(StatList*, int, StatRecord*);   // 0x000000014020BB00
 Record_1401B7560* sub_0000000140067390(unsigned char, int);   // 0x0000000140067390
-int sub_00000001401B7560(unsigned char, int);   // 0x00000001401B7560
 struct Object_1401B5340;
 int sub_000000014028D240(unsigned char, Object_1401B5340*, int, int, int);   // 0x000000014028D240
 
@@ -83,19 +88,28 @@ inline Skill_140C540A0* GetSkill(Unit_140C540A0* pUnit, int nSkill)
     return nullptr;
 }
 
-inline int GetLevel(Unit_140C540A0* pUnit, Skill_140C540A0* pSkill)
+static __forceinline int GetLevel(Unit_140C540A0* pUnit, Skill_140C540A0* pSkill)
 {
     if (!pSkill)
         return 0;
-    const unsigned char nVersion = pUnit->nVersion;
     const int nLevel = pSkill->nLevel;
-    _ReadWriteBarrier();   // non-original: keeps the level's load before the table check
-    int* pMax = DATATBLS_GetDataTables(nVersion)->pLimit_1500;
-    int nResult = nLevel > 0 ? nLevel : 0;
-    if (nResult < *pMax)
-        return nResult;
-    // non-original: volatile read, keeps the original's second load behind the branch
-    return *(int volatile*)pMax;
+    // non-original, no code: an empty loop. It keeps the level's load before the table check.
+    for (int nOnce = 1; nOnce; --nOnce) {}
+    return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nVersion));
+}
+
+// The highest level of a skill, 20 where the table gives none.
+static __forceinline int GetMostLevel(unsigned char nVersion, int nId)
+{
+    const D2DataTablesStrc* const pDataTables = DATATBLS_GetDataTables(nVersion);
+    if (nId >= 0 && (unsigned long long)nId < pDataTables->nRecords_11F0)
+    {
+        int nMost = pDataTables->pRecords_11E8[nId].nMostLevel;
+        if (nMost <= 0)
+            nMost = 20;
+        return nMost;
+    }
+    return 20;
 }
 
 inline bool HasState(Unit_140C540A0* pUnit, int nState)
@@ -143,7 +157,7 @@ bool sub_0000000140C540A0(int nSkill)
                 {
                     int nLevel = GetLevel(pUnit, GetSkill(pUnit, nSkill));
                     if ((pRecord->nPointsCalc == -1 || nPoints >= sub_000000014028D240(nVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pRecord->nPointsCalc, nSkill, nLevel))
-                        && nLevel <= sub_00000001401B7560(nVersion, pRecord->nId) && !HasUnitState(pUnit, 54))
+                        && nLevel <= GetMostLevel(nVersion, pRecord->nId) && !HasUnitState(pUnit, 54))
                         bResult = true;
                     else
                         bResult = false;
