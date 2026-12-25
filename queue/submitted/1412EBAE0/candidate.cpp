@@ -248,8 +248,8 @@ struct Dispatcher
 {
     char a00[0x20];
     IMutex* pMutex;                         // 0x20
-    char a28[0x78 - 0x28];
-    Set_1412ACD30 tListeners;               // 0x78
+    char a28[0x80 - 0x28];
+    Set_1412ACD30 tListeners;               // 0x80
 
     __forceinline void Add(void* pItem)
     {
@@ -281,15 +281,23 @@ struct Address
 
     __forceinline Address() : nType(0), nPort(0), nAddress(0) {}
 };
+// The same table with a flag of its own behind it.
+struct FlaggedTable_141311330
+{
+    Table_141311330 tTable;       // 0x00
+    bool b20;                               // 0x20
+
+    __forceinline FlaggedTable_141311330() : b20(false) {}
+};
 struct Connector
 {
     void** pVtbl;                           // 0x00
     void* p08;                              // 0x08
-    Table_141311330 tTable;                 // 0x10
-    bool b30;                               // 0x30
-    bool b31;                               // 0x31
+    FlaggedTable_141311330 tTable;          // 0x10
+    bool b38;                               // 0x38
+    bool b39;                               // 0x39
 
-    __forceinline Connector() : pVtbl(g_0000000141713788), p08(nullptr), b30(false), b31(false) {}
+    __forceinline Connector() : pVtbl(g_0000000141713788), p08(nullptr), b38(false), b39(false) {}
 };
 struct Session
 {
@@ -347,19 +355,19 @@ struct GameMaster : GameMasterBases
     ConfigVar_141311330 tHeaderDelay;       // 0x1F0
     ConfigVar_141311330 tRetryCheckLatency; // 0x200
     Connector tConnector;                   // 0x210
-    Session tSession;                       // 0x248
-    Address tAddress;                       // 0x2A8
-    Game tGame;                             // 0x2E0
-    Table_141311330 t358;                   // 0x358
-    Table_141311330 t378;                   // 0x378
-    Table_141311330 t398;                   // 0x398
-    int nState;                             // 0x3B8
-    Vector t3C0;                            // 0x3C0
-    bool b3D8;                              // 0x3D8
-    Vector t3E0;                            // 0x3E0
-    Table_141311330 t3F8;                   // 0x3F8
-    bool b418;                              // 0x418
-    bool b419;                              // 0x419
+    Session tSession;                       // 0x250
+    Address tAddress;                       // 0x2B0
+    Game tGame;                             // 0x2E8
+    Table_141311330 t360;                   // 0x360
+    Table_141311330 t380;                   // 0x380
+    Table_141311330 t3A0;                   // 0x3A0
+    int nState;                             // 0x3C0
+    Vector t3C8;                            // 0x3C8
+    bool b3E0;                              // 0x3E0
+    Vector t3E8;                            // 0x3E8
+    Table_141311330 t400;                   // 0x400
+    bool b420;                              // 0x420
+    bool b421;                              // 0x421
 
     GameMaster(void* a20, ITransport_141325B70* pTransport, void* a28, void* a30, void* a38, void* a40, void* a48, void* a50, void* a58, Dispatcher* pTheDispatcher);
 };
@@ -372,7 +380,7 @@ GameMaster::GameMaster(void* a20, ITransport_141325B70* pTransport, void* a28, v
       tKeepAliveInterval(Text_141311330("Client.GameMaster.ProxyKeepAliveInterval", 40), 15000u, Text_141311330("", 0), 0x11),
       tHeaderDelay(Text_141311330("Client.GameMaster.ProxyHeaderDelay", 34), 5000u, Text_141311330("", 0), 0x11),
       tRetryCheckLatency(Text_141311330("Client.GameMaster.RetryCheckLatency", 35), (unsigned short)3, Text_141311330("", 0), 0x11),
-      nState(3), b3D8(false), b418(false), b419(false)
+      nState(3), b3E0(false), b420(false), b421(false)
 {
     pDispatcher->Add(static_cast<IListener*>(this));
     tRouter.Set(0, MemberCall(g_00000001417139E0, this));
