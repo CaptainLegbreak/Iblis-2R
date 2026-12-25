@@ -1,4 +1,6 @@
 // iblis: std:c++17
+#define ENTT_PAGE_SIZE 1024
+#include <entt/entity/storage.hpp>
 enum class Entity : unsigned int {};
 
 struct Component_1404DE1F0
@@ -7,8 +9,11 @@ struct Component_1404DE1F0
     Entity nParent;             // 0xC0
     char aDataC4[0xD0 - 0xC4];
 };
-struct Registry_140175400;
-Component_1404DE1F0* sub_00000001404DE1F0(Registry_140175400* pRegistry, Entity nEntity);   // 0x00000001404DE1F0
+using Pool_1404DE1F0 = entt::basic_storage<Entity, Component_1404DE1F0>;
+struct Registry_140175400
+{
+    Pool_1404DE1F0& Assure();   // 0x0000000140175400
+};
 
 // The parent's list of children.
 struct Component_1404EB120
@@ -38,12 +43,7 @@ struct Registry_140892450
 // 0x0000000140892450
 void sub_0000000140892450(Registry_140892450* pRegistry, Entity nEntity)
 {
-    if (!pRegistry->Valid(nEntity))
-        return;
-    Component_1404DE1F0* pNode = sub_00000001404DE1F0((Registry_140175400*)pRegistry, nEntity);
-    if (!pNode)
-        return;
-    Entity nParent = pNode->nParent;
+    const Entity nParent = ((Registry_140175400*)pRegistry)->Assure().get(nEntity).nParent;
     if (!pRegistry->Valid(nParent))
         return;
     Component_1404EB120* pList = sub_00000001404EB120((Registry_140520530*)pRegistry, nParent);
