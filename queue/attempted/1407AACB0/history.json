@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 sub_00000001407AACB0+0x40: import ntohs, but the original uses ws2_32.dll!#15 bodies not compared (no marker and not used by the target): Value_1407AB440::Value",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001407AACB0+0x40: import ntohs, but the original uses ws2_32.dll!#15 bodies not compared (no marker and not used by the target): Value_1407AB440::Value"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 00:39:05",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code.",
+  "reason": "verifier (claude) sent it back: steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code."
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "ACT1Q3_ResetMalus: ours is 228 bytes, the original is 301 with 1 LTCG dropped-argument setup(s) removed: ACT1Q3_ResetMalus: ours is 221 bytes, the original is 3",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT1Q3_ResetMalus: ours is 228 bytes, the original is 301 with 1 LTCG dropped-argument setup(s) removed: ACT1Q3_ResetMalus: ours is 221 bytes, the original is 3"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 00:39:05",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code.",
+  "reason": "verifier (claude) sent it back: steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code."
+ }
+]
