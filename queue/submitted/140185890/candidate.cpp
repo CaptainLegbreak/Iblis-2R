@@ -104,9 +104,19 @@ struct Message_140185890
 };
 
 struct Unit;
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-void* sub_0000000140110210(D2MissileStrc* pMissile, int nValue);   // 0x0000000140110210
-void sub_0000000140239F90(D2UnitStrc* pUnit, int nOwnerType, unsigned int dwOwnerId);   // 0x0000000140239F90
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* GetUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+void* MISSILE_CreateClientMissile(D2MissileStrc* pMissile, int nValue);   // 0x0000000140110210
+void UNITS_StoreOwnerInfo(D2UnitStrc* pUnit, int nOwnerType, unsigned int dwOwnerId);   // 0x0000000140239F90
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
@@ -142,7 +152,7 @@ inline D2UnitStrc* FindUnit(int nUnitId, unsigned char nUnitType)
 {
     if (nUnitId == -1 || nUnitType == 6)
         return nullptr;
-    return reinterpret_cast<D2UnitStrc*>(sub_0000000140067470(nUnitId, nUnitType));
+    return reinterpret_cast<D2UnitStrc*>(GetUnit_140067470(nUnitId, nUnitType));
 }
 
 inline void MISSILE_SetCurrentFrame(D2UnitStrc* pUnit, int nFrame)
@@ -207,7 +217,7 @@ D2UnitStrc* SCMD_HandleCreateMissile(D2UnitStrc* pOwner, int nSkill, int nCastId
     tParams.nTargetY = pMessage->nTargetY;
     if (pMessage->nTargetId != -1 && pMessage->nTargetType != 6)
     {
-        pTarget = reinterpret_cast<D2UnitStrc*>(sub_0000000140067470(pMessage->nTargetId, pMessage->nTargetType));
+        pTarget = reinterpret_cast<D2UnitStrc*>(GetUnit_140067470(pMessage->nTargetId, pMessage->nTargetType));
         if (pTarget)
         {
             tParams.nTargetX = UNITS_GetXPosition(pTarget);
@@ -224,11 +234,11 @@ D2UnitStrc* SCMD_HandleCreateMissile(D2UnitStrc* pOwner, int nSkill, int nCastId
     tParams.nInitFunc = pMessage->nInitFunc;
     tParams.tExtra = pMessage->tExtra;
 
-    D2UnitStrc* pMissile = static_cast<D2UnitStrc*>(sub_0000000140110210(&tParams, 0));
+    D2UnitStrc* pMissile = static_cast<D2UnitStrc*>(MISSILE_CreateClientMissile(&tParams, 0));
     if (!pMissile)
         return pMissile;
 
-    sub_0000000140239F90(pMissile, pMessage->nOwnerType, pMessage->dwOwnerId);
+    UNITS_StoreOwnerInfo(pMissile, pMessage->nOwnerType, pMessage->dwOwnerId);
     if (pMessage->nPierce)
         STATLIST_SetUnitStat(pMissile, 328, pMessage->nPierce, 0);
 

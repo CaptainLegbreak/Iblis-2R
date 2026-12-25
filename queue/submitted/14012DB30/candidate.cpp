@@ -24,13 +24,15 @@ struct Event_14012DB30
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_14012DB30(unsigned long long nTargetName, unsigned long long nActionName)
     {
         nTarget = nTargetName;
         nAction = nActionName;
+        bEnabled = true;
+        pData = nullptr;
     }
 
     ~Event_14012DB30()
@@ -94,6 +96,14 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_14012DB30 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_14012DB30(HashName_14012DB30("PanelManager"), HashName_14012DB30("OpenPanel"));
+    return Event_14012DB30(HashName_14012DB30("PanelManager"), HashName_14012DB30("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_14012DB30(int nPanel, int nMode, bool bNotify)
 {
@@ -126,22 +136,7 @@ static __forceinline bool SetPanel_14012DB30(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-            _ReadWriteBarrier();   // non-original: keeps the branch, which the original has where the compiler makes two cmovs
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_14012DB30("PanelManager");
-        Event_14012DB30 tEvent(nTarget, nAction);
+        Event_14012DB30 tEvent = MakePanelEvent(bOpen);
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
