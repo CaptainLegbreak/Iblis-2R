@@ -5694,3 +5694,21 @@ About 40 open functions inline this getter (91923). It takes the game's difficul
 - **A matrix copied to a second place before the next call**: the helper that uses it takes it by value, and that helper calls 0x1407EA880 itself, as a statement of its own (0x14058DF20).
 - **0x14080BA10 (make an entity for a model) is inlined** where 0x14080AE50, 0x14050DC70, 0x1404E5750, 0x14069B910, 0x1404BA490 and 0x14058D6E0 follow each other; its verified source is the body to use.
 - **A register stored to an unread parameter's home slot** at the start of a callback: one read of the parameter whose value nothing uses (0x14058E290, as in 0x14031F470).
+
+## The order of the assert blocks: an object with a destructor (2r-l35k, 2026-12-25)
+
+- **Everything equal but the order of the cold assert blocks**: declare an object with an empty destructor at the start of the function,
+  `struct ScopeObject { ~ScopeObject() {} };` and `ScopeObject tScope;`. It makes no code, but the compiler then lays out blocks as in a function
+  with cleanup, and the assert of a later (inlined) helper comes first after the return. The original had such an object in scope (its scoped or
+  optional types); which one isn't known, so label it `non-original`. 0x1403CA330, 0x14031F470, 0x1403B1440, 0x1403CAAD0, 0x1403EDE80, 0x1403EDFE0,
+  0x1403EFD80 and 0x140393F20 were stuck on nothing else. It doesn't matter in which scope the object stands.
+- **How the order comes about without one**: `D2_ASSERT(p); f(p);` blocks go to the end in source order. The halt of `if (p) { f(p); } else D2_ASSERT(false);`
+  (or `if (p) { ...; return; } D2_ASSERT(false);` in an inline helper) comes before all of them, but only for the first such test and only when no
+  other code stands behind it in the source (an `else` branch further down is enough to spoil it); any more of them go last, in reverse order.
+- **A flag set just before the state setter, `mov byte [quest+30h], 1; lea rdx; mov r8d, 2`** (not `mov r8d, 2` first): write the flag through a pointer to the
+  quest's own data, `D2Act2Quest1Strc* pQuestDataEx = &pQuestData->tQuestDataEx;` (0x1403B0780, 0x1403C9270). The same pointer keeps a compare with
+  `bNotIntro` from moving up over the stores (0x1403E6410) and orders the stores around UNITS_GetRoom (0x1403B8CD0).
+- **`test [rax+r8], 1; lea rax, [rdx+1]; ...; and ecx, 7`** in two quest state tests in a row: the bit index is an `int` (`const int nBit = nQuest * 16 + nState;`),
+  not a `long long` (0x1403C8C40).
+- **`QUESTS_GetQuestData` that loads the quest control before `test id, id; js`**: `D2_ASSERT(nQuestId >= 0); if (!pQuestControl) return nullptr;` after
+  `pQuestControl = pGame->pQuestControl;`, not `if (nQuestId >= 0) { ... } else D2_ASSERT(false);`, which sinks the load.
