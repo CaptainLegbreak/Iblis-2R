@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412C42B0",
+ "target": "sub_00000001412C42B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_1412C42B0::IsStopped, Drain_1412C42B0"
+ ],
+ "functions_verified": [
+  "0x00000001412C42B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1878525cfef81b7123402bcea7fe2556d0b8c9442a856ab682bf68613852e4ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:22:17",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
