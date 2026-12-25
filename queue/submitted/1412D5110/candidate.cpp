@@ -97,9 +97,9 @@ struct Shared_1412D5110
 
 struct SharedPtr_1404881F0;
 void sub_00000001404881F0(SharedPtr_1404881F0* pThis);   // 0x00000001404881F0
-bool sub_000000014005F000(void* pHandshake);   // 0x000000014005F000
-struct Buffer;
-void sub_00000001404AA120(Buffer* pA, Buffer* pB);   // 0x00000001404AA120
+unsigned long long sub_000000014005F000(const char* pText, unsigned long long nTextSize, const char* pNeedle, unsigned long long nStart, unsigned long long nNeedleSize);   // 0x000000014005F000
+struct Array_1404AA120;
+void sub_00000001404AA120(Array_1404AA120* pA, Array_1404AA120* pB);   // 0x00000001404AA120
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
 
@@ -115,10 +115,16 @@ struct Socket_1412D5110
     virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8();
     virtual void Write(void* pContext, const unsigned char* pData, unsigned long long nSize);
 };
+struct Handshake_1412D5110
+{
+    char unk0x00[0x20];
+    const char* pText;                      // 0x20
+    unsigned long long nLength;             // 0x28
+};
 struct Stream_1412D5110
 {
     char unk0x00[0x20];
-    void* pHandshake;                       // 0x20
+    Handshake_1412D5110* pHandshake;                       // 0x20
     char unk0x28[8];
     ByteVector_1412D5110 tOut;              // 0x30
     ByteVector_1412D5110 tSending;          // 0x48
@@ -126,13 +132,14 @@ struct Stream_1412D5110
     Weak_1412D5110 tOwner;                  // 0x68
     char unk0x78[0x28];
     Socket_1412D5110 tSocket;               // 0xA0
-    char unk0xA8[0x31];
-    bool bHandshake;                        // 0xD9
-    char unk0xDA[6];
-    void* pContext;                         // 0xE0
+    char unk0xA8[0x39];
+    bool bHandshake;                        // 0xE1
+    char unk0xE2[6];
+    void* pContext;                         // 0xE8
 };
 
-// Goes on with a TLS stream: finishes the handshake while the owner can be locked, or swaps the waiting bytes in and
+// Goes on with a TLS stream: finishes the handshake while the owner can be locked (closing it when the
+// answer doesn't hold "-btf"), or swaps the waiting bytes in and
 // writes them.
 // 0x00000001412D5110
 void sub_00000001412D5110(Stream_1412D5110* pStream)
@@ -144,13 +151,13 @@ void sub_00000001412D5110(Stream_1412D5110* pStream)
         if (tOwner.pObject && tOwner.pObject->Lock())
         {
             tOwner.pObject->Unlock();
-            if (!sub_000000014005F000(pStream->pHandshake))
+            if (sub_000000014005F000(pStream->pHandshake->pText, pStream->pHandshake->nLength, "-btf", 0, 4) == static_cast<unsigned long long>(-1))
                 sub_00000001404881F0(reinterpret_cast<SharedPtr_1404881F0*>(&pStream->tOwner));
         }
         return;
     }
     AcquireSRWLockExclusive(&pStream->pLock);
-    sub_00000001404AA120(reinterpret_cast<Buffer*>(&pStream->tOut), reinterpret_cast<Buffer*>(&pStream->tSending));
+    sub_00000001404AA120(reinterpret_cast<Array_1404AA120*>(&pStream->tOut), reinterpret_cast<Array_1404AA120*>(&pStream->tSending));
     ReleaseSRWLockExclusive(&pStream->pLock);
     pStream->tSocket.Write(pStream->pContext, pStream->tSending.pBegin, pStream->tSending.nSize);
     pStream->tSending.nSize = 0;
