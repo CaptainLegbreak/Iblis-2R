@@ -20,7 +20,7 @@ struct Pool_1412635A0;
 void* sub_00000001412635A0(Pool_1412635A0* pPool, unsigned long long nSize);   // 0x00000001412635A0
 int sub_0000000141263C50(Compiler_141263C50* pCompiler, int nReg, long long nImm);   // 0x0000000141263C50
 int sub_0000000141264210(Compiler_141263C50* pCompiler, unsigned char nRex, unsigned char nOpcode, long long nImm);   // 0x0000000141264210
-sljit_ub* sub_00000001412642A0(Compiler_141263C50* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412642A0
+sljit_ub* emit_x86_instruction(Compiler_141263C50* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412642A0
 
 
 #define SLJIT_UNUSED        0
@@ -36,11 +36,11 @@ sljit_ub* sub_00000001412642A0(Compiler_141263C50* compiler, sljit_si size, slji
 #define TO_OFFS_REG(reg)    ((reg) << 8)
 
  /* sljit's Win64 register maps (sljitNativeX86_64.c / sljitNativeX86_common.c) */
-static const sljit_ub reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
-    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
-};
 static const sljit_ub reg_lmap[SLJIT_NUMBER_OF_REGISTERS + 4] = {
     0, 0, 2, 1, 2, 3, 4, 5, 5, 6, 7, 7, 6, 3, 4, 0, 1
+};
+static const sljit_ub reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
+    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
 };
 
 #define REX_B               0x41
@@ -62,7 +62,7 @@ sljit_si sub_0000000141264C50(Compiler_141263C50* compiler,
     sljit_ub* inst;
 
     if (FAST_IS_REG(src)) {
-        inst = sub_00000001412642A0(compiler, 1, src, 0, dst, dstw);
+        inst = emit_x86_instruction(compiler, 1, src, 0, dst, dstw);
         FAIL_IF(!inst);
         *inst = MOV_rm_r;
         return 0;
@@ -78,28 +78,28 @@ sljit_si sub_0000000141264C50(Compiler_141263C50* compiler,
         }
         if (!compiler->nMode32 && NOT_HALFWORD(srcw)) {
             FAIL_IF(sub_0000000141263C50(compiler, TMP_REG1, srcw));
-            inst = sub_00000001412642A0(compiler, 1, TMP_REG1, 0, dst, dstw);
+            inst = emit_x86_instruction(compiler, 1, TMP_REG1, 0, dst, dstw);
             FAIL_IF(!inst);
             *inst = MOV_rm_r;
             return 0;
         }
-        inst = sub_00000001412642A0(compiler, 1, SLJIT_IMM, srcw, dst, dstw);
+        inst = emit_x86_instruction(compiler, 1, SLJIT_IMM, srcw, dst, dstw);
         FAIL_IF(!inst);
         *inst = MOV_rm_i32;
         return 0;
     }
     if (FAST_IS_REG(dst)) {
-        inst = sub_00000001412642A0(compiler, 1, dst, 0, src, srcw);
+        inst = emit_x86_instruction(compiler, 1, dst, 0, src, srcw);
         FAIL_IF(!inst);
         *inst = MOV_r_rm;
         return 0;
     }
 
     /* Memory to memory move. Requires two instruction. */
-    inst = sub_00000001412642A0(compiler, 1, TMP_REG1, 0, src, srcw);
+    inst = emit_x86_instruction(compiler, 1, TMP_REG1, 0, src, srcw);
     FAIL_IF(!inst);
     *inst = MOV_r_rm;
-    inst = sub_00000001412642A0(compiler, 1, TMP_REG1, 0, dst, dstw);
+    inst = emit_x86_instruction(compiler, 1, TMP_REG1, 0, dst, dstw);
     FAIL_IF(!inst);
     *inst = MOV_rm_r;
     return 0;

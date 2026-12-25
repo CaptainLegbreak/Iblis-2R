@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141267BD0",
+ "target": "sub_0000000141267BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): emit_mov"
+ ],
+ "functions_verified": [
+  "0x0000000141267BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0f182a5a30879fd30cbf3066d9baf104b9a90210e12eefdd821c1696e39dc53b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:15:13",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33 bodies not compared (no marker and not used by the target): emit_mov",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33 bodies not compared (no marker and not used by the target): emit_mov"
+  }
+ ]
+}
