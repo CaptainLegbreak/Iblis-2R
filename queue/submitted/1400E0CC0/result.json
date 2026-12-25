@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E0CC0",
+ "target": "sub_00000001400E0CC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Header_1400E0BC0::Header_1400E0BC0, SCMD_GetTarget, UNITS_GetMode, UNITMODE_SetMode, SCMD_OnLifeChanged"
+ ],
+ "functions_verified": [
+  "0x00000001400E0BC0",
+  "0x00000001400E0CC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x126",
+   "callee": "0x00000001400CB3B0",
+   "name": "sub_00000001400CB3B0",
+   "argument": 2,
+   "removed": "mov edx, 5",
+   "bytes": "ba05000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2cfa39bc91a3c4c2fc110fca2efa334511eec460054fe08f468a2a060aa6dcb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:57:07",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
