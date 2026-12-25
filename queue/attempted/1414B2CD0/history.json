@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "sub_00000001414B2CD0: ours is 381 bytes, the original is 373",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:34:55Z",
+  "released": "2026-12-25 04:39:52Z",
+  "reason": "5 instructions left: the image widens the count (movzx ecx, si) in each branch, ours once at the entry; an empty loop behind bHasB settles the rest",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "sub_00000001414B2CD0+0x2c: sub_00000001414B1550 is marked 0x1414b1550 but the original uses 0x141337ce8",
+  "best": true
  }
 ]

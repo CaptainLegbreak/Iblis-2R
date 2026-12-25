@@ -21,7 +21,7 @@ struct Device_1414B2CD0
     int nVersion;                           // 0x24
 };
 
-inline bool HasReport_1414B2CD0(const ValueCaps_1414B2CD0* pCaps, unsigned short nCaps, unsigned short nUsagePage, unsigned short nUsage, unsigned short nReportCount, unsigned char nReportId)
+inline bool HasReport_1414B2CD0(const ValueCaps_1414B2CD0* pCaps, int nCaps, unsigned short nUsagePage, unsigned short nUsage, unsigned short nReportCount, unsigned char nReportId)
 {
     for (int i = 0; i < nCaps; ++i)
     {
@@ -33,7 +33,7 @@ inline bool HasReport_1414B2CD0(const ValueCaps_1414B2CD0* pCaps, unsigned short
 
 inline bool HasValue_1414B2CD0(const ValueCaps_1414B2CD0* pCaps, unsigned short nCaps, unsigned short nUsagePage, unsigned short nUsage, unsigned short nReportCount)
 {
-    for (int i = 0; i < nCaps; ++i)
+    for (long long i = 0; i < nCaps; ++i)
     {
         if (pCaps[i].UsagePage == nUsagePage && pCaps[i].Usage == nUsage && pCaps[i].ReportCount == nReportCount)
             return true;
@@ -53,6 +53,7 @@ int sub_00000001414B2CD0(Device_1414B2CD0* pDevice, const ValueCaps_1414B2CD0* p
             return -1;
         bool bHasA = HasReport_1414B2CD0(pCaps, nCaps, 0xFF04, 0x27, 0x34, 6);
         bool bHasB = HasReport_1414B2CD0(pCaps, nCaps, 0xFF80, 0x43, 0x30, 0xA3);
+if ((int)(long long)bHasB) { for (int nOnce = 1; nOnce < 2; ++nOnce) { } }
         if (!bHasB && !bHasA)
             return -1;
         if (bHasA == true)
