@@ -23,13 +23,15 @@ struct Event_14008A4A0
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_14008A4A0(unsigned long long nTargetName, unsigned long long nActionName)
     {
         nTarget = nTargetName;
         nAction = nActionName;
+        bEnabled = true;
+        pData = nullptr;
     }
 
     ~Event_14008A4A0()
@@ -74,7 +76,6 @@ struct Unit_14008A4A0
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -99,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_14008A4A0 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_14008A4A0(HashName_14008A4A0("PanelManager"), HashName_14008A4A0("OpenPanel"));
+    return Event_14008A4A0(HashName_14008A4A0("PanelManager"), HashName_14008A4A0("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_14008A4A0(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -123,7 +132,7 @@ static __forceinline bool SetPanel_14008A4A0(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -156,21 +165,8 @@ static __forceinline bool SetPanel_14008A4A0(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_14008A4A0("PanelManager");
-        Event_14008A4A0 tEvent(nTarget, nAction);
+        Event_14008A4A0 tEvent = MakePanelEvent(bOpen);
+//
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -198,7 +194,6 @@ struct JsonValue
     bool IsTrue() const { return nFlags == 10; }
     bool IsNumber() const { return (nFlags >> 4) & 1; }
     bool IsInt() const { return (nFlags >> 5) & 1; }
-    bool IsUint() const { return (nFlags >> 6) & 1; }
     bool IsString() const { return (nFlags >> 10) & 1; }
 };
 struct JsonMember
@@ -265,7 +260,7 @@ __forceinline unsigned int GetSettingUint(const char* szName, unsigned int nDefa
         SettingsLock tLock;
         Object_140066420* pSettings = TheSettings();
         MemberIterator_140066420 tMember = pSettings->FindMember(szName);
-        if (tMember != pSettings->MemberEnd() && tMember->value.IsUint())
+        if (tMember != pSettings->MemberEnd())
             return tMember->value.nUint;
     }
     return nDefault;
