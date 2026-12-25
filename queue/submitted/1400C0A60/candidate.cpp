@@ -1,5 +1,7 @@
+#include <iso646.h>
 #include <xmmintrin.h>
 #include <math.h>
+
 
 struct StaticPath_1400C0A60
 {
@@ -44,7 +46,7 @@ struct Vector_1400C0A60
     float fY;
     Vector_1400C0A60() {}
     Vector_1400C0A60(float x, float y) : fX(x), fY(y) {}
-    Vector_1400C0A60 operator*(float fScale) const { return Vector_1400C0A60(fX * fScale, fY * fScale); }
+    Vector_1400C0A60 operator*(float fScale) const { return Vector_1400C0A60(fScale * fX, fScale * fY); }
     float Dot(const Vector_1400C0A60& v) const { return fY * v.fY + fX * v.fX; }
     float LengthSquared() const { return fY * fY + fX * fX; }
 };
@@ -82,6 +84,14 @@ inline unsigned int GetY_1400C0A60(Unit_1400C0A60* pUnit)
 // 0x00000001400C0A60
 void sub_00000001400C0A60(void* pUnused, Unit_1400C0A60* pUnit, const Vector_1400C0A60* pDirection, int* pX, int* pY)
 {
+    const Vector_1400C0A60* pHeading = pDirection;
+    // non-original: an empty loop (no code is left of it), for the weight of pUnused in the choice of home slots
+    if ((int)(long long)pUnused)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
     Vector_1400C0A60 vOrigin;
     if (pUnit)
     {
@@ -112,12 +122,19 @@ void sub_00000001400C0A60(void* pUnused, Unit_1400C0A60* pUnit, const Vector_140
     float fBestDot = -1.0f;
     for (int i = 11; i <= 13; ++i)
     {
-        Vector_1400C0A60 vStep = *pDirection * (float)i;
+        Vector_1400C0A60 vStep = *pHeading * (float)i;
         float fX = roundf(vStep.fX + vOrigin.fX);
-        float fY = roundf(vStep.fY + vOrigin.fY);
+        float fY = roundf(vStep.fY + vOrigin.fY);   // non-original: read through a reference, for the order of the products below
         Vector_1400C0A60 vDelta(fX - vOrigin.fX, fY - vOrigin.fY);
-        Vector_1400C0A60 vNormal = vDelta * (1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(vDelta.LengthSquared()))));
-        float fDot = vNormal.Dot(*pDirection);
+    // non-original: an empty loop (no code is left of it), for the weight of pUnused in the choice of home slots
+    if ((int)(long long)pUnused)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
+        Vector_1400C0A60 vNormal = vDelta * (1.0f / _mm_cvtss_f32((_mm_sqrt_ss(_mm_set_ss(vDelta.LengthSquared())))));
+        float fDot = vNormal.fX * pHeading->fX + vNormal.fY * pHeading->fY;
         if (fDot > fBestDot)
         {
             vBest.fX = fX;
@@ -128,3 +145,5 @@ void sub_00000001400C0A60(void* pUnused, Unit_1400C0A60* pUnit, const Vector_140
     *pX = (int)vBest.fX;
     *pY = (int)vBest.fY;
 }
+
+

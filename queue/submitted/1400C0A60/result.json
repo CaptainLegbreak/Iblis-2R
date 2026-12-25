@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400C0A60",
+ "target": "sub_00000001400C0A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1400C0A60::Vector_1400C0A60, Vector_1400C0A60::Vector_1400C0A60, Vector_1400C0A60::operator*, Vector_1400C0A60::LengthSquared, GetX_1400C0A60, GetY_1400C0A60"
+ ],
+ "functions_verified": [
+  "0x00000001400C0A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "92daf7a79e158d22a182df1ee3a872b20a1b9a061f43d048aa5dfa7130d2ff1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:34:12",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:08:52",
+   "released": "2026-12-20 01:31:55",
+   "reason": "nearest point along direction; 637 vs 634, rcx home slot used as uninitialised default not reproduced",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_00000001400C0A60: ours is 637 bytes, the original is 634",
+   "best": true
+  }
+ ]
+}
