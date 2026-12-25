@@ -64,7 +64,7 @@ struct Initializer_0000000140161690
 };
 
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 struct Unit;
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 struct D2UnitStrc;
@@ -105,7 +105,7 @@ void sub_0000000140161690(Screen_140161690* pScreen)
     }
     if (g_0000000141DCF25F)
     {
-        sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pScreen);
+        sub_00000001405FED20((IObject_1405FED20*)pScreen);
         auto nAction = HashName("ClosePanel");
         auto nTarget = HashName("PanelManager");
         Event_140161690 tEvent;
