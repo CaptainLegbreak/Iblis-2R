@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:44:26Z",
+  "released": "2026-12-25 05:02:58Z",
+  "reason": "pUnit stays in rdx, the original moves it to r10 at entry; the rest follows. Also needs argument 0 of 0x1400C0A60 in the table. See NOTES.md",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_00000001400C0CE0: ours is 596 bytes, the original is 588",
+  "best": true
+ }
+]
