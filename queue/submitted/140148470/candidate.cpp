@@ -16,17 +16,20 @@ struct Heap_140148470
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141998D18[];   // 0x0000000141998D18
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 
 struct Event_140148470
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140148470(unsigned long long nTargetName, unsigned long long nActionName)
     {
+        pData = nullptr;
+        bEnabled = true;
         nTarget = nTargetName;
         nAction = nActionName;
     }
@@ -34,7 +37,7 @@ struct Event_140148470
     ~Event_140148470()
     {
         if (pData)
-            reinterpret_cast<Heap_140148470*>(g_0000000141998D18)->Free(pData);
+            reinterpret_cast<Heap_140148470*>(&g_0000000141998D18)->Free(pData);
     }
 };
 
@@ -73,7 +76,6 @@ struct Unit_140148470
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -98,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_140148470 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140148470(HashName_140148470("PanelManager"), HashName_140148470("OpenPanel"));
+    return Event_140148470(HashName_140148470("PanelManager"), HashName_140148470("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140148470(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -122,7 +132,7 @@ static __forceinline bool SetPanel_140148470(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -155,21 +165,8 @@ static __forceinline bool SetPanel_140148470(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140148470("PanelManager");
-        Event_140148470 tEvent(nTarget, nAction);
+        Event_140148470 tEvent = MakePanelEvent(bOpen);
+//
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -193,17 +190,19 @@ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
 extern void* g_0000000141DEBD30;   // 0x0000000141DEBD30
 extern void* g_0000000141DEBE58;   // 0x0000000141DEBE58
-void sub_000000014014ED20(void* pContext, void* pUnused, unsigned long long* pValue);   // 0x000000014014ED20
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
-void sub_0000000140147D10();   // 0x0000000140147D10
+struct IdObjectMap_1400DD120;
+void sub_000000014014ED20(IdObjectMap_1400DD120& tMap, void* pUnread, const void* pValue);   // 0x000000014014ED20
+// iblis: differs the callee never reads its second parameter; here it is passed as a plain null
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void NPCMENU_BuildNpcMenu();   // 0x0000000140147D10
 void sub_00000001400E98D0(unsigned int nIndex);   // 0x00000001400E98D0
 void sub_000000014014DB10(int nUnitId);   // 0x000000014014DB10
-struct Slot_140148470
+struct SlotFlag_0000000141D22FE1
 {
-    bool b0;                                // 0x00
-    char unk0x01[0x0F];
+    unsigned char bActive;
+    unsigned char aUnknown[15];
 };
-extern Slot_140148470 g_0000000141D22FE1[];   // 0x0000000141D22FE1
+extern SlotFlag_0000000141D22FE1 g_0000000141D22FE1[];   // 0x0000000141D22FE1
 extern int g_0000000141DEBC34;   // 0x0000000141DEBC34
 extern int g_0000000141DEBCF8;   // 0x0000000141DEBCF8
 extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
@@ -213,13 +212,13 @@ extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
 bool sub_0000000140148470()
 {
     const unsigned int nPlayer = g_PlayerIndex;
-    g_0000000141D22FE1[nPlayer].b0 = false;
+    g_0000000141D22FE1[nPlayer].bActive = 0;
     sub_00000001400E98D0(nPlayer);
-    sub_00000001400F0180(1, nullptr, nullptr, nullptr, false);
+    SOUNDINST_PlaySound(1, nullptr, nullptr, nullptr, false);
     sub_0000000140B3AC60()->Free(g_0000000141DEBE58);
     g_0000000141DEBE58 = nullptr;
     unsigned long long nValue = 0;
-    sub_000000014014ED20(g_0000000141E076B0, nullptr, &nValue);
+    sub_000000014014ED20(*(IdObjectMap_1400DD120*)g_0000000141E076B0, nullptr, &nValue);
     g_0000000141DEBD30 = nullptr;
     if (g_0000000141DEBC34 == 9)
     {
@@ -229,14 +228,16 @@ bool sub_0000000140148470()
             SetPanel_140148470(8, PANEL_CLOSE, true);
         }
         else
-            sub_0000000140147D10();
+            NPCMENU_BuildNpcMenu();
         return true;
     }
     g_0000000141DEBC34 = 2;
-    const unsigned long long nTarget = HashName_140148470("VendorPanelMessage");
-    const unsigned long long nAction = HashName_140148470("ResetToIdle");
-    Event_140148470 tEvent(nTarget, nAction);
-    if (g_0000000141E076A8)
-        reinterpret_cast<Manager_140148470*>(g_0000000141E076A8)->Send(&tEvent);
+    {
+        const unsigned long long nTarget = HashName_140148470("VendorPanelMessage");
+        const unsigned long long nAction = HashName_140148470("ResetToIdle");
+        Event_140148470 tEvent(nTarget, nAction);
+        if (g_0000000141E076A8)
+            reinterpret_cast<Manager_140148470*>(g_0000000141E076A8)->Send(&tEvent);
+    }
     return true;
 }
