@@ -16,7 +16,7 @@ import pgo,capstone,multiprocessing as mp
 VA=sys.argv[1]; T=open(sys.argv[2]).read(); MAX=int(sys.argv[3]) if len(sys.argv)>3 else 400
 CH=[]; parts=[]; names={}
 pos=0
-for m in re.finditer(r'\{\{(?:(\w+):)?(.*?)\}\}',T,re.S):
+for m in re.finditer(r'\{\{(?:(\w+):)?(.*?)\}\}(?!\})',T,re.S):
     parts.append(T[pos:m.start()]); pos=m.end(); o=m.group(2).split('||'); n=m.group(1)
     if n and n in names: parts.append((names[n],o)); continue
     if n: names[n]=len(CH)
@@ -40,9 +40,23 @@ def norm(code):
         elif i.mnemonic[0]=='j' and re.match(r'-?(0x|\d)',i.op_str): s=i.mnemonic
         if i.mnemonic=='nop': s='nop'
         r.append(s)
-    return r
+    return [re.sub(r'\[(r\w+(?: \+ r\w+(?:\*\d)?)+) \+ 0x1[0-9a-f]{6}\]',r'[\1]',re.sub(r'\[(r\w+(?: \+ r\w+(?:\*\d)?)+) \+ 0x[0-9a-f]{6}\]',r'[\1]',z)) for z in r]
+def cut(O,sec,x,y):
+    # up to the end of the section when a jump table's labels end the symbol early
+    d=sec['data']
+    return d[x:] if any(q['name'].startswith('$LN') and q.get('sec')==None for q in ()) or len(d)-y>0 and y-x<SZ else d[x:y]
+def cold(code):
+    I=list(md.disasm(code,0)); A={i.address:k for k,i in enumerate(I)}
+    def bad(t):
+        k=A.get(t); return k is not None and I[k].mnemonic=='call' and k+1<len(I) and I[k+1].op_str=='r9d, r9d'
+    T=[int(i.op_str,16) for i in I if i.mnemonic[0]=='j' and re.match(r'0x[0-9a-f]+$',i.op_str)]; T=[t for t in T if bad(t)]
+    o=sorted(set(T)); return tuple(o.index(t) for t in T)
+def clean(L):
+    # the unused message argument of an assert (match.py removes it)
+    return [l for i,l in enumerate(L) if not (l=='lea rdx, [rip]' and i+1<len(L) and 'exit' not in l and any(z.startswith('xor r9d') for z in L[i+1:i+3]) and any(z=='call X' for z in L[max(0,i-1):i]))]
 SZ=functions()[va_key('0x'+VA)]['size']
-ORIG=norm(Image(settings()['image']).read(int(VA,16)-BASE,SZ))
+COLD=cold(Image(settings()['image']).read(int(VA,16)-BASE,SZ))
+ORIG=clean(norm(Image(settings()['image']).read(int(VA,16)-BASE,SZ)))
 def work(a):
     k,cs=a; d='%s/%d'%(D,k); os.makedirs(d); fs={}
     for i,c in cs:
@@ -59,17 +73,19 @@ def work(a):
             if pgo.interesting(O,s):
                 O2,n=pgo.normalise(O,s)
                 if O2 is not None: O=O2; s=O.symbols[s['idx']]
-            sec,x,y=O.extent(s); L=norm(sec['data'][x:y])
+            sec,x,y=O.extent(s); L=clean(norm(cut(O,sec,x,y)))
             sm=difflib.SequenceMatcher(None,L,ORIG,autojunk=False)
             bad=sum(max(i2-i1,j2-j1) for t_,i1,i2,j1,j2 in sm.get_opcodes() if t_!='equal')
-            out.append((bad,y-x,i,c))
+            cd=cold(cut(O,sec,x,y))
+            if cd!=COLD: bad+=1; open('%s/v%d.cold'%(d,i),'w').write('%s want %s'%(cd,COLD))
+            open('%s/v%d.dis'%(d,i),'w').write('\n'.join(L)); open('%s/v%d.txt'%(d,i),'w').write('\n'.join('%s %s'%(L[i1:i2],ORIG[j1:j2]) for t_,i1,i2,j1,j2 in sm.get_opcodes() if t_!='equal')); out.append((bad,y-x,i,c))
         except Exception as e: out.append((9998,repr(e)[:60],i,c))
     return out
 if __name__=='__main__':
     n=4; idx=list(enumerate(combos)); B=min(25,max(1,(len(idx)+n-1)//n)); ch=[(k,idx[j:j+B]) for k,j in enumerate(range(0,len(idx),B))]
     with mp.Pool(n) as p: R=[r for x in p.imap_unordered(work,ch) for r in x]
     R.sort(key=lambda r:(r[0],abs(r[1]-SZ) if isinstance(r[1],int) else 9999))
-    print('variants %d of %d, orig %d B %d insns'%(len(R),total,SZ,len(ORIG)))
+    import pickle;open('/tmp/vary_last','w').write('\n'.join(repr(r) for r in R));print('variants %d of %d, orig %d B %d insns'%(len(R),total,SZ,len(ORIG)))
     for r in R[:12]: print(r)
     if R[0][0]==9999:
         ok,out=compile_unit([os.path.join(p,f) for p,_,fs in os.walk(D) for f in fs if f=='v0.cpp'][0],os.path.join(D,'x.obj')); print('first compile error:',out[-900:])

@@ -5769,6 +5769,36 @@ About 370 functions in `queue/attempted/` have a history entry by `port-91923`: 
 nine minutes. 40 seconds show whether a function moves at all. It took 0x1403DADD0 from 5 to 3 (the loop's form did the rest). `fastwalk_reduce.py VA good.cpp base.cpp out.cpp` takes back every edit that isn't needed; do that before you
 submit, and label an empty loop that has to stay. The score doesn't know the judge's dropped arguments, so a score above 0 can be EQUAL: ask `match.py --scratch`.
 
+## Only the registers differ: give a value more weight (2r-l35k, 2026-12-25)
+
+`contrib/regonly.py` lists the attempted sources whose operations are the image's in the same order, so that only registers, stack slots or two neighbouring lines are left
+(1,122 on this day). `contrib/weight.py <VA> <file.cpp>` then tries, at every statement of the function and for every whole-number or pointer local and parameter `x`:
+
+    // non-original: an empty loop (no code is left of it), for the weight of x in the choice of registers
+    if ((int)(long long)x)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
+
+- Nothing is left of it in the code, but `x` counts as used once more there, so it's served earlier when registers are given out. At most two in a function, labelled.
+- **The home slots of parameters the link folded away.** stb_image's PSD and TGA loaders (0x140B7FFE0, 0x140B7F170; 5.9 KB) spill locals into the slots of parameters 5 to 7, which
+  nothing reads. Declare those parameters (`int req_comp_folded, void* ri_folded`) and give each one such a loop: then the compiler treats their slots as free room. Unused parameters alone don't.
+- **Write the loop with `nOnce < 2; ++nOnce`, not `nOnce; --nOnce`.** The second form brings a zero with it, and that moved an `xor ebp, ebp` in the entry block of 0x140B7F170.
+- 0x140FAA190: `tLow.x` of the cell range needed the weight, then the grid pointer was spilled as in the original. Struct members work as `x` too; weight.py only tries plain names.
+- It doesn't help an xmm register, nor a pair where only two neighbouring lines are swapped.
+
+**The order of the operands of `andps`, `cmpneqps`, `mulps` and an address's base and index** follows the order in which the compiler first met the two values, not the order in the
+source. A copy or a reference decides that: `const __m128 x = v.m;` at the top of the helper (0x140F994B0), a mask read through `const __m128& vMask = tMask.m;` (0x140FAA190),
+`T* const& r = p; r[i]` (0x14048D2B0), and a zero that's a local of the right block, handed to the helper (0x140F994B0).
+
+**A copied-in callee whose recorded form takes a one-member struct by value** makes the caller build that struct. Give the callee its recorded form and call it through a cast to the plain
+pointer's type; the call stays direct (0x1403122E0 with 0x14075C470).
+
+**A list that's read again after a call to a copied-in callee**: a self-store in that callee (`pTables->nRecords = nRecords;`) is accepted when it's labelled, the callee is equal at its own
+address and the note gives the address of the second read (verifier.md, section 5; 0x1400EE680).
+
 ## Finishing old near misses on build 91923 (2r-l35k, 2026-12-25)
 
 - **The callee's body in the unit.** When a function's registers differ around the one call to a constructor or helper of ours that is already verified, put that function's
