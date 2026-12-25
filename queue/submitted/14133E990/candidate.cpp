@@ -127,6 +127,8 @@ inline void LogMessage_ProtoMerge::Finish()
 
     if (level_ != 3)
     {
+        // non-original, no code: an empty loop. With the one in MergeFrom it settles the order of two registers in an address.
+        for (int nOnce = 1; nOnce; --nOnce) {}
         sub_00000001409F2240();
         ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
         suppress = g_0000000141CFBD50 > 0;
@@ -250,7 +252,7 @@ struct RepeatedField_14133E990_88
     {
         GOOGLE_DCHECK_GE(nIndex, 0);
         GOOGLE_DCHECK_LT(nIndex, current_size_);
-        return *static_cast<Message_000000014133CA00*>(elements_[nIndex]);
+        return *reinterpret_cast<Message_000000014133CA00**>(elements_)[nIndex];
     }
 
     void MergeFrom(const RepeatedField_14133E990_88& other)
@@ -310,8 +312,6 @@ struct Message_000000014133E990
     unsigned int f_84;                          // 0x84
     RepeatedField_14133E990_88 f_88;            // 0x88
     RepeatedField_14133E990_A0 f_A0;            // 0xA0
-    ProtoString_14132B2C0* f_B8;                // 0xB8
-    unsigned int f_C0;                          // 0xC0
 
     bool has_50() const { return (has_bits[0] & 0x2u) != 0; }
     bool has_68() const { return (has_bits[0] & 0x4u) != 0; }
@@ -322,8 +322,6 @@ struct Message_000000014133E990
     bool has_78() const { return (has_bits[0] & 0x80u) != 0; }
     bool has_80() const { return (has_bits[0] & 0x100u) != 0; }
     bool has_84() const { return (has_bits[0] & 0x200u) != 0; }
-    bool has_B8() const { return (has_bits[0] & 0x1000u) != 0; }
-    bool has_C0() const { return (has_bits[0] & 0x2000u) != 0; }
     void set_50(ProtoString_14132B2C0* pValue)
     {
         has_bits[0] |= 0x2u;
@@ -358,20 +356,6 @@ struct Message_000000014133E990
     }
     void set_80(unsigned int value) { has_bits[0] |= 0x100u; f_80 = value; }
     void set_84(unsigned int value) { has_bits[0] |= 0x200u; f_84 = value; }
-    void set_B8(ProtoString_14132B2C0* pValue)
-    {
-        has_bits[0] |= 0x1000u;
-        if (f_B8 == g_0000000141CFBD30)
-        {
-            f_B8 = new (GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10)) ProtoString_14132B2C0();
-        }
-        ProtoString_14132B2C0* pString = f_B8;
-        if (pString != pValue)
-        {
-            ((String_1400357E0*)pString)->assign(pValue->pData, pValue->nSize);
-        }
-    }
-    void set_C0(unsigned int value) { has_bits[0] |= 0x2000u; f_C0 = value; }
 
     void MergeFrom(const Message_000000014133E990& from);
 };
@@ -380,9 +364,13 @@ struct Message_000000014133E990
 // 0x000000014133E990
 void Message_000000014133E990::MergeFrom(const Message_000000014133E990& from)
 {
-#line 3285 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\d2r_connection.pb.cc"
+#line 3217 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\d2r_connection.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
     f_38.MergeFrom(from.f_38);
+    // non-original, no code: a second loop without effect, see the one above
+    int nSum = 0;
+    for (int nOnce = 0; nOnce < 1; ++nOnce)
+        nSum += nOnce;
     f_88.MergeFrom(from.f_88);
     f_A0.MergeFrom(from.f_A0);
     if (from.has_bits[0] & (0xFFu << 1))
@@ -425,14 +413,6 @@ void Message_000000014133E990::MergeFrom(const Message_000000014133E990& from)
         if (from.has_84())
         {
             set_84(from.f_84);
-        }
-        if (from.has_B8())
-        {
-            set_B8(from.f_B8);
-        }
-        if (from.has_C0())
-        {
-            set_C0(from.f_C0);
         }
     }
     field_8.Append(from.field_8);
