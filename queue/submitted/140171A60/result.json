@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140171A60",
+ "target": "sub_0000000140171A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140171A60::IncrementIfNonZero, RefCount_140171A60::Release, Handle_14089E520::~Handle_14089E520, Items_140171A60::begin, Items_140171A60::end, Entries_140171A60::end, Resource_1408869A0::AddRef, Resource_1408869A0::GetItems, ResourceRef_140171A60::ResourceRef_140171A60, ResourceRef_140171A60::~ResourceRef_140171A60, ResourceRef_140171A60::operator->, GetAnimation, UAnimation_140171A60::?$SharedRef_140171A60::?$SharedRef_140171A60, UAnimation_140171A60::?$SharedRef_140171A60::?$SharedRef_140171A60, UAnimation_140171A60::?$SharedRef_140171A60::~?$SharedRef_140171A60, UClip_140171A60::?$SharedRef_140171A60::?$SharedRef_140171A60, UClip_140171A60::?$SharedRef_140171A60::operator->, UClip_140171A60::?$SharedRef_140171A60::~?$SharedRef_140171A60, HasClip"
+ ],
+ "functions_verified": [
+  "0x0000000140171A60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x49",
+   "callee": "0x00000001404EB430",
+   "name": "sub_00000001404EB430",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b1fe8aad4b046349cdfbdcc09e74f3c1b8f1d2f3e86dd1532776bd1991356a75",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:54:09",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
