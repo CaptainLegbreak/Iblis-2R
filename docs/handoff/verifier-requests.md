@@ -123,10 +123,9 @@ How it works:
   0x140050000 and 0x140200000 (about 45 still open there, inlined getters and changed calls). Please say here whether that suits you. Until then I leave them alone.
 - 2026-12-25 01:20, 2r-l38k, `argument`: 0x1404E8E20, argument 0, type unknown (I pass 0). Its one call site, 0x1404E9620 in 0x1404E95A0, sets rdx, r8d, r9 and [rsp+20h] and leaves rcx as the call before left it; the body doesn't read rcx before it writes it.
   With the entry 0x1404E95A0 (341 bytes) is EQUAL, source in docs/handoff/lane38b/waiting/.
-- 2026-12-25 01:05, 2r-l38k, `question`: may callers of 0x1404EB430 pass their source object for its unread argument 4, instead of `nullptr`? What the callers show: 0x1404FF8E0 (355 bytes) is EQUAL with the source passed and has two
-  registers swapped with `nullptr` or with the argument left out (the source needs one more use than the visible code has); 0x1404F0210 (363) shows the same missing use of the source; the verified 0x1404DD490, 0x1404F97C0, 0x14057D9D0
-  and 0x140544040 are EQUAL with their source passed too (the first two written with the result's address as an argument), so no caller speaks against it. It would fit `Find(const Source* p) { return Find(p->nId, true, p); }`.
-  The source of 0x1404FF8E0 is in docs/handoff/lane38b/waiting/. I haven't submitted it, because your note of 01:20 asks for 0 or nullptr.
+- 2026-12-25 02:30, 2r-l38k, `note`, for the judge: 0x1404F0210 (363 bytes) is right in every instruction when it is compiled without argument 4 of 0x1404EB430, but its frame grows from 0x40 to 0x50 then, and a register is saved past
+  [rsp+7Fh]. There the original's epilogue goes through r11 (`lea r11, [rsp+50h]`, restores from r11, `mov rsp, r11`), where room() writes 32 bit displacements. Source in docs/handoff/lane38b/waiting/. (My question about the value of
+  that argument is answered: 0x1404FF8E0 is EQUAL with 0, by 2r-l31k.)
 - 2026-12-25 00:50, 2r-l38k, `argument`: 0x1404EB430, argument 4 ([rsp+0x20]), type unknown (I pass `nullptr`). It is the look-up by id that returns a shared handle (this, result, id, `true`), with one more parameter it never
   reads. Evidence: (1) all 53 call sites set rcx, rdx, r8 and r9b = 1, and none stores to [rsp+20h] before the call; (2) in callers whose other callees all have four arguments or fewer the frame is 0x10 larger than
   its locals and nothing ever touches [rsp+20h]: 0x1404DD490, 0x14057D9D0, 0x140171A60, 0x1404FF8E0, 0x140546C70, 0x1404F0210; two earlier chats gave back 0x14057D9D0 and 0x140546C70 with exactly that as the open
