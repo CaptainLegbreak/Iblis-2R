@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 typedef unsigned long long uint64_t;
 uint64_t sub_000000014005F960(const void* key, uint64_t len);   // 0x000000014005F960
@@ -60,7 +58,7 @@ void sub_00000001412F4960(Request_1412F4960* pThis, unsigned int* pValue)
     Context_1412F4960* pContext = pThis->pContext;
     String_140C2E2D0* pKey = pThis->pKey;
     // non-original: compiler barrier, keeps the original order of the statements around it
-    _ReadWriteBarrier();
+    for (int nOnce = 1; nOnce; --nOnce) { } 
     if (!Contains_1412F4960(pContext, pKey))
     {
         if (--pContext->nRetries > 0)

@@ -26,7 +26,7 @@ struct Sink_14131CE20
     char pad000[0xA8];
     unsigned int nFlags;                    // 0xA8
     char pad0AC[0x179 - 0xAC];
-    unsigned char nMinLevel;                   // 0x179 (the original reads it on its own: an atomic)
+    std::atomic<unsigned char> nMinLevel;       // 0x179 (the original reads it on its own: an atomic)
 
     bool IsOverride() const { return (nFlags >> 4) & 1; }
 };
@@ -38,17 +38,7 @@ struct Category_14131CE20
     Sink_14131CE20* pSink;                 // 0x28
 };
 extern char g_0000000141DCE1A0[];   // 0x0000000141DCE1A0
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
-// The original's atomic read: a plain one between two barriers.
-template <class T> __forceinline T LoadAtomic(const T& tValue)
-{
-    _ReadWriteBarrier();
-    T t = tValue;
-    _ReadWriteBarrier();
-    return t;
-}
 bool sub_00000001412A3530();   // 0x00000001412A3530
 bool sub_00000001412A3480(int nLevel);   // 0x00000001412A3480
 
@@ -80,9 +70,9 @@ struct LogMessage_14131CE20
 inline int MinLevel_14131CE20()
 {
     Category_14131CE20* pCategory = (*(Category_14131CE20**)g_0000000141DCE1A0);
-    if (pCategory->pSink && pCategory->pSink->IsOverride() && LoadAtomic((*(long long*)&g_0000000141DCE268)))
+    if (pCategory->pSink && pCategory->pSink->IsOverride() && g_0000000141DCE268)
         GetCurrentThreadId();
-    return LoadAtomic(pCategory->pSink->nMinLevel);
+    return pCategory->pSink->nMinLevel.load();
 }
 inline bool IsLogged_14131CE20(int nLevel)
 {
@@ -187,7 +177,7 @@ struct Variable_14131CE20
 
     __forceinline void Check() const
     {
-        if (pLimit && pLimit->IsOverride() && LoadAtomic((*(long long*)&g_0000000141DCE268)))
+        if (pLimit && pLimit->IsOverride() && g_0000000141DCE268)
             GetCurrentThreadId();
     }
     __forceinline unsigned long long Get() const { Check(); return pLimit->nValue; }

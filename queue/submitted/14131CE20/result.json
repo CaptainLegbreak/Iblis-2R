@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014131CE20",
+ "target": "ClientWriter_14131CE20::Write",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, std::E$00::?$_Atomic_storage::load, Sink_14131CE20::IsOverride, LogMessage_14131CE20::LogMessage_14131CE20, LogMessage_14131CE20::Stream, MinLevel_14131CE20, IsLogged_14131CE20, Text_14131CE20::~Text_14131CE20, operator<<, Address_14131CE20::~Address_14131CE20, operator<<, Limit_14131CE20::IsOverride, Variable_14131CE20::Check, Variable_14131CE20::Get, ?6$07, ?6$0CI, ?6$01, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014131CE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d37e5a6cc22a7b7b5efd019e7f922d2c33e5e5caec4f3a13571848f5a1aebb38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:12:06",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ClientWriter_14131CE20::Write: ours is 608 bytes, the original is 600 bodies not compared (no marker and not used by the target): String_1400357E0::String_14003",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ClientWriter_14131CE20::Write: ours is 608 bytes, the original is 600 bodies not compared (no marker and not used by the target): String_1400357E0::String_14003"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 00:58:22",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
+   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+  }
+ ]
+}
