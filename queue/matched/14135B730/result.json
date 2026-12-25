@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135B730",
+ "target": "sub_000000014135B730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, min, CodedOutput_141344420::CodedOutput_141344420, CodedOutput_141344420::~CodedOutput_141344420, CodedOutput_141344420::Refresh, Msg_000000014135AE00::MergePartialFromCodedStream, Message_14138CA10::add_field1, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001409F12E0",
+  "0x000000014135B730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3c594861c28c0d0ef482e14e7d40c897176bd7979a298f605201741310a76312",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:30:47",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

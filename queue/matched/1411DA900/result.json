@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DA900",
+ "target": "protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_service_2eproto",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_1411DA900::Object1_1411DA900, Object1_1411DA900::operator new, Object2_1411DA900::Object2_1411DA900, Object2_1411DA900::operator new, Object3_1411DA900::Object3_1411DA900, Object3_1411DA900::operator new, Object4_1411DA900::Object4_1411DA900, Object4_1411DA900::operator new, Object5_1411DA900::Object5_1411DA900, Object5_1411DA900::operator new, Object6_1411DA900::Object6_1411DA900, Object6_1411DA900::operator new, Object7_1411DA900::Object7_1411DA900, Object7_1411DA900::operator new, Links1_1411DA900::InitAsDefaultInstance, Links2_1411DA900::InitAsDefaultInstance, Links3_1411DA900::InitAsDefaultInstance, Links4_1411DA900::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001411DA900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "73ed9c3127dc4a00677e5ae3f881d78b731a69c91c20d8529ca4191b6b1feafb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:05:58",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_C@_01EOFPKCAF@?$EA@: 2 byte(s) differ, first at +0x0: ours 40 00 / original a0 b6 bodies not compared (no marker and not used by the target): operator d",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_C@_01EOFPKCAF@?$EA@: 2 byte(s) differ, first at +0x0: ours 40 00 / original a0 b6 bodies not compared (no marker and not used by the target): operator d"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

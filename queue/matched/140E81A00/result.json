@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E81A00",
+ "target": "CallbackList_140E81A00::sub_0000000140E81A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadGuard_140782640::~ReadGuard_140782640, Callback_140E81B80::Callback_140E81B80, SmallArray_140782800::SmallArray_140782800, SmallArray_140782800::~SmallArray_140782800, SmallArray_140782800::IsHeap, SmallArray_140782800::Capacity, SmallArray_140782800::Reserve, Iterator_140E81A00::Iterator_140E81A00, Iterator_140E81A00::~Iterator_140E81A00"
+ ],
+ "functions_verified": [
+  "0x0000000140E81A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dee34aa3f4ab2a540926085eb816a3e0bb5e72bd49500acebac57cc99860fca7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:37:17",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014088F020",
+ "target": "Each_14088F020::First",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, entt::W4entity::?$basic_view::unchecked, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::begin, ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UFirst_14088F020@@USecond_14088F020@@UThird_14088F020@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::valid, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$array::begin, entt::W4entity::PEBV?$basic_sparse_set::?$array::end, entt::W4entity::PEBV?$basic_sparse_set::?$array::cbegin, entt::W4entity::PEBV?$basic_sparse_set::?$array::cend, entt::W4entity::PEBV?$basic_sparse_set::?$array::operator[], entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::?$_Array_const_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::_Unwrapped, <lambda_27eeed6a0389e21e596c39e1f667e3e8>::operator(), <lambda_27eeed6a0389e21e596c39e1f667e3e8>::<lambda_27eeed6a0389e21e596c39e1f667e3e8>, all_of, get, get, get, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, _Adl_verify_range, _Get_unwrapped, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x000000014088F020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1173395d30e7a72723f11c25cd158a73ed1fe32302856ab80179222c1e978117",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:40:59",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:33:40Z",
+   "released": "2026-12-21 21:33:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

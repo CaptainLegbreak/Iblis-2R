@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141348100",
+ "target": "sub_0000000141348100",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141348100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "65b890d227f6ec8c1f0537e0764813e4efed839d43b54cca6a78334d7d2d24e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:43:16",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141348100: ours is 129 bytes, the original is 118",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000141348100: ours is 129 bytes, the original is 118"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

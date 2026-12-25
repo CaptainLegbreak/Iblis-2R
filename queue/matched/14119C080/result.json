@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014119C080",
+ "target": "sub_000000014119C080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Message_14119C080::mutable_field1, Message_14119C080::add_field2, Message_14119C080::add_field4, Message_14119C080::set_has_field5, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014119C080"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x169",
+   "callee": "0x000000014119E350",
+   "name": "sub_000000014119E350",
+   "argument": 1,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "af4e3a27149cec04582f320416d503e18894ce10365aca0622ae95ace36e94c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:05:24",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:23:09Z",
+   "released": "2026-12-22 03:23:29Z",
+   "reason": "protoc-form draft: sub_000000014119C080: ours is 619 bytes, the original is 608",
+   "compiles": 2,
+   "distance": 1011,
+   "last_problem": "sub_000000014119C080: ours is 619 bytes, the original is 608",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:56:34Z",
+   "released": "2026-12-22 03:56:54Z",
+   "reason": "protoc-form draft: sub_000000014119C080: ours is 619 bytes, the original is 608",
+   "compiles": 5,
+   "distance": 1011,
+   "last_problem": "sub_000000014119C080: ours is 619 bytes, the original is 608"
+  },
+  {
+   "chat": "2r-l27b",
+   "contributor": "claude",
+   "claimed": "2026-12-23 13:58:04Z",
+   "released": "2026-12-23 13:59:35Z",
+   "reason": "rsi for rdi as the message's register; same cause as 0x141199460 (0x14119E350's dropped tag_size), not equal with 0 there either",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "sub_000000014119C080: ours is 619 bytes, the original is 608"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141199460",
+ "target": "sub_0000000141199460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, ReadPrimitive, Message_141199460::mutable_field1, Message_141199460::mutable_field2, Message_141199460::set_has_field3, Message_141199460::add_field6, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000141199460"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1aa",
+   "callee": "0x000000014119E350",
+   "name": "sub_000000014119E350",
+   "argument": 1,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f0023aadf28b1ab659b4381add9d3dd1fd95da929ded068637abc74e2343ba85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:05:23",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:22:23Z",
+   "released": "2026-12-22 03:22:39Z",
+   "reason": "protoc-form draft: sub_0000000141199460: ours is 574 bytes, the original is 577",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000141199460: ours is 574 bytes, the original is 577",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:55:48Z",
+   "released": "2026-12-22 03:56:10Z",
+   "reason": "protoc-form draft: sub_0000000141199460: ours is 574 bytes, the original is 577",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_0000000141199460: ours is 574 bytes, the original is 577"
+  },
+  {
+   "chat": "2r-l27b",
+   "contributor": "claude",
+   "claimed": "2026-12-23 13:58:04Z",
+   "released": "2026-12-23 13:59:35Z",
+   "reason": "only the tag's register: the original has ecx free because 0x14119E350's unused tag_size (argument 0) was dropped before registers were given out; ours builds the 1 from edx. With 0 in that place the unit is equal, but the real value is known to be 1 (ruling: no made-up constant). Waits on a stand-in in tools/ltcg.py",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_0000000141199460: ours is 574 bytes, the original is 577"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B954C0",
+ "target": "Vector_140B954C0::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Maybe_140B954C0::Maybe_140B954C0, Vector_140B954C0::Allocate, Vector_140B954C0::CopyRange, Vector_140B954C0::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140B954C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "924ef160e290acb21716bf00dbc079dbd0a39f6e5ad6ffc99199f27f619f98c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:09:24",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Vector_140B954C0::InsertGap: 17 byte(s) differ, first at +0x30: ours e1 83 0f 3e f8 e0 83 0f / original c1 0f fc c0 0f fc c0 0f bodies not compared (no marker a",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Vector_140B954C0::InsertGap: 17 byte(s) differ, first at +0x30: ours e1 83 0f 3e f8 e0 83 0f / original c1 0f fc c0 0f fc c0 0f bodies not compared (no marker a"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

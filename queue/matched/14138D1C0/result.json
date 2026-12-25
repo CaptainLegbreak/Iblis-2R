@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014138D1C0",
+ "target": "sub_000000014138D1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, FileDescriptor_1406A2350::message_type, ProtoName_1406A2350::~ProtoName_1406A2350, DescriptorPool_1406A2350::generated_pool, SetPool_14138D1C0, GeneratedMessageReflection_1406A2350::GeneratedMessageReflection_1406A2350, GeneratedMessageReflection_1406A2350::GeneratedMessageReflection_1406A2350, GeneratedMessageReflection_1406A2350::operator new, GeneratedMessageReflection_1406A2350::operator new, MakeOffsets_14138D1C0_0, $02::?$FieldOffsets::?$FieldOffsets, ?0$0DA, ?6$0BN"
+ ],
+ "functions_verified": [
+  "0x000000014138D1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x242",
+  "moved the static guard's initialiser inline at +0x277 (67 bytes)",
+  "the initialiser at +0x272 shares the unwind entry around it",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x248): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "75243517fe371b1dad8ee8b50ef7256dd1d13a5cb79bb519c8e73d9ff7d1a8dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:02:43",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:00:23Z",
+   "released": "2026-12-24 08:00:58Z",
+   "reason": "equal with branch lane34-tls-window (tools/pgo.py: the index read up to eight instructions ahead, and an initialiser's unwind entry at another entry's start), waiting for its review and the owner's yes; submit this source then",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x277 (67 bytes); the initialiser at +0x279 shares the unwind entry around it): sub_000000014138D1C0: ours is 1155 bytes, the original is 1148",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

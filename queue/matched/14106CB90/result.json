@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014106CB90",
+ "target": "Owner_14106CB90::sub_000000014106CB90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, AllocFrom, String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, Value_1411ECD80::Value_1411ECD80, Value_1411ECD80::~Value_1411ECD80, Map_1411ECD80::Map_1411ECD80, Map_1411ECD80::~Map_1411ECD80, Map_1411ECD80::Reserve, Map_1411ECD80::Set, Service_14106CB90::Service_14106CB90, Service_14106CB90::~Service_14106CB90, FunctionImplBase::FunctionImplBase, Slot_14106CB90::Get, BoundArgs_14106CB90::BoundArgs_14106CB90, Bound_14106CB90::Bound_14106CB90, Bound_14106CB90::Bound_14106CB90, Holder_14106CB90::Holder_14106CB90, Impl_14106CB90::Impl_14106CB90, Impl2_14106CB90::Impl2_14106CB90, Function_14106CB90::Function_14106CB90, Function_14106CB90::Function_14106CB90, Function_14106CB90::~Function_14106CB90, Function_14106CB90::Get, Function_14106CB90::Reset, CallableInfo_1410F0E70C::CallableInfo_1410F0E70C, Callback_14106CB90::Get, Callback_14106CB90::Callback_14106CB90, Handler_14106CB90::Handler_14106CB90, Handler_14106CB90::operator new, Register1_14106CB90, Owner_14106CB90::GetChannelId, Subscribe_14106CB90, Subscribe_14106CB90"
+ ],
+ "functions_verified": [
+  "0x000000014106CB90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x38c",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x50e",
+   "callee": "0x00000001410C9270",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "20278e87cb2349044cea77a1c21796c725733904c9852e503cabec1129254712",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:36:25",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Owner_14106CB90::sub_000000014106CB90: ours is 1413 bytes, the original is 1407 with 2 LTCG dropped-argument setup(s) removed: data ??_7Impl_14106CB90@@6B@+0x18",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_14106CB90::sub_000000014106CB90: ours is 1413 bytes, the original is 1407 with 2 LTCG dropped-argument setup(s) removed: data ??_7Impl_14106CB90@@6B@+0x18"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

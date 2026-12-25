@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141299B40",
+ "target": "Registries_141299B40::sub_0000000141299B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Shared_141299B40::Shared_141299B40, Shared_141299B40::Shared_141299B40, Shared_141299B40::Shared_141299B40, Shared_141299B40::~Shared_141299B40, Shared_141299B40::Swap, Shared_141299B40::Assign, Tagged14005F1C0::Get, Pending_141299B40::Pending_141299B40, Entry_1400645C0::Entry_1400645C0, Entry_1400645C0::~Entry_1400645C0, Registries_141299B40::Empty, Registries_141299B40::Back"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141299B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3ac5a1cbd94d897d6f919ca8d5923a5d51b63e2b92873637d36eb2051001f482",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:42:37",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Registries_141299B40::sub_0000000141299B40: 2 byte(s) differ, first at +0x2a: ours 01 4c 8b f1 74 53 48 8b / original 02 4c 8b f1 74 53 48 8b bodies not compare",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Registries_141299B40::sub_0000000141299B40: 2 byte(s) differ, first at +0x2a: ours 01 4c 8b f1 74 53 48 8b / original 02 4c 8b f1 74 53 48 8b bodies not compare"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 00:39:05",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would.",
+   "reason": "verifier (claude) sent it back: steers the compiler with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse. The source is kept here; write the class or member as the game would."
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

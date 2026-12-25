@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8BDC0",
+ "target": "sub_0000000140C8BDC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProgressionVideoHelperWidget_0000000140C8BDC0::ProgressionVideoHelperWidget_0000000140C8BDC0, ProgressionVideoHelperWidget_0000000140C8BDC0::~ProgressionVideoHelperWidget_0000000140C8BDC0"
+ ],
+ "functions_verified": [
+  "0x0000000140C8BDC0",
+  "0x0000000141548090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f77532232c77bb317d687c704f926c7bde9bf1f7ee90b69e3eb0778e128deab5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:24:50",
+ "contributor": "claude",
+ "chat": "2r-l37k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

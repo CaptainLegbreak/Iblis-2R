@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412BD540",
+ "target": "Write_1412BD540::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, std::E$00::?$_Atomic_storage::load, Sink_1412BD540::IsOverride, LogMessage_1412BD540::LogMessage_1412BD540, LogMessage_1412BD540::Stream, MinLevel_1412BD540, IsLogged_1412BD540, Slot_1412BD540::Get, Slot_1412BD540::operator(), operator<<, Packet_1412BD540::Packet_1412BD540, Packet_1412BD540::~Packet_1412BD540, ?6$0CH, ?6$01, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412BD540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "41c992de4fc83d5f8992f0f3e5aed08ccc15493177f5734e68049cdc89c9bcab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:14:06",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Write_1412BD540::Run+0x2c: import WSASetLastError, but the original uses ws2_32.dll!#112 bodies not compared (no marker and not used by the target): String_1400",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Write_1412BD540::Run+0x2c: import WSASetLastError, but the original uses ws2_32.dll!#112 bodies not compared (no marker and not used by the target): String_1400"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

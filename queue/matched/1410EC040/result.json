@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410EC040",
+ "target": "thunk:vdtor:Object_1410EC040",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001410EB7E0",
+  "0x00000001410EC040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5a319f8242b0f4503f3aa4b7dbfd521e7427f71765f7ef60272e2a84ae4e2050",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:59:37",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7Object_1410EC040@@6B@+0x80: Object_1410EC040::Slot16 is marked 0x1410ec0a0 but the original uses 0x0. That is outside the image: not a real target, but",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7Object_1410EC040@@6B@+0x80: Object_1410EC040::Slot16 is marked 0x1410ec0a0 but the original uses 0x0. That is outside the image: not a real target, but"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}

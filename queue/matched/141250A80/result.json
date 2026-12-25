@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141250A80",
+ "target": "find_firstassertedchar",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): first_significant_code"
+ ],
+ "functions_verified": [
+  "0x0000000141250A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0a9b43611d9a946cf2afe8b829f8dfa10b8c96fe1a75782f59d7f647ad8c97ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:23:32",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l23w",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 02:56:22",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict still has no evidence that the original had it (a proof from the call sites isn't enough). That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict still has no evidence that the original had it (a proof from the call sites isn't enough). That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:27:24Z",
+   "released": "2026-12-24 03:30:22Z",
+   "reason": "back from the verifier; without __restrict it differs, and __declspec(noalias) on every callee does not replace it. The PCRE ones differ in how get_iterator_parameters and its kind cache *cc",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "find_firstassertedchar+0x20: __ImageBase resolves to 0xfd2c289e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 00:45:26"
+}
