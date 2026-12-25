@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014020DF10",
  "target": "sub_000000014020DF10",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "sub_000000014020DF10: ours is 199 bytes, the original is 221 bodies not compared (no marker and not used by the target): Release",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014020DF10: ours is 199 bytes, the original is 221 bodies not compared (no marker and not used by the target): Release"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:49:34"
 }

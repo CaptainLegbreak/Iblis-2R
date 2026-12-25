@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C8D240",
  "target": "sub_0000000140C8D240",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "3 sub_0000000140C8D240: ours is 371 bytes, the original is 305 bodies not compared (no marker and not used by the target): SpriteMode_140C8D240, IsKind_140C8D240,",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 3 sub_0000000140C8D240: ours is 371 bytes, the original is 305 bodies not compared (no marker and not used by the target): SpriteMode_140C8D240, IsKind_140C8D240,"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 02:49:34"
 }
