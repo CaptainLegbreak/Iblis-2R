@@ -24,13 +24,14 @@ struct Event_140165340
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140165340(unsigned long long nTargetName, unsigned long long nActionName)
     {
-        nTarget = nTargetName;
+        pData = nullptr;
         nAction = nActionName;
+        nTarget = nTargetName;
     }
 
     ~Event_140165340()
@@ -107,6 +108,14 @@ enum
     PANEL_TOGGLE
 };
 
+// The event that says that a panel opened or closed, made whole in each arm.
+inline Event_140165340 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140165340(HashName_140165340("PanelManager"), HashName_140165340("OpenPanel"));
+    return Event_140165340(HashName_140165340("PanelManager"), HashName_140165340("ClosePanel"));
+}
+
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140165340(int nPanel, int nMode, bool bNotify)
 {
@@ -150,22 +159,9 @@ static __forceinline bool SetPanel_140165340(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-            _ReadWriteBarrier();   // non-original: keeps the branch, which the original has where the compiler makes two cmovs
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140165340("PanelManager");
-        Event_140165340 tEvent(nTarget, nAction);
+        Event_140165340 tEvent = MakePanelEvent(bOpen);
+        tEvent.pData = nullptr;
+        tEvent.bEnabled = true;
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
