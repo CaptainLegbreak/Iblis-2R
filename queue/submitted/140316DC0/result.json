@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140316DC0",
+ "target": "sub_0000000140316DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, operator new[], PetPool::PetPool, PetPoolItem::PetPoolItem, DATATBLS_GetDataTables, DATATBLS_GetPetGroupCount, DATATBLS_GetPetTypeCount, DATATBLS_GetPetType, GetPool, FindPool, GetEntry, NewArray"
+ ],
+ "functions_verified": [
+  "0x0000000140316DC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "12500dc8b97b5297e70a438ff71c1ae49a659e9886ea62f72c327feeeca30496",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:05:56",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
