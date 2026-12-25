@@ -215,6 +215,9 @@ How it works:
   `docs/handoff/lane42/waiting/`.
 - 2026-12-25 05:48, 2r-l31k, `argument`: `0x000000014007ACB0` argument 5 (the first one on the stack). The body uses its slot ([rbp+40h]) only as a place for a local, so nothing reads it, and the caller 0x14012CEF0 keeps room for it (its event
   object sits at [rsp+30h], not [rsp+20h]) without setting it. With the entry 0x14012CEF0 (517 bytes) is equal: my work source goes in as soon as it is there.
+- 2026-12-25 05:56, 2r-l33k, `argument`, two entries on 91923. The source (`docs/handoff/lane33b/waiting/14007F880.cpp`, 334 bytes) passes nullptr and is otherwise equal.
+  - `0x000000014007F2D0` argument 0 (rcx) and `0x000000014007F3F0` argument 0 (rcx). Both bodies write rax and rdx first and never read rcx before writing it. The caller 0x14007F880 sets only dl and r8 at each of its
+    calls; 0x14007F3F0 also has 12 direct calls between 0x14007F682 and 0x14007F95F (0x14007F600 is the other caller) that should be looked at.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
