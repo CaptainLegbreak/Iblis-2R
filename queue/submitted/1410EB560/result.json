@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410EB560",
+ "target": "Task_1410EB560::sub_00000001410EB560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, InStream::InStream, InStream::~InStream, InOutStream::InOutStream, InOutStream::~InOutStream, StringInOutStream::StringInOutStream, StringInOutStream::~StringInOutStream, ??_DStringInOutStream@@QEAAXXZ, ?A0x4a55b3da::TextStream::~TextStream, Length, Assign, operator<<, AddressList_1410EB560::AddressList_1410EB560, AddressList_1410EB560::~AddressList_1410EB560, AddressList_1410EB560::Out, Resolve"
+ ],
+ "functions_verified": [
+  "0x00000001402DD290",
+  "0x00000001410EB560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ab8834ad01e2129060da447972ff8bf980a4aae583ca4bfae0c62868d1304d68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:18:44",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Task_1410EB560::sub_00000001410EB560+0x49: import gethostname, but the original uses ws2_32.dll!#57 bodies not compared (no marker and not used by the target): ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Task_1410EB560::sub_00000001410EB560+0x49: import gethostname, but the original uses ws2_32.dll!#57 bodies not compared (no marker and not used by the target): "
+  }
+ ]
+}

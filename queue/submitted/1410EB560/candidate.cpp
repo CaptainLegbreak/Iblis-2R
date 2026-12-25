@@ -158,12 +158,14 @@ extern "C" __declspec(dllimport) int __stdcall getaddrinfo(const char* szNode, c
 extern "C" __declspec(dllimport) void __stdcall freeaddrinfo(addrinfo* pResult);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned long long);
 #pragma intrinsic(memcpy)
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
-// iblis: differs most callers use this name; one names it as its own type's assignment
+struct String_1400357E0
+{
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+};
 extern "C" unsigned long long __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 __forceinline unsigned long long Length(const char* sz) { return *sz ? strlen(sz) : 0; }
-__forceinline void Assign(String& t, const char* sz) { sub_00000001400648B0(&t, sz, Length(sz)); }
+__forceinline void Assign(String& t, const char* sz) { reinterpret_cast<String_1400357E0*>(&t)->assign(sz, Length(sz)); }
 struct OutStream_1410EB560;
 OutStream_1410EB560* sub_00000001410AA3D0(OutStream_1410EB560* pStream, unsigned short nValue);   // 0x00000001410AA3D0
 inline OutStream& operator<<(OutStream& tStream, unsigned short nValue) { return *(OutStream*)sub_00000001410AA3D0((OutStream_1410EB560*)&tStream, nValue); }
