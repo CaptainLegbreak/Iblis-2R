@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:56:41Z",
+  "released": "2026-12-25 01:57:08Z",
+  "reason": "three instructions: the product of the time sum in rax and added to rcx, where the original has it in rdx and loads the division's constant before it (as 0x141310820 does with the same source); about 200 forms of the sum, the cast and the difference tried",
+  "compiles": 46,
+  "distance": 19,
+  "last_problem": "Timer_141286450::~Timer_141286450: 19 byte(s) differ, first at +0x48: ours 6b 44 24 28 64 48 03 c8 / original b8 db 34 b6 d7 82 de 1b",
+  "best": true
+ }
+]
