@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001407B9AB0: ours is 437 bytes, the original is 445",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:26:38Z",
+  "released": "2026-12-25 01:26:48Z",
+  "reason": "9 instructions off, both spots only operand order: the sparse slot's index (lea rdx,[rax*4] in the original) and the sum for the table's end (offset + (count*44+4+table)). The table's member moved to 0x16090 in this build",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_00000001407B9AB0: ours is 437 bytes, the original is 445"
  }
 ]
