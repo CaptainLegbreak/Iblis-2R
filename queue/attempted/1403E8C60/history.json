@@ -9,5 +9,15 @@
   "distance": 1025,
   "last_problem": "OBJECTS_OperateFunction_LastPortal: ours is 756 bytes, the original is 729",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:26:17Z",
+  "released": "2026-12-25 01:11:21Z",
+  "reason": "original shrink-wraps: first two returns do xor eax and only rbx is pushed; ours shares the zero in edi with the early return",
+  "compiles": 6,
+  "distance": 1025,
+  "last_problem": "OBJECTS_OperateFunction_LastPortal: ours is 763 bytes, the original is 729"
  }
 ]
