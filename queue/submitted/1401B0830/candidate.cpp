@@ -69,7 +69,7 @@ struct Record_140227310
     char pad008[0x1BD - 8];
     unsigned char nVersion;                 // 0x1BD
 };
-Record_140227310* sub_0000000140133DC0();   // 0x0000000140133DC0
+void* sub_0000000140133DC0();   // 0x0000000140133DC0
 struct Record_140214DE0
 {
     char pad000[0x1BD];
@@ -112,13 +112,10 @@ bool sub_00000001401B0830(Widget* pWidget, const Input_1401B0830* pInput)
     Widget* pPanel = FindPanel_1401B0830(pWidget);
     Widget* pTabs = UI_FindDescendantByName(FindPanel_1401B0830(pWidget), "BankTabs");
     Widget* pClose = UI_FindDescendantByName(FindPanel_1401B0830(pWidget), "close");
-    Record_140227310* pItem = sub_0000000140133DC0();
+    Record_140227310* pItem = static_cast<Record_140227310*>(sub_0000000140133DC0());
     if (!pTabs || !pClose || !pItem || !pWidget->TakesItems())
         return false;
     if (!sub_0000000140214DE0(pItem->nVersion, pItem->nId)->b1BD)
-        return false;
-    Widget* pToggle = UI_FindDescendantByName(pPanel, "ShowPreviousLadderSeasonToggle");
-    if (pToggle && pToggle->visible && pToggle->active && Contains_1401B0830(pToggle, pInput))
         return false;
     return Contains_1401B0830(pPanel, pInput) && !Contains_1401B0830(pTabs, pInput) && !Contains_1401B0830(pClose, pInput);
 }
