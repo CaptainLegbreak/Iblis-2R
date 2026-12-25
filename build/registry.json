@@ -4689,7 +4689,7 @@
 "0x0000000141647380": {
 "name": "g_0000000141647380",
 "proto": "Offset_1403E51F0[]",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern const Offset_1403E51F0 g_0000000141647380[4];"
 },
 "0x00000001416473A0": {
@@ -44649,7 +44649,7 @@
 "0x0000000141D259C0": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 631 unit(s)",
+"source": "declarations in 632 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141D259D0": {
@@ -114755,7 +114755,7 @@
 "0x00000001401F81F0": {
 "name": "sub_00000001401F81F0",
 "proto": "D2RoomCoordListStrc*(D2ActiveRoomStrc*,int,int)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "D2RoomCoordListStrc* sub_00000001401F81F0(D2ActiveRoomStrc* pRoom, int nX, int nY);"
 },
 "0x00000001401F8280": {
@@ -126149,7 +126149,7 @@
 "0x000000014032E850": {
 "name": "SUNIT_SetAlignment",
 "proto": "void(Unit_14040FD30*,int,int)",
-"source": "declarations in 14 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "void sub_000000014032E850(Unit_14040FD30* pUnit, int n2, int n3);"
 },
 "0x000000014032EBF0": {
@@ -133265,7 +133265,7 @@
 "0x00000001403E2AB0": {
 "name": "MONSTERSPAWN_SpawnMinionParty",
 "proto": "void(D2UnkMonCreateStrc*,D2UnitStrc*)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "void MONSTERSPAWN_SpawnMinionParty(D2UnkMonCreateStrc* pCreate, D2UnitStrc* pUnit);"
 },
 "0x00000001403E2EC0": {
@@ -133281,10 +133281,10 @@
 "text": "void sub_00000001403E36B0(D2UnkMonCreateStrc* pCreate, D2UnitStrc* pUnit);"
 },
 "0x00000001403E3D80": {
-"name": "D2GAME_SpawnNormalMonster",
-"proto": "void*(SpawnArgs_1403E4640*)",
-"source": "declarations in 17 unit(s)",
-"text": "void* Spawn(SpawnArgs_1403E4640* pArgs);"
+"name": "sub_00000001403E3D80",
+"proto": "D2UnitStrc*(D2UnkMonCreateStrc*)",
+"source": "definition in 0x00000001403E3D80",
+"text": "D2UnitStrc* sub_00000001403E3D80(D2UnkMonCreateStrc* pCreate);"
 },
 "0x00000001403E4640": {
 "name": "sub_00000001403E4640",
@@ -136589,7 +136589,7 @@
 "0x0000000140447D00": {
 "name": "sub_0000000140447D00",
 "proto": "int(unsigned char,int,D2ActiveRoomStrc*,int,int,int)",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "int sub_0000000140447D00(unsigned char nVersion, int nMonsterId, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6);"
 },
 "0x0000000140447EB0": {

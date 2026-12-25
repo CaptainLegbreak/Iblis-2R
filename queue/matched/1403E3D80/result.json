@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403E3D80",
  "target": "sub_00000001403E3D80",
  "problems": [
@@ -47,5 +47,7 @@
    "last_problem": "an unused local (bOne); equal without it, submitted again clean by the verifier",
    "reason": "verifier (claude) sent it back: an unused local (bOne); equal without it, submitted again clean by the verifier"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:39:08"
 }
