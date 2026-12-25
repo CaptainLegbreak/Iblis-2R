@@ -74,30 +74,43 @@ struct Map_140579E40
     Node_140579E40** ppBuckets;             // 0x08
     unsigned long long nCount;              // 0x10
 
+    struct Iterator
+    {
+        Node_140579E40** ppBucket;          // 0x00
+        Node_140579E40* pNode;              // 0x08
+    };
+    __forceinline Iterator End() const { return Iterator{ ppBuckets + nBuckets, nullptr }; }
+    __forceinline Iterator Find(const String_140579E40& tKey) const
+    {
+        Node_140579E40** const ppAll = ppBuckets;
+        if (!ppAll)
+            return Iterator{ (Node_140579E40**)nullptr + nBuckets, nullptr };
+        unsigned long long nHash = sub_000000014005F960(tKey.pData, tKey.nSize);
+        const unsigned long long nAll = nBuckets;
+        nHash &= nAll - 1;
+        Node_140579E40** ppBucket = &ppAll[nHash];
+        Node_140579E40* pNode = (Node_140579E40*)*sub_0000000140064A60(nHash, (Node_140C2E2D0**)ppBucket, (const String_140C2E2D0*)&tKey);
+        if (!pNode)
+            ppBucket = ppAll + nAll;
+        return Iterator{ ppBucket, pNode };
+    }
     __forceinline void Erase(const String_140579E40& tKey)
     {
-        if (Node_140579E40** ppData = ppBuckets)
+        const Iterator tFound = Find(tKey);
+        Node_140579E40** ppLink = tFound.ppBucket;
+        for (Node_140579E40* pNode = *ppLink; pNode;)
         {
-            unsigned long long nHash = sub_000000014005F960(tKey.pData, tKey.nSize);
-            nHash &= nBuckets - 1;
-            Node_140579E40** ppLink = &ppData[nHash];
-            Node_140579E40* pFound = (Node_140579E40*)*sub_0000000140064A60(nHash, (Node_140C2E2D0**)ppLink, (const String_140C2E2D0*)&tKey);
-            if (!pFound)
-                return;
-            for (Node_140579E40* pNode = *ppLink; pNode;)
+            Node_140579E40* pNext = pNode->pNext;
+            if (pNode == tFound.pNode)
             {
-                Node_140579E40* pNext = pNode->pNext;
-                if (pNode == pFound)
-                {
-                    pNode->tKey.Free();
-                    sub_0000000140B3AC60()->Free(pNode);
-                    *ppLink = pNext;
-                    --nCount;
-                    return;
-                }
-                ppLink = &pNode->pNext;
-                pNode = pNext;
+                pNode->tKey.Free();
+                sub_0000000140B3AC60()->Free(pNode);
+                *ppLink = pNext;
+                --nCount;
+                return;
             }
+            ppLink = &pNode->pNext;
+            pNode = pNext;
         }
     }
 };

@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140579E40",
+ "target": "sub_0000000140579E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_140579E40::Reset, String_140579E40::Free, Map_140579E40::Find, Map_140579E40::Erase, Lock_140579E40::Lock_140579E40, Lock_140579E40::~Lock_140579E40, Pool_140579E40::Free, List_14057C000::PopBack"
+ ],
+ "functions_verified": [
+  "0x0000000140579E40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1f",
+   "callee": "0x000000014057C000",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x188",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a9d8e8ee9287a7df66da0854938fa57603721776defa6d3addc7b90e4948ee89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:32:10",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140579E40: ours is 588 bytes, the original is 594 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140579E40: ours is 585 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140579E40: ours is 588 bytes, the original is 594 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140579E40: ours is 585 bytes, the origina"
+  }
+ ]
+}
