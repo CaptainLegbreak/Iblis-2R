@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014034B6C0",
+ "target": "SUNITDMG_ApplyResistance",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x000000014034B6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "30470b014a658c23cada2869fa7a0bf500ddf9d5847fabd569d855e06b35d8cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 03:26:27",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 SUNITDMG_ApplyResistance: ours is 426 bytes, the original is 366 bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio, MONSTERS_TestM",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 SUNITDMG_ApplyResistance: ours is 426 bytes, the original is 366 bodies not compared (no marker and not used by the target): DATATBLS_ApplyRatio, MONSTERS_TestM"
+  }
+ ]
+}

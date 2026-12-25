@@ -4,10 +4,7 @@ struct D2GameStrc;
 
 struct D2UnitStrc
 {
-    int dwUnitType;                         // 0x000
-    int dwClassId;                          // 0x004
     char unk0x008[0x1B5];
-    unsigned char tableIndex;                 // 0x1BD
 };
 
 struct D2DamageContextStrc_14034B580
@@ -30,8 +27,8 @@ struct Record_1400670E0
     char unk0x00[0x3C];
     signed char nFlags3C;                   // 0x3C
 };
-Record_1400670E0* sub_00000001400670E0(unsigned char tableIndex, int nId);   // 0x00000001400670E0
-int sub_000000014034B3E0(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry);   // 0x000000014034B3E0
+int SUNITDMG_GetEffectiveResistance(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry);   // 0x000000014034B3E0
+// iblis: differs the same context and entry, under the types this unit uses
 int sub_000000014034B580(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry, int nValue);   // 0x000000014034B580
 void sub_000000014039F9A0(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int nDamage);   // 0x000000014039F9A0
 
@@ -54,16 +51,6 @@ inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
     return nMultiplier * nValue / nDivisor;
 }
 
-inline int MONSTERS_TestModeFlag80(D2UnitStrc* pUnit)
-{
-    if (!pUnit || pUnit->dwUnitType != 1)
-        return 0;
-    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
-    if (!pRecord)
-        return 0;
-    return (pRecord->nFlags3C & 0x80) != 0;
-}
-
 // One damage type after resistance, flat reduction and absorb.
 // 0x000000014034B6C0
 int SUNITDMG_ApplyResistance(D2DamageContextStrc_14034B580* pContext, D2ResistTableEntryStrc_14034B580* pEntry, int bIgnoreReduction)
@@ -75,7 +62,7 @@ int SUNITDMG_ApplyResistance(D2DamageContextStrc_14034B580* pContext, D2ResistTa
         *pDamage = 0;
         return 0;
     }
-    int nResistance = sub_000000014034B3E0(pContext, pEntry);
+    int nResistance = SUNITDMG_GetEffectiveResistance(pContext, pEntry);
     if (bIgnoreReduction)
     {
         if (nResistance > 0)
@@ -87,8 +74,6 @@ int SUNITDMG_ApplyResistance(D2DamageContextStrc_14034B580* pContext, D2ResistTa
         nDamage = DATATBLS_ApplyRatio(nDamage, 100 - (nResistance < 100 ? nResistance : 100), 100);
     if (!bIgnoreReduction)
         nDamage = sub_000000014034B580(pContext, pEntry, nDamage);
-    if (MONSTERS_TestModeFlag80(pContext->pDefender))
-        sub_000000014039F9A0(pContext->pGame, pContext->pDefender, pContext->pAttacker, nDamage);
     *pDamage = nDamage;
     return nDamage;
 }
