@@ -6,7 +6,7 @@ struct Unit_00000001400E7DA0
     char pad4C[0x5A - 0x4C];
     unsigned short wPartyId;   // 0x5A
     char pad5C[0x68 - 0x5C];
-    int nRelation;             // 0x68
+    int nDirty;                // 0x68
     char pad6C[0x78 - 0x6C];
     Node_00000001400E7DA0* pNodes;
     char pad80[0x148 - 0x80];
@@ -18,7 +18,18 @@ unsigned long long sub_000000014005FAB0(const char*, unsigned long long);   // 0
 struct Unit { char pad0[8]; int nId; };
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-int sub_0000000140111770(int nOwner, int nOther, int nFlag);   // 0x0000000140111770
+struct Node_0000000140111770
+{
+    int n00;
+    unsigned int dwFlags;                   // 0x04
+};
+Node_0000000140111770* sub_0000000140111770(int nId, int nOtherId);   // 0x0000000140111770
+
+static inline  unsigned int  GetFlag_140111770(int nId, int nOtherId, int nFlag)
+{
+    Node_0000000140111770* pNode = sub_0000000140111770(nId, nOtherId);
+    int nResult = 0; if (pNode) nResult = pNode->dwFlags & nFlag; return nResult;
+}
 struct Setting_0000000140093760;
 Setting_0000000140093760* sub_00000001400999F0();   // 0x00000001400999F0
 int sub_00000001407B2D20(void* pSetting);   // 0x00000001407B2D20
@@ -76,17 +87,17 @@ void sub_00000001400E5190(Packet_1400E5320* pPacket)
     Unit_00000001400E7DA0* pUnit = FindUnit_00000001400E7DA0(nId);
     if (!pUnit)
         return;
-    pUnit->nRelation = pPacket->nRelation;
-    if (sub_00000001407B2D20(sub_00000001400999F0()) == 1 && pUnit->nRelation == 2)
+    pUnit->nDirty = pPacket->nRelation;
+    if (sub_00000001407B2D20(sub_00000001400999F0()) == 1 && pUnit->nDirty == 2)
     {
         Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
-        if (!pPlayer || !sub_0000000140111770(pUnit->nId, pPlayer->nId, 8))
+        if (!pPlayer || !GetFlag_140111770(pUnit->nId, pPlayer->nId, 8))
         {
             int nUnitId = pUnit->nId;
             Unit* pSelf = sub_000000014006B290(g_PlayerIndex);
             if (pSelf)
                 nSelfId = pSelf->nId;
-            if (!sub_0000000140111770(nSelfId, nUnitId, 8))
+            if (!GetFlag_140111770(nSelfId, nUnitId, 8))
             {
                 g_00000001418E60C8 = 0x28;
                 g_0000000141DE40FC = nId;
