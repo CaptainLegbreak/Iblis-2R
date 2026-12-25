@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140496A80",
+ "target": "sub_0000000140496A80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_140758270::~Document_140758270, String1024_140496A80::String1024_140496A80, String1024_140496A80::String1024_140496A80, String1024_140496A80::operator=, Link_140496A80::Link_140496A80, Link_140496A80::operator=, Links_140496A80::Links_140496A80, Links_140496A80::~Links_140496A80, Links_140496A80::operator=, Owner_140496A80::Read"
+ ],
+ "functions_verified": [
+  "0x0000000140496A80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x39f, +0x3b7, +0x3cf, +0x3e7, +0x3ff, +0x417",
+   "callee": "0x0000000140496EE0",
+   "name": "sub_0000000140496EE0",
+   "argument": 1,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d7d2f9caa97fb76d78d783bdad02efa9bb96f3d25ffd5e0af3654f6b2196770c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:39:09",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": []
+}
