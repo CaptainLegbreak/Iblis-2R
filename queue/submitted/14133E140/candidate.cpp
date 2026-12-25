@@ -52,10 +52,6 @@ public:
     inline const ::google::protobuf::MessageLite& field12(int index) const { return field12_.Get(index); }
     inline int field13_size() const { return field13_.size(); }
     inline const ::google::protobuf::MessageLite& field13(int index) const { return field13_.Get(index); }
-    inline bool has_field14() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline const ::google::protobuf::string& field14() const { return *field14_; }
-    inline bool has_field15() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline ::google::protobuf::uint32 field15() const { return field15_; }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
     static Message_14133E140* default_instance_;   // 0x0000000141D214A0
     void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
@@ -75,8 +71,6 @@ private:
     ::google::protobuf::uint32 field11_;   // 0x84
     ::google::protobuf::RepeatedPtrField< ::google::protobuf::MessageLite > field12_;   // 0x88
     ::google::protobuf::RepeatedPtrField< ::google::protobuf::MessageLite > field13_;   // 0xA0
-    ::google::protobuf::string* field14_;   // 0xB8
-    ::google::protobuf::uint32 field15_;   // 0xC0
 };
 
 // 0x000000014133E140
@@ -152,18 +146,6 @@ void Message_14133E140::SerializeWithCachedSizes(
   for (int i = 0; i < this->field13_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessage(
       13, this->field13(i), output);
-  }
-
-  // optional StringMaybeAliased field14 = 14;
-  if (has_field14()) {
-    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      14, this->field14(), output);
-  }
-
-  // optional UInt32 field15 = 15;
-  if (has_field15()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      15, this->field15(), output);
   }
 
   output->WriteRaw(unknown_fields().data(),
