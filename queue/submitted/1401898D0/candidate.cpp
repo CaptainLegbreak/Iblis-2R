@@ -22,10 +22,10 @@ Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   //
 
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1268];
-    int nRecords_1268;                           // 0x1268
+    char unk0x0000[0x1230];
+    int nRecords_1268;                           // 0x1230
     char unk0x126C[0x2C];
-    int nValueLimit;                        // 0x1298
+    int nValueLimit;                        // 0x1260
 };
 struct D2DataTablesSlotStrc
 {
