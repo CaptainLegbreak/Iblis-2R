@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141348420",
+ "target": "Message_141348420::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1406DCD20::clear"
+ ],
+ "functions_verified": [
+  "0x0000000141348420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "72f395d030efff691c71e501fd4589bb8890db7deb637189cf2392224b46b01f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:25:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Message_141348420::Clear: ours ends after 198 bytes, but the original continues (next byte 56) bodies not compared (no marker and not used by the target): Strin",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Message_141348420::Clear: ours ends after 198 bytes, but the original continues (next byte 56) bodies not compared (no marker and not used by the target): Strin"
+  }
+ ]
+}

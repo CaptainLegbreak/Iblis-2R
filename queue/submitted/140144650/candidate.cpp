@@ -13,7 +13,19 @@ struct G {
 extern int g_PlayerIndex; // 0x141DD2314
 extern G* g_0000000141DEBC40; // 0x141DEBC40
 Unit* sub_000000014006B290(int); // 0x14006B290
-void* sub_0000000140067470(); // 0x140067470
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* GetUnit_140067470(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+extern int g_0000000141DEBCF0;   // 0x0000000141DEBCF0
+extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
 void sub_00000001401444A0(int id, bool b);   // 0x00000001401444A0
 
 // 0x140144650
@@ -23,7 +35,7 @@ bool sub_0000000140144650()
     int id = -1;
     if (player)
         id = player->classId;
-    Selection* selection = static_cast<Selection*>(sub_0000000140067470());
+    Selection* selection = g_0000000141DEBCF0 ? reinterpret_cast<Selection*>(GetUnit_140067470(g_0000000141DEBCEC, 1)) : nullptr;
     if (selection) {
         switch (selection->id) {
         case 513:

@@ -33,8 +33,8 @@ struct Record_1401B7560
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x1298];
-    int nItemStatCostTxtRecordCount;        // 0x1298
+    char _unk0x00[0x1260];
+    int nItemStatCostTxtRecordCount;        // 0x1260
 };
 
 struct D2DataTablesSlotStrc
@@ -47,12 +47,12 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FA50
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x000000014028D240
 int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pStatList, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 // iblis: differs the same object, seen through the types this unit names
-void sub_00000001403E0870(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nUMod, int bUnique);   // 0x00000001403E0870
+void sub_00000001403E0870(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUMod, int bUnique);   // 0x00000001403E0870
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -112,7 +112,7 @@ void SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitSt
     STATLIST_SetUnitStat(pPet, 7, nHp, 0);
     STATLIST_SetUnitStat(pPet, 6, nHp, 0);
 
-    D2StatListStrc* pStatList = AllocState(0, 0, !pPet ? 6 : pPet->dwUnitType, !pPet ? 0xFFFFFFFF : pPet->dwUnitId);
+    D2StatListStrc* pStatList = FOG_AllocPool(0, 0, !pPet ? 6 : pPet->dwUnitType, !pPet ? 0xFFFFFFFF : pPet->dwUnitId);
     if (!pStatList)
     {
         return;
@@ -141,6 +141,6 @@ void SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitSt
     const int nUMod = sub_000000014028D240(pGame->nDataSet, pPet, pSkillsTxtRecord->dwSumUModCalc, nSkillId, nSkillLevel);
     if (nUMod > 0 && nUMod < 45)
     {
-        sub_00000001403E0870(pGame, pPet, static_cast<unsigned char>(nUMod), 1);
+        sub_00000001403E0870(pGame, pPet, nUMod, 1);
     }
 }

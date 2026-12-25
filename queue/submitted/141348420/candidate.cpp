@@ -42,9 +42,7 @@ struct Message_141348420
     bool b66;                               // 0x66
     bool b67;                               // 0x67
     String_1406DCD20* pTenth;               // 0x68 (bit 9)
-    unsigned long long n70;                 // 0x70
-    unsigned long long n78;                 // 0x78
-    int n80;                                // 0x80
+    int n70;                                // 0x70
 
     void Clear();
 };
@@ -73,15 +71,15 @@ void Message_141348420::Clear()
                 pFifth->clear();
         }
     }
-    if (nHasBits & 0x3F00)
+    if (nHasBits & 0xF00)
     {
         ZR_(b61, b67);
-        ZR_(n70, n80);
         if ((unsigned char)(nHasBits >> 9) & 1)
         {
             if (pTenth != pEmpty)
                 pTenth->clear();
         }
+        n70 = 0;
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknownFields.clear();
