@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001413484E0",
+ "chat": "2r-l32k",
+ "contributor": "claude",
+ "claimed": "2026-12-25 05:25:29Z",
+ "batch": "2r-l32k-20261225052529",
+ "size": 1612,
+ "name": "classic::protocol::external::v1::game_management::GameJoinResponse::MergePartialFromCodedStream",
+ "file": "",
+ "via": "va"
+}
