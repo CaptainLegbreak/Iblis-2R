@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C4B240",
+ "target": "sub_0000000140C4B240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140C4B240, Event_140C4B240::Event_140C4B240, Event_140C4B240::~Event_140C4B240, MakePanelEvent, SetPanel_140C4B240, OptionalInt_140C567B0::OptionalInt_140C567B0"
+ ],
+ "functions_verified": [
+  "0x0000000140C4B240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b86f65aae7534432337e46c26abc6838778ed76e72998f523f0228b426cd45b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:00:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "8 sub_0000000140C4B240: ours is 572 bytes, the original is 483 bodies not compared (no marker and not used by the target): HashName_140C4B240, Event_140C4B240::Ev",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 8 sub_0000000140C4B240: ours is 572 bytes, the original is 483 bodies not compared (no marker and not used by the target): HashName_140C4B240, Event_140C4B240::Ev"
+  }
+ ]
+}
