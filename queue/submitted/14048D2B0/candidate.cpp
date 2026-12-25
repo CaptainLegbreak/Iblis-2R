@@ -44,7 +44,8 @@ bool Writer_14048D2B0::sub_000000014048D2B0(Record_14048D2B0* pRecord)
     int nChecksum = 0;
     pRecord->nChecksum = nChecksum;
     **ppBuffer = *pRecord;
-    const unsigned char* pBytes = reinterpret_cast<const unsigned char*>(*ppBuffer);
+    const unsigned char* pBuffer = reinterpret_cast<const unsigned char*>(*ppBuffer);
+    const unsigned char* const& pBytes = pBuffer;   // non-original: read through a reference, for the order of base and index
     int nSize = *pSize;
     for (int i = 0; i < nSize; ++i)
         nChecksum = (nChecksum << 1) + ((unsigned int)nChecksum >> 31) + pBytes[i];

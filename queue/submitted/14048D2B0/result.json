@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048D2B0",
+ "target": "Writer_14048D2B0::sub_000000014048D2B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014048D2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dfcbce2235a24dabd38058d8cb7dc552599fdb22dadd54461c6c30c6d15cb780",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:41:28",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:10:45Z",
+   "released": "2026-12-24 08:27:31Z",
+   "reason": "one byte pair: movzx ecx,[r11+rdx] in the checksum loop, ours [rdx+r11] as its solved twin 0x14048D0F0 has; about 600 spellings of the loop, helpers by reference and two permuter runs did not turn it round",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Writer_14048D2B0::sub_000000014048D2B0: 2 byte(s) differ, first at +0x110: ours 42 0f b6 0c 1a 41 8b c0 / original 41 0f b6 0c 13 41 8b c0",
+   "best": true
+  }
+ ]
+}
