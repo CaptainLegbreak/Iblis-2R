@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A8C80",
+ "target": "sub_00000001400A8C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cast, GAME_IsExpansion, UNITS_GetVersion, ITEMPKT_GetUnitX, ITEMPKT_GetUnitY, INVENTORY_GetCursorItem, ITEMS_GetExtraData, INVENTORY_ClearCursorItem, INV_QuestCodeUpdate, As, As"
+ ],
+ "functions_verified": [
+  "0x00000001400A8C80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x000000014023E300",
+   "name": "sub_000000014023E300",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x4f",
+   "callee": "0x000000014023ED00",
+   "name": "sub_000000014023ED00",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x2b0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f11c129eeb2a116544785dcdddfda9966123d7d97bdb285dcf7e0649ca01d462",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:59:33",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 sub_00000001400A8C80: ours is 742 bytes, the original is 708 with 3 LTCG dropped-argument setup(s) removed: sub_00000001400A8C80: ours is 724 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_00000001400A8C80: ours is 742 bytes, the original is 708 with 3 LTCG dropped-argument setup(s) removed: sub_00000001400A8C80: ours is 724 bytes, the origina"
+  }
+ ]
+}

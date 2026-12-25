@@ -85,11 +85,12 @@ int sub_00000001402385C0(D2UnitStrc* pUnit, unsigned char nForm, int bFlag);   /
 int sub_000000014023E300(D2InventoryStrc* pInventory, D2UnitStrc* pItem, int nX, int nY, int nPage, int nRecord, int nUnused);   // 0x000000014023E300
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 int sub_00000001400AC000(sub_0000000140226610_Target* pTarget);   // 0x00000001400AC000
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 int INVENTORY_RemoveItem(D2UnitStrc* pItem);   // 0x000000014023DD50
 void sub_0000000140133D30(void* pNew);   // 0x0000000140133D30
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140214DE0
-void* sub_0000000140180070();   // 0x0000000140180070
+extern D2QuestRecordStrc* g_0000000141DEBD08;   // 0x0000000141DEBD08
+// iblis: differs the same record under the type whose quest flags this unit reads
 unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
 
 template<class T> inline T* As(Unit_1400A8C80* pUnit) { return reinterpret_cast<T*>(pUnit); }
@@ -156,15 +157,16 @@ inline void INVENTORY_ClearCursorItem(D2InventoryStrc* pInventory)
 }
 inline void INV_QuestCodeUpdate(Record_140214DE0* pRecord)
 {
-    D2QuestRecordStrc* const pQuests = static_cast<D2QuestRecordStrc*>(sub_0000000140180070());
     if (pRecord->nValueA == 0x20747368)
     {
+        D2QuestRecordStrc* const pQuests = g_0000000141DEBD08;
         if (!pQuests || (pQuests->pFlags->nFlags15 & 8))
             return;
         pQuests->pFlags->nFlags15 |= 8;
     }
     else if (pRecord->nValueA == 0x20326671)
     {
+        D2QuestRecordStrc* const pQuests = g_0000000141DEBD08;
         if (!pQuests || (pQuests->pFlags->nFlags25 & 8))
             return;
         pQuests->pFlags->nFlags25 |= 8;
@@ -210,7 +212,7 @@ void sub_00000001400A8C80(unsigned short nX, unsigned short nY, unsigned char nP
     {
         if (nPage == 1)
         {
-            sub_00000001400F0180(sub_00000001400AC000(As<sub_0000000140226610_Target>(pItem)), nullptr, nullptr, nullptr, false);
+            SOUNDINST_PlaySound(sub_00000001400AC000(As<sub_0000000140226610_Target>(pItem)), nullptr, nullptr, nullptr, false);
         }
         else
         {
