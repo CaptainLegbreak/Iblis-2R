@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403CACC0",
+ "target": "ACT1Q3_ResetMalus",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, QUESTS_SetState_Inline, QUESTS_UnitIterate"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403CACC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x116",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b928806284840a49e3286ebfba255edfc4ac8a0e4cafd51559ba67bfbcc5700d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:54:53",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ACT1Q3_ResetMalus: ours is 228 bytes, the original is 301 with 1 LTCG dropped-argument setup(s) removed: ACT1Q3_ResetMalus: ours is 221 bytes, the original is 3",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT1Q3_ResetMalus: ours is 228 bytes, the original is 301 with 1 LTCG dropped-argument setup(s) removed: ACT1Q3_ResetMalus: ours is 221 bytes, the original is 3"
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 00:39:05",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code.",
+   "reason": "verifier (claude) sent it back: steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code."
+  }
+ ]
+}

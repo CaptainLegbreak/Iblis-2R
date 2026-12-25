@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 // Actual ACT1Q3_ResetMalus source: Iblis-Codex a1q3.cpp and93847 unpaired5DF140.
 // Callback adapter preserves the real two-formal status cycler declaration at the generic iterator boundary.
@@ -64,4 +62,28 @@ int CallbackStatus(D2GameStrc*,D2UnitStrc*); // 0x00000001403CA0C0
 // Actual QUESTS.CPP1032 helper, also proven by submitted426A40/424DE0.
 inline void QUESTS_UnitIterate(D2QuestDataStrc*q,int state,D2UnitStrc*u,QUESTUNITITERATE cb,bool iterate){q->nState=(unsigned char)state;if(iterate){D2_ASSERT(cb);SUNIT_IterateUnitsOfType(q->pGame,0,u,cb);}}
 // 0x00000001403CACC0
-void ACT1Q3_ResetMalus(D2QuestDataStrc*q){if(!q->bNotIntro)return;auto ex=&q->tQuestDataEx;if(--ex->nMalusCountdown||ex->nMalusObjectMode!=2)return;ex->nMalusObjectMode=0;/* non-original compiler publication boundary retains the observed store before initialized flag read. */_ReadWriteBarrier();if(!ex->bMalusInitialized)return;QUESTS_SetState_Inline(q,3);q->nStatusFlags=1;QUESTS_UnitIterate(q,1,nullptr,reinterpret_cast<QUESTUNITITERATE>(CallbackStatus),true);ex->unused08=0;if(ex->bMalusInitialized==1){auto malus=SUNIT_GetServerUnit(q->pGame,2,ex->nMalusGUID);if(malus&&malus->cls==108){UNITS_ChangeAnimMode(malus,0);return;}ex->bMalusInitialized=0;}}
+void ACT1Q3_ResetMalus(D2QuestDataStrc* q)
+{
+    if (!q->bNotIntro)
+        return;
+    auto ex = &q->tQuestDataEx;
+    if (--ex->nMalusCountdown || ex->nMalusObjectMode != 2)
+        return;
+    q->tQuestDataEx.nMalusObjectMode = 0;
+    if (!ex->bMalusInitialized)
+        return;
+    QUESTS_SetState_Inline(q, 3);
+    q->nStatusFlags = 1;
+    QUESTS_UnitIterate(q, 1, nullptr, reinterpret_cast<QUESTUNITITERATE>(CallbackStatus), true);
+    ex->unused08 = 0;
+    if (ex->bMalusInitialized == 1)
+    {
+        auto malus = SUNIT_GetServerUnit(q->pGame, 2, ex->nMalusGUID);
+        if (malus && malus->cls == 108)
+        {
+            UNITS_ChangeAnimMode(malus, 0);
+            return;
+        }
+        ex->bMalusInitialized = 0;
+    }
+}
