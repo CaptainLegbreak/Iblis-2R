@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A5100",
+ "target": "sub_00000001412A5100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_1412A5100::Text_1412A5100, Text_1412A5100::~Text_1412A5100, GetAllocator, Counts_1412A5100::Counts_1412A5100, String_0000000140B47220::~String_0000000140B47220, ConfigVar_1412A5100::ConfigVar_1412A5100, Min_1412A5100, Array_1412A5100::Array_1412A5100, Source_1412A5100::Source_1412A5100, Source_1412A5100::~Source_1412A5100, Holder_1412A5100::Holder_1412A5100"
+ ],
+ "functions_verified": [
+  "0x00000001412A5100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "15c59255486223fda14bd237e64beb23d8883002e13a1e1c8fc92e4d183f33ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:28:22",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412A5100: ours is 458 bytes, the original is 455 bodies not compared (no marker and not used by the target): operator new, Text_1412A5100::Text_1412",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001412A5100: ours is 458 bytes, the original is 455 bodies not compared (no marker and not used by the target): operator new, Text_1412A5100::Text_1412"
+  }
+ ]
+}

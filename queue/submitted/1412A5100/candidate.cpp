@@ -39,8 +39,8 @@ struct Text_1412A5100
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_1412A5100& Append(const char* pText, unsigned long long nLength) { return *(Text_1412A5100*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_1412A5100& Append(const char* pText, unsigned long long nLength) { return *(Text_1412A5100*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 struct IAllocator
@@ -73,7 +73,7 @@ struct __declspec(novtable) Counts_1412A5100
 {
     __forceinline Counts_1412A5100() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -101,7 +101,7 @@ struct ConfigVar_1412A5100
 
     __forceinline ConfigVar_1412A5100(const Text_1412A5100& tName, const unsigned char& nDefault, const Text_1412A5100& tDescription, int nFlags) : pState(nullptr), pCounts(nullptr)
     {
-        ((Registry_1412A5100*)sub_00000001412959D0())->sub_0000000141299DE0(tName, tDescription, Min_1412A5100<unsigned char>(nDefault, 1), nFlags, this);
+        ((Registry_1412A5100*)sub_00000001412959D0())->sub_0000000141299DE0(tName, tDescription, Min_1412A5100<unsigned char>(nDefault, 2), nFlags, this);
     }
 };
 struct Array_1412A5100
@@ -131,7 +131,7 @@ struct Holder_1412A5100 : Counts_1412A5100
 
     __forceinline Holder_1412A5100(const StringView& tText, const int& nLevel) : tObject(tText, nLevel) {}
     ~Holder_1412A5100();
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001412A52E0
     void DeleteThis() override;   // 0x00000001400785D0
 };
