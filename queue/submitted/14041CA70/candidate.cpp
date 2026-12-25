@@ -10,8 +10,9 @@ struct D2GameStrc
 struct D2MissileDataStrc
 {
     char unk0x00[0x30];
-    int nSourceType;                        // 0x30
-    int nSourceId;                          // 0x34
+    int nLinkedType;                        // 0x30
+// The pair at 0x20 is the source; what this second pair is called is not known.
+    int nLinkedId;                          // 0x34
 };
 struct D2UnitStrc
 {
@@ -35,8 +36,8 @@ struct Record_1401B7560
 };
 struct D2DataTablesStrc
 {
-    char unk0x00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -80,13 +81,14 @@ struct Entry_14020EC20;
 struct Unit_14020EC20;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+// Notes what to call when the list's state ends.
+template <class T> static __forceinline void SetRemove_140255AD0(D2StatListStrc* pList, T* pfnRemove) { *reinterpret_cast<T**>(reinterpret_cast<char*>(pList) + 0x80) = pfnRemove; }
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 struct StatList;
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 struct D2MissileStrc;
 D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x00000001403AEEA0
 int sub_00000001403FDFD0(D2UnitStrc* pUnit, int nSkillId);   // 0x00000001403FDFD0
@@ -125,14 +127,14 @@ inline int* MISSILE_GetSourceTypePointer(D2UnitStrc* pMissile)
 {
     if (pMissile->dwUnitType != 3 || !pMissile->pMissileData)
         return nullptr;
-    return &pMissile->pMissileData->nSourceType;
+    return &pMissile->pMissileData->nLinkedType;
 }
 
 inline int* MISSILE_GetSourceIdPointer(D2UnitStrc* pMissile)
 {
     if (pMissile->dwUnitType != 3 || !pMissile->pMissileData)
         return nullptr;
-    return &pMissile->pMissileData->nSourceId;
+    return &pMissile->pMissileData->nLinkedId;
 }
 
 inline void MISSILE_SetSourceType(D2UnitStrc* pMissile, int nType)
@@ -157,15 +159,15 @@ __forceinline void SKILLS_ApplyStateWithMissile(D2GameStrc* pGame, D2UnitStrc* p
     const int nExpireFrame = pGame->dwGameFrame + nFrames;
     if (sub_000000014020EC20(reinterpret_cast<Unit_14020EC20*>(pTarget), pSkillsTxt->nAuraState))
         return;
-    D2StatListStrc* pStatList = AllocState(2, nExpireFrame, UNITS_GetUnitType(pTarget), UNITS_GetUnitId(pTarget));
+    D2StatListStrc* pStatList = FOG_AllocPool(2, nExpireFrame, UNITS_GetUnitType(pTarget), UNITS_GetUnitId(pTarget));
     if (!pStatList)
         return;
     STATLIST_SetState(pStatList, pSkillsTxt->nAuraState);
-    sub_0000000140255AD0(pStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives)));
+    SetRemove_140255AD0(pStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives)));
     Merge(pTarget, pStatList, 1);
     sub_00000001402554A0(pTarget, pSkillsTxt->nAuraState, 1);
     STATLIST_SetExpireFrame(pStatList, nExpireFrame);
-    Event(pGame, pTarget, 12, nExpireFrame, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pTarget, 12, nExpireFrame, nullptr, 0, 0, 0);
     sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
     if (!sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId))
         return;

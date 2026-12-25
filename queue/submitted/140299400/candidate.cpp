@@ -39,6 +39,7 @@ struct D2TxtRowCallback {
 
 extern void* gpMissileFunctorVTable[]; // 0x0000000141642568
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,D2TxtRowCallback*); // 0x0000000140203F60
+// iblis: differs current typed 32-byte schema and 40-byte callback views, all seven slots as the original passes them
 struct Array_14021FA70;
 void MoveMissileRows(Array_14021FA70* pThis, Array_14021FA70* pOther);   // 0x000000014021FA70
 struct Table_0000000140761F90;
@@ -47,7 +48,7 @@ struct Buffer;
 void ReadCodeBuffer(unsigned char version, const char* name, Buffer* buffer);   // 0x00000001401FC080
 // Full primary MissileTbls167 nominal callback, plus current leading dataset.
 // Legacy position/row/column are retained; this unit only takes its address.
-void MissileCalcLinker(unsigned char,const char*,void*,int,int,int,int); // 0x000000014028D670
+void MissileCalcLinker(unsigned char, void*, void*, void*);   // 0x000000014028D670
 struct Record_1400C5F30 {char aData[0x1CC];};
 Record_1400C5F30* sub_00000001400C5F30(unsigned char,int); // 0x00000001400C5F30
 struct D2DataTables {
@@ -55,15 +56,15 @@ struct D2DataTables {
  void* link_78;
  char unrelated_80[0x108];
  D2TxtRowVector missileCode;
- char unrelated_1A0[0x50];
- void* link_1F0;
- char unrelated_1F8[0x338];
+ char unrelated_1A0[0x18];
+ void* link_1B8;
+ char unrelated_1C0[0x338];
  void* link_530;
- char unrelated_538[0xC20];
+ char unrelated_500[0xC20];
  D2TxtRowVector missiles;
- void* link_1170;
- char unrelated_1178[0xE0];
- void* link_1258;
+ void* link_1138;
+ char unrelated_1140[0xE0];
+ void* link_1220;
 };
 struct D2DataTablesSlotStrc {D2DataTables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
@@ -74,7 +75,7 @@ __forceinline D2DataTables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);retu
 void DATATBLS_LoadMissilesTxt(unsigned char version){
  auto tables=GetTables(version);
  D2BinFieldStrc fields[]={
-  {"Missile",19,31,0x0,&tables->link_1170},
+  {"Missile",19,31,0x0,&tables->link_1138},
   {"LastCollide",29,0,0x24,nullptr},
   {"Explosion",29,1,0x24,nullptr},
   {"Pierce",29,2,0x24,nullptr},
@@ -121,22 +122,22 @@ void DATATBLS_LoadMissilesTxt(unsigned char version){
   {"HitSound",22,0,0x34,&tables->link_530},
   {"OnDiedSound",22,0,0x36,&tables->link_530},
   {"ProgSound",22,0,0x56,&tables->link_530},
-  {"ProgOverlay",22,0,0x58,&tables->link_1258},
-  {"ExplosionMissile",22,0,0x38,&tables->link_1170},
-  {"SubMissile1",22,0,0x3A,&tables->link_1170},
-  {"SubMissile2",22,0,0x3C,&tables->link_1170},
-  {"SubMissile3",22,0,0x3E,&tables->link_1170},
-  {"HitSubMissile1",22,0,0x46,&tables->link_1170},
-  {"HitSubMissile2",22,0,0x48,&tables->link_1170},
-  {"HitSubMissile3",22,0,0x4A,&tables->link_1170},
-  {"HitSubMissile4",22,0,0x4C,&tables->link_1170},
-  {"CltSubMissile1",22,0,0x40,&tables->link_1170},
-  {"CltSubMissile2",22,0,0x42,&tables->link_1170},
-  {"CltSubMissile3",22,0,0x44,&tables->link_1170},
-  {"CltHitSubMissile1",22,0,0x4E,&tables->link_1170},
-  {"CltHitSubMissile2",22,0,0x50,&tables->link_1170},
-  {"CltHitSubMissile3",22,0,0x52,&tables->link_1170},
-  {"CltHitSubMissile4",22,0,0x54,&tables->link_1170},
+  {"ProgOverlay",22,0,0x58,&tables->link_1220},
+  {"ExplosionMissile",22,0,0x38,&tables->link_1138},
+  {"SubMissile1",22,0,0x3A,&tables->link_1138},
+  {"SubMissile2",22,0,0x3C,&tables->link_1138},
+  {"SubMissile3",22,0,0x3E,&tables->link_1138},
+  {"HitSubMissile1",22,0,0x46,&tables->link_1138},
+  {"HitSubMissile2",22,0,0x48,&tables->link_1138},
+  {"HitSubMissile3",22,0,0x4A,&tables->link_1138},
+  {"HitSubMissile4",22,0,0x4C,&tables->link_1138},
+  {"CltSubMissile1",22,0,0x40,&tables->link_1138},
+  {"CltSubMissile2",22,0,0x42,&tables->link_1138},
+  {"CltSubMissile3",22,0,0x44,&tables->link_1138},
+  {"CltHitSubMissile1",22,0,0x4E,&tables->link_1138},
+  {"CltHitSubMissile2",22,0,0x50,&tables->link_1138},
+  {"CltHitSubMissile3",22,0,0x52,&tables->link_1138},
+  {"CltHitSubMissile4",22,0,0x54,&tables->link_1138},
   {"ResultFlags",3,0,0xD4,nullptr},
   {"HitFlags",8,0,0xD0,nullptr},
   {"HitClass",4,0,0xB8,nullptr},
@@ -147,7 +148,7 @@ void DATATBLS_LoadMissilesTxt(unsigned char version){
   {"yoffset",3,0,0xCA,nullptr},
   {"zoffset",3,0,0xCC,nullptr},
   {"MissileSkill",29,15,0x24,nullptr},
-  {"Skill",22,0,0x1B6,&tables->link_1F0},
+  {"Skill",22,0,0x1B6,&tables->link_1B8},
   {"MinDamage",2,0,0xD8,nullptr},
   {"MinLevDam1",2,0,0xE0,nullptr},
   {"MinLevDam2",2,0,0xE4,nullptr},
@@ -223,7 +224,7 @@ void DATATBLS_LoadMissilesTxt(unsigned char version){
   {"MissileWeaponVFX",29,16,0x24,nullptr},
   {"end",0,0,0x0,nullptr},
  };
- tables->link_1170=((void*)CreateLinker());
+ tables->link_1138=((void*)CreateLinker());
  {
  D2TxtRowVector rows;D2TxtRowCallback callback(gpMissileFunctorVTable,&rows);
  DATATBLS_CompileTxt(version,"Missiles","Missiles","Missiles",fields,0x1CC,&callback);

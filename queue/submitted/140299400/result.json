@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140299400",
+ "target": "DATATBLS_LoadMissilesTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, GetTables"
+ ],
+ "functions_verified": [
+  "0x0000000140299400"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1b50",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "509a6e5721a13d7872653caf02e9f4b6d7d7c490a682f9b9caf2b6146edc88ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:36:11",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "DATATBLS_LoadMissilesTxt: ours is 7022 bytes, the original is 7015 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMissilesTxt: 3 byte(s) differ, fi",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadMissilesTxt: ours is 7022 bytes, the original is 7015 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMissilesTxt: 3 byte(s) differ, fi"
+  }
+ ]
+}
