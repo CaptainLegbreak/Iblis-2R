@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065AC30",
+ "target": "sub_000000014065AC30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Send, PanelEvent_14065AC30, Widget::begin, Widget::end, Panel_14065AC30::Menu"
+ ],
+ "functions_verified": [
+  "0x000000014065AC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4732a4c1026cac8cf815268beae30ef6619c66ffeaf590963c66adb8e816dfdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:59:47",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": []
+}
