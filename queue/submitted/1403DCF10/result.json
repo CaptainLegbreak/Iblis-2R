@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403DCF10",
+ "target": "sub_00000001403DCF10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403DCF10",
+  "0x000000014074FF70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2693dad6db6d2515cfb2236644ac3820e7d6921d900b4aff55d57d049afb4a80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:02:31",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 13:01:02",
+   "released": "2026-12-17 13:04:00",
+   "reason": "Normalized177/native177,7 bytes solely XORR9D and LEAECX[R10+6] assert setup reversed. All gameplay/RNG exact; actual complete FOG5B freshly equal. Three grounded probes.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001403DCF10: ours is 184 bytes, the original is 177",
+   "best": true
+  }
+ ]
+}
