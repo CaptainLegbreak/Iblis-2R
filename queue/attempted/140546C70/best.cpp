@@ -8,7 +8,8 @@ enum class Entity : unsigned int {};
 struct Component_1404EDD10;
 struct Registry_1404CC7E0;
 Component_1404EDD10* sub_00000001404EDD10(Registry_1404CC7E0* pRegistry, Entity nEntity);   // 0x00000001404EDD10
-void sub_00000001408A8A20(unsigned int* pFlags);   // 0x00000001408A8A20
+struct Filter_1408A8A20;
+void sub_00000001408A8A20(Filter_1408A8A20* pFilter);   // 0x00000001408A8A20
 
 struct EntityList_140546C70
 {
@@ -17,6 +18,11 @@ struct EntityList_140546C70
     unsigned long long nCount;              // 0x18
 };
 
+inline int Decrement_140546C70(long volatile* pCount)
+{
+    const int nOld = _InterlockedExchangeAdd(pCount, -1);
+    return nOld - 1;
+}
 struct RefCount_140546C70
 {
     virtual void Slot0();
@@ -38,7 +44,7 @@ struct SharedPtr_140546C70
         {
             RefCount_140546C70* p = pRep;
             p->Destroy();
-            if (_InterlockedExchangeAdd(&p->nWeaks, -1) - 1 == 0)
+            if (Decrement_140546C70(&p->nWeaks) == 0)
                 pRep->DeleteThis();
         }
     }
@@ -48,7 +54,7 @@ struct SharedPtr_140546C70
 
 struct Source_140546C70
 {
-    SharedPtr_140546C70<EntityList_140546C70> Find(void* pKey, bool bCreate);   // 0x00000001404EB430
+    SharedPtr_140546C70<EntityList_140546C70> Find(void* pKey, bool bCreate, int nUnused);   // 0x00000001404EB430
 };
 
 struct Kind_140546C70
@@ -86,7 +92,7 @@ inline void SetFlag_140546C70(unsigned int* pFlags, unsigned int nValue)
     if (*pFlags != nValue)
     {
         *pFlags = nValue;
-        sub_00000001408A8A20(pFlags);
+        sub_00000001408A8A20(reinterpret_cast<Filter_1408A8A20*>(pFlags));
     }
 }
 
@@ -108,7 +114,8 @@ void Handler_140546C70::operator()(const Event_140546C70& tEvent) const
     const bool bGroup = nKind != 3 && nKind != 5;
     if (pApplied->bGroup == bGroup && pApplied->bApplied)
         return;
-    SharedPtr_140546C70<EntityList_140546C70> pList = pSource->Find(pInfo->pKey, true);
+    // non-original: 0 stands for the last argument, which the original leaves out; its value isn't known.
+    SharedPtr_140546C70<EntityList_140546C70> pList = pSource->Find(pInfo->pKey, true, 0);
     if (pList)
     {
         for (Entity* p = pList->pData, *pEnd = pList->pData + pList->nCount; p != pEnd; ++p)
