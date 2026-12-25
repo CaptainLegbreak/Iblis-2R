@@ -19,7 +19,7 @@ struct Compiler_141263C50
 
 struct Pool_1412635A0;
 void* sub_00000001412635A0(Pool_1412635A0* pPool, unsigned long long nSize);   // 0x00000001412635A0
-sljit_ub* sub_00000001412642A0(Compiler_141263C50* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412642A0
+sljit_ub* emit_x86_instruction(Compiler_141263C50* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412642A0
 
 
 #define SLJIT_UNUSED        0
@@ -35,11 +35,11 @@ sljit_ub* sub_00000001412642A0(Compiler_141263C50* compiler, sljit_si size, slji
 #define SLJIT_MEM1_SP       (SLJIT_MEM | SLJIT_SP)
 
  /* sljit's Win64 register maps (sljitNativeX86_64.c / sljitNativeX86_common.c) */
-static const sljit_ub reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
-    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
-};
 static const sljit_ub reg_lmap[SLJIT_NUMBER_OF_REGISTERS + 4] = {
     0, 0, 2, 1, 2, 3, 4, 5, 5, 6, 7, 7, 6, 3, 4, 0, 1
+};
+static const sljit_ub reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
+    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
 };
 
 #define REX_B               0x41
@@ -81,7 +81,7 @@ sljit_si sub_00000001412647F0(Compiler_141263C50* compiler, sljit_si dst)
 
     /* REX_W is not necessary (src is not immediate). */
     compiler->nMode32 = 1;
-    inst = sub_00000001412642A0(compiler, 1, 0, 0, dst, dstw);
+    inst = emit_x86_instruction(compiler, 1, 0, 0, dst, dstw);
     if (!inst)
         return compiler->nError;
     *inst++ = POP_rm;
