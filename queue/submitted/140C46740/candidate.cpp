@@ -23,11 +23,13 @@ struct Event_140C46740
 {
     unsigned long long nTarget;
     unsigned long long nAction;
-    void* pData = nullptr;
-    bool bEnabled = true;
+    void* pData;
+    bool bEnabled;
 
     Event_140C46740(unsigned long long nTargetName, unsigned long long nActionName)
     {
+        pData = nullptr;
+        bEnabled = true;
         nTarget = nTargetName;
         nAction = nActionName;
     }
@@ -74,7 +76,6 @@ struct Unit_140C46740
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -99,10 +100,18 @@ enum
     PANEL_TOGGLE
 };
 
-// Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
+// The event that says that a panel opened || closed, made whole in each arm.
+inline Event_140C46740 MakePanelEvent(bool bOpen)
+{
+    if (bOpen)
+        return Event_140C46740(HashName_140C46740("PanelManager"), HashName_140C46740("OpenPanel"));
+    return Event_140C46740(HashName_140C46740("PanelManager"), HashName_140C46740("ClosePanel"));
+}
+
+// Opens, closes || toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_140C46740(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -123,7 +132,7 @@ static __forceinline bool SetPanel_140C46740(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -156,21 +165,8 @@ static __forceinline bool SetPanel_140C46740(int nPanel, int nMode, bool bNotify
     const char* szName = sub_000000014008FF60(nPanel);
     if (szName)
     {
-        const char* szAction;
-        unsigned long long nHash;
-        if (bOpen)
-        {
-            nHash = 0xaf64024c86022d1eull;
-            szAction = "OpenPanel";
-        }
-        else
-        {
-            nHash = 0xaf63fe4c86022652ull;
-            szAction = "ClosePanel";
-        }
-        const unsigned long long nAction = sub_000000014005FAB0(szAction + 1, nHash);
-        const unsigned long long nTarget = HashName_140C46740("PanelManager");
-        Event_140C46740 tEvent(nTarget, nAction);
+        Event_140C46740 tEvent = MakePanelEvent(bOpen);
+//
         sub_00000001405E7EA0(reinterpret_cast<Buffer_1405E7EA0*>(&tEvent), szName, strlen(szName) + 1);
         tEvent.bEnabled = true;
         if (g_0000000141E076A8)
@@ -199,7 +195,12 @@ struct InputEvent_140C46740
     int* pBinding;                          // 0x10
 };
 
-// Closes panel 3 on either of two bindings or a mouse button.
+// Closes panel 3 on either of two bindings || a mouse button.
+static __forceinline bool IsCloseKey_140C46740(int nBinding)
+{
+    return nBinding == 0x38 || nBinding == 0x3B || (unsigned int)(nBinding - 0x3F) <= 3;
+}
+
 // 0x0000000140C46740
 void sub_0000000140C46740(Widget* pThis, InputEvent_140C46740* pEvent)
 {
@@ -211,7 +212,7 @@ void sub_0000000140C46740(Widget* pThis, InputEvent_140C46740* pEvent)
         return;
     const unsigned long long nBindingDown = HashName_140C46740("BindingDown");
     const unsigned long long nAction = pEvent->nAction;
-    if ((nAction == nBindingDown && (*pEvent->pBinding == 0x38 || *pEvent->pBinding == 0x3B))
+    if ((nAction == nBindingDown && IsCloseKey_140C46740(*pEvent->pBinding))
         || nAction == HashName_140C46740("LeftMouseButtonDown")
         || (nAction == HashName_140C46740("RightMouseButtonDown") && !g_0000000141DCF25F))
     {
