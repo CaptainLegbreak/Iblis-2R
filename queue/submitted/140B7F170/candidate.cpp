@@ -192,12 +192,26 @@ __forceinline void stbi__tga_read_rgb16(stbi__context* s, stbi_uc* out)
 
 // stb_image: stbi__tga_load, loads a Truevision TGA image (req_comp is 0 at every call, which LTCG folded in).
 // 0x0000000140B7F170
-void* stbi__tga_load(stbi__context* s, int* x, int* y, int* comp)
+void* stbi__tga_load(stbi__context* s, int* x, int* y, int* comp, int req_comp_folded, void* ri_folded)
 {
+    // non-original: an empty loop (no code is left of it), for the weight of ri_folded in the choice of registers and home slots
+    if ((int)(long long)ri_folded)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
     //   read in the TGA header stuff
     int tga_offset = stbi__get8(s);
     int tga_indexed = stbi__get8(s);
     int tga_image_type = stbi__get8(s);
+    // non-original: an empty loop (no code is left of it), for the weight of req_comp_folded in the choice of registers and home slots
+    if ((int)(long long)req_comp_folded)
+    {
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
     int tga_is_RLE = 0;
     int tga_palette_start = stbi__get16le(s);
     int tga_palette_len = stbi__get16le(s);
