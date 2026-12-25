@@ -76,13 +76,7 @@ struct Registry_141311330
 void* sub_00000001412959D0();   // 0x00000001412959D0
 // iblis: differs the others pass a pointer that it does not read
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-template <class T>
-struct Atomic
-{
-    T volatile tValue;
-    __forceinline operator T() const { return tValue; }
-};
-extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
+extern long long g_0000000141DCE268;   // 0x0000000141DCE268
 
 // A setting's value, shared by all that look at it.
 struct State_141311330
@@ -103,7 +97,7 @@ struct ConfigVar_141311330
 
     __forceinline const State_141311330* Get() const
     {
-        if (pState && (bool)((pState->nFlags >> 4) & 1) && (*(Atomic<long long>*)&g_0000000141DCE268))
+        if (pState && (bool)((pState->nFlags >> 4) & 1) && reinterpret_cast<std::atomic<long long>&>(g_0000000141DCE268).load())
             GetCurrentThreadId();
         return pState;
     }
@@ -180,7 +174,7 @@ struct LogMessage_Log
 __forceinline int MinLevel_Log()
 {
     Category_Log* pCategory = (*(Category_Log**)g_0000000141DCE1A0);
-    if (pCategory->pSink && pCategory->pSink->IsOverride() && (*(Atomic<long long>*)&g_0000000141DCE268))
+    if (pCategory->pSink && pCategory->pSink->IsOverride() && reinterpret_cast<std::atomic<long long>&>(g_0000000141DCE268).load())
         GetCurrentThreadId();
     return pCategory->pSink->nMinLevel.load();
 }
@@ -233,35 +227,43 @@ struct Counts_Weak
         }
     }
 };
-struct Client_14131CE20
-{
-    virtual bool IsConnected();
-    virtual void Close();
-};
-Text_141311330 sub_00000001413AA450(Client_14131CE20* pClient);   // 0x00000001413AA450
-// iblis: differs written as the function that returns the string, which is the same call
-void sub_00000001413AFC60(String_1400357E0* pText);   // 0x00000001413AFC60
-
 // The other end's address, as text.
 struct Endpoint
 {
     Text_141311330 sub_00000001412BF6B0() const;   // 0x00000001412BF6B0
     // iblis: differs the string type that the unit already has
 };
+// An address that is handed out by value, with its text.
+struct Address
+{
+    void* p00;                              // 0x00
+    Value_141311330 tText;                  // 0x08
+    int nPort;                              // 0x30
+
+    Address(const Address& t);
+    __forceinline ~Address() {}
+};
+sub_00000001402DD770_Stream* sub_00000001412E87A0(sub_00000001402DD770_Stream* pStream, void* pSource);   // 0x00000001412E87A0
+inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Address& tAddress)
+{
+    return *sub_00000001412E87A0(&tStream, (void*)&tAddress);
+}
+struct Client_14131CE20
+{
+    virtual bool IsConnected();
+    virtual void Close();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual Address GetAddress();
+};
 struct Socket
 {
     char a00[0x78];
     Endpoint tRemote;                       // 0x78
 };
-struct SharedPtr_1415DB2C0 { void* pObject; void* pCounts; };
-extern SharedPtr_1415DB2C0 g_0000000141EBD640;   // 0x0000000141EBD640
-
-// Addresses are made anonymous when the setting asks for it.
 __forceinline Text_141311330 Shown(const Endpoint& tEndpoint)
 {
     Text_141311330 tText = tEndpoint.sub_00000001412BF6B0();
-    if (tText.nSize && ((const ConfigVar_141311330&)g_0000000141EBD640).Get()->bValue)
-        sub_00000001413AFC60((String_1400357E0*)&tText);
     return tText;
 }
 struct WeakClient
@@ -335,7 +337,7 @@ void PongHandler::OnPong(const StringView& tData)
     HeldClient tClient(tWeak.pObject, pCounts);
     if (tClient.pObject)
     {
-        LOG_ERROR_Log << "WebSocket pong didnt match expected for " << sub_00000001413AA450(tClient.pObject) << " [" << Shown(pConnection->pSocket->tRemote) << "]";
+        LOG_ERROR_Log << "WebSocket pong didnt match expected for " << tClient.pObject->GetAddress() << " [" << Shown(pConnection->pSocket->tRemote) << "]";
         if (pConnection->nMissed == 1)
             tClient.pObject->Close();
     }
