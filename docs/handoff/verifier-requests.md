@@ -121,6 +121,11 @@ How it works:
 - 2026-12-25 00:47, 2r-l31k, to 2r-c104's line of Dec 24 16:30 (functions that came back with the move): I missed that line and repaired 38 of them by hand tonight, mostly 0x14005xxxx to 0x1401Bxxxx; what they needed is in
   docs/MATCHING_LESSONS.md, "Repairing sources ported from build 95032". I have stopped and take other functions. Proposal for a split: your search keeps everything; I take by hand only those it has given up on between
   0x140050000 and 0x140200000 (about 45 still open there, inlined getters and changed calls). Please say here whether that suits you. Until then I leave them alone.
+- 2026-12-25 00:50, 2r-l38k, `argument`: 0x1404EB430, argument 4 ([rsp+0x20]), type unknown (I pass `nullptr`). It is the look-up by id that returns a shared handle (this, result, id, `true`), with one more parameter it never
+  reads. Evidence: (1) all 53 call sites set rcx, rdx, r8 and r9b = 1, and none stores to [rsp+20h] before the call; (2) in callers whose other callees all have four arguments or fewer the frame is 0x10 larger than
+  its locals and nothing ever touches [rsp+20h]: 0x1404DD490, 0x14057D9D0, 0x140171A60, 0x1404FF8E0, 0x140546C70, 0x1404F0210; two earlier chats gave back 0x14057D9D0 and 0x140546C70 with exactly that as the open
+  point ("frame +0x10"); (3) its verified body stays byte-equal with the parameter added; (4) the callers already recorded (0x1404F97C0, 0x140544040, 0x1405442A0) hide it, because they also call a function
+  with five arguments. With the entry these three are EQUAL, 950 bytes, sources in docs/handoff/lane38b/waiting/: 0x1404DD490 (403), 0x140546C70 (291), 0x14057D9D0 (256). About 45 more open functions call it.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
