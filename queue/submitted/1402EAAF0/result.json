@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EAAF0",
+ "target": "D2ClientStrc::D2ClientStrc",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, String_1400357E0::String_1400357E0, X::?$Array_1402EAAF0::?$Array_1402EAAF0, Account_1402E8AC0::Account_1402E8AC0, EntryList_1402EA340::EntryList_1402EA340, H::?$Array_1402EAAF0::?$Array_1402EAAF0, ClientQueue::ClientQueue, Table_1402EAAF0::Table_1402EAAF0"
+ ],
+ "functions_verified": [
+  "0x00000001402EAAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0be5c7a1fa7a5d5f8036674f4e775b721586e3e131bc91b7834aa26ece52dc6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:54:17",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
