@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "time": "2026-12-25 05:47:14Z",
+  "reason": "same shape as 0x140522910, see its notes: the reference returned by 0x1407CF2F0 is read again from its slot after each locked instruction"
+ }
+]
