@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140056B90",
+ "target": "sub_0000000140056B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140056B90::Vector_140056B90, Splat_140056B90"
+ ],
+ "functions_verified": [
+  "0x0000000140056B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cc9f6245e938e370bfed08f26da7c0734c9eb382eeb169217a33bee773b1c085",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:44:59",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:25:39Z",
+   "released": "2026-12-25 00:30:27Z",
+   "reason": "one store is movdqa where the image has movaps, notes in NOTES.md",
+   "compiles": 12,
+   "distance": 4,
+   "last_problem": "sub_0000000140056B90+0x1c: g_0000000141DCC580 is marked 0x141dcc580 but the original uses 0x14f074309. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:51:08"
+}

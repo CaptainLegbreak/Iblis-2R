@@ -58,7 +58,7 @@ static Handle_0000000140CE0DE0* sub_0000000140CE0DE0(Handle_0000000140CE0DE0* pT
 
 struct Object_0000000140CE0B40
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     void* pOwner;
     Handle_0000000140CE0DE0 tHandle;
 };

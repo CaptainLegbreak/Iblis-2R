@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140056DE0",
+ "target": "sub_0000000140056DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140056DE0::Vector_140056DE0, Splat_140056DE0"
+ ],
+ "functions_verified": [
+  "0x0000000140056DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "101409404e54fd935a789e15376e9e1807c86365ddcf183d46d0febd0a468795",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:46:39",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:51:08"
+}

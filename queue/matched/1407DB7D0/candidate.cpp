@@ -32,7 +32,7 @@ struct Resource_1407DB7D0
     char pad20[4];
     bool bDetached;                     // 0x24
     char pad25[0xCB];
-    void* volatile pPending;            // 0xF0
+    void* pPending;            // 0xF0
     void* pCurrent;                     // 0xF8
 };
 

@@ -26,7 +26,7 @@ extern void* g_0000000141645E00[];   // 0x0000000141645E00
 
 struct Callable_000000014030DFE0
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     int nField_0;
     void* pObject;
     RefCount_000000014030DFE0* pRep;

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408636B0",
+ "target": "sub_00000001408636B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_00000001404C4390::Release, ?A0x5829c9cb::MoveInto, Less_1408636B0::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001408636B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e0e5c8a961a7f9f226a7e877c90a5e5a6b5def52950289e48d8865e40c1a7e57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:40:16",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:29:36Z",
+   "released": "2026-12-22 19:35:43Z",
+   "reason": "395 vs 396, one register choice in the push-up compare (orig: value key in edx, parent ptr in r8; ours ecx/rdx). Pop-heap hole step over SharedRef_00000001404C4390 keyed by u32 at +0 of the object; loop moves inlined (Release+steal), the bottom fix-up and final store call 0x1404C4390, as in the original. Comparator spellings/by-value/no-param tried.",
+   "compiles": 9,
+   "distance": 22,
+   "last_problem": "sub_00000001408636B0: ours is 395 bytes, the original is 396",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:51:08"
+}

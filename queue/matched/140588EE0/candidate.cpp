@@ -26,7 +26,7 @@ extern void* g_000000014164E490[];   // 0x000000014164E490
 
 struct Callable_0000000140588EE0
 {
-    void** volatile pVtbl;
+    void** pVtbl;
     int nField_8;
     char aPad_C[4];
     void* pObject;
