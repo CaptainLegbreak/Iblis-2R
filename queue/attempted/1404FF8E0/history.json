@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:27:36Z",
+  "released": "2026-12-25 01:43:10Z",
+  "reason": "EQUAL when the source is passed as the unread argument 4 of 0x1404EB430 (question to the verifier open; docs/handoff/lane38b/waiting). With nullptr rdi and rsi are swapped.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "Visitor_1404FF8E0::sub_00000001404FF8E0: ours is 370 bytes, the original is 355",
+  "best": true
+ }
+]
