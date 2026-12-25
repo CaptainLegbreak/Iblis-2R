@@ -135,7 +135,7 @@ struct D2UnitStrc
 struct D2QuestArgStrc
 {
     D2GameStrc* pGame;                      // 0x000
-    int nEvent;                             // 0x008
+    int nEventType;                             // 0x008
     D2UnitStrc* pTarget;                    // 0x010
     D2UnitStrc* pPlayer;                    // 0x018
     void* pUnk20;                           // 0x020
@@ -235,12 +235,12 @@ struct D2OptionalBoolStrc
     }
 };
 
-void DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
 // iblis: differs the same object under the type this unit uses
 
 inline void QUESTS_DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
 {
-    DeleteItem(pGame, pPlayer, dwCode, D2OptionalBoolStrc());
+    QUESTS_DeleteItemEx(pGame, pPlayer, dwCode, D2OptionalBoolStrc());
 }
 
 struct D2ClientStrc
@@ -326,10 +326,11 @@ struct D2GSPacketSrv5D
 #pragma pack(pop)
 
 void sub_00000001403130A0(D2ClientStrc* pClient, void* pUnused, unsigned char nType, unsigned int nId, D2BitBufferStrc* pQuestFlags);   // 0x00000001403130A0
+// iblis: differs the same object, seen through the types this unit names
 void sub_000000014031E670(D2GameStrc* pGame, D2UnitStrc* pPlayer, const unsigned short* pNpcIds, int nCount);   // 0x000000014031E670
 void sub_00000001403CF610(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001403CF610
-extern const unsigned short g_0000000141901790[6];   // 0x0000000141901790
-extern const unsigned short g_00000001418FF998[11];   // 0x00000001418FF998
+extern const unsigned short g_00000001419F0800[6];   // 0x0000000141901790
+extern const unsigned short g_00000001419EEA08[11];   // 0x00000001418FF998
 
 inline void QUESTS_UpdatePlayerFlags(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
@@ -343,6 +344,11 @@ inline void SCMD_SendPacket0x61(D2ClientStrc* pClient, unsigned char nMovie)
     CLIENTS_SendPacket(pClient, &tPacket);
 }
 
+inline void SCMD_SendPacket0x5D(D2ClientStrc* pClient, const D2GSPacketSrv5D& tPacket)
+{
+    CLIENTS_SendPacket(pClient, &tPacket);
+}
+
 inline D2GSPacketSrv5D QUESTS_GetStatusPacket(unsigned char nQuestId, unsigned char nFlags)
 {
     D2GSPacketSrv5D tPacket = {};
@@ -352,11 +358,19 @@ inline D2GSPacketSrv5D QUESTS_GetStatusPacket(unsigned char nQuestId, unsigned c
     return tPacket;
 }
 
+__forceinline bool GetState2(D2BitBufferStrc* p, int q, int s) { return QUESTRECORD_GetQuestState(p, q, s) != 0; }
 // After Iblis-Codex QUESTS_ActChange_HirelingChangeAct (0x005467E0, Source/D2Game/Quests/QUESTS.CPP).
-// 0x000000014031F470
-void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* p_pPlayer, D2UnitStrc* pVendor, int nNewLevel, int nOldLevel)
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
 {
-    D2UnitStrc* pPlayer = p_pPlayer;
+    ~ScopeObject() {}
+};
+// 0x000000014031F470
+void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pVendor, int nNewLevel, int nOldLevel)
+{
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
+    const int nVendorType = pVendor ? pVendor->dwUnitType : 6;   // the 1.14d code goes on only when this is a monster; nothing reads it here any more
     D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pGame, pPlayer);
     const D2ActsTxt* pActs = DATATBLS_GetTables(pGame->nItemsTxtVersion)->pActsTxt;
     if (pActs[1].nTownLevelId == nNewLevel && pActs[0].nTownLevelId == nOldLevel)
@@ -367,7 +381,7 @@ void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* p_pPlayer, D2UnitStrc* pVen
             QUESTRECORD_SetQuestState(pQuestFlags, 7, 13);
             QUESTS_UpdatePlayerFlags(pGame, pPlayer);
             SCMD_SendPacket0x61(UNITS_GetClient(pPlayer), 2);
-            sub_000000014031E670(pGame, pPlayer, g_0000000141901790, 6);
+            sub_000000014031E670(pGame, pPlayer, g_00000001419F0800, 6);
         }
         if (QUESTRECORD_GetQuestState(pQuestFlags, 6, 13) && QUESTRECORD_GetQuestState(pQuestFlags, 6, 0))
         {
@@ -376,7 +390,7 @@ void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* p_pPlayer, D2UnitStrc* pVen
             {
                 D2QuestArgStrc tArgs;
                 tArgs.pGame = pGame;
-                tArgs.nEvent = 3;
+                tArgs.nEventType = 3;
                 tArgs.nOldLevel = 1;
                 tArgs.nNewLevel = 40;
                 tArgs.pPlayer = pPlayer;
@@ -385,8 +399,9 @@ void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* p_pPlayer, D2UnitStrc* pVen
             }
         }
         sub_00000001403CF610(pGame, pPlayer);
+        return;
     }
-    else if (pActs[2].nTownLevelId == nNewLevel && pActs[1].nTownLevelId == nOldLevel)
+    if (pActs[2].nTownLevelId == nNewLevel && pActs[1].nTownLevelId == nOldLevel)
     {
         if (!QUESTRECORD_GetQuestState(pQuestFlags, 15, 0))
         {
@@ -401,22 +416,22 @@ void QUESTS_ActChange(D2GameStrc* pGame, D2UnitStrc* p_pPlayer, D2UnitStrc* pVen
             }
             QUESTRECORD_SetQuestState(pQuestFlags, 15, 0);
             QUESTRECORD_SetQuestState(pQuestFlags, 15, 13);
-            sub_000000014031E670(pGame, pPlayer, g_00000001418FF998, 11);
+            sub_000000014031E670(pGame, pPlayer, g_00000001419EEA08, 11);
             QUESTS_UpdatePlayerFlags(pGame, pPlayer);
             SCMD_SendPacket0x61(UNITS_GetClient(pPlayer), 3);
         }
+        return;
     }
-    else if (pActs[4].nTownLevelId == nNewLevel && pActs[3].nTownLevelId == nOldLevel)
+    if (pActs[4].nTownLevelId == nNewLevel && pActs[3].nTownLevelId == nOldLevel)
     {
         if (!QUESTRECORD_GetQuestState(pQuestFlags, 28, 0))
         {
             QUESTRECORD_SetQuestState(pQuestFlags, 28, 0);
             QUESTRECORD_SetQuestState(pQuestFlags, 28, 13);
-            sub_000000014031E670(pGame, pPlayer, g_00000001418FF998, 11);
+            sub_000000014031E670(pGame, pPlayer, g_00000001419EEA08, 11);
             QUESTS_UpdatePlayerFlags(pGame, pPlayer);
             D2ClientStrc* pClient = UNITS_GetClient(pPlayer);
-            const D2GSPacketSrv5D tPacket = QUESTS_GetStatusPacket(23, 2);
-            CLIENTS_SendPacket(pClient, &tPacket);
+            SCMD_SendPacket0x5D(pClient, QUESTS_GetStatusPacket(23, 2));
             SCMD_SendPacket0x61(pClient, 5);
         }
     }
