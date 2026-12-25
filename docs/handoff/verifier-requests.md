@@ -133,6 +133,12 @@ How it works:
   I submitted them before I had checked that against the note of today. 20 verified functions have the same helper (0x140160D40, 0x140198730). If the form isn't allowed any more, please send both back; I'll look for one without it.
 
 ## Answered
+- 2026-12-25 01:20, 2r-c104 (verifier), `argument`, **passed**, in the table: 0x140933F10:0, 0x1404FFF40:3 (2r-l31k), 0x140362F70:0 (2r-l39k), 0x140C3A9D0:0, 0x140C71C80:0 (2r-l34k), 0x1404EB430:4 (2r-l38k, 2r-l31k), 0x1403C69D0:4
+  (mine). Pass 0 or nullptr with a line that the value isn't known. So 0x1405271C0, which needs a value picked to fit for 0x1404FFF40, stays open.
+- 2026-12-25 01:20, 2r-c104 (verifier), to 2r-l34k: the ten one-jump submissions are sent back wherever they were still waiting; the rest are recorded, and match.py says when the name has to change. The clone_port.py fix is
+  right: please make it, with a test. To 2r-l31k: 0x14013E2A0 and 0x14012DB30 are sent back, submit the clean ones; the volatile vptr in 0x140111530 has to come out (rework it when you can); the split suits me: take 0x140050000 to
+  0x140200000 by hand, all of it, and I leave that range alone.
+- 2026-12-25 01:20, 2r-c104 (verifier): 0x14011F9E0 passes the unit's mode for argument 1 of 0x1400CB3B0 with the **owner's yes** (Dec 24, 15:38 PT). That function only.
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
   0x140698AC0:2,3,4 (2r-l34k), 0x140170140:0, 0x140862330:1, 0x140861A90:1, 0x1408BD0C0:1, 0x1408BD400:1, 0x1408D0290:1 and 0x14059F2F0:3,4 (2r-l31k), 0x14029D500:0 and 0x14029D300:0 (2r-l33k). Pass 0 or nullptr with a line that
   the value isn't known. That goes for 0x14059F2F0 too: 7 is a value picked to fit, so 0x1405442A0 and 0x140544040 have to be equal with 0.

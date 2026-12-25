@@ -3726,13 +3726,13 @@
    "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x1404015D9) leaves a remainder's leftover in rdx; the callee writes edx before any read; also in ltcg_proved_args.json"
   },
   "0x00000001403C69D0": {
-   "name": "",
+   "name": "sub_00000001403C69D0",
    "dropped": [
     4
    ],
    "sites": 2,
    "manual": true,
-   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): neither call site (0x14041CFAA, 0x14041CFD3) stores the stack slot, the caller's frame keeps its room; the callee never touches the slot (std::copy_if's empty predicate)"
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): neither call site (0x14041CFAA, 0x14041CFD3) stores the stack slot, the caller's frame keeps its room; the callee never touches the slot (std::copy_if's empty predicate) The body never touches the fifth argument's slot; neither call stores [rsp+20h]. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
   },
   "0x000000014036AFD0": {
    "name": "",
@@ -5333,6 +5333,60 @@
    "sites": 26,
    "manual": true,
    "evidence": "The body writes rcx (0x1400A62DE, 0x1400A62F0) before any read of it, on both paths, and none of its calls sets rcx for it. The value isn't known: pass false and say so. Passed by the verifier (2r-c104, Dec 24 21:55)."
+  },
+  "0x0000000140933F10": {
+   "name": "sub_0000000140933F10",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx; none of the three calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x00000001404FFF40": {
+   "name": "sub_00000001404FFF40",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads r9; at its three calls, all in 0x1405271C0, r9 holds a value the caller used for itself. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x0000000140362F70": {
+   "name": "sub_0000000140362F70",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx; its one caller, 0x1403AB230, leaves a value of its own there. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x0000000140C3A9D0": {
+   "name": "sub_0000000140C3A9D0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx; neither call sets it (the counterpart for another map is 0x1401547E0). The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x0000000140C71C80": {
+   "name": "sub_0000000140C71C80",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes rcx before any read; the calls leave their own rcx. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
+  },
+  "0x00000001404EB430": {
+   "name": "sub_00000001404EB430",
+   "dropped": [
+    4
+   ],
+   "sites": 53,
+   "manual": true,
+   "evidence": "The body never touches the fifth argument's slot. None of the 53 calls stores [rsp+20h]; 17 callers never touch that slot at all, though their frame has the room. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 25 01:20)."
   }
  }
 }
