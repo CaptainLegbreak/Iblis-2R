@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403E2860",
+ "target": "sub_00000001403E2860",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403E2860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7005e30b41ff46778595d6e09beda5152bee52d85f9d0f75267b7d4766fab798",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:32:31",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:58:49",
+   "released": "2026-12-12 06:01:28",
+   "reason": "stored callback at +8 called with (*ppArg, byte +0x11, byte +0x10, pObject); original moves pObject into r9 and jumps through [r9+8], ours copies it to both r10 and r9 and jumps through [r10+8] (one extra mov). Tried free function and member function forms",
+   "compiles": 3,
+   "distance": 10,
+   "last_problem": "D2Object1403E2860Strc::Call: 10 byte(s) differ, first at +0xe: ours d1 4c 8b c9 48 8b 08 49 / original c9 48 8b 08 49 ff 61 08",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:24:14",
+   "released": "2026-12-16 17:27:07",
+   "reason": "Callback thunk retains extra this-pointer copy; constness, C++17 and ABI-compatible callback forms leave same 10-byte residue.",
+   "compiles": 6,
+   "distance": 10,
+   "last_problem": "D2Object1403E2860Strc::Call: 10 byte(s) differ, first at +0xe: ours d1 4c 8b c9 48 8b 08 49 / original c9 48 8b 08 49 ff 61 08"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:33:33"
+}

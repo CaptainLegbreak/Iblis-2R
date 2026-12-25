@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140460A00",
+ "target": "sub_0000000140460A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, AITHINK_GetSquaredDistance, DATATBLS_GetDataTables, MONSTERS_GetBaseId, MONSTERS_GetValidId, MONSTERS_GetAiControl"
+ ],
+ "functions_verified": [
+  "0x0000000140460A00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1af",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8365cf766da44b438406c8232b104129037d4b1ae0f386c350357f2674e6d39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:28:17",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:48:11Z",
+   "released": "2026-12-25 01:11:27Z",
+   "reason": "table and kind in each other's register in the check of kind 492 (rax/ecx), rest equal; see NOTES.md",
+   "compiles": 68,
+   "distance": 1005,
+   "last_problem": "sub_0000000140460A00: ours is 461 bytes, the original is 454",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:33:33"
+}

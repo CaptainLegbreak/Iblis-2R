@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141292D10",
+ "target": "Registry_141292D10::sub_0000000141292D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, Table_141292D10::Table_141292D10, List_141292D10::List_141292D10, Dispatcher::Add, Queue_141292D10::Queue_141292D10, Part_141292D10::Part_141292D10, Bases_141292D10::Bases_141292D10, Service_141292D10::Service_141292D10, ServiceCount_141292D10::ServiceCount_141292D10, UService_141292D10::?$SharedRef::?$SharedRef, UService_141292D10::?$SharedRef::?$SharedRef, UService_141292D10::?$SharedRef::~?$SharedRef, UService_141292D10::?$SharedRef::Swap, UService_141292D10::?$SharedRef::operator=, Holder_141292D10::Holder_141292D10, Holder_141292D10::~Holder_141292D10, Text_14128D760::~Text_14128D760, ObjectRef_141292D10::ObjectRef_141292D10, UHolder_141292D10::?$SharedRef::?$SharedRef, UHolder_141292D10::?$SharedRef::?$SharedRef, UHolder_141292D10::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x0000000141292D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a8e93e019dc619dfa1b54511edfbf45c67288f41a8c855ce338fa3b39bd6901",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:29:01",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Registry_141292D10::sub_0000000141292D10: ours is 965 bytes, the original is 976 bodies not compared (no marker and not used by the target): operator new, GetAl",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Registry_141292D10::sub_0000000141292D10: ours is 965 bytes, the original is 976 bodies not compared (no marker and not used by the target): operator new, GetAl"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:33:33"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014131BFE0",
+ "target": "PongHandler::OnPong",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, String_1400357E0::String_1400357E0, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Value_141311330::~Value_141311330, ConfigVar_141311330::Get, std::_J$07::?$_Atomic_storage::load, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, IsLogged_Log, operator<<, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$atomic::compare_exchange_weak, Counts_Weak::TryAdd, Counts_Weak::Release, Address::~Address, operator<<, Shown, HeldClient::HeldClient, HeldClient::~HeldClient, ?6$0CJ, ?6$02, ?6$01, _Atomic_address_as, _Atomic_address_as, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, addressof"
+ ],
+ "functions_verified": [
+  "0x000000014131BFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c7a1c4dd3209bdffec7effd73fd5dee4c1b812c17b12857e7f3a1314408a818",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:30:18",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "11 PongHandler::OnPong: ours is 848 bytes, the original is 766 bodies not compared (no marker and not used by the target): std::_Check_memory_order, String_1400357",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 11 PongHandler::OnPong: ours is 848 bytes, the original is 766 bodies not compared (no marker and not used by the target): std::_Check_memory_order, String_1400357"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:33:33"
+}
