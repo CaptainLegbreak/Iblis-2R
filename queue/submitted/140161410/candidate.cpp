@@ -103,8 +103,9 @@ D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x0000000140212520
 extern int g_0000000141D25728;   // 0x0000000141D25728
-extern int g_0000000141D705E8;   // 0x0000000141D705E8
-void* sub_0000000140180070();   // 0x0000000140180070
+extern int g_0000000141C813E0;   // 0x0000000141C813E0
+struct D2QuestRecordStrc;
+extern D2QuestRecordStrc* g_0000000141DEBD08;   // 0x0000000141DEBD08
 void sub_0000000140162DC0(Widget* pThis, int nValue);   // 0x0000000140162DC0
 void sub_0000000140162960(Widget* pThis);   // 0x0000000140162960
 void sub_0000000140163200(Widget* pThis, int nValue);   // 0x0000000140163200
@@ -139,7 +140,7 @@ inline int GetAct_140161410(D2UnitStrc* pPlayer)
 }
 inline bool HasWaypoint_140161410(int nWaypoint)
 {
-    unsigned char** ppBits = static_cast<unsigned char**>(sub_0000000140180070());
+    unsigned char** ppBits = reinterpret_cast<unsigned char**>(g_0000000141DEBD08);
     D2_ASSERT(ppBits);
     int nBit = nWaypoint * 16;
     return (*ppBits)[nBit >> 3] & 1;
@@ -158,7 +159,7 @@ void sub_0000000140161410(Widget* pPanel)
         if (!HasWaypoint_140161410(pPanel->aWaypoints[i]))
             nAct = nAct - 1;
     }
-    g_0000000141D705E8 = nAct;
+    g_0000000141C813E0 = nAct;
     sub_0000000140162DC0(pPanel, nAct);
     sub_0000000140162960(pPanel);
     // 0x0000000140163200 never reads its first argument and no call sets it, so the original value is not known
