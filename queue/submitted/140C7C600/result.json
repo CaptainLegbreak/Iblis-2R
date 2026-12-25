@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7C600",
+ "target": "sub_0000000140C7C600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_140C7C600::Initializer_140C7C600"
+ ],
+ "functions_verified": [
+  "0x0000000140C7C600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x5d",
+  "moved the static guard's initialiser inline at +0x75 (50 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "678a945d7614754e93c5ec96822f1cd54804fa001f8f1eea0a892480ac4e68df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:02:43",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x5d; moved the static guard's initialiser inline at +0x75 (50 bytes)): sub_0000000140C7C600: 2 byte(s) differ, ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: with the PGO layout (folded _tls_index to 0 at +0x5d; moved the static guard's initialiser inline at +0x75 (50 bytes)): sub_0000000140C7C600: 2 byte(s) differ, "
+  }
+ ]
+}

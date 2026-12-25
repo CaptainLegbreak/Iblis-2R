@@ -30,7 +30,7 @@ Widget* sub_0000000140620140(UI* pUI, const char* szName);   // 0x00000001406201
 struct Object_140C4D2B0;
 void sub_00000001405FECC0(Object_140C4D2B0* pObject);   // 0x00000001405FECC0
 
-class Panel_140C8F130
+class Owner_140C8F5B0
 {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
@@ -39,15 +39,15 @@ public:
     virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15();
     virtual void Slot16();
     virtual void Close();                   // 0x88
-    char pad008[0x1A8 - 0x08];
-    const char* szName;                     // 0x1A8
-    char pad1B0[0x1E0 - 0x1B0];
-    bool bOpen;                             // 0x1E0
+    char pad008[0x1A0 - 0x08];
+    const char* szName;                     // 0x1A0
+    char pad1A8[0x1D8 - 0x1A8];
+    bool bOpen;                             // 0x1D8
 };
-void sub_0000000140C8F130(Panel_140C8F130* pPanel);   // 0x0000000140C8F130
+void sub_0000000140C8F130(Owner_140C8F5B0* pPanel);   // 0x0000000140C8F130
 
 // 0x0000000140C7C600
-void sub_0000000140C7C600(Panel_140C8F130* pPanel)
+void sub_0000000140C7C600(Owner_140C8F5B0* pPanel)
 {
     Widget* pWidget = g_0000000141E076A8 ? sub_0000000140620140(g_0000000141E076A8, pPanel->szName) : nullptr;
     if (pWidget && pWidget->visible)
