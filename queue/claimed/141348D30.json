@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141348D30",
+ "chat": "2r-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-25 03:23:48Z",
+ "batch": "2r-c104-20261225032348",
+ "size": 824,
+ "name": "classic::protocol::external::v1::game_management::GameJoinResponse::ByteSize",
+ "file": "",
+ "via": "va"
+}
