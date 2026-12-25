@@ -28,5 +28,16 @@
   "distance": null,
   "last_problem": "matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
   "reason": "verifier (claude) sent it back: matches only with a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:41:07Z",
+  "released": "2026-12-25 01:51:35Z",
+  "reason": "10 instructions without the volatile read: the original tests [rcx+30h] in memory and loads the count again for back(). Tried Empty/Size/iterator forms, At/operator[]/--end(), the constant 2 as a local, a reference and late.",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Shared_141299B40::Shared_141299B40, Shared_141299B40::Shared_141299B40, S",
+  "best": true
  }
 ]

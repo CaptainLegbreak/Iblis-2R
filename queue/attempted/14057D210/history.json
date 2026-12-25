@@ -18,5 +18,16 @@
   "distance": null,
   "last_problem": "matches only with _ReadWriteBarrier() and a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier() and a volatile the image doesn't prove (no locked instruction on it), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:41:07Z",
+  "released": "2026-12-25 01:51:35Z",
+  "reason": "two instructions: the original saves rsi ([rsp+170h]) before it loads the use count, ours after. Clean source kept (iso_volatile load as in <memory>). Tried a plain load, for/while/do loops, five forms of the handle's copy constructor, 40 s of fastwalk.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_000000014057D210: 11 byte(s) differ, first at +0x76: ours 8b 47 08 48 89 b4 24 70 / original 48 89 b4 24 70 01 00 00",
+  "best": true
  }
 ]

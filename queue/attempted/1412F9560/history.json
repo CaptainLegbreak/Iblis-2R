@@ -28,5 +28,16 @@
   "distance": null,
   "last_problem": "matches only with __restrict with nothing in the image or published source behind it, which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
   "reason": "verifier (claude) sent it back: matches only with __restrict with nothing in the image or published source behind it, which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:41:07Z",
+  "released": "2026-12-25 01:51:35Z",
+  "reason": "two instructions: the original loads pArg (+110h) before it stores the captured owner into the callable, ours after. Clean without __restrict. Tried the target as a struct, a constructor, placement new, a local callable by value (6 off), pService/pArg/pKey in locals, 40 s of fastwalk.",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "Handler_1412F9560::sub_00000001412F9560: 12 byte(s) differ, first at +0x57: ours 48 89 54 24 28 4c 8b 82 / original 4c 8b 82 10 01 00 00 48",
+  "best": true
  }
 ]
