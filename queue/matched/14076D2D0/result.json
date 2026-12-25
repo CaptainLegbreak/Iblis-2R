@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076D2D0",
+ "target": "sub_14076D2D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Block_14076D2D0::GetTime, BlockEntry_14076D2D0::EOS, Cluster_14076D2D0::GetTimeCode, Cluster_14076D2D0::GetTime, Track_14076D2D0::GetEOS, GetEntry"
+ ],
+ "functions_verified": [
+  "0x000000014076D2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "aad62b002a82ad65c65eeb8458901743eb9af388e67088e64c19de19f31ba0cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:58:36",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:00:45"
+}

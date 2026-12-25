@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400843D0",
+ "target": "Vector_1400843D0::Vector_1400843D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_140084210::Array_140084210, Array_140084210::Array_140084210, Entry_140084210::Entry_140084210, MoveIterator_1400843D0::MoveIterator_1400843D0, MoveIterator_1400843D0::operator*, MoveIterator_1400843D0::operator++, MoveIterator_1400843D0::operator!=, MoveIterator_1400843D0::operator-, CopyRange, Vector_1400843D0::Assign"
+ ],
+ "functions_verified": [
+  "0x00000001400843D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67bdc4d5b9e89bad93ef083e2123b5ee7dab78650f4398fb2916f7722c843769",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:58:25",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:33:29Z",
+   "released": "2026-12-22 10:38:52Z",
+   "reason": "register permutation in the not-owned copy path (273 vs 275 B)",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "Array_1400843D0::Array_1400843D0: ours is 273 bytes, the original is 275",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:00:45"
+}

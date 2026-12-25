@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076D0D0",
+ "target": "sub_14076D0D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cluster_14076D0D0::Parse, Cluster_14076D0D0::EOS, Cluster_14076D0D0::GetFirst, Cluster_14076D0D0::GetNext, Segment_14076D0D0::GetFirst, Segment_14076D0D0::DoneParsing, Track_14076D0D0::GetEOS, GetNext"
+ ],
+ "functions_verified": [
+  "0x000000014076D0D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c236b5a458f31272e8c978df7a2151e6e008a446ea74ae49758165630819101f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:58:14",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:00:45"
+}

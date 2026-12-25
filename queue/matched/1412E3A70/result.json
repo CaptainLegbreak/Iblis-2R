@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E3A70",
+ "target": "sub_00000001412E3A70",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412E3A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b6f6f323e9677fb12c802df877e588970f9602af62ae5063e662539bb098a92c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:56:44",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:41:35",
+   "released": "2026-12-12 23:44:24",
+   "reason": "register choice: original loads the key's high half into eax and copies it to r8 late; every form tried loads it straight into r8d",
+   "compiles": 21,
+   "distance": null,
+   "last_problem": "Handler_1412E3A70::sub_00000001412E3A70+0x2a: g_0000000141568C30 is marked 0x141568c30 but the original uses 0xcc8327b6"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:00:45"
+}
