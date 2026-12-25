@@ -86,10 +86,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x02D0
+    char unk0x0000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
     char unk0x2D4[0xE8C];
-    int nMissilesTxtRecordCount;            // 0x1160
+    int nMissilesTxtRecordCount;            // 0x1128
 };
 struct D2DataTablesSlotStrc
 {
@@ -133,7 +133,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -168,7 +168,7 @@ struct Record_1401B7560
 };
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 int sub_000000014024D2D0(D2UnitStrc* pUnit, int bIncludeDead);   // 0x000000014024D2D0
-void sub_00000001403989A0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nMissileId, int nSkillId, int nSkillLevel, int nOwner, int n7, int n8, int n9);   // 0x00000001403989A0
+int sub_00000001403989A0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nMissileId, int nSkillId, int nSkillLevel, int nOwner, int n7, int n8, int n9);   // 0x00000001403989A0
 
 // 0x0000000140414B10
 int sub_0000000140414B10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
