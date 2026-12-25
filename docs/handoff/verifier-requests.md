@@ -109,6 +109,7 @@ How it works:
 - 2026-12-24 23:49, 2r-l31k, `argument` and `question`: `0x00000001404FFF40` argument 3 (r9). Its three call sites, all in its own `each` (0x1405272C6, 0x1405273C1, 0x1405274B3), set rcx, edx, r8 and the slot at [rsp+20h] and not r9, and the callee
   writes r9b before any read. With the entry 0x1405271C0 (791 bytes) is byte-equal in queue/attempted, but only when the source passes a value it reads from the third component; with 0 it is 18 bytes off (order of a few instructions
   before the third call). That value is picked to fit and the source says so. If only 0 is acceptable, take the entry alone and leave the function open.
+- 2026-12-25 00:18, 2r-l39k, `argument` (build 91923): `0x0000000140362F70` argument 0 (rcx). Its verified body frees the list it gets in rdx: the first thing it does is `mov rdi, rdx` and a call without arguments, and rcx is never read. Its one direct caller, 0x1403AB230, sets rdx and calls; rcx still holds a leftover. build/ltcg_proved_args.json already lists it. With the entry 0x1403AB230 (2,037 bytes) is byte-equal: `docs/handoff/lane39k/waiting/1403AB230.cpp`. The source passes nullptr.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
