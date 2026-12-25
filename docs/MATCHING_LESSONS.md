@@ -5717,7 +5717,7 @@ About 40 open functions inline this getter (91923). It takes the game's difficul
 
 - **About 240 open functions matched on 95032 and need little on 91923.** `python contrib/lane32/ported.py` lists them, closest first; `contrib/lane32/fix.py VA` judges the kept source and applies plain
   marker and name fixes. Most took a minute each. What changed, over and over:
-  - The message manager (0x140B8B7B0): offsets above 0x5080000 are lower: 0x5162F0 is 0x515E40, 0x50B4A8 is 0x50B1F8, 0x50BD50 is 0x50BAA0, 0x512B68 is 0x5128B8, 0x554418 is 0x553F48.
+  - The message manager (0x140B8B7B0): offsets from about 0x50B000 up are lower (0x50819C is unchanged): 0x5162F0 is 0x515E40, 0x50B4A8 is 0x50B1F8, 0x50BD50 is 0x50BAA0, 0x512B68 is 0x5128B8, 0x554418 is 0x553F48.
   - A UI panel is 8 bytes smaller before 0x1A0 (0x1A8 is 0x1A0, 0x208 is 0x200). The `bgs` hash table has a flag of its own behind it (`struct FlaggedTable { Table t; bool b20; }`), so what follows moves by 8.
   - Empty texts in the launcher's error reports are real texts now (`"[INTERNAL] Pending request"`): the brief names them. The build's own texts are "3.0.91923", "RELEASE" and March 3, 2026.
   - An int state became a bool, an argument that nobody reads is gone, or an array's element changed size.
