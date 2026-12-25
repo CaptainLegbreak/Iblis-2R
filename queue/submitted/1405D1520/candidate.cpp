@@ -1,4 +1,4 @@
-int sub_000000014052B400();   // 0x000000014052B400
+int sub_00000001405C8760();   // 0x00000001405C8760
 
 struct Name_1405D1520
 {
@@ -37,12 +37,12 @@ void* sub_00000001405D1520(int nOp, Storage_1405D1520* pSrc, void* pDst)
         static_cast<Storage_1405D1520*>(pDst)->pFunctor = pSrc->pFunctor;
         return nullptr;
     case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
+        return *static_cast<void**>(pSrc->pFunctor) == *static_cast<void**>(pDst) ? pDst : nullptr;
     case 5:
         return pSrc->pFunctor;
     case 8:
     {
-        *static_cast<Info_1405D1520*>(pDst) = Info_1405D1520(sub_000000014052B400(), sub_000000014052B400(), Name_1405D1520());
+        *static_cast<Info_1405D1520*>(pDst) = Info_1405D1520(sub_00000001405C8760(), sub_00000001405C8760(), Name_1405D1520());
         return nullptr;
     }
     }
