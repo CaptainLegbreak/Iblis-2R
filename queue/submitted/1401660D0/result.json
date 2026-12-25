@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401660D0",
+ "target": "sub_00000001401660D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, FindOpen_1401660D0, OnClick_1401660D0, AddLine, Confirm_1401660D0"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x00000001401660D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b1a4f93a6ca5ac77b3605f1ddf78f7cd482f4bf9e7f43076e13bad63108cdf51",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 02:18:16",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001401660D0: ours is 451 bytes, the original is 726 bodies not compared (no marker and not used by the target): HashName, FindOpen_1401660D0, OnClick_1",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001401660D0: ours is 451 bytes, the original is 726 bodies not compared (no marker and not used by the target): HashName, FindOpen_1401660D0, OnClick_1"
+  }
+ ]
+}
