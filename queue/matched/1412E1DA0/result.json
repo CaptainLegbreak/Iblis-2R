@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412E1DA0",
  "target": "LobbyV1Impl::InviteToLobbyByBattleTag",
  "problems": [
@@ -26,5 +26,7 @@
  "contributor": "Mars",
  "chat": "2r-l43k",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:56:20"
 }

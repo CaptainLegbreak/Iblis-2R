@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403CACC0",
  "target": "ACT1Q3_ResetMalus",
  "problems": [
@@ -57,5 +57,7 @@
    "last_problem": "steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code.",
    "reason": "verifier (claude) sent it back: steers the compiler with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md, docs/MATCHING_LESSONS.md). The source is kept here; the original's shape must come from ordinary code."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:56:20"
 }

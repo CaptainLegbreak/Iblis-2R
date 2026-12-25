@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001402DAF40",
- "target": "sub_00000001402DAF40",
+ "status": "MATCHED",
+ "va": "0x00000001402DB5F0",
+ "target": "sub_00000001402DB5F0",
  "problems": [
   "bodies not compared (no marker and not used by the target): operator new, ReleaseCounts, Matchers::Matchers, Matchers::~Matchers, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::~?$Shared, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::operator=, MatcherArray::MatcherArray, MatcherArray::MatcherArray, MatcherArray::~MatcherArray, RulesArray::RulesArray, URules::?$initializer_list::?$initializer_list, URules::?$initializer_list::begin, URules::?$initializer_list::size, GetRules, MakeMatchers, NameCheck::NameCheck, Swap, Swap"
  ],
  "functions_verified": [
-  "0x00000001402DAF40"
+  "0x00000001402DB5F0"
  ],
  "restored": [],
  "ltcg": [],
@@ -19,7 +19,7 @@
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "9807e1f9c844b38016febbf14f8a163133ae72555da39be2eacd4860ccfb298b",
+ "source_sha256": "87c4687dc78a4fbd64c3b4d7bb00bc8b56dde4100fd7caa3b4ee79f76b5e0eda",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++17",
@@ -29,6 +29,8 @@
  "time": "2026-12-25 04:50:17",
  "contributor": "claude",
  "chat": "2r-l42k",
- "attempts": 1,
- "history": []
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:56:20"
 }

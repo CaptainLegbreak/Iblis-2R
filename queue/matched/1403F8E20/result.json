@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403F8E20",
  "target": "SKILLS_SrvDo020_StaticField",
  "problems": [
@@ -74,5 +74,7 @@
    "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse.",
    "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse."
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:56:20"
 }
