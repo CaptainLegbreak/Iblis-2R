@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402D93D0",
  "target": "Lambda_1402D93D0::operator()",
  "problems": [
@@ -84,5 +84,7 @@
  "contributor": "claude",
  "chat": "2r-l41k",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:28:22"
 }

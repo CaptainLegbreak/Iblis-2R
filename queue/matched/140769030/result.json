@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140769030",
  "target": "Segment_140769030::~Segment_140769030",
  "problems": [
@@ -26,5 +26,7 @@
  "contributor": "claude",
  "chat": "2r-l34k",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 06:28:22"
 }
