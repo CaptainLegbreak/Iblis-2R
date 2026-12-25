@@ -1029,7 +1029,6 @@ D2UnitStrc* sub_00000001403E3D80(D2UnkMonCreateStrc* pCreate)
     RectStrc tArea;
     int nTile;
     int bCheckTile;
-    int bOne = 1;
     if (!pCreate->pRoomCoordList)
     {
         D2DrlgCoordsStrc tCoords;
