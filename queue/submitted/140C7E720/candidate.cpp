@@ -9,8 +9,11 @@ struct OptionalInt_140C567B0
 };
 
 struct Object;
-bool sub_00000001400A03E0(int nId);   // 0x00000001400A03E0
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+struct String_1400357E0
+{
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+};
 void sub_00000001405FE410(Object* pObject, int nFirst, int nSecond, const OptionalInt_140C567B0& tThird, const OptionalInt_140C567B0& tFourth);   // 0x00000001405FE410
 
 struct Object_140C7E720
@@ -36,14 +39,14 @@ __forceinline void ApplyModes_140C7E720(Object_140C7E720* pObject, int nFirst, i
 // 0x0000000140C7E720
 void sub_0000000140C7E720(Object_140C7E720* pObject)
 {
-    if (sub_00000001400A03E0(0x14))
+    if (g_0000000141DDF000[0x14])
     {
-        sub_00000001400648B0(pObject->aText, pObject->pAlternateText, pObject->nAlternateLength);
+        ((String_1400357E0*)pObject->aText)->assign(pObject->pAlternateText, pObject->nAlternateLength);
         ApplyModes_140C7E720(pObject, 2, 3);
     }
     else
     {
-        sub_00000001400648B0(pObject->aText, pObject->pMainText, pObject->nMainLength);
+        ((String_1400357E0*)pObject->aText)->assign(pObject->pMainText, pObject->nMainLength);
         ApplyModes_140C7E720(pObject, 0, 1);
     }
 }
