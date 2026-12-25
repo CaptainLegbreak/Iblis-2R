@@ -19,7 +19,7 @@ struct D2QuestInfoStrc
 struct D2GameStrc
 {
     char p000[0x104];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char nSlot;              // 0x104
     char p105[0x1];
     unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x20D1];
@@ -70,15 +70,15 @@ struct D2QuestDataStrc
     char p012[0x2];
     unsigned char fState;                   // 0x014
     char p015[0x3];
-    int nSeqId;                             // 0x018
+    int nQuestFilter;                             // 0x018
     unsigned char nStatusFlags;             // 0x01C
     char p01D[0x5];
-    bool bCharsiIntroActivated;             // 0x022
-    bool bCharsiEndActivated;               // 0x023
+    bool bBossKilled;             // 0x022
+    bool timerStarted;               // 0x023
     char p024[0x10];
     D2QuestGUIDStrc tRewardGUIDs;           // 0x034
     char p0B8[0x4];
-    int nMalusItemsInGame;                  // 0x0BC
+    int nLevelId;                  // 0x0BC
     char p0C0[0x1];
     bool bStartingPlayerHasMalus;           // 0x0C1
     char p0C2[0x126];
@@ -89,7 +89,7 @@ struct D2QuestDataStrc
     int nQuest2;                            // 0x2F4
     char p2F8[0x10];
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                 // 0x310
 };
 using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 struct D2QuestEventStrc
@@ -99,15 +99,39 @@ struct D2QuestEventStrc
 };
 
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+// iblis: differs the same object, seen through the types this unit names
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x0000000140320230
 void sub_00000001403130A0(D2ClientStrc* pClient, void* pUnused, unsigned char nType, unsigned int nId, D2BitBufferStrc* pQuestFlags);   // 0x00000001403130A0
-void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
-void sub_0000000140332B40(D2GameStrc* pGame, unsigned short nPartyId, UnitCallback pfnCallback, void* pArg);   // 0x0000000140332B40
+// iblis: differs the same object, seen through the types this unit names
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+// iblis: differs the same object, seen through the types this unit names
+void IterateParty(D2GameStrc* pGame, unsigned short nPartyId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x0000000140332B40
 unsigned short sub_00000001403330E0(void* pParty, D2UnitStrc* pPlayer);   // 0x00000001403330E0
 Inventory* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
-D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x00000001402E4180
-int sub_00000001403CA290(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x00000001403CA290
+// iblis: differs the same object, seen through the types this unit names
+D2UnitStrc* ITEMS_FindQuestItem(Inventory* pInventory, unsigned int dwCode, unsigned char nSlot);   // 0x00000001402E4180
+void sub_00000001403CA290(D2GameStrc* arg1, D2UnitStrc* arg2, void* arg3);   // 0x00000001403CA290
 
 // 0x0000000141578EC0
 const unsigned int g_dwBitMasks[32] =
@@ -142,19 +166,14 @@ inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
 {
     D2QuestInfoStrc* pQuestControl = pGame->pQuestControl;
-    if (nQuestId >= 0)
+    D2_ASSERT(nQuestId >= 0);
+    if (!pQuestControl)
+        return nullptr;
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->next)
     {
-        if (pQuestControl)
-        {
-            for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->pNext)
-            {
-                if (pQuestData->id == nQuestId)
-                    return pQuestData;
-            }
-        }
+        if (pQuestData->id == nQuestId)
+            return pQuestData;
     }
-    else
-        D2_ASSERT(false);
     return nullptr;
 }
 
@@ -194,16 +213,16 @@ inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pList, int nPlayerGUID)
 
 inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
 {
-    const unsigned char nDifficulty = pGame->nDifficulty;
+    const unsigned char nSlot = pGame->nSlot;
     Inventory* pInventory = sub_0000000140236970(pPlayer);
-    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nDifficulty);
+    return ITEMS_FindQuestItem(pInventory, dwCode, nSlot);
 }
 
 inline void QUESTS_DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
 {
     D2QuestEventStrc tEvent;
     tEvent.bSet = false;
-    sub_000000014031BC90(pGame, pPlayer, dwCode, &tEvent);
+    QUESTS_DeleteItemEx(pGame, pPlayer, dwCode, &tEvent);
 }
 
 inline unsigned short SUNIT_GetPartyId(D2UnitStrc* pPlayer)
@@ -216,12 +235,12 @@ inline unsigned short SUNIT_GetPartyId(D2UnitStrc* pPlayer)
 struct D2Act1Quest3Strc
 {
     char p00[0x2];
-    bool bCharsiIntroActivated;             // 0x02
-    bool bCharsiEndActivated;               // 0x03
+    bool bBossKilled;             // 0x02
+    bool timerStarted;               // 0x03
     char p04[0x10];
     D2QuestGUIDStrc tRewardGUIDs;           // 0x14
     char p98[0x4];
-    int nMalusItemsInGame;                  // 0x9C
+    int nLevelId;                  // 0x9C
     char pA0[0x1];
     bool bStartingPlayerHasMalus;           // 0xA1
 };
@@ -233,9 +252,16 @@ inline D2Act1Quest3Strc* GetDataEx(D2QuestDataStrc* pQuestData)
 
 // ACT1Q3_Callback11_ScrollMessage (1.14d 0x00591490, body from Iblis-Codex): what a player has just heard from Charsi. Her last message takes the
 // Malus and opens the reward for the party, her first one starts the quest.
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
+{
+    ~ScopeObject() {}
+};
 // 0x00000001403CA330
 void sub_00000001403CA330(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
     const unsigned short nNPCNo = pQuestArg->nNPCNo;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
     D2UnitStrc* pItem = ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' mdh');
@@ -254,22 +280,22 @@ void sub_00000001403CA330(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             QUESTRECORD_SetQuestState(pQuestFlags, 3, 1);
             QUESTS_UpdatePlayerFlags(pQuestData->pGame, pQuestArg->pPlayer);
             QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' mdh');
-            --pQuestDataEx->nMalusItemsInGame;
+            --pQuestDataEx->nLevelId;
             const unsigned short nPartyId = SUNIT_GetPartyId(pQuestArg->pPlayer);
             if (nPartyId != 0xFFFF)
-                sub_0000000140332B40(pQuestArg->pGame, nPartyId, sub_00000001403CA290, nullptr);
+                IterateParty(pQuestArg->pGame, nPartyId, reinterpret_cast<int (*)(D2GameStrc*, D2UnitStrc*)>(sub_00000001403CA290), nullptr);
             if (pQuestData->bNotIntro)
             {
                 if (pQuestData->fState == 4)
                 {
-                    QUESTS_StateDebug(pQuestData, 5);
-                    pQuestDataEx->bCharsiEndActivated = true;
+                    QUESTS_SetState_Inline(pQuestData, 5);
+                    pQuestDataEx->timerStarted = true;
                     QUESTS_SetGlobalState(pQuestData->pGame, 3, 13);
                     pQuestData->pfSeqFilter(pQuestData);
                 }
                 else if (pQuestDataEx->bStartingPlayerHasMalus)
                 {
-                    D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, pQuestData->nSeqId);
+                    D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, pQuestData->nQuestFilter);
                     if (pQuest)
                         pQuest->pfSeqFilter(pQuest);
                 }
@@ -279,8 +305,8 @@ void sub_00000001403CA330(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     }
     else if (nMessageIndex == 146)
     {
-        QUESTS_StateDebug(pQuestData, 2);
-        pQuestDataEx->bCharsiIntroActivated = true;
+        QUESTS_SetState_Inline(pQuestData, 2);
+        pQuestDataEx->bBossKilled = true;
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
 }
