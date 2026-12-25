@@ -55,7 +55,7 @@ static __forceinline char* FindMarker_14060CEA0(char* pText, char nDigit)
 }
 
 // 0x000000014060D080
-void sub_000000014060D080(void* pOut, void* pSize, const char* szFormat, const char* szFirst, const char* szSecond)
+void sub_000000014060D080(void* pOut, unsigned long long /*nSize*/, const char* szFormat, const char* szFirst, const char* szSecond)
 {
     unsigned long long nLength = strlen(szFormat);
     nLength = nLength < 0x3FF ? nLength : 0x3FF;
@@ -65,14 +65,14 @@ void sub_000000014060D080(void* pOut, void* pSize, const char* szFormat, const c
     char* pFirst = FindMarker_14060CEA0(g_0000000141E07700, '0');
     char* pSecond = FindMarker_14060CEA0(g_0000000141E07700, '1');
     if (pFirst == nullptr && pSecond == nullptr)
-        sub_00000001400D05A0(pOut, pSize, g_0000000141E07700, szFirst, szSecond);
+        sub_00000001400D05A0(pOut, reinterpret_cast<void*>(0x100ull), g_0000000141E07700, szFirst, szSecond);
     else if (pFirst != nullptr && pSecond != nullptr)
     {
         *pFirst = 's';
         *pSecond = 's';
         if (pFirst < pSecond)
-            sub_00000001400D05A0(pOut, pSize, g_0000000141E07700, szFirst, szSecond);
+            sub_00000001400D05A0(pOut, reinterpret_cast<void*>(0x100ull), g_0000000141E07700, szFirst, szSecond);
         else
-            sub_00000001400D05A0(pOut, pSize, g_0000000141E07700, szSecond, szFirst);
+            sub_00000001400D05A0(pOut, reinterpret_cast<void*>(0x100ull), g_0000000141E07700, szSecond, szFirst);
     }
 }
