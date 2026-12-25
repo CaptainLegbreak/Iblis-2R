@@ -7,7 +7,7 @@ struct Slot_00000001415222E0
 
 struct IObject_1405FED20;
 struct Owner_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 
 struct UI
 {
@@ -72,7 +72,7 @@ void sub_0000000140C3B400(Screen_140C3B400* pScreen)
     sub_0000000140076790();
     sub_00000001400BD800();
     if (g_0000000141DCF25F)
-        sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pScreen);
+        sub_00000001405FED20((IObject_1405FED20*)pScreen);
 
     static Initializer_0000000140C3B400 s_tInit;
     --*(int*)g_0000000141E9ACD0;
