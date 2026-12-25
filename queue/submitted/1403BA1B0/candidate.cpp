@@ -19,7 +19,7 @@ struct D2UnitStrc
     char aPad004[0x34];
     Path* pPath;                            // 0x038
     char aPad040[0x98];
-    D2GameStrc* pGame;                      // 0x0D8
+    D2GameStrc* pUnkD8;                      // 0x0D8
 };
 struct D2MissilesTxt
 {
@@ -29,9 +29,9 @@ struct D2MissilesTxt
 };
 struct D2DataTablesStrc
 {
-    char aPad0000[0x1158];
-    D2MissilesTxt* pMissilesTxt;            // 0x1158
-    unsigned long long nMissilesTxtRecordCount;   // 0x1160
+    char aPad0000[0x1120];
+    D2MissilesTxt* pMissilesTxt;            // 0x1120
+    unsigned long long nMissilesTxtRecordCount;   // 0x1128
 };
 struct D2DataTablesSlotStrc
 {
@@ -52,20 +52,20 @@ struct D2ActiveRoomStrc
 };
 struct D2QuestDataStrc
 {
-    int nQuestNo;                           // 0x000
+    int id;                           // 0x000
     char aPad004[0x1F];
-    bool bTimerActive;                      // 0x023
+    bool timerStarted;                      // 0x023
     char aPad024[9];
-    bool bObjectsNeedUpdate;                // 0x02D
+    bool b2D;                // 0x02D
     bool bStaffItemsRemoved;                // 0x02E
     char aPad02F[0x2E1];
-    D2QuestDataStrc* pPrev;                 // 0x310
+    D2QuestDataStrc* next;                 // 0x310
 };
 struct D2QuestInfoStrc
 {
     D2QuestDataStrc* pLastQuest;            // 0x00
     char aPad08[0x24];
-    unsigned char nFX;                      // 0x2C
+    unsigned char n2C;                      // 0x2C
 };
 struct D2GameStrc
 {
@@ -84,27 +84,27 @@ struct D2QuestEventStrc
 struct Unit_1402C4E80;
 struct Owner_1402C4E80;
 struct Unit;
-typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuest);
+typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, void* pArg);
+typedef bool (*QUESTUPDATE)(D2GameStrc* pUnkD8, D2QuestDataStrc* pQuest);
 
-void sub_000000014031BC90(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
 // iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses D2GameStrc
 void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
 unsigned short sub_00000001403330E0(void* context, D2UnitStrc* player);   // 0x00000001403330E0
-void sub_0000000140332B40(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x0000000140332B40
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
-int sub_000000014028D750(unsigned char version, D2UnitStrc* missile, D2UnitStrc* owner, unsigned calc, int id, int level);   // 0x000000014028D750
+void IterateParty(D2GameStrc* pUnkD8, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x0000000140332B40
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pUnkD8, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
+int MISSILE_EvaluateMissileFormula(unsigned char version, D2UnitStrc* missile, D2UnitStrc* owner, unsigned calc, int id, int level);   // 0x000000014028D750
 void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks);   // 0x000000014031B570
-void sub_0000000140238380(Unit* pUnit, int nMode);   // 0x0000000140238380
+void UNITS_ChangeAnimMode(Unit* pUnit, int nMode);   // 0x0000000140238380
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* p, int x, int y);   // 0x0000000140255D60
-int sub_00000001403B9C90(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403B9C90
-int sub_0000000140320170(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x0000000140320170
-bool sub_00000001403B9770(D2GameStrc* pGame, D2QuestDataStrc* pQuest);   // 0x00000001403B9770
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* p, int x, int y);   // 0x0000000140255D60
+void sub_00000001403B9C90(D2GameStrc* arg1, D2UnitStrc* arg2, void* arg3);   // 0x00000001403B9C90
+int sub_0000000140320170(D2GameStrc* arg1, D2UnitStrc* arg2);   // 0x0000000140320170
+bool ACT2Q6_Timer_OpenTomb(D2GameStrc* pUnkD8, D2QuestDataStrc* pQuest);   // 0x00000001403B9770
 
-__forceinline unsigned char* QUESTS_GetFlags(D2GameStrc* pGame, D2UnitStrc* pUnit)
+__forceinline unsigned char* QUESTS_GetFlags(D2GameStrc* pUnkD8, D2UnitStrc* pUnit)
 {
-    unsigned char** const ppFlags = static_cast<unsigned char**>(sub_00000001402C4E80(reinterpret_cast<Owner_1402C4E80*>(pGame), reinterpret_cast<Unit_1402C4E80*>(pUnit)));
+    unsigned char** const ppFlags = static_cast<unsigned char**>(sub_00000001402C4E80(reinterpret_cast<Owner_1402C4E80*>(pUnkD8), reinterpret_cast<Unit_1402C4E80*>(pUnit)));
     D2_ASSERT(ppFlags);
     return *ppFlags;
 }
@@ -114,14 +114,14 @@ __forceinline void QUESTRECORD_SetQuestState(unsigned char* pFlags, int nQuest, 
 }
 __forceinline unsigned short SUNIT_GetPartyId(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->pGame && pUnit->dwUnitType == 0)
-        return sub_00000001403330E0(pUnit->pGame, pUnit);
+    if (pUnit && pUnit->pUnkD8 && pUnit->dwUnitType == 0)
+        return sub_00000001403330E0(pUnit->pUnkD8, pUnit);
     return 0xFFFF;
 }
-__forceinline void QUESTS_TriggerFX(D2GameStrc* pGame, unsigned char nFX)
+__forceinline void QUESTS_TriggerFX(D2GameStrc* pUnkD8, unsigned char n2C)
 {
-    pGame->pQuestControl->nFX = nFX;
-    SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_0000000140320170);
+    pUnkD8->pQuestControl->n2C = n2C;
+    SUNIT_IterateUnitsOfType(pUnkD8, 0, nullptr, reinterpret_cast<UnitCallback_14032D5F0>(sub_0000000140320170));
 }
 __forceinline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
 {
@@ -135,13 +135,13 @@ __forceinline D2MissilesTxt* DATATBLS_GetMissilesTxtRecord(unsigned char nVersio
         return nullptr;
     return &pTables->pMissilesTxt[nId];
 }
-__forceinline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
+__forceinline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pUnkD8, int nQuest)
 {
-    if (pGame->pQuestControl)
+    if (pUnkD8->pQuestControl)
     {
-        for (D2QuestDataStrc* pQuest = pGame->pQuestControl->pLastQuest; pQuest; pQuest = pQuest->pPrev)
+        for (D2QuestDataStrc* pQuest = pUnkD8->pQuestControl->pLastQuest; pQuest; pQuest = pQuest->next)
         {
-            if (pQuest->nQuestNo == nQuest)
+            if (pQuest->id == nQuest)
                 return pQuest;
         }
     }
@@ -179,40 +179,40 @@ __forceinline void DUNGEON_ToggleHasPortalFlag(D2ActiveRoomStrc* pRoom)
 }
 
 // Takes the Horadric staff and its parts from a player and his party, and opens the tomb behind the orifice.
-// 0x00000001403BA1B0
-void sub_00000001403BA1B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pObject)
+// non-original name: any object with a destructor in scope (here an empty one) makes the compiler lay out the cold
+// blocks (assert bodies) in the original's order. The original's own object isn't known.
+struct ScopeObject
 {
-    D2QuestEventStrc tEvent;
-    tEvent.unk0x01 = 0;
-    sub_000000014031BC90(pGame, pUnit, ' 1rt', &tEvent);
-    tEvent.unk0x01 = 0;
-    sub_000000014031BC90(pGame, pUnit, ' tsh', &tEvent);
-    sub_000000014031BC90(pGame, pUnit, ' piv', &tEvent);
-    tEvent.unk0x01 = 0;
-    sub_000000014031BC90(pGame, pUnit, ' fsm', &tEvent);
-    QUESTRECORD_SetQuestState(QUESTS_GetFlags(pGame, pUnit), 10, 0);
-    QUESTRECORD_SetQuestState(QUESTS_GetFlags(pGame, pUnit), 10, 13);
+    ~ScopeObject() {}
+};
+// 0x00000001403BA1B0
+void sub_00000001403BA1B0(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, D2UnitStrc* pObject)
+{
+    ScopeObject tScope;   // non-original: no code, see ScopeObject
+{ D2QuestEventStrc t; QUESTS_DeleteItemEx(pUnkD8, pUnit, ' 1rt', &t); } { D2QuestEventStrc t; QUESTS_DeleteItemEx(pUnkD8, pUnit, ' tsh', &t); } { D2QuestEventStrc t; QUESTS_DeleteItemEx(pUnkD8, pUnit, ' piv', &t); } { D2QuestEventStrc t; QUESTS_DeleteItemEx(pUnkD8, pUnit, ' fsm', &t); }
+    QUESTRECORD_SetQuestState(QUESTS_GetFlags(pUnkD8, pUnit), 10, 0);
+    QUESTRECORD_SetQuestState(QUESTS_GetFlags(pUnkD8, pUnit), 10, 13);
     const unsigned short nPartyId = SUNIT_GetPartyId(pUnit);
     if (nPartyId != 0xFFFF)
-        sub_0000000140332B40(pGame, nPartyId, sub_00000001403B9C90, nullptr);
+        IterateParty(pUnkD8, nPartyId, reinterpret_cast<int (*)(D2GameStrc *,D2UnitStrc *)>(sub_00000001403B9C90), nullptr);
 
-    QUESTS_TriggerFX(pGame, 3);
-    D2MissilesTxt* const pMissile = DATATBLS_GetMissilesTxtRecord(pGame->nVersion, 338);
-    const int nTicks = (sub_000000014028D750(pGame->nVersion, nullptr, nullptr, pMissile->nRangeCalc, 338, 1) - 75) / 20;
-    D2QuestDataStrc* const pQuest = QUESTS_GetQuestData(pGame, 13);
-    pQuest->bObjectsNeedUpdate = true;
+    QUESTS_TriggerFX(pUnkD8, 3);
+    D2MissilesTxt* const pMissile = DATATBLS_GetMissilesTxtRecord(pUnkD8->nVersion, 338);
+    const int nTicks = (MISSILE_EvaluateMissileFormula(pUnkD8->nVersion, nullptr, nullptr, pMissile->nRangeCalc, 338, 1) - 75) / 20;
+    D2QuestDataStrc* const pQuest = QUESTS_GetQuestData(pUnkD8, 13);
+    pQuest->b2D = true;
     pQuest->bStaffItemsRemoved = true;
-    if (!pQuest->bTimerActive)
+    if (!pQuest->timerStarted)
     {
-        QUESTS_CreateTimer(pQuest, sub_00000001403B9770, nTicks);
-        pQuest->bTimerActive = true;
+        QUESTS_CreateTimer(pQuest, ACT2Q6_Timer_OpenTomb, nTicks);
+        pQuest->timerStarted = true;
     }
 
-    sub_0000000140238380(reinterpret_cast<Unit*>(pObject), 1);
+    UNITS_ChangeAnimMode(reinterpret_cast<Unit*>(pObject), 1);
     D2ActiveRoomStrc* const pObjectRoom = UNITS_GetRoom(pObject);
     D2_ASSERT(pObjectRoom);
     const int nY = UNITS_GetClientY(pObject) + 3;
-    D2ActiveRoomStrc* const pRoom = sub_0000000140255D60(pObjectRoom, UNITS_GetClientX(pObject) - 13, nY);
+    D2ActiveRoomStrc* const pRoom = COLLISION_GetRoomBySubTileCoordinates(pObjectRoom, UNITS_GetClientX(pObject) - 13, nY);
     DUNGEON_ToggleHasPortalFlag(pObjectRoom);
     if (pRoom)
         DUNGEON_ToggleHasPortalFlag(pRoom);
