@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401BD4F0",
+ "target": "sub_00000001401BD4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetVersion, UNITS_GetX, UNITS_GetY, DATATBLS_GetMissileCount, SKILLS_Evaluate, MissileParams::MissileParams, MISSILE_SetParams, MISSILE_PackParams, Min"
+ ],
+ "functions_verified": [
+  "0x00000001401BD4F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x253",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c22a0e6b57afae094e63f2b55bf2bcc328b87c72a8843cccead6a15022ecb8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:58:21",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
