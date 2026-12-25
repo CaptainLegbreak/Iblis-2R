@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C46740",
+ "target": "sub_0000000140C46740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140C46740, Event_140C46740::Event_140C46740, Event_140C46740::~Event_140C46740, MakePanelEvent, SetPanel_140C46740, IsCloseKey_140C46740"
+ ],
+ "functions_verified": [
+  "0x0000000140C46740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d479d347bb1cdab7bd2d1e3993f08c2b257f8e12558f482d66b18375b382c195",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:52:52",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "1 sub_0000000140C46740: ours is 583 bytes, the original is 514 bodies not compared (no marker and not used by the target): HashName_140C46740, Event_140C46740::Ev",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 sub_0000000140C46740: ours is 583 bytes, the original is 514 bodies not compared (no marker and not used by the target): HashName_140C46740, Event_140C46740::Ev"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}

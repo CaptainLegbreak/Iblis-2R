@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140344D40",
+ "target": "ACT5Q6_Callback00_NpcActivate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, UNITS_GetClassId, QUESTS_GetQuestData, GetDataEx, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x0000000140344D40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x211",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dd2a276942d0ffd10b75acb65b9a0497808e2850703cab5647613707487ae2f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:00:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:39:11Z",
+   "released": "2026-12-24 03:41:55Z",
+   "reason": "source is byte-equal; waits for the jump-table padding in tools/ltcg.py strip() (queue/attempted/14043BE40/NOTES.md): 589 against 592 bytes without it, EQUAL with it",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "ACT5Q6_Callback00_NpcActivate: ours is 596 bytes, the original is 592",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C5E050",
+ "target": "sub_0000000140C5E050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1405FE710::Point_1405FE710::Point_1405FE710, Known_1405FE710::Point_1405FE710::operator=, Known_1405FE710::Point_1405FE710::operator+, Known_1405FE710::SetTextPosition, Known_1405FE7B0::Point_1405FE710::Point_1405FE710, Known_1405FE7B0::Point_1405FE710::operator=, Known_1405FE7B0::Point_1405FE710::operator+, Known_1405FE7B0::CopyOf, Known_1405FE7B0::SetFrame, AssignText, TIME_GetNanoseconds, D2UIPointStrc::D2UIPointStrc, D2UIPointStrc::operator-, operator+, D2UIRectStrc::D2UIRectStrc, Panel_140C5E050::GetPlace, Panel_140C5E050::SetPosition, Panel_140C5E050::MoveBy, SetDisabled, UI_IsGamepad, UI_GetPanel, Copy"
+ ],
+ "functions_verified": [
+  "0x00000001405FE710",
+  "0x00000001405FE7B0",
+  "0x0000000140C5E050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "daaf68cf5e19c08ca4dd9a369bd000f9866535471efe51fed5dac9e86b04b682",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 01:01:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140C5E050: ours is 1065 bytes, the original is 1079 bodies not compared (no marker and not used by the target): Known_1405FE710::Point_1405FE710::Poi",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140C5E050: ours is 1065 bytes, the original is 1079 bodies not compared (no marker and not used by the target): Known_1405FE710::Point_1405FE710::Poi"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}

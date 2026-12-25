@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014013E4F0",
+ "target": "sub_000000014013E4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, HashName, Send, SetFlag_14013E4F0"
+ ],
+ "functions_verified": [
+  "0x000000014013E4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "40e23e0dfc4e32d9eae69c2db33bc3947d76f7e8464297a817fb27cc2a7d8756",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:59:32",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:24:27Z",
+   "released": "2026-12-22 08:24:42Z",
+   "reason": "Closes the UI switcher and sets two flags. The original keeps g_141E076B0 in r9 across the call to 0x1400A03E0, which only link-time register knowledge allows; the plain unit loads it again after the call (3 bytes shorter). Rest equal.",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_000000014013E4F0: ours is 269 bytes, the original is 272",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}

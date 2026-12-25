@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E5610",
+ "target": "sub_00000001401E5610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_1401E5610, Event_1401E5610::Event_1401E5610, Event_1401E5610::~Event_1401E5610, MakePanelEvent, SetPanel_1401E5610, GetChildPanel_1401E5610, UpdateChildren_1401E5610"
+ ],
+ "functions_verified": [
+  "0x00000001401E5610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3b864cd80159d7d20ef803c148ef5942a7d74b2446cacbcbdd77722b6f30f28c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:50:41",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:21:11Z",
+   "released": "2026-12-22 13:27:46Z",
+   "reason": "register choice after a call of a function whose bytes are missing, see notes",
+   "compiles": 2,
+   "distance": 7,
+   "last_problem": "sub_00000001401E5610: 7 byte(s) differ, first at +0x2d: ours 41 b0 01 8d 56 01 8d 4e / original 8d 4e 05 41 b0 01 8d 56",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}

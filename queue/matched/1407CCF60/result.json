@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407CCF60",
+ "target": "sub_00000001407CCF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node_1408BC4F0::IsPlaying, Entities_1407CCF60::begin, Entities_1407CCF60::end, Remove_1407CCF60, W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::contains, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::size, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, W4Entity::?$basic_storage::get, UComponent_1407CCF60::?$vector::operator[], as_const, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4Entity@@U?$default_delete@$$BY0A@W4Entity@@@std@@@std@@QEBA_NXZ, ?9W4Entity, ?8W4Entity, ?BW4Entity"
+ ],
+ "functions_verified": [
+  "0x00000001407CCF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e5483c3971be0e95ee4dc2f5c0830a8e0d4f6874f6e96c5d2ae807abe5810712",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:52:22",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 01:08:23"
+}
