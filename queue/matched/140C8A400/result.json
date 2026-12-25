@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8A400",
+ "target": "sub_0000000140C8A400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OnInput_140C8A400"
+ ],
+ "functions_verified": [
+  "0x0000000140C8A400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8bec91a27f7cfdd4da67d2a1ac873f77272e9430b25fcc202b4046718d78b35d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:58:15",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:04:36"
+}

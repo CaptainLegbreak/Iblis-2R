@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BDC70",
+ "target": "sub_00000001403BDC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FOG_Alloc, UNITS_GetPartyId, UNITS_GetUnitId, PLAYER_GetClient, PARTY_NewId, PARTY_Create, FOG_New, PLAYERLIST_GetInviteState"
+ ],
+ "functions_verified": [
+  "0x00000001403BDC70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6c",
+   "callee": "0x0000000140333350",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x79",
+   "callee": "0x0000000140333350",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x23b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x261",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "551516a72b8b85784d675ef1985d5152cbc5c0fa6e40ea14da5aae0e71952aff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:59:41",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:04:36"
+}
