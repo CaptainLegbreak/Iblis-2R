@@ -8,5 +8,15 @@
   "distance": null,
   "last_problem": "matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code.",
   "reason": "verifier (claude) sent it back: matches only with _ReadWriteBarrier(), which the owner's rules refuse (AGENTS.md). Sent back, not to be submitted again in this form; the source is kept here, and the original's shape must come from ordinary code."
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:54:04Z",
+  "released": "2026-12-25 04:57:48Z",
+  "reason": "without the barriers the emptiness test is folded into the branches (12 forms, empty loops included)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "no \"// 0x0000000140CD79B0\" line directly above the definition of the function"
  }
 ]
