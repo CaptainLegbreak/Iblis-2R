@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064E7C0",
+ "target": "sub_000000014064E7C0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064E7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "938689ced09ce3238c9e6a73c14351f387312e01c366252c981016480fc52ef5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:45:45",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:45:17",
+   "released": "2026-12-13 11:47:47",
+   "reason": "same length; only the this-copy is scheduled before the flag store",
+   "compiles": 8,
+   "distance": 10,
+   "last_problem": "sub_000000014064E7C0: 10 byte(s) differ, first at +0xf: ours 48 8b f9 c6 81 a0 05 00 / original c6 81 a0 05 00 00 00 48",
+   "best": true
+  }
+ ]
+}
