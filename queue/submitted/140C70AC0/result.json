@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C70AC0",
+ "target": "sub_0000000140C70AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, Group_140C70AC0::Show, OnInput_140C70AC0"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x0000000140C70AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eef5ca74e57c9a7f5a22dfc713db3f3966d67b824c3d50957ad03255fef67b0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:26:23",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140C70AC0: ours is 430 bytes, the original is 433 bodies not compared (no marker and not used by the target): HashName, Group_140C70AC0::Show, OnInpu",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140C70AC0: ours is 430 bytes, the original is 433 bodies not compared (no marker and not used by the target): HashName, Group_140C70AC0::Show, OnInpu"
+  }
+ ]
+}

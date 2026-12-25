@@ -63,7 +63,8 @@ struct Group_140C70AC0
 };
 bool sub_0000000140C71960(Widget* pPanel, Event_140C70AC0* pEvent);   // 0x0000000140C71960
 void sub_0000000140C9BB20(void* pHistory);   // 0x0000000140C9BB20
-void sub_0000000140C720D0();   // 0x0000000140C720D0
+void sub_0000000140C720D0(Widget* pPanel);   // 0x0000000140C720D0
+// iblis: differs the original hands over the panel here (mov rcx, rbx before the call)
 void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
 // Declared with int: the code tests bit 15 in the whole return register, as the recorded callers have it.
 extern "C" __declspec(dllimport) int __stdcall GetKeyState(int nKey);   // 0x000000014154EE88
@@ -88,7 +89,7 @@ inline bool OnInput_140C70AC0(Widget* pPanel, Event_140C70AC0* pEvent)
         {
             if (g_0000000141E076A8->group->pActive == pPanel)
             {
-                sub_0000000140C720D0();
+                sub_0000000140C720D0(pPanel);
                 bHandled = true;
             }
         }
