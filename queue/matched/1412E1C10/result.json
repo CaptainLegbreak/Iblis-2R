@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E1C10",
+ "target": "LobbyV1Impl::InviteToLobbyByAuroraId",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback_1412E1C10::Get, Callback_1412E1C10::~Callback_1412E1C10, Capture_1412E1C10::Capture_1412E1C10, ImplBase_1412E1C10::ImplBase_1412E1C10, Functor_1412E1C10::Functor_1412E1C10, Handler_1412E1C10::Handler_1412E1C10, Handler_1412E1C10::~Handler_1412E1C10, InviteRequest_1412E1C10::InviteRequest_1412E1C10, InviteRequest_1412E1C10::set_lobby_id, InviteRequest_1412E1C10::set_user_id, Guard_1412E1C10::Guard_1412E1C10, Guard_1412E1C10::~Guard_1412E1C10, Map_1412E1C10::Lookup"
+ ],
+ "functions_verified": [
+  "0x00000001412E1C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6a2a85658f0098fba356097a5cc9b2a4f4ef56a8f5fb7ad515688e7decdc83c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:52:52",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:53:58"
+}

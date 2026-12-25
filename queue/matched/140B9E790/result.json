@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9E790",
+ "target": "Ring_140B9E790::Destroy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ring_140B9E790::Begin, Ring_140B9E790::End, DestroyRange_140B9E790"
+ ],
+ "functions_verified": [
+  "0x0000000140B9E790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a658fe7903e287b4a439aa351a9d119505c92d8d975051ee4206cfc553560c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:50:58",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c10z",
+   "contributor": "claude-cloud-c10",
+   "claimed": "2026-12-14 18:17:55",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c10z",
+   "contributor": "claude-cloud-c10",
+   "claimed": "2026-12-15 03:24:33",
+   "released": "2026-12-15 03:25:21",
+   "reason": "original copies a 16-byte aligned {ring, index} iterator once via movaps/movdqa before the loop and computes the wrapped next index twice per step (store and compare); plain iterator loops give a clean 85-91 B loop, it = it.Next() by value gives the copy but inside the loop (148 B). See NOTES",
+   "compiles": 15,
+   "distance": 1009,
+   "last_problem": "sub_0000000140B9E790: ours is 148 bytes, the original is 139",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:53:58"
+}

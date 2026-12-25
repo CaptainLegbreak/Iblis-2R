@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012C060",
+ "target": "sub_000000014012C060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsFeatureEnabled, IsAimed_14012C060, std::_N$00::?$_Atomic_storage::load, ??B?$atomic@_N@std@@QEBA_NXZ, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014012C060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fa77600c638d3fc03a8b46732c9a0f5a8aef81ec09f65ad6940a92354eb1ee4b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:53:21",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 04:51:08",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 04:53:58"
+}
