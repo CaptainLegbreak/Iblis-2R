@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403CCA70",
+ "target": "sub_00000001403CCA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2OptionalBoolStrc::D2OptionalBoolStrc, UNITS_GetQuestFlags, QUESTRECORD_GetQuestState, FindItem, ScopeObject::~ScopeObject"
+ ],
+ "functions_verified": [
+  "0x00000001403CCA70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x100",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x126",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d14535bb768632cfefdb71b4636b785e27608e303cebca68ea5e22c711f3ee71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 00:28:42",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:28:20Z",
+   "released": "2026-12-23 06:04:42Z",
+   "reason": "4 bytes left (after the dropped halt arguments): only the order of two cold assert blocks. In the original the block of \"type == 0\" comes before the block of the null check, as in 17 other quest functions that loop over the three difficulties and are all open; no form of the asserts, helper or loop changes it.",
+   "compiles": 106,
+   "distance": 1014,
+   "last_problem": "sub_00000001403CCA70: ours is 362 bytes, the original is 341",
+   "best": true
+  }
+ ]
+}
