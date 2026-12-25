@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F8AD20",
+ "target": "sub_0000000140F8AD20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F8AD20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "65ad452adb05a1431572efaab56f1c298b54d6ce0a0e06084b5bb9ca34c02905",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:05:45",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x0000000140F8AD20\" line directly above the definition of the function",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: no \"// 0x0000000140F8AD20\" line directly above the definition of the function"
+  }
+ ]
+}
