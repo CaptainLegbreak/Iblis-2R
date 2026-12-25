@@ -73,7 +73,6 @@ struct Unit_1401AA310
     unsigned int nFlags;                    // 0x124
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -101,7 +100,7 @@ enum
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_1401AA310(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = g_0000000141DDF000[nPanel];
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -122,7 +121,7 @@ static __forceinline bool SetPanel_1401AA310(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = g_0000000141DDF000[nPanel];
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -181,7 +180,14 @@ static __forceinline bool SetPanel_1401AA310(int nPanel, int nMode, bool bNotify
     return true;
 }
 
-int sub_000000014015FE80();   // 0x000000014015FE80
+extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
+struct IdObjectMap_1400DD120;
+extern void* g_0000000141E076B0;   // 0x0000000141E076B0
+struct Unread_1401AB040
+{
+    unsigned long long n;
+};
+void sub_00000001401AB040(IdObjectMap_1400DD120& tMap, Unread_1401AB040 tUnread, const void* pSource);   // 0x00000001401AB040
 struct Widget;
 void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
 struct Key_1401AA310
@@ -205,13 +211,17 @@ struct Root_1401AA310
 // 0x00000001401AA310
 void sub_00000001401AA310(Widget* pThis, KeyEvent_1401AA310* pEvent)
 {
-    if (pEvent->nAction == 0x1E439768F7DD4594ull && !(g_0000000141E076A8 && reinterpret_cast<Root_1401AA310*>(g_0000000141E076A8)->bHandled))
+    const unsigned long long nSystem = HashName_1401AA310("SystemMessage");
+    const unsigned long long nTarget = pEvent->nTarget;
+    if (nTarget == nSystem && pEvent->nAction == HashName_1401AA310("RenderingToHDChanged"))
+        sub_00000001401AB040(*(IdObjectMap_1400DD120*)g_0000000141E076B0, Unread_1401AB040(), (const char*)pThis + 0x170);
+    else if (nTarget == HashName_1401AA310("InputMessage") && pEvent->nAction == 0x1E439768F7DD4594ull && !(g_0000000141E076A8 && reinterpret_cast<Root_1401AA310*>(g_0000000141E076A8)->bHandled))
     {
         int nKey = pEvent->pKey->nKey;
         bool bHandled = false;
         if (nKey == 5)
             bHandled = true;
-        else if (nKey == 0x17 && sub_000000014015FE80() != 5)
+        else if (nKey == 0x17 && g_0000000141DEBBA8 != 5)
         {
             SetPanel_1401AA310(15, PANEL_CLOSE, false);
             bHandled = true;
