@@ -43,8 +43,9 @@ struct D2TxtRowCallback {
 extern void* gpRowFunctorVTable[];   // 0x000000014163BE80
 
 void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x0000000140203F60
+// iblis: differs the callback is passed by value, which is a pointer to it; the texts and the field table under their real types
 
-struct D2DataTables {char prefix[0x1200];void*bookLink;char gap[0x1690-0x1208];D2TxtRowVector tTable;};
+struct D2DataTables {char prefix[0x11C8];void*bookLink;char gap[0x1670-0x11D0];D2TxtRowVector tTable;};
 
 struct D2DataTablesSlotStrc { D2DataTables* tables; void* other; };
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
@@ -53,14 +54,14 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
  return g_aDataTables[version].tables;
 }
 
-int ParseString(void*,char*,int*,int); // 0x00000001401F88B0
+unsigned short sub_00000001401F88B0(const char* szName); // 0x00000001401F88B0
 // 0x000000014021A550
 void DATATBLS_LoadBooksTxt(unsigned char nDataSet)
 {
     D2DataTables* pDataTables = DATATBLS_GetDataTables(nDataSet);
     D2BinFieldStrc pTbl[] =
     {
-        { "name", 24, 0, 0x00, reinterpret_cast<void*>(ParseString) },
+        { "name", 24, 0, 0x00, reinterpret_cast<void*>(sub_00000001401F88B0) },
         { "scrollspellcode", 9, 0, 0x18, nullptr },
         { "bookspellcode", 9, 0, 0x1C, nullptr },
         { "pSpell", 2, 0, 0x04, nullptr },
