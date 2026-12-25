@@ -5690,6 +5690,11 @@ About 40 open functions inline this getter (91923). It takes the game's difficul
   `union { uint64 l; struct { uint32 low, high; }; }` and returns `pSeed->nLowSeed`. That alone finished 0x140437020 (943 bytes), which had 2,400 permuter edits behind it.
 - **"Is it dead" helper** (0x140349210): `if (!p || (p->flags & 0x10000)) return true; switch (type) { case 0: ...; case 1: ...; } if (p->flagsEx & 0x4000000) return true; return false;`. With `return (x & y) != 0` at the end the whole dead path stays
   hot and lands in the middle; with the two returns it moves behind the live path as in the image.
+- **Only the difficulty is used and the version is read later in the function** (`movzx ecx, byte [game+106h]` at the later call, not before the getter): the getter must set `nFirst` alone. With the other defaults in it the compiler
+  reads the version early and keeps it (0x1403DDBB0).
+- **`mov ecx, r; test ecx, ecx; cmov` on the difficulty with the tables in rax**: `unsigned int nDifficulty = GetStyle(...).nFirst; int nIndex = D2_Max(nDifficulty, 0); nIndex = D2_Min(nIndex, (int)nCount - 1);` (0x140389370, 0x1403F8E20).
+- **The next call's version loaded before the last result is stored** (`call; movzx ecx,[game+106h]; mov r9d,ebp; mov [rsp+98h],eax`): keep the result and the version in locals, `const int nMin = F(..); unsigned char nVer = p->nVersion; t.nMin = nMin; t.nPct = F(nVer, ..);` (0x1403F8E20).
+- Open, the same place in 0x1403DF370, 0x1403E0A90 and 0x1403E20D0: the bucket loop of a hash map copied to the stack (notes in `queue/attempted/1403DF370/NOTES.md`).
 - Functions with it: 0x140313B50 0x1403172D0 0x140318120 0x140349210 0x140349420 0x14034CA30 0x14035E240 0x14035F3C0 0x1403882D0 0x140388FD0 0x140389370 0x14038A2A0 0x14038AF60 0x1403D5DA0 0x1403D7030 0x1403D7340 0x1403D76D0 0x1403D8640 0x1403D8960 0x1403D8CA0 0x1403D9070 0x1403D96F0 0x1403D9AB0 0x1403D9D60 0x1403DA0A0 0x1403DA410 0x1403DA780 0x1403DADD0 0x1403DB6C0 0x1403DCA80 0x1403DDBB0 0x1403DDD40 0x1403DE390 0x1403DE760 0x1403DEAC0 0x1403DF370 0x1403E0A90 0x1403E0D30 0x1403E2880 0x1403F5EB0 0x1403F6E40 0x1403F8E20 0x14040F700 0x14040FAC0 0x14040FEA0 0x140410790 0x1404118E0 0x1404123C0 0x140414E50 0x14041A6F0 0x140423860 0x140437020 0x140466510 0x14046FD70 0x140473C90 0x140473E50 0x1404740B0 0x140474A80 0x140475060 0x1412CBDB0 0x1412CBE80 
 
 ## Placing things in the world: 0x140B51B50 and its callers (2r-l38k, 2026-12-25)
@@ -5757,3 +5762,9 @@ About 370 functions in `queue/attempted/` have a history entry by `port-91923`: 
   (`inline Event Make(bool bOpen) { if (bOpen) return Event(Hash("PanelManager"), Hash("OpenPanel")); return Event(Hash("PanelManager"), Hash("ClosePanel")); }`). The arms are merged after the compiler has decided about the `cmov`.
   The constructor sets the names, then `bEnabled`, then `pData`; where that puts the zero in a register, leave `pData` out of the constructor and set it, then `bEnabled`, after the call (0x140166740, 0x140165340).
 - **A global pointer kept in a register before a loop and read again only after the call that changes it**: declare it `static T* g_...; // 0x...` instead of `extern` (0x140934310).
+
+## A faster walk for near misses (2r-l33k, 2026-12-25)
+
+`contrib/permute/fastwalk.py VA source.cpp 40` makes the edits of `steps.py`, but compiles 16 at once and ranks them by differing instructions only: 1,500 to 2,000 sources in 40 seconds on four cores, where `walk.py` manages about 80 in
+nine minutes. 40 seconds show whether a function moves at all. It took 0x1403DADD0 from 5 to 3 (the loop's form did the rest). `fastwalk_reduce.py VA good.cpp base.cpp out.cpp` takes back every edit that isn't needed; do that before you
+submit, and label an empty loop that has to stay. The score doesn't know the judge's dropped arguments, so a score above 0 can be EQUAL: ask `match.py --scratch`.
