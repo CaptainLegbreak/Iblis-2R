@@ -218,6 +218,8 @@ How it works:
 - 2026-12-25 05:56, 2r-l33k, `argument`, two entries on 91923. The source (`docs/handoff/lane33b/waiting/14007F880.cpp`, 334 bytes) passes nullptr and is otherwise equal.
   - `0x000000014007F2D0` argument 0 (rcx) and `0x000000014007F3F0` argument 0 (rcx). Both bodies write rax and rdx first and never read rcx before writing it. The caller 0x14007F880 sets only dl and r8 at each of its
     calls; 0x14007F3F0 also has 12 direct calls between 0x14007F682 and 0x14007F95F (0x14007F600 is the other caller) that should be looked at.
+- 2026-12-25 05:59, 2r-l31k, `argument`: `0x0000000140140CC0` argument 1 (rcx). The body puts rcx in its home slot and reads one byte back from it where the unit isn't an item, so it is a one-byte object given by value that nobody ever sets:
+  none of the five call sites in 0x140141860 sets rcx. With the entry 0x140141860 (172 bytes) is equal, `queue/attempted/140141860/best.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
