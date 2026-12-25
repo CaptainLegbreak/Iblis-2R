@@ -10,7 +10,7 @@ struct D2TxtRecord_0000000140254330
     char unk0x08D[0xD0 - 0x8D];
     unsigned char nLit[8];                  // 0x0D0
     unsigned char nBlocksLight[8];          // 0x0D8
-    unsigned char nHasCollision[8];         // 0x0E0
+    unsigned char aHasCollision[8];         // 0x0E0
     unsigned char nIsAttackable0;           // 0x0E8
     char unk0x0E9[0xF1 - 0xE9];
     unsigned char nOrderFlag[8];            // 0x0F1
@@ -115,9 +115,9 @@ D2TxtRecord_0000000140254330* sub_0000000140254330(unsigned char, unsigned); // 
 int sub_0000000140237600(D2UnitStrc* pUnit);   // 0x0000000140237600
 int sub_00000001402376B0(D2UnitStrc* pUnit);   // 0x00000001402376B0
 void sub_0000000140237B70(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140237B70
-void sub_0000000140262350(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom);   // 0x0000000140262350
+void UNITROOM_AddUnitToRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom);   // 0x0000000140262350
 struct sub_00000001400D03A0_Object;
-void sub_0000000140238090(sub_00000001400D03A0_Object* pUnit);   // 0x0000000140238090
+void UNITS_SetAnimStartFrame(sub_00000001400D03A0_Object* pUnit);   // 0x0000000140238090
 struct Registry_140244490;
 Registry_140244490* sub_0000000140244490();   // 0x0000000140244490
 void sub_000000014006E4A0(char* pTarget, const void* pEvent);   // 0x000000014006E4A0
@@ -197,7 +197,7 @@ void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, in
 
     ((D2ObjectDataStrc*)__iso_volatile_load64((volatile long long*)&pUnit->pObjectData))->pObjectTxt = pTxt;
     UNITS_InitializeStaticPath(pUnit, pRoom, nX, nY);
-    if (pTxt->nHasCollision[pUnit->mode])
+    if (pTxt->aHasCollision[pUnit->mode])
         sub_0000000140237B70(pUnit, pRoom, nX, nY);
 
     if (pTxt->nIsAttackable0)
@@ -205,9 +205,9 @@ void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, in
     else
         pUnit->dwFlags &= ~4;
 
-    sub_0000000140262350(pUnit, pRoom);
+    UNITROOM_AddUnitToRoom(pUnit, pRoom);
     pUnit->dwFlags &= ~8;
-    sub_0000000140238090((sub_00000001400D03A0_Object*)pUnit);
+    UNITS_SetAnimStartFrame((sub_00000001400D03A0_Object*)pUnit);
 
     char* pRegistry = (char*)sub_0000000140244490();
     ObjectEvent_1400CCF40 tEvent;

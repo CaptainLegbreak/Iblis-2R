@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "the bytes match, but __iso_volatile_store32 and __iso_volatile_load64 are hand-written volatile accesses under another name: they only settle the order of a load and two stores, which the owner has ruled out (docs/handoff/verifier.md, section 5). Resubmit once it is equal without them",
   "reason": "verifier (claude) sent it back: the bytes match, but __iso_volatile_store32 and __iso_volatile_load64 are hand-written volatile accesses under another name: they only settle the order of a load and two stores, which the owner has ruled out (docs/handoff/verifier.md, section 5). Resubmit once it is equal without them"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:23:42Z",
+  "released": "2026-12-25 01:26:47Z",
+  "reason": "plain accesses in place of the iso_volatile ones: if/else, ternary, helper and pointer forms all leave 17 instructions",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): MEMORY_Alloc_1400CCF40, UNITS_GetDataSet, DUNGEON_GetLevelIdFromRoom, OBJECT_GetObjectData, DUNGEON_GetTownLevelIdFromActNo, UNITS_InitializeStaticPath",
+  "best": true
  }
 ]
