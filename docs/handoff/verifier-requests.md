@@ -213,6 +213,8 @@ How it works:
   (2) `0x0000000140211440` argument 0 (rcx). The body (open) saves rdx and r8d, then calls 0x140244490, which writes rcx before any read. Two call sites, 0x1401F7240 and 0x1401F807A: both set rdx and r8d; at the first
   rcx still holds the lock from the turn before, at the second it is what the call before left. build/ltcg_proved_args.json lists it. With it 0x1401F71D0 (468 bytes) is byte-equal. Both sources pass nullptr:
   `docs/handoff/lane42/waiting/`.
+- 2026-12-25 07:40, 2r-l31k, `argument`: `0x000000014007ACB0` argument 5 (the first one on the stack). The body uses its slot ([rbp+40h]) only as a place for a local, so nothing reads it, and the caller 0x14012CEF0 keeps room for it (its event
+  object sits at [rsp+30h], not [rsp+20h]) without setting it. With the entry 0x14012CEF0 (517 bytes) is equal: my work source goes in as soon as it is there.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
