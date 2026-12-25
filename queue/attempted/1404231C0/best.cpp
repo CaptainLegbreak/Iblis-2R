@@ -186,8 +186,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -279,8 +279,8 @@ struct Entry_14020EC20;
 D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
-// iblis: differs the callback gets the data version first: 0x0000000140363150, passed here, is recorded with that parameter
+// Notes what to call when the list's state ends.
+template <class T> static __forceinline void SetRemove_140255AD0(D2StatListStrc* pList, T* pfnRemove) { *reinterpret_cast<T**>(reinterpret_cast<char*>(pList) + 0x80) = pfnRemove; }
 int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x000000014024BD10
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
@@ -324,7 +324,7 @@ inline void SKILLS_ApplyState(D2GameStrc* pGame, D2UnitStrc* pUnit, Record_1401B
             return;
         pStatList->nState = pSkillsTxt->nState;
         Merge(pUnit, pStatList, 1);
-        sub_0000000140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+        SetRemove_140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
     }
     sub_00000001402554A0(pUnit, pSkillsTxt->nState, 1);
     sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);

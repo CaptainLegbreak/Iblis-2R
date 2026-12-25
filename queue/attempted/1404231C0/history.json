@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_00000001404231C0: ours is 1067 bytes, the original is 1059 with 1 LTCG dropped-argument setup(s) removed: sub_00000001404231C0: ours is 1060 bytes, the orig",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001404231C0: ours is 1067 bytes, the original is 1059 with 1 LTCG dropped-argument setup(s) removed: sub_00000001404231C0: ours is 1060 bytes, the orig"
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:21:48Z",
+  "released": "2026-12-25 01:39:28Z",
+  "reason": "All equal but one register: after the call of 0x14020DFF0 the original loads the remove callback's address into rcx (lea rcx; mov [rbx+80h],rcx), ours into rax. 2 bytes. Tried the callee returning int, a pointer and bool, a local, a reference and a test in the inline setter; equiv.py doesn't file it (a stack slot it can't follow).",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_00000001404231C0: ours is 1066 bytes, the original is 1059",
+  "best": true
  }
 ]
