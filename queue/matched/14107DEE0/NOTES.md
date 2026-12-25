@@ -1,1 +1,0 @@
-Callable virtual copy: matched with a volatile vptr member, as in the verified 0x140BA6B40 (volatile stands in for the compiler-written vptr and keeps both vtable stores in place); the rest of the earlier struct-assign source was already right.

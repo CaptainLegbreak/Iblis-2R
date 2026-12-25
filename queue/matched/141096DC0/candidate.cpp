@@ -1,27 +1,58 @@
-struct D2Capture14111B470Strc
+// blz::function's CopyTo: copies the implementation object into the destination's inline storage. The callable is a base
+// of the implementation, so its captures are copied between the two vtable stores. CopyTo and MoveTo share this code.
+#include <new>
+
+typedef unsigned long long size_t;
+
+struct FunctionStorage
 {
-    void* aCapture[2];                  // 0x00
-    double fCapture;                    // 0x10
+	unsigned long long aStorage[8];
 };
 
-struct D2Functor141096DC0Strc
+// Slot 0 stands for the compiler's deleting destructor.
+struct FunctionImplBase
 {
-    const void* pVTable;                // 0x00
-    D2Capture14111B470Strc tCapture;         // 0x08
+	virtual void* Destroy(unsigned int nFlags);
+	virtual void Invoke() = 0;
+	virtual void GetTypeInfo() = 0;
+	virtual FunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
+	virtual FunctionImplBase* MoveTo(FunctionStorage& tWhere) = 0;
+	virtual void* GetCallable() = 0;
 };
 
-extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
-extern const void* const g_00000001416D1CD0[];   // 0x00000001416D1CD0
+struct Captures24_141096DC0
+{
+	unsigned long long a[3];
+};
 
-// The functor's copy-into-storage slot: the base constructor's vtable store, the captures, then the derived vtable.
-// Both vtable stores are volatile: match.py cannot mark a vftable, so the vtables are written as marked globals
-// and the stores must stay in the constructor order.
+struct Callable_141096DC0
+{
+	Captures24_141096DC0 tCapture0;        // +0x00
+	Callable_141096DC0(const Callable_141096DC0& tOther) : tCapture0(tOther.tCapture0) {}
+};
+
+struct FunctionImpl_141096DC0 : FunctionImplBase, Callable_141096DC0
+{
+	FunctionImpl_141096DC0(const Callable_141096DC0& tCallable) : Callable_141096DC0(static_cast<const Callable_141096DC0&>(tCallable)) {}
+	void* Destroy(unsigned int nFlags) override;
+	void Invoke() override;   // 0x0000000141096DF0
+	void GetTypeInfo() override;   // 0x00000001400C5CF0
+	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
+	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x0000000141096DC0
+	void* GetCallable() override;   // 0x000000014005F0E0
+};
+
+// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
+struct DestroyMarkers
+{
+	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
+	friend void* FunctionImpl_141096DC0::Destroy(unsigned int nFlags);   // 0x000000014005F110
+};
+
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
+
 // 0x0000000141096DC0
-D2Functor141096DC0Strc* sub_0000000141096DC0(const D2Functor141096DC0Strc* pThis, void* pStorage)
+FunctionImplBase* FunctionImpl_141096DC0::CopyTo(FunctionStorage& tWhere) const
 {
-    D2Functor141096DC0Strc* pCopy = (D2Functor141096DC0Strc*)pStorage;
-    *(const void* volatile*)&pCopy->pVTable = (const void*)g_000000014162B7F8;
-    pCopy->tCapture = pThis->tCapture;
-    *(const void* volatile*)&pCopy->pVTable = g_00000001416D1CD0;
-    return pCopy;
+	return ::new (&tWhere) FunctionImpl_141096DC0(static_cast<const Callable_141096DC0&>(*this));
 }

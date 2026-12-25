@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401DFD60",
+ "target": "sub_00000001401DFD60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_GetExtraDataFromItem, PutOnCursor, ?A0x35d4f8b9::Set_140138B30::Hash, ?A0x35d4f8b9::Set_140138B30::Find, SendPacket4, UNITS_GetXPosition, UNITS_GetYPosition, ITEMS_GetInvPage, IsSharedTab, PickUpLocally"
+ ],
+ "functions_verified": [
+  "0x0000000140138B30",
+  "0x00000001401DFD60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a2a6f2e2edf59781aaa14102d16c4723a5739f800e607a47ff71d9161afa1fa3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:14:28",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

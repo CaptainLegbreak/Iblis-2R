@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400BF7B0",
+ "target": "sub_00000001400BF7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindPlayer_1400BF7B0, IsQuiet_1400BF7B0"
+ ],
+ "functions_verified": [
+  "0x00000001400BF7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0df0be222fdf771a0a2c1f6014116807cd024fd219e25cce81be41a4bf1f24ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:20:33",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

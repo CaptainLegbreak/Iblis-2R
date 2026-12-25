@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C540A0",
+ "target": "sub_0000000140C540A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, GetSkill, GetLevel, SKILLS_CapSkillLevel, GetMostLevel, HasState, HasUnitState"
+ ],
+ "functions_verified": [
+  "0x0000000140C540A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x212",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x238",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x25e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "27a518d8ba6cf47eda1c65c50e9f38053b89f06f507ad95ca2662026edff494f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:14:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "3 sub_0000000140C540A0: ours is 530 bytes, the original is 615 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140C540A0: ours is 516 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 3 sub_0000000140C540A0: ours is 530 bytes, the original is 615 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140C540A0: ours is 516 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

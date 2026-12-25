@@ -1,26 +1,52 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140346530 (sub_0000000140346530): the same code once relocations are masked.
-// The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
-extern const void* const g_000000014162BCF0[];   // 0x000000014162BCF0
-extern void* g_000000014164CAC8[];   // 0x000000014164CAC8
+// blz::function's CopyTo (an implementation with three virtuals): copies the implementation object into the destination's inline storage. The callable is a base
+// of the implementation, so its captures are copied between the two vtable stores.
+#include <new>
 
-struct Capture1403917B0
+typedef unsigned long long size_t;
+
+struct FunctionStorage
 {
-    void* p00;
-    void* p08;
-    void* p10;
+	unsigned long long aStorage[8];
 };
 
-struct Callable1403917B0
+// Slot 0 stands for the compiler's deleting destructor.
+struct FunctionImplBase
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    Capture1403917B0 tCapture;
+	virtual void* Destroy(unsigned int nFlags);
+	virtual void Invoke() = 0;
+	virtual FunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
 };
+
+struct Captures24_14052CD00
+{
+	unsigned long long a[3];
+};
+
+struct Callable_14052CD00
+{
+	Captures24_14052CD00 tCapture0;        // +0x00
+	Callable_14052CD00(const Callable_14052CD00& tOther) : tCapture0(tOther.tCapture0) {}
+};
+
+struct FunctionImpl_14052CD00 : FunctionImplBase, Callable_14052CD00
+{
+	FunctionImpl_14052CD00(const Callable_14052CD00& tCallable) : Callable_14052CD00(static_cast<const Callable_14052CD00&>(tCallable)) {}
+	void* Destroy(unsigned int nFlags) override;
+	void Invoke() override;   // 0x000000014052CD30
+	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
+};
+
+// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
+struct DestroyMarkers
+{
+	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
+	friend void* FunctionImpl_14052CD00::Destroy(unsigned int nFlags);   // 0x000000014005F110
+};
+
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 
 // 0x000000014052CD00
-Callable1403917B0* sub_000000014052CD00(const Callable1403917B0* pThis, Callable1403917B0* pWhere)
+FunctionImplBase* FunctionImpl_14052CD00::CopyTo(FunctionStorage& tWhere) const
 {
-    pWhere->pVtbl = (void**)g_000000014162BCF0;
-    pWhere->tCapture = pThis->tCapture;
-    pWhere->pVtbl = g_000000014164CAC8;
-    return pWhere;
+	return ::new (&tWhere) FunctionImpl_14052CD00(static_cast<const Callable_14052CD00&>(*this));
 }

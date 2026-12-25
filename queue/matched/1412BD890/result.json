@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412BD890",
+ "target": "Worker_1412BD890::~Worker_1412BD890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, Weaks::~Weaks, CountedRef::~CountedRef, Queue::~Queue, Pool::~Pool, Handover::Head, Handover::~Handover, Section::~Section, Base_1412BD890::~Base_1412BD890, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412BD890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7ea15aff6034f1e58f1b18a19f80ed752ad24665fdd38e8b1f2ce1dac5c4180e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:10:54",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 Worker_1412BD890::~Worker_1412BD890: ours is 313 bytes, the original is 247 bodies not compared (no marker and not used by the target): std::_Check_memory_order",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 Worker_1412BD890::~Worker_1412BD890: ours is 313 bytes, the original is 247 bodies not compared (no marker and not used by the target): std::_Check_memory_order"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

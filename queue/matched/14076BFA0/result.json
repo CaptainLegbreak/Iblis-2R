@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076BFA0",
+ "target": "SegmentInfo_14076BFA0::Parse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadID, UnserializeUInt, UnserializeFloat, UnserializeString, ParseElementHeader"
+ ],
+ "functions_verified": [
+  "0x000000014076BFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "19bb0b475e88582ea7cda93e95d560f94a9aef6212681de27766efd36ee90c86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:23:25",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

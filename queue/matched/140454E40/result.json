@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140454E40",
+ "target": "sub_0000000140454E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_WalkToTargetUnitWithFlags, AITACTICS_UseSkill, AI_RollSeed, AI_RollPercentage, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, UNITS_GetRightSkill"
+ ],
+ "functions_verified": [
+  "0x0000000140454E40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2fe",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93585dc9a7da6924a8971b534ea1a14485d4d70d1dde31f35cb33f1d4f99f21e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:25:41",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

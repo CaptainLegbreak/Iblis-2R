@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140384AA0",
+ "target": "sub_0000000140384AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CountMap::Hash, CountMap::Find, DATATBLS_GetDataTables, UNITS_GetUnitType, AIUTIL_MonsterHasSkill, SKILLS_GetHighestLevelSkill, AIGENERAL_GetAiControl, AITHINK_GetParam, AITHINK_SetParam, SEED_Roll, SEED_RollBetween, UNITS_GetX, UNITS_GetY, MONSTERS_ValidateMonsterId"
+ ],
+ "functions_verified": [
+  "0x00000001403838E0",
+  "0x0000000140384AA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2dc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8cd329f557cc3880813aa4e55c84d0c19b0026fd6955935f810ff6fb0cd8ee0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:17:16",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

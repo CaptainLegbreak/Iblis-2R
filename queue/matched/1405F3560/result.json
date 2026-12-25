@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F3560",
+ "target": "Ring_1405F3560::MakeRoom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1405F3560::Item, Iterator_1405F3560::operator--, Ring_1405F3560::Previous, Ring_1405F3560::At, Ring_1405F3560::Make, DestroyRange_1405F3560, Unwrap_1405F3560, Offset_1405F3560, AssignBackward_1405F3560"
+ ],
+ "functions_verified": [
+  "0x00000001405F3560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ba81063a65aebdd8f18508c254a8b5445722c1d001741a217b1c71d9b4ce432c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:19:07",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

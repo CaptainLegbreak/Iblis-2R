@@ -1,25 +1,58 @@
-// The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
-extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
-extern void* g_00000001416461A8[];   // 0x00000001416461A8
+// blz::function's CopyTo: copies the implementation object into the destination's inline storage. The callable is a base
+// of the implementation, so its captures are copied between the two vtable stores. CopyTo and MoveTo share this code.
+#include <new>
 
-struct Capture1403B8430
+typedef unsigned long long size_t;
+
+struct FunctionStorage
 {
-    void* p00;
-    void* p08;
-    void* p10;
+	unsigned long long aStorage[8];
 };
 
-struct Callable1403B8430
+// Slot 0 stands for the compiler's deleting destructor.
+struct FunctionImplBase
 {
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    Capture1403B8430 tCapture;
+	virtual void* Destroy(unsigned int nFlags);
+	virtual void Invoke() = 0;
+	virtual void GetTypeInfo() = 0;
+	virtual FunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
+	virtual FunctionImplBase* MoveTo(FunctionStorage& tWhere) = 0;
+	virtual void* GetCallable() = 0;
 };
+
+struct Captures24_14036C700
+{
+	unsigned long long a[3];
+};
+
+struct Callable_14036C700
+{
+	Captures24_14036C700 tCapture0;        // +0x00
+	Callable_14036C700(const Callable_14036C700& tOther) : tCapture0(tOther.tCapture0) {}
+};
+
+struct FunctionImpl_14036C700 : FunctionImplBase, Callable_14036C700
+{
+	FunctionImpl_14036C700(const Callable_14036C700& tCallable) : Callable_14036C700(static_cast<const Callable_14036C700&>(tCallable)) {}
+	void* Destroy(unsigned int nFlags) override;
+	void Invoke() override;   // 0x000000014036C730
+	void GetTypeInfo() override;   // 0x00000001400C5CF0
+	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
+	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x000000014036C700
+	void* GetCallable() override;   // 0x000000014005F0E0
+};
+
+// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
+struct DestroyMarkers
+{
+	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
+	friend void* FunctionImpl_14036C700::Destroy(unsigned int nFlags);   // 0x000000014005F110
+};
+
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 
 // 0x000000014036C700
-Callable1403B8430* sub_000000014036C700(const Callable1403B8430* pThis, Callable1403B8430* pWhere)
+FunctionImplBase* FunctionImpl_14036C700::CopyTo(FunctionStorage& tWhere) const
 {
-    pWhere->pVtbl = g_000000014162B7F8;
-    pWhere->tCapture = pThis->tCapture;
-    pWhere->pVtbl = g_00000001416461A8;
-    return pWhere;
+	return ::new (&tWhere) FunctionImpl_14036C700(static_cast<const Callable_14036C700&>(*this));
 }

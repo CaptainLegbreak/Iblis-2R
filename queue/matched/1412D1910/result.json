@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D1910",
+ "target": "sub_00000001412D1910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileBuffer::FileBuffer, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, IosBase::Clear, IosBase::SetState, InStream::InStream, InStream::~InStream, FileStream::FileStream, FileStream::SetVtable, FileStream::~FileStream, FileStream::Open, FileStream::IsOpen, ??_DFileStream@@QEAAXXZ, StreamBufIterator_1412BC3C0::StreamBufIterator_1412BC3C0, StreamBufIterator_1412BC3C0::StreamBufIterator_1412BC3C0, String_1400357E0::~String_1400357E0, Take, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001412D1910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c516d09bdd4a0a6169bea25984924f48a187c1c330522cfba801b4a8e8962e04",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:25:28",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}

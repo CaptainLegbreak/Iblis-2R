@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ADD4A0",
+ "target": "CdnIndex_140ADD4A0::Open",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_140B4CA00::StrCopy, Known_140B4CA00::StrCat, Known_140B4CA00::IsSlash, ErrorText_140ADD4A0, CopyLiteral_140ADD4A0, CopyLiteral_140ADD4A0, CopyLiteral_140ADD4A0, FolderLength_140ADD4A0"
+ ],
+ "functions_verified": [
+  "0x0000000140ADD4A0",
+  "0x0000000140B4BB80",
+  "0x0000000140B4BD10",
+  "0x0000000140B4CA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c7ea59c9412644d209dea90c0172ee500d777686fa825e2d97f598260feadac5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 05:25:00",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-25 05:28:50"
+}
