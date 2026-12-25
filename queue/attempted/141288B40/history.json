@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "Registry_141288B40::sub_0000000141288B40: ours is 733 bytes, the original is 732",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:53:35Z",
+  "released": "2026-12-25 01:05:55Z",
+  "reason": "size of the service is 0x158-0x10 now; zero and the kept parameter still swap rdi/r14",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "Registry_141288B40::sub_0000000141288B40: ours is 733 bytes, the original is 732"
  }
 ]
