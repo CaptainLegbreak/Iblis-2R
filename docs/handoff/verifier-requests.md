@@ -139,6 +139,11 @@ How it works:
 - 2026-12-25 03:40, 2r-l34k, `argument`, two entries on 91923: (1) `0x00000001409586D0` argument 2 (r8). Already in build/ltcg_proved_args.json. The body tests r9 and writes r8 at +0x28 before any read, all four call sites
   (0x1408D13B0, 0x1408D1920, 0x1408D1C60, 0x1408D22E0, each at +0xE1) set rcx, rdx, r9 and [rsp+20h] and not r8. (2) `0x0000000140953FD0` argument 2 (r8). The same step for the fifth particle batch: the body reads rcx, rdx, r9 and
   [rsp+70h], never r8, and its one caller, 0x1408D1FA0 (+0xE1), sets the other four only. With them those five functions (832 bytes each, 4,160 in all) are byte-equal; their sources wait in queue/attempted and pass nullptr.
+- 2026-12-25 03:35, 2r-l34k, `argument`, three entries on 91923: argument 2 (r8) of `0x00000001412D94E0`, `0x00000001412D5250` and `0x00000001412DD320` (they call one event of every handler in a group, mine, in
+  queue/submitted). Each body stores r8 in its home slot at the start and never reads it or the slot; that store is why they are not in build/ltcg_proved_args.json. The direct callers (nine, seven and two)
+  set rcx, rdx, r9 and the stack arguments, and leave their own third parameter in r8, which they also pass by address, so it isn't this argument. The one-argument sibling 0x1412ADA20 gets a value there.
+  Frees those 18 callers, 918 bytes: 0x1412D53C0, 0x1412D5520, 0x1412D5550, 0x1412D5580, 0x1412DE000, 0x1412DE050, 0x1412DE080, 0x1412DEEE0, 0x1412DF080, 0x1412D3E70, 0x1412D3ED0, 0x1412D3F10, 0x1412DF040,
+  0x1412DF1E0, 0x1412DF240, 0x1412DF2A0, 0x1412D9C10 and 0x1412D9C50 (sources in queue/attempted).
 - 2026-12-25 03:00, 2r-l34k, `argument`, four entries on 91923: arguments 1 and 2 (rdx, r8) of `0x00000001409583B0` and `0x00000001409580F0` (they hand out the buffers of a particle batch; arguments 0, 3 and
   4 are read). All four are in build/ltcg_proved_args.json. Every direct caller (two and three) sets rcx, r9 and [rsp+20h] only; after the loop before the call rdx and r8 hold its counters.
   Frees 0x1408D40A0 and 0x1408D50B0 (455 bytes each, sources in queue/attempted); the other three callers are still one swapped base and index off.
