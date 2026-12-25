@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:39:42Z",
+  "released": "2026-12-25 05:45:37Z",
+  "reason": "logic right, one merged store for stamina where the original keeps three; see NOTES.md",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_00000001400A7020: ours is 395 bytes, the original is 383",
+  "best": true
+ }
+]
