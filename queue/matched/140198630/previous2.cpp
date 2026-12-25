@@ -40,7 +40,7 @@ void sub_0000000140138BC0(Table_1670A0* pDispatcher, unsigned long long nHash); 
 
 struct Object_140198630
 {
-    const void* pVtbl;             // 0x000
+    const void* volatile pVtbl;             // 0x000
     char aBase[0x5D0];                      // 0x008
     String_140198630 sFirst;                // 0x5D8
     String_140198630 sSecond;               // 0x600

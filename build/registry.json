@@ -27201,7 +27201,7 @@
 "0x0000000141998D18": {
 "name": "g_0000000141998D18",
 "proto": "IAllocator_0000000141527E90",
-"source": "declarations in 664 unit(s)",
+"source": "declarations in 663 unit(s)",
 "text": "extern IAllocator_0000000141527E90 g_0000000141998D18;"
 },
 "0x0000000141998D40": {
@@ -131339,7 +131339,7 @@
 "0x00000001403D69A0": {
 "name": "sub_00000001403D69A0",
 "proto": "void(Game_1403D69A0*,D2UnitStrc*)",
-"source": "definition in 0x00000001403D69A0",
+"source": "declarations in 1 unit(s)",
 "text": "void sub_00000001403D69A0(Game_1403D69A0* pGame, D2UnitStrc* pUnit);"
 },
 "0x00000001403D6A20": {
@@ -223927,12 +223927,6 @@
 "proto": "Node_140C2E690*(Node_140C2E690*)",
 "source": "definition in 0x0000000140C2E690",
 "text": "Node_140C2E690* sub_0000000140C2E690(Node_140C2E690* pNode);"
-},
-"0x0000000140C2E750": {
-"name": "sub_0000000140C2E750",
-"proto": "Object_140C2E750*(Object_140C2E750*,unsigned int)",
-"source": "definition in 0x0000000140C2E750",
-"text": "Object_140C2E750* sub_0000000140C2E750(Object_140C2E750* pThis, unsigned int nFlags);"
 },
 "0x0000000140C2E830": {
 "name": "sub_0000000140C2E830",

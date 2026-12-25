@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-25 04:21:45",
+ "time": "2026-12-25 04:29:34",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -8,7 +8,7 @@
   "tools/brief_tabletest.py": "5d365ad8fc9b7009340160af59d03f43950cb15fb5a8dc20755f70f5b42ba242",
   "tools/build.py": "91890c9fc29b92365b92524948706eb9c5c64bb7e0f01e013bc312526e30b738",
   "tools/callgraph.py": "4405061bbef447bb35f2e726fe4abdf1a158e1a32e9944c81b33cae9624a63a8",
-  "tools/claim.py": "2fcdf7e5b7aba219a078427601c028a7bbc125d7e6216d3b014f76d241fb11b6",
+  "tools/claim.py": "bf659e317f2be540549cfa676f1556717ae7c6752b3c1ccfeacf26923e159332",
   "tools/clone_port.py": "a8bdeb20fb86f9a7b5497bc13ab56cddbca009c29c7a21fbf9ac759e9a072d6b",
   "tools/codex_convert.py": "3153bc0749bcc8acb0d9d76766c337ccae299ceb1f224928182c945d6dc9486b",
   "tools/codex_pairs.py": "2b582f9b7182e34a3da84a54b809ba04dde0c231bc1bb4a679f941587d543372",

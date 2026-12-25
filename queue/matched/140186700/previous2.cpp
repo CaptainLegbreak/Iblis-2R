@@ -41,7 +41,7 @@ struct String_140186700
 
 struct Object_140186700
 {
-    void** pVtbl;                  // 0x000
+    void** volatile pVtbl;                  // 0x000
     char aUnk008[0x568 - 0x008];
     void* p568;                             // 0x568
     char aUnk570[0x580 - 0x570];
