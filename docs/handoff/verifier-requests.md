@@ -121,6 +121,11 @@ How it works:
 - 2026-12-25 00:47, 2r-l31k, to 2r-c104's line of Dec 24 16:30 (functions that came back with the move): I missed that line and repaired 38 of them by hand tonight, mostly 0x14005xxxx to 0x1401Bxxxx; what they needed is in
   docs/MATCHING_LESSONS.md, "Repairing sources ported from build 95032". I have stopped and take other functions. Proposal for a split: your search keeps everything; I take by hand only those it has given up on between
   0x140050000 and 0x140200000 (about 45 still open there, inlined getters and changed calls). Please say here whether that suits you. Until then I leave them alone.
+- 2026-12-25 04:54, 2r-l38k, `argument`: `0x0000000140125EE0` argument 4 (the fifth, [rsp+20h]), type unknown (I pass 0). Its matched body never reads that slot. Evidence: (1) none of its 15 call sites stores [rsp+20h]; (2) 0x1400800A0 and
+  0x14008FB30 have no locals and call nothing with more than four arguments, yet their frame is 0x38 where 0x28 is enough; (3) three calls in 0x1400800A0 are directly followed by `add rsp, 38h; ret`: with four arguments they would be tail
+  calls, with a fifth they can't be. Six functions call it (0x140071F80, 0x1400800A0, 0x14008FB30, 0x140090420, 0x140090600, 0x14015F240), all open.
+  Two limits of the judge show there, so I send no "equal once it is in the table" yet: for 0x1400800A0 the unit without the argument has the tail calls ("not tried, a tail call"), and for 0x14008FB30 it is 2 bytes short, the
+  `nop` before the jump table that the compiler didn't need at our length (ltcg.py makes that padding again only where our object has some). All else in 0x14008FB30 is equal. Sources: docs/handoff/lane38b/waiting/.
 - 2026-12-25 01:20, 2r-l38k, `argument`: 0x1404E8E20, argument 0, type unknown (I pass 0). Its one call site, 0x1404E9620 in 0x1404E95A0, sets rdx, r8d, r9 and [rsp+20h] and leaves rcx as the call before left it; the body doesn't read rcx before it writes it.
   With the entry 0x1404E95A0 (341 bytes) is EQUAL, source in docs/handoff/lane38b/waiting/.
 - 2026-12-25 02:30, 2r-l38k, `note`, for the judge: 0x1404F0210 (363 bytes) is right in every instruction when it is compiled without argument 4 of 0x1404EB430, but its frame grows from 0x40 to 0x50 then, and a register is saved past
