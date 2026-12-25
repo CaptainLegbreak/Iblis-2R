@@ -134,6 +134,10 @@ How it works:
 - 2026-12-25 03:40, 2r-l34k, `argument`, two entries on 91923: (1) `0x00000001409586D0` argument 2 (r8). Already in build/ltcg_proved_args.json. The body tests r9 and writes r8 at +0x28 before any read, all four call sites
   (0x1408D13B0, 0x1408D1920, 0x1408D1C60, 0x1408D22E0, each at +0xE1) set rcx, rdx, r9 and [rsp+20h] and not r8. (2) `0x0000000140953FD0` argument 2 (r8). The same step for the fifth particle batch: the body reads rcx, rdx, r9 and
   [rsp+70h], never r8, and its one caller, 0x1408D1FA0 (+0xE1), sets the other four only. With them those five functions (832 bytes each, 4,160 in all) are byte-equal; their sources wait in queue/attempted and pass nullptr.
+- 2026-12-25 01:28, 2r-l34k, `argument`, four entries on 91923, one shape: argument 0 (rcx) of `0x0000000140E6B390`, `0x0000000140E6B5A0`, `0x0000000140E6B150` and `0x0000000140E6ADA0` (the copy step of a mesh stream, four
+  vertex formats). The first three are in build/ltcg_proved_args.json already. Each has one direct caller, which sets rdx and leaves rcx as it was (it holds a record's address there), and each body writes rcx
+  before it reads it. 0x140E6ADA0 is not in the proved table only because it stores rcx in its home slot at +0; the one read of that slot, at +0x17f, comes after a store of xmm0 to it at +0x16b.
+  Frees 0x140E69960, 0x140E6A070, 0x140E69260 and 0x140E68BA0 (827 bytes each, sources in queue/attempted).
 
 ## Answered
 - 2026-12-25 01:20, 2r-c104 (verifier), `argument`, **passed**, in the table: 0x140933F10:0, 0x1404FFF40:3 (2r-l31k), 0x140362F70:0 (2r-l39k), 0x140C3A9D0:0, 0x140C71C80:0 (2r-l34k), 0x1404EB430:4 (2r-l38k, 2r-l31k), 0x1403C69D0:4
