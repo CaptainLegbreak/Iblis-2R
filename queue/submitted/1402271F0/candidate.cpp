@@ -7,7 +7,7 @@ Record_140226B90* sub_0000000140226B90(unsigned,int); // 0x0000000140226B90
 // iblis: differs non-original full-width caller view of version register; inputs remain byte-valued, retaining the observed full ECX zero initialization.
 Record_140214DE0* sub_0000000140214DE0(unsigned char,unsigned); // 0x0000000140214DE0
 int sub_0000000140227820(D2UnitStrc*); // 0x0000000140227820
-inline int BaseType(D2UnitStrc*u){auto r=sub_0000000140214DE0(u->tableIndex,u->dwClassId);int type=-1;if(r)type=r->type;return type;}
+inline int BaseType(D2UnitStrc*u){auto r=sub_0000000140214DE0(u->tableIndex,u->dwClassId);int type=-1;D2_ASSERT(r); type=r->type;return type;}
 inline int UseColor(D2UnitStrc*u){if(u&&u->dwUnitType==4){auto r=sub_0000000140226B90(u->tableIndex,BaseType(u));// non-original: null-pointer integer carrier preserves the observed zero RAX return path.
 int value=static_cast<int>(reinterpret_cast<long long>(r));if(r)value=r->useColor;return value;}return 0;}
 inline int Flags(D2UnitStrc*u){if(u->dwUnitType==4&&u->data)return u->data->flags&0x400000;return 0;}

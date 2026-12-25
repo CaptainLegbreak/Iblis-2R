@@ -23,7 +23,6 @@ struct Unit
 {
     int type;                                 // 0x00
     unsigned int classId;                         // 0x04
-    int dwUnitId;                                   // 0x08
     int dwMode;                                     // 0x0C
     ItemData* pItemData;                  // 0x10
     char unk0x18[0x70];
@@ -72,8 +71,8 @@ struct InventoryRecord
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x15A8];
-    InventoryRecord* pRecords_15A8;// 0x15A8
+    char unk0x00[0x1588];
+    InventoryRecord* pRecords_15A8;// 0x1588
 };
 
 struct D2DataTablesSlotStrc
@@ -266,7 +265,7 @@ Unit* sub_0000000140240250(Inventory_140240250* pInventory, Unit* pItem)
     for (Unit* pOther = pGrid->pFirstItem; pOther && pOther->type == 4; pOther = GetNextItem(pOther))
     {
         Record_140214DE0* pRecord = sub_0000000140214DE0(pOther->tableIndex, pOther->classId);
-        if (pRecord && pRecord->wType == 18 && GetItemValue(pOther, 0) == (unsigned short)sub_0000000140227140(pItem, 0)
+        D2_ASSERT(pRecord); if (pRecord->wType == 18 && GetItemValue(pOther, 0) == (unsigned short)sub_0000000140227140(pItem, 0)
             && GetQuantity(pOther) < sub_000000014022B9A0(pOther))
             return pOther;
     }

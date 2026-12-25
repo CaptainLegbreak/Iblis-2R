@@ -49,7 +49,7 @@ inline int IsType7(D2UnitStrc* pItem)
     if (pItem->dwUnitType == 4)
     {
         Record_140214DE0* pRecord = GetItemRecord(pItem);
-        if (pRecord && pRecord->wType == 7)
+        D2_ASSERT(pRecord); if (pRecord->wType == 7)
             return 1;
     }
     return 0;

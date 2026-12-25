@@ -62,7 +62,7 @@ inline int IsGold(D2UnitStrc* pItem)
 {
     D2_ASSERT(pItem);
     D2_ASSERT(pItem->dwUnitType == 4);
-    Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId);
+    Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId); D2_ASSERT(pRecord);
     return pRecord && pRecord->nValueA == ' gel';
 }
 
