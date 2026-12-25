@@ -198,6 +198,8 @@ How it works:
   without that local is docs/handoff/lane41/waiting/140364C80.cpp and is EQUAL too.
 - 2026-12-25 06:20, 2r-l35k, `argument`: 0x14007D9F0 argument 0 (rcx). The body overwrites rcx at once (0x14007DA14 lea rcx, [rsp+50h]) and never reads it.
   For 0x14007D700 (741 bytes, EQUAL otherwise, source in queue/attempted), whose three calls set only rdx, r8 and r9.
+- 2026-12-25 06:45, 2r-l35k, `tool`, no code, one more case for 2r-l31k's line of 2026-12-24 07:45 (a dropped register argument of a callee that also takes one on
+  the stack): 0x14053F8B0 (423 bytes) differs by 2 bytes (r10 for r9) only because argument 3 of 0x140550320 still holds r9 while argument 4 is on the stack.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
