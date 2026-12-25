@@ -99,8 +99,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;                // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;                // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -310,7 +310,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -359,7 +359,7 @@ struct Record_1401B7560
     char unk0x184[0x2];
     unsigned short wResultFlags;            // 0x186
     unsigned int dwHitFlags;                // 0x188
-    int nHitClass;                          // 0x18C
+    int nEffectParam;                          // 0x18C
     char unk0x190[0x98];
     unsigned char nManaShift;               // 0x228
     char unk0x229;
@@ -407,7 +407,7 @@ struct D2EffectArgsStrc
     }
 };
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-int sub_0000000140432A30(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140432A30
+int SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140432A30
 int sub_0000000140437020(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140437020
 bool sub_0000000140361200(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140361200
 struct Arg2_140362AE0;
@@ -437,7 +437,7 @@ inline void SKILLS_ApplyAuraState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2StateA
     tCallback.pArgs = pArgs;
     tCallback.pOwner = pUnit;
     tCallback.nTargets = 0;
-    sub_0000000140432A30(&tCallback, pUnit);
+    SKILLS_AuraCallback_BasicAura(&tCallback, pUnit);
 }
 
 inline int D2_Max(int a, int b)
@@ -502,8 +502,8 @@ int sub_00000001404373D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (sub_0000000140369EF0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Damage_140369EF0*>(&tDamage), nSkillId, nSkillLevel))
     {
         tDamage.aOtherFields[11] |= 0xD;
-        if (pSkillsTxt->nHitClass)
-            tDamage.aOtherFields[11] = pSkillsTxt->nHitClass;
+        if (pSkillsTxt->nEffectParam)
+            tDamage.aOtherFields[11] = pSkillsTxt->nEffectParam;
         tDamage.wResultFlags |= pSkillsTxt->wResultFlags | 0x20;
         tDamage.dwHitFlags |= pSkillsTxt->dwHitFlags;
         tEffect.pDamage = &tDamage;
