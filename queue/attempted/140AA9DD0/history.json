@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x138; gave the index register to the guard read at +0x147): File_140AA9DD0::File_140AA9DD0: ours is 422 bytes, the original is 428",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:44:56Z",
+  "released": "2026-12-25 00:48:09Z",
+  "reason": "hash block equal on 91923; only the guard read differs: the original writes the epoch offset (mov edx, 0x18) before the gs read, ours after it, and value in eax not ecx. Needs a pgo.py case: offset mov moved to the folded index load's place",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x13e; gave the index register to the guard read at +0x14d): File_140AA9DD0::File_140AA9DD0+0x148: _Init_thread_epoch is marked 0x14173ff88 but the original uses 0x14173ffc8"
  }
 ]
