@@ -129,8 +129,7 @@ struct D2AiTickParamStrc
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
-    char unk0x38[0x3C - 0x38];
-    unsigned char nDifficulty;              // 0x3C
+    unsigned char nDifficulty;              // 0x38
 };
 struct ModeChange
 {
@@ -146,13 +145,13 @@ struct ModeChange
 };
 struct SlotState_14038CB80;
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
 __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
 void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
 int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
@@ -209,9 +208,9 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
     return nullptr;
 }
 typedef int (*AiTargetFilter)(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int* pBestScore, int* pTargetCount, void* pArg6, AiTargetFilter pfFilter);   // 0x000000014043A740
+D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pBestScore, int* pTargetCount, void* pArg6, AiTargetFilter pfFilter);   // 0x000000014043A740
 int sub_0000000140384070(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140384070
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402818C0
 inline int ACT5Q5_IsNotActivatable(D2GameStrc* pGame)
 {
@@ -267,12 +266,10 @@ void sub_00000001404465F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     int nMax;
     int bInMeleeRange;
-    D2UnitStrc* pTarget = sub_000000014043A740(pGame, pUnit, (D2AiControlStrc*)pAiTickParam, &nMax, &bInMeleeRange, nullptr, sub_0000000140384070);
-    if (!pTarget)
-        pTarget = pAiTickParam->pTarget;
+    D2UnitStrc* pTarget = sub_000000014043A740(pGame, pUnit, &nMax, &bInMeleeRange, nullptr, sub_0000000140384070);
     if (pTarget)
     {
-        const int bMelee = sub_000000014023C6E0(pUnit, pTarget, 0, nullptr);
+        const int bMelee = UNITS_IsInMeleeRange(pUnit, pTarget, 0, nullptr);
         const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit, pTarget);
         if (pMonStatsTxt->nSkill[0] > 0 && nDistance < pMonStatsTxt->wAiParam[0][nDifficulty] && (int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[1][nDifficulty] && AIUTIL_CheckIfMonsterUsesSkill(pUnit, pMonStatsTxt->nSkill[0]))
         {
