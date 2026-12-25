@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:22:47Z",
+  "released": "2026-12-25 05:46:01Z",
+  "reason": "Decompiled (the particle simulation's job); 323 bytes like the original, registers only: the scene in rdi, its lock in rsi and the flag in bpl, ours rsi, rbp and dil. The states are read as relaxed atomics; the pair is copied twice.",
+  "compiles": 3,
+  "distance": 30,
+  "last_problem": "sub_00000001408D9A30: 30 byte(s) differ, first at +0x1b: ours 74 24 60 0f 11 44 24 20 / original 7c 24 40 0f 11 44 24 20",
+  "best": true
+ }
+]

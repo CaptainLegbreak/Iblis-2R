@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:22:47Z",
+  "released": "2026-12-25 05:46:01Z",
+  "reason": "Decompiled; the original stores the item in its parameter's home slot at entry (its address goes to 0x14023FAF0), works with a copy in rbx, and still ends in a tail call. A by-value inline helper gives the tail call but stores it later. `mov eax, [flags]; and eax, 100h` where ours has `test [flags], 100h`.",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_00000001400AAE70: ours is 338 bytes, the original is 327",
+  "best": true
+ }
+]

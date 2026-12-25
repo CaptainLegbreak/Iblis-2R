@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:22:47Z",
+  "released": "2026-12-25 05:46:01Z",
+  "reason": "Decompiled (life, mana, stamina and place from the server); two things are left: the signed step (`n - 0x100` in ax, `cmp ecx, 80h; cmovbe ax, cx`, ours has cmova into cx) and the tail call of 0x1400DC810 after the header's address was passed on. Tried: 16 forms of the step, the header in a scope, as a temporary for a const reference.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_00000001400E0F10: ours is 328 bytes, the original is 322",
+  "best": true
+ }
+]

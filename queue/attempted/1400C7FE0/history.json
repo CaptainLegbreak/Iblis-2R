@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:37:18Z",
+  "released": "2026-12-25 05:46:01Z",
+  "reason": "Decompiled. The call of 0x14024CFD0 passes its reviewed fifth argument; ours is 334 of 338 bytes without it. In the original the type, the class id and the mode lie at +68h, +60h and +50h; ours has the class id and the mode the other way round, for 20 orders of declaration and four inline helpers.",
+  "compiles": 6,
+  "distance": 1017,
+  "last_problem": "sub_00000001400C7FE0: ours is 366 bytes, the original is 338",
+  "best": true
+ }
+]

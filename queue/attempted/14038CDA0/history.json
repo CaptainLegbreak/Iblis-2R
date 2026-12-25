@@ -9,5 +9,15 @@
   "distance": 1012,
   "last_problem": "sub_000000014038CDA0: ours is 336 bytes, the original is 324",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:37:18Z",
+  "released": "2026-12-25 05:46:01Z",
+  "reason": "Decompiled; 340 of 324 bytes. The original keeps the type in r8d to the end and the image base in r10 for the jump table, the data tables and the handler table; ours moves both (r10d and rdi). The arms of the dead test also share the exit. Tried: int and unsigned, four forms of the range test, a handler getter, a helper for the switch.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "sub_000000014038CDA0: ours is 344 bytes, the original is 324"
  }
 ]
