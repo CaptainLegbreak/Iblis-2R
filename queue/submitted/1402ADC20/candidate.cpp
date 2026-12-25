@@ -12,15 +12,15 @@ int sub_00000001402AD7E0(int,int,int,int,int); // 0x00000001402AD7E0
 void sub_00000001402AD880(Level*); // 0x00000001402AD880
 void sub_00000001402B8950(U64*,U64); // 0x00000001402B8950
 void sub_00000001402B8990(U64*,U64); // 0x00000001402B8990
-inline U64* Cell(Grid*g,S64 x,S64 y){return &g->cells[S64(g->rows[y])+x];}
+inline U64* Cell(Grid*g,const S64&x,const S64&y){const int&r=g->rows[y];return &g->cells[S64(r)+x]; }
 inline void Alter(Grid*g,int x,int y,U64 f,int op){if(op==5)sub_00000001402B8990(Cell(g,x,y),f);else sub_00000001402B8950(Cell(g,x,y),f);}
 // Original table's logical anchor is its center; this complete 3x3 source prefix is addressed with +4, avoiding negative array-pointer arithmetic.
-extern const int g_0000000141730570[9]={-1,1,-1,0,-1,2,-1,3,-1}; // 0x0000000141730570
+extern const int g_0000000141644068[9]; // 0x0000000141644068
 // Real 12-row source object starts at old0630/current2580. D2MOO prepended an explicitly-invalid neighboring row; that unrelated prefix is excluded, never copied from image. Flat storage retains source row/style addressing.
 extern const int g_0000000141570710[48]={0,4,364,799,16,5,365,800,17,6,366,801,0,7,367,802,18,8,368,803,19,9,369,804,22,10,370,805,0,11,371,806,0,12,372,807,23,13,373,808,0,14,374,809,0,15,375,810}; // 0x0000000141570710
-extern const int g_0000000141642240[12][2]={{881,957},{882,958},{883,959},{884,960},{885,961},{886,962},{887,963},{888,964},{889,965},{890,966},{891,967},{892,968}}; // 0x0000000141642240
-extern const int g_0000000141644420[5][2]={{373,372},{372,375},{0,0},{373,374},{374,375}}; // 0x0000000141644420
-inline int DRLGOUTDOORS_GetBorderLevelPrestId(int x,int y,int style){int row=g_0000000141730570[S64(x)+3*S64(y)+4];if(style>=4)return g_0000000141642240[row][style-4];return g_0000000141570710[S64(row)*4+S64(style)];}
+struct Row_1402ADC20{int a[2];}; extern const Row_1402ADC20 g_00000001415703D0[12]; // 0x00000001415703D0
+extern const int g_0000000141644420[5][2]={ {373,372},{372,375},{0,0},{373,374},{374,375} }; // 0x0000000141644420
+inline int DRLGOUTDOORS_GetBorderLevelPrestId(int x,int y,int style){int row=g_0000000141644068[S64(x)+3*S64(y)+4];if(style>=4)return g_00000001415703D0[row].a[style-4];return g_0000000141570710[S64(row)*4+S64(style)];}
 inline int DRLGOUTDOORS_GetBorderLookupId(Level* pLevel, bool bFlag)
 {
     switch (pLevel->nLevelType)
