@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412E1DA0",
+ "target": "LobbyV1Impl::InviteToLobbyByBattleTag",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback_1412E1DA0::Get, Callback_1412E1DA0::~Callback_1412E1DA0, Capture_1412E1DA0::Capture_1412E1DA0, ImplBase_1412E1DA0::ImplBase_1412E1DA0, Functor_1412E1DA0::Functor_1412E1DA0, Handler_1412E1DA0::Handler_1412E1DA0, Handler_1412E1DA0::~Handler_1412E1DA0, GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::operator new, String_1400357E0::assign, GetEmptyStringAlreadyInited, InviteRequest_1412E1DA0::InviteRequest_1412E1DA0, InviteRequest_1412E1DA0::set_lobby_id, InviteRequest_1412E1DA0::set_battle_tag, Guard_1412E1DA0::Guard_1412E1DA0, Guard_1412E1DA0::~Guard_1412E1DA0, Map_1412E1DA0::Lookup"
+ ],
+ "functions_verified": [
+  "0x00000001412E1DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "02fb1055a9e36e760b08b3056af62a84bde404faebf824cbb076031839f0b67e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-25 04:54:34",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
