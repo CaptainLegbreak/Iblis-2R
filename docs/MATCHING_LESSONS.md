@@ -5932,3 +5932,22 @@ Shapes:
   a function of its own.
 - **A 16-byte iterator that is copied before a call** (`movaps xmm0,[t]; movdqa [t],xmm0`, 0x140B9F130, still open): by-value parameter, `alignas(16)` locals and an
   empty loop between writing the iterator and the call.
+
+## Look-alikes, old sources that were never paired, copies of a name (2r-l31k, 2026-12-25)
+
+- **Sources that the move left behind.** `refs/d2r95032/` holds verified sources whose function the move did not find again. About 55 of them (monster AI at 0x14043CDE0 to 0x140461AC0, a few panels) are still in the image and only changed
+  more than the search allowed. Compare runs of four neighbouring instructions with addresses blanked: from 0.65 up nearly all of them went over by address and offset alone, below that the feature getter or the unit registry had been inlined.
+- **Compare open functions with solved ones by shape, constants blanked too** (registers and mnemonics kept, every number and displacement replaced by `#`). That finds the same template with another size, string or slot number: a ring of 2 and of
+  0x400 items (0x1405F3D00, 0x1405F31D0), another table slot (0x1412E3A70, 0x1412D9AC0), another JSON key. The port is then a list of addresses, one or two sizes and a string.
+- **An unused or renamed copy of a parameter breaks a register tie.** `const float* const pResult = pOperands;` at the top, returned at the end, put the operand pointer in r8 and the count in rdx in 0x1409C3C10 after more than 700 other forms had
+  failed. It is ordinary code, so try it before any filler: a copy at the top that is not used, one that takes over the last use, one that takes over all of them.
+- **The nearer of two iterators** (0x1405F31D0): point at one, then overwrite the pointer (`pNearer = &b; if (b.Distance() >= a.Distance()) pNearer = &a;`) where `?:` gives the other order of the two distances.
+- **The panel functions** (0x14012D240, 0x14012B230): the event is made whole in each arm (`if (bOpen) return Event(...); return Event(...);`), which keeps the branch; the panel table is read directly. With two panels in one function
+  (0x14012AB40) the compiler goes over to an rbp frame at exactly this number of uses of the frame, and nothing tried brings it back.
+- **Draw helpers instead of one body** (0x14011FEC0): a flag read in a helper of its own block changes which of ebp and esi it gets.
+- **`switch` with one `return` for each case** keeps one load and two compares (0x1407AACB0).
+- **A store through the outer name, reads through a local pointer**: `q->tEx.n = 0;` while the reads go through `ex` keeps the store in front of the next flag read (0x1403CACC0).
+- **Barrier helpers that nothing uses** are enough to have a source sent back (0x1403F8E20, 0x1403DADD0, 0x140500D70): take them out before you submit.
+- **A value passed for an argument that nobody reads**: the number you pick steers the order of the other setups. A value loaded from the object (`pRegistries->n00`) gave the original's order in 0x14005A4C0 where 0 and true did not.
+- **JSON getters** lost their `IsUint()` test in 91923 (0x14009A6F0, 0x14009A8E0, 0x14012B230).
+- **`if (p) for (p = p->pPrev; ...)`** in a "next" helper lets the loop's exit run through (0x1400AC1A0, 0x140283BA0).
