@@ -5712,3 +5712,19 @@ About 40 open functions inline this getter (91923). It takes the game's difficul
   not a `long long` (0x1403C8C40).
 - **`QUESTS_GetQuestData` that loads the quest control before `test id, id; js`**: `D2_ASSERT(nQuestId >= 0); if (!pQuestControl) return nullptr;` after
   `pQuestControl = pGame->pQuestControl;`, not `if (nQuestId >= 0) { ... } else D2_ASSERT(false);`, which sinks the load.
+
+## Sources from build 95032 that need a small fix on 91923, and static nodes without a barrier (chat 2r-l32k, 2026-12-25)
+
+- **About 240 open functions matched on 95032 and need little on 91923.** `python contrib/lane32/ported.py` lists them, closest first; `contrib/lane32/fix.py VA` judges the kept source and applies plain
+  marker and name fixes. Most took a minute each. What changed, over and over:
+  - The message manager (0x140B8B7B0): offsets above 0x5080000 are lower: 0x5162F0 is 0x515E40, 0x50B4A8 is 0x50B1F8, 0x50BD50 is 0x50BAA0, 0x512B68 is 0x5128B8, 0x554418 is 0x553F48.
+  - A UI panel is 8 bytes smaller before 0x1A0 (0x1A8 is 0x1A0, 0x208 is 0x200). The `bgs` hash table has a flag of its own behind it (`struct FlaggedTable { Table t; bool b20; }`), so what follows moves by 8.
+  - Empty texts in the launcher's error reports are real texts now (`"[INTERNAL] Pending request"`): the brief names them. The build's own texts are "3.0.91923", "RELEASE" and March 3, 2026.
+  - An int state became a bool, an argument that nobody reads is gone, or an array's element changed size.
+  - "is marked 0x... but the original uses 0x...: outside the image" is only the shift after an earlier difference. Don't change that marker.
+- **`data reg_map: 4 byte(s) differ, first at +0x14`** (sljit): only the padding behind the table differs. Define `reg_map` after `reg_lmap`, so that it ends the section.
+- **A static node filled on the first call, whose constants our compiler moves to static data** (EnTT's `meta_factory::data` and `func`, 51 functions, 0x1407FB590 to 0x1407FE9A0): no barrier is needed. Write the
+  guard out and fill an `extern` node with a constructor's initialiser list (0x1407FC3A0, 0x1407FE6C0). `extern __declspec(align(16)) Node g;` before the plain declaration gives `movdqa`. The 1404E3740 kin still have the barrier.
+- **Registers of parameters that are only passed on, in the wrong order** (rbx for the last one instead of the first): one of them is a struct with one member, an id. Try each parameter in turn (0x140E81A00, all ten registers at once).
+- **The original reads a parameter's own register after a call**: the small callee's body belongs in the unit, `static __declspec(noinline)` with its address (0x140168EC0 with 0x1400F5790).
+- **`[rdi+rax]` where ours has `[rax+rdi]`** settled by where a second table pointer is read, not by the expression itself (0x14078E0E0).
