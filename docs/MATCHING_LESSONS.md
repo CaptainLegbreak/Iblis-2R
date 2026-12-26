@@ -5951,3 +5951,28 @@ Shapes:
 - **A value passed for an argument that nobody reads**: the number you pick steers the order of the other setups. A value loaded from the object (`pRegistries->n00`) gave the original's order in 0x14005A4C0 where 0 and true did not.
 - **JSON getters** lost their `IsUint()` test in 91923 (0x14009A6F0, 0x14009A8E0, 0x14012B230).
 - **`if (p) for (p = p->pPrev; ...)`** in a "next" helper lets the loop's exit run through (0x1400AC1A0, 0x140283BA0).
+
+## EnTT pools: the real templates match at once (2r-iyeu, 2026-12-23)
+
+Addresses in this section are build 95032's; the shapes hold for the same functions in later builds.
+
+- **Storage emplace functions** (0x14052E9B0, 0x140612E10, 0x1405FD630, 0x1405A4970, 0x1406F7BA0, 0x14070E0C0): use the real `entt::basic_sparse_set`, `std::vector` and
+  `entt::sigh` with `#define _HAS_EXCEPTIONS 0`, a `std::allocator<C>` specialisation on the game's allocator, and `_Emplace_reallocate` and `_Xlength` declared as
+  specialisations. A plain `tInstances.push_back(C())` or `emplace_back()` then matches, unused `push r15` included.
+- **A copy or move constructor written by hand runs the default member initialisers.** Put the defaults in the default constructor's initialiser list when the
+  copy only calls a function; otherwise the in-place path fills the element first (0x1405A4970).
+- **Put the callee's body in the unit when the original keeps a value in a volatile register over the call**, or lets the callee choose it: here the copy
+  function's body made `push_back` keep the end pointer in rcx (0x1405A4970).
+- **`memmove` in the grow path means a trivial component**: a struct with a default member initialiser isn't trivial, and the standard library copies it in a
+  loop. Leave the member bare and push `C()` (0x1406F7BA0).
+- **When the grow path is inlined** (0x1406F7BA0): write `_Emplace_reallocate` and `_Change_array` out as `__forceinline` specialisations with the library's own body.
+- **When `emplace_back(value)` isn't inlined by itself** (0x140828910): an explicit `__forceinline` specialisation of `emplace_back`. Which accesses go through
+  `auto& tData = _Mypair._Myval2` and which through the member path settles the registers.
+- **Order of a string's empty state** (0x14070E0C0): size, data pointer, then the first character and the capacity in either order. With size and capacity side by side the
+  compiler merges them into one 16-byte store.
+- **A value loaded before the element's index is computed** goes by value through a small inline member (0x1405FD630).
+- **Search from the last hit** (0x14070A510, still open): `return pBegin + pTable->nEntries` and a separate `pFirst` put the key in edx and the entry in r9 as the original has
+  them; left are the table and entries pointers in swapped registers, and the constants one xmm register too low.
+- **Unused arguments**: the value given to an argument that the checker drops steers the order of the other setups (0x1410C0AA0, 0x1410C0220). An unused register
+  parameter whose home slot the original avoids stays reserved with `void* p = pUnused; (void)p;` (0x1410C0220).
+- **Image-block converters** (0x1410BE640, 0x1410BE7B0) need no barrier: `for (int i = 0; i < 2; ++i) n *= aSize[2 - i];` alone matches.
