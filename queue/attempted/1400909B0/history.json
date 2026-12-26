@@ -8,5 +8,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_00000001400909B0+0x58: sub_000000014008FC90 is marked 0x14008fc90 but the original uses 0x13ffda4b4. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 05:58:43Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

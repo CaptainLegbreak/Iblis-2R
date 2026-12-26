@@ -9,5 +9,15 @@
   "distance": 21,
   "last_problem": "sub_0000000141305600: 21 byte(s) differ, first at +0x27: ours fa 48 8b d9 48 8d 15 00 / original f2 48 8b d9 48 8d 15 fa",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-25 06:00:34Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

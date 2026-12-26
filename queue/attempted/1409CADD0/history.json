@@ -9,5 +9,15 @@
   "distance": 27,
   "last_problem": "Device_1409CADD0::CreateBufferView: 27 byte(s) differ, first at +0x15: ours 50 4d 8b 30 48 8b e9 48 / original 60 4d 8b 30 48 8b e9 48",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:17:52Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

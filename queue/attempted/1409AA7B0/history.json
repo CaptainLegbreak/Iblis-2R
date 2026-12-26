@@ -9,5 +9,15 @@
   "distance": 32,
   "last_problem": "PlatformInstance_1409AA990::sub_00000001409AA7B0: 32 byte(s) differ, first at +0x2: ours 55 41 57 48 83 ec 30 48 / original 57 41 57 48 83 ec 30 48",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 02:08:00Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

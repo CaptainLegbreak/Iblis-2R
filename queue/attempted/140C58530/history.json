@@ -50,5 +50,15 @@
   "compiles": 4,
   "distance": 0,
   "last_problem": "sub_0000000140C58530: ours is 432 bytes, the original is 431"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:48:45Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

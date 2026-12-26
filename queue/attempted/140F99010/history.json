@@ -9,5 +9,15 @@
   "distance": 364,
   "last_problem": "sub_0000000140F99010: 364 byte(s) differ, first at +0xa9: ours 8c 24 a0 00 00 00 ff ce / original 64 24 70 ff ce 0f 28 e0",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:56:43Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

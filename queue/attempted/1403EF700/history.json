@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": 1019,
   "last_problem": "sub_00000001403EF700: ours is 1254 bytes, the original is 1235"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 00:26:17Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

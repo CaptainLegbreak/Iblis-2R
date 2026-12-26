@@ -50,5 +50,15 @@
   "compiles": 1,
   "distance": 1002,
   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 545 bytes, the original is 543"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:40:04Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

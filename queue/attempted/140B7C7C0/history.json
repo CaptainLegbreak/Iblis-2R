@@ -9,5 +9,15 @@
   "distance": 70,
   "last_problem": "stbi__parse_png_file: 70 byte(s) differ, first at +0x10e: ours 8b 03 41 0f af 47 20 83 / original 41 8b 47 20 0f af 03 83",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 04:45:47Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

@@ -29,5 +29,15 @@
   "distance": 0,
   "last_problem": "Table_14051CD50::sub_000000014053E790: ours is 813 bytes, the original is 816",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-25 01:21:35Z",
+  "released": "2026-12-26 18:04:31Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
