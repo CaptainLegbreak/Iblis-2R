@@ -1,46 +1,46 @@
 address,name,source,evidence,module,file,note
 0x0000000140001000,sub_0000000140001000,placeholder,,,,"assembler stub (emms; ret) at the start of .text, not compiler output"
-0x0000000140001520,sub_0000000140001520,placeholder,,,,
-0x0000000140001770,sub_0000000140001770,placeholder,,,,
-0x00000001400019A7,sub_00000001400019A7,placeholder,,,,
-0x0000000140001CC1,sub_0000000140001CC1,placeholder,,,,
-0x0000000140001FC0,sub_0000000140001FC0,placeholder,,,,
-0x00000001400023FD,sub_00000001400023FD,placeholder,,,,
-0x000000014000251F,sub_000000014000251F,placeholder,,,,
-0x0000000140002700,sub_0000000140002700,placeholder,,,,
-0x0000000140002A00,sub_0000000140002A00,placeholder,,,,
-0x0000000140002B0A,sub_0000000140002B0A,placeholder,,,,
+0x0000000140001520,sub_0000000140001520,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140001770,sub_0000000140001770,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400019A7,sub_00000001400019A7,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140001CC1,sub_0000000140001CC1,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140001FC0,sub_0000000140001FC0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400023FD,sub_00000001400023FD,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014000251F,sub_000000014000251F,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140002700,sub_0000000140002700,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140002A00,sub_0000000140002A00,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140002B0A,sub_0000000140002B0A,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x0000000140002CB2,sub_0000000140002CB2,placeholder,,,,"libvpx hand-written SIMD assembly (yasm x86inc prologue: argument registers spilled to an rbp frame, xmm6/xmm7 saved below rsp): a 6-tap pmullw/paddsw filter, called only from the libvpx functions 0x140DD8520 and 0x140DD8660"
-0x0000000140002D81,sub_0000000140002D81,placeholder,,,,
-0x0000000140002EB1,sub_0000000140002EB1,placeholder,,,,
-0x0000000140002FB7,sub_0000000140002FB7,placeholder,,,,
-0x0000000140003157,sub_0000000140003157,placeholder,,,,
-0x000000014000323C,sub_000000014000323C,placeholder,,,,
-0x0000000140003700,sub_0000000140003700,placeholder,,,,
-0x00000001400039E7,sub_00000001400039E7,placeholder,,,,
-0x0000000140003D13,sub_0000000140003D13,placeholder,,,,
-0x00000001400040AD,sub_00000001400040AD,placeholder,,,,
-0x0000000140004506,sub_0000000140004506,placeholder,,,,
-0x0000000140004A65,sub_0000000140004A65,placeholder,,,,
-0x0000000140004FCB,sub_0000000140004FCB,placeholder,,,,
-0x0000000140005113,sub_0000000140005113,placeholder,,,,
-0x0000000140005420,sub_0000000140005420,placeholder,,,,
-0x0000000140005599,sub_0000000140005599,placeholder,,,,
-0x00000001400056CA,sub_00000001400056CA,placeholder,,,,
-0x000000014000583A,sub_000000014000583A,placeholder,,,,
-0x0000000140005A5B,sub_0000000140005A5B,placeholder,,,,
-0x0000000140005BC9,sub_0000000140005BC9,placeholder,,,,
-0x0000000140005CE0,sub_0000000140005CE0,placeholder,,,,
-0x00000001400063A0,sub_00000001400063A0,placeholder,,,,
-0x000000014000653E,sub_000000014000653E,placeholder,,,,
-0x00000001400065D0,sub_00000001400065D0,placeholder,,,,
-0x0000000140006882,sub_0000000140006882,placeholder,,,,
-0x0000000140006C50,sub_0000000140006C50,placeholder,,,,
-0x0000000140007170,sub_0000000140007170,placeholder,,,,
-0x000000014000722B,sub_000000014000722B,placeholder,,,,
-0x00000001400072D4,sub_00000001400072D4,placeholder,,,,
-0x0000000140007620,sub_0000000140007620,placeholder,,,,
-0x0000000140007730,sub_0000000140007730,placeholder,,,,
+0x0000000140002D81,sub_0000000140002D81,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140002EB1,sub_0000000140002EB1,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140002FB7,sub_0000000140002FB7,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140003157,sub_0000000140003157,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014000323C,sub_000000014000323C,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140003700,sub_0000000140003700,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400039E7,sub_00000001400039E7,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140003D13,sub_0000000140003D13,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400040AD,sub_00000001400040AD,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140004506,sub_0000000140004506,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140004A65,sub_0000000140004A65,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140004FCB,sub_0000000140004FCB,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005113,sub_0000000140005113,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005420,sub_0000000140005420,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005599,sub_0000000140005599,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400056CA,sub_00000001400056CA,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014000583A,sub_000000014000583A,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005A5B,sub_0000000140005A5B,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005BC9,sub_0000000140005BC9,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140005CE0,sub_0000000140005CE0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400063A0,sub_00000001400063A0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014000653E,sub_000000014000653E,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400065D0,sub_00000001400065D0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140006882,sub_0000000140006882,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140006C50,sub_0000000140006C50,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140007170,sub_0000000140007170,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014000722B,sub_000000014000722B,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400072D4,sub_00000001400072D4,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140007620,sub_0000000140007620,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140007730,sub_0000000140007730,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x0000000140012D40,sub_0000000140012D40,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140DC1720
 0x0000000140012DB0,sub_0000000140012DB0,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140DC1720
 0x0000000140012E50,sub_0000000140012E50,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140DC1720
@@ -74,63 +74,63 @@ address,name,source,evidence,module,file,note
 0x0000000140016CF0,sub_0000000140016CF0,placeholder,,,,
 0x000000014001E540,sub_000000014001E540,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140DC1720
 0x000000014001E5F0,sub_000000014001E5F0,library,libvpx-rtcd,libvpx,,libvpx DSP kernel installed by the rtcd setup 0x140DC1720
-0x000000014001E730,sub_000000014001E730,placeholder,,,,
+0x000000014001E730,sub_000000014001E730,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x000000014001EA20,sub_000000014001EA20,placeholder,,,,"libvpx hand-written SIMD assembly (xmm6/xmm7 saved into the caller home area, a neg-index pmaddwd loop): a block-error sum of squares, whose address only the libvpx function 0x140DD5130 takes"
-0x000000014001EAF0,sub_000000014001EAF0,placeholder,,,,
-0x000000014001ED90,sub_000000014001ED90,placeholder,,,,
-0x000000014001F45A,sub_000000014001F45A,placeholder,,,,
-0x00000001400201A0,sub_00000001400201A0,placeholder,,,,
-0x0000000140020261,sub_0000000140020261,placeholder,,,,
-0x00000001400208B0,sub_00000001400208B0,placeholder,,,,
-0x0000000140020931,sub_0000000140020931,placeholder,,,,
-0x00000001400209D4,sub_00000001400209D4,placeholder,,,,
-0x0000000140020A89,sub_0000000140020A89,placeholder,,,,
-0x0000000140020B12,sub_0000000140020B12,placeholder,,,,
-0x0000000140020BBD,sub_0000000140020BBD,placeholder,,,,
-0x0000000140020C7A,sub_0000000140020C7A,placeholder,,,,
-0x0000000140020CFF,sub_0000000140020CFF,placeholder,,,,
-0x0000000140020DA6,sub_0000000140020DA6,placeholder,,,,
-0x0000000140020E5B,sub_0000000140020E5B,placeholder,,,,
-0x0000000140020EE8,sub_0000000140020EE8,placeholder,,,,
-0x0000000140020F97,sub_0000000140020F97,placeholder,,,,
-0x0000000140021060,sub_0000000140021060,placeholder,,,,
-0x0000000140021210,sub_0000000140021210,placeholder,,,,
-0x00000001400213C0,sub_00000001400213C0,placeholder,,,,
-0x0000000140021630,sub_0000000140021630,placeholder,,,,
-0x00000001400218B0,sub_00000001400218B0,placeholder,,,,
-0x0000000140021A50,sub_0000000140021A50,placeholder,,,,
-0x0000000140021C10,sub_0000000140021C10,placeholder,,,,
-0x0000000140021E30,sub_0000000140021E30,placeholder,,,,
-0x0000000140022050,sub_0000000140022050,placeholder,,,,
-0x00000001400222C0,sub_00000001400222C0,placeholder,,,,
-0x0000000140022550,sub_0000000140022550,placeholder,,,,
-0x00000001400227C0,sub_00000001400227C0,placeholder,,,,
-0x0000000140022A50,sub_0000000140022A50,placeholder,,,,
-0x0000000140022BED,sub_0000000140022BED,placeholder,,,,
-0x0000000140022DE5,sub_0000000140022DE5,placeholder,,,,
-0x00000001400230BC,sub_00000001400230BC,placeholder,,,,
-0x0000000140023261,sub_0000000140023261,placeholder,,,,missing: 1 zero-filled page(s) in the image
-0x0000000140023461,sub_0000000140023461,placeholder,,,,
-0x0000000140023749,sub_0000000140023749,placeholder,,,,
-0x00000001400238FD,sub_00000001400238FD,placeholder,,,,
-0x0000000140023B0C,sub_0000000140023B0C,placeholder,,,,
-0x0000000140023E09,sub_0000000140023E09,placeholder,,,,
-0x0000000140023FC5,sub_0000000140023FC5,placeholder,,,,
-0x00000001400241DC,sub_00000001400241DC,placeholder,,,,
-0x00000001400244F0,sub_00000001400244F0,placeholder,,,,
-0x0000000140024591,sub_0000000140024591,placeholder,,,,
+0x000000014001EAF0,sub_000000014001EAF0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014001ED90,sub_000000014001ED90,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x000000014001F45A,sub_000000014001F45A,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400201A0,sub_00000001400201A0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020261,sub_0000000140020261,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400208B0,sub_00000001400208B0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020931,sub_0000000140020931,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400209D4,sub_00000001400209D4,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020A89,sub_0000000140020A89,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020B12,sub_0000000140020B12,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020BBD,sub_0000000140020BBD,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020C7A,sub_0000000140020C7A,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020CFF,sub_0000000140020CFF,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020DA6,sub_0000000140020DA6,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020E5B,sub_0000000140020E5B,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020EE8,sub_0000000140020EE8,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140020F97,sub_0000000140020F97,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021060,sub_0000000140021060,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021210,sub_0000000140021210,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400213C0,sub_00000001400213C0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021630,sub_0000000140021630,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400218B0,sub_00000001400218B0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021A50,sub_0000000140021A50,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021C10,sub_0000000140021C10,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140021E30,sub_0000000140021E30,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140022050,sub_0000000140022050,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400222C0,sub_00000001400222C0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140022550,sub_0000000140022550,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400227C0,sub_00000001400227C0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140022A50,sub_0000000140022A50,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140022BED,sub_0000000140022BED,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140022DE5,sub_0000000140022DE5,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400230BC,sub_00000001400230BC,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023261,sub_0000000140023261,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023461,sub_0000000140023461,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023749,sub_0000000140023749,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400238FD,sub_00000001400238FD,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023B0C,sub_0000000140023B0C,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023E09,sub_0000000140023E09,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140023FC5,sub_0000000140023FC5,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400241DC,sub_00000001400241DC,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400244F0,sub_00000001400244F0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024591,sub_0000000140024591,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x000000014002464A,sub_000000014002464A,placeholder,,,,"libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
-0x0000000140024728,sub_0000000140024728,placeholder,,,,
-0x00000001400247D1,sub_00000001400247D1,placeholder,,,,
-0x0000000140024892,sub_0000000140024892,placeholder,,,,
-0x0000000140024978,sub_0000000140024978,placeholder,,,,
-0x0000000140024A1D,sub_0000000140024A1D,placeholder,,,,
+0x0000000140024728,sub_0000000140024728,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400247D1,sub_00000001400247D1,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024892,sub_0000000140024892,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024978,sub_0000000140024978,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024A1D,sub_0000000140024A1D,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x0000000140024ADA,sub_0000000140024ADA,placeholder,,,,"libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
-0x0000000140024BB8,sub_0000000140024BB8,placeholder,,,,
-0x0000000140024C65,sub_0000000140024C65,placeholder,,,,
-0x0000000140024D2A,sub_0000000140024D2A,placeholder,,,,
-0x00000001400257E0,sub_00000001400257E0,placeholder,,,,
-0x0000000140027670,sub_0000000140027670,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140024BB8,sub_0000000140024BB8,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024C65,sub_0000000140024C65,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140024D2A,sub_0000000140024D2A,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x00000001400257E0,sub_00000001400257E0,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+0x0000000140027670,sub_0000000140027670,placeholder,,,,"libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
 0x000000014002CA70,sub_000000014002CA70,placeholder,,,,
 0x000000014002CA80,sub_000000014002CA80,placeholder,,,,
 0x000000014002CA90,sub_000000014002CA90,placeholder,,,,

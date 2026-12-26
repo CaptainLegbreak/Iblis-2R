@@ -19,11 +19,11 @@ cell to see the function, search by address, name or file, filter by module, hid
 | ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 41,050 | 42.2 % |
 | ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 0 | 0.0 % |
 | ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 88 | 0.3 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 3,934 | 9.1 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 3,883 | 9.0 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 122 | 1.2 % |
 | ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 1 | 0.0 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 5,869 | 32.7 % |
-| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 5,663 | 14.5 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 5,826 | 32.5 % |
+| ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 5,757 | 14.7 % |
 <!-- key:end -->
 
 ## How the work moves: claim, attempt, release
@@ -92,7 +92,7 @@ matched there too. [docs/BUILD91923.md](docs/BUILD91923.md) says how the project
 - **Nothing is hidden.** Unlike the protected retail program, the image holds all code, start values, resources and imports.
 - **It has a Debug twin.** Blizzard's Debug build of the same source inlines nothing and keeps every assert's text, file and line.
 - **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths), ICU, libcurl,
-  libvpx and the prebuilt protobuf runtime, and the Microsoft runtime (found by identity): 5,663 functions, never handed out.
+  libvpx and the prebuilt protobuf runtime, and the Microsoft runtime (found by identity): 5,757 functions, never handed out.
 
 ## Names
 

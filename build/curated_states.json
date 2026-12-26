@@ -2952,6 +2952,382 @@
   "0x0000000141441710": {
    "state": "middleware",
    "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/hash_id pkcs_hash_id: \"No PKCS #1 identifier for \" and \"Parallel(MD5,SHA-160)\""
+  },
+  "0x0000000140001520": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140001770": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400019A7": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140001CC1": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140001FC0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400023FD": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014000251F": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002700": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002A00": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002B0A": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002D81": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002EB1": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140002FB7": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140003157": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014000323C": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140003700": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400039E7": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140003D13": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400040AD": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140004506": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140004A65": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140004FCB": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005113": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005420": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005599": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400056CA": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014000583A": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005A5B": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005BC9": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140005CE0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400063A0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014000653E": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400065D0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140006882": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140006C50": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140007170": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014000722B": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400072D4": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140007620": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140007730": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014001E730": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014001EAF0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014001ED90": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x000000014001F45A": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400201A0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020261": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400208B0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020931": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400209D4": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020A89": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020B12": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020BBD": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020C7A": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020CFF": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020DA6": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020E5B": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020EE8": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140020F97": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021060": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021210": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400213C0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021630": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400218B0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021A50": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021C10": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140021E30": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140022050": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400222C0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140022550": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400227C0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140022A50": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140022BED": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140022DE5": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400230BC": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023261": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023461": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023749": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400238FD": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023B0C": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023E09": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140023FC5": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400241DC": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400244F0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024591": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024728": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400247D1": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024892": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024978": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024A1D": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024BB8": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024C65": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140024D2A": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x00000001400257E0": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
+  },
+  "0x0000000140027670": {
+   "state": "middleware",
+   "reason": "libvpx's hand-written assembly (yasm: rbp frame, arguments and xmm6-xmm15 saved by hand), called from libvpx's C code; no C++ source compiles to it (owner, 2026-12-25)"
   }
  }
 }
