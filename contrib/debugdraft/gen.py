@@ -1,4 +1,5 @@
 """Turn a function solved in the Debug build into a draft for the Release build (see README)."""
+import fixvoid
 import re,os,json,collections,functools
 DBG=os.environ.get('IBLIS_DEBUG','/home/claude/captainlegbreak/iblis-2r-debug')
 Q=DBG+'/queue/matched/'
@@ -7,6 +8,9 @@ MARK=re.compile(r'//[ \t]*0x0*([0-9A-Fa-f]{9})[ \t]*$')
 BI=set('void int char short long float double bool unsigned signed __int64 __int32 __int16 __int8 wchar_t int64_t uint64_t int32_t uint32_t uint8_t uint16_t int8_t int16_t size_t intptr_t uintptr_t ptrdiff_t char16_t char32_t DWORD BOOL BYTE WORD HRESULT __m128 __m128i'.split())
 SCAL=set('int char short long float double bool unsigned signed __int64 __int32 __int16 __int8 wchar_t int64_t uint64_t int32_t uint32_t uint8_t uint16_t int8_t int16_t size_t intptr_t uintptr_t ptrdiff_t char16_t char32_t DWORD BOOL BYTE WORD HRESULT'.split())
 INTR='memcpy memset memmove memcmp strlen strcmp strcpy strcat strncmp abs labs fabs fabsf sqrt sqrtf floorf ceilf wcslen'.split()
+NOAS=set()
+try: NOAS={(k[0],k[2]) for k in __import__('json').load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/nas.json'))}
+except OSError: pass
 ASSERTS='''#define BC_ASSERT(...) ((void)0)
 '''
 class Bad(Exception): pass
@@ -107,8 +111,13 @@ def drefs(v):
             t=i.address+i.size+((int(q[2],16) if q[1]=='+' else -int(q[2],16)) if q else 0)
             out.append(_DI.through(t) if i.mnemonic=='lea' else t)
     return out
+HFIX=os.path.dirname(os.path.abspath(__file__))+'/hfix/'; OV={}
 @functools.lru_cache(60000)
 def raw(v):
+    if v in OV: return OV[v]
+    if os.path.exists(HFIX+v+'.cpp'): return open(HFIX+v+'.cpp').read()
+    return raw0(v)
+def raw0(v):
     p=Q+v+'/candidate.cpp'
     if os.path.exists(p): return open(p,errors='replace').read().replace('\r','')
     t=copies().get(v)
@@ -389,6 +398,8 @@ def adapter(u,d,f):
     hd=re.sub(r'\[\[\w+\]\]|\bextern\b\s*("C")?|\b(inline|__inline)\b','',head[:i]).strip()
     st='' if d['cls'] else 'static '
     if hd.startswith('static '): hd=hd[7:]; st='static '
+    if BYTES and R=='bool' and FR!='bool' and not isptr(FR) and not isref(FR) and words(FR)!=['void'] and not ctor and not dtor and set(words(FR))<=set(BI) and not set(words(FR))&{'float','double'} and not re.search(r'(?<![\w])'+re.escape(dn)+r'\b(?!\s*\()',u['text'].replace(d['txt'],'')) and re.match(r'bool\b',hd) and body.startswith('return (bool)'):
+        hd='unsigned char'+hd[4:]; body='return (unsigned char)'+body[13:]
     return f'{st}__forceinline {hd}({", ".join(parts)}) {head[j:].strip()} {{ {body} }}'.replace('  ',' ')
 
 def stub_asserts(u):
@@ -402,7 +413,9 @@ def stub_asserts(u):
         else: o.append(f'#define {n}{p} ((void)0)')
     return o
 
+BYTES=True
 PLACE=re.compile(r'^(sub|g|unk|func)_0*[0-9A-Fa-f]{6,}')
+MASKS='static const int g_dwBitMasks[32] = {'+', '.join('0x%X'%(1<<i) for i in range(31))+', (int)0x80000000};'
 class Draft:
     asserts=False
     def __init__(self,rva,dva,fmap,gmap,relname,inline,maxdepth=9,budget=60000):
@@ -440,8 +453,11 @@ class Draft:
         else: r=f'(*({o}*){"" if T.endswith("[]") else "&"}{nn})'
         return r,fw+dcl
     PLAIN=False
+    WIDE=__import__('os').environ.get('WIDE','1')=='1'
+    FV='1'
     def treefunc(self,u,d,nn,m):
         e=self.tree(m,'f'); C=self.TREE
+        if '...' in d['txt']: return None
         if not e or not e.get('proto'): return self.dropfunc(u,d,nn,m)
         txt=re.sub(r'(?<!\w)'+re.escape(d['name'])+r'(?!\w)',nn,d['txt'])+';'
         g=C.prototype(txt,{})
@@ -462,6 +478,7 @@ class Draft:
         ty=[ret]+ps
         if any(isclass(T,()) and words(T)!=['void'] and not isptr(T) and not isref(T) for T in ty): return dif
         if isref(ret) or isref(S['ret']) or isclass(S['ret'],u['enums']): return dif
+        if self.WIDE and int(m,16)<0x1414D0000 and any(isptr(PP[i][0]) and PP[i][0].replace(' ','')!='void*' and not isptr(Q) and re.fullmatch(r'(?:unsigned |signed )?(?:int|short|char)|bool|long|unsigned long|unsigned',Q.strip()) for i,Q in zip(ix,ps)): return dif
         fw=dict.fromkeys(x for T in ty for x in words(T) if x not in BI and x not in SCAL and x not in u['enums'])
         try: A=', '.join(conv(f'a{i}',PP[i][0],Q,u['enums'],(),Q) for i,Q in zip(ix,ps))
         except Bad: return dif
@@ -537,9 +554,26 @@ class Draft:
                     a=splitargs(t[m.start(3)+1:j-1])
                     if m[2]=='BC_ASSERT_CAPTURE': a=a[1:]
                     if not a or not re.match(r'\s*;',t[j:]): continue
+                    if not root and not getattr(self,'KEEPAS',0) and (v,f'D2_ASSERT({a[0]});') in NOAS: continue
                     ed.append((m.start(2),j,f'D2_ASSERT({a[0]})')); self.halt=True
+            conv0={x[0] for x in ed}; dead=[]
+            if 'BC_ASSERT' in t:
+                for m in re.finditer(r'\b(BC_ASSERT\w*)(\()',t):
+                    if 'VERIF' in m[1] or m[1] not in u['asserts'] or m.start() in conv0 or t[t.rfind('\n',0,m.start())+1:m.start()].lstrip().startswith('#'): continue
+                    try: dead.append((m.start(),closing(t,m.start(2))))
+                    except Bad: pass
+            def unused(d):
+                n=d['name'].split('::')[-1]; k=0
+                if not dead or not re.fullmatch(r'\w+',n): return False
+                for m in re.finditer(r'(?<!\w)'+n+r'(?!\w)',t):
+                    if d['a']<=m.start()<d['b']: continue
+                    if any(a<=m.start()<b for a,b in dead): k+=1; continue
+                    return False
+                return k>0
             for d in u['decls']:
                 if d['kind']=='?': continue
+                if d['kind']!='g' and not d['cls'] and '::' not in d['name'] and unused(d):
+                    ed.append((d['a'],d['b'],'')); continue
                 if d['kind']=='g':
                     if d['cls'] : continue
                     nn,m=self.rename(d['name'],d['va'],'g')
@@ -562,7 +596,7 @@ class Draft:
                     continue
                 if va=='143A72220' and re.search(r'\\\\Source\\\\D2',raw(v)):
                     if 'exit' in [x['name'] for x in u['decls']]: raise Bad('own exit')
-                    self.halt=True; ed.append((d['a'],d['b'],f'#define {d["name"]}(...) {HALT}')); gone.append(d['name']); continue
+                    self.halt=self.halt or self.asserts if hasattr(self,'halt') else self.asserts; ed.append((d['a'],d['b'],f'#define {d["name"]}(...) '+(HALT if self.asserts else '((void)0)'))); gone.append(d['name']); continue
                 if va==LOGF:
                     nn='sub_0000000140B57020'; self.ext[nn]=(va,'f'); w='LogWrite' if d['name']!='LogWrite' else 'LogWrite_'
                     ren[d['name']]='LogRelease'
@@ -662,16 +696,20 @@ class Draft:
         dirs=list(dict.fromkeys(d for d in self.dirs if not d.startswith('lang')))
         std=[d for d in dirs if d.startswith('std')][:1]
         o=[f'// iblis: {d}' for d in std+[d for d in dirs if not d.startswith('std')]]
+        zz=t+''.join(self.blocks)+''.join(self.glob)
+        if '__m128' in zz and not any('intrin' in x for x in self.inc): self.inc.append('<emmintrin.h>')
+        if 'va_start' in zz and not any('stdarg' in x for x in self.inc): self.inc.append('<stdarg.h>')
         inc=list(dict.fromkeys(self.inc)); w2=[x for x in inc if x.lower().strip('<>"') in('winsock2.h','ws2tcpip.h')]
         if w2 and any('indows.h' in x for x in inc): inc=['<winsock2.h>']+[x for x in inc if 'insock2.h' not in x.lower()]
         o+=[f'#include {x}' for x in inc]
         if self.place: o.append('struct Rel_Place {};\n__forceinline void* operator new(unsigned long long, Rel_Place, void* p) { return p; }\n__forceinline void operator delete(void*, Rel_Place, void*) {}')
         if 'D2HALT_()' in t or any('D2HALT_()' in x for x in self.blocks): self.halt=True; 
         if getattr(self,'halt',False): o.append('#include "D2Assert.h"')
-        if getattr(self,'halt',False) and ('D2HALT_()' in t or any('D2HALT_()' in x for x in self.blocks)): o.append('#define D2HALT_() (FOG_DisplayHalt(6, "", FOG_GetReturnAddress(), 0), exit(-1))')
+        if getattr(self,'halt',False) and ('D2HALT_()' in t or any('D2HALT_()' in x for x in self.blocks)): o.append('#define D2HALT_() (FOG_DisplayHalt(6, "", FOG_GetReturnAddress(), 0), exit(-1))' if self.asserts else '#define D2HALT_() ((void)0)')
         o+=list(self.glob)
         z=''.join(self.blocks)+t
         if 'D2AssertSite' in z: o.append('struct D2AssertSite;'); z=re.sub(r'\bstruct D2AssertSite\s*\{[^}]*\};','',z)
         z=self.consts(z)
+        z=re.sub(r'extern int g_dwBitMasks\[\];',MASKS,z)
         hd=f'// The Debug build\'s source for this function (Iblis-2R-Debug 0x{self.dva}) with the calls the Release build inlines\n// written out; the asserts exist only in the Debug build.\n'
-        return hd+'\n'.join(o)+'\n'+z
+        return fixvoid.fix(hd+'\n'.join(o)+'\n'+z,self.FV)[0]

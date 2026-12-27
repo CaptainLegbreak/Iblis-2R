@@ -6010,6 +6010,14 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **Trailing arguments**: the Release prototype in the tree often has fewer parameters than the Debug one (allocators, unused flags, stack arguments). Take the tree's and leave the rest out.
 - **`_mm_mfence()` in the inlined std::atomic store** sits in an arm that never runs. Leave it out: the code is the same.
 - **Members move**: a D2 struct is often 4 or 8 bytes shorter in Release (no debug tag). One shift for all members past a point often settles it.
+- **Members that moved, read from the image's own accesses**: ItemData fields from 0x1C on are 8 lower; the game record from 0x1D8 on 8 lower (0x21E0 is 0x21D8); the room pointer 0xB0 is 0xA8.
+  `contrib/debugdraft/hfix/` has 78 small helpers with the Release offsets.
+- **Data table getter** (Debug 0x140924590, Release data at 0x141D259C0): the table slots are 16 bytes, `g_aDataTables[nArg1].pDataTables`, with an index check 1..3.
+- **A callee declared `bool` whose body returns an integer**: Release callers use the byte as it is. Declare it `unsigned char` in the caller's unit.
+- **A void wrapper drops a value**: when the Release code keeps rax over a call that the Debug source calls `void`, give the wrapper (and the ones around it) the callee's return type.
+- **Pairs with a wrong callee**: when the Debug callee takes more register arguments than the call sites in the image set, the link is wrong or the argument is dropped. `p8.json` corrects 335 of them.
+- **Unused locals, `x = x;`, empty `do {} while (0)`** from the Debug source come back from the verifier. `contrib/debugdraft/clean.py VA` removes them one at a time and keeps what still compares EQUAL;
+  `w4.py FILE` lists what `/W4` says.
 
 ### Direct3D 12 device functions (0x1409A0000 to 0x1409EF000), chat 2r-k7wd, 2026-12-27
 - **Compile every new source under both standards first.** In 0x1409B3DF0 one callee-saved register differed and 90 source forms did not move it; `// iblis: std:c++17` alone did.

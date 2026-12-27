@@ -45,6 +45,8 @@ def has_static(v):
 def haltin(rva): return any(x[3]==0x14074FB60 for x in judge.odec(rva))
 class Ctx:
     nosoft=False
+    nofull=False
+    asv=None
     known=None
     def __init__(s):
         s.pairs=load(); s.soft=set(maps()['f']); s.calls=relcalls(); s.ds=dsizes(); s.names=names(); m=maps(); m1=json.load(open(HOME+'/s1maps.json')) if os.path.exists(HOME+'/s1maps.json') else dict(f={},g={}); m=dict(f=dict(m1['f'],**m['f']),g=dict(m1['g'],**m['g']))
@@ -55,17 +57,24 @@ class Ctx:
         s.fmap.update(m['f'])
         if os.path.exists(HOME+'/p5.json'):
             p5=json.load(open(HOME+'/p5.json')); rs=set(p5); s.fmap={d:r for d,r in s.fmap.items() if r not in rs}; s.fmap.update({d:r for r,(d,x,e) in p5.items()})
-        s.fmap.update({d:r for r,d in s.pairs.items()}); s.gmap=dict(json.load(open(HOME+'/p2g.json'))) if os.path.exists(HOME+'/p2g.json') else {}; s.gmap.update(m['g']); s.known=set(s.fmap.values())|{'14074FB60','14074FF70','1414E7F88','1414DFC2C','1414DFC8C'}
+        s.fmap.update({d:r for r,d in s.pairs.items()});
+        s.p6=json.load(open(HOME+'/p6.json')) if os.path.exists(HOME+'/p6.json') else {}; s.fbase=dict(s.fmap); s.fmap.update(s.p6)
+        for d,r in (json.load(open(HOME+'/p8.json')) if os.path.exists(HOME+'/p8.json') else {}).items():
+            if r: s.fmap[d]=r
+            else: s.fmap.pop(d,None)
+        s.gmap=dict(json.load(open(HOME+'/p2g.json'))) if os.path.exists(HOME+'/p2g.json') else {}; s.gmap.update(m['g']); s.gmap.pop('149992968',None); s.gmap.update({'149E90AD0':'141D259C0'}); s.known=set(s.fmap.values())|{'14074FB60','14074FF70','1414E7F88','1414DFC2C','1414DFC8C'}
         s.inl={v for v,(z,n) in json.load(open(HOME+'/inl.json')).items() if n>=4 and z>=.6*n} if os.path.exists(HOME+'/inl.json') and not os.environ.get('NOINL') else set()
     def draft(s,rva,dva,T,keep=(),force=(),fx=None,gx=None,asserts=None):
-        fm=s.fmap
+        # T = base + 10000*flags: 1 without p6.json, 2 small budget, 4 helper asserts kept
+        fl=T//10000; T%=10000
+        fm=s.fbase if fl&1 else s.fmap
         if s.nosoft: fm={d:r for d,r in fm.items() if d not in s.soft}
         if fx: fm=dict(fm,**fx)
         gm=dict(s.gmap,**gx) if gx else s.gmap
         rc=s.calls.get(rva,set()); order={}
-        if s.known is None or s.nosoft or fx: kn=set(fm.values())
+        if s.known is None or s.nosoft or fx or fl&1: kn=set(fm.values())
         else: kn=s.known
-        full=T<4000 and T!=40 and not(rc-kn)
+        full=T<4000 and T not in(40,101) and not s.nofull and not(rc-kn)
         def inline(v,depth):
             r=inline0(v,depth)
             if r: order[v]=min(depth,order.get(v,99))
@@ -82,8 +91,10 @@ class Ctx:
             if not full and has_static(v): return False
             return sz<=(4000 if full else T)
         o=FN.get(va_key(rva),{}).get('size',0) or gen.length(dva)//3
-        d=gen.Draft(rva,dva,fm,gm,s.names.get,inline,budget=gen.length(dva)+(4*o+500 if os.environ.get('SMALL') else 12*o+3000))
+        d=gen.Draft(rva,dva,fm,gm,s.names.get,inline,budget=gen.length(dva)+(4*o+500 if os.environ.get('SMALL') or fl&2 else 12*o+3000))
+        asserts=s.asv if asserts is None else asserts
         d.asserts=haltin(rva) if asserts is None else asserts
+        d.KEEPAS=bool(fl&4)
         t=d.text(); d.order=order
         return d,t
 def compile_all(ps):
@@ -99,7 +110,7 @@ C=None
 def job(a):
     """[(rva,dva,T,tag)...] one batch -> results"""
     k,items=a
-    d=f'{W}/c'; os.makedirs(d,exist_ok=True)
+    d=os.environ.get('WC') or f'{W}/c'; os.makedirs(d,exist_ok=True)
     out=[];srcs={};old={}
     for it in items:
         rva,dva,T=it[:3]; keep,force=(it[3],it[4]) if len(it)>3 else ((),())

@@ -81,3 +81,34 @@ def unused(src,rva):
         T,n=gen.param(p)
         if not n or not re.search(r'(?<!\w)'+re.escape(n)+r'(?!\w)',body): un.append(k)
     return un,ps,(m.end()+i+1,m.end()+j-1)
+STR=re.compile(r'^struct (?:alignas\(\d+\) )?(\w+)(?: : [^\n{]+)?\n\{\n(.*?)^\};',re.M|re.S)
+def pads(src,ch,cap=24):
+    """one struct at a time: the pads and virtual slots in front of a member whose offset is not the original's"""
+    out=[]
+    for (u,v),_ in ch.most_common(4):
+        d=v-u; W=[]
+        for m in STR.finditer(src):
+            off=[int(x,16) for x in re.findall(r'//\s*\+?0x([0-9A-Fa-f]+)',m[2])]
+            vs=list(re.finditer(r'^[ \t]*virtual [^\n;]*;\n',m[2],re.M)); k=abs(d)//8
+            if d%8==0 and len(vs)*8>=u:
+                a=m.start(2)
+                fr=[x for x in vs if re.search(r'\(\);',x[0])]
+                if d<0 and len(fr)>=k: W.append((1,m[1],src[:a+fr[0].start()]+src[a+fr[k-1].end():]))
+                if d>0: W.append((1,m[1],src[:a+vs[0].start()]+''.join(f'    virtual void SlotX{i}();\n' for i in range(k))+src[a+vs[0].start():]))
+            ps=list(PAD.finditer(m[2]))
+            for i,p in enumerate(ps):
+                n=int(p[2],0)+d
+                if n<0: continue
+                nx=re.search(r'//\s*\+?0x([0-9A-Fa-f]+)',m[2][p.end():]); o=int(nx[1],16) if nx else None
+                if o is None or o>u+abs(d): continue
+                a=m.start(2)+p.start(); b=m.start(2)+p.end()
+                W.append((0 if o in(u,v) else 2+abs(u-o)/65536,m[1],src[:a]+p[1]+'0x%X'%max(n,1)+p[3]+src[b:] if n else src[:a]+src[b:]))
+                if d>0:
+                    for f in re.finditer(r'(?m)^[ \t]+(void\*|long long|unsigned long long|int|unsigned int) (\w+);[^\n]*\n',src[b:m.end(2)]):
+                        if (4 if 'int' in f[1] else 8)!=d or len(re.findall(r'(?:->|\.)'+f[2]+r'\b',src)): continue
+                        W.append((1,m[1],src[:a]+p[1]+'0x%X'%n+p[3]+src[b:b+f.start()]+src[b+f.end():])); break
+                if i+1<len(ps):
+                    q=ps[i+1]; c=m.start(2)+q.start(); e=m.start(2)+q.end()
+                    W.append((1 if o in(u,v) else 3,m[1],src[:a]+(p[1]+'0x%X'%n+p[3] if n else '')+src[b:c]+(q[1]+'0x%X'%(int(q[2],0)-d)+q[3] if int(q[2],0)>d else '')+src[e:]))
+        W.sort(key=lambda x:x[0]); out+=[(f'pad:{n}:{d}',t) for _,n,t in W[:cap//2]]
+    return out[:cap]

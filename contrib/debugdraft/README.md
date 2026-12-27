@@ -9,6 +9,12 @@ The scripts turn the Debug source of a function and of everything the Release bu
 - `clb.py res.json out.jsonl lo hi maxsize secs`: which callees stay calls, then small rewrites (`dmut.py`, `contrib/automut.py`). Of the 67 best drafts tried first, 14 ended EQUAL.
 - `near.py`: compares with `tools/match.py`, adds the address markers it asks for.
 - `argset.py`: which argument slots the image's call sites set, per callee.
+- `best.py`, `go.sh`, `clb.py`, `subc.sh`: the round: best draft per function, compare the near ones, climb from the rest, submit what is EQUAL.
+- `p7.py`, `p8mk.py`: test other links between a Debug callee and the image by redrafting its users. Results: `p6.json`, `p8.json`.
+- `ofv.py`, `ofix.py`: vote on moved members over all drafts, write helpers with the new offsets into `hfix/`.
+- `astest.py`: which asserts inside helpers are gone in Release (`nas.json`); `nohalt.json` lists open functions with no halt at all.
+- `w4.py`, `clean.py`: unused locals and other leftovers of the Debug source.
+- `sub.py CHAT VA...`: tidy, clean, check, claim and submit from `fin/`.
 - `refused.py FILE...`: lists source forms the owner refuses. Run it before submit.py.
 
 The paths at the top of the files are of the chat that wrote them (`/home/claude/s/rfd`): change them first. They also need `ev2.pkl` (ev2.py) and the maps conf.py writes.

@@ -1,8 +1,8 @@
 """Rewrites that carry a debug-build source over to the release build (what the two builds differ in)."""
 import re
 JS=re.compile(r'(\((?:const char|void|char const|char)\s*\*\)\s*)?L?"D:(?:[^"\\]|\\.)*"(\s*,\s*)((?:\([\w \*]+\)\s*)?\d+|0x[0-9A-Fa-f]+)?(\s*,\s*(?:\([\w \*]+\)\s*)?"(?:[^"\\]|\\.)*")?')
-FLD=re.compile(r'^([ \t]+)(unsigned char|bool|char|int|unsigned int|short|unsigned short|float|long long|void\*)([ \t]+)(\w+)(;[ \t]*//[ \t]*\+?0x[0-9A-Fa-f]+[^\n]*)$',re.M)
-ALT={'unsigned char':['bool','char'],'bool':['unsigned char'],'char':['bool','unsigned char'],'int':['unsigned int'],'unsigned int':['int'],'short':['unsigned short'],'unsigned short':['short']}
+FLD=re.compile(r'^([ \t]+)(unsigned char|bool|char|int|unsigned int|short|unsigned short|float|unsigned long long|long long|void\*)([ \t]+)(\w+)(;[ \t]*//[ \t]*\+?0x[0-9A-Fa-f]+[^\n]*)$',re.M)
+ALT={'unsigned char':['bool','char'],'bool':['unsigned char'],'char':['bool','unsigned char'],'int':['unsigned int'],'unsigned int':['int'],'short':['unsigned short'],'unsigned short':['short'],'long long':['unsigned long long'],'unsigned long long':['long long']}
 STM=re.compile(r'^([ \t]+)((?!return\b|break\b|case\b|default\b|else\b|goto\b|struct\b|typedef\b|using\b|virtual\b|extern\b|static\b|do\b|\}|\{|#|//)[^\n{}]*;)[ \t]*(//[^\n]*)?$',re.M)
 def bodies(t):
     """spans of function bodies (outermost { after a ')' )"""
@@ -38,6 +38,15 @@ def dm(t,main=0):
         add('nohalt',H.sub('((void)0)',t))
         if len(hs)>1:
             for i,m in enumerate(hs): add('nohalt%d'%i,t[:m.start()]+'((void)0)'+t[m.end():])
+    A=list(re.finditer(r'(?m)^[ \t]*D2_ASSERT\(.*\);$',t))
+    if A:
+        for i,m in enumerate(A[:40]): add('noas:%d'%i,t[:m.start()]+t[m.end():])
+        S=re.findall(r'(?m)^namespace (dbg_\w+)',t)
+        for ns in S:
+            i=t.find('namespace '+ns); j=t.find('\nnamespace ',i+5); j=len(t) if j<0 else j
+            if t.count('D2_ASSERT(',i,j)>1: add('noasf:'+ns,t[:i]+re.sub(r'(?m)^[ \t]*D2_ASSERT\(.*\);$','',t[i:j])+t[j:])
+    if 'D2_ASSERT(' in re.sub('BC_ASSERT','',t):
+        for i,m in enumerate(list(re.finditer(r'(?m)^([ \t]*)BC_ASSERT\(([^",]*(?:\([^()"]*\))?[^",]*)\);$',t))[:40]): add('as:%d'%i,t[:m.start()]+m[1]+'D2_ASSERT('+m[2]+');'+t[m.end():])
     B=bodies(t); inb=lambda a: any(x<a<y for x,y in B)
     for m in FLD.finditer(t):
         if inb(m.start()): continue
@@ -49,10 +58,26 @@ def dm(t,main=0):
     # parameters / return types of the inlined ones
     for a,b in B:
         h=t.rfind('\n',0,t.rfind(')',0,a))+1; sig=t[h:a]
-        for m in re.finditer(r'\b(unsigned char|bool|unsigned int|int|char)\b(?! \*|\*)',sig):
-            if m[1]=='int' and sig[:m.start()].endswith('unsigned '): continue
-            for q in ALT[m[1]]: add('sig:%s:%s'%(m[1],q),t[:h+m.start()]+q+t[h+m.end():])
+        for m in re.finditer(r'\b(unsigned char|bool|unsigned int|int|char|unsigned long long|long long)\b(?! \*|\*)',sig):
+            if m[1] in('int','char','long long') and sig[:m.start()].endswith('unsigned '): continue
+            for q in ALT[m[1]]:
+                x=t[:h+m.start()]+q+t[h+m.end():]; add('sig:%s:%s'%(m[1],q),x)
+                # the declaration with it (members, forward declarations)
+                fn=re.search(r'(~?\w+)\s*\(',sig); 
+                if not fn: continue
+                i=sig[fn.end():m.start()].count(',') if m.start()>=fn.end() else -1
+                def dec(k):
+                    P=k[2].split(',')
+                    if i<0: return re.sub(r'(?<!\w)(?<!unsigned )'+m[1]+r'(?!\w)',q,k[1],count=1)+k[2]+k[3]
+                    if i<len(P): P[i]=re.sub(r'(?<!\w)(?<!unsigned )'+m[1]+r'(?!\w)',q,P[i],count=1)
+                    return k[1]+','.join(P)+k[3]
+                y=re.sub(r'^((?!static __forceinline)[^\n(]*(?<![\w:])'+re.escape(fn[1])+r'\()([^()\n]*)(\)(?: const)?;)',dec,x,flags=re.M)
+                if y!=x: add('sigd:%s:%s'%(m[1],q),y)
         body=t[a:b]
+        for m in re.finditer(r'^[ \t]+(?:const )?(unsigned char|bool|unsigned int|int|char|unsigned long long|long long|short|unsigned short)(?= \w+(?: =[^=]|;))',body,re.M):
+            for q in ALT[m[1]]: add('loc:%s:%s'%(body[m.end():m.end()+12].strip(),q),t[:a+m.start(1)]+q+t[a+m.end(1):])
+        for m in re.finditer(r'\((int|unsigned int|unsigned long long|long long|unsigned char|bool)\)(?=[\w(*])',body):
+            for q in ALT[m[1]][:1]: add('cast:%d'%m.start(),t[:a+m.start(1)]+q+t[a+m.end(1):])
         for m in re.finditer(r'(?<![\w.>)\]])(\(?[\w.>\[\]-]+(?:\([^()]*\))?) ([+*&|^]|==|!=) ([\w.>\[\]-]+(?:\([^()]*\))?\)?)(?![\w.\[(>-])',body):
             x,op,y=m.groups()
             if x.count('(')!=x.count(')') or y.count('(')!=y.count(')'): continue
@@ -65,6 +90,30 @@ def dm(t,main=0):
                 n=re.match(r'.*?(\w+)(?: =[^=]|;)',p[2]); 
                 if n and re.match(r'(?:const |unsigned |struct )*[\w:<>\*]+[ \*&]+\w+( =|;)',p[2]) and re.search(r'\b'+n[1]+r'\b',q[2]): continue
                 add('swp:'+p[2][:25],t[:a+p.start()]+q[0]+'\n'+p[0]+t[a+q.end():])
+        # a statement moved further within its run
+        run=[]
+        for x in ls+[None]:
+            if x and run and run[-1].end()+1==x.start() and run[-1][1]==x[1] and not re.match(r'\s*(return|break|goto|case|continue)',x[2]): run.append(x); continue
+            if len(run)>2:
+                S=[r[0] for r in run]
+                for i in range(len(S)):
+                    for j in range(len(S)):
+                        if abs(i-j)<2: continue
+                        n=re.match(r'(?:const |unsigned |struct )*[\w:<>\*]+[ \*&]+(\w+)(?: =|;|\[)',run[i][2])
+                        if n and any(re.search(r'\b'+n[1]+r'\b',q) for q in S[i+1:j+1]): continue
+                        Q=S[:i]+S[i+1:]; Q.insert(j,S[i]); add('mv:%d:%d:'%(i,j)+run[i][2][:20],t[:a+run[0].start()]+'\n'.join(Q)+t[a+run[-1].end():])
+            run=[x] if x else []
         for m in re.finditer(r'if \(!(\w[\w.>()-]*)\)\n([ \t]*)(\{(?:[^{}]|\{[^{}]*\})*\})\n\2else\n\2(\{(?:[^{}]|\{[^{}]*\})*\})',body):
             add('ifs',t[:a+m.start()]+f'if ({m[1]})\n{m[2]}{m[4]}\n{m[2]}else\n{m[2]}{m[3]}'+t[a+m.end():])
+        # a value that the last call gives and a void function drops
+        m=re.search(r'^([ \t]+)([\w:]+\([^\n{}]*\));\n\s*\}$',body,re.M)
+        if m and re.search(r'\bvoid ',sig) and not re.search(r'\breturn\b',body):
+            k=sig.index('void ') if 'void ' in sig else -1
+            if k>=0 and k<sig.find('('):
+                for q in ('int','void*'):
+                    n=re.search(r'(\w+)\s*\(',sig); x=t[:h]+sig.replace('void ',q+' ',1)+body[:m.start()]+m[1]+'return '+('' if q=='int' else '(void*)')+m[2]+';'+body[m.end(2)+1:]+t[b:]
+                    add('vret:'+q,re.sub(r'(?m)^([^\n(]*)\bvoid (?=[\w:]*\b'+n[1]+r'\([^\n]*\);)',lambda z:z[1]+q+' ',x) if n else x)
+    for a,b in (('memcpy','memmove'),('memmove','memcpy')):
+        for i,m in enumerate(list(re.finditer(r'\b'+a+r'\(',t))[:12]):
+            if inb(m.start()): add(f'mem:{a}{i}',t[:m.start()]+b+t[m.start()+len(a):])
     return out

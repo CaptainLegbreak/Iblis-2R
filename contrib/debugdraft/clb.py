@@ -54,11 +54,17 @@ class Cl:
             if e: (f if e[1]=='f' else g)[e[0]]='%09X'%max(c,key=c.get)
         return f,g,l['uo'],l['ua']
     def stageA(s):
-        x=s.x; best=None
+        x=s.x; best=None; gen.Draft.FV='1'
         c=[]
-        for T,ns in ((x['T'],False),(x['T'],True),(40,False),(120,False),(1200,False)):
-            RR.C.nosoft=ns; D,t=s.draft((),(),T); c.append((T,D,t,ns))
-        r=s.ev([z[2] for z in c]); i=min(range(len(c)),key=lambda i:r[i]); T,D,t,ns=c[i]; RR.C.nosoft=ns; sc=r[i]; keep=(); s.hist=[('T%d%s'%(T,'n'*ns),sc)]
+        for T,ns,nf,av in ((100,0,0,None),(20100,0,0,None),(10100,0,0,None),(10101,0,0,None),(40100,0,0,None),(100,1,0,None),(100,0,1,None),(100,0,1,False),(100,1,1,False),(40,0,0,None),(40,0,0,False),(120,0,1,None),(300,0,1,None),(300,0,1,False),(1200,0,1,None)):
+            RR.C.nosoft=bool(ns); RR.C.nofull=bool(nf); RR.C.asv=av; D,t=s.draft((),(),T); c.append((T,D,t,(bool(ns),bool(nf),av)))
+        r=s.ev([z[2] for z in c]); i=min(range(len(c)),key=lambda i:r[i]); T,D,t,ns=c[i]; RR.C.nosoft,RR.C.nofull,RR.C.asv=ns; sc=r[i]; keep=(); s.hist=[('T%d%s%s%s'%(T,'n'*ns[0],'p'*ns[1],'a' if ns[2] is False else ''),sc)]
+        if D and sc>0:
+            fv=[]
+            for q in ('','12','2'):
+                gen.Draft.FV=q; fv.append((q,)+s.draft((),(),T))
+            q=s.ev([z[2] for z in fv]); gen.Draft.FV='1'
+            if min(q)<sc: k=q.index(min(q)); sc=q[k]; gen.Draft.FV,D,t=fv[k]; s.hist.append(('fv'+fv[k][0],sc))
         while sc>0 and time.time()<s.end and D and D.order:
             vs=sorted(D.order,key=lambda v:(D.order[v],-gen.length(v)))[:48]
             c=[(v,)+s.draft(keep+(v,),(),T) for v in vs]; r=s.ev([z[2] for z in c])
@@ -100,6 +106,7 @@ def fix(s,t):
             ch,same=offs.deltas(a,q); t2,n1=offs.shift(t,ch,same); c2,s2=offs.imms(a,q); t3,n2=offs.lits(t2,c2,s2)
             if n1: out.append(('moved',t2))
             if n2: out.append(('const',t3))
+            out+=offs.pads(t,ch)
             if n2 and n1: out.append(('const only',offs.lits(t,c2,s2)[0]))
     try: U=offs.unused(t,s.v)
     except Exception: U=None
@@ -108,14 +115,14 @@ def fix(s,t):
         for k in range(1,min(3,len(un)+1)):
             for S in itertools.combinations(un,k):
                 if min(S)<=3: out.append(('drop%s'%(S,),t[:h0]+', '.join(q for i,q in enumerate(ps) if i not in S)+t[h1:]))
-    return out[:14]
+    return out[:32]
 def stageB(s,lim=160):
     rnd=random.Random(int(s.v,16)); t,sc=s.t,s.sc; stall=0
     while sc>0 and time.time()<s.end:
         F=fix(s,t); r=s.ev([x for _,x in F])
         if r and min(r)<sc: i=r.index(min(r)); sc=r[i]; t=F[i][1]; s.hist.append((F[i][0],sc)); continue
         M=allmuts(t,s.v); 
-        D=[m for m in M if re.match(r'files|str|nohalt|fld|del|sig|com|swp|padd|ifs|inl',m[0])]; O=[m for m in M if m not in D]
+        D=[m for m in M if re.match(r'files|str|noas|as|nohalt|fld|loc|cast|del|sig|com|swp|mv|padd|ifs|inl|vret|mem',m[0])]; O=[m for m in M if m not in D]
         rnd.shuffle(O); rnd.shuffle(D); M=(D[:lim]+O)[:lim+60]
         r=s.ev([x for _,x in M])
         if not r or min(r)>=sc: break
@@ -134,7 +141,9 @@ def one(a):
     x,secs,mb=a; t0=time.time()
     s=Cl(x,secs)
     try:
-        sc=s.stageA()
+        if x.get('src0'):
+            s.t=x['src0']; s.D=None; s.keep=x.get('keep',()); s.T=x.get('T'); s.sc=sc=s.ev([s.t])[0]; s.hist=[('from',sc)]
+        else: sc=s.stageA()
         if s.t is None: return dict(r=x['r'],err='nodraft')
         # redraft with what was found
         a0=s.sc
@@ -160,7 +169,14 @@ def one(a):
     finally:
         import shutil; shutil.rmtree(s.d,ignore_errors=True)
 if __name__=='__main__':
-    xs=[x for x in json.load(open(sys.argv[1])) if 'ratio' in x]; lo,hi,mx,secs=[float(q) for q in sys.argv[3:7]]; J=int(os.environ.get('JOBS','4'))
+    if sys.argv[1].endswith('l'):
+        B={}
+        for l in open(sys.argv[1]):
+            y=json.loads(l)
+            if y.get('src') and y.get('sc',99)<=float(os.environ.get('RS','10')): y['src0']=y['src']; y['ratio']=1-y['sc']/200; B[y['r']]=y
+        xs=list(B.values())
+    else: xs=[x for x in json.load(open(sys.argv[1])) if 'ratio' in x]
+    lo,hi,mx,secs=[float(q) for q in sys.argv[3:7]]; J=int(os.environ.get('JOBS','4'))
     done=json.load(open('done.json')); out=sys.argv[2]; had=set()
     if os.path.exists(out): had={json.loads(l)['r'] for l in open(out)}
     xs=[x for x in xs if lo<=x['ratio']<hi and x['osize']<=mx and x['r'] not in done and x['r'] not in had]; xs.sort(key=lambda x:x['osize']*(1.05-x['ratio']))
