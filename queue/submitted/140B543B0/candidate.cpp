@@ -13,40 +13,58 @@ extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int 
 unsigned long long sub_0000000140AC9A80(char* pDest, unsigned long long nSize, const char* pSource);   // 0x0000000140AC9A80
 unsigned long long sub_0000000140B50430(char* pBuffer, unsigned long long nBufferSize, int nValue);   // 0x0000000140B50430
 
-static inline unsigned long long AppendInt_140B543B0(char* pBuffer, unsigned long long nSize, int nValue)
+// Writes a number and returns its length; the text is cut to nothing when it doesn't fit.
+inline unsigned long long AppendValue(char* pBuffer, unsigned long long nSize, const int& nValue)
 {
-    unsigned long long nLength = sub_0000000140B50430(pBuffer, nSize, nValue);
+    const unsigned long long nLength = sub_0000000140B50430(pBuffer, nSize, nValue);
     if (nSize)
         pBuffer[nLength < nSize ? nLength : 0] = '\0';
     return nLength;
 }
 
-template <typename T> static inline const T& Min_140B543B0(const T& a, const T& b)
+inline unsigned long long AppendEnd(char* pBuffer, unsigned long long nSize)
 {
-    return b < a ? b : a;
+    if (nSize)
+        pBuffer[0] = '\0';
+    return 0;
+}
+
+inline unsigned long long AppendRest(char* pBuffer, unsigned long long nSize, const int& nValue)
+{
+    const unsigned long long nLength = AppendValue(pBuffer, nSize, nValue);
+    if (nLength < nSize)
+    {
+        pBuffer += nLength;
+        nSize -= nLength;
+    }
+    else
+        nSize = 0;
+    return nLength + AppendEnd(pBuffer, nSize);
+}
+
+// Writes a text and a number one after the other into a buffer that the caller names by reference.
+inline unsigned long long MultiToString(char* const& pBuffer, unsigned long long nSize, const char* szText, const int& nValue)
+{
+    char* pOut = pBuffer;
+    const unsigned long long nLength = sub_0000000140AC9A80(pOut, nSize, szText);
+    if (nLength < nSize)
+    {
+        pOut += nLength;
+        nSize -= nLength;
+    }
+    else
+        nSize = 0;
+    return nLength + AppendRest(pOut, nSize, nValue);
 }
 
 // 0x0000000140B543B0
-unsigned long long sub_0000000140B543B0(char* pBuffer, unsigned long long nSize, unsigned long nError)
+unsigned long long sub_0000000140B543B0(char* pBuffer, unsigned long long nSize, int nError)
 {
     wchar_t* pWide = (wchar_t*)_alloca(nSize * sizeof(wchar_t));
     unsigned long nLength = FormatMessageW(0x1200, nullptr, nError, 0, pWide, (unsigned long)nSize, nullptr);
     if (!nLength)
     {
-        unsigned long long nPrefix = sub_0000000140AC9A80(pBuffer, nSize, "Unknown Error: ");
-        if (nPrefix < nSize)
-        {
-            pBuffer += nPrefix;
-            nSize -= nPrefix;
-        }
-        else
-        {
-            nSize = 0;
-        }
-        unsigned long long nNumber = AppendInt_140B543B0(pBuffer, nSize, nError);
-        if (nNumber < nSize)
-            pBuffer[nNumber] = '\0';
-        return nNumber + nPrefix;
+        return MultiToString(pBuffer, nSize, "Unknown Error: ", nError);
     }
 
     if (nLength >= 3 && pWide[nLength - 3] == L'.')
