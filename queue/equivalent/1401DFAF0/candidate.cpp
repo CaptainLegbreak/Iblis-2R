@@ -164,10 +164,10 @@ inline void CMSG_Send15(unsigned char nHeader, int nItemId, int nContainerId, in
 {
     ItemToContainerPacket_1401DFAF0 tPacket;
     tPacket.nHeader = nHeader;
-    tPacket.nItemId = nItemId;
     tPacket.nContainerId = nContainerId;
-    tPacket.nInvPage = nInvPage;
     tPacket.nContainerPos = nContainerPos;
+    tPacket.nItemId = nItemId;
+    tPacket.nInvPage = nInvPage;
     tPacket.nGridPos = nGridPos;
     sub_0000000140120D50(&tPacket, 21);
 }
