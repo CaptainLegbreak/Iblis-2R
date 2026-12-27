@@ -6010,3 +6010,14 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **Trailing arguments**: the Release prototype in the tree often has fewer parameters than the Debug one (allocators, unused flags, stack arguments). Take the tree's and leave the rest out.
 - **`_mm_mfence()` in the inlined std::atomic store** sits in an arm that never runs. Leave it out: the code is the same.
 - **Members move**: a D2 struct is often 4 or 8 bytes shorter in Release (no debug tag). One shift for all members past a point often settles it.
+
+### Direct3D 12 device functions (0x1409A0000 to 0x1409EF000), chat 2r-k7wd, 2026-12-27
+- **Compile every new source under both standards first.** In 0x1409B3DF0 one callee-saved register differed and 90 source forms did not move it; `// iblis: std:c++17` alone did.
+  In 0x1409B4A00 it is the other way round: C++14 gives the original's allocator call.
+- **One block for several objects**: a small `Layout` helper adds up offsets (`Add<T>(n)`), allocates once and hands out typed pointers (`Get<T>(nAt)`). For elements with a trivial constructor
+  `Get` is a plain `return (T*)(pMemory + nAt);`: a loop of placement news that vanishes still swaps `[r15+rbx]` and `[rbx+r15]` somewhere else (0x1409B36C0).
+- **Pipeline state streams** are the CD3DX12 subobject template: the type tag is set in the constructor, `operator=(const T&)` and `operator->()` reach the inner part (0x1409B3DF0).
+- **The first descriptor struct in an inner brace block of its own** gives its stack slot back to the next one (0x1409B7830). The same goes for an error result that a log call takes (0x1409D5C20).
+- **A value kept in a volatile register across a direct call**: the original saw the callee's body. Write the solved callee as `static __declspec(noinline)` with its marker (0x1409CEA10, 0x1409CE640).
+- **Zeros from a second register** are a `bool a[13] = {}` member next to placement-new members in the constructor body (0x1409C44A0).
+- **`inc al` after `sete al`** against a byte member is a two-valued `enum : unsigned char` in a ternary, not an int (0x1409B4A00).
