@@ -230,6 +230,9 @@ How it works:
   (313 bytes, docs/handoff/lane41/waiting/1402E0640.cpp, which passes nullptr and says so).
 - 2026-12-27 05:42, 2r-l33k, `argument`: `0x00000001400C6860` argument 0 (rcx). Its body writes rcx (`lea rcx, [r11-148h]`) before any read. The caller 0x1400CBD10 (368 bytes) sets only rdx; with the entry it is equal
   (`docs/handoff/lane33b/waiting/1400CBD10.cpp`).
+- 2026-12-27 05:43, 2r-l42k, `argument` (build 91923): `0x00000001401B22F0` argument 0 (rcx), the widget. The body (open) never reads it: each path writes rcx before its first use (from 0x141E076B0 at 0x1401B232E, or from the player
+  index at 0x1401B2366). Three call sites, 0x14019BE55, 0x1401B2C1D and 0x1401DDACC: all set only rdx, and at the first two rcx still holds the item of the test before. The Debug build passes the widget there.
+  build/ltcg_proved_args.json lists it. With the entry 0x1401B2B60 (432 bytes, a quick click on an inventory item) is byte-equal: `docs/handoff/lane42/waiting/1401B2B60.cpp`. The source passes the widget, as the Debug build does.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
