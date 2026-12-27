@@ -130,14 +130,14 @@ struct Object_1412F7BF0 : Base_1412F7BF0, SecondBase_1412F7BF0, Registrations_14
     Owner_141305810* pOwner;                // 0x050
     MemberV_1412F7BF0 t058;                 // 0x058
     MemberA_1412F7BF0 t068;                 // 0x068
-    char unk0x090[8];
-    String_1412F7BF0 t098;                  // 0x098
-    MemberA_1412F7BF0 t0C0;                 // 0x0C0
-    MemberB_1412F7BF0 t0E8;                 // 0x0E8
-    char unk0x110[0x10];
-    Vector_1412F7BF0 t120;                  // 0x120
-    MemberC_1412F7BF0 t138;                 // 0x138
-    MemberD_1412F7BF0 t160;                 // 0x160
+    char unk0x090[0x10];
+    String_1412F7BF0 t0A0;                  // 0x0A0
+    MemberA_1412F7BF0 t0C8;                 // 0x0C8
+    MemberB_1412F7BF0 t0F0;                 // 0x0F0
+    char unk0x118[0x10];
+    Vector_1412F7BF0 t128;                  // 0x128
+    MemberC_1412F7BF0 t140;                 // 0x140
+    MemberD_1412F7BF0 t168;                 // 0x168
 
     Object_1412F7BF0();
     ~Object_1412F7BF0() override { sub_0000000141305810(pOwner, (unsigned long long)static_cast<SecondBase_1412F7BF0*>(this)); }
