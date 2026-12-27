@@ -48,10 +48,10 @@ struct Record_1401B7560
 };
 struct DataTables_1404145E0
 {
-    char p0000[0xF98];
-    int nMonsterCount;                      // 0x0F98
-    char p0F9C[0x364];
-    int nPetTypeCount;                      // 0x1300
+    char p0000[0xF60];
+    int nMonsterCount;                      // 0x0F60
+    char p0F64[0x37C];
+    int nPetTypeCount;                      // 0x12E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -83,10 +83,8 @@ D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom,
 int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x000000014028D240
 D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403690A0
 // iblis: differs the same call, with the game, unit and argument types this unit uses
-void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void D2GAME_SetSummonPassiveStats(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
 void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EABE0
-typedef void (*UModFunction)(D2UnitStrc* pUnit, unsigned char nUMod, int bUnique);
-extern UModFunction const g_pfn_1419F2AC8;   // 0x00000001419F2AC8
 
 inline DataTables_1404145E0* GetTables(unsigned char nVersion)
 {
@@ -134,8 +132,6 @@ inline void AddUMod(D2UnitStrc* pUnit, unsigned char nUMod)
         if (!*pUMod)
         {
             pUMods[i] = nUMod;
-            if (g_pfn_1419F2AC8)
-                g_pfn_1419F2AC8(pUnit, nUMod, 0);
             return;
         }
     }
@@ -173,7 +169,7 @@ D2UnitStrc* sub_00000001404145E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
         D2UnitStrc* pPet = sub_00000001403690A0(pGame, &tArg);
         if (!pPet)
             return nullptr;
-        sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, nArg7, 0);
+        D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkill, nLevel, nArg7, 0);
         AddUMod(pPet, 15);
         sub_00000001403EABE0(pGame, pPet, nullptr, 9);
         return pPet;
