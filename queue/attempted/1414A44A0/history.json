@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:14:03Z",
+  "released": "2026-12-27 08:19:59Z",
+  "reason": "the function and its unwind map are equal; only the checker's end test of the 16-byte funclet at 0x14151D6C8 fails (the next funclet follows with no padding)",
+  "compiles": 57,
+  "distance": 1001,
+  "last_problem": "?0??sub_00000001414A44A0::dtor$6: ours ends after 16 bytes, but the original continues (next byte 48)",
+  "best": true
+ }
+]
