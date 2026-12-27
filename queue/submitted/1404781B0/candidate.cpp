@@ -81,31 +81,35 @@ __declspec(noinline) unsigned long long sub_0000000140B50070(char* b, unsigned l
 // 0x00000001404781B0
 void sub_00000001404781B0(char* szOut, unsigned int nValue)
 {
-    char szDigits[64];
+    const int nMaxLength = 128;
+    int nOut = 0;
     int nGroup = 0;
-    unsigned long long nWritten = sub_0000000140B50070(szDigits, sizeof(szDigits), nValue);
+    char szDigits[64];
+    const unsigned long long nWritten = sub_0000000140B50070(szDigits, sizeof(szDigits), nValue);
     *(szDigits + (nWritten < sizeof(szDigits) ? nWritten : 0)) = 0;
-    size_t nLength = strlen(szDigits);
-    if ((int)nLength)
+    int nLength = (int)strlen(szDigits);
+    if (nLength)
+        nOut = nLength + (nLength - 1) / 3;
+    if (nOut < 1 || nOut >= nMaxLength - 1)
     {
-        int nOut = (int)nLength + ((int)nLength - 1) / 3;
-        if ((unsigned int)(nOut - 1) <= 0x7D)
+        szOut[0] = '*';
+        szOut[1] = 0;
+        return;
+    }
+    szOut[nOut] = 0;
+    while (nLength)
+    {
+        D2_ASSERT(nOut);
+        szOut[--nOut] = szDigits[--nLength];
+        ++nGroup;
+        if (nGroup >= 3 && strlen(szDigits) > 3)
         {
-            long long nTo = nOut;
-            long long nFrom = (int)nLength;
-            szOut[nTo] = 0;
-            do
+            nGroup = 0;
+            if (nOut > 0)
             {
-                D2_ASSERT(nTo);
-                szOut[--nTo] = szDigits[--nFrom];
-                if (++nGroup >= 3 && nLength > 3 && nTo > 0)
-                {
-                    nGroup = 0;
-                    szOut[--nTo] = ',';
-                }
-            } while (nFrom);
-            return;
+                --nOut;
+                szOut[nOut] = ',';
+            }
         }
     }
-    strcpy(szOut, "*");
 }
