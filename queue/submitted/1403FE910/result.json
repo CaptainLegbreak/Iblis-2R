@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FE910",
+ "target": "sub_00000001403FE910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140A3EC10::sub_0000000140A3EC10, dbg_14057F560::sub_000000014057F560, dbg_14057F580::sub_000000014057F560, dbg_14057F580::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F5D0, dbg_1403A9280::SEED_RollRandomNumber, sub_0000000140A3EC10, sub_000000014057F5D0, SEED_RollRandomNumber, Call_Create"
+ ],
+ "functions_verified": [
+  "0x00000001403FE910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "68717a7dfc8ffccb35f88b8decbb4c5e88de5b79f2890674561406a0ff0dbe6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:38:53",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:30:00",
+   "released": "2026-12-18 20:33:51",
+   "reason": "Full primary ring;8bounded probes797/native805 but many frame/GPR/seed-loop bytes; positive-step modern guard retained. No simple8B hit; new source lifetime mechanism needed.",
+   "compiles": 8,
+   "distance": 1008,
+   "last_problem": "sub_00000001403FE910: ours is 782 bytes, the original is 805",
+   "best": true
+  }
+ ]
+}
