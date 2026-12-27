@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140669670",
+ "target": "sub_0000000140669670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsSurrogate_140B4FAA0, IsValidCodePoint_140B4FAA0, WriteReplacement"
+ ],
+ "functions_verified": [
+  "0x0000000140669670",
+  "0x0000000140B4FAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a957d2ac5adf43591b30c272b893dab9c95d835bee54cb9ac18db90ca3c6cd9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:13:29",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:33:10Z",
+   "released": "2026-12-21 22:41:44Z",
+   "reason": "455 vs 470 B; retail relies on LTCG knowing the encoder keeps r8, see NOTES",
+   "compiles": 20,
+   "distance": 1014,
+   "last_problem": "sub_0000000140669670: ours is 455 bytes, the original is 470",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 00:26:19Z",
+   "released": "2026-12-22 00:27:25Z",
+   "reason": "r8 part fixed with verified encoder in unit (452 vs 470); recursion result register and loop alignment differ",
+   "compiles": 4,
+   "distance": 1018,
+   "last_problem": "sub_0000000140669670: ours is 452 bytes, the original is 470"
+  }
+ ]
+}
