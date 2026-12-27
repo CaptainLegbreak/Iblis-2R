@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401238D0",
+ "target": "SaveKeys_1401238D0::sub_00000001401238D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, std::J$03::?$_Atomic_storage::load, RefCount_14012EB10::AddRefIfUsed, Handle_140080350::Handle_140080350, String_14012EB10::~String_14012EB10, Buffer_14075C6F0::WriteAt, Buffer_14075C6F0::Cancel, FormatName, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001401238D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6605fb33fb5b823c64ab26b88e2c7794d6c93de8b996ed0e7a4418b0451f31a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:27:20",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
