@@ -9,6 +9,7 @@ struct IAllocator_140CB4AC0
     virtual void Free(void* pMemory);
 };
 IAllocator_140CB4AC0* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+// iblis: differs the same objects under the type names this unit uses
 
 struct String_140CB4AC0
 {
@@ -82,7 +83,8 @@ struct GlobalAllocator_140CB4AC0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern GlobalAllocator_140CB4AC0 g_0000000141998D18;   // 0x0000000141998D18
+extern char g_0000000141998D18[];   // 0x0000000141998D18
+// iblis: differs the same objects under the type names this unit uses
 
 struct PtrB8_140CB4AC0
 {
@@ -90,12 +92,13 @@ struct PtrB8_140CB4AC0
     ~PtrB8_140CB4AC0()
     {
         if (p)
-            g_0000000141998D18.Free(p);
+            ((GlobalAllocator_140CB4AC0*)g_0000000141998D18)->Free(p);
     }
 };
 
 void sub_00000001407DBB70(void* p);   // 0x00000001407DBB70
 void sub_00000001405F7690(void* p);   // 0x00000001405F7690
+// iblis: differs the same objects under the type names this unit uses
 
 struct Ptr178_140CB4AC0
 {
