@@ -10,7 +10,7 @@ struct Record_1400670E0
 struct Linked_140067150
 {
     char unk0x00[0x6];
-    unsigned char nFlags6;                  // 0x06
+    unsigned char nFlags06;                  // 0x06
     char unk0x07[0x9];
     unsigned int nBaseWeapon;               // 0x10
     char unk0x14[0x128 - 0x14];
@@ -27,21 +27,15 @@ int sub_000000014005FAE0(void* pFirst, void* pSecond, const char* szFormat, ...)
 extern int g_0000000141C38C54;   // 0x0000000141C38C54
 extern unsigned int g_0000000141C38C50;   // 0x0000000141C38C50
 
-static __forceinline char TokenChar(char c)
-{
-    if (c == ' ')
-        c = 0;
-    return c;
-}
-static __forceinline void TokenToString(const unsigned int& nToken, char* szToken)
-{
-    const char* p = (const char*)&nToken;
-    szToken[0] = TokenChar(p[0]);
-    szToken[1] = TokenChar(p[1]);
-    szToken[2] = TokenChar(p[2]);
-    szToken[3] = 0;
-}
+// Copies three characters of a token; a space becomes the end.
+#define TOKEN_TO_STRING(szToken, tToken) \
+    szToken[0] = ((char*)&tToken)[0] != ' ' ? ((char*)&tToken)[0] : 0; \
+    szToken[1] = ((char*)&tToken)[1] != ' ' ? ((char*)&tToken)[1] : 0; \
+    szToken[2] = ((char*)&tToken)[2] != ' ' ? ((char*)&tToken)[2] : 0; \
+    szToken[3] = 0
 
+// Builds the path of a monster's COF file from the tokens of the monster, its mode and its weapon class. Gives the
+// weapon class back too.
 // 0x00000001400CC030
 void sub_00000001400CC030(uint8_t nVersion, void* pUnused, int nMonster, int nMode, unsigned int* pWeapon, void* pFirst, void* pSecond)
 {
@@ -51,21 +45,28 @@ void sub_00000001400CC030(uint8_t nVersion, void* pUnused, int nMonster, int nMo
     Linked_140067150* pStats2 = sub_0000000140067150(nVersion, nMonster);
     if (!pStats2)
         return;
-    const unsigned int nToken = pMonster->nToken;
+    unsigned int nToken = pMonster->nToken;
     Record_14028E3A0* pMode = sub_000000014028E3A0(nVersion, nMode);
     D2_ASSERT(pMode);
     unsigned int nModeToken = pMode->nToken;
-    if ((nMode == 0 || nMode == 12) && !(pStats2->nFlags6 & 1))
-        *pWeapon = 0x20687468;
+    if (nMode == 0 || nMode == 12)
+    {
+        if (pStats2->nFlags06 & 1)
+            *pWeapon = pStats2->nBaseWeapon;
+        else
+            *pWeapon = 0x20687468;
+    }
     else
         *pWeapon = pStats2->nBaseWeapon;
     if (nMode == g_0000000141C38C54)
         nModeToken = g_0000000141C38C50;
     char szWeapon[4];
-    TokenToString(*pWeapon, szWeapon);
-    char* szMonster = (char*)&pUnused;
-    TokenToString(nToken, szMonster);
+    // The image builds the monster's token in the home slot of the unused second parameter. A local array of its own
+    // gets a slot in the frame instead, so this writes to the parameter; the original source can't be known from that.
+    char* const szMonster = (char*)&pUnused;
+    TOKEN_TO_STRING(szWeapon, *pWeapon);
+    TOKEN_TO_STRING(szMonster, nToken);
     char szMode[4];
-    TokenToString(nModeToken, szMode);
+    TOKEN_TO_STRING(szMode, nModeToken);
     sub_000000014005FAE0(pFirst, pSecond, "%s\\%s\\COF\\%s%s%s.COF", "data\\global\\monsters", szMonster, szMonster, szMode, szWeapon);
 }
