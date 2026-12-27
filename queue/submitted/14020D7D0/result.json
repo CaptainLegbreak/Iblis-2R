@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014020D7D0",
+ "target": "sub_000000014020D7D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array::Array, Array::~Array, Stats48::Stats48, Pair::Pair, StatListStrc_14020D7D0::StatListStrc_14020D7D0, StatListStrc_14020D7D0::~StatListStrc_14020D7D0, Aligned::~Aligned"
+ ],
+ "functions_verified": [
+  "0x000000014020D7D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46419f14a0b21ce5e7457def3beb7100dc6eee5b157ee382d8f532ac0cf9ae3e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:44:57",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l40k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:44:57Z",
+   "released": "2026-12-25 01:30:55Z",
+   "reason": "codex_convert draft compiles but D2R changed the body (sizes differ by 80 to 260 bytes); not worked by hand",
+   "compiles": 2,
+   "distance": 1259,
+   "last_problem": "FOG_AllocPool: ours is 84 bytes, the original is 343",
+   "best": true
+  }
+ ]
+}
