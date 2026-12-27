@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140757D50",
+ "target": "sub_0000000140757D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, std::H$03::?$_Atomic_storage::load, Handle_14057D210::~Handle_14057D210, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140757D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ce56c8bceb2dab9454af5947c568879c8d3b139fb7444436938188ca10f105ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:45:29",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "4 sub_0000000140757D50: ours is 359 bytes, the original is 257 bodies not compared (no marker and not used by the target): Resource_140757D50::GetState, Handle_14",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 sub_0000000140757D50: ours is 359 bytes, the original is 257 bodies not compared (no marker and not used by the target): Resource_140757D50::GetState, Handle_14"
+  }
+ ]
+}

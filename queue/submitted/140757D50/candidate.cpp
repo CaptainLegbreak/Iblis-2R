@@ -1,8 +1,9 @@
 // iblis: std:c++17
-// Loads a JSON file through the resource system and hands its text to the parser; logs a missing or an empty file.
+// Loads a JSON file through the resource system and hands its text to the parser; false when there is no file or no text in it.
+#include <atomic>
+
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier, _InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 class RefCount_00000001407D5F40
 {
@@ -19,16 +20,11 @@ public:
 // A loaded file: its state, text and size.
 struct Resource_140757D50
 {
-    int nState;                             // 0x00
+    // Atomic in the image: the loader 0x14074A160 sets it with a locked compare-exchange (0x1407BA2CD), 0x14074B390 with an
+    // exchange (0x1407BB298).
+    std::atomic<int> nState;                // 0x00
     const char* pData;                      // 0x08
     unsigned long long nSize;               // 0x10
-
-    int GetState() const
-    {
-        const int nValue = nState;
-        _ReadWriteBarrier();                // an atomic load
-        return nValue;
-    }
 };
 
 struct Handle_14057D210
@@ -65,27 +61,20 @@ struct Registry_140749CE0;
 Registry_140749CE0* sub_0000000140749CE0();   // 0x0000000140749CE0
 
 struct Object_0000000140755B80;
-bool sub_0000000140758270(Object_0000000140755B80* pJson, void* pData, void* pSize, void* pPath);   // 0x0000000140758270
-void sub_0000000140B57020(const char* szChannel, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
+bool sub_0000000140757E60(Object_0000000140755B80* pJson, const char* pData, unsigned long long nSize);   // 0x0000000140757E60
+// iblis: differs its body's fourth parameter is only the home slot of a local; no caller sets r9
 
 // 0x0000000140757D50
 bool sub_0000000140757D50(Object_0000000140755B80* pJson, Object_140061370 tRequest)
 {
     bool bResult = false;
     Handle_14057D210 tHandle = static_cast<Loader_140749CE0*>(((void*)sub_0000000140749CE0()))->LoadResource(tRequest, 0);
-    Resource_140757D50* pResource = tHandle.pObject;
-    if (pResource->GetState() == 3)
+    const Resource_140757D50* const pResource = tHandle.pObject;
+    if (pResource->nState.load(std::memory_order_acquire) == 3)
     {
         if (!pResource->nSize)
-        {
-            sub_0000000140B57020("FJSONUtils", 4, "<>", 0, "Detected empty file: %s", tRequest.pPath);
             return false;
-        }
-        bResult = sub_0000000140758270(pJson, (void*)pResource->pData, (void*)pResource->nSize, (void*)tRequest.pPath);
-    }
-    else
-    {
-        sub_0000000140B57020("FJSONUtils", 4, "<>", 0, "Failed to find: %s", tRequest.pPath);
+        bResult = sub_0000000140757E60(pJson, pResource->pData, pResource->nSize);
     }
     return bResult;
 }
