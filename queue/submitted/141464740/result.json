@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141464740",
+ "target": "MessageEnqueuer_141464740::sub_0000000141464740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??BMessagePtr_141464740@@QEBA_NXZ, Metrics_141464740::SetQueued, Max_141464740, Owner_0000000141462C30::SetQueued, <lambda_17171c56a832648ca67fac23c6eabac7>::operator(), <lambda_17171c56a832648ca67fac23c6eabac7>::<lambda_17171c56a832648ca67fac23c6eabac7>, ForEach, MessageEnqueuer_141464740::Push, MessageEnqueuer_141464740::GetFullSize, begin, end, for_each, _Adl_verify_range, _Get_unwrapped"
+ ],
+ "functions_verified": [
+  "0x0000000141464740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "80163132cfc8011c0eeec5ec7e5c9878b9e45396f7c7f9cfc10f7de9b53eddd4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:57:17",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
