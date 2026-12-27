@@ -8,10 +8,10 @@ struct D2StatListStrc
     int dwFlags;                            // 0x1C
     char unk0x20[0x48];
     D2StatListStrc* pNext;                  // 0x68
-    char unk0x70[0x60];
-    D2StatListStrc* first;               // 0xD0
-    char unk0xD8[0x30];
-    void* pUnk108;                          // 0x108
+    char unk0x70[0x20];
+    D2StatListStrc* first;               // 0x90
+    char unk0x98[0x30];
+    void* pUnkC8;                          // 0xC8
 };
 struct D2StaticPathStrc
 {
@@ -25,8 +25,8 @@ struct D2DynamicPathStrc
 };
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x30];
-    unsigned short nFlags30;                // 0x30
+    char unk0x00[0x70];
+    unsigned short nFlags30;                // 0x70
 };
 struct D2ItemDataStrc
 {
@@ -58,8 +58,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    unsigned long long nStates;             // 0x2D0
+    char unk0x000[0x298];
+    unsigned long long nStates;             // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -72,7 +72,6 @@ struct Obj_14036F980;
 struct Unit;
 struct Unit14020F2F0;
 void sub_000000014036F980(Obj_14036F980* pThis);   // 0x000000014036F980
-void sub_0000000140262540(D2UnitStrc* unit);   // 0x0000000140262540
 int* sub_000000014020F2F0(Unit14020F2F0* pUnit);   // 0x000000014020F2F0
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 struct DataSet_14020EB10
@@ -151,7 +150,7 @@ void sub_000000014032C630(void* pGame, D2UnitStrc* pUnit)
 
     D2StatListStrc* pStatListEx = pUnit->stats;
     if (pStatListEx && pStatListEx->dwFlags < 0)
-        pStatListEx->pUnk108 = nullptr;
+        pStatListEx->pUnkC8 = nullptr;
 
     sub_000000014036F980(reinterpret_cast<Obj_14036F980*>(pUnit));
     pUnit->dwFlagEx &= ~0x11;
@@ -159,15 +158,6 @@ void sub_000000014032C630(void* pGame, D2UnitStrc* pUnit)
     pUnit->dwFlagEx &= ~0x8400;
     pUnit->secondaryFlags &= ~0x201000;
 
-    if (pUnit->secondaryFlags & 0x10000)
-    {
-        sub_0000000140262540(pUnit);
-        pUnit->secondaryFlags |= 0x2000000;
-    }
-    else
-    {
-        pUnit->secondaryFlags &= ~0x2000000;
-    }
     pUnit->secondaryFlags &= ~0x40010800;
 
     int* pStateBits = sub_000000014020F2F0(reinterpret_cast<Unit14020F2F0*>(pUnit));
@@ -190,6 +180,7 @@ void sub_000000014032C630(void* pGame, D2UnitStrc* pUnit)
         pUnit->dwFlagEx &= ~0x100;
         if (pUnit->dwFlagEx & 0x800)
         {
+            // non-original: an empty loop, only there to settle where the compiler keeps the unit's flags (a register choice)
             for (int nOnce = 1; nOnce; --nOnce) {}
             pUnit->dwFlagEx &= ~0x800;
             MONSTERS_ClearMonsterFlag(pUnit, 1);
