@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:04:12Z",
+  "released": "2026-12-27 09:37:32Z",
+  "reason": "all code equal; checker re-pads an EH nop after removing a dropped-argument setup (checker gap, see NOTES)",
+  "compiles": 53,
+  "distance": 1002,
+  "last_problem": "Reader::decodeNumber: ours is 1101 bytes, the original is 1099",
+  "best": true
+ }
+]
