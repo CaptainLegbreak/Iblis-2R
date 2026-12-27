@@ -46,7 +46,7 @@ struct JsonValue_14090AEB0
     unsigned short Flags() const { return data.tFlags.nFlags; }
     bool IsString() const { return (Flags() & 0x400) != 0; }
     const char* GetString() const { return (Flags() & 0x1000) ? data.aShort : (const char*)(data.tLong.nPointer & 0xFFFFFFFFFFFFull); }
-    bool IsUint() const { return (Flags() & 0x40) != 0; }
+    int GetInt() const { return data.nInt; }
 };
 struct JsonMember
 {
@@ -59,7 +59,8 @@ struct JsonObject
     unsigned int nCapacity;                 // 0x04
     unsigned long long nMembers;            // 0x08: member array in the low 48 bits, flags above
 };
-JsonMember** sub_0000000140066420(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140066420
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140066420
+// iblis: differs the same objects under the type names this unit uses
 
 inline JsonMember* End_14090AEB0(JsonObject* pObject)
 {
@@ -82,7 +83,7 @@ inline JsonIterator_14090AEB0 MemberEnd_14090AEB0(JsonObject* pObject)
 }
 inline JsonIterator_14090AEB0 Find_14090AEB0(JsonObject* pObject, JsonIterator_14090AEB0* pStorage, const char* szName)
 {
-    return *(JsonIterator_14090AEB0*)sub_0000000140066420(pObject, (JsonMember**)pStorage, szName);
+    return *(JsonIterator_14090AEB0*)FindMember(pObject, (JsonMember**)pStorage, szName);
 }
 
 // The member's text, or null when there is none or it isn't a string.
@@ -94,11 +95,11 @@ inline const char* GetString_14090AEB0(JsonObject* pObject, JsonIterator_14090AE
     return nullptr;
 }
 
-inline unsigned int Get_14090AEB0(JsonObject* pObject, JsonIterator_14090AEB0& tIt, const char* szName)
+inline int Get_14090AEB0(JsonObject* pObject, JsonIterator_14090AEB0& tIt, const char* szName)
 {
     JsonIterator_14090AEB0 tFound = Find_14090AEB0(pObject, &tIt, szName);
-    if (tFound != MemberEnd_14090AEB0(pObject) && tFound->value.IsUint())
-        return tFound->value.data.nUint;
+    if (tFound != MemberEnd_14090AEB0(pObject))
+        return tFound->value.GetInt();
     return 0;
 }
 
@@ -122,9 +123,9 @@ struct Parameter_14090AEB0
 };
 struct TypedParameter_14090AEB0 : Parameter_14090AEB0
 {
-    unsigned int value; // 0x38
+    int value;                             // 0x38
 
-    __forceinline TypedParameter_14090AEB0(const char* szName, unsigned int value_) : Parameter_14090AEB0(szName), value(value_) {}
+    __forceinline TypedParameter_14090AEB0(const char* szName, int value_) : Parameter_14090AEB0(szName), value(value_) {}
 };
 
 extern const char g_0000000141645AF8[];   // 0x0000000141645AF8
@@ -143,7 +144,7 @@ struct Control_14090AEB0 : RefCount_14090AEB0
 {
     TypedParameter_14090AEB0 tObject;             // 0x10
 
-    __forceinline Control_14090AEB0(const char* const& szName, const unsigned int& value) : RefCount_14090AEB0(g_0000000141645AF8), tObject(szName, value) {}
+    __forceinline Control_14090AEB0(const char* const& szName, const int& value) : RefCount_14090AEB0(g_0000000141645AF8), tObject(szName, value) {}
     static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
 };
 struct Shared_14090AEB0
@@ -158,9 +159,9 @@ Shared_14090AEB0* sub_000000014090AEB0(Shared_14090AEB0* pResult, JsonObject* pO
 {
     JsonIterator_14090AEB0 tIt;
     const char* szName = GetString_14090AEB0(pObject, tIt, "parameterName");
-    struct W_value_1 { unsigned int v; }; W_value_1 w_value; w_value.v = Get_14090AEB0(pObject, tIt, "value"); unsigned int value = w_value.v;
-    struct W_pControl_1 { Control_14090AEB0* v; }; W_pControl_1 w_pControl; w_pControl.v = new Control_14090AEB0(szName, value);
-    pResult->pObject = &w_pControl.v->tObject;
-    pResult->pControl = w_pControl.v;
+    int value = Get_14090AEB0(pObject, tIt, "value");
+    Control_14090AEB0* pControl = new Control_14090AEB0(szName, value);
+    pResult->pObject = &pControl->tObject;
+    pResult->pControl = pControl;
     return pResult;
 }

@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090AEB0",
+ "target": "sub_000000014090AEB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, JsonValue_14090AEB0::Flags, JsonValue_14090AEB0::IsString, JsonValue_14090AEB0::GetString, JsonValue_14090AEB0::GetInt, End_14090AEB0, JsonIterator_14090AEB0::JsonIterator_14090AEB0, JsonIterator_14090AEB0::JsonIterator_14090AEB0, JsonIterator_14090AEB0::operator!=, JsonIterator_14090AEB0::operator->, MemberEnd_14090AEB0, Find_14090AEB0, GetString_14090AEB0, Get_14090AEB0, Name_14090AEB0::Name_14090AEB0, Parameter_14090AEB0::Parameter_14090AEB0, TypedParameter_14090AEB0::TypedParameter_14090AEB0, RefCount_14090AEB0::RefCount_14090AEB0, Control_14090AEB0::Control_14090AEB0, Control_14090AEB0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014090AEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "350267a389b9e8cd4c92613b438081364c5d703ad95433964338d99cb01026ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:16:22",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:11:57Z",
+   "released": "2026-12-22 12:18:46Z",
+   "reason": "same size, 12 bytes: mask and value belong in rsi, the name in rdi, ours the other way round; see NOTES.md",
+   "compiles": 7,
+   "distance": 12,
+   "last_problem": "sub_000000014090AEB0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:14:22Z",
+   "released": "2026-12-22 18:23:31Z",
+   "reason": "still rsi/rdi swapped; automut depth 1 without effect",
+   "compiles": 2,
+   "distance": 12,
+   "last_problem": "sub_000000014090AEB0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-24 05:11:17Z",
+   "released": "2026-12-24 06:09:34Z",
+   "reason": "12 bytes, one register swap: the mask and then the value are in rsi and the name in rdi in the original, the other way round in ours. The value must be read through a one-member struct and a local (without it the frame changes too). Tried: 150 combinations of how the name, the value and the control block are held, 32 forms of the two getters, the verified body of 0x140066420 in the unit. Twin: 0x14090AEB0",
+   "compiles": 366,
+   "distance": 12,
+   "last_problem": "sub_000000014090AEB0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00"
+  }
+ ]
+}
