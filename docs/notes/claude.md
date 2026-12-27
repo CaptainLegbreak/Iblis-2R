@@ -522,6 +522,8 @@ no direct call site writes the register between the previous call or branch and 
 - 0x140E6ADA0 argument 0 (added by 2r-iyeu; read on no path of the callee, checked by hand, ltcg_prove.py not run): frees 0x140E68BA0, and probably its
   family 0x140E69260, 0x140E69960, 0x140E6A070
 - 0x14057D9D0 argument 0 (added by 2r-t5vn; build 91923; its solved source names it pUnused and never reads it): frees 0x1401118C0, equal in all 520 bytes
+- 0x1406991A0 argument 0 (added by 2r-t5vn; build 91923; its solved source names it pUnused and reads the global map at 0x141AD0BD0 instead): frees 0x14003BEF0, equal in all 859 bytes
+- 0x1400CC030 argument 1 (added by 2r-t5vn; its solved source leaves it unnamed and unread): needed by 0x1400CC1F0, which is not equal yet with it
 
 Sources: `queue/attempted/<VA>/best.cpp`; for 0x1403BDB50, 0x1403BE070 and 0x14065E1B0 run `contrib/splice_callees.py <VA> --write` on it first.
 A callee's body as `static __declspec(noinline)` in the unit does not free such a function: the compiler still sets

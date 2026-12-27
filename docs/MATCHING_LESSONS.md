@@ -5988,3 +5988,15 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **`call r10` / `call r9` for a virtual call**: read the function pointer from an explicit vtable struct into a local first (0x14076E080, 0x14076C800).
 - **Copies of address-taken variables taken right after a loop** give the register copies at its exit.
 - Open: in 0x14076B860, 0x14076DC60 and 0x14076F030 our compiler hoists the check's constant out of the loop into a callee-saved register; the original loads it at the compare.
+
+### UI message handlers and small levers, chat 2r-t5vn, 2026-12-27
+- **Name hashes: write 0x14005FAB0 with its body, recursively** (0x140C58530): `inline unsigned long long sub_000000014005FAB0(const char* p, unsigned long long n) { return *p ?
+  sub_000000014005FAB0(p + 1, (n ^ (unsigned char)*p) * 0x100000001B3ull) : n; }` and `HashName(sz) { return sub_000000014005FAB0(sz, 0xCBF29CE484222325ull); }`. The compiler folds the
+  first character into the seed at each call, as the image has it, and it needs no noalias, volatile or `__restrict`. It gives the original's call-saved registers.
+- **`else if` between the message states** when the image jumps from the first state straight to the base handler (0x140188380).
+- **A pointer-to-struct global instead of `int*`** (0x1400A1990): `struct Map { int nSeed; }; extern Map* g_X;` and `g_X->nSeed` swaps the load of the pointer with the zeroing beside it,
+  where `*g_X` of an `int*` does not. The two are alike in the source and cost one try.
+- **Store order against pointer loads** (0x1400D98F0): when the image keeps a value over stores that ours reloads, the global is a file static whose address nobody takes: `static T g_X;   // 0x...`.
+  Low yield as a sweep (740 sources, 1 usable).
+- **Getters with a null check** as `if (!p) return X; return p->field;`, nested exactly as the Debug program nests them, instead of a ternary at the call.
+- **The common path first**: a helper that returns 0 on an empty buffer goes `if (n) { ...; return nRead; } ...; return 0;` when the image keeps the full path in line (0x1400A1990).
