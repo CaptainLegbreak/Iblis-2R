@@ -29,5 +29,15 @@
   "compiles": 26,
   "distance": 1002,
   "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:06Z",
+  "released": "2026-12-27 05:27:24Z",
+  "reason": "argument passed, but the judge's rebuild without the stack argument changes the call or the frame; source in docs/handoff/lane38b/waiting",
+  "compiles": 27,
+  "distance": 1002,
+  "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
  }
 ]
