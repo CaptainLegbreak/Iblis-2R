@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140369880",
+ "target": "sub_0000000140369880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140860C00::Call_sub_0000000140067390, dbg_140860C00::sub_0000000140860C00, UnitView_140369880::UnitView_140369880, UnitView_140369880::begin, UnitView_140369880::end, D2RoomSearchStrc::D2RoomSearchStrc, D2RoomSearchStrc::~D2RoomSearchStrc, D2RoomSearchAllStrc::~D2RoomSearchAllStrc, sub_0000000140860C00, Call_COLLISION_GetRoomBySubTileCoordinates, Call_UNITS_GetRoom, Call_UNITFINDS_FindAllMatchingUnitsInNeighboredRooms"
+ ],
+ "functions_verified": [
+  "0x0000000140369880"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1ce",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "080fb6751297a7297604156e3eacc82787b1ab99f5ec55709e65a5c116bf9482",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:32:58",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-24 04:42:24Z",
+   "released": "2026-12-24 04:46:15Z",
+   "reason": "Complete Skills3363 area source/current Effect38 payload64 and matchedgrowableFindData40/FindArg58, twoactualasserts. Two fullhelper bodies479normalized/native478 (literalSkillDesc1045 earlyreturns inert). Readonlyequiv refuses3ours/6native; no grammar variants/EQUAL, source archived.",
+   "compiles": 2,
+   "distance": 1015,
+   "last_problem": "SKILLS_ApplyAreaEffect: ours is 493 bytes, the original is 478",
+   "best": true
+  }
+ ]
+}
