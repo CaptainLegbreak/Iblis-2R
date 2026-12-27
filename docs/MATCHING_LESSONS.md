@@ -6000,3 +6000,13 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
   Low yield as a sweep (740 sources, 1 usable).
 - **Getters with a null check** as `if (!p) return X; return p->field;`, nested exactly as the Debug program nests them, instead of a ternary at the call.
 - **The common path first**: a helper that returns 0 on an empty buffer goes `if (n) { ...; return nRead; } ...; return 0;` when the image keeps the full path in line (0x1400A1990).
+
+### Release functions from the Debug build's sources, chat 2r-w4zu, 2026-12-27
+- **contrib/debugdraft/pairs.tsv** pairs 23,000 Release functions with their Debug twin. About half of the open functions have one, and Iblis-2R-Debug has its source.
+- **What the Release build inlined**: if every direct callee of the Release function has a known twin, then each other callee in the Debug source is inlined, whatever its size.
+- **Debug asserts survive as the retail halt.** `BC_ASSERT(x, ...)` in the game's own files (paths with `\Source\D2`) is `D2_ASSERT(x)` in Release, `assert()` there too.
+  Asserts in the shared libraries' headers (the fog narrowing cast, the array and string checks) are gone. The number of jumps to the halt blocks is the number of asserts that stay.
+  A function with no halt in the image keeps none, also none of its inlined callees'.
+- **Trailing arguments**: the Release prototype in the tree often has fewer parameters than the Debug one (allocators, unused flags, stack arguments). Take the tree's and leave the rest out.
+- **`_mm_mfence()` in the inlined std::atomic store** sits in an arm that never runs. Leave it out: the code is the same.
+- **Members move**: a D2 struct is often 4 or 8 bytes shorter in Release (no debug tag). One shift for all members past a point often settles it.
