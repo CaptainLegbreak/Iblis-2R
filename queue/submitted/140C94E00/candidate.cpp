@@ -34,27 +34,6 @@ struct String_140118C00
     }
 };
 
-struct Name_140C94E00
-{
-    char* pData;                                // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bNotOwned : 1;
-    unsigned long long aStorage[2];             // 0x18
-
-    __forceinline Name_140C94E00(const String_140118C00& other)
-    {
-        sub_000000014005CDB0(reinterpret_cast<String_1400357E0*>(this), other.pData, other.nSize);
-    }
-    ~Name_140C94E00()
-    {
-        if (!bNotOwned)
-        {
-            void* pMemory = pData;
-            sub_0000000140B3AC60()->Free(pMemory);
-        }
-    }
-};
 struct Part_140C94E00
 {
     void* p000;                             // 0x000
@@ -78,10 +57,12 @@ struct Table_140C50850
 };
 struct Entry_140C50850;
 Entry_140C50850* sub_000000014011A2A0(Table_140C50850* pTable, String_1400357E0* pKey);   // 0x000000014011A2A0
+// iblis: differs the same objects under the type names this unit uses
 struct Iterator_14011B300
 {
     void* p00;
     void* p08;
+    void* p10;
 };
 void sub_000000014011B300(Table_140C50850* pTable, Iterator_14011B300* pWhere, String_140118C00* pKey, Entry_140C94E00* pEntry);   // 0x000000014011B300
 bool sub_0000000140083750(void* pArg);   // 0x0000000140083750
@@ -100,7 +81,7 @@ bool Store_140C94E00::Add(Entry_140C94E00* pEntry)
     String_140118C00 tName(pEntry->tName);
     for (Part_140C94E00* p = pEntry->pParts, *pEnd = pEntry->pParts + pEntry->nParts; p != pEnd; ++p)
     {
-        Name_140C94E00 tPartName(p->tName);
+        String_140118C00 tPartName(p->tName);
     }
     Table_140C50850* pMap = pTable;
     bool bAdded;
