@@ -66,8 +66,8 @@ struct D2MonsterDataStrc
 {
     char p00[0x20];
     unsigned char nUMods[9];                // 0x20
-    char p29[0xF];
-    AiControl_140401710* pAiControl;        // 0x38
+    char p29[0x7];
+    AiControl_140401710* pAiControl;        // 0x30
 };
 struct D2MissileDataStrc
 {
@@ -90,7 +90,7 @@ struct D2StatListStrc
 {
     char p00[0x1C];
     int nFlags;                             // 0x1C
-    char p20[0xB10];
+    char p20[0xAD0];
     unsigned int aStates[8];                // 0xB30
 };
 struct D2UnitStrc
@@ -142,11 +142,11 @@ struct Record_1401B7560
 };
 struct DataTables_140401710
 {
-    char p000[0x2D0];
-    int nStates;                            // 0x2D0
-    char p2D4[0xCC4];
-    int nMonsterCount;                      // 0xF98
-    char pF9C[0x364];
+    char p000[0x298];
+    int nStates;                            // 0x298
+    char p29C[0xCC4];
+    int nMonsterCount;                      // 0xF60
+    char pF64[0x364];
     int nPetTypeCount;                      // 0x1300
     char p1304[0x1FC];
     int* pLevelLimits;                      // 0x1500
@@ -597,8 +597,8 @@ D2AiCmdNodeStrc* sub_00000001402EEE00(D2GameStrc* pUnused, D2UnitStrc* pUnit);  
 D2UnitStrc* sub_0000000140401410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, Record_1401B7560* pSkillsTxt, int nSkill, int nLevel);   // 0x0000000140401410
 // iblis: differs its definition counts the local mode, which sits in the home of an eighth argument; the callers pass seven
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
-void Teleport(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
+void SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
 
 inline void SetFlagEx(D2UnitStrc* pUnit)
 {
@@ -675,7 +675,7 @@ int sub_0000000140401710(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     const int nY = GetY(pUnit);
     const int nX = GetX(pUnit);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    Teleport(pGame, pPet, pRoom, nX, nY, 0, 0);
+    SUNIT_TeleportUnit(pGame, pPet, pRoom, nX, nY, 0, 0);
     D2AiCmdNodeStrc tNode;
     tNode.tCmd.nCmdParam5 = 0;
     tNode.tCmd.nCmd = 11;
@@ -685,7 +685,7 @@ int sub_0000000140401710(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     tNode.tCmd.nTargetY = nTargetY;
     CopyAiCommand(pGame, pPet, &tNode);
     RemoveEvents(pGame, pPet, 2);
-    Event(pGame, pPet, 2, pGame->frame + 1, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pPet, 2, pGame->frame + 1, nullptr, 0, 0, 0);
     pPet->dwFlagEx &= ~8;
     return 1;
 }
