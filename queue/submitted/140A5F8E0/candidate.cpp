@@ -24,7 +24,7 @@ extern char g_000000014157A77C[];   // 0x000000014157A77C
 int sub_0000000140A5F8E0(Object_14340FF30* pArg1, unsigned int nArg2, unsigned short** pArg3, int nArg4)
 {
     (void)((int)nArg2 >= 0 || (_wassert((wchar_t const*)L"c >= 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\ICU_legacy\\5.8.1-src-revision-4\\noarch\\src\\common\\ucase.cpp", 0x499), 0));
-    unsigned int nLocal1 = nArg2;
+    int nLocal1 = nArg2;
     unsigned short* pLocal2 = pArg1->p20;
     int nLocal3;
     if (nArg2 < 0xD800)
@@ -45,7 +45,7 @@ int sub_0000000140A5F8E0(Object_14340FF30* pArg1, unsigned int nArg2, unsigned s
     if (!(nLocal6 & 0x10))
     {
         if ((nLocal6 & 3) >= 2)
-            nLocal1 = nArg2 + ((short)nLocal6 >> 7);
+            nLocal1 += (short)nLocal6 >> 7;
     }
     else
     {
