@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409AB9C0",
+ "target": "sub_00000001409AB9C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetKind_1409AB9C0, <lambda_835a7bae487217f978e7ce7a9c82c8ce>::operator(), <lambda_835a7bae487217f978e7ce7a9c82c8ce>::<lambda_835a7bae487217f978e7ce7a9c82c8ce>, SafeRelease_1409AB9C0, SafeRelease_1409AB9C0, V<lambda_835a7bae487217f978e7ce7a9c82c8ce>::?$Guard_1409AB9C0::?$Guard_1409AB9C0, V<lambda_835a7bae487217f978e7ce7a9c82c8ce>::?$Guard_1409AB9C0::~?$Guard_1409AB9C0"
+ ],
+ "functions_verified": [
+  "0x00000001409AB9C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5684473d004cbc82c0b9182728f018b0ba02543d5715f5d7a24051b0e263f75b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:59:20",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
