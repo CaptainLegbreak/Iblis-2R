@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024F880",
+ "target": "sub_000000014024F880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140502C70::sub_0000000140502C70, dbg_1409F5D10::UNITS_GetSkillList, dbg_1409DDB30::UNITS_GetSkillList, dbg_1409DDB30::sub_00000001409DDB30, dbg_1409D4A80::sub_00000001409DDB30, dbg_1409D4A80::sub_00000001409D4A80, dbg_140680250::DataTablesGetNumPlayerClass, dbg_140388CA0::sub_0000000140388CA0, dbg_140949B90::Array_140949B90::operator[], dbg_140959A50::sub_0000000140959A50, dbg_140924590::sub_0000000140388CA0, dbg_140924590::sub_0000000140949B90, dbg_140924590::sub_0000000140959A50, dbg_140924590::DataTablesGetInstance, dbg_140949DB0::Vector_140949DB0::operator[], dbg_140924C10::DataTablesGetNumPlayerClass, dbg_140924C10::DataTablesGetInstance, dbg_140924C10::sub_0000000140949DB0, dbg_140924C10::DATATBLS_GetMaxLevel, dbg_1409F3830::UnitGetGameVersion, dbg_1409D5AE0::sub_0000000140924C10, dbg_1409D5AE0::Call_SKILLS_GetBonusSkillLevel, dbg_1409D5AE0::UnitGetGameVersion, dbg_1409D5AE0::SkillsGetLevel, Call_sub_0000000140067390, sub_0000000140502C70, sub_00000001409D4A80, SkillsGetLevel, UnitGetGameVersion"
+ ],
+ "functions_verified": [
+  "0x000000014024F880"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a0619c06b25f4b46f5371f2d40eb4af7e5568e9dfc7c71dda5500943a32818c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:17:18",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
