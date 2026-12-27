@@ -76,9 +76,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     void* pMonStatsTxt;                     // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
-    D2PathInfoStrc* pPathInfo;              // 0x40
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    D2PathInfoStrc* pPathInfo;              // 0x38
 };
 struct D2UnitStrc
 {
@@ -143,13 +143,13 @@ struct Path;
 struct Unit;
 struct D2ActiveRoomStrc;
 typedef int (*AiTargetFilter)(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-void sub_0000000140224420(Path* pPath, Unit* pUnit, int nArg3, int nArg4);   // 0x0000000140224420
+void PATH_CalculatePath(Path* pPath, Unit* pUnit, int nArg3, int nArg4);   // 0x0000000140224420
 void sub_0000000140225E40(D2DynamicPathStrc* pPath, int nPathType);   // 0x0000000140225E40
 // iblis: differs D2DynamicPathStrc is the path that the definition calls Path
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 int sub_00000001403BAF80(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAF80
-int sub_0000000140439540(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, D2UnitStrc* pTarget, void* pArg5);   // 0x0000000140439540
+int sub_0000000140439540(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pArg5);   // 0x0000000140439540
 
 inline void PATH_SetTargetUnit(D2DynamicPathStrc* pPath, D2UnitStrc* pTarget)
 {
@@ -167,17 +167,17 @@ __forceinline D2DynamicPathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath;
 }
 
-inline int AITARGET_GetPlayerScore(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, D2UnitStrc* pTarget, void* pArg5)
+inline int AITARGET_GetPlayerScore(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pArg5)
 {
     if (pTarget->mode == 17 || pTarget->mode == 0)
         return 0;
-    return sub_0000000140439540(pGame, pUnit, pAiControl, pTarget, pArg5);
+    return sub_0000000140439540(pGame, pUnit, pTarget, pArg5);
 }
 
 // Finds the best target for a monster by the score of 0x0000000140439540: among the players it may attack, then what else fights on their side
 // in its act, and counts them. The best of the last list replaces it when it's close and the way to the first is shut.
 // 0x000000014043A740
-D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int* pBestScore, int* pTargetCount, void* pArg6, AiTargetFilter pfFilter)
+D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pBestScore, int* pTargetCount, void* pArg5, AiTargetFilter pfFilter)
 {
     D2_ASSERT(pfFilter);
     UNITS_GetRoom(pUnit);
@@ -197,7 +197,7 @@ D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiContr
             D2_ASSERT(pTarget && pTarget->dwUnitType == 0);
             if (pfFilter(pUnit, pTarget))
             {
-                int nScore = AITARGET_GetPlayerScore(pGame, pUnit, pAiControl, pTarget, pArg6);
+                int nScore = AITARGET_GetPlayerScore(pGame, pUnit, pTarget, pArg5);
                 while (pNode)
                 {
                     pNode = pNode->pNext;
@@ -210,7 +210,7 @@ D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiContr
                     if (pNode)
                     {
                         pTarget = pNode->pUnit;
-                        nScore = sub_0000000140439540(pGame, pUnit, pAiControl, pTarget, pArg6);
+                        nScore = sub_0000000140439540(pGame, pUnit, pTarget, pArg5);
                     }
                 }
             }
@@ -224,7 +224,7 @@ D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiContr
         D2_ASSERT(pTarget);
         if (nAct == pTarget->nAct)
         {
-            const int nScore = sub_0000000140439540(pGame, pUnit, pAiControl, pTarget, pArg6);
+            const int nScore = sub_0000000140439540(pGame, pUnit, pTarget, pArg5);
             if (nBestScore < nScore)
             {
                 nBestScore = nScore;
@@ -244,7 +244,7 @@ D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiContr
         D2_ASSERT(pTarget);
         if (nAct == pTarget->nAct)
         {
-            const int nScore = sub_0000000140439540(pGame, pUnit, pAiControl, pTarget, pArg6);
+            const int nScore = sub_0000000140439540(pGame, pUnit, pTarget, pArg5);
             if (nOtherScore < nScore)
             {
                 nOtherScore = nScore;
@@ -253,19 +253,19 @@ D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiContr
         }
         pNode = pNode->pNext;
     }
-    if (pOtherBest && sub_00000001403BAF80(pOtherBest, nX, nY) < 5 && !sub_000000014023C6E0(pUnit, pBest, 0, nullptr))
+    if (pOtherBest && sub_00000001403BAF80(pOtherBest, nX, nY) < 5 && !UNITS_IsInMeleeRange(pUnit, pBest, 0, nullptr))
     {
         D2DynamicPathStrc* pPath = UNITS_GetPath(pUnit);
         PATH_SetTargetUnit(pPath, pBest);
         sub_0000000140225E40(pPath, 2);
-        sub_0000000140224420(reinterpret_cast<Path*>(pPath), reinterpret_cast<Unit*>(pUnit), 0, 1);
+        PATH_CalculatePath(reinterpret_cast<Path*>(pPath), reinterpret_cast<Unit*>(pUnit), 0, 1);
         if (!pPath->nUnk34)
         {
             pBest = pOtherBest;
             nBestScore = nOtherScore;
         }
     }
-    *pBestScore = nBestScore;
     *pTargetCount = nCount;
+    *pBestScore = nBestScore;
     return pBest;
 }

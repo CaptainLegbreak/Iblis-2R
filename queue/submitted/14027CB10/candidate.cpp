@@ -1,7 +1,6 @@
 // iblis: std:c++17
 // reads one minion entry of a monster from its JSON object
 #include <new>
-struct RoomWord { unsigned long long nCapacity : 63; unsigned long long bNotOwned : 1; };
 struct IMemory_14027CB10
 {
     virtual void Slot0();
@@ -50,8 +49,9 @@ struct Vector_14027CB10
     {
         if (nWanted > nCapacity)
         {
-            const RoomWord tRoom = reinterpret_cast<const RoomWord*>(this)[2];
-            const unsigned long long nNew = tRoom.nCapacity + (tRoom.nCapacity + tRoom.nCapacity / 2 >= nWanted ? tRoom.nCapacity / 2 : nWanted - tRoom.nCapacity);
+            unsigned long long nNew = nCapacity + nCapacity / 2;
+            if (nNew < nWanted)
+                nNew = nWanted;
             nCapacity = nNew;
             Item_14027CB10* const pNew = static_cast<Item_14027CB10*>(Allocate(nNew * sizeof(Item_14027CB10), 16));
             MoveRange(pData, pData + nSize, pNew);
@@ -83,8 +83,6 @@ struct JsonValue
     unsigned short an08[3];                 // 0x08
     unsigned short nFlags;                  // 0x0E
 
-    __forceinline int GetInt() const { return nInt; }
-    __forceinline bool IsInt() const { return (nFlags >> 5) & 1; }
 };
 struct JsonMember
 {
@@ -98,6 +96,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+// iblis: differs the same objects under the type names this unit uses
 struct It
 {
     JsonMember* p;
@@ -106,7 +105,7 @@ struct It
     It(JsonMember* q) : p(q) {}
     It(const It& o) : p(o.p) {}
     bool operator==(const It& o) const { return p == o.p; }
-    bool operator!=(It o) const { return p != o.p; }
+    bool operator!=(const It& o) const { return p != o.p; }
     JsonMember* operator->() const { return p; }
 };
 static __forceinline It Find(JsonObject* pObject, const char* szName)
@@ -118,9 +117,9 @@ static __forceinline It MemberEnd(JsonObject* pObject) { return It(reinterpret_c
 static __forceinline int ReadInt(JsonObject* pObject, const char* szName)
 {
     It t = Find(pObject, szName);
-    if (t == MemberEnd(pObject))
-        return 0;
-    return t->value.IsInt() ? t->value.nInt : 0;
+    if (t != MemberEnd(pObject))
+        return t->value.nInt;
+    return 0;
 }
 static __forceinline bool ReadBool(JsonObject* pObject, const char* szName)
 {

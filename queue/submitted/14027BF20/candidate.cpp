@@ -21,7 +21,6 @@ struct JsonValue
     unsigned short an08[3];                 // 0x08
     unsigned short nFlags;                  // 0x0E
 
-    bool IsInt() const { return (nFlags >> 5) & 1; }
 };
 struct JsonMember
 {
@@ -35,6 +34,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+// iblis: differs the same objects under the type names this unit uses
 
 struct It
 {
@@ -42,7 +42,7 @@ struct It
     It() {}
     It(JsonMember* q) : p(q) {}
     It(const It& o) : p(o.p) {}
-    bool operator!=(It o) const { return p != o.p; }
+    bool operator!=(const It& o) const { return p != o.p; }
     bool operator==(const It& o) const { return p == o.p; }
     JsonMember* operator->() const { return p; }
 };
@@ -104,8 +104,8 @@ struct Vector_14027BF20
 
 struct Owner_14027BF20
 {
-    char ab000[0x208];                      // 0x000
-    Vector_14027BF20 tEntries;                      // 0x208
+    char ab000[0x238];                      // 0x000
+    Vector_14027BF20 tEntries;                      // 0x238
 };
 struct Loader_14027BF20
 {
@@ -116,9 +116,9 @@ struct Loader_14027BF20
 __forceinline int GetInt(JsonObject* pObject, const char* szName)
 {
     It tMember = FindMember(pObject, szName);
-    if (tMember == MemberEnd(pObject))
-        return 0;
-    return tMember->value.IsInt() ? tMember->value.nInt : 0;
+    if (tMember != MemberEnd(pObject))
+        return tMember->value.nInt;
+    return 0;
 }
 
 // Adds an entry read from a JSON object.
