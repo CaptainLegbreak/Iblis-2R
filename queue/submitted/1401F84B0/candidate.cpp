@@ -92,12 +92,14 @@ void sub_00000001401F84B0(unsigned char nVersion, const char* szName, Buffer* pB
     sub_000000014005CDB0(&tFolder, szPath, *szPath ? strlen(szPath) : 0);
     sub_0000000140B4CA00(szPath, sizeof(szPath), tFolder.pData, szName);
     D2ArchiveFileStrc* pFile = sub_0000000140752630(szPath);
-    if (pFile)
+    D2ArchiveFileStrc* const& pOpened = pFile;
+    D2ArchiveFileStrc* const pArchiveFile = pOpened;
+    if (pOpened)
     {
-        pFile->bUnk0x130 = false;
-        sub_0000000140121390(reinterpret_cast<Array_1400E8220*>(pBuffer), pFile->GetSize());
+        pArchiveFile->bUnk0x130 = false;
+        sub_0000000140121390(reinterpret_cast<Array_1400E8220*>(pBuffer), pArchiveFile->GetSize());
         size_t_ nRead = pBuffer->nCount;
-        pFile->Read(pBuffer->pData, &nRead);
-        pFile->GetArchive()->CloseFile(pFile);
+        pArchiveFile->Read(pBuffer->pData, &nRead);
+        pArchiveFile->GetArchive()->CloseFile(pArchiveFile);
     }
 }
