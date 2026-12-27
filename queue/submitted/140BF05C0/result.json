@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF05C0",
+ "target": "sub_0000000140BF05C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_140BF05C0::Text_140BF05C0, Now_140BF05C0::Now_140BF05C0, EventKey_140BF05C0::EventKey_140BF05C0, _K::?$Optional_140BF05C0::?$Optional_140BF05C0, UText_140BF05C0::?$Optional_140BF05C0::?$Optional_140BF05C0, Event_140BF05C0::Event_140BF05C0, Event_140BF05C0::~Event_140BF05C0, Client_140BF05C0::Raise"
+ ],
+ "functions_verified": [
+  "0x0000000140BF05C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d0ca1a9af1a927c32eb93d7baf0e728b72e1c790496ebd7fb884053ee0c7528b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:37:01",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": []
+}
