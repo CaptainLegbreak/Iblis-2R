@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014016AD60",
+ "target": "NPCMENU_StateOverlayCross",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14036B240::sub_000000014036B240, dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_1409F3EF0::UnitGetMode, dbg_1409FB8D0::sub_00000001409FB8D0, sub_000000014036B240, UnitGetGameX, UnitGetGameY, Call_sub_00000001401111A0, UnitGetMode, sub_00000001409FB8D0"
+ ],
+ "functions_verified": [
+  "0x000000014016AD60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x31d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "faa7f584c969de0f24e0cbfc13c811d6a6a59e91d71516e64f53b3838900088c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:15:02",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 02:51:36",
+   "released": "2026-12-20 02:53:10",
+   "reason": "USER PARK; two full source bodies final820normalized/native820, seven local cast-counter pointer/result register operand bytes only; all ten9-slotrequests exact",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_000000014016AD60: ours is 827 bytes, the original is 820",
+   "best": true
+  }
+ ]
+}
