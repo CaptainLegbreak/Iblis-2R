@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A3150",
+ "target": "StyledWriter_1414A3150::writeCommentBeforeValue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _Convert_size, std::_Container_base0::_Orphan_all, std::_Container_base0::_Alloc_proxy, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::_Memcpy_val_from, std::D::DU?$char_traits::?$basic_string::_Take_contents, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::c_str, std::D::DU?$char_traits::?$basic_string::length, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, JsonValue_1412DD920::hasComment, JsonValue_1412DD920::getComment, StyledWriter_1414A3150::normalizeEOL, move, ?0V?$allocator, ?0$$V, _Destroy_in_place, _Unfancy, addressof, addressof, forward, StyledWriter_1414A3150::?0??normalizeEOL::dtor$0, StyledWriter_1414A3150::?0??writeCommentBeforeValue::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140752970",
+  "0x00000001414A3150",
+  "0x000000014151D56C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "128190d57ffce8d21e64757ff1267289dc1126cf6839ed269bed9352b85bb696",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:50:08",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:31:41",
+   "released": "2026-12-20 22:59:41",
+   "reason": "C++ exception handling (__GSHandlerCheck_EH4: EH state dword and nops around the two string temporaries); flags have no /EH. Body written in NOTES/best (writeCommentBeforeValue), differs only by EH state code",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "StyledWriter_1414A3150::writeCommentBeforeValue: ours is 348 bytes, the original is 345",
+   "best": true
+  }
+ ]
+}
