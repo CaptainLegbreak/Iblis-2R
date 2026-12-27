@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014007D670",
+ "target": "sub_000000014007D670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0"
+ ],
+ "functions_verified": [
+  "0x000000014007D670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "876a6eb22073cd785a20cb68d7611ed44b27a7fb78821d543bc43478dffa6926",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:01:47",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-21 22:45:24Z",
+   "released": "2026-12-21 22:48:12Z",
+   "reason": "Arxan anti-tamper junk woven into the body; candidate for the protected list",
+   "compiles": 1,
+   "distance": 1243,
+   "last_problem": "sub_000000014007D670: ours is 3 bytes, the original is 246",
+   "best": true
+  }
+ ]
+}
