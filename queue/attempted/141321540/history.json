@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:24:36Z",
+  "released": "2026-12-27 07:50:26Z",
+  "reason": "scheduling of one lea",
+  "compiles": 37,
+  "distance": 1001,
+  "last_problem": "sub_0000000141321540+0x17: g_0000000141D21388 is marked 0x141d21388 but the original uses 0x1413221f0",
+  "best": true
+ }
+]
