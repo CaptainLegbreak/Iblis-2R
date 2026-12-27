@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E43E0",
+ "target": "ITEMS_GetItemLevelForNewItem",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStat, GetBaseStat, DUNGEON_GetLevelIdFromRoom, GetMonsterLevelInArea"
+ ],
+ "functions_verified": [
+  "0x00000001402E43E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x153",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2fe2bfbd72e4b610dfd31cbb491f98658f4c7b636cf1cd13558bc7db6124b960",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:40:42",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l40k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:44:57Z",
+   "released": "2026-12-25 01:31:01Z",
+   "reason": "codex_convert draft compiles but D2R changed the body (sizes differ by 80 to 260 bytes); not worked by hand",
+   "compiles": 1,
+   "distance": 1134,
+   "last_problem": "ITEMS_GetItemLevelForNewItem: ours is 228 bytes, the original is 362",
+   "best": true
+  }
+ ]
+}
