@@ -36,8 +36,8 @@ struct Ring_1405F25A0
         it.pRing = this;
         return it;
     }
-    void sub_00000001405F31D0(Iterator_1405F25A0 tFirst, Iterator_1405F25A0 tLast);   // 0x00000001405F31D0
-    void sub_00000001405F33A0(Iterator_1405F25A0 tFirst, Iterator_1405F25A0 tLast);   // 0x00000001405F33A0
+    void CloseGapFromFront(Iterator_1405F25A0 tFirst, Iterator_1405F25A0 tLast);   // 0x00000001405F31D0
+    void CloseGapFromBack(Iterator_1405F25A0 tFirst, Iterator_1405F25A0 tLast);   // 0x00000001405F33A0
     Iterator_1405F25A0 Erase(const Iterator_1405F25A0& tFirst, const Iterator_1405F25A0& tLast);
 };
 __forceinline void DestroyRange_1405F25A0(const Iterator_1405F25A0& tFirst, const Iterator_1405F25A0& tLast)
@@ -68,12 +68,12 @@ __forceinline long long OffsetFrom_1405F25A0(unsigned long long n, const unsigne
 __forceinline void CloseFront_1405F25A0(Ring_1405F25A0* pRing, const Iterator_1405F25A0& tFirst, const Iterator_1405F25A0& tLast)
 {
     alignas(16) Iterator_1405F25A0 itLast = tLast;
-    pRing->sub_00000001405F31D0(tFirst, itLast);
+    pRing->CloseGapFromFront(tFirst, itLast);
 }
 __forceinline void CloseBack_1405F25A0(Ring_1405F25A0* pRing, const Iterator_1405F25A0& tFirst, const Iterator_1405F25A0& tLast)
 {
     alignas(16) Iterator_1405F25A0 itFirst = tFirst;
-    pRing->sub_00000001405F33A0(itFirst, tLast);
+    pRing->CloseGapFromBack(itFirst, tLast);
 }
 struct Place_1405F25A0
 {
