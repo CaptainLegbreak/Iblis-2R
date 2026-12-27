@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:24:24Z",
+  "released": "2026-12-27 06:17:25Z",
+  "reason": "517 bytes against 542: the original works out nMode before it tests the first pointer; about 40 forms tried (order of the locals, inline getter, early return)",
+  "compiles": 62,
+  "distance": 1001,
+  "last_problem": "sub_00000001400D98F0: ours is 530 bytes, the original is 542",
+  "best": true
+ }
+]
