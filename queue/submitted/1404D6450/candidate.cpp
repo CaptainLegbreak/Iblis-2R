@@ -79,7 +79,7 @@ struct Context_1404D6780
     Settings_1404D6450 tSettings;                   // 0x38
 };
 Context_1404D6780* sub_00000001404D6780();   // 0x00000001404D6780
-template<> const void* entt::any::basic_vtable<Settings_1404D6450&>(const operation, const any&, const void*);   // 0x00000001404DB350
+template<> const void* entt::any::basic_vtable<Settings_1404D6450&>(const operation, const any&, const void*);   // 0x00000001404DACD0
 // iblis: differs EnTT's own name for it
 template<> void entt::meta_any::basic_vtable<Settings_1404D6450>(const operation, const any&, void*);   // 0x0000000140063C80
 template<> entt::internal::meta_type_node* entt::internal::meta_node<Settings_1404D6450>::resolve() noexcept;   // 0x00000001404D6BA0
@@ -129,10 +129,36 @@ struct JsonObject_140675930
     JsonIterator_1404D6450 MemberEnd() const { return value.MemberEnd(); }
 };
 void sub_0000000140675930(entt::meta_handle instance, entt::meta_type type, JsonObject_140675930 object);   // 0x0000000140675930
+// RapidJSON's stream over a buffer, and the one that skips a UTF-8 byte order mark on top of it.
+struct MemoryStream
+{
+    const char* pSource;                    // 0x00
+    const char* pBegin;                     // 0x08
+    const char* pEnd;                       // 0x10
+    unsigned long long nSize;               // 0x18
+
+    MemoryStream(const char* p, unsigned long long n) : pSource(p), pBegin(p), pEnd(p + n), nSize(n) {}
+    char Peek() const { return pSource == pEnd ? '\0' : *pSource; }
+    char Take() { return pSource == pEnd ? '\0' : *pSource++; }
+};
+struct EncodedInputStream
+{
+    MemoryStream& tStream;                  // 0x00
+
+    EncodedInputStream(MemoryStream& t) : tStream(t)
+    {
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xEF)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBB)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBF)
+            tStream.Take();
+    }
+};
 struct Member_0000000140064AF0
 {
     ~Member_0000000140064AF0();   // 0x0000000140064AF0
-    char aData[0x38];
+    char aData[0x30];
 };
 // rapidjson::Document
 struct Object_0000000140755B80
@@ -144,12 +170,21 @@ struct Object_0000000140755B80
     JsonValue_140675930 tValue;             // 0x00
     char aHead[0x10];                       // 0x10
     Member_0000000140064AF0 tMember;        // 0x20
+    int nParseError;                        // 0x50
+    unsigned long long nErrorOffset;        // 0x58
+
+    Object_0000000140755B80& ParseStream(EncodedInputStream& tInput);   // 0x0000000140758270
+    bool HasParseError() const { return nParseError != 0; }
 };
-bool sub_0000000140758270(Object_0000000140755B80* pObject, void* p2, void* p3, void* p4);   // 0x0000000140758270
-// Parses a loaded file's text and says whether it holds an object.
-static __forceinline bool ParseObject(Object_0000000140755B80& tDocument, const char* pText, unsigned long long nSize, const char* pName)
+// Parses a loaded file's text and says whether it holds an object; the name is for the log, which this build leaves out.
+static __forceinline bool ParseObject(Object_0000000140755B80& tDocument, const Resource_140757D50& t, const char* pName)
 {
-    return sub_0000000140758270(&tDocument, (void*)pText, (void*)nSize, (void*)pName) && tDocument.tValue.IsObject();
+    const char* const pText = t.pData;
+    const unsigned long long nSize = t.nSize;
+    MemoryStream tMemory(pText, nSize);
+    EncodedInputStream tInput(tMemory);
+    tDocument.ParseStream(tInput);
+    return !tDocument.HasParseError() && tDocument.tValue.IsObject();
 }
 
 // 0x00000001404D6450
@@ -158,7 +193,7 @@ void sub_00000001404D6450(void* pUnused, const Handle_1404D6450& tResource, int 
     if (nState != 3)
         return;
     Object_0000000140755B80 tDocument;
-    if (!ParseObject(tDocument, tResource.pObject->pData, tResource.pObject->nSize, "data/hd/global/excel/translation_settings.json"))
+    if (!ParseObject(tDocument, *tResource.pObject, "data/hd/global/excel/translation_settings.json"))
         return;
     Settings_1404D6450& tSettings = sub_00000001404D6780()->tSettings;
     const JsonObject_140675930 tReader(tDocument.tValue);
