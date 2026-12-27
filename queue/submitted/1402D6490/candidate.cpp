@@ -58,7 +58,8 @@ static __declspec(noinline) bool sub_0000000140243450(Position* p) {
  return High(p);
 }
 
-bool sub_00000001402D7C70(Storage* pContext, Position* pPosition, bool bAll);   // 0x00000001402D7C70
+struct Context_1402D7C70;
+bool sub_00000001402D7C70(Context_1402D7C70* pContext, Position* pPosition, bool bAll);   // 0x00000001402D7C70
 void** sub_00000001402D77D0(Storage* self, Position* position);   // 0x00000001402D77D0
 bool sub_00000001402D62F0(Storage* pInventory, D2UnitStrc* pItem, Position* pPlace);   // 0x00000001402D62F0
 // iblis: differs the same objects under the type names this unit uses
@@ -118,7 +119,7 @@ bool sub_00000001402D6490(Storage* pInventory, D2UnitStrc* pItem, Position* pPos
         return false;
     if (!sub_0000000140243450(pPosition))
         return false;
-    if (!sub_00000001402D7C70(pInventory, pPosition, bAll))
+    if (!sub_00000001402D7C70((Context_1402D7C70*)pInventory, pPosition, bAll))
         return false;
     void** ppPlace = sub_00000001402D77D0(pInventory, pPosition);
     if (*ppPlace)
@@ -127,7 +128,7 @@ bool sub_00000001402D6490(Storage* pInventory, D2UnitStrc* pItem, Position* pPos
         return false;
     if (!sub_00000001402D6BF0(pInventory, pItem))
         return false;
-    if (ITEMS_GetBaseCode(pItem) == ' xob' && sub_00000001402D7C70(pInventory, pPosition, false))
+    if (ITEMS_GetBaseCode(pItem) == ' xob' && sub_00000001402D7C70((Context_1402D7C70*)pInventory, pPosition, false))
         ++pInventory->nBeltBoxes;
     sub_00000001402D7610(pItem, pInventory->aIds, &pInventory->nIds, pInventory->aEntries, &pInventory->nEntries);
     if (pPosition->location == 3)
