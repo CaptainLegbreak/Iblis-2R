@@ -19,5 +19,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:33:37Z",
+  "released": "2026-12-27 07:13:01Z",
+  "reason": "order of two loads",
+  "compiles": 23,
+  "distance": 2,
+  "last_problem": "sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48"
  }
 ]
