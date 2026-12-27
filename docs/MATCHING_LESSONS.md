@@ -5976,3 +5976,15 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **Unused arguments**: the value given to an argument that the checker drops steers the order of the other setups (0x1410C0AA0, 0x1410C0220). An unused register
   parameter whose home slot the original avoids stays reserved with `void* p = pUnused; (void)p;` (0x1410C0220).
 - **Image-block converters** (0x1410BE640, 0x1410BE7B0) need no barrier: `for (int i = 0; i < 2; ++i) n *= aSize[2 - i];` alone matches.
+
+### libwebm (0x140768000 to 0x140773000), chat 2r-l34k, 2026-12-27
+- **`new (std::nothrow)` that keeps its own null path**: write the inlined operator new as `void* p = pAllocator->Alloc(n, 16); if (!p) return nullptr; return p;`.
+  With a plain `return pAllocator->Alloc(...)` the null test merges with the constructor's. Solved most of the allocating functions there (0x14076CD90, 0x140768AA0, 0x14076A5C0).
+- **ParseElementHeader's overflow check** is libwebm's own rollover form: `const unsigned long long nCheck = static_cast<unsigned long long>(nPos) + nLength; if (nCheck > 0x7FFFFFFFFFFFFFFFULL) return -2; nPos += nLength;`
+  gives `movsxd rax` where adding first gives rdx (0x140769840).
+- **Two address-taken locals of different blocks that share one stack slot in the original but not in ours**: make them one variable. Declare it in the enclosing block
+  and pass it to the inlined helper by reference (0x14076D7C0, a double read in three arms of a switch).
+- **Register priority**: using a parameter through a reference to a local copy (`T* q = x; T*& p = q;`) moves it up or down the allocation order (0x14076D2D0).
+- **`call r10` / `call r9` for a virtual call**: read the function pointer from an explicit vtable struct into a local first (0x14076E080, 0x14076C800).
+- **Copies of address-taken variables taken right after a loop** give the register copies at its exit.
+- Open: in 0x14076B860, 0x14076DC60 and 0x14076F030 our compiler hoists the check's constant out of the loop into a callee-saved register; the original loads it at the compare.
