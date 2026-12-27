@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407AB500",
+ "target": "sub_00000001407AB500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new, dbg_1403361E0::Call_memset, dbg_1403361E0::sub_00000001403361E0, dbg_1403453F0::sub_00000001403453F0, dbg_1436E8A00::sub_00000001436E8A00_Base::sub_00000001436E8A00_Base, dbg_1436E8A00::sub_00000001436E8A00_Object::sub_00000001436E8A00_Object, dbg_1436E8960::Allocator_1436E8960::Allocator_1436E8960, dbg_1436E8960::DefaultAllocator_1436E8960::DefaultAllocator_1436E8960, dbg_1436E8960::bc::AllocatorInstance, dbg_1403465E0::sub_00000001403361E0, dbg_1403465E0::bc::AllocatorInstance, dbg_1403465E0::sub_00000001403465E0, sub_00000001403465E0"
+ ],
+ "functions_verified": [
+  "0x00000001407AB500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a3cbd34f34fb9df314fbf942069e77d97b2053f7656d149a8f73a2196c5b9199",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:31:55",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:44:08",
+   "released": "2026-12-17 00:49:15",
+   "reason": "203B/26scheduling: native loopbackCMP/branch beforeclear; ours sharedSetV4 zero/kind1 hoistedbeforeCMP. Marker-after-value fixesprefix; barrierinert, aggregateAddresszero227B. Fourprobes.",
+   "compiles": 4,
+   "distance": 26,
+   "last_problem": "sub_00000001407AB500: ours is 227 bytes, the original is 203",
+   "best": true
+  }
+ ]
+}
