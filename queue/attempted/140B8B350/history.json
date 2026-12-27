@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "_ReadBarrier() in the target only steers the compiler; barriers under any name are refused",
   "reason": "verifier (claude) sent it back: _ReadBarrier() in the target only steers the compiler; barriers under any name are refused"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:28:07Z",
+  "released": "2026-12-27 05:32:41Z",
+  "reason": "equal but for the save before the volatile read; the barrier that settled it is refused. Tried in its place: empty loops, a helper, a lock class, a reference, walkers",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_0000000140B8B350: ours is 399 bytes, the original is 397",
+  "best": true
  }
 ]
