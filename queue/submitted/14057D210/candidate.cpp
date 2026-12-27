@@ -1,10 +1,13 @@
 // iblis: std:c++17
+// queue the translation settings file for loading, with a callback for when it arrives
 #include <new>
+
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" void _ReadWriteBarrier();
 extern "C" char _InterlockedExchange8(char volatile* pTarget, char nValue);
-#pragma intrinsic(_InterlockedExchange8, _ReadWriteBarrier, _InterlockedExchangeAdd, _InterlockedCompareExchange)
+extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier, _InterlockedExchangeAdd, _InterlockedCompareExchange, _InterlockedExchange8, _InterlockedExchange)
 
 struct IAllocator_415AEB00
 {
@@ -16,68 +19,56 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-// A string held by value: a negative capacity means the storage is not owned.
+// A string with a 0x9A-character buffer of its own; a negative capacity means the storage is not owned.
 struct String_140064800
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     long long nCapacity;                    // 0x10
-    char aBuffer[0x10];                     // 0x18
+    char aBuffer[0xA0];                     // 0x18
 
     String_140064800(const char* pText);   // 0x0000000140064800
     ~String_140064800()
     {
         if (nCapacity >= 0)
         {
-            void* p = pData;
-            sub_0000000140B3AC60()->Free(p);
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
         }
     }
 };
 
-struct Target_14057D210
-{
-    virtual void Destroy(int bFree);
-};
+extern void* g_000000014164E360[];   // 0x000000014164E360
+
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
     unsigned long long nValue;
 };
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
-extern void* g_000000014164E360[];   // 0x000000014164E360
+struct Handler_14057D210
+{
+    virtual void Destroy(int nFlags);
+};
 
-// A callable kept inline behind its vtable, capturing the table's path.
-struct Callback_14057D210
+// A callable kept inline or, with the tag bit set, on the heap; tag 1 alone is no callable.
+struct Function_14057D210
 {
     unsigned long long aWords[10];
 
-    Callback_14057D210()
+    Function_14057D210()
     {
         aWords[0] = (unsigned long long)g_000000014164E360;
     }
-    ~Callback_14057D210()
+    ~Function_14057D210()
     {
-        Target_14057D210* pTarget = (*reinterpret_cast<const unsigned char*>(aWords) & 1)
-            ? reinterpret_cast<Target_14057D210*>(aWords[0] & ~1ull)
-            : reinterpret_cast<Target_14057D210*>(this);
-        if (pTarget)
+        Handler_14057D210* p = (*reinterpret_cast<const unsigned char*>(aWords) & 1) ? reinterpret_cast<Handler_14057D210*>(aWords[0] & ~1ULL) : reinterpret_cast<Handler_14057D210*>(this);
+        if (p)
         {
-            pTarget->Destroy(0);
+            p->Destroy(0);
             sub_000000014005EF70(reinterpret_cast<Tagged14005F1C0*>(this));
         }
     }
-};
-
-// A request to load one data table: its path, a priority and what to call once loaded.
-struct TableRequest_14057D210
-{
-    String_140064800 sPath;                 // 0x00
-    char _unk0x28[0xB8 - 0x28];
-    unsigned char nPriority;                // 0xB8
-    Callback_14057D210 tOnLoaded;           // 0xC0
-
-    TableRequest_14057D210(const char* pPath) : sPath(pPath), nPriority(100) {}
 };
 
 class RefCount_00000001407D5F40
@@ -106,6 +97,7 @@ public:
     }
 };
 
+// A shared reference to a resource; a copy is taken only while the resource is still alive.
 struct Handle_14057D210
 {
     void* pObject;                          // 0x00
@@ -129,6 +121,8 @@ struct Handle_14057D210
     }
 };
 
+struct Request_14057D210;
+
 // What a load returns: the resource and a flag.
 struct Loaded_14074A160
 {
@@ -139,23 +133,26 @@ struct Loaded_14074A160
 struct Loader_140749CE0
 {
     // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
-    __declspec(noalias) Loaded_14074A160 Load(const TableRequest_14057D210& tRequest, int nMode);   // 0x000000014074A160
+    __declspec(noalias) Loaded_14074A160 Load(const Request_14057D210& tRequest, int nMode);   // 0x000000014074A160
 };
 struct Registry_140749CE0;
 Registry_140749CE0* sub_0000000140749CE0();   // 0x0000000140749CE0
+__forceinline Loader_140749CE0* GetLoader() { return static_cast<Loader_140749CE0*>(((void*)sub_0000000140749CE0())); }
 
-// A table that notes whether it is loaded.
-struct Table_14057D210
+// A request to load one file: its path, a priority and what to call once it is loaded.
+struct Request_14057D210
 {
-    char _unk0x00[0x130];
-    volatile char bLoaded;                  // 0x130
+    String_140064800 sPath;                 // 0x00
+    unsigned char nPriority;                // 0xB8
+    Function_14057D210 tOnLoaded;           // 0xC0
+
+    Request_14057D210(const char* t) : sPath(t), nPriority(100) {}
 };
 
-// Clears the loaded flag and loads the table's file now.
 // 0x000000014057D210
-void sub_000000014057D210(Table_14057D210* pTable)
+void sub_000000014057D210()
 {
-    TableRequest_14057D210 tRequest("data/hd/global/excel/gameplay_translation_settings.json");
-    const Loaded_14074A160 tLoaded = static_cast<Loader_140749CE0*>(((void*)sub_0000000140749CE0()))->Load(tRequest, 1);
-    Handle_14057D210 tHandle(tLoaded.tResource);
+    Request_14057D210 tRequest("data/hd/global/excel/gameplay_translation_settings.json");
+    const Loaded_14074A160 tLoaded = GetLoader()->Load(tRequest, 1);
+    Handle_14057D210 tResource(tLoaded.tResource);
 }
