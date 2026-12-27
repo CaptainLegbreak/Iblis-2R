@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F9BF0",
+ "target": "sub_00000001403F9BF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3980::sub_00000001409F3980, dbg_140C99D50::sub_00000001409F3980, dbg_140C99D50::Call_sub_000000014032BC80, dbg_140C99D50::SUNIT_GetOwner, dbg_1409F3CD0::UnitGetType, dbg_140AF0260::UnitGetType, dbg_140AF0260::sub_0000000140AF0260, dbg_140AF7D60::UnitGetType, dbg_140AF7D60::sub_0000000140AF7D60, dbg_140AF1D60::sub_0000000140AF7D60, dbg_140AF1D60::sub_0000000140AF1D60, dbg_140AF1DA0::sub_0000000140AF7D60, dbg_140AF1DA0::sub_0000000140AF1DA0, SUNIT_GetOwner, sub_0000000140AF0260, sub_0000000140AF1D60, Call_Remove, sub_0000000140AF1DA0"
+ ],
+ "functions_verified": [
+  "0x00000001403F9BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d9ca5a20e872cdd4889e3936e2d2cad33a9c9c6798506d9b9140cac0852b2bb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:47:19",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:00:37",
+   "released": "2026-12-17 06:13:18",
+   "reason": "Four bounded grounded owner/counter accessor variants160/native165; merged null owner arms4B and counter register/store addressing1B remain. No speculative ABI or flags.",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_00000001403F9BF0: ours is 160 bytes, the original is 165",
+   "best": true
+  }
+ ]
+}
