@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090E2A0",
+ "target": "sub_000000014090E2A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::PEAX$07::?$_Atomic_storage::exchange, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, Begin_14090EF30, End_14090EF30, LowerBound_14090EF30, Erase_14090E2A0, Destroy_14090E2A0, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014090E2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "70136af2055ad7ef4800f17a07a5cd97ec764c3fbed6feb73c3b047c30ed49e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:18:41",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": []
+}
