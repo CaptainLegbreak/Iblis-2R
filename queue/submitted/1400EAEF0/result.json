@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400EAEF0",
+ "target": "sub_00000001400EAEF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitArray_140351370::UnitArray_140351370, UnitArray_140351370::begin, UnitArray_140351370::end, UnitArray_140351370::~UnitArray_140351370, Event_140362E60::Event_140362E60, Event_140362E60::~Event_140362E60, UnitIsDead, SkillGetId, UnitGetGameX, UnitGetGameY, ItemHasTargetFlag, GetPlayerRoom"
+ ],
+ "functions_verified": [
+  "0x00000001400EAEF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2c3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3fb54ce155d9b43a7d073e2f1788b6c3e4831b5b2a3a439ffe1414bca98a3b83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:02:58",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": []
+}
