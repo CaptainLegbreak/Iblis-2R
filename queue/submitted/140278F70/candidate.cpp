@@ -1,4 +1,3 @@
-#include <intrin.h>
 #include "D2Assert.h"
 
 struct D2LevelStrc
@@ -83,6 +82,7 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
     return pRoom->data->pLevel->nLevelId;
 }
 
+inline bool SetTarget(D2UnitStrc*& pTarget, D2UnitStrc* pUnit) { pTarget = pUnit; return pTarget != nullptr; }
 inline bool IsItemOrMissile(unsigned int nType) { return nType == 3 || nType == 4; }
 inline bool Ask(Checker_140278F70* pChecker, D2UnitStrc* pUnit) { return pChecker ? pChecker->Check(pUnit) : false; }
 
@@ -98,7 +98,8 @@ bool sub_0000000140278F70(unsigned char nVersion, D2UnitStrc* pUnit, D2UnitStrc*
         return false;
     if (IsItemOrMissile(pTarget->dwUnitType))
     {
-        _ReadWriteBarrier();
+        // non-original: an empty loop, no code is left of it; it keeps this choice a branch, where plain forms give a cmova
+        for (int nOnce = 1; nOnce < 2; ++nOnce) {}
         pTarget = pOwner;
         if (!pTarget)
             return false;
