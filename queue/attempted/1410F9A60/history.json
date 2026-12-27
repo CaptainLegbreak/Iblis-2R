@@ -39,5 +39,15 @@
   "compiles": 2,
   "distance": 25,
   "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:10:10Z",
+  "released": "2026-12-27 06:45:57Z",
+  "reason": "3 left: base and index of the lea in the size loop are swapped",
+  "compiles": 1,
+  "distance": 25,
+  "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
  }
 ]

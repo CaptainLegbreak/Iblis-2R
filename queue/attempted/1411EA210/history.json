@@ -19,5 +19,15 @@
   "compiles": 5,
   "distance": 3,
   "last_problem": "Message_1411EA210::SerializeWithCachedSizesToArray: 3 byte(s) differ, first at +0x362: ours 33 8b c1 c1 e8 0f a8 01 / original 1e 8b c1 c1 e8 0f a8 01"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:10:10Z",
+  "released": "2026-12-27 06:45:57Z",
+  "reason": "3 left: base and index of the lea in the size loop are swapped",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "Message_1411EA210::SerializeWithCachedSizesToArray: 3 byte(s) differ, first at +0x362: ours 33 8b c1 c1 e8 0f a8 01 / original 1e 8b c1 c1 e8 0f a8 01"
  }
 ]

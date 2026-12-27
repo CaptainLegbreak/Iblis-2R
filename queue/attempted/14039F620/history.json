@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1001,
   "last_problem": "MISSMODE_SrvHit24_PantherPotOrange: ours is 800 bytes, the original is 797"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:26:18Z",
+  "released": "2026-12-27 06:45:57Z",
+  "reason": "only the order of the argument loads of 0x140397910 is left: its dropped argument 1 is followed by stack arguments, so match.py does not try the compile without it (proposal for the owner)",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit24_PantherPotOrange: ours is 799 bytes, the original is 797"
  }
 ]

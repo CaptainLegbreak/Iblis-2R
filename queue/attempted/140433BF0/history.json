@@ -9,5 +9,15 @@
   "distance": 1037,
   "last_problem": "sub_0000000140433BF0: ours is 1939 bytes, the original is 1882",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:09:00Z",
+  "released": "2026-12-27 06:45:57Z",
+  "reason": "96 instructions left after the offsets were moved to 91923; best source kept",
+  "compiles": 1,
+  "distance": 1037,
+  "last_problem": "sub_0000000140433BF0: ours is 1919 bytes, the original is 1882"
  }
 ]

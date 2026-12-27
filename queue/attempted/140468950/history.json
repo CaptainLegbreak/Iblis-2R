@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140468950+0x10b: sub_00000001402EEE00 is marked 0x1402EEE00 but the original uses 0x1505b4657. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:09:00Z",
+  "released": "2026-12-27 06:45:57Z",
+  "reason": "27 instructions left; best source kept",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140468950+0x10b: sub_00000001402EEE00 is marked 0x1402eee00 but the original uses 0x150568a47. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
  }
 ]
