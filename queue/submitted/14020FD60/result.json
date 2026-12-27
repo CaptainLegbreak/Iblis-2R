@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014020FD60",
+ "target": "sub_000000014020FD60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_STATLIST_GetUnitAlignment"
+ ],
+ "functions_verified": [
+  "0x000000014020FD60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c68069345c249e2e1de42340da537e6bc30432eb8ea5e61a1d411c252b89445",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:38:27",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:29:30",
+   "released": "2026-12-13 07:32:55",
+   "reason": "kind compatibility test: original's decision tree has an explicit case 1 (sub ebx,1; je fail; cmp ebx,1) and keeps kind in ebx / second arg in rdi; switch and if-chain forms both fold case 1 into default (89 vs 95 bytes)",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_000000014020FD60: ours is 89 bytes, the original is 95",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:46:40Z",
+   "released": "2026-12-21 03:50:04Z",
+   "reason": "explicit case-1 branch folds away; see NOTES",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_000000014020FD60: ours is 89 bytes, the original is 95"
+  }
+ ]
+}

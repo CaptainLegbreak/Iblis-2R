@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038AEA0",
+ "target": "MONSTERMODE_StartDead",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3EF0::UnitGetMode, dbg_140C9B810::UnitGetEventList, dbg_140C94A50::Call_sub_00000001402EB5B0, dbg_140C94A50::UnitGetEventList, dbg_140C94A50::EVENT_DeleteEvent, UnitGetMode, EVENT_DeleteEvent"
+ ],
+ "functions_verified": [
+  "0x000000014038AEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c93c295e0b676477cf898e5d4730b601f416beac8e64d21ad16648c29b0fedc1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:38:22",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 00:12:55",
+   "released": "2026-12-19 00:17:12",
+   "reason": "SourceidentifiedDead190: exactlength but nullUnit EDX carrier and RCX reload phase differ; combinedsource195; two bounded probes, no padding or arbitrarycarrier.",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_000000014038AEA0+0x1d: sub_000000014032D230 is marked 0x14032D230 but the original uses 0x1399352e9",
+   "best": true
+  },
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:07:54Z",
+   "released": "2026-12-24 03:10:32Z",
+   "reason": "one moved mov rcx,rdi (reload after CleanupDeath, ours at the join); null arm solved; NOTES.md",
+   "compiles": 15,
+   "distance": 16,
+   "last_problem": "sub_000000014038AEA0: 16 byte(s) differ, first at +0x35: ours 0d 44 0f b6 42 20 48 8b / original 10 44 0f b6 42 20 48 8b",
+   "best": true
+  }
+ ]
+}
