@@ -60,7 +60,7 @@ __declspec(noalias) bool sub_00000001402D7E10(D2UnitStrc* pPlayer, ItemPosition*
 // iblis: differs the same object under the type this unit uses
 
 int sub_0000000140227A70(D2UnitStrc* pItem, D2UnitStrc* pUnit, void* pArg3, void* pArg4, void* pArg5, void* pArg6, int nArg7);   // 0x0000000140227A70
-int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc, unsigned char nArg5);   // 0x0000000140242B60
+int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc);   // 0x0000000140242B60
 int sub_00000001402385C0(D2UnitStrc* pUnit, unsigned char nPage, int bExpansion);   // 0x00000001402385C0
 struct Inventory
 {
@@ -218,7 +218,7 @@ void Closure_140339DF0::operator()(const ItemPosition* pPosition) const
     if (pWorn)
     {
         const int nOtherLoc = GetOtherBodyLoc(nBodyLoc);
-        if (sub_0000000140242B60(*ppPlayer, pItem, pWorn, nBodyLoc, 0xFF) && nOtherLoc
+        if (sub_0000000140242B60(*ppPlayer, pItem, pWorn, nBodyLoc) && nOtherLoc
             && !INVENTORY_GetItemFromBodyLoc(sub_0000000140236970(*ppPlayer), nOtherLoc))
         {
             aTo[0] = MakeBodyPosition(nOtherLoc);
