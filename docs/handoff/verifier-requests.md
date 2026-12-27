@@ -220,6 +220,9 @@ How it works:
     calls; 0x14007F3F0 also has 12 direct calls between 0x14007F682 and 0x14007F95F (0x14007F600 is the other caller) that should be looked at.
 - 2026-12-25 05:59, 2r-l31k, `argument`: `0x0000000140140CC0` argument 1 (rcx). The body puts rcx in its home slot and reads one byte back from it where the unit isn't an item, so it is a one-byte object given by value that nobody ever sets:
   none of the five call sites in 0x140141860 sets rcx. With the entry 0x140141860 (172 bytes) is equal, `queue/attempted/140141860/best.cpp`.
+- 2026-12-27 05:27, 2r-l42k, `argument` (build 91923): `0x0000000140125EE0` arguments 0 (rcx) and 2 (r8); argument 4 is in the table already. Its matched body (queue/matched/140125EE0) reads only edx and r9d.
+  None of its 15 call sites sets rcx or r8 for the call: rcx holds a leftover (the switch value at 0x1400800D2, the width that r9d is computed from at 0x1400905EA and 0x14009066C), and r8 is never written after the call
+  before. With both entries 0x14015F240 (289 bytes, the trade panel's on and off) is byte-equal: `docs/handoff/lane42/waiting/14015F240.cpp`. The source passes 0.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
