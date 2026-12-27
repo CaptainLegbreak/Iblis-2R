@@ -19,5 +19,15 @@
   "distance": 1014,
   "last_problem": "sub_140768BE0+0x1e1: g_pAllocator is marked 0x141e3f510 but the original uses 0x18884190d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:10:10Z",
+  "released": "2026-12-27 15:12:46Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

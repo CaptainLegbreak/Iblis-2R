@@ -9,5 +9,15 @@
   "distance": 11,
   "last_problem": "Palette_140804A50::Load: 11 byte(s) differ, first at +0xb6: ours 8b 5c 24 28 48 89 bc 24 / original 89 bc 24 48 02 00 00 48",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:38:37Z",
+  "released": "2026-12-27 15:12:46Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

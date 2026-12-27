@@ -29,5 +29,15 @@
   "compiles": 16,
   "distance": 57,
   "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: 60 byte(s) differ, first at +0x158: ours 83 f8 01 7d 05 ba 01 00 / original b8 01 00 00 00 3b d0 0f"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:10:10Z",
+  "released": "2026-12-27 15:12:46Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
