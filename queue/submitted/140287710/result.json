@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140287710",
+ "target": "sub_0000000140287710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3CD0::UnitGetType, dbg_1409F4D40::UNITS_GetSeed, dbg_1409F4C50::UnitGetItemData, dbg_140A3F4C0::UnitGetType, dbg_140A3F4C0::UnitGetItemData, dbg_140A3F4C0::ITEMS_GetItemSeed, dbg_140A40170::UnitGetType, dbg_140A40170::UnitGetItemData, dbg_140A40170::ITEMSDataTestFlagsDebug, dbg_140A406E0::ITEMSDataTestFlagsDebug, dbg_140A406E0::sub_0000000140A406E0, dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_140A20210::sub_0000000140491090, dbg_140A20210::sub_0000000140A20210, dbg_140AED7D0::sub_0000000140A20210, dbg_140AED7D0::sub_0000000140AED7D0, UnitGetType, UNITS_GetSeed, ITEMS_GetItemSeed, ITEMSDataTestFlagsDebug, sub_0000000140A406E0, sub_0000000140AED7D0"
+ ],
+ "functions_verified": [
+  "0x0000000140287710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5d21c7e910a726b8dc7b5d1f05bb03c36bdfec00c7265548c489adc367f40f69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:30:16",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:33:19",
+   "released": "2026-12-16 22:00:32",
+   "reason": "Closest328/323 B after legit FOG dropped setup; item-preview flag helper chooses different branch/seed registers; actual Codex/staged variants and offsets documented",
+   "compiles": 11,
+   "distance": 1012,
+   "last_problem": "sub_0000000140287710: ours is 335 bytes, the original is 323",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:07:06",
+   "released": "2026-12-18 16:09:00",
+   "reason": "Fresh source artifact36D4D0 highflag wrapper+actualnullableCodexrawmask; imported sharedseed210norm, genuineclassicdualRange331/native323.2bounded probes no improvement overold328; no volatile/stagedflag/oldgrammar repeats, fullsource/notes retained.",
+   "compiles": 14,
+   "distance": 1012,
+   "last_problem": "ITEMMODS_RollPropertyValue: ours is 338 bytes, the original is 323"
+  }
+ ]
+}

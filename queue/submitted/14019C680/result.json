@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019C680",
+ "target": "sub_000000014019C680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, dbg_1404032B0::sub_00000001404032B0, dbg_140536D40::sub_0000000140536D40, dbg_140367E00::sub_0000000140367E00, dbg_140A6D450::INVENTORYGetHandItem, dbg_14054CA80::sub_0000000140367E00, dbg_14054CA80::Call_sub_000000014006B290, dbg_14054CA80::Call_sub_0000000140236970, dbg_14054CA80::INVENTORYGetHandItem, dbg_14054CA80::InventoryItemManager::GetItemInCursor, dbg_140727930::Object_140727930::Object_140727930, dbg_140728750::sub_0000000140728750, dbg_140A6E210::Call_INVENTORY_GetGrid, dbg_140A6E210::sub_0000000140A6E210, dbg_140726140::sub_0000000140367E00, dbg_140726140::Call_sub_000000014006B290, dbg_140726140::sub_0000000140727930, dbg_140726140::sub_0000000140728750, dbg_140726140::Call_sub_0000000140236970, dbg_140726140::sub_0000000140A6E210, dbg_140726140::sub_0000000140726140, dbg_1407286A0::sub_00000001407286A0, sub_00000001404032B0, sub_0000000140536D40, sub_000000014054CA80, Call_sub_000000014019C270, sub_0000000140726140, sub_00000001407286A0"
+ ],
+ "functions_verified": [
+  "0x000000014019C680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "990d522922a8df307afb9cef54d1435725c58ef74aeaf5ee8e134f9000f0d4f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:30:10",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:22:47Z",
+   "released": "2026-12-25 05:47:32Z",
+   "reason": "Decompiled (fills an empty belt column from the bags); 342 of 329 bytes. The set of empty places is a std::bitset<16> or its like: the original shifts by a byte (and al, 1Fh; movzx ecx, al; shl edx, cl; or [rsp+r8*4+48h], edx), ours addresses the word through a pointer. The original saves only rbx and rbp up front and rsi, rdi, r14 after the early returns; ours saves all at entry. Tried: bitset set, [], flip, |=, own bit array in five forms; four shapes of the early returns.",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_000000014019C680: ours is 342 bytes, the original is 329",
+   "best": true
+  }
+ ]
+}

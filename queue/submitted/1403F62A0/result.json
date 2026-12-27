@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F62A0",
+ "target": "D2GAME_AICORE_MinionLeash",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14049F0B0::Call_sub_0000000140067150, dbg_14049F0B0::sub_000000014049F0B0, dbg_1409F3E10::UnitGetClassEx, dbg_1409F3900::UnitTestFlag, dbg_1409F3980::sub_00000001409F3980, dbg_1409F3CD0::UnitGetType, dbg_1409F3EF0::UnitGetMode, dbg_1409F67C0::sub_00000001409F3900, dbg_1409F67C0::sub_00000001409F3980, dbg_1409F67C0::UnitGetType, dbg_1409F67C0::UNITS_GetUnitMode, dbg_1409F67C0::UnitIsDead, dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_140C17420::MONSTERMODE_SetVelocityParams, dbg_140C1DED0::UnitGetType, dbg_140C1DED0::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140C17420, dbg_140CC9B00::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140CC9B00, dbg_140CC88D0::UnitGetGameX, dbg_140CC88D0::UnitGetGameY, dbg_140CC88D0::Call_sub_00000001403D4E40, dbg_140CC88D0::sub_0000000140CC9B00, dbg_140CC88D0::sub_0000000140CC88D0, sub_000000014049F0B0, UnitGetClassEx, UnitIsDead, Call_sub_000000014032BC80, Call_sub_00000001403D5630, sub_0000000140CC88D0, sub_0000000140CC9B00, Call_sub_00000001403BACE0"
+ ],
+ "functions_verified": [
+  "0x00000001403F62A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "68525db94528786848ea324b47376356e283619163fb58ad308a04b1c6664fcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:30:13",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-23 04:43:42Z",
+   "released": "2026-12-23 05:07:28Z",
+   "reason": "same size within a few bytes; left: the zero register (original keeps rbx for 0 and rsi for the target, pAiData in rbp) and the test of pAiData+0x40 hoisted before the seed roll; tried 1800 variants (1 cost 15), source in d2r/lane13/close",
+   "compiles": 41,
+   "distance": 1001,
+   "last_problem": "sub_00000001403F62A0: ours is 456 bytes, the original is 464",
+   "best": true
+  }
+ ]
+}

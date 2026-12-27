@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043CAA0",
+ "target": "sub_000000014043CAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3A00::sub_00000001409F3A00, dbg_1409F4550::sub_00000001409F3A00, dbg_1409F4550::sub_00000001409F4550, dbg_1409E8C20::sub_00000001409E8C20, dbg_1409E8C70::sub_00000001409E8C70, dbg_1409F7650::sub_00000001409E8C20, dbg_1409F7650::sub_00000001409E8C70, dbg_1409F7650::UNITS_GetCoords, dbg_140CC9740::Call_sub_000000014038CB80, dbg_140CC9740::Call_D2GAME_ModeChange, dbg_140CC9740::sub_0000000140CC9740, sub_00000001409F4550, UNITS_GetCoords, sub_0000000140CC9740, Call_sub_00000001403D47E0"
+ ],
+ "functions_verified": [
+  "0x000000014043CAA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x211",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3b1309b5f417e403e50c1c6168b4d2bc9b9b55926e2bd05b59db69c6157308e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:30:15",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-23 04:43:42Z",
+   "released": "2026-12-23 05:07:28Z",
+   "reason": "store of the frame into +0x48 sits after the call setup in the original and pParams+0x20 is read once into ebp; tried 1200 variants, source in d2r/lane13/close",
+   "compiles": 12,
+   "distance": 1037,
+   "last_problem": "sub_000000014043CAA0: ours is 508 bytes, the original is 552",
+   "best": true
+  }
+ ]
+}
