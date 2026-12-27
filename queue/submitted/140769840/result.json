@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140769840",
+ "target": "sub_140769840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, GetUIntLength, ReadID, ParseElementHeader, AllocateOrNull, SegmentInfo_140769840::SegmentInfo_140769840, SegmentInfo_140769840::operator new, Tracks_140769840::Tracks_140769840, Tracks_140769840::operator new, Cues_140769840::Cues_140769840, Cues_140769840::operator new, SeekHead_140769840::SeekHead_140769840, SeekHead_140769840::operator new, Chapters_140769840::Chapters_140769840, Chapters_140769840::operator new, Chapters_140769840::Parse, Tags_140769840::Tags_140769840, Tags_140769840::operator new, Tags_140769840::Parse"
+ ],
+ "functions_verified": [
+  "0x0000000140769840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a5f08360a64c9fdcd5d377e0745cc452c7074c3ec08453bf2df61d71de7a225",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:31:59",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
