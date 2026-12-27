@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140181D30",
+ "target": "SKILLS_ThrowWeapon",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3A00::sub_00000001409F3A00, dbg_1409F4490::sub_00000001409F3A00, dbg_1409F4490::UNITS_SetUnitFlag40, dbg_1409F65F0::GetUnitCastId, dbg_1409F3CD0::UnitGetType, dbg_140A42620::UnitGetType, dbg_140A42620::Call_sub_0000000140214DE0, dbg_140A42620::ITEMSGetType, dbg_140A43BA0::Call_sub_0000000140214DE0, dbg_140A43BA0::UnitGetType, dbg_140A43BA0::ITEMS_GetMissileType, Call_sub_0000000140111390, Call_sub_0000000140180A70, Call_sub_0000000140180B80, UNITS_SetUnitFlag40, GetUnitCastId, Call_PLAYER_GetWeaponForSkill, ITEMSGetType, ITEMS_GetMissileType"
+ ],
+ "functions_verified": [
+  "0x0000000140181D30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x127",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b1fdb9b4a2648fe9d245a58d49fb5dc9376567ec89151a1e6888329c9352603e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:49:01",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 SKILLS_ThrowWeapon: ours is 283 bytes, the original is 318 bodies not compared (no marker and not used by the target): Version, Extra, MissileType, ItemType, Im",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 SKILLS_ThrowWeapon: ours is 283 bytes, the original is 318 bodies not compared (no marker and not used by the target): Version, Extra, MissileType, ItemType, Im"
+  },
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:01:07Z",
+   "released": "2026-12-25 02:01:23Z",
+   "reason": "the record is asserted now (both asserts); then the constants 1 and 0 go to edi, the original keeps them immediate",
+   "compiles": 6,
+   "distance": 1025,
+   "last_problem": "SKILLS_ThrowWeapon: ours is 343 bytes, the original is 318",
+   "best": true
+  }
+ ]
+}
