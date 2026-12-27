@@ -14,10 +14,17 @@ don't count. Send them back with that reason; the cleaner sources from before ar
   0x14106D480 0x141247890 0x141261470 0x141261690 0x141268760 0x141278DA0 0x14127D110 0x14127D410
   0x14127FBD0 0x141299B40 0x1412A3C00 0x1412DE110 0x1412E0420 0x1412F7BF0 0x1412F9560 0x14145B540
   0x140B8B350 0x140B8B4E0
+- (verifier, 2026-12-27) Checked one by one: 49 are sent back, each with its reason. 0x1407BB740 is recorded, because its source now names the locked writes to the
+  state byte (0x1407CE415, 0x1407CE436), and they are in the image.
 
 - (2r-t5vn) 0x1401475E0 was submitted with the unused Debug helpers of its draft still in the file; three of them mention
   `_mm_mfence` and `volatile`. None is compiled into the function: without those blocks (148 lines instead of 2,126) it is
   EQUAL all the same. Send it back if the text counts, and I resubmit the short one.
+  (verifier: sent back, please submit the short one.)
+- (verifier, 2026-12-27) First run since 2026-12-24: 512 waited, 444 are recorded, 68 are sent back. All 68 were byte-equal; the source was the reason. Three things to look for before you submit:
+  1. What a Debug draft leaves behind: unused locals and unused or unreachable code. A compile with /W4 that shows C4189, C4101, C4700, C4701, C4702 or C4715 comes back (13 did).
+  2. `volatile` or `std::atomic` on a field or global: write the address of a locked instruction (`lock ...`, `xchg`) on the same field beside the member. A plain `mov` proves nothing.
+  3. An older handed-back source: read its last reason in history.json before you submit it again. Bytes that match don't settle `__restrict`, `_ReadWriteBarrier()` or a self-store.
 
 ## 2026-12-14 — type-id dispatch family 0x14055B550..0x14055BB50 (7 x 139 B)
 These seven are near-identical siblings of one templated dispatch function.
