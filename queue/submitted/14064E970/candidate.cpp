@@ -1,7 +1,9 @@
+// iblis: std:c++17
 struct Point_14064E970
 {
-    int nX;
-    int nY;
+    int nX = 0;
+    int nY = 0;
+
 };
 
 struct Rect_14064E970
@@ -10,6 +12,10 @@ struct Rect_14064E970
     Point_14064E970 tSize;                  // 0x08
 
     Rect_14064E970() {}
+    bool Contains(const Point_14064E970& tPoint) const
+    {
+        return tPoint.nX >= tPos.nX && tPoint.nY >= tPos.nY && tPoint.nX < tPos.nX + tSize.nX && tPoint.nY < tPos.nY + tSize.nY;
+    }
 };
 
 class Widget_14064E970
@@ -27,10 +33,5 @@ public:
 // 0x000000014064E970
 bool Widget_14064E970::Contains(Point_14064E970 tPoint)
 {
-    const Rect_14064E970& tRect = GetRect(Point_14064E970{});
-    if (tPoint.nX < tRect.tPos.nX || tPoint.nY < tRect.tPos.nY || tPoint.nX >= tRect.tPos.nX + tRect.tSize.nX || tPoint.nY >= tRect.tPos.nY + tRect.tSize.nY)
-    {
-        return false;
-    }
-    return true;
+    return GetRect(Point_14064E970{}).Contains(tPoint);
 }
