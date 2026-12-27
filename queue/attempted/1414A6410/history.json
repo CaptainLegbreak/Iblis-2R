@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:04:12Z",
+  "released": "2026-12-27 09:37:14Z",
+  "reason": "all code equal; only the ip2state offsets after a removed dropped-argument setup differ (checker gap, see NOTES)",
+  "compiles": 439,
+  "distance": 1002,
+  "last_problem": "Reader::decodeDouble: ours is 743 bytes, the original is 741",
+  "best": true
+ }
+]
