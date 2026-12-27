@@ -6027,6 +6027,11 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **Dropped stack arguments are only tried for a callee declared outside every namespace** and called by one name. Move its declaration to the top of the unit, with `void*` for types it does not know there
   (`contrib/debugdraft/flat.py FILE` does it). 0x1400A9970 was equal at once.
 - **`-1` for an `unsigned int` parameter** is `mov r9d, 0FFFFFFFFh`, for an `int` one `lea r9d, [r8-1]` when a zero is at hand (0x1401DA3F0).
+- **A matched callee declared `bool` in the caller's unit but `unsigned char` in its own** (or the other way round) changes how the caller handles the result (`xor al,1` against `sete`): switch the return type
+  in all copies of the known bodies at once (0x14013FE40).
+- **A pointer cut to 32 bits on its way through a wrapper** (`mov r8d, esi` where the original has `mov r8, rsi`): the wrapper's parameter is a pointer, not an int. Argument 2 of AITACTICS_MoveToTarget (0x1403D4A30)
+  and argument 0 of 0x14024D8F0 are pointers.
+- **`// iblis: std:c++17`** was tried on 253 close drafts outside the renderer: only 0x140ABF8E0 (the tact library) moved closer, 7 moved away. Try it there and for the renderer, not for game code.
 - **C library functions (FreeType, zlib, PCRE, curl)**: keep the unit in C (`// iblis: lang:c`) and the library's own macros; put the inlined callees in front as `static __forceinline`.
 - **Pairs with a wrong callee**: when the Debug callee takes more register arguments than the call sites in the image set, the link is wrong or the argument is dropped. `p8.json` corrects 335 of them.
 - **Unused locals, `x = x;`, empty `do {} while (0)`** from the Debug source come back from the verifier. `contrib/debugdraft/clean.py VA` removes them one at a time and keeps what still compares EQUAL;

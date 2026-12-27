@@ -123,7 +123,7 @@ def stageB(s,lim=160):
         F=fix(s,t); r=s.ev([x for _,x in F])
         if r and min(r)<sc: i=r.index(min(r)); sc=r[i]; t=F[i][1]; s.hist.append((F[i][0],sc)); continue
         M=allmuts(t,s.v); 
-        D=[m for m in M if re.match(r'files|str|noas|as|nohalt|fld|dec|loc|cast|del|sig|com|swp|mv|padd|ifs|inl|vret|mem',m[0])]; O=[m for m in M if m not in D]
+        D=[m for m in M if re.match(r'files|str|noas|as|nohalt|fld|dec|kret|wid|dw|tmp|loc|cast|del|sig|com|swp|mv|padd|ifs|inl|vret|mem',m[0])]; O=[m for m in M if m not in D]
         rnd.shuffle(O); rnd.shuffle(D); M=(D[:lim]+O)[:lim+60]
         r=s.ev([x for _,x in M])
         if not r or min(r)>=sc: break

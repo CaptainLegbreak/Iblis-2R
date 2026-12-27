@@ -113,6 +113,41 @@ def dm(t,main=0):
                 for q in ('int','void*'):
                     n=re.search(r'(\w+)\s*\(',sig); x=t[:h]+sig.replace('void ',q+' ',1)+body[:m.start()]+m[1]+'return '+('' if q=='int' else '(void*)')+m[2]+';'+body[m.end(2)+1:]+t[b:]
                     add('vret:'+q,re.sub(r'(?m)^([^\n(]*)\bvoid (?=[\w:]*\b'+n[1]+r'\([^\n]*\);)',lambda z:z[1]+q+' ',x) if n else x)
+    try:
+        import wid
+        for n,x in wid.wids(t): add('wid:'+n,x)
+    except Exception: pass
+    for m in list(re.finditer(r'(?<![\w.>)])((?:\w+(?:->|\.))+\w+)\[(\d+)\] & (0x[0-9A-Fa-f]+|\d+)\b',t))[:16]:
+        if inb(m.start()):
+            k=int(m[2]); c=int(m[3],0)
+            if c<256 and k<8:
+                w=k//4*4; add('dw:%d'%m.start(),t[:m.start()]+'*(unsigned int*)%s & 0x%X'%(m[1] if not w else '(%s + %d)'%(m[1],w),c<<8*(k-w))+t[m.end():])
+    # a call inside a call's arguments gets a variable first
+    import flat
+    nt=0
+    for m in re.finditer(r'^([ \t]+)(if \(!?|return |[\w:<>\*]+[ \*]+\w+ = |\w[\w.>()-]* = |)(\([^()\n]*\))?([\w:]+)\(([^\n]*)$',t,re.M):
+        if not inb(m.start()) or nt>=24: continue
+        i=m.start(5)-1; j=flat.close(t,i)
+        if j is None or '\n' in t[i:j]: continue
+        ar=flat.split(t[i+1:j]); 
+        for q,x in enumerate(ar):
+            if not re.fullmatch(r'(?:\([^()\n]*\))?[\w:]+\(.*\)',x) or re.match(r'\w+\(\)$',x) and 0: continue
+            nt+=1; b=list(ar); b[q]='tmp%d'%nt
+            pre=t[:m.start()]; 
+            if re.search(r'(\belse|\bif \([^\n]*\)|\))\s*$',pre): 
+                add('tmp:%d'%nt,pre+m[1][:-4]+'{\n'+m[1]+'auto tmp%d = %s;\n'%(nt,x)+m[1]+t[m.start(2):i+1]+', '.join(b)+t[j:t.find('\n',j)]+'\n'+m[1][:-4]+'}'+t[t.find('\n',j):]) if m[2][:2]!='if' else None
+            else: add('tmp:%d'%nt,pre+m[1]+'auto tmp%d = %s;\n'%(nt,x)+m[1]+t[m.start(2):i+1]+', '.join(b)+t[j:])
+    # what a known callee returns: bool or a byte (its own source says one of them at will)
+    for m in re.finditer(r'^namespace (Known_(\w+))\n?\s*\{',t,re.M):
+        e=t.find('\n}\n',m.end()); K=t[m.start():e]
+        f=re.search(r'^(static __declspec\(noinline\) )(bool|unsigned char|char)( [^\n]*)$',K,re.M)
+        if not f: continue
+        for q in {'bool':['unsigned char'],'unsigned char':['bool'],'char':['bool']}[f[2]]:
+            K1=re.sub(r'(__forceinline )(?:%s)( Call\()'%f[2],r'\1'+q+r'\2',K[:f.start(2)]+q+K[f.end(2):])
+            K2=re.sub(r'\b%s\b'%f[2],q,K)
+            fn=re.search(r'(\w+)\(',f[3])[1]
+            def kout(x): return re.sub(r'^static __forceinline [^\n]*\b(?:Ask|Call)_'+fn+r'\([^\n]*$',lambda z:re.sub(r'\b%s\b'%f[2],q,z[0]),x,flags=re.M)
+            T=kout(t[e:]); add('kret:'+m[1]+q,t[:m.start()]+K1+T); add('kretall:'+m[1]+q,t[:m.start()]+K2+T)
     # parameter types in the declarations of the functions it calls
     nd=0; IN=''.join(t[x:y] for x,y in B)
     for m in re.finditer(r'^(?!static|\s|//|#)([^\n()=]*?(\w+)\()([^()\n]+)(\);[^\n]*)$',t,re.M):

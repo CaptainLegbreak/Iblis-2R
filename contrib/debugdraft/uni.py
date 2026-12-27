@@ -1,7 +1,15 @@
 """uni.py: one symbol for a global that several namespaces of a unit declare (two names look like two variables to the compiler)"""
 import re
 DEC=re.compile(r'^([ \t]*)extern (?!"C)(const )?([^\n;(){}=]*?[\s*&])(g_[0-9A-F]{9,16})((?:\[\w*\])*);([^\n]*)$',re.M)
+WIDE={'AITACTICS_MoveToTarget:2','sub_000000014024D8F0:0'}
 def uni(t):
+    import wid
+    for _ in range(6):
+        x=next((x for n,x in wid.wids(t) if n in WIDE),None)
+        if x is None: break
+        t=x
+    return uni0(t)
+def uni0(t):
     if 'namespace ' not in t: return t
     # pieces: top-level namespaces and what stands between them
     P=[];i=0
