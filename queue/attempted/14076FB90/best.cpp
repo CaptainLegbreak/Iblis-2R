@@ -1,285 +1,242 @@
-// The Debug build's source for this function (Iblis-2R-Debug 0x141A26660) with the calls the Release build inlines
-// written out; the asserts exist only in the Debug build.
-// iblis: std:c++17
-struct IMkvReader_140768700;
-struct Object_141A15C20;
-struct Object_141A15DE0;
-struct Object_141A27120;
-struct Object_141A27520;
-struct Object_141A27520_2;
-struct Object_141A27520_3;
-struct Object_141A26660;
-struct Object_141A26660_1;
-struct Object_141A26660_2;
-struct Object_141A26660_3;
-struct Object_141A26660_4;
-struct Object_141A26660_5;
-struct Object_141A26660
+// libwebm (BSD-style licence, (c) The WebM project authors): mkvparser::Cluster::Parse, which reads the next block of a
+// cluster, or finds the cluster's end when there is no other block.
+class IMkvReader
 {
-    Object_141A26660_1* p00;            // 0x00
-    long long n08;                      // 0x08
-    char _unk0x10[0x8];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    long long n28;                      // 0x28
-    void* p30;                          // 0x30
-    char _unk0x38[0x4];
-    int n3C;                            // 0x3C
-};
-struct Object_141A26660_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_141A26660_2
-{
-    Object_141A26660_4* p00;            // 0x00
-};
-struct Object_141A26660_3
-{
-    int n00;                            // 0x00
-};
-struct Object_141A26660_4
-{
-    char _unk0x00[0x1];
-    unsigned char n01;                  // 0x01
-};
-struct Object_141A26660_5
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-};
-struct Interface_141A26660
-{
-    virtual void vf0();
-    virtual int vf1(void*, void*);
-};
-struct Interface_141A26660_1
-{
-    virtual void vf0();
-    virtual void* vf1();
+public:
+    virtual int Read(long long nPos, long nLength, unsigned char* pBuffer) = 0;
+    virtual int Length(long long* pTotal, long long* pAvailable) = 0;
 };
 
-long long sub_0000000140768700(IMkvReader_140768700*, long long, long&);   // 0x0000000140768700
-struct IMkvReader;
-long long ReadUInt(IMkvReader*, long long, long&);   // 0x00000001407684E0
-static __forceinline void* Call_ReadUInt(void* a0, long long a1, Object_141A15C20* a2) { return (void*)(unsigned long long)ReadUInt((IMkvReader*)a0, (long long)a1, *(long*)a2); }
+class IMkvReader_140768700;
+long long sub_0000000140768700(IMkvReader_140768700* pReader, long long nPosition, long& nLength);   // 0x0000000140768700
 struct Stream_140768600;
-long long sub_0000000140768600(Stream_140768600*, long long, int*);   // 0x0000000140768600
-static __forceinline void* Call_sub_0000000140768600(void* a0, void* a1, Object_141A15DE0* a2) { return (void*)(unsigned long long)sub_0000000140768600((Stream_140768600*)a0, (long long)(unsigned long long)a1, (int*)a2); }
+long long sub_0000000140768600(Stream_140768600* pReader, long long nPos, int* pLength);   // 0x0000000140768600
+long long ReadUInt(IMkvReader* pReader, long long nPos, long& nLength);   // 0x00000001407684E0
+
+static inline long long GetUIntLength(IMkvReader* pReader, long long pos, long& len)
+{
+    return sub_0000000140768700(reinterpret_cast<IMkvReader_140768700*>(pReader), pos, len);
+}
+static inline long long ReadID(IMkvReader* pReader, long long pos, long& len)
+{
+    return sub_0000000140768600(reinterpret_cast<Stream_140768600*>(pReader), pos, reinterpret_cast<int*>(&len));
+}
+
+const long E_PARSE_FAILED = -1;
+const long E_FILE_FORMAT_INVALID = -2;
+const long E_BUFFER_NOT_FULL = -3;
+const long long kMkvCluster = 0x1F43B675;
+const long long kMkvCues = 0x1C53BB6B;
+const long long kMkvBlockGroup = 0xA0;
+const long long kMkvSimpleBlock = 0xA3;
+
+struct Block_14076FB90
+{
+    long long m_start;                  // 0x00
+    long long m_size;                   // 0x08
+};
+
+class BlockEntry_14076FB90
+{
+public:
+    virtual ~BlockEntry_14076FB90();
+    virtual const Block_14076FB90* GetBlock() const = 0;
+};
+
+struct Segment_14076FF00
+{
+    IMkvReader* pReader;                // 0x00
+};
+
+struct Cluster_14076FF00
+{
+    Segment_14076FF00* pSegment;        // 0x00
+    long long nElementStart;            // 0x08
+    long nIndex;                        // 0x10
+    long long nPos;                     // 0x18
+    long long nElementSize;             // 0x20
+    long long nTimecode;                // 0x28
+    void** pEntries;                    // 0x30
+    long nEntriesSize;                  // 0x38
+    long nEntriesCount;                 // 0x3C
+};
+
 struct Cluster_14076F7C0;
-long sub_000000014076F7C0(Cluster_14076F7C0*, long long&, long&);   // 0x000000014076F7C0
-static __forceinline int Call_sub_000000014076F7C0(void* a0, void* a1, void* a2) { return (int)sub_000000014076F7C0((Cluster_14076F7C0*)a0, *(long long*)a1, *(long*)a2); }
-struct Cluster_14076FF00;
-long sub_14076FF00(Cluster_14076FF00*, long long, long long&, long&);   // 0x000000014076FF00
-static __forceinline int Call_sub_14076FF00(Object_141A27120* a0, long long a1, long long* a2, int* a3) { return (int)sub_14076FF00((Cluster_14076FF00*)a0, (long long)a1, *(long long*)a2, *(long*)a3); }
-int sub_00000001407700A0(Object_141A27520_2*, void*, Object_141A27520*, Object_141A27520_3*);   // 0x00000001407700A0
+long sub_000000014076F7C0(Cluster_14076F7C0* pThis, long long& pos, long& len);   // 0x000000014076F7C0
+long sub_14076FF00(Cluster_14076FF00* pThis, long long block_size, long long& pos, long& len);   // 0x000000014076FF00
+long sub_00000001407700A0(Cluster_14076FF00* pThis, long long payload_size, long long& pos, long& len);   // 0x00000001407700A0
 
 // 0x000000014076FB90
-int sub_000000014076FB90(Object_141A26660* pArg1, Object_141A26660_2* pArg2, Object_141A26660_3* pArg3)
+long sub_000000014076FB90(Cluster_14076FF00* pThis, long long& pos, long& len)
 {
-    int nLocal1 = Call_sub_000000014076F7C0(pArg1, pArg2, pArg3);
-    if (nLocal1 < 0)
-    {
-        return nLocal1;
-    }
-    if ((long long)pArg1->p18 < pArg1->n08 || pArg1->n28 < 0)
-    {
-        return -1;
-    }
-    void* pLocal2 = (long long)pArg1->p20 < 0 ? (void*)0xFFFFFFFFFFFFFFFFULL : (void*)(pArg1->n08 + (long long)pArg1->p20);
-    if ((long long)pLocal2 >= 0 && (long long)pArg1->p18 >= (long long)pLocal2)
-    {
-        return 1;
-    }
-    void* pLocal3 = pArg1->p00->p00;
-    void* pLocal4;
-    long long nLocal5;
-    nLocal1 = ((Interface_141A26660*)pLocal3)->vf1(&pLocal4, &nLocal5);
-    if (nLocal1 < 0)
-    {
-        return nLocal1;
-    }
-    if ((long long)pLocal4 >= 0 && nLocal5 > (long long)pLocal4)
-    {
-        return -2;
-    }
-    pArg2->p00 = (Object_141A26660_4*)pArg1->p18;
+    long status = sub_000000014076F7C0(reinterpret_cast<Cluster_14076F7C0*>(pThis), pos, len);
+    if (status < 0)
+        return status;
+
+    if (pThis->nPos < pThis->nElementStart || pThis->nTimecode < 0)
+        return E_PARSE_FAILED;
+
+    const long long cluster_stop = (pThis->nElementSize < 0) ? -1 : pThis->nElementStart + pThis->nElementSize;
+
+    if ((cluster_stop >= 0) && (pThis->nPos >= cluster_stop))
+        return 1;  // nothing else to do
+
+    IMkvReader* const pReader = pThis->pSegment->pReader;
+    long long total, avail;
+    status = pReader->Length(&total, &avail);
+    if (status < 0)  // error
+        return status;
+
+    if (total >= 0 && avail > total)
+        return E_FILE_FORMAT_INVALID;
+
+    pos = pThis->nPos;
+
     for (;;)
     {
-        if ((long long)pLocal2 >= 0 && (long long)pArg2->p00 >= (long long)pLocal2)
+        if ((cluster_stop >= 0) && (pos >= cluster_stop))
+            break;
+
+        if ((total >= 0) && (pos >= total))
         {
+            if (pThis->nElementSize < 0)
+                pThis->nElementSize = pos - pThis->nElementStart;
             break;
         }
-        if ((long long)pLocal4 >= 0 && (long long)pArg2->p00 >= (long long)pLocal4)
+
+        // Parse ID
+        if ((pos + 1) > avail)
         {
-            if ((long long)pArg1->p20 < 0)
-            {
-                pArg1->p20 = (char*)pArg2->p00 - pArg1->n08;
-            }
+            len = 1;
+            return E_BUFFER_NOT_FULL;
+        }
+
+        long long result = GetUIntLength(pReader, pos, len);
+        if (result < 0)  // error
+            return static_cast<long>(result);
+        if (result > 0)
+            return E_BUFFER_NOT_FULL;
+
+        if ((cluster_stop >= 0) && ((pos + len) > cluster_stop))
+            return E_FILE_FORMAT_INVALID;
+        if ((pos + len) > avail)
+            return E_BUFFER_NOT_FULL;
+
+        const long long id = ReadID(pReader, pos, len);
+        if (id < 0)
+            return E_FILE_FORMAT_INVALID;
+
+        // These ids can only follow the cluster, so they end it
+        if ((id == kMkvCluster) || (id == kMkvCues))
+        {
+            if (pThis->nElementSize < 0)
+                pThis->nElementSize = pos - pThis->nElementStart;
             break;
         }
-        if ((long long)(&pArg2->p00->n01) > nLocal5)
+
+        pos += len;  // consume ID field
+
+        // Parse Size
+        if ((pos + 1) > avail)
         {
-            pArg3->n00 = 1;
-            return -3;
+            len = 1;
+            return E_BUFFER_NOT_FULL;
         }
-        long long nLocal6 = sub_0000000140768700((IMkvReader_140768700*)pLocal3, (long long)pArg2->p00, *(long*)pArg3);
-        if (nLocal6 < 0)
-        {
-            return *(int*)((char*)&nLocal6 + 0);
-        }
-        if (nLocal6 > 0)
-        {
-            return -3;
-        }
-        if ((long long)pLocal2 >= 0 && (long long)((char*)pArg2->p00 + pArg3->n00) > (long long)pLocal2)
-        {
-            return -2;
-        }
-        if ((long long)((char*)pArg2->p00 + pArg3->n00) > nLocal5)
-        {
-            return -3;
-        }
-        void* pLocal7 = Call_sub_0000000140768600(pLocal3, pArg2->p00, (Object_141A15DE0*)pArg3);
-        if ((long long)pLocal7 < 0)
-        {
-            return -2;
-        }
-        if (pLocal7 == (void*)0x1F43B675 || pLocal7 == (void*)0x1C53BB6B)
-        {
-            if ((long long)pArg1->p20 < 0)
-            {
-                pArg1->p20 = (char*)pArg2->p00 - pArg1->n08;
-            }
-            break;
-        }
-        pArg2->p00 = (Object_141A26660_4*)((char*)pArg2->p00 + pArg3->n00);
-        if ((long long)(&pArg2->p00->n01) > nLocal5)
-        {
-            pArg3->n00 = 1;
-            return -3;
-        }
-        nLocal6 = sub_0000000140768700((IMkvReader_140768700*)pLocal3, (long long)pArg2->p00, *(long*)pArg3);
-        if (nLocal6 < 0)
-        {
-            return *(int*)((char*)&nLocal6 + 0);
-        }
-        if (nLocal6 > 0)
-        {
-            return -3;
-        }
-        if ((long long)pLocal2 >= 0 && (long long)((char*)pArg2->p00 + pArg3->n00) > (long long)pLocal2)
-        {
-            return -2;
-        }
-        if ((long long)((char*)pArg2->p00 + pArg3->n00) > nLocal5)
-        {
-            return -3;
-        }
-        void* pLocal8 = Call_ReadUInt(pLocal3, (long long)pArg2->p00, (Object_141A15C20*)pArg3);
-        if ((long long)pLocal8 < 0)
-        {
-            return *(int*)((char*)&pLocal8 + 0);
-        }
-        unsigned long long nLocal9;
-        if (pLocal8 == (void*)(nLocal9 = (1ULL << pArg3->n00 * 7) - 1))
-        {
-            return -2;
-        }
-        pArg2->p00 = (Object_141A26660_4*)((char*)pArg2->p00 + pArg3->n00);
-        if ((long long)pLocal2 >= 0 && (long long)pArg2->p00 > (long long)pLocal2)
-        {
-            return -2;
-        }
-        if (!pLocal8)
-        {
+
+        result = GetUIntLength(pReader, pos, len);
+        if (result < 0)  // error
+            return static_cast<long>(result);
+        if (result > 0)
+            return E_BUFFER_NOT_FULL;
+
+        if ((cluster_stop >= 0) && ((pos + len) > cluster_stop))
+            return E_FILE_FORMAT_INVALID;
+        if ((pos + len) > avail)
+            return E_BUFFER_NOT_FULL;
+
+        const long long size = ReadUInt(pReader, pos, len);
+        if (size < 0)  // error
+            return static_cast<long>(size);
+
+        const long long unknown_size = (1LL << (7 * len)) - 1;
+        if (size == unknown_size)
+            return E_FILE_FORMAT_INVALID;
+
+        pos += len;  // consume size field
+
+        if ((cluster_stop >= 0) && (pos > cluster_stop))
+            return E_FILE_FORMAT_INVALID;
+
+        if (size == 0)
             continue;
-        }
-        long long nLocal10 = (long long)pArg2->p00 + (long long)pLocal8;
-        if ((long long)pLocal2 >= 0)
+
+        const long long block_stop = pos + size;
+
+        if (cluster_stop >= 0)
         {
-            if (nLocal10 > (long long)pLocal2)
+            if (block_stop > cluster_stop)
             {
-                if (pLocal7 == (void*)160 || pLocal7 == (void*)163)
-                {
-                    return -2;
-                }
-                pArg2->p00 = (Object_141A26660_4*)pLocal2;
+                if ((id == kMkvBlockGroup) || (id == kMkvSimpleBlock))
+                    return E_FILE_FORMAT_INVALID;
+                pos = cluster_stop;
                 break;
             }
         }
-        else
+        else if ((total >= 0) && (block_stop > total))
         {
-            if ((long long)pLocal4 >= 0 && nLocal10 > (long long)pLocal4)
-            {
-                pArg2->p00 = (Object_141A26660_4*)pLocal4;
-                if ((long long)pArg1->p20 < 0)
-                {
-                    pArg1->p20 = (char*)pArg2->p00 - pArg1->n08;
-                }
-                break;
-            }
-            else
-            {
-                if (nLocal10 > nLocal5)
-                {
-                    pArg3->n00 = *(int*)((char*)&pLocal8 + 0);
-                    return -3;
-                }
-            }
+            const long long element_size = total - pThis->nElementStart;
+            pos = total;
+            pThis->nElementSize = element_size;
+            break;
         }
-        void* pLocal11 = pArg1;
-        if (pLocal7 == (void*)160)
+        else if (block_stop > avail)
         {
-            return sub_00000001407700A0((Object_141A27520_2*)pLocal11, pLocal8, (Object_141A27520*)pArg2, (Object_141A27520_3*)pArg3);
+            len = static_cast<long>(size);
+            return E_BUFFER_NOT_FULL;
         }
-        if (pLocal7 == (void*)163)
-        {
-            return Call_sub_14076FF00((Object_141A27120*)pLocal11, (long long)pLocal8, (long long*)pArg2, (int*)pArg3);
-        }
-        pArg2->p00 = (Object_141A26660_4*)((long long)pArg2->p00 + (long long)pLocal8);
-        if ((long long)pLocal2 >= 0 && (long long)pArg2->p00 > (long long)pLocal2)
-        {
-            return -2;
-        }
+
+        if (id == kMkvBlockGroup)
+            return sub_00000001407700A0(pThis, size, pos, len);
+
+        if (id == kMkvSimpleBlock)
+            return sub_14076FF00(pThis, size, pos, len);
+
+        pos += size;  // consume payload
+
+        if ((cluster_stop >= 0) && (pos > cluster_stop))
+            return E_FILE_FORMAT_INVALID;
     }
-    if ((long long)pArg1->p20 < 1)
+
+    if (pThis->nElementSize < 1)
+        return E_FILE_FORMAT_INVALID;
+
+    pThis->nPos = pos;
+    if ((cluster_stop >= 0) && (pThis->nPos > cluster_stop))
+        return E_FILE_FORMAT_INVALID;
+
+    if (pThis->nEntriesCount > 0)
     {
-        return -2;
+        const long idx = pThis->nEntriesCount - 1;
+
+        const BlockEntry_14076FB90* const pLast = static_cast<BlockEntry_14076FB90*>(pThis->pEntries[idx]);
+        if (pLast == nullptr)
+            return E_PARSE_FAILED;
+
+        const Block_14076FB90* const pBlock = pLast->GetBlock();
+        if (pBlock == nullptr)
+            return E_PARSE_FAILED;
+
+        const long long start = pBlock->m_start;
+        if ((total >= 0) && (start > total))
+            return E_PARSE_FAILED;  // the stream is cut short
+
+        const long long size = pBlock->m_size;
+        const long long stop = start + size;
+        if ((cluster_stop >= 0) && (stop > cluster_stop))
+            return E_FILE_FORMAT_INVALID;
+        if ((total >= 0) && (stop > total))
+            return E_PARSE_FAILED;
     }
-    pArg1->p18 = pArg2->p00;
-    if ((long long)pLocal2 >= 0 && (long long)pArg1->p18 > (long long)pLocal2)
-    {
-        return -2;
-    }
-    if (pArg1->n3C > 0)
-    {
-        int nLocal12 = pArg1->n3C - 1;
-        void* pLocal13 = (void*)((long long*)pArg1->p30)[nLocal12];
-        if (!pLocal13)
-        {
-            return -1;
-        }
-        Object_141A26660_5* pLocal14 = (Object_141A26660_5*)((Interface_141A26660_1*)pLocal13)->vf1();
-        if (!pLocal14)
-        {
-            return -1;
-        }
-        void* pLocal15 = pLocal14->p00;
-        if ((long long)pLocal4 >= 0 && (long long)pLocal15 > (long long)pLocal4)
-        {
-            return -1;
-        }
-        unsigned long long nLocal16 = (unsigned long long)pLocal14->p08;
-        void* pLocal17 = (char*)pLocal15 + nLocal16;
-        if ((long long)pLocal2 >= 0 && (long long)pLocal17 > (long long)pLocal2)
-        {
-            return -2;
-        }
-        if ((long long)pLocal4 >= 0 && (long long)pLocal17 > (long long)pLocal4)
-        {
-            return -1;
-        }
-    }
-    return 1;
+
+    return 1;  // no more entries
 }

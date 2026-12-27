@@ -30,5 +30,16 @@
   "distance": 1007,
   "last_problem": "sub_000000014076FB90: ours is 880 bytes, the original is 872",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:01:29Z",
+  "released": "2026-12-27 09:11:32Z",
+  "reason": "libwebm's mkvparser::Cluster::Parse from its published source, 876 of 872 bytes: only the tail merge differs. The branch for a cluster that runs past the end of the file ends in mov rax,rdx; mov [rdi],rdx; jmp to the sub rax,[start]; mov [size],rax of the kMkvCluster/kMkvCues branch, ours has its own sub. Tried: order of the two stores, locals, helpers, 60 s of fastwalk.",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_000000014076FB90: ours is 876 bytes, the original is 872",
+  "best": true
  }
 ]

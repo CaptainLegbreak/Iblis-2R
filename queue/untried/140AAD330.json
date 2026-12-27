@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "time": "2026-12-27 09:11:32Z",
+  "reason": "Bzip2Compress; calls 0x140B58AC0, whose dropped argument 2 is proved but not reviewed"
+ }
+]
