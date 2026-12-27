@@ -17,23 +17,32 @@ struct Source_1409E82D0
     virtual void Slot6();
     virtual void Resolve(Resolved_1409E82D0** ppOut);   // 0x38
 };
-struct Handle_1409E82D0
+struct Range_1409E82D0
 {
-    Source_1409E82D0* pSource;                  // 0x00
-    int nKind;                                  // 0x08
-    unsigned int nFirstA : 4;                   // 0x0C
+    unsigned int nFirstA : 4;
     unsigned int nLastA : 4;
     unsigned int nFirstB : 11;
     unsigned int nLastB : 11;
 };
+struct Handle_1409E82D0
+{
+    Source_1409E82D0* pSource;                  // 0x00
+    int nKind;                                  // 0x08
+    Range_1409E82D0 tRange;                     // 0x0C
+};
+
+// Whether neither range meets the other. Every bit is combined, as in the original, and no test is skipped.
+static __forceinline bool Apart(const Range_1409E82D0& x, const Range_1409E82D0& y)
+{
+    return (y.nLastB < x.nFirstB) | (y.nFirstB > x.nLastB) | (y.nLastA < x.nFirstA) | (y.nFirstA > x.nLastA);
+}
 
 // 0x00000001409E82D0
 bool sub_00000001409E82D0(const Handle_1409E82D0* pThis, const Handle_1409E82D0* pOther)
 {
     if (!pThis->pSource || !pOther->pSource || pThis->nKind != pOther->nKind)
         return false;
-    bool bApart = (pOther->nLastB < pThis->nFirstB) | (pOther->nFirstB > pThis->nLastB)
-        | (pOther->nLastA < pThis->nFirstA) | (pOther->nFirstA > pThis->nLastA);
+    const bool bApart = Apart(pOther->tRange, pThis->tRange);
     if (bApart)
         return false;
     Resolved_1409E82D0* pMine;
