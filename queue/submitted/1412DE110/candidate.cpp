@@ -93,7 +93,7 @@ struct Message_141370340
 };
 struct MemberA_1412DE110
 {
-    char data[0x20];
+    char data[0x28];
 
     __forceinline ~MemberA_1412DE110() { Member_14006EFD0((D2BucketTable*)this); }
 };
@@ -106,8 +106,7 @@ struct Object_1412DE110 : Base_1412DE110, SecondBase_1412DE110
     char unk0x020[0x18];
     MemberV_1412DE110 t038;                 // 0x38
     MemberA_1412DE110 t048;                 // 0x48
-    Message_141370340 t068;                 // 0x68
-    char unk0x0B0[8];
+    Message_141370340 t070;                 // 0x70
     String_1412DE110 t0B8;                  // 0xB8
     Function_1412DE110 t0E0;                // 0xE0
 
