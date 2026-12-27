@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140192710",
+ "target": "sub_0000000140192710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403F2FF0::sub_00000001403F2FF0, dbg_1403F3050::sub_00000001403F2FF0, dbg_1403F3050::sub_00000001403F3050, dbg_1403F3040::sub_00000001403F3040, dbg_1403F3070::sub_00000001403F3040, dbg_1403F3070::sub_00000001403F3070, dbg_14041DF40::sub_000000014041DF40, dbg_1409D15D0::sub_00000001409D15D0, dbg_1409F41F0::sub_00000001409F41F0, dbg_1409E7A80::sub_00000001409D15D0, dbg_1409E7A80::sub_00000001409F41F0, dbg_1409E7A80::Call_sub_000000014023C840, dbg_1409E7A80::sub_00000001409E7A80, dbg_1409F55C0::UNITS_GetCurrentSequenceFrame, dbg_1409F5610::sub_00000001409F5610, dbg_1409D4A20::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::UNITS_GetUsedSkill, dbg_1409E8D00::sub_00000001409E8D00, dbg_1409F6E70::PATH_GetClientCoordX, dbg_1409F6E70::UNITS_GetClientCoordX, dbg_1409E8D30::sub_00000001409E8D30, dbg_1409F6F10::PATH_GetClientCoordY, dbg_1409F6F10::UNITS_GetClientCoordY, dbg_141135730::sub_0000000141135730, dbg_1411354D0::sub_0000000141135730, dbg_1411354D0::sub_00000001411354D0, dbg_1416CC9D0::sub_00000001416CC9D0, sub_00000001403F3050, sub_00000001403F3070, sub_000000014041DF40, Call_sub_00000001400CA7C0, sub_00000001409E7A80, UNITS_GetCurrentSequenceFrame, sub_00000001409F5610, UNITS_GetUsedSkill, Call_sub_0000000140237420, Call_sub_00000001402374A0, UNITS_GetClientCoordX, UNITS_GetClientCoordY, sub_00000001411354D0, sub_00000001416CC9D0"
+ ],
+ "functions_verified": [
+  "0x0000000140192710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x38d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a4813e3edcc79548b0bd75a30cfe6fa3f88296a9bc7f473a38e3fc335fd93087",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:17:08",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
