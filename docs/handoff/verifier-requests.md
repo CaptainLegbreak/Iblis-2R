@@ -223,6 +223,8 @@ How it works:
 - 2026-12-27 05:27, 2r-l42k, `argument` (build 91923): `0x0000000140125EE0` arguments 0 (rcx) and 2 (r8); argument 4 is in the table already. Its matched body (queue/matched/140125EE0) reads only edx and r9d.
   None of its 15 call sites sets rcx or r8 for the call: rcx holds a leftover (the switch value at 0x1400800D2, the width that r9d is computed from at 0x1400905EA and 0x14009066C), and r8 is never written after the call
   before. With both entries 0x14015F240 (289 bytes, the trade panel's on and off) is byte-equal: `docs/handoff/lane42/waiting/14015F240.cpp`. The source passes 0.
+- 2026-12-27 05:36, 2r-l33k, `argument`: `0x00000001400D0F20` argument 3 (r9). Its body starts with `mov r9, [0x141DE5628]` before any read. The caller 0x1400E3F70 (34 bytes, a packet handler) sets ecx, edx, r8d and the stack argument and
+  leaves r9 alone; with the entry it is equal (`docs/handoff/lane33b/waiting/1400E3F70.cpp`). I haven't looked at the other calls.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
