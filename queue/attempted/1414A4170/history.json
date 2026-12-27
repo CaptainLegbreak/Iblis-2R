@@ -9,5 +9,16 @@
   "distance": 1799,
   "last_problem": "sub_00000001414A4170: ours is 3 bytes, the original is 802",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:48:17Z",
+  "released": "2026-12-27 08:52:45Z",
+  "reason": "Code equal; only ip2state offsets after a removed dropped-argument setup differ (match.py gap, waits for the judge's owner). See NOTES.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "StyledStreamWriter_1414A3B70::writeCommentAfterValueOnSameLine+0xfd: std::D::DU?$char_traits::?$basic_string::insert is marked 0x1413b42f0 but the original uses 0x1407e4262",
+  "best": true
  }
 ]
