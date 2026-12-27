@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013E710",
+ "target": "sub_000000014013E710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey, Find, End, MakeIt, UByteNode_14013E710::?$Iterator_14013E710::?$Iterator_14013E710, UByteNode_14013E710::?$Iterator_14013E710::operator!=, FindLink, Count"
+ ],
+ "functions_verified": [
+  "0x000000014013E710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d6b87dbe5396ae91925d7b868396e6262e1e0dbf7b27c3dfb161cb4797c1b55d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:44:23",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}
