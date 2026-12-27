@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E3140",
+ "target": "ITEMS_DropRandomItemNearCoordinates",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetLevelMonsterLevel, GetAreaLevel, DUNGEON_GetLevelIdFromRoom"
+ ],
+ "functions_verified": [
+  "0x00000001402E3140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b920e1bbb9fadb69df81dd5052f269310b794d81fe7134073a3b8de70d471abf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:39:29",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 ITEMS_DropRandomItemNearCoordinates: ours is 508 bytes, the original is 560 bodies not compared (no marker and not used by the target): DUNGEON_GetLevelIdFromRo",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 ITEMS_DropRandomItemNearCoordinates: ours is 508 bytes, the original is 560 bodies not compared (no marker and not used by the target): DUNGEON_GetLevelIdFromRo"
+  }
+ ]
+}

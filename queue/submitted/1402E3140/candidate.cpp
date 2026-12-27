@@ -57,13 +57,36 @@ struct D2ItemDropStrc
     char _unk0xC4[0x4];
 };
 
-int sub_00000001402EB4E0(D2GameStrc* pGame, int nLevelId, int nDifficulty, int bAlternate);   // 0x00000001402EB4E0
+int sub_00000001402EB4E0(D2GameStrc* pGame, int nLevelId, int nLevel);   // 0x00000001402EB4E0
+// iblis: differs the same objects under the type names this unit uses
+struct D2LevelsTxt { char _unk0x00[0x18]; short wMonLvl[3]; short wMonLvlEx[3]; };
+D2LevelsTxt* sub_0000000140257E10(unsigned char nVersion, int nLevelId);   // 0x0000000140257E10
+// iblis: differs the same objects under the type names this unit uses
+inline int GetLevelMonsterLevel(unsigned char nVersion, int nLevelId, unsigned char nDifficulty, int bExpansion)
+{
+    if (nDifficulty >= 3)
+        return 1;
+    D2LevelsTxt* pLevelsTxtRecord = sub_0000000140257E10(nVersion, nLevelId);
+    if (!pLevelsTxtRecord)
+        return 1;
+    if (bExpansion != 0)
+        return pLevelsTxtRecord->wMonLvlEx[nDifficulty];
+    else
+        return pLevelsTxtRecord->wMonLvl[nDifficulty];
+}
+
+inline int GetAreaLevel(D2GameStrc* pGame, int nLevelId, unsigned char nDifficulty, int bExpansion)
+{
+    const int nLevel = GetLevelMonsterLevel(pGame->nVersion, nLevelId, nDifficulty, bExpansion);
+    return sub_00000001402EB4E0(pGame, nLevelId, nLevel);
+}
+
 // iblis: differs its unit's view of the game; the value it passes on is returned in eax
 int sub_00000001402DE460(D2GameStrc* pGame, D2SeedStrc* pSeed, int nItemLevel, int a4, int a5, int a6);   // 0x00000001402DE460
 D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
 D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc*, D2CoordStrc*, D2CoordStrc*, int, unsigned, unsigned, int, int, int);   // 0x0000000140265040
 // iblis: differs same registers and layouts; this unit names the room and coordinate types as Iblis-Codex does
-D2UnitStrc* sub_00000001402E2660(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, int a3);   // 0x00000001402E2660
+D2UnitStrc* D2GAME_CreateItemEx(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, int a3);   // 0x00000001402E2660
 
 inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
@@ -77,7 +100,7 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 D2UnitStrc* ITEMS_DropRandomItemNearCoordinates(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords)
 {
     const int nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
-    int nItemLevel = sub_00000001402EB4E0(pGame, nLevelId, pGame->nSlot, pGame->nVersion != 1);
+    int nItemLevel = GetAreaLevel(pGame, nLevelId, pGame->nSlot, pGame->nVersion != 1);
     if (nItemLevel > 1)
     {
         nItemLevel -= 1;
@@ -127,5 +150,5 @@ D2UnitStrc* ITEMS_DropRandomItemNearCoordinates(D2GameStrc* pGame, D2ActiveRoomS
     tItemDrop.wUnitInitFlags = 1;
     tItemDrop.nQuality = 0;
     tItemDrop.nItemLvl = nItemLevel;
-    return sub_00000001402E2660(pGame, &tItemDrop, 0);
+    return D2GAME_CreateItemEx(pGame, &tItemDrop, 0);
 }

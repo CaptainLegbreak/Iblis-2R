@@ -1,6 +1,6 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 #include <algorithm>
-#include "D2R/SkillLevel.h"
 
 struct D2UnitStrc;
 struct D2SkillListStrc;
@@ -102,10 +102,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1300];
-    int nRecords_1300;                      // 0x1300
-    char unk0x1304[0x1FC];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x0000[0x12E0];
+    int nPetTypes;                          // 0x12E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -128,26 +126,6 @@ struct Record_1401B7560
     int nCalc0x190;                         // 0x190
     int dwCalc2;                         // 0x194
 };
-struct D2SkillsTxtId
-{
-    short nSkillId;                         // 0x00
-};
-struct D2SkillStrc
-{
-    D2SkillsTxtId* pSkillsTxt;              // 0x00
-    D2SkillStrc* pNextSkill;                // 0x08
-    int nSkillMode;                         // 0x10
-    char unk0x14[0x24];
-    int nSkillLevel;                        // 0x38
-    char unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
-    char unk0x48[0x4];
-    int bExcludeFromHighest;                // 0x4C
-};
-struct D2SkillListStrc
-{
-    D2SkillStrc* pFirstSkill;               // 0x00
-};
 struct D2DamageStrc
 {
     char unk0x000[0x134];
@@ -165,9 +143,6 @@ struct BloodOathHitContext
 };
 struct Object_1401B5340;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-struct Game_14024AAB0;
-struct Entry_14024AAB0;
-int sub_000000014024B130(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
 void sub_0000000140319DF0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pfCallback, void* pContext);   // 0x0000000140319DF0
 void sub_0000000140319F80(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pfCallback, void* pContext, int nPetType);   // 0x0000000140319F80
@@ -178,34 +153,6 @@ void sub_0000000140407E50_ApplyBloodOathHit(D2GameStrc* pGame, D2UnitStrc* pUnit
 inline int SKILLS_EvaluateCalc(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
 {
     return sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nCalc, nSkillId, nSkillLevel);
-}
-
-inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
-{
-    if (!pUnit->pSkills)
-        return nullptr;
-    for (D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
-    {
-        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
-            return pSkill;
-    }
-    return nullptr;
-}
-
-inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
-{
-    if (!pUnit || !pSkill)
-        return 0;
-    int nLevel = pSkill->nSkillLevel;
-    if (!bBonus || pSkill->nOwnerGUID != -1)
-        return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nItemsTxtVersion));
-    nLevel += sub_000000014024B130(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
-    return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nItemsTxtVersion));
-}
-
-inline const int& D2_LowerRef(const int& a, const int& b)
-{
-    return b < a ? b : a;
 }
 
 __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
@@ -227,13 +174,14 @@ __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
     return static_cast<int>(static_cast<unsigned int>(nMultiplier) * static_cast<unsigned int>(nValue)) / nDivisor;
 }
 
-inline int D2_Max(int a, int b)
-{
-    return a > b ? a : b;
-}
 
 // Shares part of the damage a player takes among the player's pets: of the skill's pet type, or all of them, up to the count the skill
 // allows, and up to all of it.
+inline const int& D2_ClampRef(const int& nValue, const int& nLow, const int& nHigh)
+{
+    return nValue < nLow ? nLow : nValue > nHigh ? nHigh : nValue;
+}
+
 // 0x0000000140407FD0
 int sub_0000000140407FD0(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pAttacker, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel)
 {
@@ -243,31 +191,28 @@ int sub_0000000140407FD0(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2Uni
         return 0;
     if (pDamage->nAmount <= 0)
         return 0;
-    int nLevel = nSkillLevel;
     Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
         return 0;
-    D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
-    if (pSkill)
-        nLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);
-    const int nMaxPets = SKILLS_EvaluateCalc(pGame, pUnit, pSkillsTxt->dwCalc2, nSkillId, nLevel);
+    int nMaxPets = SKILLS_EvaluateCalc(pGame, pUnit, pSkillsTxt->dwCalc2, nSkillId, nSkillLevel);
     if (nMaxPets <= 0)
         return 0;
     const int nPetType = pSkillsTxt->nPetType;
-    const bool bPetType = nPetType > 0 && nPetType < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nRecords_1300;
+    const bool bPetType = nPetType > 0 && nPetType < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nPetTypes;
     int nPets = bPetType ? sub_000000014031A2A0(pUnit, nPetType) : sub_000000014031A1C0(pUnit);
     if (nPets <= 0)
         return 0;
-    int nPercent = SKILLS_EvaluateCalc(pGame, pUnit, pSkillsTxt->nCalc0x190, nSkillId, nLevel);
+    int nPercent = SKILLS_EvaluateCalc(pGame, pUnit, pSkillsTxt->nCalc0x190, nSkillId, nSkillLevel);
     if (nPercent <= 0)
         return 0;
-    nPercent = std::min(nPercent, 100);
-    if (nPets > nMaxPets)
-        nPets = nMaxPets;
+    nPercent = D2_ClampRef(nPercent, 1, 100);
+    nPets = D2_ClampRef(nPets, 1, nMaxPets);
     const int nShared = DATATBLS_ApplyRatio(pDamage->nAmount, nPercent, 100);
-    pDamage->nAmount = D2_Max(pDamage->nAmount - nShared, 0);
+    const int nPerPet = nShared / nPets;
+    pDamage->nAmount -= nShared;
+    pDamage->nAmount = std::max(0, pDamage->nAmount);
     BloodOathHitContext tContext;
-    tContext.nAmount = nShared / nPets;
+    tContext.nAmount = nPerPet;
     tContext.nRemaining = nPets;
     tContext.nEffectParam = pDamage->nEffectParam;
     tContext.pSource = pAttacker;
