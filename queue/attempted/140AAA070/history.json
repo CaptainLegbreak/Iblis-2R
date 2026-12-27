@@ -9,5 +9,16 @@
   "distance": 1217,
   "last_problem": "sub_0000000140AAA070: ours is 3 bytes, the original is 220",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:57:56Z",
+  "released": "2026-12-27 08:06:54Z",
+  "reason": "source finished; the only difference is the setup of the 3rd argument (r8 = 1) of 0x140AAA150, which that function never reads: it needs a dropped-argument entry (argument 2 of 0x140AAA150)",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_0000000140AAA070: ours is 231 bytes, the original is 220",
+  "best": true
  }
 ]
