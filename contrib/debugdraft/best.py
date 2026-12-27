@@ -2,7 +2,7 @@
 a7.jsonl's sources replaced the older w/c files; older ones that were still there are kept in w/c5"""
 import json,sys,collections,os
 b={}; done=json.load(open('done.json')); C5=set(os.listdir('w/c5')); new=set()
-L7=[json.loads(l) for f in ('a7.jsonl','b7.jsonl','b8.jsonl') if os.path.exists(f) for l in open(f)]
+L7=[json.loads(l) for f in ('a7.jsonl','b7.jsonl','b8.jsonl','p9.jsonl','k1.jsonl','k2.jsonl','c9.jsonl') if os.path.exists(f) for l in open(f)]
 new={y['src'] for y in L7 if 'src' in y}
 def add(y):
     if 'ratio' in y and y['r'] not in done and y['ratio']>b.get(y['r'],{}).get('ratio',-1): b[y['r']]=y

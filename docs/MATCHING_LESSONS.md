@@ -6015,6 +6015,12 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **Data table getter** (Debug 0x140924590, Release data at 0x141D259C0): the table slots are 16 bytes, `g_aDataTables[nArg1].pDataTables`, with an index check 1..3.
 - **A callee declared `bool` whose body returns an integer**: Release callers use the byte as it is. Declare it `unsigned char` in the caller's unit.
 - **A void wrapper drops a value**: when the Release code keeps rax over a call that the Debug source calls `void`, give the wrapper (and the ones around it) the callee's return type.
+- **Put the matched callees' bodies into the unit first, before any other rewrite.** 1,130 of the 9,441 open functions use a volatile register after a direct call (rcx, rdx, r8 to r11, xmm1 to xmm5):
+  the link step knew that the callee leaves it alone, and no source form gets there while the callee is a plain declaration. `python3 contrib/known.py VA` lists those calls,
+  `python3 contrib/known.py VA cand.cpp > x.cpp` writes the unit with the bodies in, and `all` at the end adds every small matched callee (their writes were known as well).
+  Of the first 305 drafts 87 moved closer, 38 of them by more than ten points (0x14043B420 0.37 to 0.74). 0x140AE2CB0, 0x140AE42B0, 0x14099BB50, 0x14046B330, 0x1403139F0 and 0x140B56B50 were equal at once.
+  When the callee is still open, match it first. `contrib/debugdraft/known_callees.tsv` lists all such calls.
+- **C library functions (FreeType, zlib, PCRE, curl)**: keep the unit in C (`// iblis: lang:c`) and the library's own macros; put the inlined callees in front as `static __forceinline`.
 - **Pairs with a wrong callee**: when the Debug callee takes more register arguments than the call sites in the image set, the link is wrong or the argument is dropped. `p8.json` corrects 335 of them.
 - **Unused locals, `x = x;`, empty `do {} while (0)`** from the Debug source come back from the verifier. `contrib/debugdraft/clean.py VA` removes them one at a time and keeps what still compares EQUAL;
   `w4.py FILE` lists what `/W4` says.

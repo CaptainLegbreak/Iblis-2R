@@ -15,6 +15,9 @@ The scripts turn the Debug source of a function and of everything the Release bu
 - `astest.py`: which asserts inside helpers are gone in Release (`nas.json`); `nohalt.json` lists open functions with no halt at all.
 - `w4.py`, `clean.py`: unused locals and other leftovers of the Debug source.
 - `sub.py CHAT VA...`: tidy, clean, check, claim and submit from `fin/`.
+- `known.py`, `leak.py`: put the matched source of a callee into the draft (same as `contrib/known.py`, which stands alone). `run.py` does it for T + 80000 (callees whose registers the function relies on) and T + 160000 (every small matched callee). `known_callees.tsv` lists the calls for all open functions.
+- `cgen.py`, `ct.py`, `cfin.py`, `clist.json`: the same drafts for C library units (FreeType, zlib, PCRE, curl, libvpx): the library text stays as it is and inlined callees go in front as `static __forceinline`.
+- `p9c.py`, `p9t.py`: likely Debug twins of functions with no pair, and drafts from each of them.
 - `refused.py FILE...`: lists source forms the owner refuses. Run it before submit.py.
 
 The paths at the top of the files are of the chat that wrote them (`/home/claude/s/rfd`): change them first. They also need `ev2.pkl` (ev2.py) and the maps conf.py writes.

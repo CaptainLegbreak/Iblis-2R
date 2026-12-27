@@ -1,7 +1,7 @@
 import sys,os,json,re,collections,csv,time,random,traceback
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import gen,judge
+import known,gen,judge,cgen
 import consistency; gen.Draft.TREE=consistency
 _DI=None
 def _rd(a,n):
@@ -65,7 +65,11 @@ class Ctx:
         s.gmap=dict(json.load(open(HOME+'/p2g.json'))) if os.path.exists(HOME+'/p2g.json') else {}; s.gmap.update(m['g']); s.gmap.pop('149992968',None); s.gmap.update({'149E90AD0':'141D259C0'}); s.known=set(s.fmap.values())|{'14074FB60','14074FF70','1414E7F88','1414DFC2C','1414DFC8C'}
         s.inl={v for v,(z,n) in json.load(open(HOME+'/inl.json')).items() if n>=4 and z>=.6*n} if os.path.exists(HOME+'/inl.json') and not os.environ.get('NOINL') else set()
     def draft(s,rva,dva,T,keep=(),force=(),fx=None,gx=None,asserts=None):
-        # T = base + 10000*flags: 1 without p6.json, 2 small budget, 4 helper asserts kept
+        # T = base + 10000*flags: 1 without p6.json, 2 small budget, 4 helper asserts kept, 8 known bodies of the callees
+        if T>=160000:
+            d,t=s.draft(rva,dva,T-160000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva,known.callees(rva)) or t)
+        if T>=80000:
+            d,t=s.draft(rva,dva,T-80000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva) or t)
         fl=T//10000; T%=10000
         fm=s.fbase if fl&1 else s.fmap
         if s.nosoft: fm={d:r for d,r in fm.items() if d not in s.soft}
@@ -91,6 +95,8 @@ class Ctx:
             if not full and has_static(v): return False
             return sz<=(4000 if full else T)
         o=FN.get(va_key(rva),{}).get('size',0) or gen.length(dva)//3
+        if cgen.isc(dva):
+            d=cgen.CD(rva,dva,fm,gm,s.names.get,inline,budget=gen.length(dva)+12*o+3000); t=d.text(); d.order=order; return d,t
         d=gen.Draft(rva,dva,fm,gm,s.names.get,inline,budget=gen.length(dva)+(4*o+500 if os.environ.get('SMALL') or fl&2 else 12*o+3000))
         asserts=s.asv if asserts is None else asserts
         d.asserts=haltin(rva) if asserts is None else asserts
@@ -118,7 +124,7 @@ def job(a):
             D,t=C.draft(rva,dva,T,keep,force)
         except gen.Bad as e: out.append(dict(r=rva,d=dva,T=T,err='gen '+str(e)));continue
         except Exception as e: out.append(dict(r=rva,d=dva,T=T,err='EXC '+traceback.format_exc()[-400:]));continue
-        p=f'{d}/{rva}_{T}.cpp'
+        p=f'{d}/{rva}_{T}.cpp' if not os.environ.get('WD') else f'{d}/{rva}_{dva}_{T}.cpp'
         if os.path.exists(p[:-4]+'.obj') and os.path.exists(p) and open(p).read()==t: old[p]=p[:-4]+'.obj'
         else: open(p,'w').write(t)
         srcs[p]=(rva,dva,T,D)

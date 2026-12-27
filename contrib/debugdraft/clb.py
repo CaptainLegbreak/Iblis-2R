@@ -56,7 +56,8 @@ class Cl:
     def stageA(s):
         x=s.x; best=None; gen.Draft.FV='1'
         c=[]
-        for T,ns,nf,av in ((100,0,0,None),(20100,0,0,None),(10100,0,0,None),(10101,0,0,None),(40100,0,0,None),(100,1,0,None),(100,0,1,None),(100,0,1,False),(100,1,1,False),(40,0,0,None),(40,0,0,False),(120,0,1,None),(300,0,1,None),(300,0,1,False),(1200,0,1,None)):
+        KN=((80100,0,0,None),(80101,0,0,None),(80100,1,0,None),(80100,0,1,None)) if RR.known.leakof(s.v) else ()
+        for T,ns,nf,av in KN+((100,0,0,None),(20100,0,0,None),(10100,0,0,None),(10101,0,0,None),(40100,0,0,None),(100,1,0,None),(100,0,1,None),(100,0,1,False),(100,1,1,False),(40,0,0,None),(40,0,0,False),(120,0,1,None),(300,0,1,None),(300,0,1,False),(1200,0,1,None)):
             RR.C.nosoft=bool(ns); RR.C.nofull=bool(nf); RR.C.asv=av; D,t=s.draft((),(),T); c.append((T,D,t,(bool(ns),bool(nf),av)))
         r=s.ev([z[2] for z in c]); i=min(range(len(c)),key=lambda i:r[i]); T,D,t,ns=c[i]; RR.C.nosoft,RR.C.nofull,RR.C.asv=ns; sc=r[i]; keep=(); s.hist=[('T%d%s%s%s'%(T,'n'*ns[0],'p'*ns[1],'a' if ns[2] is False else ''),sc)]
         if D and sc>0:
