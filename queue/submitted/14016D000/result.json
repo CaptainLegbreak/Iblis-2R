@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014016D000",
+ "target": "NPCMENU_StateMonOverlay",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140388900::sub_0000000140388900_UniquePtr::operator->, dbg_14036B240::sub_000000014036B240, dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_140369570::sub_0000000140369570, dbg_140369CC0::sub_0000000140369570, dbg_140369CC0::sub_0000000140369CC0, dbg_14036AEC0::sub_000000014036AEC0, dbg_14036B020::sub_000000014036B020, dbg_14036B020::UD2TerrorZoneTableStrc::?$TerrorZoneUniquePtr::operator->, dbg_14036B170::sub_0000000140388900_UniquePtr::operator->, dbg_14036B170::sub_000000014036B170, dbg_140385C00::sub_0000000140385C00, dbg_14036AED0::sub_0000000140369CC0, dbg_14036AED0::sub_000000014036AEC0, dbg_14036AED0::sub_000000014036B020, dbg_14036AED0::sub_000000014036B170, dbg_14036AED0::sub_0000000140385C00, dbg_14036AED0::sub_000000014036AED0, dbg_1403A6290::sub_00000001403A6290, dbg_14039B4A0::sub_000000014036AED0, dbg_14039B4A0::sub_00000001403A6290, dbg_14039B4A0::sub_000000014039B4A0, dbg_1409F3830::UnitGetGameVersion, dbg_1409F3E10::UnitGetClassEx, dbg_1409F3EF0::UnitGetMode, dbg_1409FB8D0::sub_00000001409FB8D0, sub_000000014036B240, UnitGetGameX, UnitGetGameY, sub_000000014039B4A0, Call_sub_00000001400670E0, Call_sub_0000000140111270, UnitGetGameVersion, UnitGetClassEx, UnitGetMode, sub_00000001409FB8D0"
+ ],
+ "functions_verified": [
+  "0x000000014016D000"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x220",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3e1044cc2d566d864706675e2e9d78faa162b7f7b2f156e43a43221f8cd319ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:14:59",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:03:54Z",
+   "released": "2026-12-23 04:40:02Z",
+   "reason": "one copy missing: the original keeps the level in r8w and a copy in r9w (cmp r9w,1 / cmp r8w,2), ours one register; everything else equal; see NOTES",
+   "compiles": 43,
+   "distance": 1002,
+   "last_problem": "NPCMENU_StateMonOverlay: ours is 652 bytes, the original is 649",
+   "best": true
+  }
+ ]
+}
