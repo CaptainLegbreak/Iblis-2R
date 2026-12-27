@@ -276,7 +276,7 @@ struct Record;
 struct Damage_140369EF0;
 struct Unit_14020EC20;
 struct Entry_14020EC20;
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
 // Notes what to call when the list's state ends.
@@ -286,6 +286,7 @@ void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
 struct Game_140424070;
 void RefreshEvents(Game_140424070* pGame, Object_1401B5340* pUnit, int nArg3, int nArg4);   // 0x000000014032DF20
+// iblis: differs the same objects under the type names this unit uses
 unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x00000001403507F0
 struct Damage;
 void SUNITDMG_AllocCombat(Game* pGame, Unit* pAttacker, Unit* pDefender, Damage* pDamage, unsigned char nSrcDam);   // 0x0000000140350A70
@@ -310,24 +311,6 @@ inline D2DamageStrc* SUNITDMG_GetCombatDamage(D2UnitStrc* pAttacker, D2UnitStrc*
             return &pCombat->tDamage;
     }
     return nullptr;
-}
-
-inline void SKILLS_ApplyState(D2GameStrc* pGame, D2UnitStrc* pUnit, Record_1401B7560* pSkillsTxt, int nSkillId, int nSkillLevel)
-{
-    if (pSkillsTxt->nState < 0 || pSkillsTxt->nState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
-        return;
-    D2StatListStrc* pStatList = reinterpret_cast<D2StatListStrc*>(sub_000000014020EC20(reinterpret_cast<Unit_14020EC20*>(pUnit), pSkillsTxt->nState));
-    if (!pStatList)
-    {
-        pStatList = AllocState(4, 0, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? 0xFFFFFFFF : pUnit->dwUnitId);
-        if (!pStatList)
-            return;
-        pStatList->nState = pSkillsTxt->nState;
-        Merge(pUnit, pStatList, 1);
-        SetRemove_140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
-    }
-    sub_00000001402554A0(pUnit, pSkillsTxt->nState, 1);
-    sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
 }
 
 // Strikes the target with the skill's damage and leaves the skill's state on the unit; the length of the first calculation is set as a delay.
@@ -374,6 +357,19 @@ int sub_00000001404231C0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarg
             pDamage->aOtherFields[7] += nExtra;
         }
     }
-    SKILLS_ApplyState(pGame, pUnit, pSkillsTxt, nSkillId, nSkillLevel);
+    if (pSkillsTxt->nState < 0 || pSkillsTxt->nState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
+        return 1;
+    D2StatListStrc* pStatList = reinterpret_cast<D2StatListStrc*>(sub_000000014020EC20(reinterpret_cast<Unit_14020EC20*>(pUnit), pSkillsTxt->nState));
+    if (!pStatList)
+    {
+        pStatList = FOG_AllocPool(4, 0, !pUnit ? 6 : pUnit->dwUnitType, !pUnit ? 0xFFFFFFFF : pUnit->dwUnitId);
+        if (!pStatList)
+            return 1;
+        pStatList->nState = pSkillsTxt->nState;
+        Merge(pUnit, pStatList, 1);
+        SetRemove_140255AD0(pStatList, reinterpret_cast<void(*)(unsigned char, D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+    }
+    sub_00000001402554A0(pUnit, pSkillsTxt->nState, 1);
+    sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
     return 1;
 }
