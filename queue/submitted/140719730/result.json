@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140719730",
+ "target": "sub_0000000140719730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1404AA3B0::sub_00000001404AA3B0, dbg_140618580::sub_0000000140618580, dbg_1408A7690::bcVecSet, bcMax, sub_0000000140618580, bcVecSet"
+ ],
+ "functions_verified": [
+  "0x0000000140719730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8268ae82b198691936a8cdab80c7ab4bd73d0a6925bc7f5a8b5b870fe06d6c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:33:14",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 02:22:43",
+   "released": "2026-12-20 02:30:11",
+   "reason": "not attempted, see NOTES.md",
+   "compiles": 1,
+   "distance": 3232,
+   "last_problem": "sub_0000000140719730: ours is 3 bytes, the original is 2235",
+   "best": true
+  }
+ ]
+}

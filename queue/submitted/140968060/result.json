@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140968060",
+ "target": "sub_0000000140968060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_143203BD0::sub_0000000143203BD0, FT_Outline_Get_CBox"
+ ],
+ "functions_verified": [
+  "0x0000000140968060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "61bf136c8e4690a03cbed17ea31e4b01a1e6469672ff2300d6041b1c78051c60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:33:04",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": []
+}
