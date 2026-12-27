@@ -20,5 +20,16 @@
   "distance": 1017,
   "last_problem": "sub_00000001400800A0: ours is 152 bytes, the original is 135",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:06Z",
+  "released": "2026-12-27 05:27:06Z",
+  "reason": "argument passed, but the judge's rebuild without the stack argument changes the call or the frame; source in docs/handoff/lane38b/waiting",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "sub_00000001400800A0: ours is 148 bytes, the original is 135",
+  "best": true
  }
 ]
