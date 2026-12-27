@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014026DFA0",
+ "target": "sub_000000014026DFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140924590::DataTablesGetInstance, dbg_140AC8AA0::sub_0000000140AC8AA0, dbg_140AC97F0::sub_0000000140AC97F0, DATATBLS_GetDataTables, sub_0000000140AC8AA0, sub_0000000140AC97F0"
+ ],
+ "functions_verified": [
+  "0x000000014026DFA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xac",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4245773711589d852d5cc2fd4e62a5ff6d7bdef5ed72af9d094ef49178d56d73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:37:32",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:24:59",
+   "released": "2026-12-16 23:31:42",
+   "reason": "actual Codex hireling ActDifficulty lookup194normvs195; keyR11W/tableR10 vs nativeBX/RCX; increment placement/WORDtype/TableOf178-181 rejected",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_000000014026DFA0: ours is 185 bytes, the original is 195",
+   "best": true
+  }
+ ]
+}
