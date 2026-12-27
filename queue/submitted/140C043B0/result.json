@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C043B0",
+ "target": "BGSLoginCallback_140C043B0::OnError",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, $0BA::?$Text_140BBBF00::~?$Text_140BBBF00, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, $0BAA::?$Text_140BBBF00::~?$Text_140BBBF00, String256_140BBBF00::String256_140BBBF00, String256_140BBBF00::~String256_140BBBF00, Event_140BBBF00::Event_140BBBF00, Event_140BBBF00::~Event_140BBBF00, StoredCallback_140BBBF00::Get, BGSInterface_140C043B0::LoginFailed, std::H$03::?$_Atomic_storage::compare_exchange_strong, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140C043B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "89d96acc20aa2e22d194bebba4b47ad56ea3c657c374fa38de5c5343d7138eda",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:32:15",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
