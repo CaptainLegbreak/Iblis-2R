@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AAB3B0",
+ "target": "sub_0000000140AAB3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Rsa_140AAB3B0::SetKey, Rsa_140AAB3B0::Rsa_140AAB3B0, Rsa_140AAB3B0::~Rsa_140AAB3B0"
+ ],
+ "functions_verified": [
+  "0x0000000140AAB3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "01f83611f2f3ab9f4f61e6cbd188db31ad78b216f5515fb5b19b07033e8e8d94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:38:53",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
