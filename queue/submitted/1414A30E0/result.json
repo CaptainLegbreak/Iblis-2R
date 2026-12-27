@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A30E0",
+ "target": "StyledWriter_1414A3150::indent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Container_base0::_Orphan_all, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, _Destroy_in_place, _Unfancy, StyledWriter_1414A3150::?0??indent::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140752970",
+  "0x00000001414A30E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cd962efb6789087e774efb096cfe4c511ab4c5c96bc3f30795b21a0f137675e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:53:45",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:20:42",
+   "released": "2026-12-14 00:21:44",
+   "reason": "needs the runtime std::string(count, ch) constructor symbol; see NOTES.md",
+   "compiles": 4,
+   "distance": 1109,
+   "last_problem": "sub_00000001414A30E0: ours is 3 bytes, the original is 112",
+   "best": true
+  }
+ ]
+}
