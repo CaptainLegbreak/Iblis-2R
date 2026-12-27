@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:15:56Z",
+  "released": "2026-12-27 09:33:04Z",
+  "reason": "bytes equal (2435) once the proved dropped arguments 140B61500:1 and 140B611F0:1 are in the reviewed list; needs the owner's OK; best.cpp is that source",
+  "compiles": 8,
+  "distance": 0,
+  "last_problem": "sub_0000000140B5F4D0: ours is 2439 bytes, the original is 2435",
+  "best": true
+ }
+]
