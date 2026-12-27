@@ -53,8 +53,8 @@ struct MemberIterator_140066420
     MemberIterator_140066420() {}
     MemberIterator_140066420(const MemberIterator_140066420& o) : pMember(o.pMember) {}
     explicit MemberIterator_140066420(JsonMember* p) : pMember(p) {}
-    bool operator!=(MemberIterator_140066420 tOther) const { return pMember != tOther.pMember; }
-    bool operator==(MemberIterator_140066420 tOther) const { return pMember == tOther.pMember; }
+    bool operator!=(const MemberIterator_140066420& tOther) const { return pMember != tOther.pMember; }
+    bool operator==(const MemberIterator_140066420& tOther) const { return pMember == tOther.pMember; }
     JsonMember* operator->() const { return pMember; }
 };
 struct Object_140066420 : Value_140084F50
@@ -112,7 +112,7 @@ bool sub_000000014075BF80(const char* szName, unsigned int nValue)
         Value_140084F50 tValue(nValue);
         pSettings->AddMember(tName, tValue, **reinterpret_cast<Arena_140085570**>(reinterpret_cast<char*>(pSame) + 0x10));
     }
-    else if (!tMember->value.IsUint() || tMember->value.n.nUint != nValue)
+    else if (tMember->value.n.nUint != nValue)
         tMember->value.SetUint(nValue);
     return true;
 }

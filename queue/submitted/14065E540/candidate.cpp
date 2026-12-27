@@ -158,8 +158,24 @@ extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
 Widget* sub_0000000140620140(UI* pUI, const char* szName);   // 0x0000000140620140
 void sub_0000000140586870();   // 0x0000000140586870
 void sub_00000001405E4FD0();   // 0x00000001405E4FD0
-// iblis: differs the callee takes nothing: it writes rcx before it reads it, and its five calls leave rcx
-void sub_0000000140C0A3F0();   // 0x0000000140C0A3F0
+// iblis: differs the callee reads no argument and this caller sets none
+extern unsigned long long g_0000000141C817B8;   // 0x0000000141C817B8
+// iblis: differs the same object, under the type this unit uses
+int sub_00000001404B4670();   // 0x00000001404B4670
+void sub_00000001404B92E0();   // 0x00000001404B92E0
+void sub_00000001404B4520();   // 0x00000001404B4520
+void sub_00000001405E5400();   // 0x00000001405E5400
+void sub_000000014009ECD0();   // 0x000000014009ECD0
+void sub_0000000140134E20();   // 0x0000000140134E20
+void sub_00000001404B4F60();   // 0x00000001404B4F60
+struct Manager_140C088E0
+{
+    char pad00[0x46B8];
+    char t46B8[1];                          // 0x46B8
+};
+Manager_140C088E0* sub_0000000140C088E0();   // 0x0000000140C088E0
+// iblis: differs the same parameters, under the types this unit uses
+void sub_0000000140C0A3F0(void* pThis);   // 0x0000000140C0A3F0
 void sub_000000014075C620(float fScale);   // 0x000000014075C620
 extern float g_0000000141735940;   // 0x0000000141735940
 extern bool g_0000000141E076DA;   // 0x0000000141E076DA
@@ -189,7 +205,17 @@ Handle_14007A460 Step_14065E540::sub_000000014065E540(Handle_14007A460 tIn)
     }
     InitHolder_1400613E0();
     sub_00000001405E4FD0();
-    sub_0000000140C0A3F0();
+    if (!g_0000000141C817B8 && sub_00000001404B4670())
+    {
+        sub_00000001404B92E0();
+        sub_00000001404B4520();
+        sub_00000001405E5400();
+        sub_000000014009ECD0();
+        sub_0000000140134E20();
+        sub_00000001404B4F60();
+        sub_0000000140C088E0();
+        sub_0000000140C0A3F0(sub_0000000140C088E0()->t46B8);
+    }
     Widget* pLogo;
     if (!g_0000000141E076A8 || !(pLogo = sub_0000000140620140(g_0000000141E076A8, "LogoMenuPanel")) || !pLogo->visible)
         sub_0000000140586870();
