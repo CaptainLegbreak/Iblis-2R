@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "order of the BlockGroup constructor's stores and the null arm of the allocation differ (21 lines)",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_140770BA0: ours is 867 bytes, the original is 865",
+  "best": true
  }
 ]

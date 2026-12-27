@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "8 lines left: rax and rdx exchanged in the two allocations and one movsxd into rdx instead of rax; the natural source has the allocations right and other registers wrong",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "SeekHead_14076A990::Parse+0x147: g_DefaultAllocator is marked 0x141e3f448 but the original uses 0x1aa843823. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there ",
+  "best": true
  }
 ]

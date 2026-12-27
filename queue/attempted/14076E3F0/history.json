@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "VideoTrack::Parse: one instruction differs, 0.0 is stored from xmm7 where the original uses xmm6 (order of the frame rate and the zero local tried both ways)",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "Track_14076E3F0::Parse: 1 byte(s) differ, first at +0x7c: ours 7c 24 28 48 89 4c 24 48 / original 74 24 28 48 89 4c 24 48",
+  "best": true
  }
 ]

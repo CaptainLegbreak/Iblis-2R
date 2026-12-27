@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "registers of total and size swapped, or, with size = total copied first, the registers are right and one extra sub is left (876 of 872 bytes)",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_14076FB90+0x288: sub_000000014076FF00 is marked 0x14076ff00 but the original uses 0x14077e204",
+  "best": true
  }
 ]

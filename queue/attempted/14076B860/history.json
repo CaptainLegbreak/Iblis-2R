@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "only difference: the constant 0x7FFFFFFFFFFFFFFF of the rollover check is hoisted into r13, the original loads it at the compare; filed as equivalent",
+  "compiles": 3,
+  "distance": 19,
+  "last_problem": "Atom_14076B860::ParseDisplay: ours is 633 bytes, the original is 643",
+  "best": true
  }
 ]

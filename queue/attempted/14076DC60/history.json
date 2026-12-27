@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "our compiler hoists the constant 0x7FFFFFFFFFFFFFFF of the rollover check out of the loop into r13, the original loads it into rax at the compare; all forms of the check, of the loop and inline or not tried, no change",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Colour_14076DC60::Parse: ours is 1032 bytes, the original is 1042",
+  "best": true
  }
 ]

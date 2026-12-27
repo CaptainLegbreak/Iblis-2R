@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "two independent instructions in the other order at +0x10F; filed as equivalent",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_1407700A0: 4 byte(s) differ, first at +0x110: ours 63 0e 48 8b 17 48 03 d1 / original 8b 17 48 63 0e 48 03 d1",
+  "best": true
  }
 ]

@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:29:48Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "EBMLHeader::Parse: one extra mov r8,rax in the original for the result of ReadUInt, everything else equal",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "sub_140768BE0+0x1e1: g_pAllocator is marked 0x141e3f510 but the original uses 0x18884190d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
  }
 ]

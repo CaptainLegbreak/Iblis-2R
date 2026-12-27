@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:17Z",
+  "released": "2026-12-27 05:43:04Z",
+  "reason": "libwebm Block/segment reader: only r14 and r15 are swapped between two long-lived values; an alias of the payload position fixes the registers but comes out 3 bytes short",
+  "compiles": 2,
+  "distance": 37,
+  "last_problem": "sub_14076A0A0: 37 byte(s) differ, first at +0x6: ours 57 48 83 ec 48 48 83 79 / original 56 48 83 ec 48 48 83 79",
+  "best": true
  }
 ]
