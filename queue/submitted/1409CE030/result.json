@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CE030",
+ "target": "Device_1409CE030::CreateShader",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CE030, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, ShaderMemory_1409CE030::ShaderMemory_1409CE030, ShaderMemory_1409CE030::Get, ShaderMemory_1409CE030::Destroy, ShaderMemory_1409CE030::Set, ShaderMemory_1409CE030::Release, ShaderMemory_1409CE030::~ShaderMemory_1409CE030, RelativePtr_1409CE030::Get, Shader_1409CE030::Shader_1409CE030, Shader_1409CE030::~Shader_1409CE030, ??_GShader_1409CE030@@QEAAPEAXI@Z, Device_1409CE030::MakeResult, Device_1409CE030::DestroyShader, <lambda_59d4636825324de1be05ce3b31467b78>::operator(), <lambda_59d4636825324de1be05ce3b31467b78>::<lambda_59d4636825324de1be05ce3b31467b78>, V<lambda_59d4636825324de1be05ce3b31467b78>::?$Guard_1409CE030::?$Guard_1409CE030, V<lambda_59d4636825324de1be05ce3b31467b78>::?$Guard_1409CE030::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409CE030",
+  "0x00000001409D5DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d399d57acea78ed7ac9fad06802dbcc7556873e81ca0adb7d2b1ed5708c42f03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:53:16",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": []
+}
