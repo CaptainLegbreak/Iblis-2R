@@ -9,5 +9,15 @@
   "distance": 14,
   "last_problem": "Renderer_1409B7AF0::GetTextureSize: 14 byte(s) differ, first at +0x21: ours da 48 8b f9 4d 8b c8 48 / original f9 4d 8b c8 48 8b da 4c",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:08:44Z",
+  "released": "2026-12-27 08:28:16Z",
+  "reason": "same size, 14 bytes: mov rbx,rdx one place late, and the stack slots of the two description objects are swapped (original: extra at rsp+0x38, info at rsp+0x48)",
+  "compiles": 7,
+  "distance": 14,
+  "last_problem": "Renderer_1409B7AF0::GetTextureSize: 14 byte(s) differ, first at +0x21: ours da 48 8b f9 4d 8b c8 48 / original f9 4d 8b c8 48 8b da 4c"
  }
 ]

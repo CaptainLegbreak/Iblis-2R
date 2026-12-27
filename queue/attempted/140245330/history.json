@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140245330: ours is 161 bytes, the original is 177",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:08:44Z",
+  "released": "2026-12-27 08:28:16Z",
+  "reason": "finished source, same size, only r9/r10/r11 are dealt differently (original: step r9, y r10, path r11). The centre has to be a two-int object read by value, and the two deltas locals. 60 forms and a walk did not move it",
+  "compiles": 10,
+  "distance": 11,
+  "last_problem": "sub_0000000140245330: 11 byte(s) differ, first at +0x13: ours d2 48 8b fb 48 89 1a 48 / original ca 48 8b fb 48 89 1a 48",
+  "best": true
  }
 ]

@@ -16,9 +16,9 @@ struct Packet_00000001400E3390
 };
 #pragma pack(pop)
 
-unsigned long long strlen(const char* szString);
+#include <string.h>
 
-void sub_00000001400D0950(unsigned long long nId, int nIndex, unsigned char nFlags, char* pBuffer, unsigned short nValue1, unsigned short nValue2, unsigned short nValue3, int nValue4, unsigned short nValue5, const char* szName1, const char* szName2, unsigned long long nValue6);   // 0x00000001400D0950
+void sub_00000001400D0950(unsigned long long nId, int nIndex, int nFlags, char* pBuffer, unsigned short nValue1, unsigned short nValue2, unsigned short nValue3, int nValue4, unsigned short nValue5, const char* szName1, const char* szName2, unsigned long long nValue6);   // 0x00000001400D0950
 
 // 0x00000001400E3390
 void sub_00000001400E3390(Packet_00000001400E3390* pPacket)

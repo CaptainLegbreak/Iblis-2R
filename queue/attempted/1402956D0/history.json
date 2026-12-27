@@ -18,5 +18,15 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "MISSILE_RunInitializer+0x53: g_000000014156FC80 is marked 0x14156fc80 but the original uses 0x100325fe4"
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:08:44Z",
+  "released": "2026-12-27 08:28:16Z",
+  "reason": "finished source, score 2 with the level passed as const int&: only the load of [rdx+0x74] into eax must come first. An 80 s walk did not move it",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_00000001402956D0+0x50: g_000000014156FC80 is marked 0x14156fc80 but the original uses 0x18d2a84c9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
