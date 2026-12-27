@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_000000014012A330: ours is 346 bytes, the original is 349",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "3 bytes short: image hoists the byte offset (shl rcx,3) before the UI test; about 25 forms tried",
+  "compiles": 41,
+  "distance": 1001,
+  "last_problem": "sub_000000014012A330: ours is 348 bytes, the original is 349",
+  "best": true
  }
 ]

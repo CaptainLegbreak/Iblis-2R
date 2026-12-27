@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014064E830: ours is 316 bytes, the original is 318",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "2 bytes short: UI pointer in rax instead of rcx and the second case sits behind the return; 14 forms tried",
+  "compiles": 18,
+  "distance": 1002,
+  "last_problem": "sub_000000014064E830: ours is 316 bytes, the original is 318"
  }
 ]

@@ -20,5 +20,15 @@
   "distance": 7,
   "last_problem": "MonsterHealth_1401642A0::Refresh: 7 byte(s) differ, first at +0xab: ours d8 48 85 c0 74 39 e8 00 / original f8 48 85 c0 74 39 e8 aa",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "7 bytes: second bar block uses rdi for the bar and rbx for the wanted value in the image; 12 forms tried",
+  "compiles": 16,
+  "distance": 7,
+  "last_problem": "MonsterHealth_1401642A0::Refresh: 7 byte(s) differ, first at +0xab: ours d8 48 85 c0 74 39 e8 00 / original f8 48 85 c0 74 39 e8 8a"
  }
 ]

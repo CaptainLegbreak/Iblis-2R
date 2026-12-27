@@ -9,5 +9,16 @@
   "distance": 13,
   "last_problem": "data $LN2: 13 byte(s) differ, first at +0xde: ours 48 8b 74 24 40 89 ab 14 / original 89 ab 14 0b 00 00 48 8b",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:54:19Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "13 bytes: mov esi,edx and the rsi restore one place off; static global, helper forms and store orders tried, no change",
+  "compiles": 13,
+  "distance": 4,
+  "last_problem": "data $LN4: 4 byte(s) differ, first at +0x54: ours 44 ff 74 0b 48 8b 49 08 / original 4c ff 74 0b 48 8b 49 08",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 10,
   "last_problem": "Panel_14060A0D0::OnMessage: 10 byte(s) differ, first at +0x14: ours f9 48 ba 84 30 02 86 4c / original d9 48 ba 84 30 02 86 4c",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "10 bytes, rbx/rdi swap of this and the UI pointer; recursive hash body fixes the rest; static UI, late reads and a helper tried",
+  "compiles": 8,
+  "distance": 10,
+  "last_problem": "Panel_14060A0D0::OnMessage: 10 byte(s) differ, first at +0x14: ours f9 48 ba 84 30 02 86 4c / original d9 48 ba 84 30 02 86 4c"
  }
 ]

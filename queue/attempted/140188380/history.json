@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "data ??_C@_0M@IIBOILFP@nputMessage@ would sit at 0x195433cc8, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "6 bytes: bHandled in rbp instead of rsi; recursive hash body and else-if between the states fix the rest",
+  "compiles": 33,
+  "distance": 6,
+  "last_problem": "sub_0000000140188380: ours is 389 bytes, the original is 390",
+  "best": true
  }
 ]

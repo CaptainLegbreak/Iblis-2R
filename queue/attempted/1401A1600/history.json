@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001401A1600: ours is 299 bytes, the original is 296",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "3 bytes long: rbx/rdi swap of the binding and zero; static UI fixes the reload; 9 forms tried",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "sub_00000001401A1600: ours is 299 bytes, the original is 296"
  }
 ]

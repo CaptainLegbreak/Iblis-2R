@@ -19,5 +19,15 @@
   "distance": 6,
   "last_problem": "sub_00000001405E7390: ours is 466 bytes, the original is 457",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "12 bytes: r14b/bpl swap of bTypeChanged and bWasController; about 35 forms tried",
+  "compiles": 49,
+  "distance": 6,
+  "last_problem": "sub_00000001405E7390: ours is 463 bytes, the original is 457"
  }
 ]

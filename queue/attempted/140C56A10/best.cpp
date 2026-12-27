@@ -1,4 +1,13 @@
-unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 
 struct Payload_140C56A10
 {
@@ -23,9 +32,9 @@ struct View_140C56A10
 // 0x0000000140C56A10
 void View_140C56A10::sub_0000000140C56A10(Message_140C56A10* pMessage)
 {
-    if (pMessage->nTarget == sub_000000014005FAB0("nputMessage", 0xaf64044c86023084ull)) {
-        unsigned long long nDown = sub_000000014005FAB0("indingDown", 0xaf63ff4c86022805ull);
-        if ((pMessage->nAction == nDown || pMessage->nAction == sub_000000014005FAB0("indingUp", 0xaf63ff4c86022805ull))
+    if (pMessage->nTarget == HashName("InputMessage")) {
+        unsigned long long nDown = HashName("BindingDown");
+        if ((pMessage->nAction == nDown || pMessage->nAction == HashName("BindingUp"))
             && pMessage->pPayload->nKey == 0x23)
             sub_0000000140C56AF0(pMessage->nAction == nDown);
     }

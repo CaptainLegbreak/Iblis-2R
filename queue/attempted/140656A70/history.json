@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140656A70: ours is 351 bytes, the original is 355",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "4 bytes short: image loads the old data after both stores and keeps the size in r8d; hash body fixes the names",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_0000000140656A70: ours is 351 bytes, the original is 355"
  }
 ]

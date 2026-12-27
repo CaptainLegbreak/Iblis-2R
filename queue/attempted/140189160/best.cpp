@@ -41,7 +41,7 @@ D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 
 // The unit's own skill of an id (SKILLS_GetSkillById with no owning item).
-inline D2SkillStrc* SKILLS_GetOwnSkill(D2UnitStrc* pUnit, int nSkillId)
+__forceinline D2SkillStrc* SKILLS_GetOwnSkill(D2UnitStrc* pUnit, int nSkillId)
 {
     if (!pUnit->pSkills)
         return nullptr;
@@ -54,7 +54,7 @@ inline D2SkillStrc* SKILLS_GetOwnSkill(D2UnitStrc* pUnit, int nSkillId)
 }
 
 // DUNGEON_IsRoomInTown
-inline bool DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+__forceinline bool DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
 {
     if (!pRoom)
         return false;
@@ -138,9 +138,9 @@ struct Registry_1400BD800 { bool CanUse(int nId);   // 0x00000001400D3980
 Registry_1400BD800* sub_00000001400BD800();   // 0x00000001400BD800
 bool sub_00000001400D3980(Registry_1400BD800* pState, int nId);   // 0x00000001400D3980
 
-inline void SetState(Object* pObject, int nState, const Color& tColor) { pObject->nState = nState; pObject->tColor = tColor; }
-inline void SetState2(Object* pObject, int nState, Color tColor) { pObject->nState = nState; pObject->tColor = tColor; }
-inline bool CanUse(int nId) { return sub_00000001400D3980(sub_00000001400BD800(), nId); }
+__forceinline void SetState(Object* pObject, int nState, const Color& tColor) { pObject->nState = nState; pObject->tColor = tColor; }
+__forceinline void SetState2(Object* pObject, int nState, Color tColor) { pObject->nState = nState; pObject->tColor = tColor; }
+__forceinline bool CanUse(int nId) { return sub_00000001400D3980(sub_00000001400BD800(), nId); }
 // Sets a button to an action: its picture, the number of town portal scrolls left, and whether it can be used now.
 // 0x0000000140189160
 void sub_0000000140189160(Object* pObject, int nAction)

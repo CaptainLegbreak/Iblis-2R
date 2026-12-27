@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "View_140C56A10::sub_0000000140C56A10: ours is 204 bytes, the original is 218",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "4 bytes short: image shares the first name hash register; hash body fixes the names, little tried",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "View_140C56A10::sub_0000000140C56A10: ours is 214 bytes, the original is 218",
+  "best": true
  }
 ]

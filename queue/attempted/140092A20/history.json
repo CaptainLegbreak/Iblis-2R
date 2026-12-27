@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140092A20: ours is 371 bytes, the original is 370",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "3 bytes long: ebx/esi/edi rotation of zero, bAlternate and mode; 16 forms tried",
+  "compiles": 21,
+  "distance": 1001,
+  "last_problem": "sub_0000000140092A20: ours is 371 bytes, the original is 370"
  }
 ]

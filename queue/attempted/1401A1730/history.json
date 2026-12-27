@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001401A1730: ours is 267 bytes, the original is 280",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "same swap as its sibling 1401A1600",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001401A1730: ours is 281 bytes, the original is 280"
  }
 ]

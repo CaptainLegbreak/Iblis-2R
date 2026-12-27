@@ -1,4 +1,13 @@
-unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 
 struct BindingPanel_140188380;
 struct Focus_140188380
@@ -51,10 +60,9 @@ inline int SlotOf_140188380(int nKey)
 void sub_0000000140188380(BindingPanel_140188380* pPanel, Message_140188380* pMessage)
 {
     bool bHandled = false;
-    if (pMessage->nTarget == sub_000000014005FAB0("nputMessage", 0xaf64044c86023084ull))
+    if (pMessage->nTarget == HashName("InputMessage"))
     {
-        unsigned long long nDown = sub_000000014005FAB0("indingDown", 0xaf63ff4c86022805ull);
-        if (pPanel->nState == 0 && pMessage->nEvent == nDown)
+        if (pMessage->nEvent == HashName("BindingDown") && pPanel->nState == 0)
         {
             if (g_0000000141E076A8->group->pUnderMouse == pPanel)
             {
@@ -63,9 +71,9 @@ void sub_0000000140188380(BindingPanel_140188380* pPanel, Message_140188380* pMe
                 return;
             }
         }
-        if (pPanel->nState == 3)
+        else if (pPanel->nState == 3)
         {
-            if (pMessage->nEvent == nDown || pMessage->nEvent == sub_000000014005FAB0("indingUp", 0xaf63ff4c86022805ull))
+            if (pMessage->nEvent == HashName("BindingDown") || pMessage->nEvent == HashName("BindingUp"))
             {
                 if (pPanel->nSlot == SlotOf_140188380(*pMessage->pKey))
                 {

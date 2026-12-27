@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014012D490: ours is 350 bytes, the original is 348",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:57:22Z",
+  "released": "2026-12-27 07:09:19Z",
+  "reason": "2 bytes long: iterator temporaries share one slot, image keeps two (frame 0x60); Erase(Begin(), End()) is the right order; 30 forms tried",
+  "compiles": 50,
+  "distance": 1002,
+  "last_problem": "sub_000000014012D490: ours is 350 bytes, the original is 348"
  }
 ]
