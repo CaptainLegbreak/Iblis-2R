@@ -1,4 +1,4 @@
-struct D2InputVector { float x; float y; float LengthSquared() const { float result = y*y; result += x*x; return result; } };
+struct D2InputVector { float x,y; float LengthSquared() const { float t=x; t*=t; float u=y; t+=u*u; return t; } };
 struct D2InputRecord { char unknown[0x10]; void* pOwner; char gap[8]; D2InputVector a; D2InputVector b; char tail[0x1C8-0x30]; };
 struct D2InputState { D2InputRecord records[8]; char gap[8]; float nThreshold; };
 extern volatile bool g_0000000141D39C9A; // 0x0000000141D39C9A
