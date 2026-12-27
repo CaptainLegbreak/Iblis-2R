@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E0A90",
+ "target": "sub_00000001403E0A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UNITS_GetUnitType, MONSTERS_GetData, MONSTERS_CheckMonsterFlag, MONSTERS_GetInfo, SUNIT_GetGameInfo, MONSTERS_CheckTypeFlag, MONSTERS_SetTypeFlag, MONSTERS_SetMonsterFlag, MONSTERREGION_Get, BlzIntHashNode::BlzIntHashNode, BLZ_AllocNode, CopyList, BlzIntHashTable::BlzIntHashTable, BlzIntHashTable::BlzIntHashTable, BlzIntHashTable::~BlzIntHashTable, MONSTERUNIQUE_SetStates, MONSTERS_GetUMods, MONSTERS_GetLevelId, UNITS_SetFlag800, MONSTERUNIQUE_CountUnique"
+ ],
+ "functions_verified": [
+  "0x00000001403E0A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3f1aea9d5a0bf1277eb2c3e685ff3a2fe30e40875ec97b43087d2c0838d9f58e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:42:26",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
