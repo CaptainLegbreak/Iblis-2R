@@ -1,18 +1,19 @@
 // Json::Reader::decodeDouble from the published source of JsonCpp 0.5.0 (src/lib_json/json_reader.cpp),
-// with its class cut down to what is used here. It is JsonCpp's own code, not a reconstruction.
+// with its classes cut down to what is used here. It is JsonCpp's own code, not a reconstruction.
 // JsonCpp 0.5.0 is in the public domain. Its value class is Json::Value; the name here is the one the other units use.
 // iblis: eh:sc
 
-#include <string>
-// The two parts of std::string that the game calls through shared copies.
-template<> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x0000000140752A90
-template<> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x0000000140752EC0
-
+#include <cstring>
 #include <stack>
+#include <string>
 #include <utility>
-template<> std::string& std::string::append(const char* pText, size_t nLength);   // 0x0000000140B47040
-template<> std::string& std::string::insert(size_t nOffset, const char* pText, size_t nLength);   // 0x00000001413B42F0
-extern "C" void* memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001414E2EA0
+
+// The parts of std::string that the game calls through shared copies.
+template <> void std::_Deallocate<16, 0>(void* pMemory, size_t nBytes) noexcept;   // 0x0000000140752EC0
+template <> std::string& std::string::assign(const char* pText, size_t nLength);   // 0x0000000140752A90
+template <> std::string& std::string::append(const char* pText, size_t nLength);   // 0x0000000140B47040
+template <> std::string& std::string::insert(size_t nOffset, const char* pText, size_t nLength);   // 0x00000001413B42F0
+
 int sub_0000000140093350(const char* szBuffer, const char* szFormat, ...);   // 0x0000000140093350
 
 enum ValueType
@@ -45,7 +46,9 @@ public:
         ValueType temp = type_;
         type_ = other.type_;
         other.type_ = temp;
-        std::swap(value_, other.value_);
+        ValueHolder tHeld = value_;
+        value_ = other.value_;
+        other.value_ = tHeld;
         int temp2 = allocated_;
         allocated_ = other.allocated_;
         other.allocated_ = temp2;
@@ -78,7 +81,7 @@ public:
         Location start_;       // 0x08
         Location end_;         // 0x10
     };
-    bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001414A6C70
+    __declspec(noalias) bool addError(const std::string& message, Token& token, Location extra = 0);   // 0x00000001414A6C70
     bool decodeDouble(Token& token);
     JsonValue_1412DD920& currentValue() { return *(nodes_.top()); }
 
@@ -86,7 +89,7 @@ public:
 };
 
 // 0x00000001414A6410
-bool Reader::decodeDouble(Token &token)
+bool Reader::decodeDouble( Token &token )
 {
    double value = 0;
    const int bufferSize = 32;
