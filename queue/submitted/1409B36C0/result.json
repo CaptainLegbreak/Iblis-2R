@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B36C0",
+ "target": "Device_1409B36C0::CreateRenderPipeline",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Error_1409D5910::Error_1409D5910, Layout_1409B36C0::Layout_1409B36C0, Layout_1409B36C0::Allocate, RenderPipeline_1409B36C0::RenderPipeline_1409B36C0, GetBytecode_1409B36C0, Add, Add, <lambda_7c6ad46e7205cea683da034d16975f09>::operator(), <lambda_7c6ad46e7205cea683da034d16975f09>::<lambda_7c6ad46e7205cea683da034d16975f09>, V<lambda_7c6ad46e7205cea683da034d16975f09>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_7c6ad46e7205cea683da034d16975f09>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_7c6ad46e7205cea683da034d16975f09>::?$Guard_1409B17F0::Dismiss, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409B36C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8171b627861d97d4768d93ada67ae387e95b061c6e66a824f52533da314d491a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:12:24",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
