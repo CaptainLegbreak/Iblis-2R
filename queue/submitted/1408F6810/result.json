@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408F6810",
+ "target": "sub_00000001408F6810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StrCmp_14047ED70, GetVertexType, GetBool"
+ ],
+ "functions_verified": [
+  "0x00000001408F6810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3350830f7f314b887faea1e3c413c9eb822c8f6bd6b41ee75e34a0401a3be033",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:24:20",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:49:45",
+   "released": "2026-12-17 03:02:18",
+   "reason": "Bounded source-mechanism probes exhausted: individual NOTES document 9694E0 223/221 cursor roles; 7E8080 200/221 tail-merged epilogue; 118E8A0 caller160 blocked by private Size helper673/31 parity. Retain exact helper evidence without bypass.",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_00000001408F6810: ours is 204 bytes, the original is 221",
+   "best": true
+  }
+ ]
+}
