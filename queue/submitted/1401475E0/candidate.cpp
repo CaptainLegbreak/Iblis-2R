@@ -144,5 +144,4 @@ bool NPCMENU_ToggleNpcHandler(int nArg1, int nArg2)
         }
         return true;
     }
-    return true;
 }
