@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B4E9B0",
+ "target": "sub_0000000140B4E9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextBuffer_140B4E9B0::Append, TextBuffer_140B4E9B0::Append"
+ ],
+ "functions_verified": [
+  "0x0000000140B4E9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fa0eb616c23d29e735324a221b4239950a630e50e6cb93b7a8ef07cf74a79531",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:48:25",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:54:38Z",
+   "released": "2026-12-21 03:58:25Z",
+   "reason": "looked at only",
+   "compiles": 1,
+   "distance": 1228,
+   "last_problem": "sub_0000000140B4E9B0: ours is 3 bytes, the original is 231",
+   "best": true
+  }
+ ]
+}
