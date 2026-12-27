@@ -7,9 +7,6 @@ void sub_00000001402CDBC0_LogSaveError(int nError)
     const char* szError;
     switch (nError)
     {
-    case 1:
-        szError = "SYSERROR_BADCHARVERSION";
-        break;
     case 2:
         szError = "SYSERROR_BADCHARQUESTS";
         break;
@@ -85,8 +82,9 @@ void sub_00000001402CDBC0_LogSaveError(int nError)
     case 26:
         szError = "SYSERROR_NOTLADDERGAME";
         break;
+    case 1:
     case 27:
-        szError = "SYSERROR_BADSHAREDSTASH";
+        szError = "SYSERROR_BADCHARVERSION";
         break;
     case 28:
         szError = "SYSERROR_NOBELTLOADED";
