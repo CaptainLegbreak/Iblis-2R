@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-24 02:16:00Z",
   "reason": "not started; taking near misses instead"
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "time": "2026-12-27 09:42:00Z",
+  "reason": "giving the slot to functions whose draft is nearly equal"
  }
 ]
