@@ -38,11 +38,14 @@ struct D2UnitStrc
     D2UnitStrc* pListNext;                  // 0x158
 };
 
+struct D2ClientStrc;
 struct D2GameStrc
 {
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
-    char unk0x107[0x2129];
+    char unk0x107[0x31];
+    D2ClientStrc* pClientList;              // 0x138
+    char unk0x140[0x20F0];
     D2UnitStrc* pPlayerList[128];           // 0x2230
     D2UnitStrc* pMonsterList[128];          // 0x2630
     D2UnitStrc* pObjectList[128];           // 0x2A30
@@ -146,12 +149,49 @@ struct SpawnArgs_1403E4640
     SpawnArgs_1403E4640() {}
 };
 void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+// iblis: differs the same objects under the type names this unit uses
 
 typedef int (*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs the same object under the type this unit uses
-int sub_00000001403E72E0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403E72E0
-void sub_00000001402C1B00(D2GameStrc* pGame);   // 0x00000001402C1B00
+int ACT4Q2_UnitIterate_WarpToTownEndGame(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403E72E0
+struct Unit_1402C1B00;
+void sub_00000001402C1B00(Unit_1402C1B00* pUnit, Unit_1402C1B00** ppResult);   // 0x00000001402C1B00
+void sub_00000001402C1B40(void* pValue, void** ppSlot);   // 0x00000001402C1B40
+void sub_00000001402C19B0(int nClientId);   // 0x00000001402C19B0
+
+struct D2ClientStrc
+{
+    int nClientId;                          // 0x000
+    int dwClientState;                             // 0x004
+    char unk0x008[0x620];
+    D2ClientStrc* pListNext;                    // 0x628
+};
+
+inline void GAME_IterateClients(D2GameStrc* pGame, void (*pfn)(void*, void**), void** pData)
+{
+    D2_ASSERT(pGame);
+    for (D2ClientStrc* pClient = pGame->pClientList; pClient; pClient = pClient->pListNext)
+    {
+        if (pClient->dwClientState == 4)
+            pfn(pClient, pData);
+    }
+}
+
+inline void GAME_NotifyHost(D2GameStrc* pGame)
+{
+    void* pHost = nullptr;
+    GAME_IterateClients(pGame, reinterpret_cast<void (*)(void*, void**)>(sub_00000001402C1B00), &pHost);
+    if (pHost)
+    {
+        sub_00000001402C19B0(static_cast<D2ClientStrc*>(pHost)->nClientId);
+        return;
+    }
+    void* pFirst = nullptr;
+    GAME_IterateClients(pGame, sub_00000001402C1B40, &pFirst);
+    if (pFirst)
+        sub_00000001402C19B0(static_cast<D2ClientStrc*>(pFirst)->nClientId);
+}
 
 struct D2EventTimerStrc_1403E74E0
 {
@@ -228,7 +268,7 @@ bool sub_00000001403E74E0(D2GameStrc* pGame, D2EventTimerStrc_1403E74E0* pTimer)
         for (int i = 0; i < 2; ++i)
             pTimer->abPhase[i] = false;
         if (pTimer->pGame->nItemsTxtVersion == 1)
-            sub_00000001402C1B00(pGame);
+            GAME_NotifyHost(pGame);
         return true;
     }
     if (pTimer->nTime + 90000000000 < GetTime())
@@ -236,7 +276,7 @@ bool sub_00000001403E74E0(D2GameStrc* pGame, D2EventTimerStrc_1403E74E0* pTimer)
         if (pTimer->bWarn)
         {
             if (pTimer->pGame->nItemsTxtVersion == 1)
-                SUNIT_IterateUnitsOfType(pGame, 0, nullptr, sub_00000001403E72E0);
+                SUNIT_IterateUnitsOfType(pGame, 0, nullptr, ACT4Q2_UnitIterate_WarpToTownEndGame);
             pTimer->bWarn = false;
         }
         return false;

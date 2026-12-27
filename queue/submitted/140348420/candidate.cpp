@@ -1,5 +1,6 @@
 #include "D2Assert.h"
 
+struct D2UnitStrc;
 struct D2StatListStrc
 {
     char p00[0x10];
@@ -11,9 +12,18 @@ struct D2StatListStrc
     float fDelay;                           // 0x24
     char p28[0x40];
     D2StatListStrc* pNext;                  // 0x68
-    char p70[0x60];
-    D2StatListStrc* first;                  // 0xD0
-    D2StatListStrc* second;                 // 0xD8
+    char p70[0x10];
+    void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*);   // 0x80
+    char p88[0x8];
+    D2StatListStrc* first;                  // 0x90
+    D2StatListStrc* second;                 // 0x98
+};
+struct D2GameStrc;
+struct UnitEvent
+{
+    unsigned char type;                    // 0x00
+    char p01[0x37];
+    UnitEvent* pRoomNext;                   // 0x38
 };
 struct D2UnitStrc
 {
@@ -22,9 +32,13 @@ struct D2UnitStrc
     int id;                                 // 0x08
     char p0C[0x7C];
     D2StatListStrc* stats;                  // 0x88
-    char p90[0x98];
+    char p90[0x48];
+    D2GameStrc* pUnkD8;                      // 0xD8
+    char pE0[0x48];
     unsigned int secondaryFlags;            // 0x128
-    char p12C[0x91];
+    char p12C[0x1C];
+    UnitEvent* pEventList;                 // 0x148
+    char p150[0x6D];
     unsigned char tableIndex;               // 0x1BD
 };
 struct D2GameStrc
@@ -40,25 +54,23 @@ int sub_000000014020BB00(D2StatListStrc* pStatList, int nKey, Record_1400DD5D0* 
 // iblis: differs the same record under the type names this unit uses
 D2StatListStrc* sub_000000014020ECB0(D2UnitStrc* pUnit, int nState, int nKey, int nValue1, int nValue2, int nValue3);   // 0x000000014020ECB0
 // iblis: differs the same record under the type names this unit uses
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
-// iblis: differs the list hands its callback four values, and the callers here give it functions that take them
 int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 // iblis: differs the same record under the type names this unit uses
 void sub_0000000140348300(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140348300
 // iblis: differs the same record under the type names this unit uses
-void sub_0000000140393720(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140393720
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140363150
 // iblis: differs the same record under the type names this unit uses
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC310
+void EVENT_SetEvent(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC310
 // iblis: differs the same record under the type names this unit uses
-bool sub_00000001402EC310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused, unsigned int nFrame);   // 0x00000001402EC310
-// iblis: differs the same record under the type names this unit uses
+struct Game;
+void sub_00000001402EB5B0(Game* pUnkD8, UnitEvent* pUnit);   // 0x00000001402EB5B0
 
 struct Tables_140348420
 {
-    char p00[0x2D0];
-    int nStates;                            // 0x2D0
+    char p00[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -91,11 +103,12 @@ inline unsigned char GetVersion(D2UnitStrc* pUnit)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 inline D2StatListStrc* GetStateList(D2UnitStrc* pUnit, int nState)
 {
+    D2_ASSERT(pUnit);
     D2StatListStrc* pStats = pUnit->stats;
     if (!pStats)
         return nullptr;
@@ -116,7 +129,6 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
 {
     if (nState < 0)
         return;
-    D2_ASSERT(pUnit);
     if (nState < GetTables(GetVersion(pUnit))->nStates)
     {
         D2StatListStrc* pStats = pUnit->stats;
@@ -147,12 +159,10 @@ inline void SetExpiry(D2StatListStrc* pList, int nFrame)
     pList->fDelay = float(nFrame);
 }
 
-inline unsigned char IsPerSource(unsigned char nVersion, int nState)
+inline bool IsPerSource(unsigned char nVersion, int nState)
 {
     Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
-    if (!pRecord)
-        return 0;
-    return pRecord->bPerSource;
+    return pRecord && pRecord->bPerSource;
 }
 
 inline int GetBaseStat(D2StatListStrc* pList, unsigned char nVersion, int nStat)
@@ -163,46 +173,75 @@ inline int GetBaseStat(D2StatListStrc* pList, unsigned char nVersion, int nStat)
     return sub_000000014020BB00(pList, nStat << 16, pRecord);
 }
 
+inline void EVENT_RemoveEvents(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, int type)
+{
+    UnitEvent* pNext;
+    for (UnitEvent* pEvent = pUnit->pEventList; pEvent; pEvent = pNext)
+    {
+        pNext = pEvent->pRoomNext;
+        if (pEvent->type == type)
+            sub_00000001402EB5B0(reinterpret_cast<Game*>(pUnkD8), pEvent);
+    }
+}
+
+inline int GetUnitType(D2UnitStrc* pUnit)
+{
+    return pUnit ? pUnit->dwUnitType : 6;
+}
+
+inline void SUNIT_ResetAiEvent(D2GameStrc* pUnkD8, D2UnitStrc* pUnit)
+{
+    if (GetUnitType(pUnit) == 1)
+    {
+    EVENT_RemoveEvents(pUnkD8, pUnit, 3);
+    EVENT_SetEvent(pUnkD8, pUnit, 3, pUnkD8->frame + 1, 0, 0, 0);
+    }
+}
+
+inline void STATLIST_SetCallback(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*))
+{
+    if (pList)
+        pList->pfnRemove = pfnRemove;
+}
+
 // Poisons a unit: makes the list that takes nAmount of its life away for nLength frames, or replaces what the list it
 // has already does when that is weaker.
 // 0x0000000140348420
-void sub_0000000140348420(D2GameStrc* pGame, unsigned int nSourceUnitId, int nSourceType, D2UnitStrc* pUnit, int nAmount, int nLength, int nSkillId, int nSkillLevel, int nSourceId)
+void sub_0000000140348420(D2UnitStrc* pSource, D2UnitStrc* pUnit, int nAmount, int nLength, int nSkillId, int nSkillLevel, int nSourceId)
 {
-    if (nLength <= 0)
+    if (nLength <= 0 || nAmount <= 0)
         return;
-    if (nAmount <= 0)
-        return;
-    D2_ASSERT(pGame);
-    D2_ASSERT(pUnit);
-    D2StatListStrc* pList = nullptr;
-    if (IsPerSource(pGame->nItemsTxtVersion, 2))
-        pList = sub_000000014020ECB0(pUnit, 2, nSourceUnitId, nSkillId, nSkillLevel, nSourceId);
+    D2_ASSERT(pSource);
+    D2GameStrc* pUnkD8 = pSource->pUnkD8;
+    D2StatListStrc* pList;
+    if (IsPerSource(pUnkD8->nItemsTxtVersion, 2))
+        pList = sub_000000014020ECB0(pUnit, 2, pSource->id, nSkillId, nSkillLevel, nSourceId);
     else
         pList = GetStateList(pUnit, 2);
-    if (pUnit->dwUnitType == 1)
-        sub_00000001402EC310(pGame, pUnit, pUnit->dwClassId, pGame->frame + 1);   // the third one is not read; the original does not show what it was
-    const int nExpiry = pGame->frame + nLength;
+    SUNIT_ResetAiEvent(pUnkD8, pUnit);
+    const int nExpiry = pUnkD8->frame + nLength;
     if (!pList)
     {
         EnableState(pUnit, 2);
-        pList = AllocState(2, nExpiry, nSourceType, nSourceUnitId);
+        pList = FOG_AllocPool(2, nExpiry, pSource->dwUnitType, pSource->id);
         pList->nSkillId = nSkillId;
         pList->nSkillLevel = nSkillLevel;
         pList->nSourceId = nSourceId;
-        EVENT_SetEvent(pGame, pUnit, 12, nExpiry, 0, 0, 0);
-        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pList, 74, -nAmount, 0);
-        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pList, 84, pGame->frame, 0);
+        EVENT_SetEvent(pUnkD8, pUnit, 12, nExpiry, 0, 0, 0);
+        STATLIST_SetStatValue(pUnkD8->nItemsTxtVersion, pList, 74, -nAmount, 0);
         pList->nStateId = 2;
-        sub_0000000140255AD0(pList, !IsPerSource(pGame->nItemsTxtVersion, 2) ? sub_0000000140393720 : sub_0000000140348300);
+        if (IsPerSource(pUnkD8->nItemsTxtVersion, 2))
+            STATLIST_SetCallback(pList, sub_0000000140348300);
+        else
+            STATLIST_SetCallback(pList, SKILLS_RemoveStateAndRefreshPassives);
         Merge(pUnit, pList, 1);
     }
     else
     {
-        if (-GetBaseStat(pList, pGame->nItemsTxtVersion, 74) > nAmount)
+        if (-GetBaseStat(pList, pUnkD8->nItemsTxtVersion, 74) > nAmount)
             return;
-        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pList, 84, pGame->frame, 0);
         SetExpiry(pList, nExpiry);
-        EVENT_SetEvent(pGame, pUnit, 12, nExpiry, 0, 0, 0);
-        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pList, 74, -nAmount, 0);
+        EVENT_SetEvent(pUnkD8, pUnit, 12, nExpiry, 0, 0, 0);
+        STATLIST_SetStatValue(pUnkD8->nItemsTxtVersion, pList, 74, -nAmount, 0);
     }
 }
