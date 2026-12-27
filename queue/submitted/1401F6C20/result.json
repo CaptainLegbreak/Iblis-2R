@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F6C20",
+ "target": "sub_00000001401F6C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Close"
+ ],
+ "functions_verified": [
+  "0x00000001401F6C20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xee",
+   "callee": "0x0000000140AA1240",
+   "name": "sub_0000000140AA1240",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6d26bd9e10ddfecbf63d5c4f3983b45140015e45f28426c6c30b7047750a15d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:26:49",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:31:33Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

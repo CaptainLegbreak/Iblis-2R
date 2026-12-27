@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F71D0",
+ "target": "sub_00000001401F71D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Buffer_1401F71D0::~Buffer_1401F71D0, Drlg_1401F71D0::~Drlg_1401F71D0, ??_GDrlg_1401F71D0@@QEAAPEAXI@Z, FreeToPool, FreeMemory, FreeDrlg"
+ ],
+ "functions_verified": [
+  "0x00000001401F71D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x70",
+   "callee": "0x0000000140211440",
+   "name": "sub_0000000140211440",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0a89023c4d4495f94bfa777057facbd01f62eddba4709fba3118a399b46dfdcb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:26:49",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:31:33Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
