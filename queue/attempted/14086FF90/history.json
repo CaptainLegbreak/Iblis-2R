@@ -19,5 +19,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014086FF90: ours is 669 bytes, the original is 668",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:33:37Z",
+  "released": "2026-12-27 07:12:43Z",
+  "reason": "matches only with _ReadWriteBarrier before the use count is read (refused form)",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_000000014086FF90: ours is 669 bytes, the original is 668"
  }
 ]
