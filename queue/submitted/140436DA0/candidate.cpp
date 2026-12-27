@@ -24,12 +24,12 @@ struct D2MissileDataStrc
 {
     char unk0x00[0x30];
     int nTargetType;                        // 0x30
-    int nTargetGUID;                        // 0x34
+    int nTargetId;                          // 0x34
 };
 struct D2SkillsTxt
 {
     char unk0x00[0x6E];
-    short nSrvOverlay;                      // 0x6E
+    short wSrvOverlay;                      // 0x6E
 };
 
 struct D2UnitStrc
@@ -55,8 +55,8 @@ struct D2GameStrc
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1268];
-    int nOverlayCount;                      // 0x1268
+    char unk0x00[0x1230];
+    int nRecords_1268;                      // 0x1268
 };
 struct D2DataTablesSlotStrc
 {
@@ -95,9 +95,11 @@ struct D2MissileStrc
 };
 D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x00000001403AEEA0
 const D2SkillsTxt* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+// iblis: differs the same objects under the type names this unit uses
 int sub_00000001403FDFD0(D2UnitStrc* pUnit, int nSkillId);   // 0x00000001403FDFD0
 void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
 void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
+// iblis: differs the same objects under the type names this unit uses
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -141,15 +143,23 @@ inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 
 inline int* MISSILE_GetTargetType(D2UnitStrc* pMissile)
 {
-    if (pMissile->dwUnitType == 3 && pMissile->pMissileData)
+    if (pMissile->dwUnitType == 3)
+    {
+        if (!pMissile->pMissileData)
+            return nullptr;
         return &pMissile->pMissileData->nTargetType;
+    }
     return nullptr;
 }
 
 inline int* MISSILE_GetTargetGUID(D2UnitStrc* pMissile)
 {
-    if (pMissile->dwUnitType == 3 && pMissile->pMissileData)
-        return &pMissile->pMissileData->nTargetGUID;
+    if (pMissile->dwUnitType == 3)
+    {
+        if (!pMissile->pMissileData)
+            return nullptr;
+        return &pMissile->pMissileData->nTargetId;
+    }
     return nullptr;
 }
 
@@ -191,7 +201,7 @@ int SKILLS_SrvDo080_FistOfTheHeavens(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
         return 0;
     MISSILE_SetTargetType(pMissile, pTarget->dwUnitType);
     MISSILE_SetTargetGUID(pMissile, pTarget->id);
-    if (pSkillsTxtRecord->nSrvOverlay >= 0 && pSkillsTxtRecord->nSrvOverlay < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nOverlayCount)
-        UNITS_SetOverlay(pTarget, pSkillsTxtRecord->nSrvOverlay);
+    if (pSkillsTxtRecord->wSrvOverlay >= 0 && pSkillsTxtRecord->wSrvOverlay < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nRecords_1268)
+        UNITS_SetOverlay(pTarget, pSkillsTxtRecord->wSrvOverlay);
     return 1;
 }
