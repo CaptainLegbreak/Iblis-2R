@@ -1,0 +1,79 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140194CA0",
+ "target": "sub_0000000140194CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPerspective, GetMode, GetGamma, IsInRect"
+ ],
+ "functions_verified": [
+  "0x0000000140194CA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x215",
+   "callee": "0x0000000140581C30",
+   "name": "sub_0000000140581C30",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x20a",
+   "callee": "0x0000000140581C30",
+   "name": "sub_0000000140581C30",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  },
+  {
+   "at": "+0x22c",
+   "callee": "0x0000000140581C30",
+   "name": "sub_0000000140581C30",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  },
+  {
+   "at": "+0x224",
+   "callee": "0x0000000140581C30",
+   "name": "sub_0000000140581C30",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], 1",
+   "bytes": "c744242801000000"
+  },
+  {
+   "at": "+0x218",
+   "callee": "0x0000000140581C30",
+   "name": "sub_0000000140581C30",
+   "argument": 8,
+   "removed": "mov dword ptr [rsp + 0x38], 1",
+   "bytes": "c744243801000000"
+  },
+  {
+   "at": "+0x2be",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "670e2add2c173e8b7ee4bd21992a34aeaabef983beaebc51e8a667d331cb90b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:25:50",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
