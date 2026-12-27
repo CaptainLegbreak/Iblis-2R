@@ -5,14 +5,16 @@ struct Allocator_140167480
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 extern char g_0000000141998D18[];   // 0x0000000141998D18
+// iblis: differs the same objects under the type names this unit uses
 extern void* g_0000000141634B10[];   // 0x0000000141634B10
-void* sub_00000001405FEA10(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001405FEA10
+void* Object_1405FEA10(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001405FEA10
+// iblis: differs the same objects under the type names this unit uses
 
 struct Object_1401A9D30
 {
     const void* pVtbl;                      // 0x000
     char unk0x008[0x168 - 0x8];
-    void* p168;                             // 0x168
+    int n168; int n16C;                             // 0x168
     void* a170[2];                          // 0x170
     void* p180;                             // 0x180
     float f188;                             // 0x188
@@ -23,11 +25,10 @@ struct Object_1401A9D30
 
 inline Object_1401A9D30* Construct_1401A9D30(Object_1401A9D30* pThis, void* pFirst, void* pSecond)
 {
-    sub_00000001405FEA10(pThis, pFirst, pSecond);
+    Object_1405FEA10(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141634B10;
-    pThis->p168 = 0;
-    memset(pThis->a170, 0, sizeof(pThis->a170));
-    pThis->p180 = 0;
+    pThis->n168 = 0; pThis->n16C = 0;
+    memset(pThis->a170, 0, 24);
     pThis->f188 = 1.0f;
     memset(pThis->a190, 0, sizeof(pThis->a190));
     pThis->p1E0 = 0;
