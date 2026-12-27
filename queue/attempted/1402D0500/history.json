@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:28:15Z",
+  "released": "2026-12-27 05:37:36Z",
+  "reason": "logic complete; waits for the dropped register argument of a callee with stack arguments (0x1403122E0:2), see NOTES.md",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001402D0500: ours is 1073 bytes, the original is 1064",
+  "best": true
+ }
+]
