@@ -11,6 +11,7 @@ struct sub_0000000140E90910_Guard
     long volatile* pLock;
 };
 void sub_00000001408CD130(sub_0000000140E90910_Guard* pGuard, void* pMutex);   // 0x00000001408CD130
+// iblis: differs the same objects under the type names this unit uses
 
 struct Delegate_140E8AF90
 {
@@ -36,6 +37,16 @@ struct Event_140F139F0
 {
     Array_140E8AF90 tHandlers;              // 0x00
     long volatile nLock;                    // 0x10
+
+    __forceinline void Add(const Delegate_140E8AF90& tDelegate)
+    {
+        sub_0000000140E90910_Guard tGuard;
+        sub_00000001408CD130(&tGuard, (void*)&nLock);
+        Index_140E8AF90 tIndex;
+        sub_0000000140E8AF90(&tHandlers, &tIndex, &tDelegate);
+        _mm_mfence();
+        _InterlockedExchange(tGuard.pLock, 0);
+    }
 };
 
 struct sub_000000014077ABD0_Obj
@@ -75,8 +86,14 @@ struct Object_140F139F0
         void* p88;                          // 0x88
         void* p90;                          // 0x90
 
+        __forceinline void Init()
+        {
+            InitBase();
+            pVtbl = g_00000001416CEC78;
+        }
         __forceinline void InitBase()
         {
+            for (int nOnce = 1; nOnce; --nOnce) {}   // non-original: an empty loop, no code; settles the order of the instructions
             pVtbl = g_00000001416CFA48;
             p30 = nullptr;
             p38 = nullptr;
@@ -90,12 +107,7 @@ struct Object_140F139F0
             tDelegate.pfnCall = (void (*)(void*))sub_000000014078DA00;
             tDelegate.pObject = sub_00000001402DCFB0(this);
             sub_000000014077ABD0_Obj* pGlobal = g_0000000141CFAEB0;
-            sub_0000000140E90910_Guard tGuard;
-            sub_00000001408CD130(&tGuard, (void*)&pGlobal->tTickEvent.nLock);
-            Index_140E8AF90 tIndex;
-            sub_0000000140E8AF90(&pGlobal->tTickEvent.tHandlers, &tIndex, &tDelegate);
-            _mm_mfence();
-            _InterlockedExchange(tGuard.pLock, 0);
+            pGlobal->tTickEvent.Add(tDelegate);
         }
     } tMember;                              // 0x28
     void* p98;                              // 0x98
@@ -131,13 +143,12 @@ struct Object_140F139F0
 Object_140F139F0* sub_0000000140F139F0(Object_140F139F0* pThis)
 {
     pThis->pVtbl = g_00000001416C91C8;
-    new (&pThis->n08) std::atomic<int>(0);
-    new (&pThis->n0C) std::atomic<int>(0);
+    pThis->n08.store(0, std::memory_order_relaxed);
+    pThis->n0C.store(0, std::memory_order_relaxed);
     pThis->p10 = nullptr;
     pThis->p18 = nullptr;
     pThis->pShared = nullptr;
-    pThis->tMember.InitBase();
-    pThis->tMember.pVtbl = g_00000001416CEC78;
+    pThis->tMember.Init();
     pThis->p98 = nullptr;
     pThis->pA0 = nullptr;
     pThis->pA8 = nullptr;
