@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014006B800",
+ "target": "sub_000000014006B800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetClassId, GetVersion, HasValue"
+ ],
+ "functions_verified": [
+  "0x000000014006B800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1d873f50cbd6a1231af54550e93ab756e3dee5cf242ca33d7b51a955bc2b3f3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:23:52",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:06:44",
+   "released": "2026-12-13 00:10:28",
+   "reason": "74 vs 78: the early exit returns through xor ecx,ecx; mov eax,ecx; the null branch has lea edx,[rbx-1]; xor ecx,ecx (ours xor cl,cl first); non-null loads movsx edx before movzx ecx. Closest: inline UNITS_GetMonsterRecord with the null case first. Tried ternaries, int locals, &&, int/bool result variables.",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_000000014006B800: ours is 74 bytes, the original is 78",
+   "best": true
+  }
+ ]
+}
