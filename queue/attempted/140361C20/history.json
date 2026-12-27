@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140361C20: ours is 270 bytes, the original is 267",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:24:19Z",
+  "released": "2026-12-27 06:47:15Z",
+  "reason": "source done after the Debug program; waits on the dropped stack arguments pass: frame writes through r11 (mov r11,rsp; [r11-48h]) once room() makes the frame 0x98",
+  "compiles": 18,
+  "distance": 1006,
+  "last_problem": "SKILLS_ApplyAreaDamage: ours is 274 bytes, the original is 267"
  }
 ]
