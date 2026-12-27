@@ -59,13 +59,12 @@ int sub_0000000140347B50(SeedOwner_0000000140347B50* pOwner, int nMin, int nMax,
     {
         nMin += DATATBLS_ApplyRatio(nMin, nMinPercent, 100);
         nMax += DATATBLS_ApplyRatio(nMax, nMaxPercent, 100);
+        nResult += nMin;
         if (nMax > nMin)
         {
             D2_ASSERT(pOwner);
-            nResult += SEED_RollLimitedRandomNumber(&pOwner->tSeed, nMax - nMin) + nMin;
+            nResult += SEED_RollLimitedRandomNumber(&pOwner->tSeed, nMax - nMin);
         }
-        else
-            nResult += nMin;
     }
     return nResult < 0 ? 0 : nResult;
 }

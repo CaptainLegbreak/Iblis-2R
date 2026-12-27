@@ -16,8 +16,8 @@ struct StatListParent
 {
     char aPad00[0x1C];
     int nFlags;                             // 0x1C
-    char aPad20[0xC0];
-    D2UnitStrc* pOwner;                     // 0xE0
+    char aPad20[0x80];
+    D2UnitStrc* pOwner;                     // 0xA0
 };
 struct StatList
 {
@@ -40,7 +40,7 @@ struct Inventory
 {
     int signature;                          // 0x00
     char aPad04[0xC];
-    D2UnitStrc* pFirstItem;                 // 0x10
+    D2UnitStrc* first;                 // 0x10
 };
 struct Vitals_1402D1C20
 {
@@ -54,13 +54,7 @@ struct Vitals_1402D1C20
     int nLeftSkillId;                       // 0x1C
     int nRightValue;                        // 0x20
     int nLeftValue;                         // 0x24
-};
-struct RefreshState : Vitals_1402D1C20
-{
-    char aPad28[0x58];
-    unsigned char n80;                      // 0x80
-
-    RefreshState() { n80 = 0; }
+    Vitals_1402D1C20() {}
 };
 
 void* sub_0000000140236970(Unit* pUnitArg);   // 0x0000000140236970
@@ -73,7 +67,7 @@ __forceinline D2UnitStrc* INVENTORY_GetFirstItem(Inventory* pInventory)
 {
     if (!pInventory || pInventory->signature != 0x1020304)
         return nullptr;
-    return pInventory->pFirstItem;
+    return pInventory->first;
 }
 __forceinline ItemExtra* ITEMS_GetExtraData(D2UnitStrc* pItem)
 {
@@ -108,7 +102,7 @@ void sub_00000001402D4290(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (!pInventory)
         return;
 
-    RefreshState tState;
+    Vitals_1402D1C20 tState;
     sub_00000001402D1C20(pUnit, &tState);
     D2UnitStrc* pCurrent = INVENTORY_GetFirstItem(pInventory);
     while (pCurrent)

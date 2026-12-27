@@ -58,11 +58,12 @@ struct Inventory
 };
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 Grid* INVENTORY_GetGrid(Inventory* pInventory, size_t nGrid, const Info* pInfo);   // 0x000000014023E110
-int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc, unsigned char nArg5);   // 0x0000000140242B60
+int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc);   // 0x0000000140242B60
 int sub_000000014023E300(Inventory* pInventory, D2UnitStrc* pItem, int nX, int nY, int nGrid, int bClient, int nUnused);   // 0x000000014023E300
+// iblis: differs the same objects under the type names this unit uses
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
-void sub_0000000140241890(Inventory* pInventory, D2UnitStrc* pItem);   // 0x0000000140241890
+void INVENTORY_UpdateWeaponGUIDOnInsert(Inventory* pInventory, D2UnitStrc* pItem);   // 0x0000000140241890
 void sITEMSAddStatsList(unsigned char nVersion, D2UnitStrc* pItem, D2UnitStrc* pUnit, int bAllowBrokenItemStats);   // 0x00000001402CF510
 
 // The item worn at a body location, or nullptr.
@@ -89,10 +90,8 @@ inline int INVENTORY_PlaceItemInBodyLoc(Inventory* pInventory, D2UnitStrc* pItem
 inline int ITEMS_GetItemType(D2UnitStrc* pItem)
 {
     Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId);
-    int nItemType = -1;
-    if (pRecord)
-        nItemType = pRecord->wType;
-    return nItemType;
+    D2_ASSERT(pRecord);
+    return pRecord->wType;
 }
 
 inline void ITEMS_SetBodyLoc(D2UnitStrc* pItem, unsigned char nBodyLoc)
@@ -160,7 +159,7 @@ bool sub_00000001402D2910(D2GameStrc* pGame, D2UnitStrc* pMonster, D2UnitStrc* p
     if (nBodyLoc == 4 || nBodyLoc == 5)
     {
         D2UnitStrc* pOther = INVENTORY_GetItemFromBodyLoc((Inventory*)sub_0000000140236970(pMonster), nBodyLoc == 5 ? 4 : 5);
-        if (pOther && !sub_0000000140242B60(pMonster, pItem, pOther, nBodyLoc, 0xFF))
+        if (pOther && !sub_0000000140242B60(pMonster, pItem, pOther, nBodyLoc))
             return false;
     }
     D2_ASSERT(INVENTORY_PlaceItemInBodyLoc((Inventory*)sub_0000000140236970(pMonster), pItem, nBodyLoc));
@@ -172,7 +171,7 @@ bool sub_00000001402D2910(D2GameStrc* pGame, D2UnitStrc* pMonster, D2UnitStrc* p
     sub_0000000140262540(pMonster);
     SUNIT_SetUpdate(pMonster);
     if (ITEMS_IsInHand(pItem))
-        sub_0000000140241890((Inventory*)sub_0000000140236970(pMonster), pItem);
+        INVENTORY_UpdateWeaponGUIDOnInsert((Inventory*)sub_0000000140236970(pMonster), pItem);
     sITEMSAddStatsList(pGame->nVersion, pItem, pMonster, 0);
     return true;
 }

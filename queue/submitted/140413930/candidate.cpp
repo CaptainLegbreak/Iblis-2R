@@ -27,11 +27,11 @@ struct D2MonsterDataStrc
 {
     char _unk0x00[0x20];
     unsigned char nMonUmod[10];             // 0x20
-    char _unk0x2A[0x38 - 0x2A];
-    D2AiControlStrc* pAiControl;            // 0x38
-    char _unk0x40[0x48 - 0x40];
-    int nOwnerUnitId;                           // 0x48
-    int nOwnerKind;                           // 0x4C
+    char _unk0x2A[0x30 - 0x2A];
+    D2AiControlStrc* pAiControl;            // 0x30
+    char _unk0x38[0x40 - 0x38];
+    int nOwnerUnitId;                           // 0x40
+    int nOwnerKind;                           // 0x44
 };
 
 struct D2EventTimerStrc
@@ -79,8 +79,8 @@ struct Record_140180910
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char _unk0x00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 
 struct D2DataTablesSlotStrc
@@ -90,14 +90,10 @@ struct D2DataTablesSlotStrc
 };
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
-typedef void (*UMODINITFUNCTION)(D2UnitStrc* pUnit, unsigned char nUMod, int bUnique);
-
-extern UMODINITFUNCTION g_0000000141574260[];   // 0x0000000141574260
-// iblis: differs the same object, seen through the types this unit names
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 void sub_00000001402EB5B0(D2GameStrc* pGame, D2EventTimerStrc* pTimer);   // 0x00000001402EB5B0
 // iblis: differs the same object, seen through the types this unit names
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, unsigned int nExpireFrame, void* pCallback, int nCustomId, int nCustomParam, int nFlags);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, unsigned int nExpireFrame, void* pCallback, int nCustomId, int nCustomParam, int nFlags);   // 0x00000001402EC000
 void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bUpdate);   // 0x000000014032E850
 // iblis: differs the original passes the alignment as a byte here (mov dl, 2)
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
@@ -218,7 +214,7 @@ inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -279,10 +275,6 @@ inline void D2GAME_BOSSES_AssignUMod(D2UnitStrc* pUnit, unsigned char nUMod, int
         if (!*pUMod)
         {
             pUMods[i] = nUMod;
-            if (g_0000000141574260[nUMod])
-            {
-                g_0000000141574260[nUMod](pUnit, nUMod, bUnique);
-            }
             return;
         }
     }
@@ -299,7 +291,7 @@ void SKILLS_InitializeRevivedMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Uni
         AIGENERAL_SetOwnerData(pGame, pMonster, !pUnit ? 0xFFFFFFFF : pUnit->dwUnitId, !pUnit ? 6 : pUnit->dwUnitType, 0, 0);
         AIUTIL_SetOwnerGUIDAndType(pMonster, pUnit);
         D2GAME_EVENTS_Delete(pGame, pMonster, 2);
-        Event(pGame, pMonster, 2, pGame->dwGameFrame + 15, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pGame, pMonster, 2, pGame->dwGameFrame + 15, nullptr, 0, 0, 0);
         sub_000000014032E850(pMonster, 2, 0);
         MONSTERAI_ClearTargetOverride(pMonster);
 
@@ -314,7 +306,7 @@ void SKILLS_InitializeRevivedMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Uni
         if (nDuration > 0)
         {
             D2GAME_BOSSES_AssignUMod(pMonster, 0x15, 0);
-            Event(pGame, pMonster, 7, nDuration + pGame->dwGameFrame, nullptr, 0x15, 0, 0);
+            EVENT_ScheduleTimer(pGame, pMonster, 7, pGame->dwGameFrame + nDuration, nullptr, 0x15, 0, 0);
         }
     }
 }
