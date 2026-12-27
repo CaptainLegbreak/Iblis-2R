@@ -45,7 +45,7 @@ struct Record_1401B7560
 };
 struct DataTables_14041AE50
 {
-    char p0000[0xF98];
+    char p0000[(0xF98) - 0x20];
     int nMonsterCount;                      // 0x0F98
     char p0F9C[0x364];
     int nPetTypeCount;                      // 0x1300
@@ -91,7 +91,7 @@ void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned sho
 // iblis: differs D2UnitStrc is the unit that the definition calls Unit
 int sub_00000001404118E0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x00000001404118E0
 // iblis: differs the game and unit types go by the names of this unit
-void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void D2GAME_SetSummonPassiveStats(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
 void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
 
 __forceinline DataTables_14041AE50* GetTables(unsigned char nVersion)
@@ -180,7 +180,7 @@ int sub_000000014041AE50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         STATLIST_SetUnitStat(pPet, 74, 0, 0);
         const int nCalc = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
         sub_00000001404118E0(pGame, pUnit, pPet, nCalc < 1 ? 1 : nCalc, nLevel);
-        sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
+        D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
         D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
         if (pTarget)
         {
