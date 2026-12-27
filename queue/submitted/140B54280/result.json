@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B54280",
+ "target": "sub_0000000140B54280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DigitValue, ParseDigits, Clamp"
+ ],
+ "functions_verified": [
+  "0x0000000140B54280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "00e180c611533e353ae9d6a37cf6d3d50f5417ecbfb766981f86cbb3cab07a62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:55:56",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:34:07",
+   "released": "2026-12-20 00:42:57",
+   "reason": "callee-saved register roles differ; 301 vs 304",
+   "compiles": 20,
+   "distance": 1003,
+   "last_problem": "sub_0000000140B54280: ours is 301 bytes, the original is 304",
+   "best": true
+  }
+ ]
+}
