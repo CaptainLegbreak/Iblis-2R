@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140324330",
+ "target": "sub_0000000140324330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3D30::UnitGetIdEx, dbg_1409F3E10::UnitGetClassEx, UnitGetIdEx, UnitGetClassEx, Call_UNITS_ChangeAnimMode"
+ ],
+ "functions_verified": [
+  "0x0000000140324330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "80d01822805cff480d96e6b82dfaa3c5b35ad5b8a97c4c45014807779659715c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:03:11",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:37:09",
+   "released": "2026-12-13 06:37:35",
+   "reason": "1 byte at +0x47: original stores the id as mov [rdx+r10] (offset reg as base), ours [r10+rdx]; tried index form, pointer pairs in either order",
+   "compiles": 7,
+   "distance": 1,
+   "last_problem": "sub_0000000140324330: 1 byte(s) differ, first at +0x47: ours 41 89 04 12 41 8b 14 0a / original 42 89 04 12 41 8b 14 0a",
+   "best": true
+  }
+ ]
+}
