@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:54:35Z",
+  "released": "2026-12-27 07:08:02Z",
+  "reason": "Solved but for one instruction: \"mov rcx, rdi\" for argument 0 of 0x1409A87E0, which LTCG dropped at this call (the callee never reads it, it only reuses its stack slot). With an entry \"0x00000001409A87E0: [0]\" in the dropped-argument list the result is EQUAL (tested in a private copy); that list needs the owner's OK. Compile again once the entry exists.",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "Instance_1409A5410::InitSwapChain: ours is 1398 bytes, the original is 1395",
+  "best": true
+ }
+]
