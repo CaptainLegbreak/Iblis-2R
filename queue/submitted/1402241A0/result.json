@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402241A0",
+ "target": "sub_00000001402241A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_1409F8BB0::sub_00000001409F8BB0, dbg_1409F8C70::sub_00000001409F8C70, dbg_1409EEBC0::UnitGetGameX, dbg_1409EEBC0::UnitGetGameY, dbg_1409EEBC0::sub_00000001409F8BB0, dbg_1409EEBC0::sub_00000001409F8C70, dbg_1409EEBC0::sub_00000001409EEBC0, dbg_1409F3CD0::UnitGetType, dbg_1409E8A80::sub_00000001409E8A80, dbg_1409E8A50::sub_00000001409E8A80, dbg_1409E8A50::PATH_GetDirection, dbg_1409F41F0::sub_00000001409F41F0, dbg_141973960::sub_0000000141973960, dbg_1419739A0::sub_00000001419739A0, dbg_140B07FB0::sub_00000001409E8A50, dbg_140B07FB0::sub_00000001409F41F0, dbg_140B07FB0::sub_0000000141973960, dbg_140B07FB0::sub_00000001419739A0, dbg_140B07FB0::sub_0000000140B07FB0, UnitGetGameX, UnitGetGameY, sub_00000001409EEBC0, UnitGetType, sub_00000001409F8BB0, sub_0000000140B07FB0"
+ ],
+ "functions_verified": [
+  "0x00000001402241A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x222",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x248",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x26e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0b987b7208c1e054f842fc82aad42dce39f11bdd39ebcabd02dc57cbf579ee54",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:28:34",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 01:46:55",
+   "released": "2026-12-19 01:52:13",
+   "reason": "Full UpdateTarget primary/current helpers629normalized/native631; remaining kind ECX/speedR8 vsnativekindR8/speedECX and angle setup phase. Six bounded source probes, true threeasserts/commondoor/nullpath CFG recovered; no exact.",
+   "compiles": 6,
+   "distance": 1015,
+   "last_problem": "sub_00000001402241A0: ours is 650 bytes, the original is 631",
+   "best": true
+  }
+ ]
+}
