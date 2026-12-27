@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140242B60",
+ "target": "sub_0000000140242B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3CD0::UnitGetType, dbg_1409F3E10::UnitGetClassEx, dbg_1409F3830::UnitGetGameVersion, dbg_140ADD070::Call_sub_00000001400670E0, dbg_140ADD070::UnitGetGameVersion, dbg_140ADD070::UnitGetType, dbg_140ADD070::UnitGetClassEx, dbg_140ADD070::sub_0000000140ADD070, UnitGetType, UnitGetClassEx, Call_ITEMSIsA, Call_sub_00000001402273E0, Call_sub_0000000140227450, Call_sub_000000014022D3B0, sub_0000000140ADD070"
+ ],
+ "functions_verified": [
+  "0x0000000140242B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4321b70671c1c291817d16bc1fe80ad37b236e2d954192a223cfebd5fda3217a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:43:13",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": []
+}
