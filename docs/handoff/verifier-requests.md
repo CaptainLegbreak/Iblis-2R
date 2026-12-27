@@ -225,6 +225,9 @@ How it works:
   before. With both entries 0x14015F240 (289 bytes, the trade panel's on and off) is byte-equal: `docs/handoff/lane42/waiting/14015F240.cpp`. The source passes 0.
 - 2026-12-27 05:36, 2r-l33k, `argument`: `0x00000001400D0F20` argument 3 (r9). Its body starts with `mov r9, [0x141DE5628]` before any read. The caller 0x1400E3F70 (34 bytes, a packet handler) sets ecx, edx, r8d and the stack argument and
   leaves r9 alone; with the entry it is equal (`docs/handoff/lane33b/waiting/1400E3F70.cpp`). I haven't looked at the other calls.
+- 2026-12-27 05:38, 2r-l41k, `dropped argument`: 0x1402DFE80 argument 0 (counted from 0), D2GAME_ITEMS_AssignSpecial, the game. The body never reads rcx: it writes the item over it before the first call. Its two call
+  sites, 0x1402E0702 (in 0x1402E0640) and 0x1402E1447 (in 0x1402E0A20), set rdx and r8 and jump to the call past the `mov rcx, <game>` of the legacy branch. With the entry (tried in a private copy) 0x1402E0640 is EQUAL
+  (313 bytes, docs/handoff/lane41/waiting/1402E0640.cpp, which passes nullptr and says so).
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
