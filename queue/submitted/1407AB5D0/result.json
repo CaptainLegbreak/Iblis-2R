@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407AB5D0",
+ "target": "sub_00000001407AB5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403361E0::Call_memset, dbg_1403361E0::sub_00000001403361E0, dbg_1403465E0::sub_00000001403361E0, dbg_1403465E0::sub_00000001403465E0, dbg_140345910::sub_00000001403465E0, dbg_140345910::sub_0000000140345910, dbg_142A29200::sub_00000001403361E0, dbg_142A29200::Call_sub_00000001407AB440, dbg_142A29200::sub_0000000142A29200, dbg_142A29B60::sub_0000000142A29B60, sub_0000000140345910, sub_0000000142A29200, Call_Normalize, sub_0000000142A29B60"
+ ],
+ "functions_verified": [
+  "0x00000001407AB5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0c3c887ac338d63e4d77dd996fc5280e950f2491be50b97347c0acbb0746ea52",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:15:11",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:16:36Z",
+   "released": "2026-12-22 08:31:30Z",
+   "reason": "IsLoopback on the 0x1407AB440 address variant: kind 1 -> ntohl(addr) == 0x7F000001 (the unnamed import at slot 0x14154F0E8 is ntohl), kind 2 -> copy, 0x1407AB500 (map to IPv4), recurse, free; kinds 0 and 3 false. Found: Value_1407AB440's words[2] array makes the copy a /GS buffer, which the image has not, so the local must be spelled without an array (non-original). Left (174/194): the switch value in r8d (ours edx), zero tag stored from rax, and the shared 'return false' block placed last in the image.",
+   "compiles": 6,
+   "distance": 1020,
+   "last_problem": "sub_00000001407AB5D0: ours is 174 bytes, the original is 194",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140295740",
+ "target": "sub_0000000140295740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140914E10::Call_STATLIST_SetStatValue, dbg_140914E10::StatListSetStat, dbg_1409F3830::UnitGetGameVersion, dbg_1409F3CD0::UnitGetType, dbg_1409F3D30::UnitGetIdEx, dbg_140AEFDC0::UnitGetType, dbg_140AEFDC0::sub_0000000140AEFDC0, dbg_140AEFE90::UnitGetType, dbg_140AEFE90::sub_0000000140AEFE90, StatListSetStat, UnitGetGameVersion, UnitGetType, UnitGetIdEx, sub_0000000140AEFDC0, sub_0000000140AEFE90"
+ ],
+ "functions_verified": [
+  "0x0000000140295740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9def1856fbf069bdd4003bbb69bffcaf5ce8be6de4bedbb77df1654eb5fdb33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:15:14",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 14:52:05",
+   "released": "2026-12-16 15:06:17",
+   "reason": "branch tail: type loaded into eax in each arm before the join; ~15 variants",
+   "compiles": 21,
+   "distance": 1002,
+   "last_problem": "sub_0000000140295740: ours is 146 bytes, the original is 152",
+   "best": true
+  }
+ ]
+}

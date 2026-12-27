@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085D2E0",
+ "target": "sub_000000014085D2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_142D57F50::sub_0000000142D57F50, sub_0000000142D57F50"
+ ],
+ "functions_verified": [
+  "0x000000014085D2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8588379399fde4757654460801c3a9a0ea3d2df79b217f63ce618ca037e229b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:15:22",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:36:40",
+   "released": "2026-12-19 20:42:50",
+   "reason": "see NOTES.md",
+   "compiles": 14,
+   "distance": null,
+   "last_problem": "sub_000000014085D2E0: ours ends after 150 bytes, but the original continues (next byte 8d)"
+  }
+ ]
+}
