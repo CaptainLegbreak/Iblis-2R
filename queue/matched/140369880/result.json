@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140369880",
  "target": "sub_0000000140369880",
  "problems": [
@@ -55,5 +55,7 @@
    "last_problem": "SKILLS_ApplyAreaEffect: ours is 493 bytes, the original is 478",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:34:14"
 }

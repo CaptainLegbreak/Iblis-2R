@@ -130077,10 +130077,10 @@
 "text": "void sub_00000001403695F0(D2GameStrc* pGame);"
 },
 "0x0000000140369880": {
-"name": "ApplyArea",
-"proto": "void(Game*,Effect*)",
-"source": "declarations in 2 unit(s)",
-"text": "void ApplyArea(Game*, Effect*);"
+"name": "sub_0000000140369880",
+"proto": "void(D2GameStrc*,D2AreaEffectStrc*)",
+"source": "definition in 0x0000000140369880",
+"text": "void sub_0000000140369880(D2GameStrc* ptGame, D2AreaEffectStrc* ptEffect);"
 },
 "0x0000000140369A60": {
 "name": "D2GAME_SetSkills",
