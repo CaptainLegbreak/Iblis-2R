@@ -2,18 +2,6 @@
 // written out; the asserts exist only in the Debug build.
 #include <assert.h>
 #include "D2Assert.h"
-namespace dbg_140388880 {
-struct sub_0000000140388880_Object
-{
-    long long field;    // +0x0
-};
-
-static __forceinline bool sub_0000000140388880(sub_0000000140388880_Object* pObject)
-{
-    return pObject->field != 0;
-}
-
-}
 namespace dbg_14036B240 {
 struct Object_14036B240;
 struct Object_14036B240
@@ -33,7 +21,6 @@ struct Settings_077F30
     int n68;                                // 0x68
 };
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
-static __forceinline bool sub_0000000140388880(void* a0) { return dbg_140388880::sub_0000000140388880((dbg_140388880::sub_0000000140388880_Object*)a0); }
 
 // non-original: the pointer in a struct of its own decides where it is loaded
 static __forceinline unsigned int sub_000000014036B240()
@@ -227,7 +214,7 @@ static __forceinline unsigned int UnitGetMode(UNIT const* a0) { return (unsigned
 static __forceinline bool sub_00000001409FB8D0(void* a0, int a1) { return dbg_1409FB8D0::sub_00000001409FB8D0((void*)a0, a1); }
 
 // 0x000000014016AD60
-void* NPCMENU_StateOverlayCross(UNIT* pArg1, int nArg2, int nArg3)
+void NPCMENU_StateOverlayCross(UNIT* pArg1, int nArg2, int nArg3)
 {
     if (nArg3 != 0 && !UnitGetMode((UNIT const*)pArg1) && sub_00000001409FB8D0(pArg1, 4))
     {
@@ -244,6 +231,6 @@ void* NPCMENU_StateOverlayCross(UNIT* pArg1, int nArg2, int nArg3)
         Call_sub_00000001401111A0(pArg1, 82, nLocal1 + 1, nLocal2 - 1, 0, 1, nLocal3, 0, 0);
         Call_sub_00000001401111A0(pArg1, 82, nLocal1 - 1, nLocal2 + 1, 0, 1, nLocal3, 0, 0);
         Call_sub_00000001401111A0(pArg1, 82, nLocal1 - 1, nLocal2 - 1, 0, 1, nLocal3, 0, 0);
-        return SOUNDINST_PlaySound(0x99A, pArg1, 0, 0, 0);
+        SOUNDINST_PlaySound(0x99A, pArg1, 0, 0, 0);
     }
 }

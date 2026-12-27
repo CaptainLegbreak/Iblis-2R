@@ -60,7 +60,7 @@ int sub_00000001400C4D80(Span<const unsigned short>* pSource, Span<char>* pDest,
     {
         pState->consume = pState->remaining == 0;
         const State_BC9CC0 tSaved = *pState;
-        char ch;
+        char ch[1];
         nResult = 0;
         if (tSaved.phase == 0)
         {
@@ -70,7 +70,7 @@ int sub_00000001400C4D80(Span<const unsigned short>* pSource, Span<char>* pDest,
                 pState->value = nCode;
         }
         if (nResult == 0)
-            nResult = sub_0000000140B4F920(pState->value, &ch, pState);
+            nResult = sub_0000000140B4F920(pState->value, ch, pState);
         if (nResult == 3)
         {
             if (!(nFlags & 1))
@@ -88,7 +88,7 @@ int sub_00000001400C4D80(Span<const unsigned short>* pSource, Span<char>* pDest,
                 *pState = tSaved;
                 return 2;
             }
-            *pDest->pCur = ch;
+            *pDest->pCur = ch[0];
             ++pDest->pCur;
             if (nResult == 2)
                 continue;
