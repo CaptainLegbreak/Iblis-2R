@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B63FE0",
+ "target": "sub_0000000140B63FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): bz_config_ok, prepare_new_block, init_RL"
+ ],
+ "functions_verified": [
+  "0x0000000140B63FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8e4fa417532f3a28cc2ff221e3ab50b4366508099400cc9ed6586ba622f416ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:29:01",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

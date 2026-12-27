@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DD190",
+ "target": "sub_00000001412DD190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Container_base12::_Orphan_all, PEAVJsonValue_1412DD920::?$allocator::deallocate, PEAPEAVJsonValue_1412DD920::?$allocator::deallocate, PEAVJsonValue_1412DD920::U?$_Deque_simple_types::?$_Deque_val::_Getblock, PEAVJsonValue_1412DD920::?$deque::~?$deque, PEAVJsonValue_1412DD920::?$deque::empty, PEAVJsonValue_1412DD920::?$deque::pop_back, PEAVJsonValue_1412DD920::?$deque::_Tidy, PEAVJsonValue_1412DD920::?$deque::_Getblock, PEAVJsonValue_1412DD920::?$deque::_Orphan_all, PEAVJsonValue_1412DD920::?$deque::_Getal, PEAVJsonValue_1412DD920::?$deque::_Get_data, PEAVJsonValue_1412DD920::?$deque::_Get_data, PEAVJsonValue_1412DD920::?$deque::_Map, PEAVJsonValue_1412DD920::?$deque::_Mapsize, PEAVJsonValue_1412DD920::?$deque::_Myoff, PEAVJsonValue_1412DD920::?$deque::_Mysize, PEAVJsonValue_1412DD920::?$deque::_Mysize, PEAVJsonValue_1412DD920::V?$allocator::?$_Compressed_pair::_Get_first, ??_G?$deque@PEAVJsonValue_1412DD920@@V?$allocator@PEAVJsonValue_1412DD920@@@std@@@std@@QEAAPEAXI@Z, ?0PEAVJsonValue_1412DD920, exchange, _Delete_plain_internal, ?0PEAVJsonValue_1412DD920, _Destroy_in_place, _Unfancy, destroy, _Deallocate_plain, std::U_Container_proxy::V?$allocator::?$_Default_allocator_traits::deallocate"
+ ],
+ "functions_verified": [
+  "0x00000001412DD190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cfddc682a170f9fd85a2a3fc242b00707f72d0d5f66989ef0d6c682a4676dc38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:48:41",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:33:08",
+   "released": "2026-12-16 20:39:07",
+   "reason": "156 bytes / 20 differing: initial size RAX vs RCX, LEA/copy/test versus decrement/reload. Eight loop/helper/barrier probes; actual element destruction context missing.",
+   "compiles": 8,
+   "distance": 20,
+   "last_problem": "sub_00000001412DD190: 36 byte(s) differ, first at +0x11: ours 41 20 33 f6 48 8b d9 48 / original d9 33 f6 48 8b 49 20 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

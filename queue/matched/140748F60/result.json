@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140748F60",
+ "target": "sub_0000000140748F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_140B4BC10::ToLower, dbg_14033DC20::sub_000000014033DC20, dbg_140352C80::sub_0000000140352C80, dbg_141980860::sub_0000000140352C80, dbg_141980860::sub_0000000141980860, sub_000000014033DC20, sub_0000000141980860, Ask_sub_0000000140B4BC10, Call, Call_sub_0000000140B4BC10"
+ ],
+ "functions_verified": [
+  "0x0000000140748F60",
+  "0x0000000140B4BC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a7c0e5db1a72ba9deaa4f6d2780c9db030382ca39de434906fd81e7fa061a2c9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:25:59",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:39:50Z",
+   "released": "2026-12-23 22:26:40Z",
+   "reason": "logic complete; layout differs (four separate name comparisons in the original, ours merges them)",
+   "compiles": 27,
+   "distance": 1023,
+   "last_problem": "IsLess: ours is 271 bytes, the original is 304",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

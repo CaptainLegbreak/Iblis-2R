@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400A9970",
+ "target": "sub_00000001400A9970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new[], Known_14023E110::Init, dbg_140A6C510::sub_0000000140A6C510, dbg_140A6C5E0::sub_0000000140A6C5E0, dbg_140924590::DataTablesGetInstance, dbg_1409A1B90::sub_00000001409A1B90, dbg_14098BBE0::Vector_1408F87B0::operator[], dbg_14095E020::DataTablesGetInstance, dbg_14095E020::sub_00000001409A1B90, dbg_14095E020::sub_000000014098BBE0, dbg_14095E020::DataTables_GetItemsTxt, dbg_1409F3830::UnitGetGameVersion, dbg_1409F3CD0::UnitGetType, dbg_1409F3E10::UnitGetClassEx, dbg_140A42040::DATATBLS_GetItemsTxtRecord, dbg_140A42040::UnitGetGameVersion, dbg_140A42040::UnitGetType, dbg_140A42040::UnitGetClassEx, dbg_140A42040::sub_0000000140A42040, dbg_1409F4C50::UnitGetItemData, dbg_140A73050::UnitGetType, dbg_140A73050::UnitGetItemData, dbg_140A73050::ItemGetInvDataEx, dbg_140A75910::sub_0000000140A42040, dbg_140A75910::ItemGetInvDataEx, dbg_140A75910::sub_0000000140A75910, dbg_140A6C8B0::INVENTORY_GetGrid, Call, dbg_140A6C8B0::Call_INVENTORY_GetGrid, dbg_140A6C8B0::sub_0000000140A75910, dbg_140A6C8B0::sub_0000000140A6C8B0, sub_0000000140A6C510, sub_0000000140A6C5E0, sub_0000000140A6C8B0"
+ ],
+ "functions_verified": [
+  "0x00000001400A9970",
+  "0x000000014023E110"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x000000014023E300",
+   "name": "sub_000000014023E300",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "64bd8148971428c43bac2841924608230ce051adcd3c47529b335ec1a4d2d462",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:31:18",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:56:12",
+   "released": "2026-12-14 15:58:24",
+   "reason": "jump threading: original re-tests page after the grid call",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_00000001400A9970: ours is 139 bytes, the original is 137",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

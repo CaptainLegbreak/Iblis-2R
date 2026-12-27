@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140118F10",
+ "target": "sub_0000000140118F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteReplacement"
+ ],
+ "functions_verified": [
+  "0x0000000140118F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "31ec05e6150e052af1ad9815eca8946b4d9ac310535e221b810b12a763f22388",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:33:01",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:36Z",
+   "released": "2026-12-22 21:40:41",
+   "reason": "Byte vs range iterator twin: 140119120 uses byte NUL loop (cmp byte [rax],0; inc qword [rsi]); 140118F10 uses [rsi]/[rsi+8] range; same callees 1400C5580/140B4F5E0/140B4F920/cookie.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

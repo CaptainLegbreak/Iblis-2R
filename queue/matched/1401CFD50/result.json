@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401CFD50",
+ "target": "sub_00000001401CFD50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409D5A20::SKILLS_GetSkillsTxtRecordFromSkill, dbg_140680250::DataTablesGetNumPlayerClass, dbg_140924590::DataTablesGetInstance, dbg_140949DB0::Vector_140949DB0::operator[], dbg_140924C10::DataTablesGetNumPlayerClass, dbg_140924C10::DataTablesGetInstance, dbg_140924C10::sub_0000000140949DB0, dbg_140924C10::DATATBLS_GetMaxLevel, dbg_1409F3830::UnitGetGameVersion, dbg_1409D5AE0::sub_0000000140924C10, dbg_1409D5AE0::Call_SKILLS_GetBonusSkillLevel, dbg_1409D5AE0::UnitGetGameVersion, dbg_1409D5AE0::SkillsGetLevel, dbg_1409D4920::sub_00000001409D4920, dbg_1409F6420::SKILLS_GetUsedSkillFromSkillList, dbg_1409F6420::UNITS_GetUsedSkill, dbg_1409D4970::sub_00000001409D4970, dbg_1409F6480::SKILLS_GetUsedSkillFromSkillList, dbg_1409F6480::UNITS_GetUsedSkill, Call_sub_000000014006E6C0, sub_00000001409D5A20, SkillsGetLevel, UnitGetGameVersion, sub_00000001409F6420, sub_00000001409F6480"
+ ],
+ "functions_verified": [
+  "0x00000001401CFD50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x181",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2610cbf2ad9e8b86338c7e1f6a8d43271a5a9f0b47b1f6efa97c86d3dad77d28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:33:54",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 07:59:18Z",
+   "released": "2026-12-23 08:25:01Z",
+   "reason": "filed as equivalent: the skill list pointer is loaded into rax in the original and rbx here, nothing else",
+   "compiles": 33,
+   "distance": 1007,
+   "last_problem": "sub_00000001401CFD50: ours is 415 bytes, the original is 408",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

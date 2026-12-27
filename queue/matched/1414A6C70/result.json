@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A6C70",
+ "target": "Reader::addError",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Container_base0::_Orphan_all, std::_Container_base0::_Alloc_proxy, std::_Container_base12::_Orphan_all, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::_Copy_assign, std::D::DU?$char_traits::?$basic_string::operator=, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, GetAllocator, Reader::ErrorInfo::ErrorInfo, Reader::VErrorInfo::?$allocator::allocate, Reader::VErrorInfo::U?$_Deque_simple_types::?$_Deque_val::_Getblock, Reader::VErrorInfo::?$deque::push_back, Reader::VErrorInfo::?$deque::_Growmap, Reader::VErrorInfo::?$deque::_Getblock, Reader::VErrorInfo::?$deque::_Orphan_all, Reader::VErrorInfo::?$deque::_Getal, Reader::VErrorInfo::?$deque::_Get_data, Reader::VErrorInfo::?$deque::_Get_data, Reader::VErrorInfo::?$deque::_Map, Reader::VErrorInfo::?$deque::_Mapsize, Reader::VErrorInfo::?$deque::_Myoff, Reader::VErrorInfo::?$deque::_Mysize, Reader::VErrorInfo::V?$allocator::?$_Compressed_pair::_Get_first, construct, _Emplace_back_internal, addressof, ?0$$V, _Destroy_in_place, _Pocca, _Unfancy, _Unfancy, forward, _Get_size_of_n, _Allocate, _Allocate_manually_vector_aligned, Reader::?0??addError::dtor$0"
+ ],
+ "functions_verified": [
+  "0x00000001412DD590",
+  "0x00000001414A6C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6dd6c955812fafcd2616b87f902e6763a86e49d2cdfd93af32195ff9e66c03b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:58:38",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:24:28Z",
+   "released": "2026-12-22 18:33:59Z",
+   "reason": "Queue::Push(const string&, const Key24&, u64) -> false: builds an Entry {24-byte key, engine-allocator std::string (assign 0x140752A90 behind the self check), u64} on the stack and push_backs it into a deque at +0x28 (one element per block: Growmap 0x1414A77E0, block from the inline GetAllocator Allocate(0x40,0x10), string copy 0x140B46FA0). Candidate (Entry ctor taking the key by value) has frame and slots right except the image initialises the string before copying the key and keeps the by-value key copy at 0x40/0x50 with the entry's key at 0x20/0x28 (ours the other way round); 388 vs 395 after the dropped-argument tolerance.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "Queue_1414A6C70::Push: ours is 414 bytes, the original is 395",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

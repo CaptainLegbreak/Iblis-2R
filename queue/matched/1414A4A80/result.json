@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A4A80",
+ "target": "Reader::parse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], _Convert_size, std::_Container_base0::_Orphan_all, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::_Copy_assign, std::D::DU?$char_traits::?$basic_string::operator=, std::D::DU?$char_traits::?$basic_string::operator=, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::c_str, std::D::DU?$char_traits::?$basic_string::length, std::D::DU?$char_traits::?$basic_string::size, std::D::DU?$char_traits::?$basic_string::empty, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, GetAllocator, JsonValue_1412DD920::isArray, JsonValue_1412DD920::isObject, PEAVJsonValue_1412DD920::U?$_Deque_simple_types::?$_Deque_val::_Getblock, PEAVJsonValue_1412DD920::?$deque::empty, PEAVJsonValue_1412DD920::?$deque::pop_back, PEAVJsonValue_1412DD920::?$deque::_Getblock, PEAVJsonValue_1412DD920::?$deque::_Getal, PEAVJsonValue_1412DD920::?$deque::_Get_data, PEAVJsonValue_1412DD920::?$deque::_Get_data, PEAVJsonValue_1412DD920::?$deque::_Map, PEAVJsonValue_1412DD920::?$deque::_Myoff, PEAVJsonValue_1412DD920::?$deque::_Mysize, PEAVJsonValue_1412DD920::?$deque::_Mysize, PEAVJsonValue_1412DD920::V?$allocator::?$_Compressed_pair::_Get_first, PEAVJsonValue_1412DD920::?$stack::empty, PEAVJsonValue_1412DD920::?$stack::pop, NodeStack::push, Reader::skipCommentTokens, Reader::parseRange, addressof, ?0$$V, _Unfancy, destroy, _Destroy_in_place, _Pocca, _Unfancy, Reader::?0??parse::dtor$0, Reader::?0??parseRange::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140752970",
+  "0x00000001414A4A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "05fc4469c9602e4be4d7f431880e0aff6544257ed115991ff16ce29a0857842a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:36:49",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

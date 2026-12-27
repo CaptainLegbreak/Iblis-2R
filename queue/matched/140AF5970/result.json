@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AF5970",
+ "target": "KeyTable_140AF5970::sub_0000000140AF5970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AlignUp, KeyTable_140AF5970::ParseSorted, KeyTable_140AF5970::ParseUpdates"
+ ],
+ "functions_verified": [
+  "0x0000000140AF5970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4b3ed9278f8209ca143bee159661721d517231c708c106693fa109c6eb74fb3e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:13:48",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

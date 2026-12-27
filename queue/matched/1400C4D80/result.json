@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C4D80",
+ "target": "sub_00000001400C4D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteReplacement"
+ ],
+ "functions_verified": [
+  "0x00000001400C4D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "be6128868f27f58baf9642673194f8189aa78f39ffd8b8d01bf68b1fad7ca22c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:12:51",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the source has something the original cannot have had: line 91: warning C4701: potentially uninitialized local variable 'ch' used",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

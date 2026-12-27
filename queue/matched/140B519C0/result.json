@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B519C0",
+ "target": "sub_0000000140B519C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14046D1F0::bcGetY, dbg_1406EA8B0::bcGetX, dbg_1406EA8E0::bcGetZ, dbg_1408A7690::bcVecSet, dbg_1418037B0::bcNormalize4, bcGetY, bcGetX, bcGetZ, bcVecSet, bcNormalize4"
+ ],
+ "functions_verified": [
+  "0x0000000140B519C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb7615c497a6c69ae396ba62e6c2af1aedf1f67ec60c998cf05e9c475a8a32f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:31:08",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:47:55",
+   "released": "2026-12-17 03:57:48",
+   "reason": "BCBD60 quaternion raw398vs397 not1-byte parity; m128 mutable-diagonal379 mechanism retained after7 probes.73DF70 length325 blocked privateUnknownSize673/31 gate after2 source/fidelity probes. Precise NOTES; no helper bypass.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140B519C0: ours is 551 bytes, the original is 397",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401BF450",
+ "target": "sub_00000001401BF450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_14057F560::sub_000000014057F560, dbg_14057F580::sub_000000014057F560, dbg_14057F580::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F5D0, dbg_14039D1F0::sub_000000014039D1F0, dbg_14053BBD0::sub_000000014039D1F0, dbg_14053BBD0::sub_000000014053BBD0, dbg_1405F0F40::sub_000000014053BBD0, dbg_1405F0F40::sub_00000001405F0F40, dbg_1405F1200::sub_00000001405F0F40, dbg_1405F1200::GFXUTIL_SetMotionVectorA, dbg_1409F3830::UnitGetGameVersion, dbg_1409F4D40::UNITS_GetSeed, dbg_1409F3CD0::UnitGetType, dbg_140AF7D60::UnitGetType, dbg_140AF7D60::sub_0000000140AF7D60, dbg_140AF1AA0::sub_0000000140AF7D60, dbg_140AF1AA0::sub_0000000140AF1AA0, dbg_140AF7F00::UnitGetType, dbg_140AF7F00::sub_0000000140AF7F00, dbg_140AF2220::sub_0000000140AF7F00, dbg_140AF2220::sub_0000000140AF2220, UnitGetGameX, UnitGetGameY, sub_0000000140491090, sub_000000014057F5D0, sub_00000001405F1200, Call_MISSILE_CreateClientMissile, UnitGetGameVersion, UNITS_GetSeed, sub_0000000140AF1AA0, sub_0000000140AF2220"
+ ],
+ "functions_verified": [
+  "0x00000001401BF450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x311",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1fdcb341aa47675cee82d62659d4f2173d5207f4574699898b2f7817953700dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:57:27",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}

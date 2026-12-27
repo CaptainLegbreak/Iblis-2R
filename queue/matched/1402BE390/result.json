@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402BE390",
+ "target": "DRLGOUTDOORS_CollectRoadStarts",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, dbg_140B81580::sub_0000000140B81580, dbg_140B83880::sub_0000000140B81580, dbg_140B83880::sub_0000000140B83880, dbg_140B839C0::sub_0000000140B839C0, dbg_140B818B0::sub_0000000140B83880, dbg_140B818B0::sub_0000000140B839C0, dbg_140B818B0::sub_0000000140B818B0, GridGetVal, Ask_sub_00000001402BE2E0, Call"
+ ],
+ "functions_verified": [
+  "0x00000001402BE2E0",
+  "0x00000001402BE390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c10d981602dca952068be7016e86aae254cf41ba67862bdf83cd5ffbe00e5a47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:25:57",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 01:21:37",
+   "released": "2026-12-20 01:30:15",
+   "reason": "Complete primary road ports; three bounded source-width/helper bodies each, broad IR and register phases remain. See NOTES.md.",
+   "compiles": 3,
+   "distance": 1052,
+   "last_problem": "sub_00000001402BE390: ours is 865 bytes, the original is 813",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:59:46"
+}
