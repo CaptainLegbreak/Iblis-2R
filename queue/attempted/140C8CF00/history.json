@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:50Z",
+  "released": "2026-12-27 05:37:07Z",
+  "reason": "the image leaves rcx's home slot free, so the kept optional index sits at [rsp+30h] and rbp, r14 swap; every instruction else equal",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140C8CF00: ours is 351 bytes, the original is 359",
+  "best": true
+ }
+]

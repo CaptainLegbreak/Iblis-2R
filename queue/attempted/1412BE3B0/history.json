@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:25:54Z",
+  "released": "2026-12-27 05:37:07Z",
+  "reason": "5 instructions off: the task handle shares the stack slot of the time (rsp+20h)",
+  "compiles": 3,
+  "distance": 9,
+  "last_problem": "sub_00000001412BE3B0: 9 byte(s) differ, first at +0xa1: ours 10 44 24 30 48 89 44 24 / original 28 44 24 30 0f 11 44 24",
+  "best": true
  }
 ]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:50Z",
+  "released": "2026-12-27 05:37:07Z",
+  "reason": "all instructions equal but the registers: the image keeps the argument in rsi, the version in ebp and the record in r14; ours r15, esi, rbp. Tried: loop and inline forms, two flag tests, separate returns",
+  "compiles": 3,
+  "distance": 1018,
+  "last_problem": "sub_00000001400A3710: ours is 379 bytes, the original is 361",
+  "best": true
+ }
+]

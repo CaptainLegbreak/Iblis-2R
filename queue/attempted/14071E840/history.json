@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:26:50Z",
+  "released": "2026-12-27 05:37:07Z",
+  "reason": "last: the zero for the size test is made before the box is loaded, and addps goes into the box's register (25 instructions off). b2DynamicTree move with SIMD boxes",
+  "compiles": 3,
+  "distance": 61,
+  "last_problem": "sub_000000014071E840: 61 byte(s) differ, first at +0x19: ours 49 8b e8 48 63 fa 41 0f / original 0f 57 ed 41 0f 10 10 0f",
+  "best": true
+ }
+]
