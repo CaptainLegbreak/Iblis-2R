@@ -175,7 +175,7 @@ struct JsonValue_140675930
     unsigned int Size() const { return nSize; }
     const JsonValue_140675930* Begin() const { return reinterpret_cast<const JsonValue_140675930*>(nMembers & 0xFFFFFFFFFFFF); }
     const JsonValue_140675930* End() const { return Begin() + nSize; }
-    const JsonValue_140675930& operator[](unsigned int n) const { return Begin()[static_cast<unsigned long long>(n)]; }
+    const JsonValue_140675930& operator[](unsigned int n) const { return Begin()[n]; }
     bool IsUint() const { return (reinterpret_cast<const unsigned short*>(this)[7] >> 6) & 1; }
     unsigned int GetUint() const { return nSize; }
 };
@@ -205,10 +205,36 @@ struct JsonObject_140675930
 };
 void sub_0000000140675930(Handle_1408DEC30 instance, entt::meta_type type, JsonObject_140675930 object);   // 0x0000000140675930
 // iblis: differs EnTT's meta_handle, seen through the type whose constructor carries an address here
+// RapidJSON's stream over a buffer, and the one that skips a UTF-8 byte order mark on top of it.
+struct MemoryStream
+{
+    const char* pSource;                    // 0x00
+    const char* pBegin;                     // 0x08
+    const char* pEnd;                       // 0x10
+    unsigned long long nSize;               // 0x18
+
+    MemoryStream(const char* p, unsigned long long n) : pSource(p), pBegin(p), pEnd(p + n), nSize(n) {}
+    char Peek() const { return pSource == pEnd ? '\0' : *pSource; }
+    char Take() { return pSource == pEnd ? '\0' : *pSource++; }
+};
+struct EncodedInputStream
+{
+    MemoryStream& tStream;                  // 0x00
+
+    EncodedInputStream(MemoryStream& t) : tStream(t)
+    {
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xEF)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBB)
+            tStream.Take();
+        if (static_cast<unsigned char>(tStream.Peek()) == 0xBF)
+            tStream.Take();
+    }
+};
 struct Member_0000000140064AF0
 {
     ~Member_0000000140064AF0();   // 0x0000000140064AF0
-    char aData[0x38];
+    char aData[0x30];
 };
 // rapidjson::Document
 struct Object_0000000140755B80
@@ -220,8 +246,19 @@ struct Object_0000000140755B80
     JsonValue_140675930 tValue;             // 0x00
     char aHead[0x10];                       // 0x10
     Member_0000000140064AF0 tMember;        // 0x20
+    int nParseError;                        // 0x50
+    unsigned long long nErrorOffset;        // 0x58
+
+    Object_0000000140755B80& ParseStream(EncodedInputStream& tInput);   // 0x0000000140758270
+    bool HasParseError() const { return nParseError != 0; }
 };
-bool sub_0000000140758270(Object_0000000140755B80* pObject, void* p2, void* p3, void* p4);   // 0x0000000140758270
+__forceinline bool Parse(Object_0000000140755B80& tDocument, const char* pData, unsigned long long nSize)
+{
+    MemoryStream tMemory(pData, nSize);
+    EncodedInputStream tInput(tMemory);
+    tDocument.ParseStream(tInput);
+    return !tDocument.HasParseError();
+}
 struct ColorShifts_1408DEC30
 {
     char aUnknown[0xD0];                    // 0x000
@@ -239,22 +276,19 @@ struct JsonArray_1408DEC30
 };
 static __forceinline JsonIterator_1408DEC30 Find(const JsonValue_140675930& t, const char* p) { return JsonIterator_1408DEC30(t.FindMember(p).pMember); }
 static __forceinline JsonIterator_1408DEC30 Find(const JsonObject_140675930& t, const char* p) { return JsonIterator_1408DEC30(t.value.FindMember(p).pMember); }
-static __forceinline JsonObject_140675930 GetObject(const JsonValue_140675930& t) { return JsonObject_140675930(t); }
-static __forceinline JsonObject_140675930 GetObject(const JsonArray_1408DEC30& t, unsigned int i) { return JsonObject_140675930(t[i]); }
-static __forceinline void ReadTransform2(Transform_1408DEC30& tTo, const JsonObject_140675930 t) { sub_0000000140675930(tTo, entt::resolve<Transform_1408DEC30>(), t); }
+static __forceinline void ReadTransform(Transform_1408DEC30& tTo, const JsonObject_140675930& t) { sub_0000000140675930(tTo, entt::resolve<Transform_1408DEC30>(), t); }
 
-static __forceinline void RL4(Transforms_1408DEC30& tTo, const JsonArray_1408DEC30 tList)
+static __forceinline void ReadTransforms(Transforms_1408DEC30& tTo, const JsonArray_1408DEC30 tList)
 {
     for (unsigned int i = 0; i < std::min(3u, tList.Size()); ++i)
-        ReadTransform2(tTo.aTransforms[i], JsonObject_140675930(tList[i]));
+        ReadTransform(tTo.aTransforms[i], JsonObject_140675930(tList[i]));
 }
-struct JsonIterX_1408DEC30 { const JsonValue_140675930* p; JsonIterX_1408DEC30(const JsonValue_140675930* q) : p(q) {} JsonIterX_1408DEC30(const JsonIterX_1408DEC30& t) : p(t.p) {} };
 
 // 0x00000001408DEC30
 bool sub_00000001408DEC30(const char* pText, unsigned long long nSize, ColorShifts_1408DEC30* pShifts)
 {
     Object_0000000140755B80 tDocument;
-    if (!sub_0000000140758270(&tDocument, (void*)pText, (void*)nSize, (void*)"unknown file") || !tDocument.tValue.IsObject())
+    if (!Parse(tDocument, pText, nSize) || !tDocument.tValue.IsObject())
         return false;
     const JsonIterator_1408DEC30 itEntries = Find(tDocument.tValue, "entries");
     if (itEntries != tDocument.tValue.MemberEnd() && itEntries->value.IsArray())
@@ -263,10 +297,9 @@ bool sub_00000001408DEC30(const char* pText, unsigned long long nSize, ColorShif
         for (unsigned int i = 0; i < std::min(8u, tEntries.Size()); ++i)
         {
             Transforms_1408DEC30& tEntry = pShifts->aEntries[i];
-#define TO tEntry.aTransforms
             const JsonIterator_1408DEC30 it = Find(JsonObject_140675930(tEntries[i]), "transforms");
             if (it != tEntries[i].MemberEnd() && it->value.IsArray())
-            RL4(tEntry, it->value);
+                ReadTransforms(tEntry, it->value);
         }
     }
     const JsonIterator_1408DEC30 itCustom = Find(tDocument.tValue, "customColorShiftEntries");
@@ -275,21 +308,23 @@ bool sub_00000001408DEC30(const char* pText, unsigned long long nSize, ColorShif
         const JsonArray_1408DEC30 tCustoms(itCustom->value);
         for (unsigned int i = 0; i < std::min(8u, tCustoms.Size()); ++i)
         {
-            const JsonValue_140675930* pCustom = &tCustoms[i]; const JsonObject_140675930 tCustom(*pCustom);
+            const JsonValue_140675930* pCustom = &tCustoms[i];
+            const JsonObject_140675930 tCustom(*pCustom);
             const JsonIterator_1408DEC30 itEntry = Find(tCustom, "entry");
             if (itEntry != tCustom.MemberEnd() && !itEntry->value.IsArray())
             {
                 const JsonIterator_1408DEC30 itIndex = Find(tCustom, "colorShiftIndex");
-                const unsigned int nIndex = itIndex != tCustom.MemberEnd() && itIndex->value.IsUint() ? itIndex->value.GetUint() : 0;
+                const unsigned int nIndex = itIndex != tCustom.MemberEnd() ? itIndex->value.GetUint() : 0;
                 Transforms_1408DEC30 tTransforms;
-                const JsonValue_140675930* pEntry = &itEntry->value; const JsonObject_140675930 tEntry(*pEntry);
+                const JsonValue_140675930* pEntry = &itEntry->value;
+                const JsonObject_140675930 tEntry(*pEntry);
                 const JsonIterator_1408DEC30 it = Find(tEntry, "transforms");
                 if (it != JsonObject_140675930(tEntry).MemberEnd() && it->value.IsArray())
                 {
-                        const JsonArray_1408DEC30 tList(it->value);
-                        for (unsigned int j = 0; j < std::min(3u, tList.Size()); ++j)
-                            ReadTransform2(tTransforms.aTransforms[j], JsonObject_140675930(tList[j]));
-                    }
+                    const JsonArray_1408DEC30 tList(it->value);
+                    for (unsigned int j = 0; j < std::min(3u, tList.Size()); ++j)
+                        sub_0000000140675930(tTransforms.aTransforms[j], entt::resolve<Transform_1408DEC30>(), JsonObject_140675930(tList[j]));
+                }
                 pShifts->tCustom.Insert(nIndex, tTransforms);
             }
         }
