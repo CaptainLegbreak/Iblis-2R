@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014147F570",
+ "target": "Telemetry_14147F570::GetInstallationId",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, String_14007A040::Clear, UuidParts_14147F570::UuidParts_14147F570, UuidParts_14147F570::Random"
+ ],
+ "functions_verified": [
+  "0x000000014147F570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a192ffe6e01a4df4f45b59c7c7bd6847b4d5135bf40d5dd41baef40cd519eaa2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:31:03",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
