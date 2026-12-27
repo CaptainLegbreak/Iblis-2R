@@ -38,7 +38,8 @@ struct D2BitBufferStrc
 
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-D2ItemsTxt* sub_0000000140214DE0(unsigned char, int); // 0x140214DE0
+struct Record_140214DE0;
+Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nItemId);   // 0x0000000140214DE0
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 static const int gnQuestStateClearMasks[8] = { ~1, ~2, ~4, ~8, ~16, ~32, ~64, ~128 };
@@ -57,17 +58,19 @@ inline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* pQuestFlags, int nQuest
     pBuffer[nBit >> 3] &= gnQuestStateClearMasks[nBit & 7];
 }
 
-inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
-    return !pUnit ? -1 : pUnit->dwClassId;
+    if (!pUnit)
+        return -1;
+    return pUnit->dwClassId;
 }
 
 // Quest 10 item pickups: picking up item 'vip ', 'box ' or 'msf ' clears quest 10's state 4, 6 or 5 when it is set.
 // 0x00000001403B2470
 void sub_00000001403B2470(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    D2ItemsTxt* pItemsTxt = reinterpret_cast<D2ItemsTxt*>(sub_0000000140214DE0(pQuestArg->pGame->nItemsTxtVersion, UNITS_GetClassId(pQuestArg->pTarget)));
     D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
-    D2ItemsTxt* pItemsTxt = sub_0000000140214DE0(pQuestArg->pGame->nItemsTxtVersion, UNITS_GetClassId(pQuestArg->pTarget));
     if (pItemsTxt->dwCode == ' piv')
     {
         if (QUESTRECORD_GetQuestState(pQuestFlags, 10, 4))
