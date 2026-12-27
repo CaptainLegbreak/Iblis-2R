@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CE640",
+ "target": "Device_1409CE640::CreateTexture",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CE640, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, TextureDesc_1409CE640::TextureDesc_1409CE640, Texture_1409CE640::Texture_1409CE640, ToSampleCount_1409CE640, Device_1409CE640::MakeResult, Device_1409CE640::DestroyTexture, <lambda_f71a0f933333e00c70f37fe84a31ccd1>::operator(), <lambda_f71a0f933333e00c70f37fe84a31ccd1>::<lambda_f71a0f933333e00c70f37fe84a31ccd1>, V<lambda_f71a0f933333e00c70f37fe84a31ccd1>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_f71a0f933333e00c70f37fe84a31ccd1>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_f71a0f933333e00c70f37fe84a31ccd1>::?$Guard_1409B17F0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409ABC60",
+  "0x00000001409C7A20",
+  "0x00000001409CE640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "261be1d96485ca34b72a5d6b6815606775c2efbdec397ab39f88199a1f02474c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:21:52",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
