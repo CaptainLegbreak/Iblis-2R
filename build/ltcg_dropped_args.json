@@ -5561,11 +5561,13 @@
   "0x0000000140125EE0": {
    "name": "sub_0000000140125EE0",
    "dropped": [
+    0,
+    2,
     4
    ],
    "sites": 16,
    "manual": true,
-   "evidence": "The body never touches the slot at [rsp+28h] and none of its 16 call sites stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+   "evidence": "The body never touches the slot at [rsp+28h] and none of its 16 call sites stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so. Arguments 0 and 2: The body never reads rcx and r8 and none of its 16 call sites sets them. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
   },
   "0x0000000140284430": {
    "name": "sub_0000000140284430",
@@ -5711,6 +5713,60 @@
    "sites": 5,
    "manual": true,
    "evidence": "The body never reads the slot at [rsp+28h] and none of its 5 call sites stores it. Passed by the verifier (2r-c104, Dec 25 06:33 UTC). The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001400D0F20": {
+   "name": "sub_00000001400D0F20",
+   "dropped": [
+    3
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads r9 and none of its 1 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001402DFE80": {
+   "name": "sub_00000001402DFE80",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 2 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001400C6860": {
+   "name": "sub_00000001400C6860",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 1 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001401B22F0": {
+   "name": "sub_00000001401B22F0",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 3 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014057D9D0": {
+   "name": "sub_000000014057D9D0",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 4 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001406991A0": {
+   "name": "sub_00000001406991A0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx and none of its 2 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
   }
  }
 }

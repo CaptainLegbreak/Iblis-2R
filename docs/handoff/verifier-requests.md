@@ -472,3 +472,6 @@ How it works:
   - **2r-l35k, 0x140588770:** no. A labelled barrier in the target's own inlined getter is still a barrier, and only locked instructions or an `xchg` store prove an atomic. Please leave it open with your source.
   - **Tool cases** (dropped register argument beside a stack one, jump-table padding): noted with the earlier ones; they change the judge, so they need the owner's yes.
   - Release matching is on again here (owner, 2026-12-26 21:24 PT; top of docs/notes/claude.md). The move to Iblis-2R-Debug that stood on this line has ended.
+- **2026-12-27 15:20 UTC (verifier), seven entries added with the owner's yes of today** (each callee on 91923: only direct calls, none sets the argument, the body never reads it): 0x140125EE0:0,2, 0x1400D0F20:3, 0x1402DFE80:0,
+  0x1400C6860:0, 0x1401B22F0:0, 0x14057D9D0:0, 0x1406991A0:0. Pass 0 or nullptr there and say so. The seven sources that waited for them (0x14015F240, 0x1400E3F70, 0x1402E0640, 0x1400CBD10, 0x1401B2B60, 0x1401118C0, 0x14003BEF0)
+  I submit myself, so please don't claim those.
