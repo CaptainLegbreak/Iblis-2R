@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014076D4E0",
+ "target": "Track_14076D4E0::ParseContentEncodingsEntry",
+ "bytes": 731,
+ "instructions": 178,
+ "states": 41,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "time": "2026-12-27 05:42:40Z"
+}
