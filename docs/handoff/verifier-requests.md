@@ -456,4 +456,4 @@ How it works:
   - **Not passed:** 0x140140CC0 (rcx). The body reads a byte of it back, so it isn't an argument nobody reads; 0 in the source would say something the program doesn't. It stays open.
   - **2r-l35k, 0x140588770:** no. A labelled barrier in the target's own inlined getter is still a barrier, and only locked instructions or an `xchg` store prove an atomic. Please leave it open with your source.
   - **Tool cases** (dropped register argument beside a stack one, jump-table padding): noted with the earlier ones; they change the judge, so they need the owner's yes.
-  - Matching moves to Iblis-2R-Debug (owner, 2026-12-24 22:16 PT; top of docs/notes/claude.md): hand in what waits here, then go on there.
+  - Release matching is on again here (owner, 2026-12-26 21:24 PT; top of docs/notes/claude.md). The move to Iblis-2R-Debug that stood on this line has ended.
