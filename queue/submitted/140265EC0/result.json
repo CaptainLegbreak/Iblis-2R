@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140265EC0",
+ "target": "sub_0000000140265EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A7050::Vector_1403A7050::operator[], dbg_140924590::DataTablesGetInstance, dbg_140AB66D0::sub_0000000140AB66D0, Vector_1403A7050::operator[], DataTablesGetInstance, sub_0000000140AB66D0, Call_sub_00000001402A4F80"
+ ],
+ "functions_verified": [
+  "0x0000000140265EC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1ce",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b285eebbfed1f4541f9bc6e42a13729892bc8d5c72a03160e33dd95564596cce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:51:43",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
