@@ -24,15 +24,16 @@ struct Counts_1407591F0
     virtual void Slot1();
     virtual void Destroy();                 // 0x10
     virtual void DeleteThis();              // 0x18
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
+    long nUses;                    // 0x08
+    long nWeaks;                   // 0x0C
 
     void Release()
     {
         if (_InterlockedExchangeAdd(&nUses, -1) == 1)
         {
             Destroy();
-            if (_InterlockedExchangeAdd(&nWeaks, -1) - 1 == 0)
+            long nOld = _InterlockedExchangeAdd(&nWeaks, -1); const long nLeft = nOld - 1;
+            if (nLeft == 0)
                 DeleteThis();
         }
     }
@@ -80,7 +81,7 @@ struct SharedJob_1407591F0
 {
     virtual void Destroy(unsigned int nFlags);
     char aUnk08[0x20];
-    volatile short nRefs;                   // 0x28
+    short nRefs;                   // 0x28
 };
 
 struct JobPtr_1407591F0
@@ -107,11 +108,18 @@ struct Entry_1407591F0
     int nState;                             // 0x58
 };
 
+struct Entry_1407591F0;
+struct List_ppEntries
+{
+    Entry_1407591F0** pData;
+    unsigned long long nSize;
+    __forceinline Entry_1407591F0** begin() const { return pData; }
+    __forceinline Entry_1407591F0** end() const { return pData + nSize; }
+};
 struct Owner_1407591F0
 {
     char aUnk000[0x360];
-    Entry_1407591F0** ppEntries;            // 0x360
-    unsigned long long nEntries;            // 0x368
+    List_ppEntries vppEntries;
     char aUnk370[0x37C - 0x370];
     unsigned char bStopped : 1;             // 0x37C
     char aUnk37D[0x391 - 0x37D];
@@ -126,8 +134,8 @@ void Owner_1407591F0::Resume(Request_1407591F0 tRequest)
 {
     Owner_1407591F0* pOwner = this;
     Request_1407591F0& tNow = tRequest;
-    Entry_1407591F0** ppEnd = pOwner->ppEntries + pOwner->nEntries;
-    for (Entry_1407591F0** pp = pOwner->ppEntries; pp != ppEnd; ++pp)
+    Entry_1407591F0** ppEnd = pOwner->vppEntries.end();
+    for (Entry_1407591F0** pp = pOwner->vppEntries.pData; pp != ppEnd; ++pp)
     {
         Entry_1407591F0* pEntry = *pp;
         if (pEntry->nState == 4)
