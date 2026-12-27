@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408446F0",
+ "target": "sub_00000001408446F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_142B782F0::GetGlobalInitParams, dbg_143286110::Call_sub_00000001409A3300, dbg_143286110::sub_0000000143286110, dbg_142EC05D0::sub_0000000143286110, dbg_142EC05D0::sub_0000000142EC05D0, sub_0000000142B782F0, sub_0000000142EC05D0"
+ ],
+ "functions_verified": [
+  "0x00000001408446F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f05cab96b05fdf8f96c6b9a7ef9fdef08bf4e1942c9240f30342dccaae37d650",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:10:23",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:09:04",
+   "released": "2026-12-14 16:12:17",
+   "reason": "register allocation: original hoists member addresses (rdi=+0x838, rbx+=0x5D0) where ours re-derives from this; shape otherwise right",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "sub_00000001408446F0: ours is 140 bytes, the original is 137",
+   "best": true
+  }
+ ]
+}

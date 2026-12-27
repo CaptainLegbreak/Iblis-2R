@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E9890",
+ "target": "sub_00000001403E9890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409A5630::sub_00000001409A5630, dbg_1419F3510::sub_00000001419F3510, At5, At5, dbg_1409A5180::sub_00000001409A5630, dbg_1409A5180::sub_00000001419F3510, dbg_1409A5180::sub_00000001409A5180, dbg_1419F34C0::sub_00000001419F34C0, dbg_1409A5220::sub_00000001409A5630, dbg_1409A5220::sub_00000001419F34C0, dbg_1409A5220::sub_00000001409A5220, dbg_140D9F660::QUESTS_GetQuestData, sub_00000001409A5180, sub_00000001409A5220, Call_sub_00000001402C4E80, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x00000001403E9890"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2f56365a21735be17f202507aa514bef2cc0680cd68a4f35fffaffaacfa09749",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:10:22",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 10:18:33",
+   "released": "2026-12-13 10:22:07",
+   "reason": "retail branches on byte 0x3C == 1, ours folds the two masks into a cmov (likely PGO); 5 forms",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001403E9890: ours is 195 bytes, the original is 183",
+   "best": true
+  }
+ ]
+}

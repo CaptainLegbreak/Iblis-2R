@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140869180",
+ "target": "sub_0000000140869180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_142E812A0::sub_0000000142E812A0, dbg_142EF65C0::sub_0000000142EF65C0, dbg_142EF6A60::sub_0000000142EF6A60, dbg_142EF6AD0::sub_0000000142EF6AD0, dbg_142EF6F70::sub_0000000142EF6F70, Call_sub_00000001407EA880, sub_0000000142E812A0, sub_0000000142EF65C0, sub_0000000142EF6A60, sub_0000000142EF6AD0, sub_0000000142EF6F70"
+ ],
+ "functions_verified": [
+  "0x0000000140869180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "21a7147b8faf2b124e06689f650f3c25cb9b09a78db8c7101da66b33176854aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:10:26",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:34:48Z",
+   "released": "2026-12-22 06:41:08Z",
+   "reason": "253/255: render pass setup through the context at device+0x20 (slots 0x238, 0x290, 0x298, 0x2F0, declared with filler slots in candidate.cpp). Everything matches but the 20-byte state descriptor passed to slot 0x2F0: the original writes it before the call to 0x14088C970 as dword 3 at +0, qword 1 at +4, qword 0 (from a zero register) at +0xC; ours folds it into one 16-byte constant plus a dword. Tried 5 ints, field-by-field before the call, pack(4) with long long / pointer members.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140869180: ours is 253 bytes, the original is 255",
+   "best": true
+  }
+ ]
+}

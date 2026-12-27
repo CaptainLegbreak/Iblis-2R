@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023D330",
+ "target": "sub_000000014023D330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3830::UnitGetGameVersion, dbg_1409F3CD0::UnitGetType, dbg_1409F3E10::UnitGetClassEx, dbg_140867EE0::Object_140388510::sub_0000000140867EE0, dbg_140924590::DataTablesGetInstance, dbg_140382210::sub_0000000140382210, dbg_14068C070::sub_000000014068C070, dbg_1409E5DA0::sub_0000000140382210, dbg_1409E5DA0::sub_000000014068C070, dbg_1409E5DA0::DATATBLS_GetDataTables, dbg_1409E5DA0::DataTablesGetNumItemTypes, dbg_140A41060::sub_0000000140867EE0, dbg_140A41060::DATATBLS_GetDataTables, dbg_140A41060::DataTablesGetNumItemTypes, dbg_140A41060::sub_0000000140A41060, dbg_140ADD070::Call_sub_00000001400670E0, dbg_140ADD070::UnitGetGameVersion, dbg_140ADD070::UnitGetType, dbg_140ADD070::UnitGetClassEx, dbg_140ADD070::sub_0000000140ADD070, dbg_140ADCFD0::UnitGetGameVersion, dbg_140ADCFD0::UnitGetType, dbg_140ADCFD0::UnitGetClassEx, dbg_140ADCFD0::Call_sub_000000014026DE80, dbg_140ADCFD0::MONSTERS_GetHirelingAct, dbg_140ADD250::Call_sub_00000001400670E0, dbg_140ADD250::UnitGetGameVersion, dbg_140ADD250::UnitGetType, dbg_140ADD250::UnitGetClassEx, dbg_140ADD250::Call_sub_0000000140236970, dbg_140ADD250::MonsterIsHireable, dbg_140ADD250::sub_0000000140ADD250, UnitGetGameVersion, UnitGetType, UnitGetClassEx, sub_0000000140A41060, sub_0000000140ADD070, sub_0000000140ADD250"
+ ],
+ "functions_verified": [
+  "0x000000014023D330"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x197",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "83185bb0bfd398910f5802e0cd41b06146e01ec89d3dab929eecfe0a9588b1e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:10:20",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:49:38",
+   "released": "2026-12-18 23:54:25",
+   "reason": "Full modernsource432/native430 after8bounded launches; outline traps fixed byfullforceinline. Typepair defaults/GPRs, redundantnative type!=-1 check and count/words roles differ;not2Bhit. See direct432;no checker/flags/unusedslot edits.",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "UNITS_CanDualWield: ours is 439 bytes, the original is 430",
+   "best": true
+  }
+ ]
+}
