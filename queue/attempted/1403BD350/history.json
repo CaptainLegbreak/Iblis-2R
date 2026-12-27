@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_00000001403BD350: ours is 676 bytes, the original is 620 with 1 LTCG dropped-argument setup(s) removed: sub_00000001403BD350: ours is 669 bytes, the origina",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403BD350: ours is 676 bytes, the original is 620 with 1 LTCG dropped-argument setup(s) removed: sub_00000001403BD350: ours is 669 bytes, the origina"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:21:49Z",
+  "released": "2026-12-27 05:52:39Z",
+  "reason": "same size (620); the first half (up to the 0x140314850 call) matches when the spawn part is an inline helper that takes the room by reference and passes nSpawnX and nSpawnY without copies; with const copies the original's ebp and r15 use matches but pUnit and pRoom swap rdi and r14 and the coordinate slots are not shared (frame 0x50 against 0x40). 0x1401F81F0 replaces the divide by 5 and 0x1402E72C0 of the older build. Tried inline helpers for both halves, by value and by reference, one scope and two, and null-check spellings in the getters.",
+  "compiles": 69,
+  "distance": 1002,
+  "last_problem": "sub_00000001403BD350: ours is 627 bytes, the original is 620",
+  "best": true
  }
 ]

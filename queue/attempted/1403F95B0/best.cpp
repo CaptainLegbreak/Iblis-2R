@@ -30,10 +30,10 @@ struct D2DifficultyLevelsTxt
 };
 struct D2DataTables
 {
-    char p00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
-    char p2D4[0xFC4];
-    int nItemStatCostTxtRecordCount;        // 0x1298
+    char p00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
+    char p29C[0xFC4];
+    int nItemStatCostTxtRecordCount;        // 0x1260
     char p129C[0x27C];
     D2DifficultyLevelsTxt* pDifficultyLevelsTxt; // 0x1518
     int nDifficultyLevelsTxtRecordCount;    // 0x1520
@@ -216,14 +216,12 @@ int sub_00000001403F95B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         || pSkillsTxtRecord->wAuraState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
         return 0;
     sub_0000000140364820(pUnit, pSkillsTxtRecord->wAuraState, 0);
-    D2CurseStrc tCurse;
-    const unsigned int nCalc = pSkillsTxtRecord->dwAuraLenCalc;
-    tCurse.pStateRemoveCallback = nullptr;
+    D2CurseStrc tCurse = {};
     tCurse.pUnit = pUnit;
     tCurse.pTarget = pUnit;
     tCurse.nSkill = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
-    tCurse.nDuration = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, nCalc, nSkillId, nSkillLevel);
+    tCurse.nDuration = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwAuraLenCalc, nSkillId, nSkillLevel);
     tCurse.nState = pSkillsTxtRecord->wAuraState;
     tCurse.nStat = -1;
     tCurse.nStatValue = 0;
@@ -233,9 +231,10 @@ int sub_00000001403F95B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     sub_000000014041B750(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nSkillLevel);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 350, nSkillId, 0);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 351, nSkillLevel, 0);
-    const int nGuid = GetStatOr(pGame->nItemsTxtVersion, pStatList, 202, GetOwnerGuidB(pUnit));
+    int nGuid = -1;
+    if (pUnit) nGuid = pUnit->dwOwnerGUID;
+    nGuid = GetStatOr(pGame->nItemsTxtVersion, pStatList, 202, nGuid);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 202, nGuid, 0);
-    sub_000000014036AFD0(pGame, pUnit, nSkillId, nSkillLevel, nGuid, 0, pSkillsTxtRecord->wAuraState, nullptr, pSkillsTxtRecord->wAuraEvent, pSkillsTxtRecord->wAuraEventFunc, 0);
-    sub_0000000140255720(pUnit, pSkillsTxtRecord->wAuraState);
+    sub_000000014036AFD0(pGame, pUnit, nSkillId, nSkillLevel, nGuid, 1, pSkillsTxtRecord->wAuraState, nullptr, pSkillsTxtRecord->wAuraEvent, pSkillsTxtRecord->wAuraEventFunc, 4);
     return 1;
 }

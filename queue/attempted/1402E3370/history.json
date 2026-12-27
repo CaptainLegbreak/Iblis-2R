@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "1 ITEMS_DropGoldAtCoordinates: ours is 598 bytes, the original is 640 with 1 LTCG dropped-argument setup(s) removed: ITEMS_DropGoldAtCoordinates: ours is 591 byte",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 ITEMS_DropGoldAtCoordinates: ours is 598 bytes, the original is 640 with 1 LTCG dropped-argument setup(s) removed: ITEMS_DropGoldAtCoordinates: ours is 591 byte"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:21:49Z",
+  "released": "2026-12-27 05:52:39Z",
+  "reason": "18 to 21 instructions differ of 165, register allocation only: the original keeps the constant 1 in r13 and reuses it for nSize (cmove eax, r13d), pCoords in r12 and the seed in r15. About 40 variants; best copies the coordinates before nSize is set.",
+  "compiles": 46,
+  "distance": 1008,
+  "last_problem": "ITEMS_DropGoldAtCoordinates: ours is 650 bytes, the original is 640",
+  "best": true
  }
 ]

@@ -1,10 +1,31 @@
-// FullprimaryGame Items.cpp2706 DropGoldAtCoordinates +exactmatchedGoldInit36EBE0 establishes3slots(game,room,coords).
-// Ordinary CreateItemEx remainsOPAQUE; no implementation/downstream inspection or execution.
 #include "D2Assert.h"
-struct D2SeedStrc{unsigned low,high;};struct Point{int x,y;};
-struct D2GameStrc{char gap[0x104];unsigned char difficulty,gap105,version;char gap107[0x1D];int expansion;unsigned short format;};
-struct ItemData{char gap[0x18];unsigned flags;};struct D2UnitStrc{int type;char gap4[12];ItemData*data;};
-struct Level{char gap[0x1F8];int id;};struct Room2{char gap[0x90];Level*level;};struct D2ActiveRoomStrc{char gap[0x18];Room2*room2;char gap20[0x80];D2SeedStrc seed;};
+
+// Drops a pile of gold near the given coordinates (the gold sibling of 1402E3140).
+
+struct D2SeedStrc { unsigned int nLow, nHigh; };
+struct D2CoordStrc { int nX, nY; };
+struct D2LevelStrc { char _unk0x000[0x1F8]; int nLevelId; };
+struct D2DrlgRoomStrc { char _unk0x00[0x90]; D2LevelStrc* pLevel; };
+struct D2ActiveRoomStrc
+{
+    char _unk0x00[0x18];
+    D2DrlgRoomStrc* data;                   // 0x18 (the room's drlg room)
+    char _unk0x20[0xA0 - 0x20];
+    D2SeedStrc tSeed;                       // 0xA0
+};
+struct D2GameStrc
+{
+    char _unk0x000[0x104];
+    unsigned char nSlot;                    // 0x104 (the difficulty)
+    char _unk0x105;
+    unsigned char nVersion;                 // 0x106
+    char _unk0x107[0x124 - 0x107];
+    int bExpansion;                         // 0x124
+    unsigned short wItemFormat;             // 0x128
+};
+struct D2ItemDataStrc { char _unk0x00[0x18]; unsigned int dwItemFlags; };
+struct D2UnitStrc { int dwUnitType; char _unk0x04[0xC]; D2ItemDataStrc* pItemData; };
+
 struct D2ItemDropStrc
 {
     D2UnitStrc* pUnit;                               // +0x00
@@ -36,25 +57,121 @@ struct D2ItemDropStrc
     char _unk0xC4[0x4];
 };
 
+int sub_00000001402EB4E0(D2GameStrc* pGame, int nLevelId, int nLevel);   // 0x00000001402EB4E0
+struct D2LevelsTxt { char _unk0x00[0x18]; short wMonLvl[3]; short wMonLvlEx[3]; };
+D2LevelsTxt* sub_0000000140257E10(unsigned char nVersion, int nLevelId);   // 0x0000000140257E10
+inline int GetLevelMonsterLevel(unsigned char nVersion, int nLevelId, unsigned char nDifficulty, int bExpansion)
+{
+    if (nDifficulty >= 3)
+        return 1;
+    D2LevelsTxt* pLevelsTxtRecord = sub_0000000140257E10(nVersion, nLevelId);
+    if (!pLevelsTxtRecord)
+        return 1;
+    if (bExpansion != 0)
+        return pLevelsTxtRecord->wMonLvlEx[nDifficulty];
+    else
+        return pLevelsTxtRecord->wMonLvl[nDifficulty];
+}
 
+inline int GetAreaLevel(D2GameStrc* pGame, int nLevelId, unsigned char nDifficulty, int bExpansion)
+{
+    const int nLevel = GetLevelMonsterLevel(pGame->nVersion, nLevelId, nDifficulty, bExpansion);
+    return sub_00000001402EB4E0(pGame, nLevelId, nLevel);
+}
 
-static_assert(sizeof(D2ItemDropStrc)==0xC8,"real supported ItemDrop extent");
-D2ActiveRoomStrc*COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x140255D60
-D2ActiveRoomStrc*FreeCoordinatesImpl(D2ActiveRoomStrc*,Point*,Point*,int,unsigned,unsigned,int,int,int); // 0x140265040
-// iblis: differs this file's room and coordinate types
-D2UnitStrc*sub_00000001402E2660(D2GameStrc*,D2ItemDropStrc*,int); // 0x1402E2660
-int AreaMonsterLevel(D2GameStrc*,int,int,int); // 0x1402EB4E0
-// iblis: differs its result is used here (the monster level of the area)
-// Completeknowncaller+primary MonsterLevelInArea establishesordinaryarea-level role; modernGame context andflag version!=1 are actualinputflow, no originalformalnames asserted.
 struct Table_140761FF0;
-int sub_0000000140761FF0(const Table_140761FF0*,unsigned); // 0x140761FF0
-struct Tables{char gap[0x258];Table_140761FF0*codes;};struct D2DataTablesSlotStrc{Tables*data;void*unused;};
-extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141D259C0
-extern int g_GoldItemId; // 0x141E7D7B8
-inline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].data;}
-inline int LevelId(D2ActiveRoomStrc*r){if(!r)return 0;return r->room2->level->id;}
-inline void ClearStore(D2UnitStrc*u){if(u&&u->type==4&&u->data)u->data->flags&=~0x2000u;}
-// Non-original semantic DropSpace boundary groups primary local copy inside the source-known nonretaining collision-call lifetime; input coords remains untouched, only real8B buffers.
-inline D2ActiveRoomStrc*DropSpace(D2GameStrc*g,D2ActiveRoomStrc*room,Point*input,Point*result){const int size=g->expansion==0?1:3;Point originalValue=*input;Point*original=&originalValue;const int x=original->x+2,y=original->y+3;if(COLLISION_GetRoomBySubTileCoordinates(room,x,y)){result->x=x;result->y=y;}else *result=*original;return FreeCoordinatesImpl(room,result,original,size,0x3E01,0x801,1,50,1);}
-// 0x1402E3370
-D2UnitStrc*ITEMS_DropGoldAtCoordinates(D2GameStrc*g,D2ActiveRoomStrc*room,Point*coords){int level=AreaMonsterLevel(g,LevelId(room),g->difficulty,g->version!=1);if(level>1)--level;auto seed=room?&room->seed:nullptr;if(!g_GoldItemId){const int id=sub_0000000140761FF0(GetTables(g->version)->codes,0x20646C67);g_GoldItemId=id<0?0:id;}const Point coords2=*coords;Point original=coords2;const int size=g->expansion==0?1:3;Point result;const int x=coords2.x+2,y=coords2.y+3;if(COLLISION_GetRoomBySubTileCoordinates(room,x,y)){result.x=x;result.y=y;}else result=coords2;auto targetRoom=FreeCoordinatesImpl(room,&result,&original,size,0x3E01,0x801,1,50,1);if(!targetRoom)return nullptr;D2ItemDropStrc drop={};drop.pUnit=nullptr;drop.pSeed=seed;drop.wItemFormat=g->format;drop.pGame=g;drop.nId=g_GoldItemId;drop.nX=result.x;drop.nY=result.y;drop.nSpawnType=3;drop.pRoom=targetRoom;drop.wUnitInitFlags=1;drop.nQuality=0;drop.nItemLvl=level;auto item=sub_00000001402E2660(g,&drop,0);if(item)ClearStore(item);return item;}
+int sub_0000000140761FF0(const Table_140761FF0* pTable, unsigned int dwCode);   // 0x0000000140761FF0
+struct D2DataTablesStrc { char _unk0x000[0x220]; Table_140761FF0* pItemCodes; };
+struct D2DataTablesSlotStrc { D2DataTablesStrc* data; void* unused; };
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
+extern int g_nGoldItemId;   // 0x0000000141E7D7B8
+
+inline D2DataTablesStrc* GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].data;
+}
+
+inline void GetItemIdFromCode(unsigned char nVersion, unsigned int dwCode, int* pItemId)
+{
+    const int nItemId = sub_0000000140761FF0(GetDataTables(nVersion)->pItemCodes, dwCode);
+    if (nItemId < 0)
+        *pItemId = 0;
+    else
+        *pItemId = nItemId;
+}
+
+inline void ClearItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+{
+    if (!pItem || pItem->dwUnitType != 4)
+        return;
+    if (pItem->pItemData)
+        pItem->pItemData->dwItemFlags &= ~dwFlag;
+}
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc*, D2CoordStrc*, D2CoordStrc*, int, unsigned, unsigned, int, int, int);   // 0x0000000140265040
+// iblis: differs same registers and layouts; this unit names the room and coordinate types as Iblis-Codex does
+D2UnitStrc* sub_00000001402E2660(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, int a3);   // 0x00000001402E2660
+
+inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+{
+    if (!pRoom)
+        return 0;
+    return pRoom->data->pLevel->nLevelId;
+}
+
+
+// 0x00000001402E3370
+D2UnitStrc* ITEMS_DropGoldAtCoordinates(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoords)
+{
+    const int nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
+    int nItemLevel = GetAreaLevel(pGame, nLevelId, pGame->nSlot, pGame->nVersion != 1);
+    if (nItemLevel > 1)
+    {
+        nItemLevel -= 1;
+    }
+
+    D2SeedStrc* pSeed = pRoom ? &pRoom->tSeed : nullptr;
+    if (!g_nGoldItemId)
+        GetItemIdFromCode(pGame->nVersion, ' dlg', &g_nGoldItemId);
+
+    const int nSize = pGame->bExpansion == 0 ? 1 : 3;
+    const D2CoordStrc tCoords2 = *pCoords;
+    D2CoordStrc tOriginal = tCoords2;
+    D2CoordStrc tCoords;
+    const int nX = tCoords2.nX + 2;
+    const int nY = tCoords2.nY + 3;
+    if (COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY))
+    {
+        tCoords.nX = nX;
+        tCoords.nY = nY;
+    }
+    else
+    {
+        tCoords = tCoords2;
+    }
+
+    D2ActiveRoomStrc* pTargetRoom = FreeCoordinatesImpl(pRoom, &tCoords, &tOriginal, nSize, 0x3E01, 0x801, 1, 50, 1);
+
+    if (!pTargetRoom)
+    {
+        return nullptr;
+    }
+
+    D2ItemDropStrc tItemDrop = {};
+    tItemDrop.pSeed = pSeed;
+    tItemDrop.wItemFormat = pGame->wItemFormat;
+    tItemDrop.pGame = pGame;
+    tItemDrop.nId = g_nGoldItemId;
+    tItemDrop.nSpawnType = 3;
+    tItemDrop.nX = tCoords.nX;
+    tItemDrop.nY = tCoords.nY;
+    tItemDrop.pRoom = pTargetRoom;
+    tItemDrop.wUnitInitFlags = 1;
+    tItemDrop.nQuality = 0;
+    tItemDrop.nItemLvl = nItemLevel;
+    D2UnitStrc* pItem = sub_00000001402E2660(pGame, &tItemDrop, 0);
+    if (pItem)
+        ClearItemFlag(pItem, 0x2000);
+    return pItem;
+}

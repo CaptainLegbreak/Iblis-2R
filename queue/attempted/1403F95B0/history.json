@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_00000001403F95B0: ours is 611 bytes, the original is 602 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403F95B0: ours is 596 bytes, the origina",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403F95B0: ours is 611 bytes, the original is 602 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403F95B0: ours is 596 bytes, the origina"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:21:49Z",
+  "released": "2026-12-27 05:52:39Z",
+  "reason": "5 instructions differ of 140: only the order of the stack-argument stores before the 0x14036AFD0 call. Tried the wrapper form (AddStateEvents with an inner call that takes nullptr), memset against single stores, and argument order. Best source is current for 91923.",
+  "compiles": 78,
+  "distance": 1013,
+  "last_problem": "sub_00000001403F95B0: ours is 625 bytes, the original is 602",
+  "best": true
  }
 ]

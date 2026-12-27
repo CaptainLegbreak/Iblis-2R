@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "sub_0000000140248D50: ours is 388 bytes, the original is 531 bodies not compared (no marker and not used by the target): operator new, Passive",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140248D50: ours is 388 bytes, the original is 531 bodies not compared (no marker and not used by the target): operator new, Passive"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:21:49Z",
+  "released": "2026-12-27 05:52:39Z",
+  "reason": "same size (531), 5 bytes left: the original loads pSkill->nLevel in ecx, ours in eax, and the index operands of the nMaxLevel load are the other way round. Layout is current (skill 0x58 bytes, level at 0x40, pool with an SRW lock). About 90 spellings of the most-level helper and of the comparison tried.",
+  "compiles": 97,
+  "distance": 1005,
+  "last_problem": "sub_0000000140248D50: ours is 538 bytes, the original is 531",
+  "best": true
  }
 ]

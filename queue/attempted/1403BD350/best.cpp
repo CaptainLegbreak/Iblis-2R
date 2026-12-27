@@ -37,18 +37,13 @@ struct D2UnitStrc
     unsigned int secondaryFlags;            // 0x128
 };
 
-struct D2RoomStrc_1402E72C0;
-struct D2LogicalSubsetStrc;
+struct D2RoomCoordListStrc;
 
-struct D2ActiveRoomStrc
-{
-    char unk0x00[0x18];
-    D2RoomStrc_1402E72C0* data;             // 0x18
-};
+struct D2ActiveRoomStrc;
 
 struct D2PathPointStrc { unsigned short X, Y; };
 
-struct Tables { char pad00[0xF98]; int monsterCount; };
+struct Tables { char pad00[0xF60]; int monsterCount; };
 struct D2DataTablesSlotStrc { Tables* tables; void* unused; };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
@@ -58,14 +53,14 @@ D2PathPointStrc sub_0000000140237840(D2UnitStrc* pUnit);   // 0x0000000140237840
 D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 int sub_0000000140264150(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMode, int nMask);   // 0x0000000140264150
-D2LogicalSubsetStrc* sub_00000001402E72C0(D2RoomStrc_1402E72C0* pRoom, int nTileX, int nTileY);   // 0x00000001402E72C0
+D2RoomCoordListStrc* sub_00000001401F81F0(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001401F81F0
 int sub_0000000140314850(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pSubset, int nMonsterId, int* pX, int* pY, int a7);   // 0x0000000140314850
 int Teleport(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int a6, int a7);   // 0x000000014032EF00
 // iblis: differs this caller tests the result (test eax,eax after the call), so it returns int
 void sub_00000001403D47E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);   // 0x00000001403D47E0
 
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) { return hPath->wPosX; }
-inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) { for (int nOnce = 1; nOnce; --nOnce) {} return hPath->wPosY; }   // non-original: the empty loop leaves no code but keeps the original's register choice
+inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) { return hPath->wPosY; }
 
 inline int UNITS_GetUnitYPosition(D2UnitStrc* pUnit)
 {
@@ -104,19 +99,20 @@ inline int MONSTERS_ValidateMonsterId(unsigned char nVersion, short nMonsterId)
     return -1;
 }
 
+inline D2RoomCoordListStrc* UNITS_GetRoomCoordList(D2ActiveRoomStrc* pRoom, D2UnitStrc* pUnit)
+{
+    const int nY = UNITS_GetUnitYPosition(pUnit);
+    const int nX = UNITS_GetUnitXPosition(pUnit);
+    return sub_00000001401F81F0(pRoom, nX, nY);
+}
+
 // Puts pTarget next to pUnit: a free spawn spot in pUnit's room subset first, pUnit's own position after.
 // 0x00000001403BD350
 int sub_00000001403BD350(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget)
 {
     D2ActiveRoomStrc* pUnitRoom = UNITS_GetRoom(pUnit);
-    D2ActiveRoomStrc*& pRoom = pUnitRoom;   // non-original: the alias keeps the original's block order
-    if (!pRoom)
-        return 0;
-
-    const int nY = UNITS_GetUnitYPosition(pUnit);
-    const int nX = UNITS_GetUnitXPosition(pUnit);
-    D2RoomStrc_1402E72C0* pRoomEx = pRoom->data;
-    D2LogicalSubsetStrc* pSubset = sub_00000001402E72C0(pRoomEx, nX / 5, nY / 5);
+    D2ActiveRoomStrc*& pRoom = pUnitRoom;
+    D2RoomCoordListStrc* pSubset = UNITS_GetRoomCoordList(pRoom, pUnit);
     const int nMonsterId = MONSTERS_ValidateMonsterId(pGame->nVersion, !pTarget ? -1 : pTarget->dwClassId);
     {
         int nSpawnX;
