@@ -1,0 +1,18 @@
+{
+ "va": "0x00000001401A1600",
+ "target": "sub_00000001401A1600",
+ "bytes": 296,
+ "instructions": 69,
+ "states": 13,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x000000014012A330",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "time": "2026-12-27 07:08:57Z"
+}
