@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8DA70",
+ "target": "sub_0000000140C8DA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_140C8DA70::Compare, EntryPtr_140C8DA70::operator->, List_140C8DA70::begin, List_140C8DA70::end, HasName_140C8DA70::operator(), FindIf"
+ ],
+ "functions_verified": [
+  "0x0000000140C8DA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9b92ca4022ea6b1d1ef095662732c1d560473d9e68e35a91e66884359eafdef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:15:05",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 06:12:13",
+   "released": "2026-12-17 06:23:25",
+   "reason": "160 vs 180: original keeps the owner in r14 and reloads ppEntries/nEntries after the loop for the end check; ours reuses the cached end. Find helper, by-value key and compare forms tried",
+   "compiles": 6,
+   "distance": 1020,
+   "last_problem": "sub_0000000140C8DA70: ours is 160 bytes, the original is 180",
+   "best": true
+  }
+ ]
+}
