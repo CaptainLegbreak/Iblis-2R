@@ -19,5 +19,15 @@
   "compiles": 20,
   "distance": 1003,
   "last_problem": "sub_00000001403625B0: ours is 264 bytes, the original is 256"
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 10:23:10Z",
+  "released": "2026-12-27 10:50:36Z",
+  "reason": "debug is 0x140BF3790 (SKILLS_FindNextAuraTarget, Skills.cpp 1091): with an inlined wrapper taking coordinates, file and line, and the callee declared with 10 parameters, size is equal after the two accepted removals and only four argument set-ups are in another order (the two removed stores change the schedule); 24 forms alike",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "sub_00000001403625B0: ours is 269 bytes, the original is 256"
  }
 ]

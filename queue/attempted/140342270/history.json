@@ -9,5 +9,15 @@
   "distance": 1024,
   "last_problem": "ACT5Q5_SpawnAncientMonsters: ours is 626 bytes, the original is 602",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 10:23:10Z",
+  "released": "2026-12-27 10:50:36Z",
+  "reason": "with 0x140320CD0's matched body in the unit and argument 4 passed as 2, 0, a pointer, the game or the quest data, all bytes are equal except that the game pointer sits in r10 where the image has r9: the argument was absent when registers were chosen, and any value set in r9 occupies it; about 36 forms tried",
+  "compiles": 2,
+  "distance": 1024,
+  "last_problem": "ACT5Q5_SpawnAncientMonsters: ours is 629 bytes, the original is 602"
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "Panel_140612ED0::ResetLayout: ours is 241 bytes, the original is 234",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 10:23:10Z",
+  "released": "2026-12-27 10:50:36Z",
+  "reason": "debug is 0x141602730 (InputTextBoxWidget.cpp 102); passing the UI object to both tests keeps it in rax but then the panel sits in rcx; pointer/local/ref forms of the area, four places for the dirty flag and an extra local for the global change nothing (7 bytes: the original does not reload 0x141E076A8 after the width store)",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "Panel_140612ED0::ResetLayout: ours is 241 bytes, the original is 234"
  }
 ]
