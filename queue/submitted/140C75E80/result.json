@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C75E80",
+ "target": "sub_0000000140C75E80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UIPointStrc::D2UIPointStrc, D2UIRectStrc::D2UIRectStrc, D2UIRectStrc::D2UIRectStrc, D2UIRectStrc::GetPosition, D2UIRectStrc::GetSize, D2UIWidgetStrc::GetRectInline, D2UIWidgetStrc::GetSize, D2UIWidgetStrc::SetRect, Expand, StatCounter_140C9D2C0::Start, StatCounter_140C9D2C0::GetMax, SelectImage, SecondsToTime, CreateTooltip"
+ ],
+ "functions_verified": [
+  "0x0000000140C75E80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "39ae8bcc34877e4492ac91ca47fe8c28f1087a7e8424697f7698a0d38c3845da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:52:03",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
