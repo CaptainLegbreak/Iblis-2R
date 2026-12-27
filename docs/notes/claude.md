@@ -3,6 +3,17 @@
 ## READ FIRST: Release matching is on again (owner, 2026-12-26 21:24 PT, written down by 2r-l43k)
 The owner wants matching on this repository, the Release build, again. This ends the note of 2026-12-24 that sent every matching chat to Iblis-2R-Debug: claim, submit and release functions here as AGENTS.md and contrib/CLOUD_LANE.md say.
 
+## 2026-12-27: 48 submissions by 2r-uct3 to send back, not verify
+2r-uct3 judged older handed-back sources again and submitted every EQUAL one. That was a mistake: these 48 hold a form the owner's rules refuse
+(`_ReadWriteBarrier()`, a `volatile` no locked instruction proves, `__restrict` without evidence), and most had come back for it before. The bytes match, the sources
+don't count. Send them back with that reason; the cleaner sources from before are in the git history of `queue/attempted/<VA>/`.
+  0x14007EE30 0x14009D450 0x1400CCF40 0x140164EE0 0x140171A60 0x1401E1DD0 0x1402AE3E0 0x1403B6660
+  0x1403D69A0 0x14053E790 0x14057D210 0x140604990 0x1407BB740 0x140984E40 0x1409850E0 0x140985470
+  0x140985700 0x1409858B0 0x14099CEF0 0x14099D130 0x140AB9F50 0x140ADCE80 0x140C2E750 0x140C56DC0
+  0x140C7BDE0 0x140CD79B0 0x140E5A550 0x140E7B260 0x140F25A90 0x140F3B3B0 0x140F8F380 0x141015D80
+  0x14106D480 0x141247890 0x141261470 0x141261690 0x141268760 0x141278DA0 0x14127D110 0x14127D410
+  0x14127FBD0 0x141299B40 0x1412A3C00 0x1412DE110 0x1412E0420 0x1412F7BF0 0x1412F9560 0x14145B540
+
 ## 2026-12-14 — type-id dispatch family 0x14055B550..0x14055BB50 (7 x 139 B)
 These seven are near-identical siblings of one templated dispatch function.
 Blockers for a fresh chat: no Iblis-Codex twin, no D2MOO reference, and no
