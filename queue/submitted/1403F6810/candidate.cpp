@@ -66,9 +66,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     void* pMonStatsTxt;                     // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
-    D2PathInfoStrc* pPathInfo;              // 0x40
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    D2PathInfoStrc* pPathInfo;              // 0x38
 };
 struct D2UnitStrc
 {
@@ -98,10 +98,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
-    char unk0x2D4[0xCC4];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
+    char unk0x29C[0xCC4];
+    int nMonStatsTxtRecordCount;            // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
@@ -212,7 +212,7 @@ inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
         return false;
     if (pStatList->dwFlags >= 0)
         return false;
-    const unsigned int nBits = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30)[nState >> 5];
+    const unsigned int nBits = reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0)[nState >> 5];
     return (nBits & (1u << (nState & 31))) != 0;
 }
 
@@ -287,11 +287,10 @@ int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FA50
 int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0
 Registry_140244490* Events();   // 0x0000000140244490
 D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
-struct D2RoomStrc_1402E72C0;
-struct D2LogicalSubsetStrc;
-D2LogicalSubsetStrc* sub_00000001402E72C0(D2RoomStrc_1402E72C0* pDrlgRoom, int nX, int nY);   // 0x00000001402E72C0
+struct D2RoomCoordListStrc;
+D2RoomCoordListStrc* sub_00000001401F81F0(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001401F81F0
 int sub_0000000140314850(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pTile, int nMonsterId, int* pX, int* pY, int nFlags);   // 0x0000000140314850
-int UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkill, D2UnitStrc* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+int AITACTICS_UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkill, D2UnitStrc* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
 
 inline void STATLIST_AddUnitStat(D2UnitStrc* pUnit, int nStat, int nAmount, unsigned short nLayer)
 {
@@ -345,7 +344,7 @@ int sub_00000001403F6810(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     int nX;
     int nY;
-    void* pTile = sub_00000001402E72C0(reinterpret_cast<D2RoomStrc_1402E72C0*>(pRoom->data), UNITS_GetXPosition(pUnit) / 5, UNITS_GetYPosition(pUnit) / 5);
+    void* pTile = sub_00000001401F81F0(pRoom, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit));
     if (!sub_0000000140314850(pGame, pRoom, pTile, nMonsterId, &nX, &nY, 0))
         return 0;
     const int nTargetY = nY;
@@ -362,6 +361,6 @@ int sub_00000001403F6810(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc
             nHeal = nMaxLife - nLife;
         STATLIST_AddUnitStat(pUnit, 6, nHeal, 0);
     }
-    UseSkill(pGame, pUnit, 4, 184, nullptr, nTargetX, nTargetY, 0);
+    AITACTICS_UseSkill(pGame, pUnit, 4, 184, nullptr, nTargetX, nTargetY, 0);
     return 1;
 }

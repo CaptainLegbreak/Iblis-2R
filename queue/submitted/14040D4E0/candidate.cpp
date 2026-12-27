@@ -63,7 +63,7 @@ struct DamageCallbackRepeatHit : DamageCallbackObject
     D2SkillUseStrc tUse;                    // 0x08
     explicit DamageCallbackRepeatHit(D2SkillUseStrc tCaptured) : tUse(tCaptured) {}
     void Invoke() override;   // 0x000000014040E3D0
-    void GetLayout() const override;   // 0x000000014006C750
+    void GetLayout() const override;   // 0x0000000140066F60
     DamageCallbackObject* CopyTo(DamageCallbackStorage* pWhere) const override;   // 0x000000014040E3B0
     DamageCallbackObject* MoveTo(DamageCallbackStorage* pWhere) override;   // 0x000000014040E3B0
     void* GetCallable() override;   // 0x000000014005F0E0
@@ -195,7 +195,6 @@ bool sub_000000014040D4E0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillsTxt* pSk
     const unsigned char nSrcDam = pSkillsTxt->nHitClass ? pSkillsTxt->nHitClass : 0x80;
     const unsigned char nNextSrcDam = DATATBLS_ApplyRatio(nPercent, nSrcDam, 100);
     DamageCallbackStorage tCallback(D2SkillUseStrc{ nSkillId, nSkillLevel });
-    const int nParam = pSkillsTxt->dwParam_1E0;
     // The capture by value is inferred: it leaves the skill id's argument slot free, where the image saves a register.
     const auto Hit = [=](unsigned char nDam)
     {
@@ -204,7 +203,7 @@ bool sub_000000014040D4E0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillsTxt* pSk
     for (int i = 0; i < nHits; ++i)
     {
         const bool bFirst = i == 0;
-        Hit(nParam && bFirst ? nSrcDam : nNextSrcDam);
+        Hit(bFirst ? nSrcDam : nNextSrcDam);
         if (i)
         {
             if (D2DamageStrc* pDamage = SUNITDMG_FindDamage(pUnit, pTarget))
