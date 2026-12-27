@@ -92,6 +92,14 @@ struct D2UIRectStrc
     int nWidth;                             // 0x08
     int nHeight;                            // 0x0C
 };
+struct Widget;
+struct WidgetVector
+{
+    Widget** pData;
+    unsigned long long nSize;
+    Widget** begin() { return pData; }
+    Widget** end() { return pData + nSize; }
+};
 struct Widget
 {
     virtual void Slot0();
@@ -115,12 +123,12 @@ struct Widget
     bool visible;                           // 0x51
     bool bFitToParent;                      // 0x52
     char unk0x53[5];
-    Widget** ppChildren;                    // 0x58
-    unsigned long long nChildren;           // 0x60
+    WidgetVector tChildren;                 // 0x58
     char unk0x68[0x70 - 0x68];
     D2UIRectStrc tRect;                     // 0x70
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x00000001405F7C10
+// iblis: differs the same objects under the type names this unit uses
 WidgetType* sub_00000001405FC540();   // 0x00000001405FC540
 WidgetType* sub_0000000140C43750();   // 0x0000000140C43750
 // Finds the named descendant when its type is, or derives from, the wanted one.
@@ -189,29 +197,33 @@ struct OwnedVector_1405F89D0;
 Object_1405F8A90** sub_00000001405F89D0(OwnedVector_1405F89D0* pVector, Object_1405F8A90** ppWhere);   // 0x00000001405F89D0
 extern int g_0000000141C7909C;   // 0x0000000141C7909C
 
-__forceinline int CompareNames(const char* a, const char* b)
+__forceinline int CompareName(const char* szLeft, const char* szRight)
 {
-    int nB = static_cast<unsigned char>(*++b);
-    int nA = static_cast<unsigned char>(*a++);
-    while (nA && nA == nB)
+    int nLeft = (unsigned char)*szLeft++;
+    unsigned char cRight = (unsigned char)*szRight++;
+    int nRight = cRight;
+    while (nLeft)
     {
-        nA = static_cast<unsigned char>(*a++);
-        nB = static_cast<unsigned char>(*b++);
+        if (nLeft != nRight)
+            break;
+        char cLeft = *szLeft++;
+        nLeft = (unsigned char)cLeft;
+        nRight = (unsigned char)*szRight++;
     }
-    return nA - nB;
+    return nLeft - nRight;
 }
-__forceinline bool RemoveChild(Widget* pWidget, const char* szName)
+__forceinline bool IsSameName(const char* szLeft, const char* szRight) { return CompareName(szLeft, szRight) == 0; }
+__forceinline bool RemoveChild(WidgetVector& tChildren, const char* szName)
 {
-    Widget** const ppEnd = pWidget->ppChildren + pWidget->nChildren;
-    { Widget** pp = pWidget->ppChildren; while ( pp != ppEnd)
+    Widget** const ppEnd = tChildren.end();
+    for (Widget** pp = tChildren.begin(); pp != ppEnd; ++pp)
     {
-        if (CompareNames((*pp)->name, szName) == 0)
+        if (IsSameName((*pp)->name, szName))
         {
-            sub_00000001405F89D0(reinterpret_cast<OwnedVector_1405F89D0*>(&pWidget->ppChildren), reinterpret_cast<Object_1405F8A90**>(pp));
+            sub_00000001405F89D0(reinterpret_cast<OwnedVector_1405F89D0*>(&tChildren), reinterpret_cast<Object_1405F8A90**>(pp));
             return true;
         }
-         ++pp;
-    } }
+    }
     return false;
 }
 struct Extent
@@ -299,5 +311,5 @@ void MiniMenuPanel::OnLoaded()
         tWhere.y = nY;
         nX += GetSize(pButton).nWidth + m_buttonSpacing;
     }
-    RemoveChild(this, "MiniButtonTemplate");
+    RemoveChild(tChildren, "MiniButtonTemplate");
 }
