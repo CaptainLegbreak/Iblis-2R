@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:17:51Z",
+  "released": "2026-12-27 06:25:34Z",
+  "reason": "byte-equal in all 859 bytes (work source is final); waits only on argument 0 of 0x1406991A0 being added to the reviewed dropped arguments (the callee's solved source names it pUnused); line in docs/notes/claude.md",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator new, Allocate16, TextView_14003BEF0::TextView_14003BEF0, TextView_14003BEF0::TextView_14003BEF0, Pair_14003BEF0::Pair_14003BEF0, Pair_14003BEF0::Pair_14003BEF0, Compare, FindLink, Insert, InsertAll, UPair_14003BEF0::?$initializer_l",
+  "best": true
+ }
+]
