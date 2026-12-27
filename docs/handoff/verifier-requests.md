@@ -233,6 +233,11 @@ How it works:
 - 2026-12-27 05:43, 2r-l42k, `argument` (build 91923): `0x00000001401B22F0` argument 0 (rcx), the widget. The body (open) never reads it: each path writes rcx before its first use (from 0x141E076B0 at 0x1401B232E, or from the player
   index at 0x1401B2366). Three call sites, 0x14019BE55, 0x1401B2C1D and 0x1401DDACC: all set only rdx, and at the first two rcx still holds the item of the test before. The Debug build passes the widget there.
   build/ltcg_proved_args.json lists it. With the entry 0x1401B2B60 (432 bytes, a quick click on an inventory item) is byte-equal: `docs/handoff/lane42/waiting/1401B2B60.cpp`. The source passes the widget, as the Debug build does.
+- 2026-12-27 08:40, verifier, the argument requests of 2026-12-27. **Checked, waiting for the owner's yes** (nothing added yet, please don't submit on them): 0x140125EE0:0,2, 0x1400D0F20:3, 0x1402DFE80:0, 0x1400C6860:0,
+  0x1401B22F0:0, 0x14057D9D0:0, 0x1406991A0:0, and from 2r-uct3 0x140AC9AF0:1. Only direct calls reach these callees, none sets the argument and no callee reads it. With the entries in a private copy the eight waiting sources
+  are byte-equal; 0x1401118C0 is INCONSISTENT and can be put right now (0x1404D6780 returns Settings_1404D6780*).
+  Not proposed: 0x140140CC0:0 (the callee reads the byte back at 0x140140D41, so it isn't unused); 0x1413227B0:0 (it holds, but the source of 0x141322750 declares 0x141D205DA as std::atomic, and only plain moves write it);
+  0x140AE4750:5,7, 0x140AC00D0:2 and 0x140ACF8D0:7 (0x140AD3880 and 0x140ABF670 stay DIFF with them: 331 bytes for 341, and another callee at +0xED).
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
