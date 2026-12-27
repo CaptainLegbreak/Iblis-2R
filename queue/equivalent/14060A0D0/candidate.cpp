@@ -1,4 +1,13 @@
-unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 
 struct Widget;
 void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
@@ -38,12 +47,12 @@ struct Panel_14060A0D0
 // 0x000000014060A0D0
 void Panel_14060A0D0::OnMessage(Message_14060A0D0* pMessage)
 {
-    if (pMessage->nTarget == sub_000000014005FAB0("nputMessage", 0xAF64044C86023084ull) && bToggleable)
+    if (pMessage->nTarget == HashName("InputMessage") && bToggleable)
     {
-        const unsigned long long nRightClick = sub_000000014005FAB0("ightMouseButtonDown", 0xAF640F4C86024335ull);
+        const unsigned long long nRightClick = HashName("RightMouseButtonDown");
         UI_14060A0D0* pUI = g_0000000141E076A8;
         if (pMessage->nAction == nRightClick
-            || (g_0000000141DCF25F && pMessage->nAction == sub_000000014005FAB0("ontrollerActionBegin", 0xAF63FE4C86022652ull)
+            || (g_0000000141DCF25F && pMessage->nAction == HashName("ControllerActionBegin")
                 && !(pUI && pUI->bConsumed) && pMessage->pData->nButton == 7))
         {
             bToggled = !bToggled;
