@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014042FCE0",
+ "target": "sub_000000014042FCE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, UNITS_GetSeed, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, STATLIST_UnitGetStatValue, SKILLS_Calc, DATATBLS_ApplyRatio, SKILLS_GetUsedSkill, D2_Min, UNITS_SetAnimationFrame, UNITS_GetFrameCount, UNITS_SetFrameCount"
+ ],
+ "functions_verified": [
+  "0x000000014042FCE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x559",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5df03607f62c577c521bb2c732d253aeff11215d2ddcd42729522bebf664fe91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:11:53",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l22d",
+   "contributor": "claude",
+   "claimed": "2026-12-24 01:28:12Z",
+   "released": "2026-12-24 01:50:48Z",
+   "reason": "4.45: Left: register choice only, no order of the sums tried so far changes it.",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_000000014042FCE0: ours is 1399 bytes, the original is 1392",
+   "best": true
+  }
+ ]
+}

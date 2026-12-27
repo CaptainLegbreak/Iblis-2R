@@ -157,7 +157,7 @@ struct D2MonsterDataStrc
 struct D2UsedSkillStrc
 {
     char unk0x00[0x24];
-    int nCount;                             // 0x24
+    int nParam;                             // 0x24
     char unk0x28[0x4];
     int nTargetType;                        // 0x2C
     int nTargetId;                          // 0x30
@@ -183,10 +183,10 @@ struct D2UnitStrc
         D2StaticPathStrc* pStaticPath;      // 0x038
     };
     char unk0x40[0xC];
-    int dwFrameCount;                       // 0x4C
-    int dwFrameEnd;                         // 0x50
+    int n4C;                       // 0x4C
+    int n50;                         // 0x50
     char unk0x54[0x10];
-    int dwSequenceFrame;                    // 0x64
+    int nFrameCountPrecise;                    // 0x64
     char unk0x68[0x20];
     D2StatListStrc* stats;                  // 0x088
     char unk0x90[0x70];
@@ -279,14 +279,14 @@ struct Record_1401B7560
 };
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
-int MinDamage(unsigned char nVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bMastery);   // 0x000000014024BF80
-int MaxDamage(unsigned char nVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bMastery);   // 0x000000014024C1C0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int SKILLS_GetMinPhysDamage(unsigned char nVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bMastery);   // 0x000000014024BF80
+int SKILLS_GetMaxPhysDamage(unsigned char nVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bMastery);   // 0x000000014024C1C0
 int sub_000000014024CAB0(unsigned char nVersion, Object_1401B5340* pUnit, int nSkillId, int nSkillLevel);   // 0x000000014024CAB0
 int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FA50
-void SetStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
+void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);   // 0x0000000140369EF0
-void sub_000000014036A060(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x000000014036A060
+void D2GAME_RollPhysicalDamage(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x000000014036A060
 void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x000000014034D310
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x000000014034EBA0
 
@@ -303,6 +303,23 @@ inline int D2_Min(int a, int b)
     return a < b ? a : b;
 }
 
+inline void UNITS_SetAnimationFrame(D2UnitStrc* pUnit, int nFrame)
+{
+    pUnit->n4C &= 0xFF;
+    pUnit->n4C += nFrame << 8;
+    pUnit->n50 = pUnit->n4C;
+}
+
+inline int UNITS_GetFrameCount(const D2UnitStrc* pUnit)
+{
+    return pUnit->nFrameCountPrecise >> 8;
+}
+
+inline void UNITS_SetFrameCount(D2UnitStrc* pUnit, int nFrames)
+{
+    pUnit->nFrameCountPrecise = nFrames * 256;
+}
+
 // One strike of a sequence at the target that the skill keeps: it heals the unit by a part of the damage, and starts the sequence again while strikes are left.
 // 0x000000014042FCE0
 int sub_000000014042FCE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
@@ -316,17 +333,17 @@ int sub_000000014042FCE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     D2UnitStrc* pTarget = sub_000000014032BC80(pGame, pUsedSkill->nTargetType, pUsedSkill->nTargetId);
     if (!pTarget)
         return 0;
-    if (!sub_000000014023C6E0(pUnit, pTarget, 0, nullptr))
+    if (!UNITS_IsInMeleeRange(pUnit, pTarget, 0, nullptr))
         return 0;
-    int nCount = pUsedSkill->nCount;
+    int nParam = pUsedSkill->nParam;
     long long bHit = 0;
     D2DamageStrc tDamage = {};
     
     if (UNITS_GetSeed(pUnit))
     {
-        const int nMinDamage = MinDamage(pGame->nItemsTxtVersion, pUnit, nSkillId, nSkillLevel, 1) >> 8;
-        const int nMaxDamage = MaxDamage(pGame->nItemsTxtVersion, pUnit, nSkillId, nSkillLevel, 1) >> 8;
-        sub_000000014036A060(pUnit, &tDamage, nSkillId, nSkillLevel);
+        const int nMinDamage = SKILLS_GetMinPhysDamage(pGame->nItemsTxtVersion, pUnit, nSkillId, nSkillLevel, 1) >> 8;
+        const int nMaxDamage = SKILLS_GetMaxPhysDamage(pGame->nItemsTxtVersion, pUnit, nSkillId, nSkillLevel, 1) >> 8;
+        D2GAME_RollPhysicalDamage(pUnit, &tDamage, nSkillId, nSkillLevel);
         sub_0000000140369EF0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Damage_140369EF0*>(&tDamage), nSkillId, nSkillLevel);
         
         tDamage.aDamage[12] = 2 * (nMinDamage + SEED_RollLimitedRandomNumber(UNITS_GetSeed(pUnit), nMaxDamage - nMinDamage));
@@ -336,19 +353,18 @@ int sub_000000014042FCE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         tDamage.wResultFlags = 1;
         const int nPercent = SKILLS_Calc(pGame, pUnit, pSkillsTxt->aCalcs[2], nSkillId, nSkillLevel);
         const int nLife = STATLIST_UnitGetStatValue(pUnit, 6, 0) + DATATBLS_ApplyRatio(tDamage.aDamage[4], nPercent, 100);
-        SetStat(reinterpret_cast<Unit*>(pUnit), 6, D2_Min(nLife, STATLIST_GetMaxLifeFromUnit(pUnit)), 0);
+        STATLIST_SetUnitStat(reinterpret_cast<Unit*>(pUnit), 6, D2_Min(nLife, STATLIST_GetMaxLifeFromUnit(pUnit)), 0);
         SUNITDMG_ExecuteEvents(pGame, pUnit, pTarget, 1, &tDamage);
         if (!STATLIST_UnitGetStatValue(pTarget, 6, 0))
             tDamage.wResultFlags |= 2;
         bHit = 1;
         SUNITDMG_ExecuteMissileDamage(pGame, pUnit, pTarget, &tDamage);
-        --nCount;
-        if (nCount > 0)
+        --nParam;
+        if (nParam > 0)
         {
-            pUsedSkill->nCount = nCount;
-            pUnit->dwFrameCount = (pUnit->dwFrameCount & 0xFF) + (pSkillsTxt->nSequenceStart << 8);
-            pUnit->dwFrameEnd = pUnit->dwFrameCount;
-            pUnit->dwSequenceFrame = ((pUnit->dwSequenceFrame >> 8) + 1) * 256;
+            pUsedSkill->nParam = nParam;
+            UNITS_SetAnimationFrame(pUnit, pSkillsTxt->nSequenceStart);
+            UNITS_SetFrameCount(pUnit, UNITS_GetFrameCount(pUnit) + 1);
         }
     }
     return bHit;
