@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:41:57Z",
+  "released": "2026-12-27 09:55:47Z",
+  "reason": "near miss 45.5 after 90 variants: the image loads each next byte into eax and copies it to r11, ours loads r11 directly; best source kept",
+  "compiles": 1,
+  "distance": 1068,
+  "last_problem": "sub_0000000140B57100: ours is 404 bytes, the original is 472",
+  "best": true
+ }
+]
