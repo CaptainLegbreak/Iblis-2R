@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413AB450",
+ "target": "sub_00000001413AB450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasContext, GetMessageRoom, min, Encrypt"
+ ],
+ "functions_verified": [
+  "0x00000001413AB450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1e3560edf204cd40b13e272da004e6958d5b94e8406347e88a90f71581d1e1dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:04:24",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:20:17Z",
+   "released": "2026-12-22 18:33:47Z",
+   "reason": "same size, 43 bytes: stack store order",
+   "compiles": 10,
+   "distance": 28,
+   "last_problem": "Context_1413AB920::sub_00000001413AB450: 43 byte(s) differ, first at +0xdf: ours 8b 46 64 89 44 24 50 48 / original 48 8d 04 2f 48 89 44 24",
+   "best": true
+  }
+ ]
+}
