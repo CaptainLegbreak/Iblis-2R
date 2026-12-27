@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AAD550",
+ "target": "sub_0000000140AAD550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_140AAD550::Link_140AAD550, List_140AAD6B0::List_140AAD6B0, Table_140AAD6B0::Table_140AAD6B0, Table_140AAD6B0::~Table_140AAD6B0, Coder_140AAD550::Coder_140AAD550, BitOutput_140AAD550::BitOutput_140AAD550, Type_140AAD550::Type_140AAD550, ?0??sub_0000000140AAD550::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140AAD550",
+  "0x0000000140AAD6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "36684afcc279aed19d24e128b43d09774f25986779fae6446df0aa56a106d595",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:10:16",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": []
+}
