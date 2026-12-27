@@ -1,5 +1,5 @@
 // Source: DrlgRoom.cpp CollectNearRooms, SortRoomListByPosition, InitNearRooms.
-// Modern pointer-array storage and level dirty flag are visible local extensions.
+// Modern pointer-array storage is a visible local extension.
 typedef unsigned long long U64;
 struct Room; struct Coord { int x,y,w,h; };
 struct Level { char pad0[4]; unsigned flags; char pad8[8]; Room* first; char pad18[0x1E0]; int id; };
@@ -42,8 +42,6 @@ void sub_0000000140280F00(unsigned char version,Room* room)
     if(!Town(room->level->id)){
         for(U64 i=0;i<room->near.count;++i){
             if(Town(room->near.data[i]->level->id)){
-                unsigned flags=room->flags;
-                if(!(flags&0x800000))room->level->flags|=0x40;
                 room->flags|=0x800000;
                 return;
             }

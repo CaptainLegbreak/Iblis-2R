@@ -13,7 +13,7 @@ struct Allocator_14027DE10
 };
 struct Element_14027DE10
 {
-    unsigned long long aWords[8];
+    unsigned long long aWords[7];
 };
 struct Array_14027DE10
 {

@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -31,14 +29,9 @@ unsigned char sub_00000001402276D0(Item_1402276D0* pItem);   // 0x00000001402276
 
 inline unsigned int CheckItemFlag_140502FF0(Item_1402276D0* pItem, unsigned int dwFlag)
 {
+    if (!pItem->pItemData)
+        return 0;
     return pItem->pItemData->dwItemFlags & dwFlag;
-}
-
-inline Record_140214DE0* GetItemRecord_140502FF0(Item_1402276D0* pItem)
-{
-    if (pItem && pItem->nUnitType == 4)
-        return sub_0000000140214DE0(pItem->nVersion, pItem->nClassId);
-    return nullptr;
 }
 
 // For an item with flag 0x400000 whose record kind is 5, 6 or 7, or kind 10 with code 0x46 or 0x6A, returns 2 when
@@ -50,8 +43,6 @@ int sub_0000000140502FF0(const int* pDefault, Item_1402276D0* pItem)
     if (pItem && pItem->nUnitType == 4 && pItem->pItemData)
     {
         unsigned int dwFlags = CheckItemFlag_140502FF0(pItem, 0x400000);
-        // non-original: compiler barrier, keeps the original order of the statements around it
-        _ReadWriteBarrier();
         if (!dwFlags)
             return nResult;
         Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->nVersion, pItem->nClassId);
@@ -64,9 +55,10 @@ int sub_0000000140502FF0(const int* pDefault, Item_1402276D0* pItem)
             break;
         case 10:
         {
-            Record_140214DE0* pOther = GetItemRecord_140502FF0(pItem);
-            if (!pOther)
+            if (pItem->nUnitType != 4)
                 return nResult;
+            Record_140214DE0* pOther = sub_0000000140214DE0(pItem->nVersion, pItem->nClassId);
+            D2_ASSERT(pOther);
             unsigned short nCode = *reinterpret_cast<unsigned short*>(&pOther->data[0x12E]);
             if (nCode != 0x46 && nCode != 0x6A)
                 return nResult;

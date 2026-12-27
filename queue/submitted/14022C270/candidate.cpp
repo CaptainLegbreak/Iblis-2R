@@ -1,5 +1,6 @@
 // iblis: std:c++17
 #include <emmintrin.h>
+#include "D2Assert.h"
 
 struct Unit;
 struct Link_14022C270
@@ -122,8 +123,7 @@ __forceinline int Keep(int n) { return _mm_cvtsi128_si32(_mm_cvtsi32_si128(n)); 
 inline int ITEMS_GetItemType(Unit* pItem)
 {
     Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->nItemsTxtVersion, pItem->nClassId);
-    if (!pRecord)
-        return -1;
+    D2_ASSERT(pRecord);
     return pRecord->wType;
 }
 inline bool ITEMS_CheckTypeFlag(Unit* pItem)

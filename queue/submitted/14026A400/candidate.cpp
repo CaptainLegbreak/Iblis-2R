@@ -18,9 +18,9 @@ void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2Bin
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
 struct Array_1400A5B80;
 void sub_00000001400A5B80(Array_1400A5B80* pThis, Array_1400A5B80* pOther);   // 0x00000001400A5B80
-struct Tables{char beforeNames[0x1988];D2VectorStrc names[3];};
+struct Tables{char beforeNames[0x1950];D2VectorStrc names[3];};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
-// iblis: differs actual16B dataset slots and current three24B word-vector fields at1988.
+// iblis: differs actual16B dataset slots and current three24B word-vector fields at1950.
 unsigned short sub_00000001401F88B0(const char*); // 0x00000001401F88B0
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140B3AC60();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
 // 0x000000014026A400

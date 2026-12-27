@@ -309,8 +309,6 @@ struct CommunityPanel
     char unk0x1A8[0x1898];
     String_1400357E0 tCondition;            // 0x1A40
 };
-struct Registry_140B8B7B0;
-Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 bool sub_0000000140B88AA0(const String_1400357E0* pName, bool bDefault);   // 0x0000000140B88AA0
 struct Object_140C4D2B0;
 void sub_00000001405FECC0(Object_140C4D2B0* pObject);   // 0x00000001405FECC0
@@ -339,7 +337,7 @@ inline bool HasText(const String_1400357E0* pText)
 }
 inline bool IsSet(const String_1400357E0* pName)
 {
-    return sub_0000000140B8B7B0(), sub_0000000140B88AA0(pName, false);
+    return sub_0000000140B88AA0(pName, false);
 }
 inline bool HasLink(const String_1400357E0* pCondition, const String_1400357E0* pLink, const LabelButton* pButton, const TextLabel* pBody)
 {
