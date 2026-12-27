@@ -57,9 +57,7 @@ inline unsigned int UNITS_GetVersion(Unit* pUnit)
 }
 inline unsigned char GetPlayerVersion()
 {
-    if (GetPlayer())
-        return UNITS_GetVersion(GetPlayer());
-    return g_0000000141C78ABF;
+    return GetPlayer() ? (unsigned char)UNITS_GetVersion(GetPlayer()) : g_0000000141C78ABF;
 }
 inline void RefreshPlayerItems()
 {
