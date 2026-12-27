@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409EBB80",
+ "target": "Device_1409EBB80::CreateSwapChainTexture",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Error_1409D5910::Error_1409D5910, TextureDesc_1409EBB80::TextureDesc_1409EBB80"
+ ],
+ "functions_verified": [
+  "0x00000001409EBB80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fd14d2781bebcd23269cf538bd7823079e5bf57edc370b946251804852114e56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:09:04",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": []
+}
