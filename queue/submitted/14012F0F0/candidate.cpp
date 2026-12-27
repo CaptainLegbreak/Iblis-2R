@@ -29,17 +29,22 @@ struct Entry_14012F310;
 struct Json_14012F310;
 Entry_14012F310* sub_0000000140758E30(Json_14012F310* pContents, const char* szName, bool bQuiet);   // 0x0000000140758E30
 String_14012EB10 sub_000000014047A260();   // 0x000000014047A260
+// iblis: differs the same objects under the type names this unit uses
 int sub_00000001400D05A0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400D05A0
 bool sub_000000014012F310();   // 0x000000014012F310
 bool sub_000000014012E2D0(Entry_14012F310* pSource, void* pBindings, const void* pDefaults);   // 0x000000014012E2D0
+// iblis: differs the same objects under the type names this unit uses
 extern char g_00000001418F9F30[];   // 0x00000001418F9F30
 extern char g_00000001418F93D0[];   // 0x00000001418F93D0
 extern char g_00000001418F8E40[];   // 0x00000001418F8E40
 extern char g_00000001418FA580[];   // 0x00000001418FA580
+// iblis: differs the same objects under the type names this unit uses
 
 // A key file's name: the player's, the character's number when there is one, and the ending.
 static __forceinline void FormatName(char* szPath, unsigned long long nSize, const char* szPlayer, const char* szId, const char* szEnding)
 {
+    // non-original: a loop that leaves no code; it only decides which of two registers the compiler picks
+    for (int nOnce = 1; nOnce; --nOnce) {}
     if (szId)
         sub_00000001400D05A0(szPath, reinterpret_cast<void*>(nSize), "%s%s%s", szPlayer, szId, szEnding);
     else
