@@ -1,5 +1,6 @@
 // Points two units at each other: each one's data records the other's position and the corner of the other's room.
 #include "D2Assert.h"
+#include <cstring>
 
 struct D2DynamicPathStrc { unsigned short wOffsetX, wPosX, wOffsetY, wPosY; };
 
@@ -51,19 +52,32 @@ struct D2UnitStrc
 
 struct D2DrlgCoordsStrc
 {
-    int nPosX;
-    int nPosY;
-    int nWidth;
-    int nHeight;
+    int nSubtileX;                                     // +0x00
+    int nSubtileY;                                     // +0x04
+    int nSubtileWidth;                                 // +0x08
+    int nSubtileHeight;                                // +0x0C
+    int nTileX;                                        // +0x10
+    int nTileY;                                        // +0x14
+    int nTileWidth;                                    // +0x18
+    int nTileHeight;                                   // +0x1C
 };
 
 struct D2ActiveRoomStrc
 {
-    char unk0x00[0x90];
-    D2DrlgCoordsStrc tCoords;                          // +0x90
+    char unk0x00[0x80];
+    D2DrlgCoordsStrc tCoords;                          // +0x80
 };
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+
+static inline void DUNGEON_GetRoomCoordinates(const D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords)
+{
+    D2_ASSERT(pCoords);
+    if (!pRoom)
+        memset(pCoords, 0, sizeof(*pCoords));
+    else
+        memcpy(pCoords, &pRoom->tCoords, sizeof(*pCoords));
+}
 
 inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->wPosX;}
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->wPosY;}
@@ -109,16 +123,17 @@ void sub_000000014032D2D0(D2UnitStrc* pUnit, D2UnitStrc* pOther)
     pOther->pUnitData->nTargetX = UNITS_GetXPosition(pUnit);
     pOther->pUnitData->nTargetY = UNITS_GetYPosition(pUnit);
 
+    D2DrlgCoordsStrc tCoords;
     if (D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOther))
     {
-        const D2DrlgCoordsStrc& tCoords = pRoom->tCoords;
-        pUnit->pUnitData->nRoomX = tCoords.nPosX;
-        pUnit->pUnitData->nRoomY = tCoords.nPosY;
+        DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
+        pUnit->pUnitData->nRoomX = tCoords.nTileX;
+        pUnit->pUnitData->nRoomY = tCoords.nTileY;
     }
     if (D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit))
     {
-        const D2DrlgCoordsStrc& tCoords = pRoom->tCoords;
-        pOther->pUnitData->nRoomX = tCoords.nPosX;
-        pOther->pUnitData->nRoomY = tCoords.nPosY;
+        DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
+        pOther->pUnitData->nRoomX = tCoords.nTileX;
+        pOther->pUnitData->nRoomY = tCoords.nTileY;
     }
 }

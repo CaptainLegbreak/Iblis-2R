@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014032D2D0",
+ "target": "sub_000000014032D2D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DUNGEON_GetRoomCoordinates, PATH_GetXPosition, PATH_GetYPosition, UNITS_GetXPosition, UNITS_GetYPosition"
+ ],
+ "functions_verified": [
+  "0x000000014032D2D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x151",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x177",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "da50e045923dab5a536ae7ac5500070582fb913795d0c975d9c7f6a131947a2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:41:54",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:46:56Z",
+   "released": "2026-12-22 11:53:55Z",
+   "reason": "2r-c9q2: pairs two units: D2_ASSERT both, each unit's data (+0x10) gets the other's UNITS_GetX/YPosition at +0x2C/+0x30 and the other's room's +0x90/+0x94 (from UNITS_GetRoom) at +0x24/+0x28. Attached source is equal except the two room-coordinate copies: the original loads the 16 bytes at room+0x90 into xmm1 after loading the unit data pointer and stores them with movd / psrldq 4 / movd; ours (struct local of 4 ints, also unsigned, nested D2CoordStrc, float, memcpy copy) gives movups xmm0 + movq rcx / shr 32. 405 vs 391.",
+   "compiles": 7,
+   "distance": 1014,
+   "last_problem": "sub_000000014032D2D0: ours is 405 bytes, the original is 391",
+   "best": true
+  },
+  {
+   "chat": "2r-l36k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:29:57Z",
+   "released": "2026-12-24 08:31:38Z",
+   "reason": "room coordinate copy shape and frame size; see NOTES.md",
+   "compiles": 15,
+   "distance": 1006,
+   "last_problem": "sub_000000014032D2D0: ours is 405 bytes, the original is 391",
+   "best": true
+  }
+ ]
+}
