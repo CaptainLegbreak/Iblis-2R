@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402BE6C0",
+ "target": "sub_00000001402BE6C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, dbg_140B81580::sub_0000000140B81580, dbg_140B83880::sub_0000000140B81580, dbg_140B83880::sub_0000000140B83880, dbg_140B839C0::sub_0000000140B839C0, dbg_140B818B0::sub_0000000140B83880, dbg_140B818B0::sub_0000000140B839C0, dbg_140B818B0::sub_0000000140B818B0, dbg_140B62500::sub_0000000140B818B0, dbg_140B62500::sub_0000000140B62500, dbg_140B85230::sub_0000000140B818B0, dbg_140B85230::sub_0000000140B85230, dbg_140B85170::sub_0000000140B85230, dbg_140B85170::sub_0000000140B85170, sub_0000000140B62500, sub_0000000140B85170"
+ ],
+ "functions_verified": [
+  "0x00000001402BE6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "abe17ad38b57f9fe13a2c9ed93038240300d99a95d78462693fe15db6b37762b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:57:29",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 01:21:37",
+   "released": "2026-12-20 01:30:15",
+   "reason": "Complete primary road ports; three bounded source-width/helper bodies each, broad IR and register phases remain. See NOTES.md.",
+   "compiles": 4,
+   "distance": 1038,
+   "last_problem": "sub_00000001402BE6C0: ours is 785 bytes, the original is 839",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

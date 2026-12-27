@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140227760",
+ "target": "sub_0000000140227760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140382210::sub_0000000140382210, dbg_14064A100::sub_000000014064A100, dbg_140924590::DataTablesGetInstance, dbg_1406460D0::sub_0000000140382210, dbg_1406460D0::sub_000000014064A100, dbg_1406460D0::DATATBLS_GetDataTables, dbg_1406460D0::DataTablesGetNumItemUICategories, dbg_140A5FE80::sub_0000000140A5FE80, DataTablesGetNumItemUICategories, Call_sub_0000000140226B90, sub_0000000140A5FE80"
+ ],
+ "functions_verified": [
+  "0x0000000140227760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "aab3ad98eb4f9b27a84da546f5fab1749f65902e770d2def8ac430bd6c3dcbb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:10:10",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:27:10",
+   "released": "2026-12-16 22:29:51",
+   "reason": "color fallback: assignment187 normalized vs183 with extra itemR9 copy/colorEDX; earlyreturn170 shares epilogue; table helper variants rejected",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_0000000140227760: ours is 220 bytes, the original is 183",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

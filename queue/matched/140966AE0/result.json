@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140966AE0",
+ "target": "sub_0000000140966AE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001431FCE20, sub_00000001431FD090"
+ ],
+ "functions_verified": [
+  "0x0000000140966AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "63ebcb64b7f34dfe85e690ddd3ffaac123c73074d7fae6eaa503ecd85af8d84a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:52:48",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:09:16",
+   "released": "2026-12-16 19:17:39",
+   "reason": "Window stream270 vs280; correct callbacks/size validation, zero/start/error registers and shrinkwrapped saves differ after8 variants.",
+   "compiles": 8,
+   "distance": 1010,
+   "last_problem": "sub_0000000140966AE0: ours is 270 bytes, the original is 280",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

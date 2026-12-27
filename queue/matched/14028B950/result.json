@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028B950",
+ "target": "MONSTERS_GetHirelingResurrectionCost",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1404AA3B0::sub_00000001404AA3B0, dbg_1409F4E40::UNITS_GetStatListEx, dbg_1409F3830::UnitGetGameVersion, dbg_140912380::UNITS_GetStatListEx, dbg_140912380::UNITS_GetDataSet, dbg_140912380::Call_sub_00000001400DD5D0, dbg_140912380::Call_sub_000000014020BB70, dbg_140912380::StatsGetCurrentStat, bcMax, StatsGetCurrentStat, UnitGetGameVersion, Call_sub_000000014026DD20"
+ ],
+ "functions_verified": [
+  "0x000000014028B950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "76ad98aaffc5cfbb1575b15a2cc1f4d980616f5f5d574954e2273586c33df863",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:37:25",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:49:11",
+   "released": "2026-12-17 07:51:57",
+   "reason": "Three probes:cached stats pointer makes exact prefix;208/native210 remaining row mult/div/limit register roles and common clamp vs branch-sunk clamp. See NOTES.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014028B950: ours is 208 bytes, the original is 210",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

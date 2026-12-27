@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402E9FE0",
+ "target": "sub_00000001402E9FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14057B090::sub_000000014057B090, dbg_140BE1320::sub_0000000140BE1320, sub_000000014057B090, sub_0000000140BE1320"
+ ],
+ "functions_verified": [
+  "0x00000001402E9FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6489a6924861aa0cf052770c084fa5bf6fd324057e65d755e9e96eab5cc58252",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:35:33",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:46:29",
+   "released": "2026-12-13 09:51:47",
+   "reason": "original recomputes the store in 16-bit math and multiplies by 0x100 through a register, plus an unneeded rbx save: late LTCG inlining artifacts. Logic in NOTES.",
+   "compiles": 1,
+   "distance": 1033,
+   "last_problem": "sub_00000001402E9FE0: ours is 70 bytes, the original is 103",
+   "best": true
+  },
+  {
+   "chat": "2r-w4zu",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the source has something the original cannot have had: line 37: warning C4189: 'nLocal1': local variable is initialized but not referenced",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

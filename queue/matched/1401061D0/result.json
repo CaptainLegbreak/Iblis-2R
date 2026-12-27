@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401061D0",
+ "target": "sub_00000001401061D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetGameVersion, UnitGetClass, UnitGetType, PathGetX, PathGetY, UnitGetGameX, UnitGetGameY, MissileGetSkill, MissileGetSkillLevel, GetUnitCastId, GetMotion, MotionSetBounce, MotionSetDuration, MotionClearDuration"
+ ],
+ "functions_verified": [
+  "0x00000001401061D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "124adf4c1ded4ec55e740a0804556dd2efc739f8b600f729b168127b667b6352",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:57:48",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:06:29",
+   "released": "2026-12-19 18:10:48",
+   "reason": "Four complete bodies635/618/620/641 vs635; full620 native instruction identity outside sole15B Skill/Level duplicate data-null load. Positive-frame Max +real acceleration snapshot makes entire ballistic/motion tail exact; no forced reload qualifiers.",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_00000001401061D0: ours is 641 bytes, the original is 635",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}

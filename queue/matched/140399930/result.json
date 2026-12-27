@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140399930",
+ "target": "sub_0000000140399930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetDynamicPath, UNITS_GetClientX, UNITS_GetClientY, COLLISION_SetCellMask, COLLISION_SetMask"
+ ],
+ "functions_verified": [
+  "0x0000000140399930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x105",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f75f9b024b79063873ae54dde9c165692448d3b25b47f4c98855c15e4e508290",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:38:50",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:13:44",
+   "released": "2026-12-18 18:16:49",
+   "reason": "Actualsource308normalized/native315; type/path EAX/RCX vsECX/RDX loses native7B earlytail/switch phase. Full cellmask exactshape; IsMoving and positive dynamicaccessors inert3probes. No padding/flags.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_0000000140399930: ours is 322 bytes, the original is 315",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 09:12:00"
+}
