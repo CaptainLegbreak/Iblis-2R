@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CAA80",
+ "target": "Device_1409CAA80::CreateBuffer",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, PackedBufferDesc_1409CAA80::Pack, PackedBufferDesc_1409CAA80::PackedBufferDesc_1409CAA80, Buffer_1409CAA80::Buffer_1409CAA80, Device_1409CAA80::MakeResult, Device_1409CAA80::DestroyBuffer, SafeRelease_1409CAA80, SafeRelease_1409CAA80, IsClear_1409CAA80, Max_1409CAA80, FillDesc_1409CAA80, <lambda_0310e9c759fab9d4332e3efe4aadacb6>::operator(), <lambda_0310e9c759fab9d4332e3efe4aadacb6>::<lambda_0310e9c759fab9d4332e3efe4aadacb6>, V<lambda_0310e9c759fab9d4332e3efe4aadacb6>::?$Guard_1409CAA80::?$Guard_1409CAA80, V<lambda_0310e9c759fab9d4332e3efe4aadacb6>::?$Guard_1409CAA80::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409CAA80",
+  "0x00000001409D6090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4592c877e3be3a580e47c5c9c277961290ecff5b56f5c71c554ae10397497676",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:44:02",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
