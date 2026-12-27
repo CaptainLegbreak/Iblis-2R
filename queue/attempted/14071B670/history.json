@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:18:29Z",
+  "released": "2026-12-27 08:44:00Z",
+  "reason": "58 of 299 lines: SIMD capsule code; try literal constants (_mm_set1_ps) for the globals that sit in the image's constant pool, and static for the named ones",
+  "compiles": 30,
+  "distance": 1002,
+  "last_problem": "sub_000000014071B670: ours is 1106 bytes, the original is 1108",
+  "best": true
+ }
+]

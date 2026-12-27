@@ -19,5 +19,16 @@
   "distance": 1008,
   "last_problem": "sub_14076FB90+0x288: sub_000000014076FF00 is marked 0x14076ff00 but the original uses 0x14077e204",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:46:05Z",
+  "released": "2026-12-27 08:44:00Z",
+  "reason": "two lines left: the image has one shared tail (jump) where ours keeps two copies; tried the call once after the if, early returns, else order",
+  "compiles": 18,
+  "distance": 1007,
+  "last_problem": "sub_000000014076FB90: ours is 880 bytes, the original is 872",
+  "best": true
  }
 ]
