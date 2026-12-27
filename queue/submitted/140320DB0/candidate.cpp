@@ -243,7 +243,7 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char p000[0x38];
+    char p000[0x30];
     D2AiControlStrc* pAiControl;            // 0x038
 };
 struct D2Act5Quest1Strc
@@ -264,7 +264,7 @@ struct D2Act5Quest3Strc
     bool bNihlathakSpawned;                 // 0x093
     int nDrehyaGUID;                        // 0x094
     char p098[0x4];
-    int nNihlathakGUID;                     // 0x09C
+    int nNihlathakMonsterInTownGUID;                     // 0x09C
     char p0A0[0x68];
     D2MapAIStrc* pDrehyaMapAI;              // 0x108
     D2MapAIStrc* pNihlathakMapAI;           // 0x110
@@ -273,6 +273,7 @@ struct D2Act5Quest3Strc
 };
 
 D2MapAIStrc* sub_00000001402A1120(void* pPath);   // 0x00000001402A1120
+// iblis: differs the same objects under the type names this unit uses
 
 inline D2AiControlStrc* MONSTERS_GetAiControl(D2UnitStrc* pUnit)
 {
@@ -317,7 +318,7 @@ inline void ACT5Q3_SetNihlathakPath(D2GameStrc* pGame, void* pPath)
     D2MapAIStrc* pMapAI = pQuestDataEx->pNihlathakMapAI = sub_00000001402A1120(pPath);
     if (!pQuestDataEx->bNihlathakSpawned)
         return;
-    D2UnitStrc* pUnit = SUNIT_GetServerUnit(pQuestData->pGame, 1, pQuestDataEx->nNihlathakGUID);
+    D2UnitStrc* pUnit = SUNIT_GetServerUnit(pQuestData->pGame, 1, pQuestDataEx->nNihlathakMonsterInTownGUID);
     if (pUnit && pMapAI && pMapAI->pPosition && !pQuestDataEx->bNihlathakMapAISet)
     {
         MONSTERS_GetAiControl(pUnit)->pMapAI = pMapAI;
@@ -344,13 +345,14 @@ inline void ACT5Q3_SetDrehyaPath(D2GameStrc* pGame, void* pPath)
     }
 }
 
+inline unsigned int UNITS_GetClassId(D2UnitStrc* p) { if (!p) return 0xFFFFFFFF; return p->dwClassId; }
 // Hands the walk path of a preset object to the Act 5 quest character that uses it.
 // 0x0000000140320DB0
 void QUESTS_SetObjectPath(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pPath)
 {
     if (!pUnit || pUnit->dwUnitType != 2)
         return;
-    switch (pUnit->dwClassId)
+    switch (UNITS_GetClassId(pUnit))
     {
     case 543:
         ACT5Q1_SetLarzukPath(pGame, pPath);
