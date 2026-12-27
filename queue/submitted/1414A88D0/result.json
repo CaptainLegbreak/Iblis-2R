@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A88D0",
+ "target": "JsonValue_1412DD920::resolveIndex",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], operator new, std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Adjust_manually_vector_aligned, std::_Container_base0::_Orphan_all, std::_Iterator_base0::_Adopt, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, GetAllocator, valueAllocator, CZString::CZString, CZString::operator<, CZString::operator==, JsonValue_1412DD920::JsonValue_1412DD920, JsonValue_1412DD920::operator=, JsonValue_1412DD920::swap, $$CBVCZString::U?$pair::U?$_Tree_node::?$allocator::?$allocator, $$CBVCZString::U?$pair::U?$_Tree_node::?$allocator::allocate, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, VCZString::V?$_Tmap_traits::?$_Tree::?$_Tree, VCZString::V?$_Tmap_traits::?$_Tree::~?$_Tree, VCZString::V?$_Tmap_traits::?$_Tree::end, VCZString::V?$_Tmap_traits::?$_Tree::lower_bound, VCZString::V?$_Tmap_traits::?$_Tree::_Alloc_sentinel_and_proxy, VCZString::V?$_Tmap_traits::?$_Tree::_Getcomp, VCZString::V?$_Tmap_traits::?$_Tree::_Getal, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::?$less::operator(), $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::?$_Tree_val, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, VCZString::U?$less::?$_Compressed_pair::_Get_first, VCZString::?$map::?$map, swap, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator*, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator==, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator!=, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::operator*, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, ??_G?$pair@$$CBVCZString@@VJsonValue_1412DD920@@@std@@QEAAPEAXI@Z, ?0AEAVCZString, _Find_lower_bound, _Erase_head, ?0AEBU?$less, ?0$$V, addressof, _Buyheadnode, move, forward, forward, _Kfn, _Erase_tree, _Freenode0, forward, forward, _Construct_in_place, addressof, _Get_size_of_n, _Allocate, exchange, _Freenode, _Destroy_in_place, addressof, _Voidify_iter, forward, _Allocate_manually_vector_aligned, _Deallocate, addressof, destroy, ?0???$?0AEAVCZString::dtor$0, ?0???0JsonValue_1412DD920::dtor$0, JsonValue_1412DD920::?0??resolveIndex::dtor$0, JsonValue_1412DD920::?0??resolveIndex::dtor$1, JsonValue_1412DD920::?0??resolveIndex::dtor$2, JsonValue_1412DD920::?0??resolveIndex::dtor$7"
+ ],
+ "functions_verified": [
+  "0x00000001414A7F20",
+  "0x00000001414A7F90",
+  "0x00000001414A88D0",
+  "0x00000001414A8B40",
+  "0x000000014151DAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4fabcf3852cfea95810b01bccf0ef1e5e83f5f2d30dc2b1ec2ea31786e61ad62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:32:53",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
