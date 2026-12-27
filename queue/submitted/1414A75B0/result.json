@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414A75B0",
+ "target": "resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], operator new, std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Container_base0::_Orphan_all, std::_Container_base0::_Alloc_proxy, std::_Container_base12::_Orphan_all, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, GetAllocator, ErrorInfo_1414A75B0::ErrorInfo_1414A75B0, ErrorInfo_1414A75B0::~ErrorInfo_1414A75B0, ??_GErrorInfo_1414A75B0@@QEAAPEAXI@Z, UErrorInfo_1414A75B0::?$allocator::allocate, UErrorInfo_1414A75B0::U?$_Deque_simple_types::?$_Deque_val::_Getblock, UErrorInfo_1414A75B0::?$deque::_Unchecked_end, UErrorInfo_1414A75B0::?$deque::back, UErrorInfo_1414A75B0::?$deque::pop_back, UErrorInfo_1414A75B0::?$deque::_Growmap, UErrorInfo_1414A75B0::?$deque::_Getblock, UErrorInfo_1414A75B0::?$deque::_Orphan_all, UErrorInfo_1414A75B0::?$deque::_Getal, UErrorInfo_1414A75B0::?$deque::_Get_data, UErrorInfo_1414A75B0::?$deque::_Get_data, UErrorInfo_1414A75B0::?$deque::_Map, UErrorInfo_1414A75B0::?$deque::_Mapsize, UErrorInfo_1414A75B0::?$deque::_Myoff, UErrorInfo_1414A75B0::?$deque::_Mysize, UErrorInfo_1414A75B0::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_back_internal, emplace_back, _Get_size_of_n, _Allocate, ?0$$V, _Unfancy, destroy, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_const_iterator::?$_Deque_unchecked_const_iterator, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_const_iterator::operator*, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_const_iterator::operator--, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_iterator::operator*, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_iterator::operator--, UErrorInfo_1414A75B0::U?$_Deque_simple_types::V?$_Deque_val::?$_Deque_unchecked_iterator::?$_Deque_unchecked_iterator, _Prev_iter, _Destroy_in_place, addressof, _Allocate_manually_vector_aligned"
+ ],
+ "functions_verified": [
+  "0x00000001414A75B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "07cd8df768b88d65a1c447e9c4c20c9f3225e82be561f936d34da84c93dbc590",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:56:37",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
