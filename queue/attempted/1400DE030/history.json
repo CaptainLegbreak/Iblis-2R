@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001400DE030: ours is 121 bytes, the original is 117",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:39:34Z",
+  "released": "2026-12-27 08:07:16Z",
+  "reason": "finished source; only the load of the word at +6 (movzx edx,[rcx+6]) stands one place later than in the original",
+  "compiles": 3,
+  "distance": 1035,
+  "last_problem": "sub_00000001400DE030+0x11: g_0000000141C79044 is marked 0x141c79044 but the original uses 0x14595e28e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

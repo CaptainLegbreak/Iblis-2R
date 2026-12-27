@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140127B10: ours is 112 bytes, the original is 114",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:57:56Z",
+  "released": "2026-12-27 08:07:16Z",
+  "reason": "finished source; two instructions differ: the original loads the zone late into r8d, ours late into ecx. About 60 forms and a 40 s walk did not move it",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "SCMD_StartTimedEffect: ours is 112 bytes, the original is 114"
  }
 ]
