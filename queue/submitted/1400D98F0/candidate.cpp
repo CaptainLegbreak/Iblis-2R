@@ -37,22 +37,41 @@ struct Action_1400D98F0
     char pad18[0xC];
     int nMode;                              // 0x24
 };
-extern int g_0000000141DD2364;   // 0x0000000141DD2364
-extern bool g_0000000141DCF2ED;   // 0x0000000141DCF2ED
+static int g_0000000141DD2364;   // 0x0000000141DD2364
+static char g_0000000141DCF2ED;   // 0x0000000141DCF2ED
 int sub_00000001402817F0(D2UnitStrc* first, D2UnitStrc* second);   // 0x00000001402817F0
 int UNITS_TestCollisionBetweenInteractingUnits(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nCollisionMask);   // 0x000000014023C470
 void sub_00000001400B5040(int nArg, D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001400B5040
+// iblis: differs the parameters the caller really passes, and types of this unit
 
+inline int UNITS_GetType(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->type;
+}
+inline unsigned char UNITS_GetVersion(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0;
+    return pUnit->tableIndex;
+}
 static __forceinline int GetStateCount(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables->nStatesTxtRecordCount;
 }
+inline int STATLIST_CheckState(D2StatListStrc* pList, int nState)
+{
+    if (!pList)
+        return 0;
+    if (pList->flags >= 0)
+        return 0;
+    return pList->StatFlags[nState >> 5] & (1 << (nState & 31));
+}
 static __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
-    if (!pUnit)
-        return 0;
-    switch (pUnit->type)
+    switch (UNITS_GetType(pUnit))
     {
     case 0:
     case 1:
@@ -61,18 +80,15 @@ static __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
     default:
         return 0;
     }
-    if (nState >= GetStateCount(pUnit->tableIndex))
+    if (nState < 0 || nState >= GetStateCount(UNITS_GetVersion(pUnit)))
         return 0;
-    D2StatListStrc* pList = pUnit->stats;
-    if (pList && pList->flags < 0)
-        return pList->StatFlags[nState >> 5] & (1 << (nState & 31));
-    return 0;
+    return STATLIST_CheckState(pUnit->stats, nState);
 }
 struct SkillId { int n; SkillId(const int& a) : n(0) { n = a; } operator int() const { return n; } };
-static __forceinline int GetWalkMode(D2UnitStrc* pUnit) { return STATES_CheckState(pUnit, 7) ? SkillId(19) : SkillId(43); }
+static __forceinline int GetWalkMode(D2UnitStrc* pUnit) { int nMode = 43; if (STATES_CheckState(pUnit, 7)) nMode = 19; return nMode; }
 inline void PLAYER_SetAction(int nMode, D2UnitStrc* pUnit, int nX, int nY, int nFlag)
 {
-    if (!pUnit || pUnit->type != 0)
+    if (UNITS_GetType(pUnit) != 0)
         return;
     if (!pUnit->playerData)
         return;
@@ -92,7 +108,7 @@ void sub_00000001400D98F0(Action_1400D98F0* pAction, int nY)
         || UNITS_TestCollisionBetweenInteractingUnits(pAction->pTarget, pAction->pUnit, 0x804))
     {
         sub_00000001400B5040(pAction->nMode, pAction->pUnit, 0, nY);
-        g_0000000141DCF2ED = true;
+        g_0000000141DCF2ED = 1;
         D2UnitStrc* pUnit = pAction->pUnit;
         PLAYER_SetAction(GetWalkMode(pUnit), pUnit, 0, nY, 0);
         return;
