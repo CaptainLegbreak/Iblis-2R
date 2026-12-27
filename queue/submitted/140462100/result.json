@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140462100",
+ "target": "sub_0000000140462100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_1409F4D40::UNITS_GetSeed, dbg_140CC8380::sub_0000000140CC8380, dbg_140CC9740::Call_sub_000000014038CB80, dbg_140CC9740::Call_D2GAME_ModeChange, dbg_140CC9740::sub_0000000140CC9740, sub_0000000140491090, UNITS_GetSeed, sub_0000000140CC8380, sub_0000000140CC9740, Call_sub_00000001403D47E0"
+ ],
+ "functions_verified": [
+  "0x0000000140462100"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x13b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "52bb5df7d40c8a9e0fa730f1f4ccc288f58a8a6f0d6c5c611afc9ccfeb63e460",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:11:19",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x0000000140462100",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "Matched-neighbour pair 140462100 vs 1404ACE10: ours 347 bytes, target 338; after LTCG dropped-arg strip 340 vs 338 (2 bytes over, else-branch assert/seed scheduling). Not EQUAL.",
+   "released": "2026-12-23T14:34:20Z",
+   "attempts": 1,
+   "tries": [
+    {
+     "time": "2026-12-23 06:34:20",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140462100: ours is 347 bytes, the original is 338"
+    }
+   ]
+  }
+ ]
+}
