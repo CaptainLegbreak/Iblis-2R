@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403D96F0",
+ "target": "sub_00000001403D96F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, MONSTERS_GetData, MONSTERS_CheckMonsterFlag, MONSTERS_GetInfo, SUNIT_GetGameInfo, GetTables, GetMonUModTxtRecord, GetMonUModConstant, ClampDifficulty, GetDifficultyLevelsTxtRecord, CUNIT_GetMonsterBaseId, CUNIT_ValidateMonsterId"
+ ],
+ "functions_verified": [
+  "0x00000001403D96F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x29c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2c2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a14bd51850da5eb8f98af7e66a7dd25e4497c25fb2c877dc9c5aa523d59fc8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:30:14",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
