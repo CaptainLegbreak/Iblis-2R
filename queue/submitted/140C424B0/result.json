@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C424B0",
+ "target": "sub_0000000140C424B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140336310::sub_0000000140336310, dbg_140384160::sub_0000000140336310, dbg_140384160::blz::string::from_c_str, dbg_140FB3720::Object_143FD1660::sub_0000000140FB3720, dbg_140384120::Handle_141293D00, dbg_1403E5730::sub_00000001403E5730, dbg_140396840::sub_0000000140396840, dbg_140691910::sub_00000001403E5730, dbg_140691910::sub_0000000140396840, dbg_140691910::sub_0000000140691910, dbg_1415D8460::Handle_141293D00, dbg_1415D8460::sub_0000000140691910, dbg_1415D8460::sub_00000001415D8460, sub_0000000140384160_Arg, Call_sub_0000000140477D70, sub_0000000140FB3720, sub_00000001415D8460"
+ ],
+ "functions_verified": [
+  "0x0000000140C424B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ec6f8654516a5b54b27a43f301250298ac7fd4ffb6d8bbef21341b41a20f9b29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:32:04",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q7",
+   "contributor": "claude-cloud-c9",
+   "claimed": "2026-12-15 03:26:51",
+   "released": "2026-12-15 13:21:58",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8E4B0",
+ "target": "sub_0000000140B8E4B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140336270::Call_sub_0000000140B3AC60, dbg_140336270::sub_0000000140336270, dbg_1403359D0::sub_0000000140336270, dbg_1403359D0::sub_00000001403359D0, dbg_140335510::sub_00000001403359D0, dbg_140335510::sub_0000000140335510, dbg_140336310::sub_0000000140336310, dbg_140384160::sub_0000000140336310, dbg_140384160::blz::string::from_c_str, dbg_140387B90::sub_0000000140336310, dbg_140387B90::sub_0000000140387B90, dbg_1403975D0::sub_00000001403975D0, dbg_14033DC20::sub_000000014033DC20, dbg_140F44550::sub_000000014033DC20, dbg_140F44550::Call_sub_0000000140477C70, dbg_140F44550::sub_0000000140F44550, FreeBuffer, sub_0000000140384160, sub_0000000140387B90, sub_00000001403975D0, sub_0000000140F44550, Call_sub_0000000140477D70"
+ ],
+ "functions_verified": [
+  "0x0000000140B8E4B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "750abf5872a783d2c0a9c2d364b607b066d1e36a8c107afec26e545f063acdb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:32:00",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": []
+}

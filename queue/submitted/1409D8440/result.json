@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409D8440",
+ "target": "sub_00000001409D8440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_143323400::sub_0000000143323400, dbg_14331C0D0::sub_0000000143323400, dbg_14331C0D0::sub_000000014331C0D0, dbg_143340ED0::sub_0000000143340ED0, dbg_1433410A0::sub_00000001433410A0, dbg_143345A60::sub_00000001433410A0, dbg_143345A60::sub_0000000143345A60, dbg_1433488E0::sub_00000001433488E0, dbg_1432EAC30::sub_00000001432EAC30, dbg_1432EAC60::sub_00000001432EAC60, dbg_14334B920::sub_00000001432EAC30, dbg_14334B920::sub_00000001432EAC60, dbg_14334B920::sub_000000014334B920, sub_000000014331C0D0, sub_0000000143340ED0, sub_0000000143345A60, sub_00000001433488E0, sub_000000014334B920"
+ ],
+ "functions_verified": [
+  "0x00000001409D8440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2da140ee8603d6cc7e44d93f5a91e459e2c80a3b83163f669f26ece08621e5c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:31:56",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:23:14Z",
+   "released": "2026-12-21 07:25:46Z",
+   "reason": "394/401: kept-list find threaded and zero/mask registers swapped; see NOTES.md",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "SlotCache_1409D8440::Unbind: ours is 394 bytes, the original is 401",
+   "best": true
+  }
+ ]
+}
