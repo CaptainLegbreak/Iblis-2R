@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E1770",
+ "target": "sub_00000001400E1770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetType, UNITS_SendEvent"
+ ],
+ "functions_verified": [
+  "0x00000001400E1770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "09bc4c36370c5cfdb2db3e4bc4d05b3c61cd661635ee98aecd4e4ce9cd5c4279",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:08:20",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:29:58Z",
+   "released": "2026-12-22 11:51:23Z",
+   "reason": "only the prologue differs: original pushes rbp/rsi/rdi right after the null test, ours shrink-wraps rbp/rsi",
+   "compiles": 20,
+   "distance": 1002,
+   "last_problem": "sub_00000001400E1770: ours is 268 bytes, the original is 257",
+   "best": true
+  }
+ ]
+}
