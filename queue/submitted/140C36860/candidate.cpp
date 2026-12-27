@@ -31,6 +31,7 @@ extern int g_000000014190A1C4;   // 0x000000014190A1C4
 
 Widget* sub_0000000140620140(UI* pUI, const char* szName);   // 0x0000000140620140
 void* sub_00000001405F7C10(D2Object140CB0CD0Strc*, const char*);   // 0x00000001405F7C10
+// iblis: differs the same objects under the type names this unit uses
 EnumType_0000000140122310* sub_0000000140C5D050();   // 0x0000000140C5D050
 
 struct Point_140C36860
@@ -80,20 +81,23 @@ void Panel_140C36860::UpdatePosition()
                 {
                     if (p == pTarget)
                     {
-                        Point_140C36860 tPos = pSkillUp->visible ? tSkillUpPos : tDefaultPos;
-                        nX = tPos.nX;
-                        nY = tPos.nY;
+                        if (pSkillUp->visible)
+                            SetPos(this, tSkillUpPos);
+                        else
+                            SetPos(this, tDefaultPos);
                         break;
                     }
                 }
                 return;
             }
         }
-    }
-    else if (!g_000000014190A1C4)
-    {
-        SetPos(this, tClassicPos);
+        SetPos(this, tDefaultPos);
         return;
     }
-    SetPos(this, tDefaultPos);
+    if (g_000000014190A1C4)
+    {
+        SetPos(this, tDefaultPos);
+        return;
+    }
+    SetPos(this, tClassicPos);
 }
