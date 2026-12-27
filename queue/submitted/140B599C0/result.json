@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B599C0",
+ "target": "sub_0000000140B599C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SStrCopySafe"
+ ],
+ "functions_verified": [
+  "0x0000000140B599C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7902fe026d2287fed481c7c3edfe31b3d5af691b859592a17b83b349f285b513",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:53:31",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
