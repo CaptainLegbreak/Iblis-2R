@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:24:24Z",
+  "released": "2026-12-27 06:49:55Z",
+  "reason": "right except the stack frame (0x288 for 0x298, the slot of the key string view); also needs argument 1 of 0x14060D080, which is proved dropped and not reviewed.",
+  "compiles": 64,
+  "distance": 1003,
+  "last_problem": "sub_00000001401EB3A0: ours is 605 bytes, the original is 615",
+  "best": true
+ }
+]

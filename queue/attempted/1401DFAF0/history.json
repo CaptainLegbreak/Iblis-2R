@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "sub_00000001401DFAF0: 23 byte(s) differ, first at +0x155: ours 50 55 eb 02 b2 ff 0f b6 / original 40 55 eb 02 b0 ff 0f b6",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:39:03Z",
+  "released": "2026-12-27 06:49:55Z",
+  "reason": "6 of 481 bytes: the item page and the container id trade eax and edx. Every packet store order and getter form gives the same; permuter 160 s no gain. Filed in queue/equivalent.",
+  "compiles": 298,
+  "distance": 6,
+  "last_problem": "sub_00000001401DFAF0: 12 byte(s) differ, first at +0x155: ours 50 55 eb 02 b2 ff 0f b6 / original 40 55 eb 02 b0 ff 0f b6"
  }
 ]

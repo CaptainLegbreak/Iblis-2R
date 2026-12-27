@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001400F3B10: ours is 502 bytes, the original is 486",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:39:03Z",
+  "released": "2026-12-27 06:49:55Z",
+  "reason": "488 of 486 bytes; every block right. nMode and pInventory trade rbp and r14 (image: pInventory rbp, nMode r14), the owner returned by the unit lookup goes through rax instead of rcx, and argument 0 of 0x1400F3290 is dropped (proved, not reviewed). Dropping one use of nMode swaps them to the image's, so the original weighs nMode less. An early return on the null inventory fixed the component test.",
+  "compiles": 33,
+  "distance": 1002,
+  "last_problem": "sub_00000001400F3B10+0xd1: INVENTORY_GetCompositItem is marked 0x14023fd90 but the original uses 0x101b924b2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there"
  }
 ]

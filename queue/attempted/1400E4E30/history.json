@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:17:51Z",
+  "released": "2026-12-27 06:49:55Z",
+  "reason": "20 bytes differ: pPlayer and pProxy trade r14 and r15. About 25 forms and 240 s of the permuter change nothing. Filed in queue/equivalent.",
+  "compiles": 48,
+  "distance": 1001,
+  "last_problem": "Handle_SCMD_UNITLINKSHAREDSTASH: ours is 706 bytes, the original is 685",
+  "best": true
+ }
+]

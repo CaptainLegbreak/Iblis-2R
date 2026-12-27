@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_00000001400F4820: ours is 508 bytes, the original is 504",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 06:39:03Z",
+  "released": "2026-12-27 06:49:55Z",
+  "reason": "508 of 504 bytes; only pUnit (image rbp) and nMode (image r14) are swapped. Without the test nMode < 0 they come out as in the image, so the original weighs nMode less there; about 30 forms of the direction helper tried.",
+  "compiles": 41,
+  "distance": 1004,
+  "last_problem": "sub_00000001400F4820: ours is 524 bytes, the original is 504"
  }
 ]
