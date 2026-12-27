@@ -19,8 +19,8 @@ struct Record_140214DE0
     char data[0x1C0];
 };
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140214DE0
-struct Context_1404D6780;
-Context_1404D6780* sub_00000001404D6780();   // 0x00000001404D6780
+struct Settings_1404D6780;
+Settings_1404D6780* sub_00000001404D6780();   // 0x00000001404D6780
 struct Unit_14057D9D0;
 bool sub_000000014057D9D0(void* pUnused, Unit_14057D9D0* pUnit);   // 0x000000014057D9D0
 struct Registry_1400BD800;
