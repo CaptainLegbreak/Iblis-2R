@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140237D90",
+ "target": "sub_0000000140237D90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value12_14029DB30::Value12_14029DB30, Value12_14029DB30::Value12_14029DB30, Entry_14029DB30::Entry_14029DB30, GetSet, HashKey, FindLink, Iterator_140237D90::Iterator_140237D90, Iterator_140237D90::operator==, End, Find, GetSets"
+ ],
+ "functions_verified": [
+  "0x0000000140237D90",
+  "0x000000014029BE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "423a8562e63787043f3628fd0acbda0fb050ace586c340687f5b92c6122b8751",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:43:21",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

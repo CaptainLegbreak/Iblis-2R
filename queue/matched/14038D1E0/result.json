@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038D1E0",
+ "target": "sub_000000014038D1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3E10::UnitGetClassEx, dbg_1409F3EF0::UnitGetMode, dbg_1409F3A00::sub_00000001409F3A00, dbg_1409F4720::sub_00000001409F3A00, dbg_1409F4720::sub_00000001409F4720, UnitGetClassEx, UnitGetMode, sub_00000001409F4720, Call_sub_0000000140237A30, Call_sub_0000000140254330"
+ ],
+ "functions_verified": [
+  "0x000000014038D1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6e16a66c71cc5d386a40eadada84776a1693eb86dd1b75480d0779dbe8a54015",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:06:22",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 13:07:12",
+   "released": "2026-12-17 13:09:36",
+   "reason": "182/native179: captured mode model preserves null-ID fallback but narrows DWORD read toWORD and usesAX,CXcompare; native AX,1. Flag row/mask roles differ.2probes.",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_000000014038D1E0: ours is 182 bytes, the original is 179",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:31:56",
+   "released": "2026-12-18 23:38:20",
+   "reason": "Five fresh source probes;typedrecord+qualifiedDWORDcapture+literalcmp fixes oldmode/fallbackdefects,172/native179 onlyrowRAX/maskEDX vsnativeRDX/EAX selectedflag phase. See operational-near172;automatic181best hasRIPconstcmp. No fakeuses/padding.",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_000000014038D1E0: ours is 170 bytes, the original is 179",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

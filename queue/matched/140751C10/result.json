@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140751C10",
+ "target": "sub_0000000140751C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InitString, InitOptions, InitLimits"
+ ],
+ "functions_verified": [
+  "0x0000000140751C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8fe58fb966b043248df2cf421d459b73adbc3cd1a1f3cb44d96b7a00f5c0c56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:03:33",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:35:13",
+   "released": "2026-12-20 01:41:14",
+   "reason": "2 bytes short: every store in the original's order, but our compiler keeps the constant 1 in rdi (an extra saved register) where the original writes immediates; probably PGO compiling this cold constructor for size; see NOTES.md",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "Settings_140751C10::Settings_140751C10: ours is 246 bytes, the original is 248",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

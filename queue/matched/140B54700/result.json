@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B54700",
+ "target": "bcString::_GrowToSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140547730::sub_0000000140547730, dbg_143532A80::bcString::Allocator, dbg_143533210::bcString::_AsDynamic, dbg_143533330::bcString::_IsEmbedded, dbg_1435472B0::bcString::_EmbeddedStrLen, dbg_1435488D0::bcString::_AsDynamic, dbg_1435488D0::sub_00000001435488D0, sub_0000000140547730, bcString::Allocator, bcString::_AsDynamic, bcString::_IsEmbedded, bcString::_EmbeddedStrLen, sub_00000001435488D0"
+ ],
+ "functions_verified": [
+  "0x0000000140B54700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7acf922dde3325825c3515eb76ec55d0c820e12661243384cf520b3297c14b06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:43:19",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:29:51",
+   "released": "2026-12-17 02:36:28",
+   "reason": "217B/29registerbytes: byte-tag tests/functionsnapshot/Storage getter recoverbody, nativeunusedRDI save and sizeRSI/growthR15/dataR14 phases remain; fiveprobes.",
+   "compiles": 5,
+   "distance": 29,
+   "last_problem": "sub_0000000140B54700: ours is 219 bytes, the original is 217",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

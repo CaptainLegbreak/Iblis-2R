@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D0D30",
+ "target": "Device_1409D0D30::UpdateSwapChain",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase_1409D0D30::FunctionImplBase_1409D0D30, Function_1409D0D30::Function_1409D0D30, Function_1409D0D30::Get, AfterCallable_1409D0D30::AfterCallable_1409D0D30, AfterCallable_1409D0D30::AfterCallable_1409D0D30, BeforeCallable_1409D0D30::BeforeCallable_1409D0D30, BeforeCallable_1409D0D30::BeforeCallable_1409D0D30, AfterImpl_1409D0D30::AfterImpl_1409D0D30, BeforeImpl_1409D0D30::BeforeImpl_1409D0D30, BeforeFunction_1409D0D30::BeforeFunction_1409D0D30, BeforeFunction_1409D0D30::~BeforeFunction_1409D0D30, Set, AfterFunction_1409D0D30::AfterFunction_1409D0D30, AfterFunction_1409D0D30::~AfterFunction_1409D0D30, Set, Lock_1409D0D30::Lock_1409D0D30, Lock_1409D0D30::~Lock_1409D0D30"
+ ],
+ "functions_verified": [
+  "0x00000001409D0D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "24d952566ec0b173aad3bff3b720223c47c7afae8d40869145de0217a8f5a655",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:02:29",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

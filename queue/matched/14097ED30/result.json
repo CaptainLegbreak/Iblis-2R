@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014097ED30",
+ "target": "sub_000000014097ED30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1431FCE20::sub_00000001431FCE20, dbg_1431FCDB0::sub_00000001431FCE20, dbg_1431FCDB0::sub_00000001431FCDB0, dbg_1431FD090::sub_00000001431FD090, dbg_1432429E0::sub_00000001432429E0, dbg_143242A90::sub_00000001431FCDB0, dbg_143242A90::sub_00000001431FD090, dbg_143242A90::sub_00000001432429E0, dbg_143242A90::sub_0000000143242A90, sub_0000000143242A90"
+ ],
+ "functions_verified": [
+  "0x000000014097ED30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a3f208512814c78e5ea076fe248326385e809969df942f825aacb2a61d4fee92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:54:10",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 01:54:23Z",
+   "released": "2026-12-22 01:56:51Z",
+   "reason": "logic right (398 of 432 bytes; listed size 217 is the first unwind range only); original shrink-wraps the saves with a split unwind record, ours saves all in the prologue; see NOTES",
+   "compiles": 2,
+   "distance": 1181,
+   "last_problem": "sub_000000014097ED30: ours is 398 bytes, the original is 217",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

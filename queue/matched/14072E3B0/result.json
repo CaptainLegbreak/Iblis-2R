@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014072E3B0",
+ "target": "sub_000000014072E3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1406EA7D0::bcDot3, dbg_1406EA990::bcDot3, dbg_1406EA990::bcLenSquared3, dbg_141110BB0::sub_0000000141110BB0, dbg_141110BF0::sub_0000000141110BF0, dbg_141123A60::sub_0000000141123A60, dbg_141450650::sub_0000000141450650, dbg_1414DCC20::sub_00000001414DCC20, dbg_1414E73F0::bcNormalize3, dbg_141801700::sub_0000000141801700, dbg_141804650::dmGT, bcLenSquared3, sub_0000000141110BB0, sub_0000000141110BF0, sub_0000000141123A60, sub_0000000141450650, sub_00000001414DCC20, bcNormalize3, sub_0000000141801700, dmGT"
+ ],
+ "functions_verified": [
+  "0x000000014072E3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a960fffb5018a27ad3993fec6269af2aa7d66ab22959ad395518e2b6ed21c4fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:32:12",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:00:12Z",
+   "released": "2026-12-22 10:06:59Z",
+   "reason": "Same size and instructions; one broadcast is scheduled differently and that swaps xmm3/xmm4 through the rest. Steps a body velocity (+0x30) toward a target (+0x100) through two 3-row matrices (+0x40.., +0xC0..), damped by +0x110, clamps it to scale(+0x114) * the world's max speed (all four lanes over), then moves the point (+0x48 array, 32-byte entries, index +0xCC) by step(+0x94) * delta and its offset by the +0x80.. matrix * delta. Found: y-term first in each transform; the +0x114 scalar loads at the top. Left: the original broadcasts it (shufps xmm4) just before the damping broadcast; ours hoists the shufps into xmm3. Tried: the scalar in a local at the top, the set1 just before the error term, a mul built later.",
+   "compiles": 8,
+   "distance": 1016,
+   "last_problem": "sub_000000014072E3B0: ours is 389 bytes, the original is 369",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

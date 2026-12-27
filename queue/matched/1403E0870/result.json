@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403E0870",
+ "target": "sub_00000001403E0870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, MONSTERS_GetData, MONSTERS_CheckMonsterFlag, MONSTERS_CheckTypeFlag, MONSTERS_GetUMods, UMODS_GetFree, MONSTERREGION_Get, MONSTERS_SetTypeFlag, MONSTERS_GetLevelId, MONSTERUNIQUE_SetUnique"
+ ],
+ "functions_verified": [
+  "0x00000001403E0870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "92c815fa001f5d365450505a3912e674b0922a6787452e340298bfa0c7e264e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:26:56",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 21:15:18",
+   "released": "2026-12-19 21:27:12",
+   "reason": "monster add-unique-modifier: logic right; original picks the umod array with mov esi,0 + cmovne (ours cmove) and copies pMonsterData to rax before the type-flag test (an extra helper read); 4-byte miss",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_00000001403E0870: ours is 258 bytes, the original is 262",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

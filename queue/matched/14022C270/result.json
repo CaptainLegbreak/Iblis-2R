@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014022C270",
+ "target": "sub_000000014022C270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IntVector_14022C270::begin, IntVector_14022C270::end, IntVector_14022C270::Reserve, IntVector_14022C270::PushBack, Contains, ITEMS_HasInventoryValue, ITEMS_HasInventory, Keep, ITEMS_GetItemType, ITEMS_CheckTypeFlag, INVENTORY_GetFirstItem, ItemLink, INVENTORY_GetNextItem"
+ ],
+ "functions_verified": [
+  "0x000000014022C270"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2a4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "117b59a7025919e8e57732f0d72d04bdd7e25e88007d87a5f3f7a9c5ffe02bca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:55:58",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014022C270: ours is 668 bytes, the original is 699 bodies not compared (no marker and not used by the target): IntVector_14022C270::begin, IntVector_1",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014022C270: ours is 668 bytes, the original is 699 bodies not compared (no marker and not used by the target): IntVector_14022C270::begin, IntVector_1"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

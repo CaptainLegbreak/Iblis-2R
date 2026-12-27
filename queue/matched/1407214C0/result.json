@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407214C0",
+ "target": "sub_00000001407214C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14182FC60::sub_000000014182FC60, dbg_1418302D0::sub_00000001418302D0, dbg_141110BF0::sub_0000000141110BF0, dbg_141123A60::sub_0000000141123A60, dbg_1413D5490::sub_00000001413D5490, dbg_1414DCC20::sub_00000001414DCC20, dbg_141804650::dmGT, dbg_14046D1B0::sub_000000014046D1B0, dbg_1406EA9F0::sub_00000001406EA9F0, dbg_1414DD240::bcCross, dbg_1418777B0::sub_000000014046D1B0, dbg_1418777B0::sub_00000001406EA9F0, dbg_1418777B0::bcCross, dbg_1418777B0::sub_00000001418777B0, dbg_1418679C0::sub_0000000141110BF0, dbg_1418679C0::sub_0000000141123A60, dbg_1418679C0::sub_00000001413D5490, dbg_1418679C0::sub_00000001414DCC20, dbg_1418679C0::dmGT, dbg_1418679C0::sub_00000001418777B0, dbg_1418679C0::sub_00000001418679C0, sub_000000014182FC60, sub_00000001418302D0, Call_sub_00000001406F1BC0, sub_00000001418679C0"
+ ],
+ "functions_verified": [
+  "0x00000001407214C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "afc12a47444f0b8201ad86b7742eed5c0fab77bcaaa4e1f50a28829b09391900",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:32:02",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

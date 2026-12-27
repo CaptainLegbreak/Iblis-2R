@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400D81B0",
+ "target": "sub_00000001400D81B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUsedSkill, IsDue_1400D81B0, Prepare_1400D81B0"
+ ],
+ "functions_verified": [
+  "0x00000001400D81B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x131",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x157",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8a35e225a7b09d61fbd78adaa7cb398289e3e16343ac5cdc17f72aa2f7e76cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:31:56",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE6670",
+ "target": "Object_14360EB70::sub_000000014360EB70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140344000::sub_0000000140344000, dbg_140343B80::sub_0000000140343B80, dbg_140343AD0::sub_0000000140343B80, dbg_140343AD0::sub_0000000140343AD0, dbg_141A0DEF0::bcAtomicThreadFence, dbg_141A0DF10::sub_0000000140343AD0, dbg_141A0DF10::bcAtomicThreadFence, dbg_141A0DF10::sub_0000000141A0DF10, dbg_143601FC0::sub_0000000141A0DF10, dbg_143601FC0::sub_0000000143601FC0, dbg_140343B10::sub_0000000140343B10, dbg_140343BF0::sub_0000000140343B10, dbg_140343BF0::sub_0000000140343BF0, dbg_142A28240::sub_0000000140343BF0, dbg_142A28240::sub_0000000142A28240, dbg_14360F3E0::sub_0000000141A0DF10, dbg_14360F3E0::sub_0000000142A28240, dbg_14360F3E0::sub_000000014360F3E0, dbg_14360CE50::sub_000000014360F3E0, dbg_14360CE50::sub_000000014360CE50, sub_0000000140344000, sub_0000000143601FC0, sub_000000014360CE50"
+ ],
+ "functions_verified": [
+  "0x0000000140AE6670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6028936f5c6f992c0925b5f4ae02661c926ed0a4782bbe0cbc1d2491c012266d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:54:16",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:29:06",
+   "released": "2026-12-20 22:33:04",
+   "reason": "register allocation: shape and frame match, register choice in head/body blocks differs",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_0000000140AE6670: ours is 326 bytes, the original is 324",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

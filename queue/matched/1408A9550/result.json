@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408A9550",
+ "target": "Vector_1408A9550::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1408A9550::Allocate, Vector_1408A9550::FreeData"
+ ],
+ "functions_verified": [
+  "0x00000001408A9550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bc7b38fed0a9d5f99e6b83b75c663bbe2861642c55c06ba86817ae58954c522d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:41:55",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

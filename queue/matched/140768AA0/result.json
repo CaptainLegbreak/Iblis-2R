@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140768AA0",
+ "target": "sub_140768AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, AllocateOrNull, DeleteArray, SafeArrayAlloc"
+ ],
+ "functions_verified": [
+  "0x0000000140768AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a0dfa1854eeb6154df6f013639dd4a18d38061dc00e7de1b1992a005d9fd215e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:31:32",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 21:05:48",
+   "released": "2026-12-19 21:07:29",
+   "reason": "near miss: original keeps the allocator pointer live across the size checks (reload after Free), uses r15 for the default vtable; logic and helpers right",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140768AA0: ours is 308 bytes, the original is 306",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

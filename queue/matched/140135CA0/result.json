@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140135CA0",
+ "target": "sub_0000000140135CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2InputVector::LengthSquared, GetInputA, GetInputB"
+ ],
+ "functions_verified": [
+  "0x0000000140135CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d6bc9b0bb16d0645c1f45f29bd8685e63d01146a5eae5e647439a04c17c8c399",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:37:18",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:26:43",
+   "released": "2026-12-16 13:27:37",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:50:39",
+   "released": "2026-12-16 17:57:28",
+   "reason": "Reconstructed input deadzone147 B exactshape;12 bytes differ only X/Y float-load ordering. Negated-mode accessors fixedfirstbranch; Dot/scalaraccumulation/reversedterms unchanged.",
+   "compiles": 5,
+   "distance": 12,
+   "last_problem": "sub_0000000140135CA0: 12 byte(s) differ, first at +0x32: ours 50 04 f3 0f 10 00 f3 0f / original 10 f3 0f 10 40 04 f3 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

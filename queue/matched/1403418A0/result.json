@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403418A0",
+ "target": "sub_00000001403418A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409A5630::sub_00000001409A5630, dbg_1419F3510::sub_00000001419F3510, dbg_1409A5180::sub_00000001409A5630, dbg_1409A5180::sub_00000001419F3510, dbg_1409A5180::sub_00000001409A5180, sub_00000001409A5180"
+ ],
+ "functions_verified": [
+  "0x00000001403418A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xdc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a501c652b08d45c411363e3fef8fa616f7d74fa51460f4f4bcdb620ca3edd1f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:11:28",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:47:23",
+   "released": "2026-12-17 03:50:34",
+   "reason": "Best235normalizedvs236 after actual3formalquestbit helper/localmasks separates nativeTEST1/TEST2. RemainingbufferR8/maskRAX/indexRDX vsnativeRDX/R8/RCX, middlefalseblock. Flat229/formalorder239.",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "sub_00000001403418A0: ours is 253 bytes, the original is 236",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

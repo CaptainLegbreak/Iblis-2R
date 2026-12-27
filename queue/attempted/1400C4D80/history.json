@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source has something the original cannot have had: line 91: warning C4701: potentially uninitialized local variable 'ch' used",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

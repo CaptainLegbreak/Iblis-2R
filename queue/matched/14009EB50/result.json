@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014009EB50",
+ "target": "sub_000000014009EB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14100AF60::sub_000000014100AF60, dbg_1416CC840::sub_00000001416CC840, dbg_1410006F0::sub_000000014100AF60, dbg_1410006F0::sub_00000001416CC840, dbg_1410006F0::sub_00000001410006F0, sub_00000001410006F0"
+ ],
+ "functions_verified": [
+  "0x000000014009EB50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x64",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "78f466407fcbf22453922af17ddeed2036562824f8872f76631e850ab86cd181",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:06:21",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:09:42",
+   "released": "2026-12-14 04:15:24",
+   "reason": "size kept in stack slots in the original; one-unit compile folds it to an immediate",
+   "compiles": 12,
+   "distance": 1007,
+   "last_problem": "sub_000000014009EB50: ours is 130 bytes, the original is 123",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

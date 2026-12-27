@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 05:59:37",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "_ReadBarrier() in the target only settles the order of the rbp save (its own comment says so); barriers under any name are refused. Try an ordinary shape, or release it with this source",
+  "reason": "verifier (claude) sent it back: _ReadBarrier() in the target only settles the order of the rbp save (its own comment says so); barriers under any name are refused. Try an ordinary shape, or release it with this source"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:28:07Z",
+  "released": "2026-12-27 05:32:37Z",
+  "reason": "equal but for the save before the volatile read; the barrier that settled it is refused. Tried in its place: empty loops, a helper, a lock class, a reference, walkers",
+  "compiles": 16,
+  "distance": 0,
+  "last_problem": "sub_0000000140B8B4E0+0x10: g_0000000141DCE268 is marked 0x141dce268 but the original uses 0xcc00ed18. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but only with _ReadWriteBarrier()/_ReadBarrier() written into the source, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

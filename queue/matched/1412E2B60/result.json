@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E2B60",
+ "target": "Items_1412E2B60::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, GetAllocator, Vector_1412E2B60::Allocate, Vector_1412E2B60::MoveRange, Vector_1412E2B60::Reallocate, Vector_1412E2B60::Reserve, Vector_1412E2B60::PushBack, Counts_1412E2B60::Counts_1412E2B60, Counts_1412E2B60::Release, Take, Item_1412E2B60::Item_1412E2B60, Item_1412E2B60::~Item_1412E2B60, CountedItem_1412E2B60::CountedItem_1412E2B60, MakeItem, UItem_1412E2B60::?$SharedRef::?$SharedRef, UItem_1412E2B60::?$SharedRef::?$SharedRef, UItem_1412E2B60::?$SharedRef::~?$SharedRef, UItem_1412E2B60::?$SharedRef::operator=, Pair_1412E2B60::Pair_1412E2B60, ItemMap_1412E2B60::Insert, ItemMap_1412E2B60::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001412E2B60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5f",
+   "callee": "0x00000001412E35E0",
+   "name": "sub_00000001412E35E0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "79c42121bb76fc5236763f59b68ef105ec0920b88ed5c5fb97e2d742c0571ba7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:26:34",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 04:53:05Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

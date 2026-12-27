@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B54150",
+ "target": "sub_0000000140B54150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DigitValue, ParseDigits, Clamp"
+ ],
+ "functions_verified": [
+  "0x0000000140B54150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bcf9b7c14ce047a1d890a879e774323f46c3e1b452d037bdef1e0961eb563d55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:45:14",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:12:39",
+   "released": "2026-12-17 08:20:18",
+   "reason": "Five probes,numericbest304/native300 not4diff. Actual sign/whitespace cache improves scan; clean goto276 folds native NEGzero/negative duplicate tail, intBOOL range278. All actual parser saturation/overflow preserved; private276 packet and NOTES. Best304 restored.",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B54150: ours is 278 bytes, the original is 300",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

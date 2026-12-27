@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014040D4E0",
+ "target": "sub_000000014040D4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, DamageCallbackObject::DamageCallbackObject, DamageCallbackRepeatHit::DamageCallbackRepeatHit, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Clear, DamageCallbackStorage::~DamageCallbackStorage, DamageCallbackStorage::operator=, DATATBLS_ApplyRatio, PATH_GetTargetUnit, SUNIT_GetTargetUnit, SUNITDMG_FindDamage, <lambda_398a08eff257ab7d56c7e971c8541092>::operator(), <lambda_398a08eff257ab7d56c7e971c8541092>::<lambda_398a08eff257ab7d56c7e971c8541092>"
+ ],
+ "functions_verified": [
+  "0x000000014040D4E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x331",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b80d38671d1222a58416d065d1b5d67e7b262daa977c214061ae09e38f8f5456",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:46:45",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014040D4E0: ours is 846 bytes, the original is 833 with 2 LTCG dropped-argument setup(s) removed: sub_000000014040D4E0: ours is 832 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014040D4E0: ours is 846 bytes, the original is 833 with 2 LTCG dropped-argument setup(s) removed: sub_000000014040D4E0: ours is 832 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

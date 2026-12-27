@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409ECB30",
+ "target": "sub_00000001409ECB30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CharVector_1409ED420::CharVector_1409ED420, CharVector_1409ED420::Free, ?A0xb119173a::Allocate, ?A0xb119173a::CopyRange, ?A0xb119173a::ConstructRange, Next_1409ECB30, CompareText_1409ECB30, operator<, Tree_1409ECB30::End, Tree_1409ECB30::Find, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409ECB30",
+  "0x00000001409ED420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cafc63c715a90ca079668a9dab0061fc43804ac80dc0a19ef2f4b517345874f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:28:10",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:07:18Z",
+   "released": "2026-12-22 09:14:33Z",
+   "reason": "Near miss in work/1409ECB30/candidate.cpp: map lower_bound by name (node: left +8, right +0x10, name char[] at +0x20, data vector at +0xA0; head at store+0x118), copy the data with 1409ED420 into a zero-initialised vector, call the callback with (data, size), vector dtor frees (Free(0) on the not-found path). Left: the inline name compare. The original's loop keeps the key's first byte in r10 across the tree walk and steps both pointers; the intrinsic strcmp gives a different loop, a hand-written compare uses 2 more registers.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "sub_00000001409ECB30: ours is 287 bytes, the original is 285",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-w4zu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but line 260 is a self-store (nLocal4 = nLocal4;), which the rules refuse in the target and its helpers (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

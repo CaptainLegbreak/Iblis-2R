@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B543B0",
+ "target": "sub_0000000140B543B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AppendValue, AppendEnd, AppendRest, MultiToString"
+ ],
+ "functions_verified": [
+  "0x0000000140B543B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1106f58f407bc6f28cb45deb369bf912f6769a6e4f5a794e3aa772aaf4d0e8ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:15:57",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:37:54",
+   "released": "2026-12-19 21:48:09",
+   "reason": "only the /GS cookie slot differs ([rbp] vs [rbp+8]); see NOTES.md",
+   "compiles": 15,
+   "distance": 2,
+   "last_problem": "sub_0000000140B543B0: 2 byte(s) differ, first at +0x28: ours 00 48 8d 04 12 48 8b f9 / original 08 48 8d 04 12 48 8b f9",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:28:26Z",
+   "released": "2026-12-21 03:30:05Z",
+   "reason": "still only the /GS cookie slot ([rbp] vs [rbp+8]); tried by-ref min, out-pointer length, separate alloca size local; see NOTES",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_0000000140B543B0: 2 byte(s) differ, first at +0x28: ours 00 48 8d 04 12 48 8b f9 / original 08 48 8d 04 12 48 8b f9"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

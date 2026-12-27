@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E3DF0",
+ "target": "sub_00000001400E3DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A13D0::sub_00000001403A13D0, dbg_14039C750::sub_00000001403A13D0, dbg_14039C750::sub_000000014039C750, dbg_140503BB0::sub_0000000140503BB0, dbg_140506140::sub_0000000140506140, dbg_140503E00::sub_0000000140503BB0, dbg_140503E00::sub_0000000140506140, dbg_140503E00::sub_0000000140503E00, dbg_140504450::sub_0000000140504450, dbg_140508F00::sub_0000000140508F00, dbg_140509360::sub_0000000140509360, dbg_140502400::sub_0000000140502400, dbg_140503C60::sub_0000000140503C60, dbg_140509470::sub_0000000140502400, dbg_140509470::sub_0000000140503C60, dbg_140509470::sub_0000000140509470, sub_000000014039C750, sub_0000000140503E00, sub_0000000140504450, sub_0000000140508F00, sub_0000000140509360, sub_0000000140509470, Call_sub_000000014010FEA0"
+ ],
+ "functions_verified": [
+  "0x00000001400E3DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d84ab15e63f55160ef2464fea2562533e6af8145141cf0eef334c96c6237348",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:11:18",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:48:54Z",
+   "released": "2026-12-22 11:50:42Z",
+   "reason": "erase inlined at link time is not simplified in the original",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001400E3DF0: ours is 321 bytes, the original is 319",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:04:25Z",
+   "released": "2026-12-25 01:14:02Z",
+   "reason": "91923: unit lookup by table and bucket; the erase takes (begin + size) - last. Left: the original turns the count back into bytes (imul rdi, count, 100) before the copy and reuses it, ours keeps the count",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_00000001400E3DF0: ours is 261 bytes, the original is 327"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

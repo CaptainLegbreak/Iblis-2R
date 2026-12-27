@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027CB10",
+ "target": "Reader_14027CB10::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Item_14027CB10::Item_14027CB10, Vector_14027CB10::Allocate, Vector_14027CB10::MoveRange, Vector_14027CB10::Reserve, Vector_14027CB10::Add, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, ReadInt, ReadBool, Clamp"
+ ],
+ "functions_verified": [
+  "0x000000014027CB10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7f83a5b7a2f41948ef787bec0aaa0de19fcab04b53da4b2c6a620fecd58710ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:57:58",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Reader_14027CB10::Read: ours is 749 bytes, the original is 689 bodies not compared (no marker and not used by the target): operator new, Item_14027CB10::Item_14",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Reader_14027CB10::Read: ours is 749 bytes, the original is 689 bodies not compared (no marker and not used by the target): operator new, Item_14027CB10::Item_14"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

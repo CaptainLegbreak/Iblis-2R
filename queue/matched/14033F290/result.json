@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014033F290",
+ "target": "ACT5Q3_ActiveFilterCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409A5630::sub_00000001409A5630, dbg_1419F3510::sub_00000001419F3510, dbg_1409A5180::sub_00000001409A5630, dbg_1409A5180::sub_00000001419F3510, dbg_1409A5180::sub_00000001409A5180, dbg_140C08760::Call_sub_0000000140236970, dbg_140C08760::Call_ITEMS_FindQuestItemInInventory, dbg_140C08760::sub_0000000140C08760, sub_00000001409A5180, sub_0000000140C08760"
+ ],
+ "functions_verified": [
+  "0x000000014033F290"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x131",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x157",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f1378daff1180b82ccbb40297fef87bd2bef46e39ec19617cfe2544e75a3182d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:11:33",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:07:58Z",
+   "released": "2026-12-22 18:14:59Z",
+   "reason": "near miss: logic complete, mask-table address and sar/and ordering differ",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_000000014033F290: ours is 362 bytes, the original is 359",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:41:52Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-w4zu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source has something the original cannot have had: line 124: warning C4189: 'nLocal1': local variable is initialized but not referenced",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

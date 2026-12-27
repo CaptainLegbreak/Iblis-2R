@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D4040",
+ "target": "Device_1409D4040::UpdateFences",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, Time_1409D4040::Time_1409D4040, Time_1409D4040::Time_1409D4040, Time_1409D4040::operator-, Time_1409D4040::operator<, Lock_1409D4040::Lock_1409D4040, Lock_1409D4040::~Lock_1409D4040, Guard_1409D43A0::Guard_1409D43A0, Guard_1409D43A0::~Guard_1409D43A0, FenceIterator_1409D4040::operator*, FenceIterator_1409D4040::operator++, FenceIterator_1409D4040::operator+, FenceIterator_1409D4040::operator!=, FenceQueue_1409D4040::begin, FenceQueue_1409D4040::end, FenceQueue_1409D4040::empty, FenceQueue_1409D4040::clear, FenceQueue_1409D4040::erase"
+ ],
+ "functions_verified": [
+  "0x00000001409D4040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c79f628b79ec8fb95561b1aad42e22cd86d7100e1451b05261f93015fc1b322",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:19:27",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

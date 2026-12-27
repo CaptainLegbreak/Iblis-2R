@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:41:58",
+  "released": "2026-12-16 22:44:32",
+  "reason": "163vs211: compiler merges availability/client type0 checks, deleting native redundant type1/flags2 paths; lateinline boundary needed",
+  "compiles": 1,
+  "distance": 1048,
+  "last_problem": "sub_00000001402F2500: ours is 163 bytes, the original is 211",
+  "best": true
+ },
+ {
+  "chat": "2r-w4zu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source has something the original cannot have had: line 186: warning C4189: 'nLocal2': local variable is initialized but not referenced; line 187: warning C4189: 'nLocal3': local variable is initialized but not referenced",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

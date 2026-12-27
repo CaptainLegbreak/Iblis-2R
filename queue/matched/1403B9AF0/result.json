@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B9AF0",
+ "target": "sub_00000001403B9AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3D30::UnitGetIdEx, dbg_140D9F660::QUESTS_GetQuestData, UnitGetIdEx, Call_UNITS_ChangeAnimMode, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x00000001403B9AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2aba79e434e7f12d92834b4e2380eb4d6b4255df671de8bfab7b9ea9357879a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:47:24",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:01:19",
+   "released": "2026-12-14 10:03:43",
+   "reason": "redundant null test after quest search loop not reproduced (3 shapes)",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_00000001403B9AF0: ours ends after 126 bytes, but the original continues (next byte e9)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

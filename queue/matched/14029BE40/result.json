@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014029BE40",
+ "target": "sub_000000014029BE40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSet, HashKey, FindLink, Iterator_14029BE40::Iterator_14029BE40, Iterator_14029BE40::operator==, End, Find"
+ ],
+ "functions_verified": [
+  "0x000000014029BE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "89fddb6774aafab476e6d9b5b836b5e1c871b5caeb56618dabb290dfabffe993",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:42:18",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 18:52:41",
+   "released": "2026-12-16 19:03:17",
+   "reason": "Three-map hashlookup: selectorbaseRCX/enumR9 vsoursbaseR9/enumECX;128 byte residue. Preload/localnode/FindSlot forms150 B andremoveoriginalslotreload. Algorithm/proof retained.",
+   "compiles": 5,
+   "distance": 128,
+   "last_problem": "sub_000000014029BE40: ours ends after 150 bytes, but the original continues (next byte c0)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

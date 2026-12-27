@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140241890",
+ "target": "INVENTORY_UpdateWeaponGUIDOnInsert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3CD0::UnitGetType, dbg_1409F4C50::UnitGetItemData, dbg_140A3F330::UnitGetType, dbg_140A3F330::UnitGetItemData, dbg_140A3F330::sub_0000000140A3F330, dbg_140A40170::UnitGetType, dbg_140A40170::UnitGetItemData, dbg_140A40170::ITEMSDataTestFlagsDebug, dbg_140A4A4B0::ITEMSDataTestFlagsDebug, dbg_140A4A4B0::sub_0000000140A4A4B0, dbg_1409F3D30::UnitGetIdEx, dbg_140A75E30::UnitGetType, dbg_140A75E30::UnitGetIdEx, dbg_140A75E30::sub_0000000140A75E30, UnitGetType, sub_0000000140A3F330, Call_ITEMSIsA, ITEMS_CanBeEquipped, Call_sub_000000014023FBB0, sub_0000000140A75E30"
+ ],
+ "functions_verified": [
+  "0x0000000140241890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93dd6ee1aa7109dd7f22e2e5b46893b2302209be1bce4e905d885a72d2cd3d18",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:43:16",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:11:03Z",
+   "released": "2026-12-22 13:26:09Z",
+   "reason": "INVENTORY_UpdateWeaponGUIDOnInsert (Codex 0063D1D0), logic complete. Copying the item flags into a one-member struct before masking them gives the and eax,0x100 / jne form and the unused home slot, but ours loads the flags once (ecx) where the original loads [rcx+18h] again for 0x4000; volatile, __iso_volatile_load32, std::atomic and barriers bring the reload and also reread pItemData. Second difference: the original lays the 'set' tail out before the 'clear' one. The same flag check is what stops 0x140241A00 (OnRemoval): solve both together.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_0000000140241890: ours is 357 bytes, the original is 353",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

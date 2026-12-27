@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140131800",
+ "target": "sub_0000000140131800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140369570::sub_0000000140369570, dbg_1403B7930::SStrLen, dbg_1405E4770::sub_00000001405E4770, dbg_143776370::sub_0000000143776370, dbg_143776AD0::sub_0000000143776370, dbg_143776AD0::bcStrNCopy, dbg_1405E4700::sub_00000001405E4700, dbg_1437DE180::sub_00000001405E4700, dbg_1437DE180::sub_00000001437DE180, sub_0000000140369570, SStrLen, Call_sub_00000001414E8050, sub_00000001405E4770, bcStrNCopy, sub_00000001437DE180"
+ ],
+ "functions_verified": [
+  "0x0000000140131800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "912130c2799a04d27525bbe4f8fa29ddef656c57c7fe2dcffa8de09d8c834a79",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:21:26",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

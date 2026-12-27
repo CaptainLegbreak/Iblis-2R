@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F34C50",
+ "target": "sub_0000000140F34C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector4_140F34C50::Vector4_140F34C50, Sub_140F34C50, Add_140F34C50, FloorResult_140F34C50::FloorResult_140F34C50, Split_140F34C50"
+ ],
+ "functions_verified": [
+  "0x0000000140F34C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fe99b5dc02db10cb0bb997a3bffab610a5b62c53fb0f22ac2f0ac9a7746dc843",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-26 18:04:41",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:29:12Z",
+   "released": "2026-12-21 17:26:44Z",
+   "reason": "SSE value noise for four points (Perlin permutation table at 0x1415E86E0, values read as float rows indexed by perm hashes, trilinear lerp with raw fractions). Same instructions as the original; 157 diff lines are register choice and scheduling: the original keeps the permutation table pointer in rbx from the prologue and the output pointer in r11, and re-reads points[0] from memory for each offset. Notes: the transpose is integer unpacks (punpck*dq + movlhps/movhlps), not _MM_TRANSPOSE4_PS; points are aligned __m128 (subps with a memory operand); x index via movq (_mm_cvtsi128_si64).",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000140F34C50: ours is 407 bytes, the original is 404",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CEA10",
+ "target": "Device_1409CEA10::CreateTexture",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CEA10, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, Texture_1409CEA10::Texture_1409CEA10, DepthFlag_1409CEA10, IsCubeType_1409CEA10, SliceCount_1409CEA10, GetTextureFormat_1409CEA10, GetBindFlags_1409CEA10, FillDesc_1409CEA10, FillDesc_1409CEA10, FillDesc_1409CEA10, Device_1409CEA10::MakeResult, Device_1409CEA10::DestroyTexture, <lambda_eb1ff071b89226f60df5799e065da08f>::operator(), <lambda_eb1ff071b89226f60df5799e065da08f>::<lambda_eb1ff071b89226f60df5799e065da08f>, V<lambda_eb1ff071b89226f60df5799e065da08f>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_eb1ff071b89226f60df5799e065da08f>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_eb1ff071b89226f60df5799e065da08f>::?$Guard_1409B17F0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409ABC60",
+  "0x00000001409CEA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "47c43a2eec506daa3529a9e5bdb7b102013f7db1fb02ee183a12a32e0923d9aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:21:32",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

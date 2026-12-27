@@ -1,0 +1,82 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403D9070",
+ "target": "MONSTERUNIQUE_UModChampion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, MONSTERS_GetData, MONSTERS_CheckMonsterFlag, MONSTERS_GetInfo, SUNIT_GetGameInfo, GetTables, ClampDifficulty, GetDifficultyLevelsTxtRecord, CUNIT_GetMonsterBaseId, CUNIT_ValidateMonsterId"
+ ],
+ "functions_verified": [
+  "0x00000001403D9070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x185",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1ab",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4ac7647d7fff52167338537c6a70143948c4563a8a75eedb14a6e580f6792854",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:39:14",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:03:37Z",
+   "released": "2026-12-22 19:05:24Z",
+   "reason": "same flow, register choice and index clamp differ; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_00000001403D9070: ours is 426 bytes, the original is 408",
+   "best": true
+  },
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:17:59Z",
+   "released": "2026-12-23 22:20:50Z",
+   "reason": "index clamp solved (n > 0 ? n : 0 after the table fetch); left: register choice for the two values and the id (an unsigned nSecond gets the game into r14 but breaks the signed /2). Notes appended in work/1403D9070/NOTES.md",
+   "compiles": 7,
+   "distance": 1007,
+   "last_problem": "sub_00000001403D9070: ours is 427 bytes, the original is 408",
+   "best": true
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 23:40:58Z",
+   "released": "2026-12-25 04:40:08Z",
+   "reason": "18 off, 444 for 443 bytes: register of the difficulty byte across the first call",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001403D9070: ours is 458 bytes, the original is 443"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140105DE0",
+ "target": "sub_0000000140105DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3830::UnitGetGameVersion, dbg_1409F3E10::UnitGetClassEx, UnitGetGameVersion, UnitGetClassEx"
+ ],
+ "functions_verified": [
+  "0x0000000140105DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6fa934fbc5f0ec829b26d1f1005b816d2212dbad5d0130997dde5e990376529b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:38:26",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:36:47",
+   "released": "2026-12-13 01:40:47",
+   "reason": "86/89; entry pointer moved to rcx before the null test",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_0000000140105DE0: ours is 86 bytes, the original is 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

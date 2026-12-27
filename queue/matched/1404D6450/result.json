@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404D6450",
+ "target": "sub_00000001404D6450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, entt::meta_type::meta_type, IntHashSet_14011B010::Clear, IntHashSet_14011B010::Reserve, JsonValue_140675930::MemberEnd, JsonValue_140675930::IsObject, JsonValue_140675930::Size, JsonValue_140675930::Begin, JsonValue_140675930::GetInt, JsonIterator_1404D6450::JsonIterator_1404D6450, JsonIterator_1404D6450::operator->, JsonIterator_1404D6450::operator!=, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::JsonObject_140675930, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Object_0000000140755B80::~Object_0000000140755B80, Object_0000000140755B80::HasParseError, ParseObject, resolve, ?0USettings_1404D6450, vtable_of, move, move, move, USettings_1404D6450::?$reference_wrapper::get, ?0AEAUSettings_1404D6450, ?0USettings_1404D6450, addressof, ?0AEAUSettings_1404D6450, forward, ?0AEAUSettings_1404D6450, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140170700",
+  "0x00000001404D6450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a0b754d60f85f50bcef84e6561bee26715242443a629cfaad08c426e86117f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:45:02",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "2 sub_00000001404D6450: ours is 722 bytes, the original is 802 bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_00000001404D6450: ours is 722 bytes, the original is 802 bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

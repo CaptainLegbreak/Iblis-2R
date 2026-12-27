@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-26 13:55:05",
+ "time": "2026-12-27 08:28:55",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -44,7 +44,6 @@
   "tools/homeslot_tests/pushed_140772180.cpp": "79f4f96f47ecd0cc12b04b1924116311f5c7f7490b98b20b3f902ff34272582a",
   "tools/homeslot_tests/pushed_1407E32A0.cpp": "fc7c0b2e142642ee7a0bc0c23fc55548703f624903e538ea9b342bb5d202a141",
   "tools/homeslot_tests/r11_14093DD10.cpp": "b2e2009a7d0ed1f24875a44a4e6f9204f20910137ebaa0f903db285da57d413d",
-  "tools/homeslot_tests/r11_14093DD10.obj": "1811473040f7934b42336a16d40a3865f979522492a078cd4a436b99fcad09de",
   "tools/library_identity.py": "80c556468d1d9fab1d46da592333921f375f2789b50fb985f3bf590143fa3e64",
   "tools/linkstat.py": "8ca87844ac1c277674419dc256061540d0bb7eac7663a337a34a9a8f73e7eaa2",
   "tools/literals.py": "116ea56fc0e86e3a50ce469eca8785193110563584e59f05ba0844a53d7f6f17",

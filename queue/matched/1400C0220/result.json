@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C0220",
+ "target": "sub_00000001400C0220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_0000000140B47220::String_0000000140B47220, String_0000000140B47220::String_0000000140B47220, String_0000000140B47220::~String_0000000140B47220, ConvertGlyph, SetGlyph"
+ ],
+ "functions_verified": [
+  "0x00000001400C0220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (rbx +0x18 -> +0x10, rsi +0x20 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "057f2acf7fb280f72630ff0354d962a235a437876d8ad4f4407c270ba0e44af7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:37:45",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 06:00:44Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

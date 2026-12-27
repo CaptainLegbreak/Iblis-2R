@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-25 06:02:21",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "_ReadBarrier() in the target only steers the compiler; barriers under any name are refused",
+  "reason": "verifier (claude) sent it back: _ReadBarrier() in the target only steers the compiler; barriers under any name are refused"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:28:07Z",
+  "released": "2026-12-27 05:32:41Z",
+  "reason": "equal but for the save before the volatile read; the barrier that settled it is refused. Tried in its place: empty loops, a helper, a lock class, a reference, walkers",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_0000000140B8B350: ours is 399 bytes, the original is 397",
+  "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but only with _ReadWriteBarrier()/_ReadBarrier() written into the source, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407083B0",
+ "target": "sub_00000001407083B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_141110BB0::sub_0000000141110BB0, dbg_141110BF0::sub_0000000141110BF0, dbg_141123A60::sub_0000000141123A60, dbg_1414DCC20::sub_00000001414DCC20, dbg_141801700::sub_0000000141801700, sub_0000000141110BB0, sub_0000000141110BF0, sub_0000000141123A60, sub_00000001414DCC20, sub_0000000141801700"
+ ],
+ "functions_verified": [
+  "0x00000001407083B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "255fcf3b69a284e591b204d7ac917b14fa6f28407e4d7b740eeaf98ead4cb498",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:32:03",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:29:21",
+   "released": "2026-12-20 13:51:50",
+   "reason": "SSE triangle relaxation: math and order right (300 vs 315); orig keeps 4 GPRs (counter, this, two strides) and loads weights before positions (NOTES)",
+   "compiles": 6,
+   "distance": 1015,
+   "last_problem": "sub_00000001407083B0: ours is 300 bytes, the original is 315",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

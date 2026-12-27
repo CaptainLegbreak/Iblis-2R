@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014060CA50",
+ "target": "sub_000000014060CA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1408DC050::bcIsDigit, bcIsDigit"
+ ],
+ "functions_verified": [
+  "0x000000014060CA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1e0c34665dfaaa72ae350a50b604ef2af1678cabde103f1b94555d1291377fe3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:33:11",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 00:56:09",
+   "released": "2026-12-20 01:00:07",
+   "reason": "logic exact; shrink-wrapped leaf frame (sub rsp,8 + late rbx save) not reproduced",
+   "compiles": 9,
+   "distance": 1007,
+   "last_problem": "sub_000000014060CA50: ours is 157 bytes, the original is 172",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

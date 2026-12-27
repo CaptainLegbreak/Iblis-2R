@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140107930",
+ "target": "sub_0000000140107930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2MissileStrc::D2MissileStrc, UNITS_GetDataSet, DATATBLS_GetDataTables, DATATBLS_GetMissilesTxtRecord, UNITS_GetX, UNITS_GetY, MISSILE_GetSkill, MISSILE_GetDataField, MISSILE_GetTargetYField, MISSILE_GetDataValue, MISSILE_SetDataValue, MISSILE_SetTargetY, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, SEED_RollRange"
+ ],
+ "functions_verified": [
+  "0x0000000140107930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x254",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ef931357e999fbdad1881af0402452d6d1c2fb8e5a62c91e50bb4b917409ffce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:11:06",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

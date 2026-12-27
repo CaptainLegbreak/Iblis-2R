@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014023B9E0",
+ "target": "sub_000000014023B9E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3980::sub_00000001409F3980, dbg_1409F5510::UnitGetSeqCurrentFrame, dbg_1409F55C0::UNITS_GetCurrentSequenceFrame, Call_sub_000000014024EE60, sub_00000001409F3980, UnitGetSeqCurrentFrame, UNITS_GetCurrentSequenceFrame"
+ ],
+ "functions_verified": [
+  "0x000000014023B9E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x77",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bf9bd3b85e4e34713ca51d42c5af75d13e2dbd66249b6547daff41c3b4497024",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:28:02",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:05:51",
+   "released": "2026-12-17 01:10:18",
+   "reason": "87/173: compiler infers object nonnull and removes2 retail accessor asserts and nullable flag branch. Integer member view/barriers inert; clean source restored.",
+   "compiles": 4,
+   "distance": 1086,
+   "last_problem": "sub_000000014023B9E0: ours is 87 bytes, the original is 173",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

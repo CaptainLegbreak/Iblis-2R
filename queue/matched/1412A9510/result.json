@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A9510",
+ "target": "sub_00000001412A9510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_144B0BEA0::sub_0000000144B0BEA0, sub_0000000144B0BEA0, Call_sub_00000001412A3000"
+ ],
+ "functions_verified": [
+  "0x00000001412A9510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "909d082aa4e83512e7988a5328a2983a69936cb48294ae584bc886d92e6ec862",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:13:16",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:21:51",
+   "released": "2026-12-19 21:26:30",
+   "reason": "92 lines: buffer index kept as 64-bit index in original, pointer in ours; see NOTES.md",
+   "compiles": 3,
+   "distance": 1016,
+   "last_problem": "sub_00000001412A9510: ours is 473 bytes, the original is 457",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

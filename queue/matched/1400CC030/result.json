@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400CC030",
+ "target": "sub_00000001400CC030",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400CC030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4a32fe3dbe064100d7b8e90284d4ad60c88d88e3a303b34ef3bdbf833508fc73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:30:02",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:06:39Z",
+   "released": "2026-12-22 21:35:45Z",
+   "reason": "Logic complete (COF path of a monster: token, mode, weapon class), layout not. The three character tokens are copied with spaces turned into 0; the second is written over the unused second parameter's home slot. The original has movzx/cmp/cmove per character for the first token (read from memory), movsx with a jump for the second (its dword in a local at +48h), shifts for the third (a register). Ours mixes cmovne and a second register. Tried per-character helpers by value and reference, signed and unsigned, loops, shifts.",
+   "compiles": 3,
+   "distance": 1024,
+   "last_problem": "sub_00000001400CC030: ours is 470 bytes, the original is 446",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140894290",
+ "target": "Component_1404DD2E0::Reset",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Instance_140894290::Release, InstanceRef_140894290::~InstanceRef_140894290, InstanceRef_140894290::Get, ResourceRef_140894290::~ResourceRef_140894290, Array_140894290::~Array_140894290, Node_140894290::Stop, Node_140894290::IsPlaying, Node_140894290::~Node_140894290, ??_GNode_140894290@@QEAAPEAXI@Z, Remove_140894290"
+ ],
+ "functions_verified": [
+  "0x0000000140894290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "edffe7ba0e68275fe2b7573a5008438c63c02ef9f0a3c8f4965bcedb5b509ef3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:51:21",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

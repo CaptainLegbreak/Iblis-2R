@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E0770",
+ "target": "sub_00000001400E0770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit, UNITS_GetUsedSkill, FindPlace, PLAYERS_GetLastTick, UNITS_SendEvent, SKILLS_StopUsedSkill"
+ ],
+ "functions_verified": [
+  "0x00000001400E0770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e3e692ded00ebbb0c0c01cf07c6b64848d066f94f7dbd3abac194e62f5b3a1cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:42:09",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

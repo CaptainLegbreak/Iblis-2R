@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140477D70",
+ "target": "StrGetStringByKey",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::empty, String_1400357E0::append, ??BString_1400357E0@@QEBA?AUStringView_0000000140077380@@XZ, sub_0000000140477D10_Table::FindText, sub_0000000140477D10_Table::FindNode, StringLength"
+ ],
+ "functions_verified": [
+  "0x0000000140477D70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe0",
+   "callee": "0x0000000140077380",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6a07e75349fe6afc929f87a1efcf3a071f21c534f4c392e7d07c3633cc4ee236",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:54:15",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

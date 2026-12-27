@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CF5B0",
+ "target": "Device_1409CF5B0::CreateTimestampQueryPool",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CF5B0, D3D11_QUERY_DESC_1409CF5B0::D3D11_QUERY_DESC_1409CF5B0, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, Array::Array, Array::begin, Array::end, TimestampQueryPool_1409CF5B0::TimestampQueryPool_1409CF5B0, Device_1409CF5B0::MakeResult, <lambda_9efb70059fc92028b016982bb3316688>::operator(), <lambda_9efb70059fc92028b016982bb3316688>::<lambda_9efb70059fc92028b016982bb3316688>, V<lambda_9efb70059fc92028b016982bb3316688>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_9efb70059fc92028b016982bb3316688>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_9efb70059fc92028b016982bb3316688>::?$Guard_1409B17F0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409CF5B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "76625feddf3d7aad363c1f61bebce153dc803d3c819c57632f94b95f5f833860",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:54:16",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

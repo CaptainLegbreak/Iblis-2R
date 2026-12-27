@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140463FF0",
+ "target": "sub_0000000140463FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_1409F4D40::UNITS_GetSeed, dbg_140CC8320::sub_0000000140CC8320, dbg_140CC9740::Call_sub_000000014038CB80, dbg_140CC9740::Call_D2GAME_ModeChange, dbg_140CC9740::sub_0000000140CC9740, sub_0000000140491090, UNITS_GetSeed, Call_AITACTICS_UseSkill, sub_0000000140CC8320, sub_0000000140CC9740, Call_sub_00000001403D47E0"
+ ],
+ "functions_verified": [
+  "0x0000000140463FF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bf",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a572fdade418f35e72d622083d825ac0f1ad39c4575a44f80890504bdb8d0aa5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:11:26",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

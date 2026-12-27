@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B728D0",
+ "target": "ERRORMANAGER_EnumModulesLdr",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetThreadBlock"
+ ],
+ "functions_verified": [
+  "0x0000000140B728D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x68",
+   "callee": "0x0000000140B72780",
+   "name": "ERRORMANAGER_VisitModule",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "683a7c786e845d5df652abd94b8244f36765825316b269a8c0029324a6019561",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:55:38",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 17:10:53",
+   "released": "2026-12-14 17:12:21",
+   "reason": "__C_specific_handler (SEH __try/__except) and a gs: read needing a non-allowed intrinsic",
+   "compiles": 3,
+   "distance": 1135,
+   "last_problem": "sub_0000000140B728D0: ours is 3 bytes, the original is 138",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

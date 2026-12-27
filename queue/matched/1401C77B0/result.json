@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C77B0",
+ "target": "SKILLDESC_DrawElementalDamageLine",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140336310::sub_0000000140336310, dbg_140387B90::sub_0000000140336310, dbg_140387B90::sub_0000000140387B90, dbg_14084DA60::SKILLDESC_GetETypeColor, dbg_140852360::Call_SKILLDESC_GetWeaponDamage, dbg_140852360::Call_SKILLDESC_GetElementalDamage, dbg_140852360::sub_0000000140852360, dbg_140852420::sub_0000000140852360, dbg_140852420::sub_0000000140852420, dbg_140852510::sub_0000000140852510, sub_0000000140387B90, sub_000000014084DA60, sub_0000000140852420, sub_0000000140852510, Call_sub_000000014024C5B0, Call_SKILLS_GetMaxElemDamage"
+ ],
+ "functions_verified": [
+  "0x00000001401C77B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16b",
+   "callee": "0x00000001401C2990",
+   "name": "SKILLDESC_GetElementalDamage",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c726a36ed078913594d0c8b6cce54432d667cb5c5d0590c25b5a2f59e6372844",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:55:49",
+ "contributor": "claude",
+ "chat": "2r-y46b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:20:22Z",
+   "released": "2026-12-23 05:42:01Z",
+   "reason": "the original tests pSkill before its prologue and keeps version/zero in r12b/ebx, ours sets the frame up first; calls and arguments right; see NOTES",
+   "compiles": 18,
+   "distance": 1002,
+   "last_problem": "SKILLDESC_DrawElementalDamageLine: ours is 535 bytes, the original is 521",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

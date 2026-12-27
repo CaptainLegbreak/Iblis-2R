@@ -1,0 +1,76 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140348420",
+ "target": "sub_0000000140348420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetVersion, StateBits, GetStateList, EnableState, SetExpiry, IsPerSource, GetBaseStat, EVENT_RemoveEvents, GetUnitType, SUNIT_ResetAiEvent, STATLIST_SetCallback"
+ ],
+ "functions_verified": [
+  "0x0000000140348420"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x392",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3de",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x404",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "78d732f9a942fcc0b74a5b60e3ce4188a124ba19f07b238c2af9e5c9b2575301",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:52:06",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140348420: ours is 1070 bytes, the original is 1030 with 7 LTCG dropped-argument setup(s) removed: sub_0000000140348420: ours is 1028 bytes, the orig",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140348420: ours is 1070 bytes, the original is 1030 with 7 LTCG dropped-argument setup(s) removed: sub_0000000140348420: ours is 1028 bytes, the orig"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

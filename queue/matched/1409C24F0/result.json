@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C24F0",
+ "target": "sub_00000001409C24F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_143380750::sub_0000000143380750, dbg_1433807E0::sub_00000001433807E0, dbg_1433653D0::sub_0000000143380750, dbg_1433653D0::sub_00000001433807E0, dbg_1433653D0::sub_00000001433653D0, dbg_1433757D0::sub_00000001433757D0, dbg_143365CF0::sub_00000001433757D0, dbg_143365CF0::sub_0000000143365CF0, dbg_1433B33D0::sub_00000001433B33D0, sub_00000001433653D0, sub_0000000143365CF0, sub_00000001433B33D0"
+ ],
+ "functions_verified": [
+  "0x00000001409C24F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cdc6f5078d59fdfa9af86f34b331e3bc9ea64c4a517ec8083a6790bd20c795d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:54:13",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:56:02Z",
+   "released": "2026-12-22 12:02:28Z",
+   "reason": "Identified: records a top-level D3D12 BuildRaytracingAccelerationStructure (vtable +0x240) with a 0x30-byte D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC (needs the pointer union at +0x18 or /GS adds a cookie); flags bit0->1, bit1->4, bit2->8, bit3->2, +0x20 when a source buffer is given; best.cpp has the full logic and the flag cmoves match. Left: the original loads the four buffer pointers (+0x08,+0x28,+0x38,+0x48) into callee-saved rbx/r11/rbp/r14 and keeps request/context in rsi/rdi (5 saves, 0x50 frame) as if they were read before the 0x1409C5EB0 flush and the rest hoisted by LTCG; ours computes it all in volatile regs with only rbx saved.",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_00000001409C24F0: ours is 242 bytes, the original is 277",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

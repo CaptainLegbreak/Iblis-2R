@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400DB6B0",
+ "target": "sub_00000001400DB6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetType, UnitGetMode, UnitGetPath, PathGetType"
+ ],
+ "functions_verified": [
+  "0x00000001400DB6B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e8fef918894017b435dd153f278375edcb0362ecc8a351974993851c940b96da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:13:34",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:19:46",
+   "released": "2026-12-17 02:24:25",
+   "reason": "Normalized212B/3register bytes: target pointer RCX vsnativeRAX, actual switch0/1/5 +earlymode snapshot fix original208/212; getters value/ref inert.",
+   "compiles": 4,
+   "distance": 1010,
+   "last_problem": "sub_00000001400DB6B0: ours is 226 bytes, the original is 212",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AA4DF0",
+ "target": "sub_0000000140AA4DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_140AA4DF0::Guard_140AA4DF0, GetBase, GetFileName, GetFullPath, ?0??sub_0000000140AA4DF0::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140AA2180",
+  "0x0000000140AA4DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b7443037b387aaeaddd44f579c29861c6ec0dde13a220115b675f9d121ef9ecb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:14:16",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

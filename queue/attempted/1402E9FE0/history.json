@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-d6o7",
+  "contributor": "claude-cloud9",
+  "claimed": "2026-12-13 09:46:29",
+  "released": "2026-12-13 09:51:47",
+  "reason": "original recomputes the store in 16-bit math and multiplies by 0x100 through a register, plus an unneeded rbx save: late LTCG inlining artifacts. Logic in NOTES.",
+  "compiles": 1,
+  "distance": 1033,
+  "last_problem": "sub_00000001402E9FE0: ours is 70 bytes, the original is 103",
+  "best": true
+ },
+ {
+  "chat": "2r-w4zu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source has something the original cannot have had: line 37: warning C4189: 'nLocal1': local variable is initialized but not referenced",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

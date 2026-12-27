@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AC8F90",
+ "target": "sub_0000000140AC8F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_143533210::bcString::_AsDynamic, dbg_143533330::bcString::_IsEmbedded, dbg_143544910::bcString::_AsDynamic, dbg_143544910::bcString::_IsEmbedded, dbg_143544910::bcString::Data, dbg_14359B000::sub_000000014359B000, Call_sub_0000000140AB29D0, bcString::Data, sub_000000014359B000"
+ ],
+ "functions_verified": [
+  "0x0000000140AC8F90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe2",
+   "callee": "0x0000000140AB29D0",
+   "name": "",
+   "argument": 3,
+   "hoisted": true,
+   "calls": [
+    "+0xf3"
+   ],
+   "removed": "mov r8d, 1",
+   "bytes": "41b801000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "513c6bf39218a5e775197e8cc0691d063d4b295f2a4d2e2a56ea1a7ae8020af2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:06:42",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:30:53Z",
+   "released": "2026-12-22 10:36:26Z",
+   "reason": "CDN loose index load (this in rsi): source/count from config +0x90/+0xA0 (file) or +0xA8/+0xB8 (patch), index at this+0x170/+0x1D0, path = small string at +0x38 (inline when byte +0x30 bit 0); B42080(index, this->+8, path, source, count, bPatch) true -> log 'Failed to initialize CDN loose %s index.' and return it; else if index->+0x1E != 0x10, B2CA70(this->+8 +0x2A8, truncated_loose_{patch,file}_keys, -, 1.0f) as two calls in an if/else (that gives the branch, not cmov); return false. Only a register permutation is left: the original keeps this in rsi and the index in rdi; ours swaps them. Tried member/free function and evaluation orders.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Cdn_140AC8F90::LoadLoose: ours is 268 bytes, the original is 265",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

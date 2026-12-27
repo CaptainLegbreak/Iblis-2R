@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014076D7C0",
+ "target": "MasteringMetadata_14076D7C0::Parse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, ReadID, UnserializeFloat, ParseElementHeader, Chromaticity_14076D7C0::Chromaticity_14076D7C0, Chromaticity_14076D7C0::operator new, Chromaticity_14076D7C0::Parse, MasteringMetadata_14076D7C0::MasteringMetadata_14076D7C0, MasteringMetadata_14076D7C0::operator new, UMasteringMetadata_14076D7C0::?$Holder::?$Holder, UMasteringMetadata_14076D7C0::?$Holder::~?$Holder, UMasteringMetadata_14076D7C0::?$Holder::operator->, UMasteringMetadata_14076D7C0::?$Holder::Release"
+ ],
+ "functions_verified": [
+  "0x000000014076D7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "69d76d207296e9d57a588ed7db124589c02c223e11c72711358bfce27a4e3a2a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:36:59",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:25:43Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}

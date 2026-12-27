@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014005EE20",
+ "target": "sub_000000014005EE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140336000::sub_0000000140336000, dbg_140336210::sub_0000000140336210, dbg_14033EB20::sub_000000014033EB20, sub_0000000140336000, sub_0000000140336210, sub_000000014033EB20"
+ ],
+ "functions_verified": [
+  "0x000000014005EE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf07da07628c9aa408634a79c53371edb087301c7abad746afb4d8425d2f51c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:01:19",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-17 01:45:37",
+   "released": "2026-12-17 01:55:08",
+   "reason": "185 vs 188: string insert; memmove/memmove/memcpy per branch matches calls. Original keeps nSize in rax (mov rax,[rbx+8]; mov r8,rax; reload after the tail memmove; cmp rsi,rax) and builds the source with lea rdx/cmovb rdx; ours compares from memory. Tried size locals, ternary forms.",
+   "compiles": 15,
+   "distance": 1003,
+   "last_problem": "sub_000000014005EE20: ours is 185 bytes, the original is 188",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:08:13Z",
+   "released": "2026-12-22 04:08:56Z",
+   "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; the remaining difference is register allocation or SIB operand order, not store order",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_000000014005EE20: ours is 185 bytes, the original is 188"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:28:24"
+}
