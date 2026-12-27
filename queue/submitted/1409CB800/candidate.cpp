@@ -48,17 +48,38 @@ struct Range_1409CB800
     unsigned int nCount;                    // 0x04
 };
 
-template <class T> struct Span_1409CB800
-{
-    T* pData = nullptr;
-    unsigned int nCount = 0;
-};
-
 struct Table_1409CB800
 {
     long nId = _InterlockedIncrement(&g_0000000141C1DD88);   // 0x00
-    Span_1409CB800<Slot_1409CB800> tSlots;  // 0x08
-    Span_1409CB800<Range_1409CB800> tRanges;   // 0x18
+    Slot_1409CB800* pSlots = nullptr;            // 0x08
+    unsigned int nSlots = 0;                 // 0x10
+    Range_1409CB800* pRanges = nullptr;          // 0x18
+    unsigned int nRanges = 0;                // 0x20
+};
+
+// Lays several objects out in one block of memory: first their places, then the memory, then the objects.
+struct Layout_1409CB800
+{
+    IAllocator_415AEB00* pAllocator;
+    unsigned long long nSize;
+    char* pMemory;
+
+    explicit Layout_1409CB800(IAllocator_415AEB00* p) : pAllocator(p), nSize(0), pMemory(nullptr) {}
+    template <class T> unsigned long long Add(unsigned long long nCount)
+    {
+        const unsigned long long nAt = (nSize + alignof(T) - 1) & ~(unsigned long long)(alignof(T) - 1);
+        nSize = nAt + nCount * sizeof(T);
+        return nAt;
+    }
+    void Allocate() { pMemory = (char*)pAllocator->Allocate(nSize, 16); }
+    // Starts the objects of an array at their place
+    template <class T> T* Get(unsigned long long nAt, unsigned long long nCount)
+    {
+        T* p = (T*)(pMemory + nAt);
+        for (unsigned long long i = 0; i < nCount; ++i)
+            new (&p[i]) T;
+        return p;
+    }
 };
 
 struct Device_1409CB800
@@ -76,20 +97,24 @@ Error_1409D5910 Device_1409CB800::sub_00000001409CB800(const TableDesc_1409CB800
     unsigned int nSlots = 0;
     for (unsigned int i = 0; i < nEntries; ++i)
         nSlots += pDesc->pEntries[i].nSlots;
-    const unsigned long long nRanges = (sizeof(Table_1409CB800) + nSlots * sizeof(Slot_1409CB800) + 3) & ~3ull;
-    Table_1409CB800* pTable = new (pAllocator->Allocate(nRanges + nEntries * sizeof(Range_1409CB800), 16)) Table_1409CB800();
-    pTable->tSlots.pData = (Slot_1409CB800*)(pTable + 1);
-    pTable->tSlots.nCount = nSlots;
-    pTable->tRanges.nCount = pDesc->nEntries;
-    pTable->tRanges.pData = (Range_1409CB800*)((char*)pTable + nRanges);
-    for (unsigned int i = 0; i < pTable->tSlots.nCount; ++i)
-        pTable->tSlots.pData[i].pObject = nullptr;
+    Layout_1409CB800 tLayout(pAllocator);
+    const unsigned long long nTableAt = tLayout.Add<Table_1409CB800>(1);
+    const unsigned long long nSlotsAt = tLayout.Add<Slot_1409CB800>(nSlots);
+    const unsigned long long nRangesAt = tLayout.Add<Range_1409CB800>(pDesc->nEntries);
+    tLayout.Allocate();
+    Table_1409CB800* pTable = new (tLayout.pMemory + nTableAt) Table_1409CB800();
+    pTable->pSlots = tLayout.Get<Slot_1409CB800>(nSlotsAt, nSlots);
+    pTable->nSlots = nSlots;
+    pTable->nRanges = pDesc->nEntries;
+    pTable->pRanges = tLayout.Get<Range_1409CB800>(nRangesAt, pDesc->nEntries);
+    for (unsigned int i = 0; i < pTable->nSlots; ++i)
+        pTable->pSlots[i].pObject = nullptr;
     unsigned int nFirst = 0;
     for (unsigned int i = 0; i < pDesc->nEntries; ++i)
     {
         const Entry_1409CB800* pEntry = &pDesc->pEntries[i];
-        pTable->tRanges.pData[i].nFirst = nFirst;
-        pTable->tRanges.pData[i].nCount = pEntry->nSlots;
+        pTable->pRanges[i].nFirst = nFirst;
+        pTable->pRanges[i].nCount = pEntry->nSlots;
         nFirst += pEntry->nSlots;
     }
     *ppTable = pTable;

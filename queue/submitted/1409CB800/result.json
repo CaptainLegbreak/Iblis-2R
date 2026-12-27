@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CB800",
+ "target": "Device_1409CB800::sub_00000001409CB800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Error_1409D5910::Error_1409D5910, Table_1409CB800::Table_1409CB800, Layout_1409CB800::Layout_1409CB800, Layout_1409CB800::Allocate, Add, Add, Add, Get, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409CB800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6369399ea0dfac7415a1840c0f860da82f9159e0c9bab1eeff0f0004c64c94de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:04:01",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l40k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:29:00Z",
+   "released": "2026-12-24 08:39:31Z",
+   "reason": "9 diff lines left, register choice and scheduling only; NOTES.md and best.cpp",
+   "compiles": 21,
+   "distance": 1081,
+   "last_problem": "Device_1409CB800::sub_00000001409CB800+0x1ca: g_0000000141C1DD88 is marked 0x141c1dd88 but the original uses 0x13fa51388. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+   "best": true
+  }
+ ]
+}
