@@ -9,18 +9,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 
-typedef void (*FreeFn_140BA94C0)(IAllocator_415AEB00* pAllocator, void* pMemory);
-struct AllocatorVtbl_140BA94C0 { void* apSlots[4]; FreeFn_140BA94C0 pfnFree; };
-
-// The allocator seen through its vtable, with the free slot called on the object it was read from.
-struct AllocatorRef_140BA94C0
-{
-    IAllocator_415AEB00* pAllocator;
-    AllocatorVtbl_140BA94C0* pVtbl;
-    AllocatorRef_140BA94C0(IAllocator_415AEB00* p) : pAllocator(p), pVtbl(*(AllocatorVtbl_140BA94C0**)p) {}
-    void Free(void* pMemory) { pVtbl->pfnFree(pAllocator, pMemory); }
-};
-
 union Tagged_140BA94C0
 {
     unsigned char bHeap : 1;
@@ -44,8 +32,10 @@ inline void ClearHeld(Tagged_140BA94C0* pTagged)
         if (pTagged->bHeap)
         {
             IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
-            AllocatorRef_140BA94C0 tAllocator(pAllocator);
-            tAllocator.Free(pTagged->bHeap ? (void*)(pTagged->nValue & ~1ull) : (void*)pTagged);
+            if (pTagged->bHeap)
+                pAllocator->Free((void*)(pTagged->nValue & ~1ull));
+            else
+                pAllocator->Free(pTagged);
         }
         pTagged->nValue = 1;
     }
@@ -71,11 +61,18 @@ struct Entry_140BA94C0
     void* pUnused08;            // 0x08
 };
 
+struct Entry_140BA94C0;
+struct List_pEntries
+{
+    Entry_140BA94C0* pData;
+    long long nSize;
+    __forceinline Entry_140BA94C0* begin() const { return pData; }
+    __forceinline Entry_140BA94C0* end() const { return pData + nSize; }
+};
 struct Owner_140BA94C0
 {
     char aPad0000[0xEEC0];
-    Entry_140BA94C0* pEntries;  // 0xEEC0
-    long long nEntries;         // 0xEEC8
+    List_pEntries vpEntries;
 };
 
 // Clears the held object of every entry whose node carries the key; returns whether any node matched.
@@ -83,8 +80,8 @@ struct Owner_140BA94C0
 bool sub_0000000140BA94C0(Owner_140BA94C0* pOwner, long long nKey)
 {
     bool bFound = false;
-    Entry_140BA94C0* pEnd = pOwner->pEntries + pOwner->nEntries;
-    for (Entry_140BA94C0* pEntry = pOwner->pEntries; pEntry != pEnd; ++pEntry)
+    Entry_140BA94C0* pEnd = pOwner->vpEntries.end();
+    for (Entry_140BA94C0* pEntry = pOwner->vpEntries.pData; pEntry != pEnd; ++pEntry)
     {
         Node_140BA94C0* pNode = pEntry->pNode;
         if (pNode && pNode->nKey == nKey)
