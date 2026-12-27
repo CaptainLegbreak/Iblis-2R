@@ -1,7 +1,16 @@
 // iblis: std:c++17
 #include "D2R/Allocator.h"
 
-unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 extern char g_0000000141998D18[];   // 0x0000000141998D18
 
 struct Event_1401642A0
@@ -107,5 +116,5 @@ void MonsterHealth_1401642A0::Refresh()
         if (pBar)
             nTargetHealth = pBar->bEmpty ? 0 : pBar->nPercent;
     }
-    Send(&Event_1401642A0(sub_000000014005FAB0("learInfo", 0xaf63fe4c86022652ull), sub_000000014005FAB0("onsterHealth", 0xaf64004c860229b8ull)));
+    Send(&Event_1401642A0(HashName("ClearInfo"), HashName("MonsterHealth")));
 }
