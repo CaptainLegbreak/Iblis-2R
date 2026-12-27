@@ -9,5 +9,16 @@
   "distance": 1017,
   "last_problem": "sub_00000001404B1C90: ours is 153 bytes, the original is 136",
   "best": true
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 07:39:34Z",
+  "released": "2026-12-27 07:57:45Z",
+  "reason": "source finished; the only difference is the setup of the 6th argument (stack slot rsp+0x28) of 0x1409A2790, which that function never reads: it needs a dropped-argument entry (argument 5 of 0x1409A2790)",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001404B1C90: ours is 144 bytes, the original is 136",
+  "best": true
  }
 ]
