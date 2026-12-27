@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AD40D0",
+ "target": "sub_0000000140AD40D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_140AD40D0::LockGuard_140AD40D0, LockGuard_140AD40D0::~LockGuard_140AD40D0, Queue_140AD40D0::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140AB7BF0",
+  "0x0000000140AD40D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "147b87a952acdc27d64c2fbdbc5ea41bee765fe2b3401fd7fb2e698aa1177352",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:03:30",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 11:10:40",
+   "released": "2026-12-14 11:13:45",
+   "reason": "LTCG register knowledge: callback held in r8 across sub_140AB7BF0",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140AD40D0: ours is 131 bytes, the original is 132",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:18:48Z",
+   "released": "2026-12-21 04:24:07Z",
+   "reason": "progress, 6 bytes (candidate): 0x140AB7BF0 in an anonymous namespace (noinline) keeps the callback in r8; an SRW guard gives rdi for the owner; scoping nResult in braces gives the tail jmp to ReleaseSRWLockExclusive. Left only the argument order before 0x140B4DDE0 (original mov rdx,rsi first, ours lea rcx first); tried locals for either argument, an inline Recycle member, and the call as a list member",
+   "compiles": 8,
+   "distance": 6,
+   "last_problem": "sub_0000000140AD40D0: 6 byte(s) differ, first at +0x5c: ours 8d 4f 10 48 8b d6 e8 00 / original 8b d6 48 8d 4f 10 e8 e9",
+   "best": true
+  }
+ ]
+}

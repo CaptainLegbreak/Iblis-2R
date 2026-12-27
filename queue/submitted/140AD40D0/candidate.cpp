@@ -18,11 +18,24 @@ struct LockGuard_140AD40D0
     }
 };
 
+void sub_0000000140B4DDE0(void* pList, char* pObject);   // 0x0000000140B4DDE0
+
+struct Queue_140AD40D0
+{
+    char aList[0x98];                       // 0x00
+    _RTL_SRWLOCK_140AD40D0 tLock;           // 0x98
+
+    void Add(void* pItem)
+    {
+        LockGuard_140AD40D0 tGuard(&tLock);
+        sub_0000000140B4DDE0(aList, (char*)pItem);
+    }
+};
+
 struct Owner_140AD40D0
 {
     char aUnk00[0x10];
-    char aList10[0x98];                     // 0x10
-    _RTL_SRWLOCK_140AD40D0 tLock;           // 0xA8
+    Queue_140AD40D0 tFinished;              // 0x10
     char aUnkB0[0x20];
     void* pSource;                          // 0xD0
 };
@@ -76,7 +89,6 @@ __declspec(noinline) unsigned char sub_0000000140AB7BF0(unsigned int nGroup)
     }
 }
 }
-void sub_0000000140B4DDE0(void* pList, char* pObject);   // 0x0000000140B4DDE0
 
 // 0x0000000140AD40D0
 void sub_0000000140AD40D0(Request_140AD40D0* pRequest, int nUnused, void* pKey)
@@ -88,7 +100,5 @@ void sub_0000000140AD40D0(Request_140AD40D0* pRequest, int nUnused, void* pKey)
         if (pfnCallback)
             pfnCallback(pRequest->pContext, sub_0000000140AB7BF0(nGroup));
     }
-    Owner_140AD40D0* pOwner = pRequest->pOwner;
-    LockGuard_140AD40D0 tGuard(&pOwner->tLock);
-    sub_0000000140B4DDE0(pOwner->aList10, (char*)pRequest);
+    pRequest->pOwner->tFinished.Add(pRequest);
 }
