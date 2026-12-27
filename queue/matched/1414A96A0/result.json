@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A96A0",
+ "target": "_Find_hint",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Iterator_base0::_Adopt, CZString::operator<, VCZString::?$less::operator(), VCZString::V?$_Tmap_traits::?$_Tree::_Getcomp, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Max, $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Min, VCZString::U?$less::?$_Compressed_pair::_Get_first, _Kfn, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::operator++, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::operator--, _Find_lower_bound, _Lower_bound_duplicate, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001414A96A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4f6531a5d65a6adc5b7f95f95caaca30e73d7d6abc1065e627c602ff1d230952",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:13:29",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

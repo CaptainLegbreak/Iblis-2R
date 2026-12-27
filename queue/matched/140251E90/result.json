@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140251E90",
+ "target": "ENVIRONMENT_UpdateLightIntensity",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140251E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a75fc5b306f707aa874aaab872b596721048574ce3e2f4fa175a071f9969559",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:17:20",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:37:01",
+   "released": "2026-12-17 09:48:00",
+   "reason": "Plain415/native417: math result/negation and cap/vector scheduling remain;8 grounded lifetime/NaN/qualifier-boundary probes, minimized valid source retained.",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_0000000140251E90: ours is 415 bytes, the original is 417",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

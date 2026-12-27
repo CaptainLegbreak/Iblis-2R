@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:01:18Z",
+  "released": "2026-12-23 22:05:59Z",
+  "reason": "register only (equivalent filed): twin of 0x1401BFDE0 (element 2, stat 0x14A), same eax/ecx on the min sum.",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "sub_00000001401C0000: 2 byte(s) differ, first at +0x14b: ours 0c 10 89 0f 41 81 fa 00 / original 04 10 89 07 41 81 fa 00",
+  "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 10:42:40",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but only with __restrict on pArg2. That the one caller passes two different locals shows what the link knew, not that the source had __restrict, so the rules refuse it (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

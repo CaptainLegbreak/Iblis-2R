@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014011C1B0",
+ "target": "UNITSND_FindFloorTileAt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DUNGEON_GetRoomCoordinates, DUNGEON_GetFloorTiles"
+ ],
+ "functions_verified": [
+  "0x000000014011C1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1532a91bdc13e8e375400a88c60b214ec9aaff157876b72e8536a8ca46850c5d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:22:41",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 18:46:26",
+   "released": "2026-12-14 18:50:20",
+   "reason": "16-byte rect copy via movups/psrldq not reproduced; rest right",
+   "compiles": 9,
+   "distance": 1019,
+   "last_problem": "sub_000000014011C1B0: ours is 113 bytes, the original is 150",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

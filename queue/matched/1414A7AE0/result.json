@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A7AE0",
+ "target": "sub_00000001414A7AE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, std::DH::?$_Narrow_char_traits::assign, std::DH::?$_Narrow_char_traits::to_char_type, std::DH::?$_Narrow_char_traits::to_int_type, std::DH::?$_Narrow_char_traits::eq_int_type, std::DH::?$_Narrow_char_traits::eof, std::D::V?$allocator::?$_Default_allocator_traits::max_size, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Check_offset, std::D::U?$_Simple_types::?$_String_val::_Xran, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::erase, std::D::DU?$char_traits::?$basic_string::size, std::D::DU?$char_traits::?$basic_string::max_size, std::D::DU?$char_traits::?$basic_string::_Eos, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::ios_base::rdstate, std::ios_base::good, std::D::DU?$char_traits::?$basic_ios::clear, std::D::DU?$char_traits::?$basic_ios::setstate, std::D::DU?$char_traits::?$basic_ios::tie, std::D::DU?$char_traits::?$basic_ios::rdbuf, std::D::DU?$char_traits::?$basic_ostream::flush, std::D::DU?$char_traits::?$basic_istream::_Ipfx, Sentry_1414A7AE0::Sentry_1414A7AE0, std::D::DU?$char_traits::?$basic_streambuf::sbumpc, std::D::DU?$char_traits::?$basic_streambuf::sgetc, std::D::DU?$char_traits::?$basic_streambuf::snextc, std::D::DU?$char_traits::?$basic_streambuf::gptr, std::D::DU?$char_traits::?$basic_streambuf::_Gninc, std::D::DU?$char_traits::?$basic_streambuf::_Gnpreinc, std::D::DU?$char_traits::?$basic_streambuf::_Gnavail, max, min, _Unfancy, ?0??sub_00000001414A7AE0::dtor$0"
+ ],
+ "functions_verified": [
+  "0x00000001413B7870",
+  "0x00000001414A7AE0",
+  "0x000000014151DA0C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6cf15358cf29a95d6b3967c4df2a5b1db0bf4dcf340127e1bfb072995f5ea684",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:04:17",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A49D0",
+ "target": "Reader::Reader",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Adjust_manually_vector_aligned, std::_Container_base0::_Orphan_all, std::_Container_base0::_Alloc_proxy, std::_Container_proxy::_Container_proxy, std::_Container_base12::_Container_base12, std::_Container_base12::_Orphan_all, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, PEAVJsonValue_1412DD920::?$allocator::?$allocator, PEAVJsonValue_1412DD920::U?$_Deque_simple_types::?$_Deque_val::?$_Deque_val, PEAVJsonValue_1412DD920::?$deque::?$deque, PEAVJsonValue_1412DD920::?$deque::~?$deque, PEAVJsonValue_1412DD920::?$deque::_Getal, PEAVJsonValue_1412DD920::?$deque::_Get_data, PEAVJsonValue_1412DD920::V?$allocator::?$_Compressed_pair::_Get_first, Features::Features, Reader::ErrorInfo::~ErrorInfo, ??_GErrorInfo@Reader@@QEAAPEAXI@Z, PEAVJsonValue_1412DD920::?$stack::?$stack, Reader::VErrorInfo::?$allocator::?$allocator, Reader::VErrorInfo::?$allocator::deallocate, Reader::PEAVErrorInfo::?$allocator::deallocate, Reader::VErrorInfo::U?$_Deque_simple_types::?$_Deque_val::?$_Deque_val, Reader::VErrorInfo::U?$_Deque_simple_types::?$_Deque_val::_Getblock, Reader::VErrorInfo::?$deque::?$deque, Reader::VErrorInfo::?$deque::~?$deque, Reader::VErrorInfo::?$deque::empty, Reader::VErrorInfo::?$deque::pop_back, Reader::VErrorInfo::?$deque::_Tidy, Reader::VErrorInfo::?$deque::_Getblock, Reader::VErrorInfo::?$deque::_Orphan_all, Reader::VErrorInfo::?$deque::_Getal, Reader::VErrorInfo::?$deque::_Get_data, Reader::VErrorInfo::?$deque::_Get_data, Reader::VErrorInfo::?$deque::_Map, Reader::VErrorInfo::?$deque::_Mapsize, Reader::VErrorInfo::?$deque::_Myoff, Reader::VErrorInfo::?$deque::_Mysize, Reader::VErrorInfo::?$deque::_Mysize, Reader::VErrorInfo::V?$allocator::?$_Compressed_pair::_Get_first, std::U_Container_proxy::?$allocator::allocate, ?0VErrorInfo, exchange, _Delete_plain_internal, ?0$$V, _Alloc_proxy, ?0$$V, ?0PEAVJsonValue_1412DD920, ?0$$V, ?0VErrorInfo, _Destroy_in_place, _Destroy_in_place, _Unfancy, destroy, _Deallocate, _Deallocate_plain, _Unfancy, _Construct_in_place, _Get_size_of_n, std::U_Container_proxy::V?$allocator::?$_Default_allocator_traits::deallocate, addressof, _Voidify_iter, forward, ?0???0Reader::dtor$0"
+ ],
+ "functions_verified": [
+  "0x00000001412DC390",
+  "0x00000001414A49D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6a366cb1c3d079db24558fb50245bc725a89c35f6849b40bc02d5d4e56acd8d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:35:15",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 01:04:51",
+   "released": "2026-12-20 01:15:55",
+   "reason": "uses __CxxFrameHandler4 (C++ EH), which the flags do not enable",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "Object_1414A49D0::Object_1414A49D0: ours is 170 bytes, the original is 172",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

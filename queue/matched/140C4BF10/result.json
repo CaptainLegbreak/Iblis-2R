@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C4BF10",
+ "target": "sub_0000000140C4BF10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140367E00::sub_0000000140367E00, dbg_1403811F0::sub_00000001403811F0, dbg_140381860::sub_00000001403811F0, dbg_140381860::sub_0000000140381860, dbg_140381400::sub_0000000140381400, dbg_1403823A0::sub_0000000140381400, dbg_1403823A0::sub_00000001403823A0, dbg_1403837F0::sub_00000001403823A0, dbg_1403837F0::sub_00000001403837F0, dbg_140481F60::Call_sub_0000000140120D50, dbg_140481F60::MSG_SendDwords3, dbg_14074C0B0::sub_000000014074C0B0, dbg_140382210::sub_0000000140382210, dbg_1405780A0::sub_00000001405780A0, dbg_140924590::DataTablesGetInstance, dbg_140573F50::sub_0000000140382210, dbg_140573F50::sub_00000001405780A0, dbg_140573F50::DATATBLS_GetDataTables, dbg_140573F50::DataTablesGetNumStates, dbg_1409F4E40::UNITS_GetStatListEx, dbg_140913CA0::UnitGetStats, dbg_140913CA0::StatsGetState, dbg_1409F3CD0::UnitGetType, dbg_1409D1C80::DataTablesGetNumStates, dbg_1409D1C80::StatsGetState, dbg_1409D1C80::UnitGetType, dbg_1409D1C80::StatsGetState_1409D1C80, sub_0000000140367E00, sub_0000000140381860, sub_00000001403837F0, Call_sub_000000014006B290, sub_0000000140481F60, sub_000000014074C0B0, StatsGetState"
+ ],
+ "functions_verified": [
+  "0x0000000140C4BF10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x224",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x24a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x270",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "69c645abcb675edc2e7a417833cff171ca2748326317ddb371fe253e6a8825c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:36:14",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A9360",
+ "target": "insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], operator new, std::_J::?$numeric_limits::max, std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Iterator_base0::_Adopt, GetAllocator, $$CBVCZString::U?$pair::U?$_Tree_node::?$allocator::deallocate, $$CBVCZString::U?$pair::U?$_Tree_node::?$allocator::allocate, $$CBVCZString::?$pair::?$pair, $$CBVCZString::?$pair::~?$pair, ??_G?$pair@$$CBVCZString@@VJsonValue_1412DD920@@@std@@QEAAPEAXI@Z, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::max_size, VCZString::V?$_Tmap_traits::?$_Tree::max_size, VCZString::V?$_Tmap_traits::?$_Tree::_Check_grow_by_1, VCZString::V?$_Tmap_traits::?$_Tree::_Getal, VCZString::V?$_Tmap_traits::?$_Tree::_Getal, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, _Emplace_hint, addressof, VCZString::?$_In_place_key_extract_map::_Extract, forward, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Alloc_construct_ptr::?$_Alloc_construct_ptr, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Alloc_construct_ptr::_Release, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Alloc_construct_ptr::_Allocate, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Tree_temp_node_alloc::?$_Tree_temp_node_alloc, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Tree_temp_node::~?$_Tree_temp_node, ?0AEBU?$pair, _Destroy_in_place, addressof, destroy, exchange, min, construct, _Construct_in_place, _Get_size_of_n, _Allocate, addressof, _Voidify_iter, forward, _Allocate_manually_vector_aligned, $$CBVCZString::?0???$?0AEBU?$pair::dtor$0, $$CBVCZString::U?$pair::?0???$construct::dtor$0, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?0???0?$_Tree_temp_node_alloc::dtor$0, $$CBVCZString::?0???0?$pair::dtor$0, $$CBVCZString::?0???$?0AEBU?$pair::dtor$1, $$CBVCZString::AEBU?$pair::?0???$_Emplace_hint::dtor$1, VCZString::V?$_Tmap_traits::?$_Tree::?0??insert::dtor$1, $$CBVCZString::?0???$?0AEBU?$pair::dtor$2, $$CBVCZString::AEBU?$pair::?0???$_Emplace_hint::dtor$2, VCZString::V?$_Tmap_traits::?$_Tree::?0??insert::dtor$2, $$CBVCZString::AEBU?$pair::?0???$_Emplace_hint::dtor$3, VCZString::V?$_Tmap_traits::?$_Tree::?0??insert::dtor$3"
+ ],
+ "functions_verified": [
+  "0x0000000141307F90",
+  "0x00000001414A7F90",
+  "0x00000001414A9360",
+  "0x00000001414A9680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "39db7b689b8ce8b3f00b2b688b4596ee1637f7916abdf3f369f100ab49153ab6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:20:49",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

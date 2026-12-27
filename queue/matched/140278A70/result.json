@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140278A70",
+ "target": "sub_0000000140278A70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140A272F0::Call_sub_00000001414E6E40, dbg_140A272F0::sub_0000000140A272F0, dbg_140A27650::Call_sub_00000001414E6E40, dbg_140A27650::sub_0000000140A27650, dbg_140924590::DataTablesGetInstance, dbg_140A27130::sub_0000000140A27130, dbg_140A27760::DATATBLS_GetDataTables, dbg_140A27760::sub_0000000140A27130, dbg_140A27760::Call_sub_0000000140761FF0, dbg_140A27760::sub_0000000140A27760, dbg_140A27850::Call_sub_00000001414E6E40, dbg_140A27850::sub_0000000140A27850, dbg_140A279D0::Call_sub_00000001414E6E40, dbg_140A279D0::sub_0000000140A279D0, sub_0000000140A272F0, Call_sub_00000001402788A0, sub_0000000140A27650, sub_0000000140A27760, sub_0000000140A27850, sub_0000000140A279D0"
+ ],
+ "functions_verified": [
+  "0x0000000140278A70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4c3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b35dd98648e6f6a21b7ab4ccd47ad7ae97c3bdaf69dae362f7f6934ee96766f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:17:27",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:00:11Z",
+   "released": "2026-12-24 02:42:12Z",
+   "reason": "DIFF (1340 vs 1380): unit condition text parser; -1 kept in a register across kinds, see NOTES",
+   "compiles": 8,
+   "distance": 1040,
+   "last_problem": "sub_0000000140278A70: ours is 1340 bytes, the original is 1380",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

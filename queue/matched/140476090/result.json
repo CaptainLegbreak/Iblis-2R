@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140476090",
+ "target": "sub_0000000140476090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetType, UnitIsDead, UnitGetGameX, UnitGetGameY, MONSTER_GetAiControl, AI_GetOwnerEx, SUNIT_GetOwner, AI_SetCurrentCommand, AI_AddCommand, AI_FindCommand, EVENT_DeleteEvents, AI_SetThinkDelay"
+ ],
+ "functions_verified": [
+  "0x0000000140476090"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x226",
+   "callee": "0x00000001402EEE00",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6b002067a507890abe0e73a76cef3e55df1b5c388d2de270a52303f4cd531880",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:07:36",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

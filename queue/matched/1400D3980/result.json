@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400D3980",
+ "target": "sub_00000001400D3980",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400D3980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "965b0c0ae44620bdc61d0ae160aa06a9c048a533f0956dcbffed2a84ff7f985b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:01:00",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:34:47",
+   "released": "2026-12-17 06:37:34",
+   "reason": "Three grounded result/flag helper variants141/native166, native retains trueBPL across calls and duplicated20B slot LEAs, source constant-folds result/addressing.",
+   "compiles": 3,
+   "distance": 1025,
+   "last_problem": "sub_00000001400D3980: ours is 141 bytes, the original is 166",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

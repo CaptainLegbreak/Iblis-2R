@@ -1,0 +1,108 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140461240",
+ "target": "sub_0000000140461240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14023C6E0::DATATBLS_GetDataTables, Known_14023C6E0::GetBaseMonster, Known_14038CB80::HasClassFlag_14038CB80, dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_1409F4D40::UNITS_GetSeed, dbg_1409F3900::UnitTestFlag, dbg_1409F3980::sub_00000001409F3980, dbg_1409F3CD0::UnitGetType, dbg_1409F3EF0::UnitGetMode, dbg_1409F67C0::sub_00000001409F3900, dbg_1409F67C0::sub_00000001409F3980, dbg_1409F67C0::UnitGetType, dbg_1409F67C0::UNITS_GetUnitMode, dbg_1409F67C0::UnitIsDead, dbg_140B95BA0::UnitGetType, dbg_140B95BA0::CMNACCESS_GetMonsterUnk30, dbg_140CC5540::CMNACCESS_GetMonsterUnk30, dbg_140CC5540::sub_0000000140CC5540, dbg_140CC8380::sub_0000000140CC8380, dbg_140CC9740::Ask_sub_000000014038CB80, Call, dbg_140CC9740::Call_sub_000000014038CB80, dbg_140CC9740::Call_D2GAME_ModeChange, dbg_140CC9740::sub_0000000140CC9740, sub_0000000140491090, Call_UNITS_GetDistanceToOtherUnit, UNITS_GetSeed, UnitIsDead, Ask_sub_000000014023C6E0, Call, Call_sub_000000014023C6E0, Ask_sub_000000014032BC80, Call, Call_sub_000000014032BC80, sub_0000000140CC5540, Ask_sub_00000001402EEED0, Call, Call_sub_00000001402EEED0, sub_0000000140CC8380, sub_0000000140CC9740, Ask_sub_00000001403D47E0, Call, Call_sub_00000001403D47E0"
+ ],
+ "functions_verified": [
+  "0x000000014023C6E0",
+  "0x00000001402EEED0",
+  "0x000000014032BC10",
+  "0x000000014032BC80",
+  "0x000000014038CB80",
+  "0x00000001403D47E0",
+  "0x0000000140461240"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x105",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014038CB80"
+  },
+  {
+   "at": "+0x12b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014038CB80"
+  },
+  {
+   "at": "+0x151",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014038CB80"
+  },
+  {
+   "at": "+0x51",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014032BC80"
+  },
+  {
+   "at": "+0x13b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x000000014023C6E0"
+  },
+  {
+   "at": "+0xd0",
+   "callee": "0x00000001402EEED0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x1a5",
+   "callee": "0x00000001402EEED0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x2e6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "769c66c19f4434a1f3ec56f31927e5fcbd9fb488a198c951c5188be0bd4e9d4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:29:42",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EBA10",
+ "target": "sub_00000001403EBA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, UNITS_GetUnitId, UNITS_GetClassId, QUESTS_CheckGUID, QUESTS_FindQuestItem"
+ ],
+ "functions_verified": [
+  "0x00000001403EBA10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x134",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c0bc111f9c10c1cc2254def01377e77592112776448663c1ba008198b3a7a98e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:15:39",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:29:57",
+   "released": "2026-12-13 11:32:04",
+   "reason": "logic exact (sibling of 1403CA680: 'bbb ' item, quest 17, table {-1,0,1,2}); retail saves r15 in the local area (sub rsp,0x28, push rsi/rdi) and keeps bDone in r14; ours pushes r14. Same shrink-wrap/regalloc family as 1403CA680",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_00000001403EBA10: ours is 327 bytes, the original is 331",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

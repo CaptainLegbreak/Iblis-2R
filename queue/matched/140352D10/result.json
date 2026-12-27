@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140352D10",
+ "target": "sub_0000000140352D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, dbg_140BC3610::sub_0000000140BC3610, dbg_140BC1170::TaggedPointer_1403394C0::TaggedPointer_1403394C0, dbg_140BC1170::TaggedPointer_1403394C0::Set, dbg_140BC1200::sub_0000000140BC1170, dbg_140BC1200::sub_0000000140BC1200, dbg_140BC1400::sub_0000000140BC1200, dbg_140BC1400::Class_140384E70::Class_140384E70, dbg_140BC30B0::sub_0000000140BC30B0, dbg_140BC34A0::sub_0000000140BC34A0, dbg_140BC31E0::sub_0000000140BC34A0, dbg_140BC31E0::sub_0000000140BC31E0, dbg_140BC3480::sub_0000000140BC31E0, dbg_140BC3480::sub_0000000140BC3480, dbg_140BC3000::sub_0000000140BC30B0, dbg_140BC3000::sub_0000000140BC3480, dbg_140BC3000::sub_0000000140BC3000, dbg_140BC1820::sub_0000000140BC3000, dbg_140BC1820::sub_0000000140BC1820, dbg_140BC1840::sub_0000000140BC1820, dbg_140BC1840::sub_0000000140BC1840, dbg_140BC1940::Table_140AAD6B0::~Table_140AAD6B0, dbg_140BC1940::Owner_140AAD6B0::~Owner_140AAD6B0, ??_GOwner_140AAD6B0@dbg_140BC1940@@QEAAPEAXI@Z, dbg_140C046A0::sub_0000000140C046A0, dbg_140C002F0::Call_sub_000000014006E5A0, dbg_140C002F0::sub_0000000140BC3000, dbg_140C002F0::sub_0000000140C046A0, dbg_140C002F0::sub_0000000140C002F0, dbg_140C02940::sub_0000000140C002F0, dbg_140C02940::sub_0000000140C02940, dbg_140C2E120::sub_0000000140C02940, dbg_140C2E120::sub_0000000140C2E120, sub_0000000140BC1400, sub_0000000140BC1940, sub_0000000140C2E120"
+ ],
+ "functions_verified": [
+  "0x0000000140352D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0fa3886e854ff1ccbbe691af779a1079c656a4f5b01bcfb1fa3c6da0fd3d80ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:28:30",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:37:03",
+   "released": "2026-12-17 07:48:34",
+   "reason": "Four probes:203B length restored, ctor SIMD zero grouping and later cleanup register lifetime remain; actual virtual target and two placement value-init blocks inert. See NOTES.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140352D10+0x5f: sub_000000014006E5A0 is marked 0x14006e5a0 but the original uses 0x1705e2f20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

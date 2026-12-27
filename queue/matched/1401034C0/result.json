@@ -1,0 +1,76 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401034C0",
+ "target": "MISSILE_CltHitRingSubMissiles",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_140067500::GetUnit_140067470, Known_140067500::GetOtherUnit_140067470, Known_140B4DDE0::Relink, dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_14378F6B0::LockRead, dbg_14046CFD0::Table_140AAD6B0::~Table_140AAD6B0, dbg_14046CFD0::Owner_140AAD6B0::~Owner_140AAD6B0, ??_GOwner_140AAD6B0@dbg_14046CFD0@@QEAAPEAXI@Z, dbg_14378F730::LockRead, dbg_14046D180::Table_140AAD6B0::~Table_140AAD6B0, dbg_14046D180::Owner_140AAD6B0::~Owner_140AAD6B0, ??_GOwner_140AAD6B0@dbg_14046D180@@QEAAPEAXI@Z, dbg_14046D120::sub_000000014046CFD0, dbg_14046D120::sub_000000014046D180, dbg_14046D120::_bcObjectPoolBase::Ask_sub_0000000140B4DDE0, Call, dbg_14046D120::_bcObjectPoolBase::Call_sub_0000000140B4DDE0, dbg_14046D120::sub_000000014046D120, dbg_140468DB0::sub_000000014046D120, dbg_140468DB0::sub_0000000140468DB0, dbg_14057F560::sub_000000014057F560, dbg_14057F580::sub_000000014057F560, dbg_14057F580::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F580, dbg_14057F5D0::sub_000000014057F5D0, dbg_14063A2C0::Ask_sub_0000000140067390, Call, dbg_14063A2C0::Call_sub_0000000140067390, dbg_14063A2C0::MISSILE_GetSkillMissileRange, dbg_1409F3830::UnitGetGameVersion, dbg_1409F3E10::UnitGetClassEx, dbg_1409F5380::UNITS_GetLight, dbg_1409F65F0::GetUnitCastId, dbg_1409F3CD0::UnitGetType, dbg_140AF0030::UnitGetType, dbg_140AF0030::sub_0000000140AF0030, dbg_140AF0260::UnitGetType, dbg_140AF0260::sub_0000000140AF0260, Ask_sub_0000000140067390, Call_sub_0000000140067390, UnitGetGameX, UnitGetGameY, Ask_sub_0000000140067500, Call, Call_sub_0000000140067500, Ask_sub_00000001400C5F30, Call, sub_0000000140468DB0, sub_000000014057F5D0, Call_MISSILE_CreateClientMissile, sub_000000014063A2C0, UnitGetGameVersion, UnitGetClassEx, UNITS_GetLight, GetUnitCastId, sub_0000000140AF0030, sub_0000000140AF0260"
+ ],
+ "functions_verified": [
+  "0x0000000140067390",
+  "0x0000000140067500",
+  "0x00000001400C5F30",
+  "0x00000001401034C0",
+  "0x0000000140B4DDE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001400C5F30"
+  },
+  {
+   "at": "+0x4e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140067390"
+  },
+  {
+   "at": "+0x68",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140067500"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4f5cbe4f633437ac04881a5cc868719d6e0bd5fe637489ce2836accc08d7f5a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:34:59",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:53:26",
+   "released": "2026-12-19 17:59:05",
+   "reason": "Full primary Hit18+LightReset two bodies1037/native1021; flags/owner order inert, level spill forcesF8vsE8frame/tablebase/NV phases, literal ring arrays and knownlocked maskpool retained",
+   "compiles": 2,
+   "distance": 1016,
+   "last_problem": "MISSILE_CltHitRingSubMissiles: ours is 1037 bytes, the original is 1021",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

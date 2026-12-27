@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AAAA00",
+ "target": "sub_0000000140AAAA00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140384120::Handle_141293D00, dbg_14033DC20::sub_000000014033DC20, dbg_1419B8230::sub_00000001419B8230, dbg_140396840::sub_0000000140396840, dbg_1403E5730::sub_00000001403E5730, dbg_1434DEE10::sub_0000000140396840, dbg_1434DEE10::sub_00000001403E5730, dbg_1434DEE10::sub_00000001434DEE10, dbg_143533950::tactResultString, dbg_140335350::sub_0000000140335350, dbg_140335D30::sub_0000000140335D30, dbg_1403397F0::sub_0000000140335350, dbg_1403397F0::sub_0000000140335D30, dbg_1403397F0::sub_00000001403397F0, dbg_14033EFC0::sub_000000014033EFC0, dbg_140362620::sub_0000000140362620, dbg_140361310::sub_0000000140361310, dbg_140336000::sub_0000000140336000, dbg_140336210::sub_0000000140336210, dbg_1403612A0::sub_0000000140361310, dbg_1403612A0::sub_0000000140336000, dbg_1403612A0::sub_0000000140336210, dbg_1403612A0::sub_00000001403612A0, dbg_140426320::sub_00000001403397F0, dbg_140426320::sub_000000014033EFC0, dbg_140426320::sub_0000000140362620, dbg_140426320::sub_00000001403612A0, dbg_140426320::sub_0000000140426320, Object_140384120::Object_140384120, c_str, sub_00000001419B8230, sub_00000001434DEE10, Call_sub_0000000140AB3B60, tactResultString, ScopeObject::~ScopeObject, Class_143502870_0::Class_143502870_0, ?0??sub_0000000140AAAA00::dtor$0"
+ ],
+ "functions_verified": [
+  "0x000000014005FB00",
+  "0x0000000140AAAA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "29dcf5f443e48e19aceb82efbd3b253c8f1fa602b9e286bc1794c483af184018",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:25:42",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:06:34Z",
+   "released": "2026-12-25 05:46:01Z",
+   "reason": "Decompiled (looks a file up in the storage); 294 of 297 bytes: the original clears edi first and uses it for the empty string, sets r9d to 1 on its own and has a branch for the result; ours shares the 1 in ebx and uses cmovne. The string is the one with room for 0x9A characters (0x1400C3E20 inlined).",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000140AAAA00: ours is 294 bytes, the original is 297",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

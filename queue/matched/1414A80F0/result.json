@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414A80F0",
+ "target": "JsonValue_1414A80F0::JsonValue_1414A80F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator new, std::exception::exception, std::exception::exception, std::exception::~exception, std::exception::what, ??_Gexception@std@@UEAAPEAXI@Z, std::bad_alloc::bad_alloc, std::bad_alloc::~bad_alloc, std::bad_alloc::bad_alloc, ??_Gbad_alloc@std@@UEAAPEAXI@Z, std::bad_array_new_length::bad_array_new_length, std::bad_array_new_length::~bad_array_new_length, std::bad_array_new_length::bad_array_new_length, ??_Gbad_array_new_length@std@@UEAAPEAXI@Z, std::_Throw_bad_array_new_length, std::_Default_allocate_traits::_Allocate, std::_Container_base0::_Orphan_all, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, GetAllocator, valueAllocator, Comment_1414A7EA0::setComment, ??_EComment_1414A7EA0@@QEAAPEAXI@Z, $$CBVCZString::U?$pair::U?$_Tree_node::?$allocator::allocate, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::select_on_container_copy_construction, VCZString::V?$_Tmap_traits::?$_Tree::~?$_Tree, VCZString::V?$_Tmap_traits::?$_Tree::key_comp, VCZString::V?$_Tmap_traits::?$_Tree::_Getcomp, VCZString::V?$_Tmap_traits::?$_Tree::_Getal, VCZString::V?$_Tmap_traits::?$_Tree::_Getal, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::?$_Tree_val, $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Max, $$CBVCZString::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Min, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, VCZString::U?$less::?$_Compressed_pair::_Get_first, VCZString::?$map::?$map, ?0V?$allocator, _Erase_head, addressof, forward, ?0U?$less, ?0V?$allocator, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Tree_head_scoped_ptr::?$_Tree_head_scoped_ptr, $$CBVCZString::U?$pair::U?$_Tree_node::V?$allocator::?$_Tree_head_scoped_ptr::_Release, _Copy, _Freenode0, _Buyheadnode, forward, forward, _Destroy_in_place, _Construct_in_place, addressof, _Get_size_of_n, _Allocate, addressof, _Voidify_iter, forward, _Allocate_manually_vector_aligned, $$CBVCZString::U?$pair::U?$_Tree_node::?0???$?0V?$allocator::dtor$0, VCZString::?0???0?$map::dtor$1, ?0???0JsonValue_1414A80F0::dtor$3"
+ ],
+ "functions_verified": [
+  "0x00000001414A80F0",
+  "0x00000001414A9530",
+  "0x000000014151DA70",
+  "0x000000014151DA99"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "732d3d23c02cb2e6db991545d10aa40e22345900d57177cca8211221d8ded98c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:22:21",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}

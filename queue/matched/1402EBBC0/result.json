@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402EBBC0",
+ "target": "sub_00000001402EBBC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_sub_00000001402EB5B0"
+ ],
+ "functions_verified": [
+  "0x00000001402EBBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "30bf891c650160dff00f9c92002b690545659717ffbf796bf884e5858bcacaa4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:32:22",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:49:36Z",
+   "released": "2026-12-25 05:00:30Z",
+   "reason": "runs the timed events of a list; 6 instructions, twice the same three: the original reads the event's type byte separately in the handler arm and in the table arm. With an unsigned char member the compiler hoists the load above the test; with (wType & 0xFF) for the handler's argument it doesn't, but loads a word. Tried bitfields, unions, enum, five parameter types. 0x1402EBE20 is a copy.",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_00000001402EBBC0: ours is 313 bytes, the original is 310",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 10:42:40"
+}
