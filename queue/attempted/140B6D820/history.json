@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:33:20Z",
+  "released": "2026-12-27 09:41:47Z",
+  "reason": "bzip2 1.0.6 mainSimpleSort, published source; differs only because the image keeps ptr loads in registers across mainGtU's store to *budget; noalias, in-unit callee and explicit locals tried, __restrict not allowed",
+  "compiles": 14,
+  "distance": 1010,
+  "last_problem": "sub_0000000140B6D820: ours is 1188 bytes, the original is 1105",
+  "best": true
+ }
+]

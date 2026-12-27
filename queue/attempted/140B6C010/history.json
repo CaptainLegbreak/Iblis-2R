@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:33:20Z",
+  "released": "2026-12-27 09:41:47Z",
+  "reason": "bzip2 1.0.6 BZ2_hbMakeCodeLengths, published source; bytes equal (1406) once arg 0 of 140AAD320 (assert code) is an allowed dropped argument: a new entry, needs the owner's OK; best.cpp is that source",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]

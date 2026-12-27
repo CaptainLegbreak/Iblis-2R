@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:33:20Z",
+  "released": "2026-12-27 09:41:47Z",
+  "reason": "bzip2 1.0.6 sendMTFValues, published source; needs new dropped-argument entry 140AAD320:0 (assert code) and still differs in the load order and spill slots of the unrolled 50-item cost loop (about 140 lines of 3400)",
+  "compiles": 5,
+  "distance": 1027,
+  "last_problem": "sub_0000000140B685A0: ours is 13985 bytes, the original is 13958",
+  "best": true
+ }
+]
