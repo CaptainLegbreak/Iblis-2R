@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403117E0",
+ "target": "SCMD_ShouldSendPartyLifeUpdate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FOG_GetAllocator, UNITS_GetUnitId, UNITS_GetPlayerData, SCMD_AddPartyLifeSync, SCMD_IsLifeSyncEnd, SCMD_GetPartyLifeSync, SCMD_ShouldSendLifeUpdate"
+ ],
+ "functions_verified": [
+  "0x00000001403117E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x150",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x176",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5bbc554b1c0f0d7e6cdcf5b0c833135d1353a53eb671c91c9dd834638d1ea82c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:01:39",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 20:42:17Z",
+   "released": "2026-12-22 21:02:39Z",
+   "reason": "two places: the list search is an unrotated loop in the original (test at the top, jump back at +0xAD) and rotated in ours, and the absolute difference (+0x102..+0x112) has ecx and edx swapped",
+   "compiles": 8,
+   "distance": 1012,
+   "last_problem": "SCMD_ShouldSendPartyLifeUpdate: ours is 402 bytes, the original is 390",
+   "best": true
+  }
+ ]
+}

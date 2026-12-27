@@ -42,14 +42,15 @@ struct IAllocator_415AEB00
 {
     AllocatorVtbl* pVtbl;                   // 0x00
 };
-extern IAllocator_415AEB00 g_0000000141C1BEE0;   // 0x0000000141C1BEE0
+extern IAllocator_415AEB00 allocator;   // 0x0000000141C1BEE0
 void sub_000000014075F1C0();   // 0x000000014075F1C0
+// iblis: differs the same objects under the type names this unit uses
 unsigned short sub_00000001403330E0(void* pGame, D2UnitStrc* pUnit);   // 0x00000001403330E0
 
 inline IAllocator_415AEB00* FOG_GetAllocator()
 {
     sub_000000014075F1C0();
-    return &g_0000000141C1BEE0;
+    return &allocator;
 }
 
 inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
@@ -68,7 +69,7 @@ inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)
 
 inline D2LifeSyncStrc* SCMD_AddPartyLifeSync(D2PlayerDataStrc* pPlayerData, int nUnitGUID)
 {
-    D2LifeSyncStrc* pSync = static_cast<D2LifeSyncStrc*>(FOG_GetAllocator()->pVtbl->Alloc(&g_0000000141C1BEE0, sizeof(D2LifeSyncStrc), 16));
+    D2LifeSyncStrc* pSync = static_cast<D2LifeSyncStrc*>(FOG_GetAllocator()->pVtbl->Alloc(&allocator, sizeof(D2LifeSyncStrc), 16));
     memset(pSync, 0, sizeof(*pSync));
     pSync->pNext = pPlayerData->pPartyLifeList;
     pPlayerData->pPartyLifeList = pSync;
@@ -76,17 +77,20 @@ inline D2LifeSyncStrc* SCMD_AddPartyLifeSync(D2PlayerDataStrc* pPlayerData, int 
     return pSync;
 }
 
+inline bool SCMD_IsLifeSyncEnd(D2LifeSyncStrc* pSync, int nUnitGUID)
+{
+    return !pSync || nUnitGUID == pSync->nUnitGUID;
+}
+
 inline D2LifeSyncStrc* SCMD_GetPartyLifeSync(D2PlayerDataStrc* pPlayerData, D2UnitStrc* pUnit)
 {
     D2LifeSyncStrc* pSync = pPlayerData->pPartyLifeList;
     const int nUnitGUID = UNITS_GetUnitId(pUnit);
-    while (pSync)
-    {
-        if (nUnitGUID == pSync->nUnitGUID)
-            return pSync;
+    while (!SCMD_IsLifeSyncEnd(pSync, nUnitGUID))
         pSync = pSync->pNext;
-    }
-    return SCMD_AddPartyLifeSync(pPlayerData, nUnitGUID);
+    if (!pSync)
+        pSync = SCMD_AddPartyLifeSync(pPlayerData, nUnitGUID);
+    return pSync;
 }
 
 inline int SCMD_ShouldSendLifeUpdate(D2LifeSyncStrc* pSync, int nLifePercentage, int nLevelId)
@@ -99,6 +103,7 @@ inline int SCMD_ShouldSendLifeUpdate(D2LifeSyncStrc* pSync, int nLifePercentage,
     }
     int nDifference = nLifePercentage;
     nDifference -= pSync->nLifePercentage;
+    for (int nOnce = 1; nOnce; --nOnce) {}   // non-original: an empty loop, no code; settles the order of the instructions
     if (!nDifference)
         return 0;
     if ((nDifference < 0 ? pSync->nLifePercentage - nLifePercentage : nDifference) > 8)
