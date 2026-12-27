@@ -1,6 +1,8 @@
 extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
 
 #include <new>
+
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -19,7 +21,8 @@ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct Hash_14054D2D0;
 struct Set_140077F70;
-void sub_0000000140077F70(Set_140077F70* pHash, unsigned long long nBuckets);   // 0x0000000140077F70
+void sub_0000000140077F70(Set_140077F70* pHash, Par_E<unsigned long long> nBuckets);   // 0x0000000140077F70
+// iblis: differs the argument is passed as a small class
 bool sub_0000000140077410(Hash_14054D2D0* pHash);   // 0x0000000140077410
 unsigned long long sub_000000014005F960(const void* pKey, unsigned long long nLength);   // 0x000000014005F960
 
@@ -113,7 +116,7 @@ inline int Compare2(const char* const& pLeft, unsigned long long nLeft, const St
         if (nResult)
             return nResult;
     }
-    int nResult = (int)nLeft - (int)nRight;
+    int const nResult = (int)nLeft - (int)nRight;
     return nResult;
 }
 
@@ -130,17 +133,18 @@ struct Map_140C687B0
     Node_140C687B0** ppBuckets;                   // 0x08
     unsigned long long nSize;               // 0x10
 
-    __forceinline Node_140C687B0** FindLink(Node_140C687B0** ppLink, Node_140C687B0* pNew, unsigned long long nLength)
+    __forceinline Node_140C687B0** FindLink(Node_140C687B0** ppLink, Node_140C687B0* pFirst, Node_140C687B0* pNew, unsigned long long nLength)
     {
         Held_140C687B0<Node_140C687B0**> tLink;
         tLink.v = ppLink;
         Held_140C687B0<Node_140C687B0*> tNode;
-        for (tNode.v = *tLink.v; tNode.v; tNode.v = tNode.v->pNext)
+        { tNode.v = pFirst; if ( tNode.v) do
         {
             if (Compare2(pNew->tKey.pData, nLength, tNode.v->tKey) == 0)
                 break;
             tLink.v = &tNode.v->pNext;
-        }
+             tNode.v = tNode.v->pNext;
+        } while ( tNode.v); }
         return tLink.v;
     }
     __forceinline unsigned long long Index(unsigned long long nHash) const { return nHash & (nBucketCount - 1); }
@@ -158,9 +162,9 @@ struct Map_140C687B0
     }
     __forceinline void* Allocate(unsigned long long nSize, unsigned long long nAlign)
     {
-        IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
-        Allocate_140C687B0 pfAllocate = (*(const AllocatorVTable_140C687B0**)pAllocator)->pfAlloc;
-        return pfAllocate(pAllocator, nSize, nAlign);
+
+        Allocate_140C687B0 pfAllocate = (*(const AllocatorVTable_140C687B0**)(sub_0000000140B3AC60()))->pfAlloc;
+        return pfAllocate((sub_0000000140B3AC60()), nSize, nAlign);
     }
     __forceinline static void Destroy(Node_140C687B0* p)
     {
@@ -172,20 +176,24 @@ struct Map_140C687B0
 
 // Puts a value under the name unless there is one already; says where the entry is and whether it is new.
 // 0x0000000140C687B0
-Inserted_140C687B0 Map_140C687B0::Insert(const char* pName, void* const& pValue)
+Inserted_140C687B0 Map_140C687B0::Insert(const char* pName_p, void* const& pValue)
 {
+    const char* pName = pName_p;
     if (!ppBuckets)
         sub_0000000140077F70((Set_140077F70*)this, nBucketCount);
     IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
     Allocate_140C687B0 pfAllocate = (*(Allocate_140C687B0**)pAllocator)[1];
-    Node_140C687B0* pNode = (Node_140C687B0*)pfAllocate(pAllocator, sizeof(Node_140C687B0), 16);
+    Node_140C687B0* c_pNode = (Node_140C687B0*)pfAllocate(pAllocator, sizeof(Node_140C687B0), 16); Node_140C687B0* pNode = c_pNode;
     pNode->pNext = nullptr;
     sub_000000014005CDB0(&pNode->tKey, "AmbientOcclusionQuality", sizeof("AmbientOcclusionQuality") - 1);
     pNode->pValue = pValue;
     const String_1400357E0& tKey = pNode->tKey;
     unsigned long long nLength = tKey.nSize;
-    Node_140C687B0** ppBucket = Bucket(tKey.pData, nLength);
-    Node_140C687B0** ppLink = FindLink(ppBucket, pNode, nLength);
+    unsigned long long nBucket = sub_000000014005F960(tKey.pData, nLength);
+    nBucket &= nBucketCount - 1;
+    Node_140C687B0* pFirst = ppBuckets[nBucket];
+    Node_140C687B0** ppBucket = &ppBuckets[nBucket];
+    Node_140C687B0** ppLink = FindLink(ppBucket, pFirst, pNode, nLength);
     Node_140C687B0* pFound = *ppLink;
     if (pFound)
     {

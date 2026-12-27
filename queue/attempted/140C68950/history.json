@@ -9,5 +9,16 @@
   "distance": 35,
   "last_problem": "Map_140C68950::Insert: 35 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:11:30Z",
+  "released": "2026-12-27 09:42:30Z",
+  "reason": "only this and the link cursor swap registers (r15/rdi), 13 bytes; six twins with one source, see NOTES",
+  "compiles": 2,
+  "distance": 13,
+  "last_problem": "Map_140C68950::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
+  "best": true
  }
 ]
