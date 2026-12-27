@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019EC50",
+ "target": "sub_000000014019EC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, Message_14019EC50::Message_14019EC50, Message_14019EC50::~Message_14019EC50, IsHandled, SetHandled, Broadcast, Cast, FindSlot, PressButton"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x000000014019EC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b09ce307bc87ffbac48b1e282d0ac838988bd8e4b4b5e1244c6e8a2f5d355b94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 07:16:25",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": []
+}
