@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140348830",
+ "target": "SKILLS_CurseStateCallback_HolyFreeze",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_IsDead"
+ ],
+ "functions_verified": [
+  "0x0000000140348830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7f9bd6ef2261e70cbce88ef59fdf8a419bf966900d3cdf4da257b24a24eeee8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:27:16",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 20:58:25",
+   "released": "2026-12-19 21:01:10",
+   "reason": "Fullprimary RemoveShatter +independent supplied4slot moderncallbackABI, three INTDead sources238/236/236 vs247. Native duplicateToggle/deathCFG merged; allslots/APIs retained, no protectedsetterbodywork.",
+   "compiles": 3,
+   "distance": 1009,
+   "last_problem": "SUNITDMG_RemoveShatterState: ours is 236 bytes, the original is 247",
+   "best": true
+  }
+ ]
+}
