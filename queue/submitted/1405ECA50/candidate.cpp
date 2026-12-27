@@ -1,3 +1,4 @@
+#include <atomic>
 struct Node_1405EC450 { char pad[0x30]; Node_1405EC450* pParent; char pad38[0x19]; bool bVisible; };
 // The verified body: the compiler sees which registers it leaves alone.
 // 0x00000001405EC450
@@ -9,7 +10,17 @@ static __declspec(noinline) bool sub_00000001405EC450(Node_1405EC450* pNode)
         return false;
     return true;
 }
-bool sub_000000014015F0C0();   // 0x000000014015F0C0
+extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
+extern bool g_0000000141DEBB2C;   // 0x0000000141DEBB2C
+extern bool g_0000000141DEBB2D;   // 0x0000000141DEBB2D
+extern bool g_0000000141DEBB2F;   // 0x0000000141DEBB2F
+extern std::atomic<bool> g_0000000141D39C9A;   // 0x0000000141D39C9A
+// iblis: differs an atomic flag, read here with a relaxed load
+__forceinline bool sub_000000014015F0C0()
+{
+    return !g_0000000141DCF25F ? (g_0000000141DEBB2C || g_0000000141DEBB2D) && !g_0000000141DEBB2F && !g_0000000141D39C9A.load(std::memory_order_relaxed)
+                               : g_0000000141DEBB2D && !g_0000000141DEBB2F;
+}
 struct Widget;
 struct Widget_1405FEBE0;
 struct Screen_1405FEBE0;
