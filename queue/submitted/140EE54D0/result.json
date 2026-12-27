@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE54D0",
+ "target": "sub_0000000140EE54D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::MemberInfo, MemberInfo::SetKind, MemberInfo::Apply, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits78::Traits78, Member1Base::Member1Base, Member1::Member1, Member2Base::Member2Base, Member2::Member2, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Entry::Entry, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, NumberSettings::NumberSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::With, IntSettings::With, AddFirst, Add"
+ ],
+ "functions_verified": [
+  "0x0000000140771F30",
+  "0x000000014077DC50",
+  "0x0000000140E82EE0",
+  "0x0000000140E82F80",
+  "0x0000000140EE54D0",
+  "0x0000000140EE7900",
+  "0x0000000140EE7940",
+  "0x0000000140EE7980",
+  "0x0000000140EE7B00",
+  "0x0000000140EE7B50",
+  "0x0000000140F04AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9a8ad709dfc4de7243862ac492f3f91baf39bddcc5ae87433fd029d54d22c17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:59:21",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:09:39",
+   "released": "2026-12-14 12:14:49",
+   "reason": "ctor with one pushed entry: all but one store match; the dword store at offset 0 schedules before the lea of the inline buffer in ours and after it in the original",
+   "compiles": 9,
+   "distance": 6,
+   "last_problem": "sub_0000000140EE54D0: 6 byte(s) differ, first at +0x11: ours 89 01 48 8d 79 78 48 89 / original 48 8d 79 78 89 01 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:11:22Z",
+   "released": "2026-12-22 04:14:23Z",
+   "reason": "6 bytes: lea rdi,[rcx+78] vs the nState store; _ReadWriteBarrier before/after the store and tEntry init moves make it worse (21-72 bytes)",
+   "compiles": 4,
+   "distance": 6,
+   "last_problem": "sub_0000000140EE54D0: 21 byte(s) differ, first at +0x11: ours 89 01 48 8d 79 78 48 8b / original 48 8d 79 78 89 01 48 89"
+  }
+ ]
+}
