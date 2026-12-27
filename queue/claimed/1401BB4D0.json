@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001401BB4D0",
+ "chat": "2r-k7wd",
+ "contributor": "claude",
+ "claimed": "2026-12-27 09:01:29Z",
+ "batch": "2r-k7wd-20261227090129",
+ "size": 730,
+ "name": "SKILLS_MissilesOnUnitsInRadius",
+ "file": "Source/D2Client/Skills/SkillsEMon.cpp",
+ "via": "va"
+}
