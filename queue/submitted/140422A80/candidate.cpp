@@ -41,8 +41,8 @@ struct D2MonsterDataStrc
 {
     char p00[0x20];
     unsigned char nUMods[9];                // 0x20
-    char p29[0xF];
-    AiControl_140422A80* pAiControl;        // 0x38
+    char p29[0x7];
+    AiControl_140422A80* pAiControl;        // 0x30
 };
 struct UnitEvent
 {
@@ -90,12 +90,12 @@ struct Record_1401B7560
 };
 struct DataTables_140422A80
 {
-    char p0000[0x2D0];
-    int nStates;                            // 0x02D0
-    char p02D4[0xCC4];
-    int nMonsterCount;                      // 0x0F98
-    char p0F9C[0x364];
-    int nPetTypeCount;                      // 0x1300
+    char p0000[0x298];
+    int nStates;                            // 0x0298
+    char p029C[0xCC4];
+    int nMonsterCount;                      // 0x0F60
+    char p0F64[0x37C];
+    int nPetTypeCount;                      // 0x12E0
 };
 struct DataTablesSlot_140422A80
 {
@@ -141,7 +141,7 @@ void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
 // iblis: differs its third parameter is unused, and the callers in this build leave r8 unset
 typedef void (*UModFunction)(D2UnitStrc* pUnit, unsigned char nUMod, int nArg);
 extern UModFunction const g_pfn_1419F2AF8;   // 0x00000001419F2AF8
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x000000014028D240
 D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403690A0
@@ -149,7 +149,7 @@ D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   //
 void sub_00000001403EAB20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EAB20
 int sub_00000001404118E0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x00000001404118E0
 // iblis: differs the game and unit types go by the names of this unit
-void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void D2GAME_SetSummonPassiveStats(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
 static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
 static __declspec(noinline) int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
 static __declspec(noinline) int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
@@ -327,8 +327,6 @@ inline void AddUMod(D2UnitStrc* pUnit, unsigned char nUMod)
         if (!*pUMod)
         {
             pUMods[i] = nUMod;
-            if (g_pfn_1419F2AF8)
-                g_pfn_1419F2AF8(pUnit, nUMod, 0);
             return;
         }
     }
@@ -395,9 +393,9 @@ int sub_0000000140422A80(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     STATLIST_SetUnitStat(pPet, 7, nLife, 0);
     STATLIST_SetUnitStat(pPet, 12, GetStat(pUnit, 12, 0), 0);
     sub_00000001404118E0(pGame, pUnit, pPet, 0, nLevel);
-    sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
+    D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
     const int nDuration = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
-    Event(pGame, pPet, 7, pGame->frame + nDuration, nullptr, 21, 0, 0);
+    EVENT_ScheduleTimer(pGame, pPet, 7, pGame->frame + nDuration, nullptr, 21, 0, 0);
     AddUMod(pPet, 21);
     UNITS_SetOverlay(pPet, 171);
     sub_00000001403EAB20(pGame, pPet, nullptr, GetNode(pUnit));
