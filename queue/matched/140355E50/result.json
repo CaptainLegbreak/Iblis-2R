@@ -1,0 +1,85 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140355E50",
+ "target": "sub_0000000140355E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F5D10::UNITS_GetSkillList, dbg_1409DDA70::UNITS_GetSkillList, dbg_1409DDA70::sub_00000001409DDA70, dbg_1409D4A50::sub_00000001409DDA70, dbg_1409D4A50::sub_00000001409D4A50, dbg_140680250::DataTablesGetNumPlayerClass, dbg_140924590::DataTablesGetInstance, dbg_140949DB0::Vector_140949DB0::operator[], dbg_140924C10::DataTablesGetNumPlayerClass, dbg_140924C10::DataTablesGetInstance, dbg_140924C10::sub_0000000140949DB0, dbg_140924C10::DATATBLS_GetMaxLevel, dbg_140388430::Vector_140388430::operator[], dbg_1403883C0::Vector_1403883C0::operator[], dbg_14039A190::sub_000000014039A190, dbg_14038E5C0::sub_00000001403883C0, dbg_14038E5C0::sub_000000014039A190, dbg_14038E5C0::DATATBLS_GetDataTables, dbg_14038E5C0::SKILLS_GetSkillsTxtRecord, dbg_14039A1B0::sub_000000014039A1B0, dbg_14038E6C0::sub_0000000140388430, dbg_14038E6C0::SKILLS_GetSkillsTxtRecord, dbg_14038E6C0::sub_000000014039A1B0, dbg_14038E6C0::DATATBLS_GetDataTables, dbg_14038E6C0::sub_000000014038E6C0, dbg_140382210::sub_0000000140382210, dbg_1404D4850::sub_0000000140382210, dbg_1404D4850::sub_000000014039A190, dbg_1404D4850::DATATBLS_GetDataTables, dbg_1404D4850::DataTablesGetNumSkills, dbg_1409F4E40::UNITS_GetStatListEx, dbg_140505520::Vector_140505520::operator[], dbg_14050A860::sub_000000014050A860, dbg_140506D80::sub_0000000140505520, dbg_140506D80::sub_000000014050A860, dbg_140506D80::DATATBLS_GetDataTables, dbg_140506D80::DataTablesGetItemStatCost, dbg_140340BA0::sub_0000000140340BA0, dbg_14091CCA0::sub_000000014091CCA0, dbg_14091D2F0::sub_000000014091CCA0, dbg_14091D2F0::sub_000000014091D2F0, dbg_14091C6D0::sub_000000014091C6D0, dbg_14091D260::sub_000000014091C6D0, dbg_14091D260::sub_000000014091D260, dbg_1409201A0::sub_00000001409201A0, dbg_14091D750::sub_000000014091D260, dbg_14091D750::sub_000000014091D2F0, dbg_14091D750::sub_00000001409201A0, dbg_14091D750::sub_000000014091D750, dbg_1409226C0::sub_00000001409226C0, dbg_140922970::sub_0000000140922970, dbg_140916FF0::sub_0000000140340BA0, dbg_140916FF0::sub_000000014091D2F0, dbg_140916FF0::sub_000000014091D750, dbg_140916FF0::sub_00000001409226C0, dbg_140916FF0::sub_0000000140922970, dbg_140916FF0::sub_0000000140916FF0, dbg_14091EBA0::Object_140388120::sub_000000014091EBA0, dbg_140917230::sub_0000000140916FF0, dbg_140917230::sub_000000014091EBA0, dbg_140917230::STATLIST_FindStat, dbg_1409F3CD0::UnitGetType, dbg_140917570::UnitGetType, dbg_140917570::sub_0000000140917570, dbg_1409176B0::sub_00000001409176B0, dbg_1409176F0::STATLIST_FindStat, dbg_1409176F0::sub_0000000140917570, dbg_1409176F0::sub_00000001409176B0, dbg_1409176F0::sub_00000001409176F0, dbg_140912380::UNITS_GetStatListEx, dbg_140912380::DataTablesGetItemStatCost, dbg_140912380::sub_00000001409176F0, dbg_140912380::StatsGetCurrentStat, dbg_1405780A0::sub_00000001405780A0, dbg_140573F50::sub_0000000140382210, dbg_140573F50::sub_00000001405780A0, dbg_140573F50::DATATBLS_GetDataTables, dbg_140573F50::DataTablesGetNumStates, dbg_140913CA0::UnitGetStats, dbg_140913CA0::StatsGetState, dbg_1409D1C80::DataTablesGetNumStates, dbg_1409D1C80::StatsGetState, dbg_1409D1C80::UnitGetType, dbg_1409D1C80::StatsGetState_1409D1C80, dbg_1409D8940::StatsGetState, dbg_1409D8940::sub_00000001409D8940, dbg_1409F3900::UnitTestFlag, dbg_1409F5900::sub_00000001409F3900, dbg_1409F5900::sub_00000001409F5900, dbg_140AC8AA0::sub_0000000140AC8AA0, dbg_140AC97F0::sub_0000000140AC97F0, dbg_140A8CDB0::DATATBLS_GetDataTables, dbg_140A8CDB0::sub_0000000140AC8AA0, dbg_140A8CDB0::sub_0000000140AC97F0, dbg_140A8CDB0::sub_0000000140A8CDB0, dbg_1409FF7D0::UnitGetType, dbg_1409FF7D0::sub_00000001409F5900, dbg_1409FF7D0::sub_0000000140A8CDB0, dbg_1409FF7D0::sub_00000001409FF7D0, dbg_1409DF3A0::sub_000000014038E6C0, dbg_1409DF3A0::DataTablesGetNumSkills, dbg_1409DF3A0::StatsGetCurrentStat, dbg_1409DF3A0::sub_00000001409D8940, dbg_1409DF3A0::UnitGetType, dbg_1409DF3A0::sub_00000001409F5900, dbg_1409DF3A0::sub_00000001409FF7D0, dbg_1409DF3A0::sub_00000001409DF3A0, dbg_1409D5AE0::sub_0000000140924C10, dbg_1409D5AE0::sub_00000001409DF3A0, dbg_1409D5AE0::SkillsGetLevel, dbg_140597370::Object_140388510::sub_0000000140597370, dbg_140949BF0::Object_140949BF0::sub_0000000140949BF0, dbg_1409DA400::sub_0000000140597370, dbg_1409DA400::DataTablesGetNumPlayerClass, dbg_1409DA400::DATATBLS_GetDataTables, dbg_1409DA400::sub_0000000140949BF0, dbg_1409DA400::sub_00000001409DA400, dbg_1409DA550::sub_0000000140597370, dbg_1409DA550::DataTablesGetNumPlayerClass, dbg_1409DA550::DATATBLS_GetDataTables, dbg_1409DA550::sub_00000001409DA550, dbg_140C83200::ClientGetClassId, dbg_1409F37A0::UnitGetPlayerInfo, dbg_140C99910::UnitGetType, dbg_140C99910::UnitGetPlayerInfo, dbg_140C99910::UnitGetClient, dbg_140DD72C0::DATATBLS_GetDataTables, dbg_140DD72C0::sub_0000000140DD72C0, sub_00000001409D4A50, SkillsGetLevel, sub_00000001409DA400, sub_00000001409DA550, ClientGetClassId, UnitGetClient, sub_0000000140DD72C0"
+ ],
+ "functions_verified": [
+  "0x0000000140355E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x209",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x255",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "be9df1b8576dd590f0c23e2659a0d8c6e4139583d27df99de2441a768aab7e2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:52:26",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:35:02Z",
+   "released": "2026-12-24 08:35:12Z",
+   "reason": "33 off: a zero kept in a register where the original clears it each time",
+   "compiles": 14,
+   "distance": 1024,
+   "last_problem": "sub_0000000140355E50: ours is 643 bytes, the original is 592",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}

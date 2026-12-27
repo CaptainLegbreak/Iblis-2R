@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014015F240",
+ "target": "sub_000000014015F240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_1400932B0::Hash, Map_1400932B0::Find, GetFlag, SetFlag, UI_SetPanelMode"
+ ],
+ "functions_verified": [
+  "0x00000001400932B0",
+  "0x000000014015F240"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa6",
+   "callee": "0x0000000140125EE0",
+   "name": "sub_0000000140125EE0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xa1",
+   "callee": "0x0000000140125EE0",
+   "name": "sub_0000000140125EE0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dfb41637173de086ad1ff1d5954fe98ff99cacbbf5bb642dc682001dbaf7374f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:13:07",
+ "contributor": "claude",
+ "chat": "2r-vf27",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:51:31Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:26:13Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}

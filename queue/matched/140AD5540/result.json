@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AD5540",
+ "target": "sub_0000000140AD5540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1405E4840::sub_00000001405E4840, dbg_1435E5780::bcIsWhitespace, dbg_1435E5780::sub_00000001435E5780, dbg_1435E6A70::sub_00000001435E5780, dbg_1435E6A70::sub_00000001435E6A70, sub_00000001435E6A70"
+ ],
+ "functions_verified": [
+  "0x0000000140AD5540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8aac74567ea711140a82aca65fbb4103dcde248f07a95c89fbeda3db5e292bd1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:50:59",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:45:19Z",
+   "released": "2026-12-22 10:51:36Z",
+   "reason": "first whitespace loop shape and log block placement (284 vs 280 B)",
+   "compiles": 16,
+   "distance": 1004,
+   "last_problem": "sub_0000000140AD5540: ours is 284 bytes, the original is 280",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}

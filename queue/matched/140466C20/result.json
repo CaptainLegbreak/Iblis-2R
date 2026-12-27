@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140466C20",
+ "target": "sub_0000000140466C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_1409F4E40::UNITS_GetStatListEx, dbg_140912380::UNITS_GetStatListEx, dbg_140912380::Call_sub_00000001400DD5D0, dbg_140912380::Call_sub_000000014020BB70, dbg_140912380::StatsGetCurrentStat, dbg_1409E9DD0::sub_00000001409E9DD0, dbg_1409F3D30::UnitGetIdEx, dbg_1409F41F0::sub_00000001409F41F0, dbg_140C9B810::UnitGetEventList, dbg_140C94A50::Call_sub_00000001402EB5B0, dbg_140C94A50::UnitGetEventList, dbg_140C94A50::EVENT_DeleteEvent, dbg_1409E8C20::sub_00000001409E8C20, dbg_140391D20::sub_00000001409E8C20, dbg_140391D20::UnitGetGameX, dbg_1409E8C70::sub_00000001409E8C70, dbg_140391DF0::sub_00000001409E8C70, dbg_140391DF0::UnitGetGameY, dbg_1409F3CD0::UnitGetType, dbg_140C17420::MONSTERMODE_SetVelocityParams, dbg_140C1DED0::UnitGetType, dbg_140C1DED0::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140C17420, dbg_140CC9B00::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140CC9B00, dbg_140CC88D0::UnitGetGameX, dbg_140CC88D0::UnitGetGameY, dbg_140CC88D0::Call_sub_00000001403D4E40, dbg_140CC88D0::sub_0000000140CC9B00, dbg_140CC88D0::sub_0000000140CC88D0, dbg_140CC8C70::sub_0000000140CC8C70, sub_0000000140491090, StatsGetCurrentStat, sub_00000001409E9DD0, UnitGetIdEx, sub_00000001409F41F0, Call_sub_000000014023C6E0, EVENT_DeleteEvent, sub_0000000140CC88D0, sub_0000000140CC8C70, Call_sub_00000001403D47E0, Call_sub_0000000140318C20, Call_sub_00000001403BACE0"
+ ],
+ "functions_verified": [
+  "0x0000000140466C20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x36b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x391",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a18e28811dc39e53e726b474c82979befac4f8f73b99b88593272e63bb525f46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:48:36",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}

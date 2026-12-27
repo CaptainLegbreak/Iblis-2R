@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B2B60",
+ "target": "sub_00000001401B2B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, CastToOwnType, CanPickUp, std::H$00::?$_Optional_destruct_base::?$_Optional_destruct_base, std::H::?$_Optional_construct_base::?$_Optional_construct_base, std::H::?$optional::?$optional"
+ ],
+ "functions_verified": [
+  "0x00000001401B2B60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x00000001401B22F0",
+   "name": "sub_00000001401B22F0",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cbfba9e30ee8e0daeb7ac00a48f268291759b1528570190e876bc2adaba93540",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:13:07",
+ "contributor": "claude",
+ "chat": "2r-vf27",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:38:04Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}

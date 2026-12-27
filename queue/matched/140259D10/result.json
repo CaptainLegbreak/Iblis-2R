@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140259D10",
+ "target": "sub_0000000140259D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LvlWarpArray::empty, LvlWarpArray::begin, LvlWarpArray::end, DATATBLS_GetDataTables, <lambda_0cbc747195f701984fbaa96589320ccf>::operator(), <lambda_0cbc747195f701984fbaa96589320ccf>::<lambda_0cbc747195f701984fbaa96589320ccf>, FindIf"
+ ],
+ "functions_verified": [
+  "0x0000000140259D10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa2, +0xc1, +0xe0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dc03fbaa7ed3c6dcf8259bb556c241ffce85deced14d80083178af1a4ccc2c01",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:46:38",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:20:43",
+   "released": "2026-12-17 00:24:39",
+   "reason": "242/240 normalized; labels preserve repeated table bounds but loopcurrentRDX/endRCX vsnativeRAX/endRDX adds2B returnmove; assertcoldorder differs; helpers inert.",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_0000000140259D10: ours is 263 bytes, the original is 240",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 15:13:32"
+}
