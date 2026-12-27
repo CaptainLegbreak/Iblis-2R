@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E2C20",
+ "target": "sub_00000001400E2C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NPCMENU_GetNpc, NPCMENU_OnQuestEvent, PROGRESSION_SetPlace, SetTimers, QUEST_HandleEvent"
+ ],
+ "functions_verified": [
+  "0x00000001400E2C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bf6441feeb73c6595ff2d8566c435a1b006e7644b3486c4da41f0c44c2a0d08b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:30:34",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 06:00:44Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
