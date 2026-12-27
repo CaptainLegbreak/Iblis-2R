@@ -1,0 +1,26 @@
+{
+ "va": "0x00000001400E4E30",
+ "target": "Handle_SCMD_UNITLINKSHAREDSTASH",
+ "bytes": 685,
+ "instructions": 173,
+ "states": 42,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": null,
+ "time": "2026-12-27 06:49:38Z"
+}
