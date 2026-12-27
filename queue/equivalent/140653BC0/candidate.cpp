@@ -1,4 +1,13 @@
-unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 struct Child_140C4C190;
 void sub_00000001405FDE30(Child_140C4C190* pChild);   // 0x00000001405FDE30
 void sub_00000001405FDF10(Child_140C4C190* pChild, bool bValue);   // 0x00000001405FDF10
@@ -47,7 +56,7 @@ struct Widget_140C38070
 
 __forceinline bool IsInput(Message_140C38070* pMessage)
 {
-    return pMessage->nTarget == sub_000000014005FAB0("nputMessage", 0xaf64044c86023084ull);
+    return pMessage->nTarget == HashName("InputMessage");
 }
 
 // Three-button dialog input: the first controller button, or the button codes set for the second and third, press
@@ -57,7 +66,7 @@ __forceinline bool IsInput(Message_140C38070* pMessage)
 void sub_0000000140653BC0(Widget_140C38070* pThis, Message_140C38070* pMessage)
 {
     if (IsInput(pMessage)
-        && pMessage->nAction == sub_000000014005FAB0("ontrollerActionBegin", 0xaf63fe4c86022652ull)
+        && pMessage->nAction == HashName("ControllerActionBegin")
         && (!g_0000000141E076A8 || !g_0000000141E076A8->pending))
     {
         int nCode = pMessage->pData->nCode;
