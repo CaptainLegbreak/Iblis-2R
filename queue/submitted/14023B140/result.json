@@ -1,0 +1,78 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023B140",
+ "target": "sub_000000014023B140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409D5A20::SKILLS_GetSkillsTxtRecordFromSkill, dbg_1409F3830::UnitGetGameVersion, dbg_1409D4A20::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::UNITS_GetUsedSkill, dbg_140867EE0::Object_140388510::sub_0000000140867EE0, dbg_140924590::DataTablesGetInstance, dbg_140382210::sub_0000000140382210, dbg_14068C070::sub_000000014068C070, dbg_1409E5DA0::sub_0000000140382210, dbg_1409E5DA0::sub_000000014068C070, dbg_1409E5DA0::DATATBLS_GetDataTables, dbg_1409E5DA0::DataTablesGetNumItemTypes, dbg_140A41060::sub_0000000140867EE0, dbg_140A41060::DATATBLS_GetDataTables, dbg_140A41060::DataTablesGetNumItemTypes, dbg_140A41060::sub_0000000140A41060, SKILLS_GetSkillsTxtRecordFromSkill, UnitGetGameVersion, UNITS_GetUsedSkill, sub_0000000140A41060"
+ ],
+ "functions_verified": [
+  "0x000000014023B140"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x178",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1c4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f0ae201c71b2b94374914accb36017abdda15a40f13a46819d53d42194a071e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:10:21",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x000000014023B140",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "14023B140 vs matched 140374A70: both attempts DIFF (466 B ours vs 461 B target; 459 B after LTCG). Exact diff: target is a multi-argument flag/unit check reading stack args +0x50/+0x58, fields +0x100/+0x18/+0x34/+0x38 and +0x1BD, and data table 0x141D259C0 (+0x1370/+0x1380/+0x1388); ours is the two-argument item-code Matches function. False neighbour. Released.",
+   "released": "2026-12-23T15:21:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_000000014023B140: ours is 466 bytes, the original is 461"
+    },
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_000000014023B140: ours is 466 bytes, the original is 461"
+    }
+   ]
+  }
+ ]
+}
