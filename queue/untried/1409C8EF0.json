@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "time": "2026-12-27 06:54:27Z",
+  "reason": "needs arg 0 of 0x1409C9660 in the reviewed dropped-argument list; already proved in build/ltcg_proved_args.json"
+ }
+]

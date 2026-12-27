@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "time": "2026-12-27 06:54:27Z",
+  "reason": "calls 0x1409D6630 without arg 3, not in the reviewed dropped-argument list yet"
+ }
+]
