@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CD340",
+ "target": "Device_1409CD340::CreateRootSignature",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CD340, Error_1409D5910::Error_1409D5910, RootSignature_1409CD340::RootSignature_1409CD340, Layout_1409CD340::Layout_1409CD340, Layout_1409CD340::Allocate, RegisterMask_1409CD340, Device_1409CD340::DestroyRootSignature, Add, Add, Add, Add, <lambda_ecae929468c2165b5d145c878877024b>::operator(), <lambda_ecae929468c2165b5d145c878877024b>::<lambda_ecae929468c2165b5d145c878877024b>, V<lambda_ecae929468c2165b5d145c878877024b>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_ecae929468c2165b5d145c878877024b>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_ecae929468c2165b5d145c878877024b>::?$Guard_1409B17F0::Dismiss, Get, Get, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409CD340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "efaae4972fd89341eddbac55ac341da764d34a885dd1bc2631fe654db81f6867",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 06:35:47",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
