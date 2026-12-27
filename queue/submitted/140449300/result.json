@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140449300",
+ "target": "sub_0000000140449300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1403A9280::SEED_RollRandomNumber, dbg_140491090::SEED_RollRandomNumber, dbg_140491090::sub_0000000140491090, dbg_1409F4D40::UNITS_GetSeed, dbg_140490FC0::SEED_RollRandomNumber, dbg_140490FC0::sub_0000000140490FC0, dbg_1409F3CD0::UnitGetType, dbg_140C17420::MONSTERMODE_SetVelocityParams, dbg_140C1DED0::UnitGetType, dbg_140C1DED0::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140C17420, dbg_140CC9B00::MONSTER_GetAiParam, dbg_140CC9B00::sub_0000000140CC9B00, dbg_140CC84A0::sub_0000000140490FC0, dbg_140CC84A0::UNITS_GetSeed, dbg_140CC84A0::sub_0000000140CC9B00, dbg_140CC84A0::Call_AITACTICS_MoveToTarget, dbg_140CC84A0::sub_0000000140CC84A0, dbg_140CC8BA0::sub_0000000140CC9B00, dbg_140CC8BA0::Call_AITACTICS_MoveToTarget, dbg_140CC8BA0::sub_0000000140CC8BA0, dbg_140CC9740::Call_sub_000000014038CB80, dbg_140CC9740::Call_D2GAME_ModeChange, dbg_140CC9740::sub_0000000140CC9740, sub_0000000140491090, UNITS_GetSeed, Call_sub_000000014023A4B0, sub_0000000140CC84A0, sub_0000000140CC8BA0, sub_0000000140CC9740, Call_sub_00000001403D47E0, sub_0000000140CC9B00"
+ ],
+ "functions_verified": [
+  "0x0000000140449300"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fd69a4be8ea2fb1565c0977b619107ec590cd8dd83f021c24d8444d398c9a7ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:41:02",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x0000000140449300",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "140449300 vs matched 1404AC070: both attempts DIFF. 631 raw / 624 after LTCG vs 625 target (160 vs 170 ins). Exact diff: target prologue mov rax,rsp with only push rdi and reads [r8+0x24] then sets field +0x124; ours prologue mov r11,rsp with push rbp/rsi/r14, reads [r8+0x20] then [r8+0x24], and writes [rdx+0x124] earlier; branch order and register homes differ. False AI-tactics variant. Released.",
+   "released": "2026-12-23T15:28:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140449300: ours is 631 bytes, the original is 625"
+    },
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140449300: ours is 631 bytes, the original is 625"
+    }
+   ]
+  }
+ ]
+}
