@@ -4,12 +4,20 @@ Object_1405F8A90** sub_00000001405F89D0(OwnedVector_1405F89D0* pVector, Object_1
 
 struct D2Object140CB0CD0Strc;
 void* UI_FindDescendantByName(D2Object140CB0CD0Strc*, const char*);   // 0x00000001405F7C10
+// iblis: differs the same objects under the type names this unit uses
 
 struct Widget_14060FCB0;
+struct Widget_14060FCB0;
+struct List_pData
+{
+    Widget_14060FCB0** pData;
+    unsigned long long nSize;
+    __forceinline Widget_14060FCB0** begin() const { return pData; }
+    __forceinline Widget_14060FCB0** end() const { return pData + nSize; }
+};
 struct Children_14060FCB0
 {
-    Widget_14060FCB0** pData;               // 0x00
-    unsigned long long nCount;              // 0x08
+    List_pData vpData;
 };
 struct Widget_14060FCB0
 {
@@ -21,6 +29,7 @@ struct Widget_14060FCB0
     Children_14060FCB0 tChildren;           // 0x58
 };
 void sub_00000001405F7710(Widget_14060FCB0* pParent, Widget_14060FCB0* pChild);   // 0x00000001405F7710
+// iblis: differs the same objects under the type names this unit uses
 
 inline bool IsSameName(const char* szLeft, const char* szRight)
 {
@@ -57,7 +66,7 @@ void ScrollView_14060FCB0::Unwrap(Widget_14060FCB0* pOwner)
         Widget_14060FCB0* pContent = (Widget_14060FCB0*)UI_FindDescendantByName((D2Object140CB0CD0Strc*)pView, szContent);
         if (pView != pOwner && pContent)
         {
-            for (Widget_14060FCB0** ppChild = pView->tChildren.pData; ppChild != pView->tChildren.pData + pView->tChildren.nCount; ++ppChild)
+            for (Widget_14060FCB0** ppChild = pView->tChildren.vpData.pData; ppChild != pView->tChildren.vpData.end(); ++ppChild)
             {
                 if (*ppChild == pContent)
                 {
@@ -71,8 +80,8 @@ void ScrollView_14060FCB0::Unwrap(Widget_14060FCB0* pOwner)
             }
         }
     }
-    Widget_14060FCB0** ppEnd = pOwner->tChildren.pData + pOwner->tChildren.nCount;
-    for (Widget_14060FCB0** ppChild = pOwner->tChildren.pData; ppChild != ppEnd; ++ppChild)
+    Widget_14060FCB0** ppEnd = pOwner->tChildren.vpData.end();
+    for (Widget_14060FCB0** ppChild = pOwner->tChildren.vpData.pData; ppChild != ppEnd; ++ppChild)
     {
         if (IsSameName((*ppChild)->szName, "View"))
         {
