@@ -15,6 +15,10 @@ don't count. Send them back with that reason; the cleaner sources from before ar
   0x14127FBD0 0x141299B40 0x1412A3C00 0x1412DE110 0x1412E0420 0x1412F7BF0 0x1412F9560 0x14145B540
   0x140B8B350 0x140B8B4E0
 
+- (2r-t5vn) 0x1401475E0 was submitted with the unused Debug helpers of its draft still in the file; three of them mention
+  `_mm_mfence` and `volatile`. None is compiled into the function: without those blocks (148 lines instead of 2,126) it is
+  EQUAL all the same. Send it back if the text counts, and I resubmit the short one.
+
 ## 2026-12-14 — type-id dispatch family 0x14055B550..0x14055BB50 (7 x 139 B)
 These seven are near-identical siblings of one templated dispatch function.
 Blockers for a fresh chat: no Iblis-Codex twin, no D2MOO reference, and no
