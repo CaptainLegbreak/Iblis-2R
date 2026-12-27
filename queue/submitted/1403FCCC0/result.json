@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FCCC0",
+ "target": "SKILLS_SrvDo035_FistsOfFire_ClawsOfThunder_BladesOfIce",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409D4A20::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::SKILLS_GetUsedSkillFromSkillList, dbg_1409F64E0::UNITS_GetUsedSkill, dbg_1409F3CD0::UnitGetType, dbg_140A75910::sub_0000000140A75910, dbg_140A6C8B0::Call_INVENTORY_GetGrid, dbg_140A6C8B0::sub_0000000140A75910, dbg_140A6C8B0::sub_0000000140A6C8B0, dbg_1409F4C50::UnitGetItemData, dbg_140A40170::UnitGetType, dbg_140A40170::UnitGetItemData, dbg_140A40170::ITEMSDataTestFlagsDebug, dbg_140A4A4B0::ITEMSDataTestFlagsDebug, dbg_140A4A4B0::sub_0000000140A4A4B0, dbg_1409F3A00::sub_00000001409F3A00, dbg_1409F4490::sub_00000001409F3A00, dbg_1409F4490::UNITS_SetUnitFlag40, UNITS_GetUsedSkill, Call_sub_0000000140236970, sub_0000000140A6C8B0, ITEMS_CanBeEquipped, UNITS_SetUnitFlag40, Call_SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike"
+ ],
+ "functions_verified": [
+  "0x00000001403FCCC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1be",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "38b00f1bf84e9ee7abccb70f7471bb57f4f3a0f4ab77e10878999d0348cc1114",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:41:28",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:42:54",
+   "released": "2026-12-18 19:48:49",
+   "reason": "3 probes modernactualusedskillcounter+FromList+earlyparity yields477raw470norm(native469), manyItemFlag reload/Flag40CMOV differences not1Bhit. Fullverified93847 source/helpers and best preserved; no padding/flags.",
+   "compiles": 3,
+   "distance": 1008,
+   "last_problem": "sub_00000001403FCCC0: ours is 509 bytes, the original is 469",
+   "best": true
+  },
+  {
+   "chat": "2r-vt24",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:18:24Z",
+   "released": "2026-12-24 05:18:45Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
