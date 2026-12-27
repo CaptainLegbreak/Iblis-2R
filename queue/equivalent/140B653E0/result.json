@@ -1,0 +1,22 @@
+{
+ "va": "0x0000000140B653E0",
+ "target": "sub_0000000140B653E0",
+ "bytes": 613,
+ "instructions": 185,
+ "states": 53,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x0000000140B63FE0",
+   "argument": 2
+  },
+  {
+   "callee": "0x0000000140B63FE0",
+   "argument": 3
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-t5vn",
+ "time": "2026-12-27 08:43:25Z"
+}
