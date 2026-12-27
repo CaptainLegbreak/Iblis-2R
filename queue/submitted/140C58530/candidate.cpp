@@ -1,14 +1,23 @@
-// noalias: the link had this function's body and knew that it changes nothing the caller reads
-// non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
-__declspec(noalias) unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
-
+// The statistics panel's messages: goes away when the graphics change, and closes on Escape, on the controller's back and
+// menu buttons and on its first button while it is the shown one.
+#include <string.h>
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x000000014005FAB0
+inline unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_000000014005FAB0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_000000014005FAB0(szName, 0xCBF29CE484222325ull);
+}
 struct UI
 {
     char pad0[0xB8];
     bool pending;                           // 0xB8
 };
-extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
-extern int g_PlayerIndex;   // 0x0000000141DD2314
+static UI* g_0000000141E076A8;   // 0x0000000141E076A8
+static int g_PlayerIndex;   // 0x0000000141DD2314
 
 struct InputData_140C58530
 {
@@ -26,7 +35,7 @@ struct Message_140C58530
 };
 
 struct Unit;
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 struct Widget;
 struct StatsPanel_140C58530
 {
@@ -46,11 +55,10 @@ void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
 // The character stats panel's message handler: its own messages (refresh the player's stats, toggle the advanced
 // view, close, page), mouse moves, and controller buttons 10 (refresh) and 5 (focus); then the widget handler.
 // 0x0000000140C58530
-void sub_0000000140C58530(StatsPanel_140C58530* pPanel, Message_140C58530* __restrict pMessage)
+void sub_0000000140C58530(StatsPanel_140C58530* pPanel, Message_140C58530* pMessage)
 {
-    unsigned long long nStats = sub_000000014005FAB0("haracterStatsPanelMessage", 0xaf63fe4c86022652ull);
-    unsigned long long nTarget = *(unsigned long long volatile*)&pMessage->nTarget;
-    if (nTarget == nStats)
+    const unsigned long long nStats = HashName("CharacterStatsPanelMessage");
+    if (pMessage->nTarget == nStats)
     {
         switch (pMessage->nEvent)
         {
@@ -72,12 +80,12 @@ void sub_0000000140C58530(StatsPanel_140C58530* pPanel, Message_140C58530* __res
             break;
         }
     }
-    else if (nTarget == sub_000000014005FAB0("nputMessage", 0xaf64044c86023084ull))
+    else if (pMessage->nTarget == HashName("InputMessage"))
     {
         InputData_140C58530* pData = (InputData_140C58530*)pMessage->pData;
-        if (pMessage->nEvent == sub_000000014005FAB0("ouseMove", 0xaf64004c860229b8ull))
+        if (pMessage->nEvent == HashName("MouseMove"))
             sub_0000000140C5C240(pPanel, pData->nX, pData->nY);
-        else if (pMessage->nEvent == sub_000000014005FAB0("ontrollerActionBegin", 0xaf63fe4c86022652ull)
+        else if (pMessage->nEvent == HashName("ControllerActionBegin")
             && !(g_0000000141E076A8 && g_0000000141E076A8->pending))
         {
             int nButton = pData->nButton;
