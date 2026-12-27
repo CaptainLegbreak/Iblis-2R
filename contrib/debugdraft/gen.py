@@ -610,7 +610,9 @@ class Draft:
                     kk=(d['name'],tuple(re.sub(r'\bstruct |\s','',p[0]) for p in d['sig']['params']))
                     if kk in seen: ed.append((d['a'],d['b'],'')); continue
                     seen.add(kk)
-                if not d['sig']['virtual'] and self.inline(va,len(self.stack)):
+                # a function handed over as a callback stays a function of the image
+                adr=not d['cls'] and re.fullmatch(r'\w+',d['name']) and any(not(d['a']<=q.start()<d['b']) and t[t.rfind('\n',0,q.start())+1:q.start()].count('"')%2==0 and '//' not in t[t.rfind('\n',0,q.start())+1:q.start()] for q in re.finditer(r'(?<![\w:.>])'+d['name']+r'\b(?!\s*\()',t))
+                if not d['sig']['virtual'] and not adr and self.inline(va,len(self.stack)):
                     try:
                         f=self.sub(va); ad=adapter(u,d,f)
                         if 'Rel_Place' in ad: self.place=True

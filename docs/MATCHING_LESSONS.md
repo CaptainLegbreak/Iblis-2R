@@ -6020,6 +6020,13 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
   `python3 contrib/known.py VA cand.cpp > x.cpp` writes the unit with the bodies in, and `all` at the end adds every small matched callee (their writes were known as well).
   Of the first 305 drafts 87 moved closer, 38 of them by more than ten points (0x14043B420 0.37 to 0.74). 0x140AE2CB0, 0x140AE42B0, 0x14099BB50, 0x14046B330, 0x1403139F0 and 0x140B56B50 were equal at once.
   When the callee is still open, match it first. `contrib/debugdraft/known_callees.tsv` lists all such calls.
+- **One symbol per global.** When helpers sit in namespaces of their own and two of them declare the same global, the compiler sees two variables and reads the pointer twice
+  (`cmp qword ptr [g],0` … `mov rcx,[g]` where the original keeps it in a register). Declare it once and write `(*(T*)&dbg_X::g_…)` in the others. 0x140149530 and 0x1401475E0 were equal at once,
+  24 of 109 tested drafts moved closer. `contrib/debugdraft/uni.py` rewrites a unit that way.
+- **A function whose address is stored or passed stays a plain external declaration.** A `static __forceinline` copy of it is compiled as a second function and changes the target (0x1403139F0, 0x1401475E0).
+- **Dropped stack arguments are only tried for a callee declared outside every namespace** and called by one name. Move its declaration to the top of the unit, with `void*` for types it does not know there
+  (`contrib/debugdraft/flat.py FILE` does it). 0x1400A9970 was equal at once.
+- **`-1` for an `unsigned int` parameter** is `mov r9d, 0FFFFFFFFh`, for an `int` one `lea r9d, [r8-1]` when a zero is at hand (0x1401DA3F0).
 - **C library functions (FreeType, zlib, PCRE, curl)**: keep the unit in C (`// iblis: lang:c`) and the library's own macros; put the inlined callees in front as `static __forceinline`.
 - **Pairs with a wrong callee**: when the Debug callee takes more register arguments than the call sites in the image set, the link is wrong or the argument is dropped. `p8.json` corrects 335 of them.
 - **Unused locals, `x = x;`, empty `do {} while (0)`** from the Debug source come back from the verifier. `contrib/debugdraft/clean.py VA` removes them one at a time and keeps what still compares EQUAL;

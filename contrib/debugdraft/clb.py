@@ -56,7 +56,7 @@ class Cl:
     def stageA(s):
         x=s.x; best=None; gen.Draft.FV='1'
         c=[]
-        KN=((80100,0,0,None),(80101,0,0,None),(80100,1,0,None),(80100,0,1,None)) if RR.known.leakof(s.v) else ()
+        KN=((80100,0,0,None),(80101,0,0,None),(80100,1,0,None),(80100,0,1,None)) if RR.known.leakof(s.v) else ((160100,0,0,None),(160101,0,0,None))
         for T,ns,nf,av in KN+((100,0,0,None),(20100,0,0,None),(10100,0,0,None),(10101,0,0,None),(40100,0,0,None),(100,1,0,None),(100,0,1,None),(100,0,1,False),(100,1,1,False),(40,0,0,None),(40,0,0,False),(120,0,1,None),(300,0,1,None),(300,0,1,False),(1200,0,1,None)):
             RR.C.nosoft=bool(ns); RR.C.nofull=bool(nf); RR.C.asv=av; D,t=s.draft((),(),T); c.append((T,D,t,(bool(ns),bool(nf),av)))
         r=s.ev([z[2] for z in c]); i=min(range(len(c)),key=lambda i:r[i]); T,D,t,ns=c[i]; RR.C.nosoft,RR.C.nofull,RR.C.asv=ns; sc=r[i]; keep=(); s.hist=[('T%d%s%s%s'%(T,'n'*ns[0],'p'*ns[1],'a' if ns[2] is False else ''),sc)]
@@ -123,7 +123,7 @@ def stageB(s,lim=160):
         F=fix(s,t); r=s.ev([x for _,x in F])
         if r and min(r)<sc: i=r.index(min(r)); sc=r[i]; t=F[i][1]; s.hist.append((F[i][0],sc)); continue
         M=allmuts(t,s.v); 
-        D=[m for m in M if re.match(r'files|str|noas|as|nohalt|fld|loc|cast|del|sig|com|swp|mv|padd|ifs|inl|vret|mem',m[0])]; O=[m for m in M if m not in D]
+        D=[m for m in M if re.match(r'files|str|noas|as|nohalt|fld|dec|loc|cast|del|sig|com|swp|mv|padd|ifs|inl|vret|mem',m[0])]; O=[m for m in M if m not in D]
         rnd.shuffle(O); rnd.shuffle(D); M=(D[:lim]+O)[:lim+60]
         r=s.ev([x for _,x in M])
         if not r or min(r)>=sc: break
@@ -154,6 +154,14 @@ def one(a):
             import near
             p=f'{near.OUT}/{s.v}.cpp'; open(p,'w').write(s.t); st,o=near.cmp(p,s.v)
             if st!='EQUAL' and ('has no address marker' in o or 'say why it must differ' in o): st,o=near.fixmk(p,s.v,o)
+            if st!='EQUAL' and 'dropped stack argument' in o:
+                import flat
+                t2=flat.hoist(s.t)
+                if t2!=s.t:
+                    open(p,'w').write(t2); s2,o2=near.cmp(p,s.v)
+                    if s2!='EQUAL' and ('has no address marker' in o2 or 'say why it must differ' in o2): s2,o2=near.fixmk(p,s.v,o2)
+                    if s2=='EQUAL': st,o=s2,o2
+                    else: open(p,'w').write(s.t)
             s.hist.append((st,o[-1500:] if st!='EQUAL' else ''))
         dc=None
         if 0<s.sc<=8:

@@ -16,6 +16,7 @@ The scripts turn the Debug source of a function and of everything the Release bu
 - `w4.py`, `clean.py`: unused locals and other leftovers of the Debug source.
 - `sub.py CHAT VA...`: tidy, clean, check, claim and submit from `fin/`.
 - `known.py`, `leak.py`: put the matched source of a callee into the draft (same as `contrib/known.py`, which stands alone). `run.py` does it for T + 80000 (callees whose registers the function relies on) and T + 160000 (every small matched callee). `known_callees.tsv` lists the calls for all open functions.
+- `uni.py`: one symbol for a global that several helpers declare. `flat.py`: moves callees with dropped stack arguments out of the namespaces. `cls.py res lo`: what still differs in the near drafts, by kind.
 - `cgen.py`, `ct.py`, `cfin.py`, `clist.json`: the same drafts for C library units (FreeType, zlib, PCRE, curl, libvpx): the library text stays as it is and inlined callees go in front as `static __forceinline`.
 - `p9c.py`, `p9t.py`: likely Debug twins of functions with no pair, and drafts from each of them.
 - `refused.py FILE...`: lists source forms the owner refuses. Run it before submit.py.

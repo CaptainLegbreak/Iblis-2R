@@ -1,7 +1,7 @@
 import sys,os,json,re,collections,csv,time,random,traceback
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import known,gen,judge,cgen
+import known,uni,gen,judge,cgen
 import consistency; gen.Draft.TREE=consistency
 _DI=None
 def _rd(a,n):
@@ -64,12 +64,18 @@ class Ctx:
             else: s.fmap.pop(d,None)
         s.gmap=dict(json.load(open(HOME+'/p2g.json'))) if os.path.exists(HOME+'/p2g.json') else {}; s.gmap.update(m['g']); s.gmap.pop('149992968',None); s.gmap.update({'149E90AD0':'141D259C0'}); s.known=set(s.fmap.values())|{'14074FB60','14074FF70','1414E7F88','1414DFC2C','1414DFC8C'}
         s.inl={v for v,(z,n) in json.load(open(HOME+'/inl.json')).items() if n>=4 and z>=.6*n} if os.path.exists(HOME+'/inl.json') and not os.environ.get('NOINL') else set()
-    def draft(s,rva,dva,T,keep=(),force=(),fx=None,gx=None,asserts=None):
+    def draft(s,*a,**k):
+        d,t=s.draft0(*a,**k)
+        if t:
+            try: t=uni.uni(t)
+            except Exception: pass
+        return d,t
+    def draft0(s,rva,dva,T,keep=(),force=(),fx=None,gx=None,asserts=None):
         # T = base + 10000*flags: 1 without p6.json, 2 small budget, 4 helper asserts kept, 8 known bodies of the callees
         if T>=160000:
-            d,t=s.draft(rva,dva,T-160000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva,known.callees(rva)) or t)
+            d,t=s.draft0(rva,dva,T-160000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva,known.callees(rva)) or t)
         if T>=80000:
-            d,t=s.draft(rva,dva,T-80000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva) or t)
+            d,t=s.draft0(rva,dva,T-80000,keep,force,fx,gx,asserts); return d,(known.apply(t,rva) or t)
         fl=T//10000; T%=10000
         fm=s.fbase if fl&1 else s.fmap
         if s.nosoft: fm={d:r for d,r in fm.items() if d not in s.soft}

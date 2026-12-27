@@ -113,6 +113,15 @@ def dm(t,main=0):
                 for q in ('int','void*'):
                     n=re.search(r'(\w+)\s*\(',sig); x=t[:h]+sig.replace('void ',q+' ',1)+body[:m.start()]+m[1]+'return '+('' if q=='int' else '(void*)')+m[2]+';'+body[m.end(2)+1:]+t[b:]
                     add('vret:'+q,re.sub(r'(?m)^([^\n(]*)\bvoid (?=[\w:]*\b'+n[1]+r'\([^\n]*\);)',lambda z:z[1]+q+' ',x) if n else x)
+    # parameter types in the declarations of the functions it calls
+    nd=0; IN=''.join(t[x:y] for x,y in B)
+    for m in re.finditer(r'^(?!static|\s|//|#)([^\n()=]*?(\w+)\()([^()\n]+)(\);[^\n]*)$',t,re.M):
+        if inb(m.start()) or not re.search(r'\b'+m[2]+r'\(',IN): continue
+        P=m[3].split(',')
+        for i,p in enumerate(P):
+            z=re.fullmatch(r'(\s*)(unsigned char|bool|unsigned int|int|char|unsigned long long|long long|short|unsigned short)( \w+)?',p)
+            if z and nd<40:
+                for q in ALT[z[2]]: nd+=1; add('dec:%s:%d:%s'%(m[2],i,q),t[:m.start(3)]+','.join(P[:i]+[z[1]+q+(z[3] or '')]+P[i+1:])+t[m.end(3):])
     for a,b in (('memcpy','memmove'),('memmove','memcpy')):
         for i,m in enumerate(list(re.finditer(r'\b'+a+r'\(',t))[:12]):
             if inb(m.start()): add(f'mem:{a}{i}',t[:m.start()]+b+t[m.start()+len(a):])

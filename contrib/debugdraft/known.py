@@ -118,9 +118,9 @@ def embed(t,v,L,depth=0,seen=None):
             sg=', '.join(arg(p[0],i) for i,p in enumerate(A))
             nl=f"{m[1]}{'static ' if not this else ''}__forceinline {re.sub(r'__declspec.(?:noinline|dllimport).','',m[3]).replace('static ','')}{m[4]}({sg}) {{ {b} }}"
             t=t[:m.start()]+nl+t[m.end():]; ok+=1
-        if ok==len(M):
+        if ok==len(M) and not any(m[1] for m in M):
             for nm in {m[4] for m in M}:
-                if re.match(r'sub_0*[0-9A-F]{9}$',nm): t=re.sub(r'(?<!\w)'+nm+r'\b','Ask_'+nm,t)
+                if len(re.findall(r'(?<!\w)'+nm+r'\b',t))<200: t=re.sub(r'(?<!\w)'+nm+r'\b','Ask_'+nm,t)
         if ok and new: pre+=p2
     return t,inc,pre
 SC=re.compile(r'(?:const )?(?:unsigned |signed )?(?:int|bool|char|short|long long|long|float|double|wchar_t)(?: const)?|unsigned')

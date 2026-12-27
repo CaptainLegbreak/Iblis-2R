@@ -65,6 +65,14 @@ def one(x):
         def go(t,tag):
             open(p,'w').write(t); s,o=cmp(p,v)
             if s!='EQUAL' and ('has no address marker' in o or 'say why it must differ' in o): s,o=fixmk(p,v,o)
+            if s!='EQUAL' and 'dropped stack argument' in o:
+                import flat
+                t2=flat.hoist(t)
+                if t2!=t:
+                    open(p,'w').write(t2); s2,o2=cmp(p,v)
+                    if s2!='EQUAL' and ('has no address marker' in o2 or 'say why it must differ' in o2): s2,o2=fixmk(p,v,o2)
+                    if s2=='EQUAL': s,o=s2,o2
+                    else: open(p,'w').write(t)
             log.append((tag,s,o[:3000])); return s=='EQUAL'
         t=drf(x)
         if go(t,'as is'): return v,'EQUAL',log
