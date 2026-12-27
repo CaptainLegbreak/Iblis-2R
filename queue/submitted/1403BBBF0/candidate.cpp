@@ -20,8 +20,8 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x38];
-    D2AiControlStrc* pAiControl;            // 0x38
+    char unk0x00[0x30];
+    D2AiControlStrc* pAiControl;            // 0x30
 };
 struct D2UnitStrc
 {
@@ -40,17 +40,7 @@ struct D2UnitStrc
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
 struct D2GameStrc;
-struct D2RoomStrc_1402E72C0;
-struct D2ActiveRoomStrc
-{
-    char unk0x00[0x18];
-    D2RoomStrc_1402E72C0* data;             // 0x18
-};
-struct D2LogicalSubsetStrc
-{
-    char unk0x00[0x28];
-    int nCoordListIndex;                    // 0x28
-};
+struct D2ActiveRoomStrc;
 struct Record_1400670E0
 {
     char unk0x00[0x89];
@@ -77,8 +67,7 @@ Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x
 int sub_000000014023BF10(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMask);   // 0x000000014023BF10
 int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x000000014020F240
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
-D2LogicalSubsetStrc* sub_00000001402E72C0(D2RoomStrc_1402E72C0* pDrlgRoom, int nX, int nY);   // 0x00000001402E72C0
+int sub_00000001401F8120(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001401F8120
 
 inline int AIUTIL_GetThreat(D2UnitStrc* pUnit)
 {
@@ -140,19 +129,13 @@ inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
         return 0;
     }
 }
-inline int DRLGLOGIC_GetRoomCoordListIndex(D2RoomStrc_1402E72C0* pDrlgRoom, int nX, int nY)
+
+inline int UNITS_GetCoordListIndex(D2UnitStrc* pUnit)
 {
-    D2LogicalSubsetStrc* pSubset = sub_00000001402E72C0(pDrlgRoom, nX / 5, nY / 5);
-    if (pSubset)
-        return pSubset->nCoordListIndex;
-    return -1;
-}
-inline int DUNGEON_GetCoordListIndex(D2ActiveRoomStrc* pRoom, int nX, int nY)
-{
-    D2ActiveRoomStrc* pFoundRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
-    if (!pFoundRoom)
-        return 0;
-    return DRLGLOGIC_GetRoomCoordListIndex(pFoundRoom->data, nX, nY);
+    const int nY = CLIENTS_GetUnitY(pUnit);
+    const int nX = CLIENTS_GetUnitX(pUnit);
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    return sub_00000001401F8120(pRoom, nX, nY);
 }
 
 // Keeps the nearest hostile target in reach (and the nearest harmless one apart); a monster that stands in the way
@@ -178,13 +161,6 @@ D2UnitStrc* AIUTIL_TargetCallback_SelectHostileTarget(D2GameStrc* pGame, D2UnitS
         {
             return 0;
         }
-        // non-original, no code: a test that leaves nothing behind, which settles the target's register
-        if (pArg->pAlternativeTarget && pGame)
-        {
-            for (int nOnce = 1; nOnce; --nOnce)
-            {
-            }
-        }
 
         if (pArg->bCheckTargetCollision && sub_000000014023BF10(pTarget, pUnit, 4))
             return 0;
@@ -205,7 +181,7 @@ D2UnitStrc* AIUTIL_TargetCallback_SelectHostileTarget(D2GameStrc* pGame, D2UnitS
     if (pTarget && pTarget->dwUnitType == 1 && (!pUnit || pUnit->dwUnitType != 0) && !STATLIST_GetUnitAlignment(pUnit) && pArg->bCheckTargetCollision && !MONSTERS_IsDead(pTarget))
     {
         D2AiControlStrc* pAiControl = AIGENERAL_GetAiControlFromUnit(pTarget);
-        if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == DUNGEON_GetCoordListIndex(UNITS_GetRoom(pTarget), CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
+        if ((pAiControl->nAiFlags & 8) && pArg->nAreaTile == UNITS_GetCoordListIndex(pTarget))
         {
             pAiControl->nAiFlags |= 8;
             pArg->bCheckTargetCollision = 0;
