@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410661B0",
+ "target": "sub_00000001410661B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14482B730::sub_000000014482B730, dbg_14482B790::sub_000000014482B730, dbg_14482B790::sub_000000014482B790, dbg_14482EE90::sub_000000014482B790, dbg_14482EE90::sub_000000014482EE90, dbg_14482D030::sub_000000014482D030, dbg_144828E30::sub_0000000144828E30, dbg_14482D100::sub_0000000144828E30, dbg_14482D100::sub_000000014482D100, dbg_14482D150::sub_000000014482D150_UniquePtr::operator->, dbg_14482D230::sub_000000014482D230, dbg_14482EC40::sub_000000014482B790, dbg_14482EC40::sub_000000014482D230, dbg_14482EC40::sub_000000014482EC40, Object_14482EE90_This::sub_000000014482EE90, sub_000000014482D030, sub_000000014482D100, sub_000000014482D150, sub_000000014482D230, sub_000000014482EC40"
+ ],
+ "functions_verified": [
+  "0x00000001410661B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "593381ce44444d15df5b8b8b2c1e0c0f9199e0756e76292da984f42bcad811cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 05:54:07",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:46:49Z",
+   "released": "2026-12-21 05:56:38Z",
+   "reason": "logic matches; original uses an rbp frame for the iterator temporaries, ours an rsp frame; see NOTES",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "Owner_1410661B0::sub_00000001410661B0: ours is 293 bytes, the original is 289",
+   "best": true
+  }
+ ]
+}
