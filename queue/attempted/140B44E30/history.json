@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "no \"// 0x0000000140B44E30\" line directly above the definition of the function"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 10:34:04Z",
+  "released": "2026-12-27 15:15:33Z",
+  "reason": "winrt::to_hresult from the SDK header: function and two of three handlers equal, the third lacks a 3-byte loop alignment; needs ??_7type_info@@6B@ as a known symbol",
+  "compiles": 37,
+  "distance": 3,
+  "last_problem": "data ??_R0?AUhresult_error@winrt@@@8+0x0: ??_7type_info@@6B@ has no address marker; the original uses 0x14155a290. Declare it with a trailing \"// 0x000000014155a290\"",
+  "best": true
  }
 ]
