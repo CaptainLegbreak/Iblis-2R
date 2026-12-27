@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5B950",
+ "target": "sub_0000000140B5B950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SStrCopySafe, LogSeparatorLine, LogExePath, LogDateTime, LogUserName, LogComputerName"
+ ],
+ "functions_verified": [
+  "0x0000000140B5B950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0ff0702658aee6ecd8ca2be09c336404696cb49e1f9d69e2c8daeed7d732f01a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 09:53:57",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": []
+}
