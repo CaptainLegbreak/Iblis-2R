@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403D1050",
+ "target": "ACT1Q5_UnitIterate_UpdateQuestState",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTRECORD_ClearQuestState, DUNGEON_GetLevelIdFromRoom, UNITS_GetUnitId, QUESTS_GetQuestData, SUNIT_AttachSound, ACT1Q5_AddPlayer"
+ ],
+ "functions_verified": [
+  "0x00000001403D1050"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x142",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f04d8150af8911e3f3824f77926b175ec4e1fd48f85c69cdb07b8b5af37c0208",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 10:28:53",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 09:42:30",
+   "released": "2026-12-13 09:52:11",
+   "reason": "10 bytes: retail loads the quest-flag buffer after the level pointer and reuses rax; ours loads it first into rdx. Tried 9 forms",
+   "compiles": 13,
+   "distance": 1010,
+   "last_problem": "sub_00000001403D1050: ours is 352 bytes, the original is 338",
+   "best": true
+  }
+ ]
+}
