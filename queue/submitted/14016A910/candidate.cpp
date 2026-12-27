@@ -7,13 +7,13 @@ struct Record_1401B7560
 struct Skill
 {
     Record_1401B7560* record;               // 0x00
-    Skill* next;                            // 0x08
+    Skill* pNextSkill;                            // 0x08
     int mode;                               // 0x10
     unsigned flags;                         // 0x14
     int exports[2];                         // 0x18
     unsigned x, y, param3, param4;          // 0x20
-    unsigned modernParameters[2];           // 0x30
-    int level, bonus, quantity, owner, charges, exclude;   // 0x38
+    unsigned modernParameters[4];           // 0x30
+    int level, bonus, quantity, owner, charges, bExcluded;   // 0x40
 };
 struct SkillList
 {
@@ -26,27 +26,43 @@ struct Unit
     SkillList* skills;                      // 0x100
 };
 
-Skill* sub_0000000140248D50(Unit* u, int id);   // 0x0000000140248D50
-void sub_0000000140248460(Unit* u, int id, int n);   // 0x0000000140248460
+Skill* SKILLS_AddSkill(Unit* u, int id);   // 0x0000000140248D50
+void SKILLS_RefreshSkill(Unit* u, int id, int n);   // 0x0000000140248460
+
+static __forceinline bool FindSkill(Unit* u, int id, int owner, Skill** out)
+{
+    if (!u->skills)
+        return false;
+    for (Skill* skill = u->skills->first; skill; skill = skill->pNextSkill)
+    {
+        if (skill->record->nSkillId == id && skill->owner == owner)
+        {
+            *out = skill;
+            return true;
+        }
+    }
+    return false;
+}
 
 static __forceinline Skill* GetSkillById(Unit* u, int id, int owner)
 {
-    if (!u->skills)
-        return nullptr;
-    Skill* skill = u->skills->first;
-    while (skill && (skill->record->nSkillId != id || skill->owner != owner))
-        skill = skill->next;
-    return skill;
+    Skill* found;
+    if (FindSkill(u, id, owner, &found))
+        return found;
+    return nullptr;
 }
 
 static __forceinline Skill* GetHighestLevelSkill(Unit* u, int id)
 {
     if (!u->skills)
         return nullptr;
+    Skill* skill = u->skills->first;
+    if (!skill)
+        return nullptr;
     Skill* best = nullptr;
-    for (Skill* skill = u->skills->first; skill; skill = skill->next)
+    for (; skill; skill = skill->pNextSkill)
     {
-        if (skill->record->nSkillId == id && !skill->exclude)
+        if (skill->record->nSkillId == id && !skill->bExcluded)
         {
             if (!best)
                 best = skill;
@@ -68,10 +84,10 @@ void sub_000000014016A910(Unit* u, int nUnused, int bOn)
     D2_ASSERT(u);
     Skill* skill = GetSkillById(u, 184, -1);
     if (!skill)
-        skill = sub_0000000140248D50(u, 184);
+        skill = SKILLS_AddSkill(u, 184);
     if (skill)
         skill->level = 1;
-    sub_0000000140248460(u, 184, 0);
+    SKILLS_RefreshSkill(u, 184, 0);
     Skill* best = GetHighestLevelSkill(u, 184);
     if (best)
         best->mode = 4;
