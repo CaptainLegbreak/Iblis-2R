@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "time": "2026-12-27 09:01:07Z",
+  "reason": "FreeType tt_size_run_fpgm(TT_Size, FT_Bool); calls 0x14099A1F0, 0x14099FBA0 and 0x1409A0A60, whose dropped argument 1 is proved but not reviewed"
+ }
+]

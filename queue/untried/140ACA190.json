@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "time": "2026-12-27 09:01:07Z",
+  "reason": "calls 0x140ABBE50, whose dropped argument 1 is proved but not reviewed"
+ }
+]

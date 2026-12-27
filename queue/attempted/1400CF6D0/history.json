@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1003,
   "last_problem": "sub_00000001400CF6D0: ours is 265 bytes, the original is 268"
+ },
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:28:35Z",
+  "released": "2026-12-27 09:01:07Z",
+  "reason": "266 of 268 bytes: the image keeps a separate copy (mov ecx,edx; and ecx,3f) after it stores the low seed. About 60 forms of the roll and 42 s of fastwalk gave no gain.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001400CF6D0: ours is 266 bytes, the original is 268"
  }
 ]

@@ -1,107 +1,198 @@
-// Reads an unsigned value from the text between *ppText and pEnd: skips white space, checks that the digits end at white
-// space, a comma, a closing brace or the end, and parses them. Returns false on any other text; an empty value is fine.
-inline bool IsSpace_140AD0830(unsigned char c)
+// The Debug build's source for this function (Iblis-2R-Debug 0x143584050) with the calls the Release build inlines
+// written out; the asserts exist only in the Debug build.
+
+namespace dbg_1405E4840 {
+static __forceinline bool sub_00000001405E4840(int nArg1)
 {
-    return c == ' ' || (unsigned char)(c - 9) <= 4;
+    return nArg1 == 32 || nArg1 == 9 || nArg1 == 10 || nArg1 == 11 || nArg1 == 12 || nArg1 == 13;
 }
 
-inline unsigned int ParseUnsigned_140AD0830(const char* p)
+}
+namespace dbg_1408DC050 {
+static __forceinline bool bcIsDigit(unsigned int nArg1)
 {
-    unsigned char c = *p++;
-    unsigned char cSign = c;
-    while (c == ' ' || (unsigned char)(c - 9) <= 4)
+    return nArg1 >= 48 && nArg1 <= 57;
+}
+
+}
+namespace dbg_143583EA0 {
+static __forceinline bool bcIsWhitespace(int a0) { return dbg_1405E4840::sub_00000001405E4840(a0); }
+
+static __forceinline void sub_0000000143583EA0(char** pArg1, char* pArg2)
+{
+    while (*pArg1 < pArg2 && bcIsWhitespace(**pArg1))
     {
-        c = *p++;
-        cSign = c;
+        ++*pArg1;
     }
-    if (c == '+' || c == '-')
-        c = *p++;
-    unsigned int nBase;
-    if (c == '0')
+}
+
+}
+namespace dbg_140BBFFF0 {
+static __forceinline void sub_0000000140BBFFF0(void* pArg1)
+{
+}
+
+}
+namespace dbg_1437B1E20 {
+static __forceinline unsigned int sub_00000001437B1E20(char cArg1)
+{
+    if (cArg1 >= 48 && cArg1 <= 57)
+        return cArg1 - 48;
+    if (cArg1 >= 97 && cArg1 <= 122)
+        return cArg1 - 87;
+    if (cArg1 >= 65 && cArg1 <= 90)
+        return cArg1 - 55;
+    return -1;
+}
+
+}
+namespace dbg_1437B09F0 {
+static __forceinline void sub_0000000140BBFFF0(void* a0) { dbg_140BBFFF0::sub_0000000140BBFFF0((void*)a0); }
+static __forceinline unsigned int sub_00000001437B1E20(char a0) { return dbg_1437B1E20::sub_00000001437B1E20(a0); }
+
+static __forceinline int sub_00000001437B09F0(unsigned char c, unsigned char* s, void** end, int base, void* negate, unsigned char* rangeError)
+{
+    if (0)
+        sub_0000000140BBFFF0(&negate);
+    unsigned int result = 0;
+    unsigned int accLimit = (unsigned int)-1 / base;
+    unsigned int digitLimit = (unsigned int)-1 % base;
+    for (;;)
     {
-        if (*p == 'x' || *p == 'X')
+        const char k = (char)c;
+        unsigned int digit;
+        if (k >= 48 && k <= 57) digit = k - 48; else if (k >= 97 && k <= 122) digit = k - 87; else if (k >= 65 && k <= 90) digit = k - 55; else digit = (unsigned int)-1;
+        if (digit >= base)
+            break;
+        if (result < accLimit || result == accLimit && digit <= digitLimit)
+            result = result * base + digit;
+        else
+            *rangeError = 1;
+        unsigned char nLocal5 = *s;
+        ++s;
+        c = nLocal5;
+    }
+    if (end)
+        *end = (char*)s - 1;
+    if (*rangeError)
+        result = 0xFFFFFFFF;
+    return result;
+}
+
+}
+namespace dbg_1437B8940 {
+#define BC_ASSERT_TEXT(expr, text) ((void)0)
+#define BC_ASSERT(...) ((void)0)
+struct Object_1437B7D00;
+struct Object_1437B7D00_1;
+struct Object_1437B7D00
+{
+    unsigned char n00;                  // 0x00
+};
+struct Object_1437B7D00_1
+{
+    unsigned char n00;                  // 0x00
+};
+
+static __forceinline bool sub_00000001405E4840(int a0) { return dbg_1405E4840::sub_00000001405E4840(a0); }
+static __forceinline int sub_00000001437B09F0(unsigned char a0, unsigned char* a1, void** a2, int a3, unsigned char a4, unsigned char* a5, unsigned char a6) { return dbg_1437B09F0::sub_00000001437B09F0((unsigned char)a0, (unsigned char*)a1, (void**)a2, a3, (void*)(unsigned long long)a4, (unsigned char*)a5); }
+
+static __forceinline int sub_00000001437B8940(unsigned long long s, void* end, int nArg3, Object_1437B7D00_1* outRangeError, unsigned char* f)
+{
+    BC_ASSERT_TEXT((!nArg3 || (nArg3 >= 2 && nArg3 <= 36)), "base == 0 || (base >= 2 && base <= 36)");
+    unsigned char negate = 0;
+    unsigned char nLocal2 = ((Object_1437B7D00*)s)->n00;
+    ++s;
+    char c = (char)nLocal2;
+    *f = 1;
+    while (sub_00000001405E4840(c))
+    {
+        unsigned char nLocal4 = ((Object_1437B7D00*)s)->n00;
+        ++s;
+        c = (char)nLocal4;
+    }
+    if (c == 45)
+    {
+        negate = 1;
+    }
+    if (c == 45 || c == 43)
+    {
+        unsigned char nLocal5 = ((Object_1437B7D00*)s)->n00;
+        ++s;
+        c = (char)nLocal5;
+    }
+    if (!nArg3)
+    {
+        if (c == 48)
         {
-            c = p[1];
-            nBase = 16;
-            p += 2;
+            if ((char)((unsigned char*)((void*)s))[0] == 120 || (char)((unsigned char*)((void*)s))[0] == 88)
+            {
+                c = (char)((unsigned char*)((void*)s))[1];
+                s += 2;
+                nArg3 = 16;
+            }
+            else
+            {
+                nArg3 = 8;
+            }
         }
         else
         {
-            nBase = 8;
+            nArg3 = 10;
         }
     }
     else
     {
-        nBase = 10;
+        if (nArg3 == 16 && c == 48 && ((char)((unsigned char*)((void*)s))[0] == 120 || (char)((unsigned char*)((void*)s))[0] == 88))
+        {
+            c = (char)((unsigned char*)((void*)s))[1];
+            s += 2;
+        }
     }
-    bool bOverflow = false;
-    unsigned int nValue = 0;
-    unsigned int nLimit = 0xFFFFFFFF / nBase;
-    unsigned int nLastDigit = 0xFFFFFFFF % nBase;
-    for (;;)
+    unsigned char rangeError = 0;
+    unsigned char nLocal8;
+    int result = sub_00000001437B09F0((unsigned char)c, (unsigned char*)s, (void**)end, nArg3, negate, &rangeError, nLocal8);
+    if (outRangeError)
     {
-        unsigned int nDigit;
-        if ((unsigned char)(c - '0') <= 9)
-            nDigit = (char)c - '0';
-        else if ((unsigned char)(c - 'a') <= 25)
-            nDigit = (char)c - 'a' + 10;
-        else if ((unsigned char)(c - 'A') <= 25)
-            nDigit = (char)c - 'A' + 10;
-        else
-            nDigit = 0xFFFFFFFF;
-        if (nDigit >= nBase)
-            break;
-        if (nValue < nLimit || (nValue == nLimit && nDigit <= nLastDigit))
-            nValue = nValue * nBase + nDigit;
-        else
-            bOverflow = true;
-        c = *p++;
+        outRangeError->n00 = rangeError;
     }
-    if (bOverflow)
-        nValue = 0xFFFFFFFF;
-    if (cSign == '-' && !bOverflow)
-        nValue = 0 - nValue;
-    return nValue;
+    if (negate && !rangeError)
+    {
+        result = -result;
+    }
+    return result;
 }
-
-inline void SkipSpace_140AD0830(const char** ppText, const char* pEnd)
-{
-    while (*ppText < pEnd && IsSpace_140AD0830(**ppText))
-        ++*ppText;
+#undef BC_ASSERT_TEXT
+#undef BC_ASSERT
 }
+static __forceinline bool bcIsWhitespace(int a0) { return dbg_1405E4840::sub_00000001405E4840(a0); }
+static __forceinline bool bcIsDigit(unsigned int a0) { return dbg_1408DC050::bcIsDigit((unsigned int)a0); }
+static __forceinline void sub_0000000143583EA0(void* a0, void* a1) { dbg_143583EA0::sub_0000000143583EA0((char**)a0, (char*)a1); }
+static __forceinline int sub_00000001437B8940(void* a0, void* a1, int a2, void* a3, unsigned char* f) { return dbg_1437B8940::sub_00000001437B8940((unsigned long long)(unsigned long long)a0, (void*)a1, a2, (dbg_1437B8940::Object_1437B7D00_1*)a3, f); }
 
 // 0x0000000140AD0830
-bool sub_0000000140AD0830(const char** ppText, const char* pEnd, bool* pbFound, unsigned int* pValue)
+bool sub_0000000140AD0830(char** pArg1, char* pArg2, unsigned char* pArg3, int* pArg4)
 {
-    const char* pStart;
-    unsigned char c;
-    *pbFound = false;
-    *pValue = 0;
-    SkipSpace_140AD0830(ppText, pEnd);
-    if (*ppText >= pEnd)
-        goto Succeed;
-    pStart = *ppText;
-    while (*ppText < pEnd)
+    *pArg3 = 0;
+    *pArg4 = 0;
+    sub_0000000143583EA0(pArg1, pArg2);
+    if (*pArg1 >= pArg2)
+        return true;
+    char* pLocal1 = *pArg1;
+    for (; *pArg1 < pArg2; ++*pArg1)
     {
-        unsigned char c = **ppText;
-        if ((unsigned char)(c - '0') > 9)
-        {
-            if (!IsSpace_140AD0830(c) && c != ',' && c != '}')
-                goto Fail;
+        if (bcIsDigit(**pArg1))
+            continue;
+        if (bcIsWhitespace(**pArg1) || **pArg1 == 44 || **pArg1 == 125)
             break;
-        }
-        ++*ppText;
+        return false;
     }
-    if (*ppText - pStart > 0)
+    if ((long long)*pArg1 - (long long)pLocal1 > 0)
     {
-        *pValue = ParseUnsigned_140AD0830(pStart);
-        *pbFound = true;
+        *pArg4 = sub_00000001437B8940(pLocal1, nullptr, 0, nullptr, pArg3);
     }
-    SkipSpace_140AD0830(ppText, pEnd);
-    if (*ppText >= pEnd || **ppText == ',' || **ppText == '}')
-        goto Succeed;
-Fail:
-    return false;
-Succeed:
+    sub_0000000143583EA0(pArg1, pArg2);
+    if (*pArg1 < pArg2 && **pArg1 != 44 && **pArg1 != 125)
+        return false;
     return true;
 }
