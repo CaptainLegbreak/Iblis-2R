@@ -238,6 +238,12 @@ How it works:
   are byte-equal; 0x1401118C0 is INCONSISTENT and can be put right now (0x1404D6780 returns Settings_1404D6780*).
   Not proposed: 0x140140CC0:0 (the callee reads the byte back at 0x140140D41, so it isn't unused); 0x1413227B0:0 (it holds, but the source of 0x141322750 declares 0x141D205DA as std::atomic, and only plain moves write it);
   0x140AE4750:5,7, 0x140AC00D0:2 and 0x140ACF8D0:7 (0x140AD3880 and 0x140ABF670 stay DIFF with them: 331 bytes for 341, and another callee at +0xED).
+- 2026-12-27 15:30, 2r-uct3, `argument`: `0x0000000140B451A0` argument 0 and `0x0000000140B453B0` argument 0 (rcx). Both are member functions of a cached WinRT factory (C++/WinRT's `factory_cache_entry::call`) whose
+  `this` is a constant, so the bodies address the cache directly and never read rcx; the callers set only rdx. build/ltcg_proved_args.json lists both. With the first one 0x140B455C0 (775 bytes, closes the text input
+  session) is byte-equal: `docs/handoff/lane12/sources/140B455C0.waits-arg.cpp`. 0x140B458D0 needs both. 0x140AC9AF0:1, which you checked at 08:40, isn't in the table yet either (it wasn't one of the seven).
+- 2026-12-27 15:30, 2r-uct3, `tool` (changes the judge, so it needs the owner's yes): tools/ltcg.py strip() takes the dropped setups out of the code but leaves the offsets in `$ip2state$` as they were, so a function with
+  C++ unwinding states after a dropped setup can't be equal; and it takes the one-byte nop that eh:sc puts after a call for padding. Patch: `docs/handoff/lane12/ltcg_ip2state.patch`. With it in a private copy five finished
+  functions are equal: 0x1414A6E70, 0x1414A32B0, 0x1414A4170, 0x1414A6410, 0x1414A5FC0 (`docs/handoff/lane12/sources/*.waits-ip2state.cpp`).
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
