@@ -30,8 +30,155 @@ int sub_00000001409661F0();   // 0x00000001409661F0
 int sub_0000000140965DD0(struct State_1409661F0* library, const struct FT_Module_Class_* clazz);   // 0x0000000140965DD0
 // iblis: differs the same function, seen through the types this unit names
 extern const struct FT_Module_Class_* const g_000000014157C0E0[];   // 0x000000014157C0E0
-void sub_0000000140964A00(int nFont, const char* szPath);   // 0x0000000140964A00
-extern const char* const g_0000000141E07DD0[11];   // 0x0000000141E07DD0
+struct FT_FaceRec_;
+struct FT_Open_Args_
+{
+    unsigned int flags;                     // 0x00
+    const unsigned char* memory_base;       // 0x08
+    long memory_size;                       // 0x10
+    char* pathname;                         // 0x18
+    void* stream;                           // 0x20
+    void* driver;                           // 0x28
+    int num_params;                         // 0x30
+    void* params;                           // 0x38
+};
+int sub_0000000140964A00(struct State_1409661F0* library, const FT_Open_Args_* args, long face_index, FT_FaceRec_** aface, bool test_mac_extensions);   // 0x0000000140964A00
+
+// A font: its file in memory and its FreeType face.
+struct Font_140663A80
+{
+    unsigned int nSize;                     // 0x00
+    void* pData;                            // 0x08
+    FT_FaceRec_* pFace;                     // 0x10
+};
+extern Font_140663A80 g_0000000141E07DD0[11];   // 0x0000000141E07DD0
+extern const char* const g_0000000141577A30[11];   // 0x0000000141577A30
+
+struct File_140663A80;
+struct FileSystem_140663A80
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Close(File_140663A80* pFile);   // 0x10
+};
+struct File_140663A80
+{
+    virtual void Slot0();
+    virtual bool Read(void* pData, unsigned long long* pSize);   // 0x08
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual unsigned int GetSize();         // 0x30
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual FileSystem_140663A80* GetFileSystem();   // 0x50
+};
+File_140663A80* sub_0000000140752630(const void* pArg);   // 0x0000000140752630
+
+struct FileAllocator_140663A80
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct FaceAllocator_14065EFB0;
+extern FaceAllocator_14065EFB0 g_0000000141998CB8;   // 0x0000000141998CB8
+
+// A font that only some languages have.
+struct FontLanguage_140663A80
+{
+    int nFont;                              // 0x00
+    int nLanguage;                          // 0x04
+};
+struct FontProfile_140663A80
+{
+    char pad000[0x14C];
+    FontLanguage_140663A80 aLanguages[24];  // 0x14C
+    int nLanguages;                         // 0x20C
+
+    bool HasFont(int nFont, int nLanguage) const
+    {
+        bool bListed = false;
+        for (long long i = 0; i < nLanguages; ++i)
+        {
+            if (aLanguages[i].nFont == nFont)
+            {
+                bListed = true;
+                if (aLanguages[i].nLanguage == nLanguage)
+                    return true;
+            }
+        }
+        return !bListed;
+    }
+};
+struct Profile_140663A80
+{
+    char pad000[0x170];
+    FontProfile_140663A80* pFonts;          // 0x170
+};
+struct UI
+{
+    char pad00[0xC8];
+    Profile_140663A80* pProfile;            // 0xC8
+};
+extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
+
+typedef int (*Fn)(int nLanguage);
+extern Fn g_0000000141DEF180;   // 0x0000000141DEF180
+extern int g_00000001418FA494;   // 0x00000001418FA494
+extern int g_00000001418FAAE4;   // 0x00000001418FAAE4
+
+// Passes a language through the hook when one is installed.
+inline int ResolveLanguage_140663A80(int nLanguage)
+{
+    int nResolved = nLanguage;
+    if (g_0000000141DEF180)
+        nResolved = g_0000000141DEF180(nLanguage);
+    return nResolved != -1 ? nResolved : 0;
+}
+inline int GetFontLanguage_140663A80()
+{
+    int nLanguage = g_00000001418FAAE4;
+    if (nLanguage == -1)
+        nLanguage = ResolveLanguage_140663A80(g_00000001418FA494);
+    return ResolveLanguage_140663A80(nLanguage);
+}
+
+inline int FT_New_Memory_Face(struct State_1409661F0* library, const unsigned char* file_base, long file_size, long face_index, FT_FaceRec_** aface)
+{
+    FT_Open_Args_ args;
+    if (!file_base)
+        return 6;
+    args.flags = 1;
+    args.memory_base = file_base;
+    args.memory_size = file_size;
+    args.stream = nullptr;
+    return sub_0000000140964A00(library, &args, face_index, aface, true);
+}
+
+inline bool ReadFile_140663A80(File_140663A80* pFile, void* pData, unsigned long long nSize)
+{
+    return pFile->Read(pData, &nSize);
+}
+
+inline void LoadFont_140663A80(int nFont, const char* szPath)
+{
+    Font_140663A80& tFont = g_0000000141E07DD0[nFont];
+    tFont.pData = nullptr;
+    tFont.pFace = nullptr;
+    if (!g_0000000141E076A8->pProfile->pFonts->HasFont(nFont, GetFontLanguage_140663A80()))
+        return;
+    File_140663A80* pFile = sub_0000000140752630(szPath);
+    if (!pFile)
+        return;
+    const unsigned int nSize = pFile->GetSize();
+    tFont.nSize = nSize;
+    tFont.pData = ((FileAllocator_140663A80&)g_0000000141998CB8).Allocate(nSize, 4);
+    ReadFile_140663A80(pFile, tFont.pData, tFont.nSize);
+    pFile->GetFileSystem()->Close(pFile);
+    FT_New_Memory_Face(g_0000000141E07ED8, (const unsigned char*)tFont.pData, tFont.nSize, 0, &tFont.pFace);
+}
 
 struct Ref_1405F4490
 {
@@ -185,7 +332,7 @@ void sub_0000000140663A80()
     for (const struct FT_Module_Class_* const* p = g_000000014157C0E0; *p; ++p)
         sub_0000000140965DD0(pLibrary, *p);
     for (int n = 0; n < 11; ++n)
-        sub_0000000140964A00(n, g_0000000141E07DD0[n]);
+        LoadFont_140663A80(n, g_0000000141577A30[n]);
     g_000000014199A000.Clear();
     if (g_0000000141999F10.pBuckets)
     {

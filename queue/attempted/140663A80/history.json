@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "2 sub_0000000140663A80: ours is 925 bytes, the original is 1257 bodies not compared (no marker and not used by the target): operator delete, operator new, IAlloca",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 2 sub_0000000140663A80: ours is 925 bytes, the original is 1257 bodies not compared (no marker and not used by the target): operator delete, operator new, IAlloca"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:52:55Z",
+  "released": "2026-12-27 06:07:28Z",
+  "reason": "identical but for the fifth stack argument (true) of 0x140964A00, which the link step dropped; needs a reviewed entry for argument 4 of 0x140964A00 in build/ltcg_dropped_args.json",
+  "compiles": 31,
+  "distance": 1016,
+  "last_problem": "sub_0000000140663A80: ours is 1273 bytes, the original is 1257",
+  "best": true
  }
 ]

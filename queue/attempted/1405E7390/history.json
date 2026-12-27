@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "4 sub_00000001405E7390: ours is 478 bytes, the original is 457 with 1 LTCG dropped-argument setup(s) removed: sub_00000001405E7390: ours is 476 bytes, the origina",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 sub_00000001405E7390: ours is 478 bytes, the original is 457 with 1 LTCG dropped-argument setup(s) removed: sub_00000001405E7390: ours is 476 bytes, the origina"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-27 05:52:55Z",
+  "released": "2026-12-27 06:07:28Z",
+  "reason": "same size, 9 instructions: bTypeChanged should be in r14b and bWasController in bpl. Writing (bTypeChanged ? true : bController != bWasController) gives those registers but the wrong order of the two tests",
+  "compiles": 51,
+  "distance": 6,
+  "last_problem": "sub_00000001405E7390: ours is 466 bytes, the original is 457",
+  "best": true
  }
 ]

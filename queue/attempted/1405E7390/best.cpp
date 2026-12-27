@@ -44,7 +44,6 @@ inline void Send(Event_1405E7390* pMessage)
         reinterpret_cast<IAllocator*>((char*)&g_0000000141998D18)->Free(pMessage->pData);
 }
 
-bool sub_00000001400A62C0(bool);   // 0x00000001400A62C0
 unsigned char sub_0000000140135F10(unsigned int nDevice);   // 0x0000000140135F10
 void sub_0000000140663F70();   // 0x0000000140663F70
 void sub_000000014061CDF0(UI* pUI);   // 0x000000014061CDF0
@@ -85,53 +84,50 @@ bool sub_00000001405E7390(int nMethod)
     UI* pUI = g_0000000141E076A8;
     if (pUI)
     {
-        if (!sub_00000001400A62C0(false) || nMethod == 1)
+        bool bController = nMethod == 1;
+        bool bTypeChanged = false;
+        if (nMethod == 1)
         {
-            bool bController = nMethod == 1;
-            bool bTypeChanged = false;
-            if (nMethod == 1)
+            char nChannel = sub_0000000140135F10(g_PlayerIndex);
+            int nType;
+            if ((unsigned char)nChannel <= 7)
+                nType = g_0000000141C2D670[nChannel].nType;
+            else
+                nType = 9;
+            if (nType != pUI->nControllerType)
             {
-                char nChannel = sub_0000000140135F10(g_PlayerIndex);
-                int nType;
-                if ((unsigned char)nChannel <= 7)
-                    nType = g_0000000141C2D670[nChannel].nType;
-                else
-                    nType = 9;
-                if (nType != pUI->nControllerType)
-                {
-                    sub_0000000140663F70();
-                    pUI->nControllerType = nType;
-                    bTypeChanged = true;
-                }
-            }
-            bool bWasController = g_0000000141DCF25F != 0;
-            if (!pUI->bInputSet && (bController != bWasController || bTypeChanged))
-            {
-                sub_000000014061CDF0(pUI);
-                sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0x5c084b9abbd8df60ull);
-                sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0x56e7d51bc75d3895ull);
-                sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0xb7a0980a1670eaa1ull);
-                sub_0000000140090E20(false, true);
                 sub_0000000140663F70();
-                pUI->bInputSet = true;
-                pUI->nInputMethod = nMethod;
-                auto nManager = sub_000000014005FAB0("ystemMessage", 0xaf640e4c86024182ull);
-                auto nEvent = sub_000000014005FAB0("nputMethodChanged", 0xaf64044c86023084ull);
-                Event_1405E7390 tEvent;
-                tEvent.pData = nullptr;
-                tEvent.bFlag = true;
-                tEvent.nManager = nManager;
-                tEvent.nEvent = nEvent;
-                if (UI* pReceiver = g_0000000141E076A8)
-                {
-                    reinterpret_cast<Manager_1405E7390*>(pReceiver)->Send(&tEvent);
-                    if (tEvent.pData)
-                        reinterpret_cast<IAllocator*>((char*)&g_0000000141998D18)->Free(tEvent.pData);
-                    SetDirty_1405E7390(true);
-                }
-                if (bController != bWasController)
-                    sub_0000000140138CB0()->bValue = false;
+                pUI->nControllerType = nType;
+                bTypeChanged = true;
             }
+        }
+        bool bWasController = g_0000000141DCF25F != 0;
+        if (!pUI->bInputSet && (bTypeChanged ? true : bController != bWasController))
+        {
+            sub_000000014061CDF0(pUI);
+            sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0x5c084b9abbd8df60ull);
+            sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0x56e7d51bc75d3895ull);
+            sub_0000000140138BC0((Table_1670A0*)g_0000000141E076B0, 0xb7a0980a1670eaa1ull);
+            sub_0000000140090E20(false, true);
+            sub_0000000140663F70();
+            pUI->bInputSet = true;
+            pUI->nInputMethod = nMethod;
+            auto nManager = sub_000000014005FAB0("ystemMessage", 0xaf640e4c86024182ull);
+            auto nEvent = sub_000000014005FAB0("nputMethodChanged", 0xaf64044c86023084ull);
+            Event_1405E7390 tEvent;
+            tEvent.pData = nullptr;
+            tEvent.bFlag = true;
+            tEvent.nManager = nManager;
+            tEvent.nEvent = nEvent;
+            if (UI* pReceiver = g_0000000141E076A8)
+            {
+                reinterpret_cast<Manager_1405E7390*>(pReceiver)->Send(&tEvent);
+                if (tEvent.pData)
+                    reinterpret_cast<IAllocator*>((char*)&g_0000000141998D18)->Free(tEvent.pData);
+                SetDirty_1405E7390(true);
+            }
+            if (bController != bWasController)
+                sub_0000000140138CB0()->bValue = false;
         }
         return pUI->bInputSet;
     }
