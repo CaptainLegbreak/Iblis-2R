@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140287710",
  "target": "sub_0000000140287710",
  "problems": [
@@ -57,5 +57,7 @@
    "distance": 1012,
    "last_problem": "ITEMMODS_RollPropertyValue: ours is 338 bytes, the original is 323"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:32:11"
 }

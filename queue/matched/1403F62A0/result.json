@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403F62A0",
  "target": "D2GAME_AICORE_MinionLeash",
  "problems": [
@@ -38,5 +38,7 @@
    "last_problem": "sub_00000001403F62A0: ours is 456 bytes, the original is 464",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-27 08:32:11"
 }
