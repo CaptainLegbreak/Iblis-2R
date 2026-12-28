@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:27:01Z",
+  "released": "2026-12-28 05:38:54Z",
+  "reason": "2 of 210 instructions left (same bytes otherwise): the shrink-wrapped save of rdi at +b5 comes before the load of the handle's pointer in the image and after it in ours. Tried ~700 forms of the handle, the state test, inner functions; source in work/ log. Debug twin 0x142CB8530.",
+  "compiles": 8,
+  "distance": 11,
+  "last_problem": "Palette_140804A50::Load+0x145: Object_0000000140755B80::ParseStream is marked 0x140758270 but the original uses 0x14f804c16. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this o"
  }
 ]
