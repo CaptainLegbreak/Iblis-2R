@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:29:39Z",
+  "released": "2026-12-28 05:35:40Z",
+  "reason": "same size, every instruction the same but the registers: the original has the settings in rbx, the entry in rdi and the byte count in rsi; ours rsi, rbx, rdi. The first test must read the global by itself (an inline that returns nSize > 0) to get cmp/ja",
+  "compiles": 6,
+  "distance": 40,
+  "last_problem": "sub_00000001400719A0: 40 byte(s) differ, first at +0x1: ours 56 48 83 ec 20 48 8b 35 / original 53 48 83 ec 20 48 8b 1d",
+  "best": true
  }
 ]
