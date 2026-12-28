@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-9rotw",
+  "contributor": "claude",
+  "time": "2026-12-28 01:13:07Z",
+  "reason": "tail-call fragment: loads stack arguments [rsp+0x48]/[rsp+0x40]/[rsp+0x58] then jmp 0x141300CB0; not C++ source (20 B)"
+ }
+]
