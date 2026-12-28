@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:27:03Z",
+  "released": "2026-12-28 05:34:44Z",
+  "reason": "all equal but the first unit id: ours loads it straight into r8d, the original into eax and copies it to edx and r8d in both branches (5 lines). A pointer check that survives needs `const bool bOwn = IsOwn(pUnit)` before the first dereference; the two tables in separate if/else branches",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140067580: ours is 397 bytes, the original is 383",
+  "best": true
  }
 ]

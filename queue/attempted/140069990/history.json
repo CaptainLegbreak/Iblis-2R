@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:27:03Z",
+  "released": "2026-12-28 05:34:44Z",
+  "reason": "3 places left: the n60-or-1 choice (original: sub edx,1; je; cmp edx,1; je; mov eax,1; jmp; load [rax+60h], ours is folded to one jne), the settings pointer in rax not rcx, and the new unit copied to rcx before its null test",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_0000000140069990: ours is 377 bytes, the original is 370",
+  "best": true
  }
 ]
