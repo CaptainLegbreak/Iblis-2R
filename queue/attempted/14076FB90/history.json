@@ -41,5 +41,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014076FB90: ours is 876 bytes, the original is 872",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 09:42:14Z",
+  "released": "2026-12-28 00:46:39Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

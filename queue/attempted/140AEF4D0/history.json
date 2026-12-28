@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "Cache_140AEF4D0::sub_0000000140AEF4D0: ours is 422 bytes, the original is 401",
   "best": true
+ },
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:09:55Z",
+  "released": "2026-12-28 00:46:39Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

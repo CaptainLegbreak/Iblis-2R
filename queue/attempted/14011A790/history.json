@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014011A790: ours is 422 bytes, the original is 420",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:02:04Z",
+  "released": "2026-12-28 00:46:39Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
