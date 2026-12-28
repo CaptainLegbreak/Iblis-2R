@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-28 05:28:31Z",
+  "released": "2026-12-28 05:34:04Z",
+  "reason": "Size right (486), a rotation of rbx, rbp, rsi and rdi: the error code wants rbx. Taking the error as an unsigned long long and reading its second half through a reference gives the home slot, as in the original. With the error as a struct by value rbx is right, but the second half comes from a shift.",
+  "compiles": 7,
+  "distance": 17,
+  "last_problem": "OnRemoteSend::Invoke: 17 byte(s) differ, first at +0x2f: ours f8 4d 8b 40 38 48 8b ea / original f0 4d 8b 40 38 48 8b da",
+  "best": true
  }
 ]

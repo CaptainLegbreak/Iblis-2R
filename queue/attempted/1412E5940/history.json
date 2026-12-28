@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-28 05:28:31Z",
+  "released": "2026-12-28 05:34:04Z",
+  "reason": "465 of 482 bytes: value-initialised empty message; the original also zeroes the three bytes behind the text's buffer because it doesn't see yet that the has-bits are cleared. When the has-bits are cleared behind a condition the compiler can't decide early, all registers are right.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "AskForSites::operator(): ours is 465 bytes, the original is 482",
+  "best": true
  }
 ]

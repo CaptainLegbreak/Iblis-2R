@@ -29,5 +29,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-28 05:28:31Z",
+  "released": "2026-12-28 05:34:04Z",
+  "reason": "5 lines: only the second look-up's text pointer, which wants rbp from start to end; ours reads it from the stack (or takes rsi and pushes the buckets to r15). The class compare through a View, `this` by reference and nLeft by reference gave the rest. The first argument of the look-up is the reviewed dropped one.",
+  "compiles": 24,
+  "distance": 1003,
+  "last_problem": "sub_0000000141305600: ours is 520 bytes, the original is 517"
  }
 ]

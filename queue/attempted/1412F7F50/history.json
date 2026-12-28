@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-28 05:28:31Z",
+  "released": "2026-12-28 05:34:04Z",
+  "reason": "12 lines, all one thing: the text \"filter\" gets a stack place of its own instead of sharing with the callback. The volatile read of the logger's flag just before it causes that; without volatile the place is right but the read folds into the compare. About 400 forms.",
+  "compiles": 8,
+  "distance": 1012,
+  "last_problem": "Session_1412F7F50::sub_00000001412F7F50: ours is 802 bytes, the original is 790",
+  "best": true
  }
 ]
