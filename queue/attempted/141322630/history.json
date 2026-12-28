@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-9rotw",
+  "contributor": "claude",
+  "claimed": "2026-12-28 00:46:54Z",
+  "released": "2026-12-28 01:28:14Z",
+  "reason": "75 vs 72 bytes: only callee-saved rbx differs; original keeps the item in r10 across call 0x141322680 (LTCG register knowledge), ours pushes rbx and saves/restores it. Callee 0x141322680 is open, so its body cannot be put static in the unit; straightforward source tried. 141322680 prototype guessed bool(void*,int)",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000141322630: ours is 75 bytes, the original is 72",
+  "best": true
+ }
+]
