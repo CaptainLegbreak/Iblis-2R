@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:29:39Z",
+  "released": "2026-12-28 05:37:31Z",
+  "reason": "options struct laid out (0xB0 bytes, defaults with SIMD zeroes); the original has an rbp frame, immediates for the first zeroes and works out both halves before subtracting",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001400A4CF0: ours is 274 bytes, the original is 270",
+  "best": true
  }
 ]
