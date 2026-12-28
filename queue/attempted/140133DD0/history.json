@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:26:24Z",
+  "released": "2026-12-28 05:27:34Z",
+  "reason": "418 of 417 bytes, 32 instructions listed: y read from the stack copy in the clamp, and when the view size is split; see NOTES.md",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "sub_0000000140133DD0: ours is 418 bytes, the original is 417",
+  "best": true
  }
 ]
