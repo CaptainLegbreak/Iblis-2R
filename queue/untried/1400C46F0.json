@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-28 05:29:59Z",
+  "reason": "the link has replaced its 2nd and 4th arguments by the constants 1 and 8 (rdx and r9 are stored home and never read; the 5th slot is scratch), so it is the general convert(pSource, nSource, pDest, nDest, pOut, flags) with values from its callers. flags: 1 replace bad characters by U+FFFD through 140"
+ }
+]
