@@ -8,5 +8,15 @@
   "compiles": 6,
   "distance": null,
   "last_problem": "sub_00000001400A0030: ours ends after 97 bytes, but the original continues (next byte 01)"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:29:48Z",
+  "released": "2026-12-28 05:30:13Z",
+  "reason": "31 instructions against 35: index and pointer walks both end as an index loop; the original keeps the pointer into the needle (rax) and takes p - needle for the length test, with both loops unrotated",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001400A0030: ours ends after 95 bytes, but the original continues (next byte 38)"
  }
 ]
