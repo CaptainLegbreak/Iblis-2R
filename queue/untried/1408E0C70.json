@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2d-9rotw",
+  "contributor": "claude",
+  "time": "2026-12-28 02:07:19Z",
+  "reason": "not attempted before batch stop: 299-byte /GS event builder with open callees 140E81590 and 140E81680; starter only, see NOTES"
+ }
+]
