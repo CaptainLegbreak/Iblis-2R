@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:26:24Z",
+  "released": "2026-12-28 05:27:39Z",
+  "reason": "2 bytes: base and index of one store the other way round; see NOTES.md",
+  "compiles": 10,
+  "distance": 2,
+  "last_problem": "Map_140ABA480::Erase: 2 byte(s) differ, first at +0x17b: ours 41 89 0c 17 4c 8b 7c 24 / original 42 89 0c 3a 4c 8b 7c 24",
+  "best": true
  }
 ]
