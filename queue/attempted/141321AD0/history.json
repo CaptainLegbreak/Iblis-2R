@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2d-9rotw",
+  "contributor": "claude",
+  "claimed": "2026-12-28 00:46:54Z",
+  "released": "2026-12-28 02:06:45Z",
+  "reason": "attempts 81/199/72 bytes vs 102 original: original frame 0xc0 with home-slot saves and xmm2/xmm3 32-byte copy from 1413B1F60 result; tried 0xa0 struct copy, 32-byte copy and buffer helper; see NOTES",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "sub_0000000141321AD0: ours is 72 bytes, the original is 102",
+  "best": true
+ }
+]
