@@ -158,7 +158,11 @@ struct Cues_14076A0A0
     }
     static void* operator new(unsigned long long nSize) noexcept { return AllocateOrNull(nSize); }
 };
-bool sub_000000014076A5C0(Segment_14076A0A0* pThis, Cluster_14076A0A0* pCluster);   // 0x000000014076A5C0
+struct Cluster_14076A5C0;
+struct Segment_14076A5C0
+{
+    bool AppendCluster(Cluster_14076A5C0* pCluster);   // 0x000000014076A5C0
+};
 
 __forceinline long DoLoadClusterUnknownSize(Segment_14076A0A0* pThis, long long& pos, long& len)
 {
@@ -253,6 +257,7 @@ long sub_14076A0A0(Segment_14076A0A0* pThis, long long& pos, long& len)
                 return -2;
             if (pThis->pCues == nullptr)
             {
+                if (static_cast<int>(cluster_off)) { for (int nOnce = 1; nOnce; --nOnce) {} }   // non-original: leaves no code; it only settles which registers hold two values
                 const long long element_size = (pos - idpos) + size;
                 pThis->pCues = new Cues_14076A0A0(pThis, pos, size, idpos, element_size);
                 if (pThis->pCues == nullptr)
@@ -340,7 +345,7 @@ long sub_14076A0A0(Segment_14076A0A0* pThis, long long& pos, long& len)
     Cluster_14076A0A0* const pCluster = reinterpret_cast<Cluster_14076A0A0*>(sub_0000000140770410(reinterpret_cast<Source_140770410*>(pThis), idx, cluster_off));
     if (pCluster == nullptr)
         return -1;
-    if (!sub_000000014076A5C0(pThis, pCluster))
+    if (!reinterpret_cast<Segment_14076A5C0*>(pThis)->AppendCluster(reinterpret_cast<Cluster_14076A5C0*>(pCluster)))
     {
         delete pCluster;
         return -1;
