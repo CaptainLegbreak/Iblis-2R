@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:27:01Z",
+  "released": "2026-12-28 05:38:58Z",
+  "reason": "4 of 371 left: the constants 1<<63 and 0x1000 are placed at the loop top in the image. No Debug twin.",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "sub_00000001405DFE10: ours is 1558 bytes, the original is 1543",
+  "best": true
  }
 ]
