@@ -244,6 +244,9 @@ How it works:
 - 2026-12-27 15:30, 2r-uct3, `tool` (changes the judge, so it needs the owner's yes): tools/ltcg.py strip() takes the dropped setups out of the code but leaves the offsets in `$ip2state$` as they were, so a function with
   C++ unwinding states after a dropped setup can't be equal; and it takes the one-byte nop that eh:sc puts after a call for padding. Patch: `docs/handoff/lane12/ltcg_ip2state.patch`. With it in a private copy five finished
   functions are equal: 0x1414A6E70, 0x1414A32B0, 0x1414A4170, 0x1414A6410, 0x1414A5FC0 (`docs/handoff/lane12/sources/*.waits-ip2state.cpp`).
+- 2026-12-28 05:34, 2r-l42k, `argument` (build 91923): `0x00000001401211C0` argument 0 (rcx), the packet id 0x5E in the Debug build (0x140482920 there takes it in cl). Its verified body writes rcx (`mov rcx,
+  [rsp+0A0h]`) before any read and stores 0x5E itself. Two direct calls, 0x140139813 and 0x14019ABDD: the first never sets rcx for the call, at the second ecx holds the packed position that goes on the stack.
+  build/ltcg_proved_args.json lists it. With the entry 0x14019A9A0 (656 bytes, moving a belt item) is byte-equal: `docs/handoff/lane42/waiting/14019A9A0.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
