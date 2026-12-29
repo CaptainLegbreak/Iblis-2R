@@ -1,14 +1,11 @@
+// iblis: std:c++17
+#define ENTT_PAGE_SIZE 1024
+#include <entt/entt.hpp>
 #include <algorithm>
 #include <initializer_list>
 #include <intrin.h>
 
-struct SparseSet_1404F9E80
-{
-    char unk0x00[0x20];
-    unsigned int* pPackedBegin;     // 0x20
-    unsigned int* pPackedEnd;       // 0x28
-    unsigned long long size() const { return pPackedEnd - pPackedBegin; }
-};
+using SparseSet_1404F9E80 = entt::basic_sparse_set<entt::entity>;
 struct Pool_1404DA110 : SparseSet_1404F9E80 {};
 struct Pool_140526160 : SparseSet_1404F9E80 {};
 struct Registry_1404DA110
@@ -74,8 +71,7 @@ void sub_00000001404F9E80(void* pOwner, void* pRegistry, Weak_1404F9E80* pTarget
     View_1404F9E80 tView;
     tView.pSecond = &tSecond;
     tView.pFirst = &tFirst;
-    tView.pLeading = (std::max)({ static_cast<const SparseSet_1404F9E80*>(&tFirst), static_cast<const SparseSet_1404F9E80*>(&tSecond) },
-                                [](const SparseSet_1404F9E80* pLhs, const SparseSet_1404F9E80* pRhs) { const unsigned long long nLhs = pLhs->size(); return pRhs->size() < nLhs; });
+    tView.pLeading = (std::min)({ static_cast<const SparseSet_1404F9E80*>(&tFirst), static_cast<const SparseSet_1404F9E80*>(&tSecond) }, [](const auto* a, const auto* b) { return a->size() < b->size(); });
     Visitor_1404F9E80 tVisitor = { pRegistry, pOwner, Strong_1404F9E80(*pTarget) };
     sub_0000000140525E90(&tView, &tVisitor);
 }
