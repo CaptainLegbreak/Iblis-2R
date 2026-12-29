@@ -4981,6 +4981,10 @@ matched in one to five compiles. How to work with it:
 - Stores into a new packet that come out in an order no assignment order gives: build a const local with braces and assign it whole, `*pRequest = tRequest;` (0x1403C5910).
 - A flag word that is stored and then tested: `const unsigned int dwFlags = p->dwFlags = F(...);` (0x1403C5910).
 - PlrTrade.cpp: Debug 140DB70E0 = Release 0x1403C2E30, 140DB8080 = 0x1403C3300, 140DB8910 = 0x1403C3E30, 140DB8C70 = 0x1403C40C0, 140DBB010 = 0x1403C5CE0. The trade record is a client's +0x6B8.
+- Scope guards with rollback lambdas (0x1403C40C0): the destructor is `if (bActive) { fn(); bActive = false; }`. With only `fn();` the return value is zeroed before the last rollback and two registers swap.
+- An array's `push_back` of a 16-byte struct that must copy from the stack (`movups`) after its fields were just stored: copy through pointers to `struct { unsigned long long a, b; }` taken at the top of the function; any typed copy lets the compiler forward the fields (0x1403C34B0).
+- The empty loop `for (int nOnce = 1; nOnce; --nOnce) {}` at the start of an inlined constructor puts the loads and zeroes ahead of the stores (first seen in 0x14030A5B0, again in 0x1403C34B0).
+- `push_back(int(p->nId))` binds to the member itself; `const int nId = p->nId; push_back(nId);` gives the copy on the stack.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
