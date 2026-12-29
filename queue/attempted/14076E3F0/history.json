@@ -19,5 +19,15 @@
   "distance": 1,
   "last_problem": "Track_14076E3F0::Parse: 1 byte(s) differ, first at +0x7c: ours 7c 24 28 48 89 4c 24 48 / original 74 24 28 48 89 4c 24 48",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:38:07Z",
+  "released": "2026-12-29 05:26:35Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

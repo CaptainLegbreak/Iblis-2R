@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "OnSettings::Invoke: ours is 409 bytes, the original is 396",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-28 05:41:15Z",
+  "released": "2026-12-29 05:26:35Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
