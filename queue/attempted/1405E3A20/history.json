@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:27:53Z",
+  "released": "2026-12-29 05:34:22Z",
+  "reason": "mouse button message, once a minute; the nanoseconds are remainder part first and the 60 s constant is loaded before the first div",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "sub_00000001405E3A20: ours is 282 bytes, the original is 296",
+  "best": true
  }
 ]
