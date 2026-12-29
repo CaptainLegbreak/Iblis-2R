@@ -4969,6 +4969,18 @@ matched in one to five compiles. How to work with it:
 - **`const int n = (a ? 0 : 1) + (b ? 0 : 1) + (c ? 0 : 1); if (n > 0)`** keeps three tests in their order (0x1403CFB40).
 - **Bit masks from the constant table**: `static const int g_aMasks[]` with its values in the source gives `test byte, 80h` as the link did; an immediate 0x80 gives `cmp; jl` (0x1403E1120).
 - **`__FILE__, line` as arguments nobody reads** let the pass for dropped stack arguments run on 0x1403612D0.
+## Lane 39b, Dec 27 to 29 (monster modifiers, player trade)
+
+- `// iblis: std:c++17` for units whose containers call `Alloc(size, 16)`.
+- A constant table of the same source file: define the real table in the unit, `__declspec(selectany) extern const T g_X[N] = {...};` with its address line above it. The compiler then folds sums and moves loads past stores as the original does (0x1403E0870, 0x1403D9360).
+- Function tables are the quickest way to Debug twins: pair a whole table of code pointers in both programs. The unique modifier table is 0x141574260 in Release and 0x1499CFDD0 in Debug, 45 entries.
+- `CheckTypeFlag` written `if (flags & n) return true; return false;` gives separate jumps per path; with `? true : false` you get a shifted bit.
+- `const int nLast = Count(nVersion) - 1;` ahead of the clamp changes the register of the clamped value (0x1403D9AB0, not equal yet).
+- 0x14032BC10 leaves r8, r9 and r10 alone: when the original keeps a value in one of them across that call, define its body as `static __declspec(noinline)` in the unit (0x1403C5CE0, 0x1403C5910).
+- A size used twice (`movzx r10d` then `lea rsi, [r10*8]`): keep it in a local `const unsigned long long nBytes` and write both uses from it (0x1403C5CE0).
+- Stores into a new packet that come out in an order no assignment order gives: build a const local with braces and assign it whole, `*pRequest = tRequest;` (0x1403C5910).
+- A flag word that is stored and then tested: `const unsigned int dwFlags = p->dwFlags = F(...);` (0x1403C5910).
+- PlrTrade.cpp: Debug 140DB70E0 = Release 0x1403C2E30, 140DB8080 = 0x1403C3300, 140DB8910 = 0x1403C3E30, 140DB8C70 = 0x1403C40C0, 140DBB010 = 0x1403C5CE0. The trade record is a client's +0x6B8.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
