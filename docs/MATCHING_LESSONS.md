@@ -6083,3 +6083,17 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **A 12-byte vector result near the cookie**: an inline helper that returns the vector by value, and a setter that takes it by value, put the slots where the original has them (0x1405AF8A0).
 - **Two locals in different blocks share a slot** only when each stands in a block of its own: braces around the last object of the function too (0x140485C70).
 - **`cmp [mem], 0; ja` for an empty list**: test it in an inline that reads the global itself and returns `nSize > 0` (0x1400719A0, still open for its registers).
+
+## Levers from the general grind (2r-l33k, 2026-12-29)
+
+- **`movzx eax, byte [flags]; shr al, N; test al, 1`** is a one-bit member of a 16-bit bitfield (`unsigned short b : 1`) made an unsigned char: `static_cast<unsigned char>(p->bFlag)` (0x1400D81B0).
+- **Registers rotated between a mask, a bit and `this`**: write the same `nMask |= nBit` in each branch that reaches it. The copies are joined again, but each one counts for the register choice (0x140C5D810).
+- **`mov rax, [global]` where ours takes rcx, then `mov rax, rbx` before the return**: the value comes back through one more inline function (`pSound = PlayUnit(pUnit)`), so that rax is free in between (0x1405A11A0).
+- **`xmm9` restored last instead of first**: give both arms one result variable (`bool b; if (..) b = true; else b = Work(..); return b;`) and put the loop in an inline of its own (0x1408B98C0).
+- **An argument loaded late, after an inlined constructor**: hand the constructor a reference to the pair (`const View& t`) and not its two members (0x140BF0450).
+- **Saves moved in behind the first test (`test edx, edx; js`)**: put everything after the test into an inline and return `n >= 0 ? Inner(..) : false` (0x140188A40).
+- **`mov ecx, [type]; sub ecx, 2; je; sub ecx, 2` with nothing behind it**: the unit's position getter, `case 2: case 4: case 5:` static path, default dynamic path, both at the same offset (0x1400F4A20).
+- **`lea rax, [one]; lea rdx, [x]; cmovbe rax, rdx; movss xmm1, [rax]`**: `Clamp(float f, float fLow, float fHigh)` by value over `const float& Min(const float&, const float&)`; `std::min` gives `minss` (0x1408B5E30, open).
+- **`mov eax, [p+8]; test eax, eax; je; lea ecx, [rax+1]; lock cmpxchg; jne` back to the load**: `do { n = nUses; if (n == 0) return false; } while (CAS(&nUses, n + 1, n) != n);` (0x1408B6CE0, open).
+- **A pointer check that stays although the pointer was read before**: keep the check's result in a `const bool` ahead of the first read (0x140067580, open).
+- **A rotated bit (`rol esi, 1`)** beside a loop counter is `1 << i` (0x140C5D810).
