@@ -6068,3 +6068,14 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **`contrib/reshape.py`'s `if` form** (a condition passed through `inline bool Is(bool b) { return b; }`) moves a whole function's registers and frame; combine
   its places one by one with `vary.py` (0x140773F70, 0x50 frame and tail calls came right that way).
 - **A tail call behind an object whose address was passed**: `__declspec(noalias)` on the callee that filled it (0x140773F70).
+
+## EnTT views built inline: the search for the smallest pool, and where the temporaries go (2r-l31k, 2026-12-29)
+
+- **The loop over the pools (`sar rdx, 2; sar rcx, 2; cmp; cmovae; add r9, 8`)** is `(std::min)({ pA, pB }, [](const auto* a, const auto* b) { return a->size() < b->size(); })` on the real
+  `entt::basic_sparse_set` (0x140552410, 0x1404F9E80, which was 14 bytes off with a hand-written set). When the original loads the next pool first (`mov rax, [r9]; mov rdx, [r10]`), write
+  `(std::max)({ pA, pB, pC }, [](const Set* a, const Set* b) { const auto n = b->size(); return n < a->size(); })` (0x140597BD0).
+- **Pools stored before the call that gets the excluded pool**: fill a struct with the view's layout step by step (tuple in the constructor, then the filter, then the smallest) and hand it on as the view (0x140552410).
+- **A temporary that must not share its stack slot with the pool list**: name the `std::initializer_list` in the same block as the call that takes the temporary (0x140552410).
+- **A 12-byte vector result near the cookie**: an inline helper that returns the vector by value, and a setter that takes it by value, put the slots where the original has them (0x1405AF8A0).
+- **Two locals in different blocks share a slot** only when each stands in a block of its own: braces around the last object of the function too (0x140485C70).
+- **`cmp [mem], 0; ja` for an empty list**: test it in an inline that reads the global itself and returns `nSize > 0` (0x1400719A0, still open for its registers).
