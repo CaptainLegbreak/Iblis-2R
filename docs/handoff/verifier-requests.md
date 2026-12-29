@@ -196,6 +196,8 @@ How it works:
   there and passes it on to no one. Used by 0x140383C60 (692 bytes, equal otherwise, docs/handoff/lane41/waiting/140383C60.cpp, which passes pGame as the Debug build does).
 - 2026-12-25 05:24, 2r-l41k, `send back`: 0x140364C80, my own submission, has an unused local in it (`nOwnerId`, set and never read). Please send it back if it isn't verified yet, or replace it: the same source
   without that local is docs/handoff/lane41/waiting/140364C80.cpp and is EQUAL too.
+- 2026-12-29 05:55, 2r-l41k, `send back`: 0x140245E30, my own submission, is EQUAL but calls the path's type `nSkillId` and its velocity `bCollisionValid` (my name fixer took them from another unit's layout).
+  The same source with the right names is docs/handoff/lane41/waiting/140245E30.cpp, EQUAL too. Please take that one. Nothing waits for it.
 - 2026-12-25 06:20, 2r-l35k, `argument`: 0x14007D9F0 argument 0 (rcx). The body overwrites rcx at once (0x14007DA14 lea rcx, [rsp+50h]) and never reads it.
   For 0x14007D700 (741 bytes, EQUAL otherwise, source in queue/attempted), whose three calls set only rdx, r8 and r9.
 - 2026-12-25 06:45, 2r-l35k, `tool`, no code, one more case for 2r-l31k's line of 2026-12-24 07:45 (a dropped register argument of a callee that also takes one on
