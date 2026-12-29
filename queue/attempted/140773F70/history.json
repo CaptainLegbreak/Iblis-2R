@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:30:30Z",
+  "released": "2026-12-29 05:37:42Z",
+  "reason": "Text::Append: same size and the same instructions in the same order; pText and nLength have r12 and r15 swapped, and the shared pointer and the in-place flag r8 and r9 (a one-member struct for the text plus the flag's test through an inline identity fixes the second pair but moves the first load); weight.py and paramforms.py don't settle it",
+  "compiles": 4,
+  "distance": 27,
+  "last_problem": "Text_140773F70::Append: 27 byte(s) differ, first at +0xf: ours fa 45 8b e0 48 8b f1 48 / original e2 45 8b f8 48 8b f1 48",
+  "best": true
  }
 ]

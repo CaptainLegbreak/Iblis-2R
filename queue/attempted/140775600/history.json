@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:30:30Z",
+  "released": "2026-12-29 05:37:42Z",
+  "reason": "finds or adds a shared name under the lock: 749 of 747 bytes; our compiler keeps a zero in a register for the whole function where the original writes immediates, and the release of the temporary text reloads its pointer",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_140775600: ours is 749 bytes, the original is 747",
+  "best": true
  }
 ]
