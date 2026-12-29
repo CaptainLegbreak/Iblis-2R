@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:28:06Z",
+  "released": "2026-12-29 05:30:31Z",
+  "reason": "all bytes but the place of one store: the original stores the callable's table pointer just before the call, ours right after it is loaded",
+  "compiles": 7,
+  "distance": 31,
+  "last_problem": "sub_00000001404F9CD0: 31 byte(s) differ, first at +0x5a: ours 48 89 44 24 30 f3 0f 11 / original f3 0f 11 84 24 90 00 00",
+  "best": true
  }
 ]
