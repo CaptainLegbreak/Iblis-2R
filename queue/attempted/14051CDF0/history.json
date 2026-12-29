@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:34:44Z",
+  "released": "2026-12-29 05:41:28Z",
+  "reason": "std::transform of a map's keys into a back inserter; the functor is a fifth, stack parameter; registers differ (out in r14, first in rdi)",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_000000014051CDF0: ours is 375 bytes, the original is 377",
+  "best": true
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:34:44Z",
+  "released": "2026-12-29 05:41:28Z",
+  "reason": "right instructions; original keeps the place before the byte in r14 over the decoder call and picks it with cmove, ours works it out again, which shifts four registers",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140667A90+0x7f: sub_0000000140B4F5E0 is marked 0x140b4f5e0 but the original uses 0x10b4f6e9e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs"
+ }
+]

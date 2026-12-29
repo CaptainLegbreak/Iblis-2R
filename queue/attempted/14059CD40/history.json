@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:34:44Z",
+  "released": "2026-12-29 05:41:28Z",
+  "reason": "copy constructor; ours turns the two pointers of the copy loop into one difference and wraps the saves, the original keeps both pointers",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "Model_14059CD40::Model_14059CD40: ours is 379 bytes, the original is 373",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:34:44Z",
+  "released": "2026-12-29 05:41:28Z",
+  "reason": "names packet 0x57; first shape only",
+  "compiles": 2,
+  "distance": 1045,
+  "last_problem": "sub_00000001403AD9A0: ours is 339 bytes, the original is 384",
+  "best": true
+ }
+]

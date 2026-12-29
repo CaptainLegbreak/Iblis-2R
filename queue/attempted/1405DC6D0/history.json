@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:34:44Z",
+  "released": "2026-12-29 05:41:28Z",
+  "reason": "equal but for one swap: original does lea rcx,[lock] before the store of the object pointer at [rsp+20h], ours after; argument 0 of 0x1405DEEA0 is dropped (its matched body never reads it)",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001405DC6D0: ours is 349 bytes, the original is 347",
+  "best": true
+ }
+]
