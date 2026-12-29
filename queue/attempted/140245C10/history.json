@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-29 05:28:39Z",
+  "released": "2026-12-29 05:40:52Z",
+  "reason": "two registers swapped (x and y of the first step), all else equal",
+  "compiles": 9,
+  "distance": 11,
+  "last_problem": "sub_0000000140245C10: 13 byte(s) differ, first at +0xae: ours d0 0f 28 c6 e8 00 00 00 / original c8 0f 28 c6 e8 a9 81 2b",
+  "best": true
  }
 ]
