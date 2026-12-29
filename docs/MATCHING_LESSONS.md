@@ -6059,3 +6059,12 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **A value kept in a volatile register across a direct call**: the original saw the callee's body. Write the solved callee as `static __declspec(noinline)` with its marker (0x1409CEA10, 0x1409CE640).
 - **Zeros from a second register** are a `bool a[13] = {}` member next to placement-new members in the constructor body (0x1409C44A0).
 - **`inc al` after `sete al`** against a byte member is a two-valued `enum : unsigned char` in a ternary, not an int (0x1409B4A00).
+
+### The shared text library (0x140771000 to 0x140776000), chat 2r-l34k, 2026-12-29
+- **All registers pushed where ours saves them in home slots** (0x140773860, 0x140773960): the dropped byte buffer helper fixed both at once, 30 instructions each.
+- **`bts ebp, 1Fh` for the "elsewhere" bit**: copy the length into a struct `{ unsigned nLength : 31; unsigned bElsewhere : 1; }`, set the bit there, store the struct (0x140773960).
+- **`contrib/paramforms.py <VA> <source>` and `contrib/weight.py <VA> <source>`** settle sources that are right but for registers: two unused trailing
+  parameters (0x140773A90), one empty loop (0x14076A0A0, 1,305 bytes, r14 and r15 swapped). Run both before releasing such a source.
+- **`contrib/reshape.py`'s `if` form** (a condition passed through `inline bool Is(bool b) { return b; }`) moves a whole function's registers and frame; combine
+  its places one by one with `vary.py` (0x140773F70, 0x50 frame and tail calls came right that way).
+- **A tail call behind an object whose address was passed**: `__declspec(noalias)` on the callee that filled it (0x140773F70).
