@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014097F9A0",
+ "target": "sub_000000014097F9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qalloc, ft_mem_alloc, ft_mem_qrealloc, ft_mem_realloc, FT_RoundFix, skip_comment, skip_spaces, ps_tobool, PS_Conv_ToInt, ps_tofixedarray_inlined"
+ ],
+ "functions_verified": [
+  "0x000000014097F9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5a67f8006553cf4d57bc34453da28fdb858b33a8d42e39201e689628c9d87972",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:16:33",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": []
+}
