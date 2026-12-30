@@ -19,5 +19,15 @@
   "distance": 11,
   "last_problem": "sub_0000000140245C10: 13 byte(s) differ, first at +0xae: ours d0 0f 28 c6 e8 00 00 00 / original c8 0f 28 c6 e8 a9 81 2b",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:53Z",
+  "released": "2026-12-30 05:33:15Z",
+  "reason": "two registers swapped still; an empty loop at every place and 200 spellings of the components didn't help",
+  "compiles": 10,
+  "distance": 11,
+  "last_problem": "sub_0000000140245C10: 11 byte(s) differ, first at +0xae: ours d0 0f 28 c6 e8 00 00 00 / original c8 0f 28 c6 e8 a9 81 2b"
  }
 ]
