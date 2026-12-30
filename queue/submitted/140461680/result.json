@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140461680",
+ "target": "sub_0000000140461680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_UseSkill, SEED_Roll, SEED_RollLimited, UNITS_GetSeed, AITACTICS_ChangeModeAndTargetUnit, STATLIST_FindFlag, STATLIST_GetStatListFromFlag"
+ ],
+ "functions_verified": [
+  "0x0000000140461680"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x405",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x42b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7d1c8d29c0cf15aedf0ab23ce0111000ba20fd489876873fc225c4d323582337",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:40:29",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
