@@ -1,12 +1,8 @@
+#include <atomic>
 typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
 extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
 void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs callers pass the flags argument in edx, which the tree's one-argument definition ignores
-
-extern "C" long _InterlockedIncrement(long volatile* pAddend);
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedIncrement)
-#pragma intrinsic(_InterlockedExchangeAdd)
 
 inline void FreeMemory_00000001407904B0(void* pMemory)
 {
@@ -19,9 +15,10 @@ inline void FreeMemory_00000001407904B0(void* pMemory)
 struct Item_00000001407904B0
 {
     virtual void Destruct(unsigned int nFlags);
-    long volatile nRefs;                    // 0x08
+    std::atomic<int> nRefs;                 // 0x08
 };
 
+// Keeps an item alive.
 struct Ref_00000001407904B0
 {
     Item_00000001407904B0* p;
@@ -29,19 +26,23 @@ struct Ref_00000001407904B0
     explicit Ref_00000001407904B0(Item_00000001407904B0* pItem) : p(pItem)
     {
         if (p)
-            _InterlockedIncrement(&p->nRefs);
+            p->nRefs++;
     }
     ~Ref_00000001407904B0()
     {
-        if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
+        Item_00000001407904B0* pItem = p;
+        if (pItem && pItem->nRefs-- == 1)
         {
-            p->Destruct(0);
-            FreeMemory_00000001407904B0(p);
+            pItem->Destruct(0);
+            FreeMemory_00000001407904B0(pItem);
         }
     }
 };
 
-void sub_00000001407909A0(void* pArray);   // 0x00000001407909A0
+struct SharedArray_1407909A0
+{
+    void Clear();   // 0x00000001407909A0
+};
 
 struct Holder_00000001407904B0
 {
@@ -71,14 +72,16 @@ struct Holder_00000001407904B0
 // 0x00000001407904B0
 void Holder_00000001407904B0::Clear()
 {
-    void* pDetached = nullptr;
-    Detach(&pDetached);
+    {
+        void* pDetached = nullptr;
+        Detach(&pDetached);
+    }
     while (nItems)
     {
         Ref_00000001407904B0 tItem(ppItems[nItems - 1]);
         Remove(tItem.p);
     }
-    sub_00000001407909A0(tFirst);
-    sub_00000001407909A0(tThird);
-    sub_00000001407909A0(&ppItems);
+    ((SharedArray_1407909A0*)tFirst)->Clear();
+    ((SharedArray_1407909A0*)tThird)->Clear();
+    ((SharedArray_1407909A0*)&ppItems)->Clear();
 }
