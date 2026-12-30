@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001402D0930: ours is 457 bytes, the original is 452",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:02:54Z",
+  "released": "2026-12-30 12:07:07Z",
+  "reason": "the order of two moves beside the dropped register argument of 0x1403122E0 (tool case); filed as equivalent",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_00000001402D0930: ours is 457 bytes, the original is 452"
  }
 ]
