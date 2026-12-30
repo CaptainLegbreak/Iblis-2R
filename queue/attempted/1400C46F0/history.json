@@ -19,5 +19,16 @@
   "distance": 1010,
   "last_problem": "sub_00000001400C46F0: ours is 349 bytes, the original is 371",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:24:56Z",
+  "released": "2026-12-30 16:26:11Z",
+  "reason": "complete; only the order beside the dropped argument 1 of 0x1400C4B90 is left (tool case); see NOTES.md",
+  "compiles": 19,
+  "distance": 1002,
+  "last_problem": "sub_00000001400C46F0: ours is 373 bytes, the original is 371",
+  "best": true
  }
 ]
