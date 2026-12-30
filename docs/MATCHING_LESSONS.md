@@ -6097,3 +6097,27 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
 - **`mov eax, [p+8]; test eax, eax; je; lea ecx, [rax+1]; lock cmpxchg; jne` back to the load**: `do { n = nUses; if (n == 0) return false; } while (CAS(&nUses, n + 1, n) != n);` (0x1408B6CE0, open).
 - **A pointer check that stays although the pointer was read before**: keep the check's result in a `const bool` ahead of the first read (0x140067580, open).
 - **A rotated bit (`rol esi, 1`)** beside a loop counter is `1 << i` (0x140C5D810).
+
+## Shared blocks, callables and services in the Battle.net client code (2r-l43k, 2026-12-30)
+
+- **A time worked out once and used in a loop** (0x1412E85C0): `const Time tNow = { Now() };` with a one-member struct and a conversion operator. As a bare
+  `unsigned long long` the loop's registers rotate.
+- **`mov ecx,[m]; inc ecx; mov [m],ecx` against `inc [m]; mov ecx,[m]`**: the first when the new count is an argument of an inlined member
+  (`p->OnList(++p->nCount, t)`), the second when it's a named local passed on by `const&` (0x1412E85C0, 0x1412F2C70).
+- **Locals in the home slots of rcx and rdx**: read the closure through `const Closure& t = *this;` (0x1412E85C0). A class passed by value that the callee
+  destroys keeps every home slot unused; a reference parameter with the destructor called at the end uses them.
+- **`this` in the wrong register beside a shared count's release**: `volatile long* const pn = &nWeaks;` before the `lock xadd` (0x1412F27F0).
+- **A range-for over a list view** instead of a pointer loop frees the end pointer's register (0x1412E85C0).
+- **An argument object below the result slot on the stack**: build it in a small `static` factory that takes the port by `const&` (0x1412F27F0).
+- **A string cleared whole and then set up again** (three `movups` of zero that stay): the string's capacity is a 63-bit field with a 1-bit flag, its
+  constructor sets size, pointer, capacity 15, flag, terminator, and the holder's constructor is `= default` with in-class zeroes, called as `T()`.
+- **A captured interface pointer goes into a `const` local first** (`ITimers* const p = pMaster->pTimers; p->Start(...)`): this orders the loads around the copied
+  captures (0x1412F01D0).
+- **A copy of the element handed to the test of a count-if**: `test(Element(*it))` with a `const&` parameter gives the cookie and the load order; a by-value parameter has
+  neither (0x1412E7F00, open).
+- **A struct parameter read from its home slot**: declare it `unsigned long long` and read it through `reinterpret_cast<const Error&>` (0x1412EF150, open).
+- **The first allocator test order in a shared block**: `if (!p) return nullptr; return ::new (p) Block(...)` puts the null path first, a class `operator new` puts it last.
+- **Callables**: the bound struct goes by value to the handler's constructor and has a real constructor; a callback slot is a union of a heap bit and the tagged pointer plus
+  0x20 bytes of storage. An empty one is cleared by a loop over eight `int`s.
+- **Hash map iterators**: `begin()` as a constructor that sets the end first, then the node, with its own `SkipEmpty()` branch (0x1412F8AC0). In `++`, return early when the
+  next node is there (0x1412E7F00).
