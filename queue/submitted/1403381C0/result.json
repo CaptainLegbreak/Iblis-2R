@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403381C0",
+ "target": "sub_00000001403381C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetRightSkill, UNITS_GetLeftSkill, UnitGetClient, D2GAME_PACKETS_SendPacket, D2GAME_PACKETS_SendPacket0x23, AssignLeftSkill"
+ ],
+ "functions_verified": [
+  "0x00000001403381C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1ca",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "90fc6f5214f8e7d4b65bcf3f8b008b6cce01df98b8525cccab857dcbf8cb52bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:09:12",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
