@@ -29,5 +29,15 @@
   "compiles": 23,
   "distance": 2,
   "last_problem": "sub_0000000140B89830: 2 byte(s) differ, first at +0x32: ours 48 3f 55 00 48 03 8b 58 / original 58 3f 55 00 48 03 8b 48"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:30:21Z",
+  "released": "2026-12-30 20:12:02Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
