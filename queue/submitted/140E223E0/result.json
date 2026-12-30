@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E223E0",
+ "target": "Program_140E223E0::sub_0000000140E223E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetThreadSlot, State_140E223E0::State_140E223E0, State_140E223E0::Release"
+ ],
+ "functions_verified": [
+  "0x0000000140E223E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "10b0cb536102611fa6bec7f4a1a085ebdbcd335a743bdf03deae1c95855c9a85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:28:34",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
