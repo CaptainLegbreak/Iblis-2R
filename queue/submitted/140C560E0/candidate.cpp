@@ -1,4 +1,3 @@
-// iblis: std:c++17
 #include <math.h>
 
 namespace
@@ -147,20 +146,26 @@ __declspec(noinline) D2UIPointStrc D2UIWidgetStrc::sub_0000000140154A90() const
     return static_cast<const D2UIPointStrc&>(tScaled);
 }
 
+// What names an entry, passed by value as one 8-byte argument; only the index is read here.
+struct EntryId_140C560E0
+{
+    int nIndex;                                        // +0x00
+    int nOther;                                        // +0x04
+};
+
 struct Panel_140C560E0
 {
     char _unk0x000[0x870];
     D2UIWidgetStrc** ppEntries;                        // +0x870
 
-    D2UIRectStrc GetEntryRect(int nEntry) const;
+    D2UIRectStrc GetEntryRect(EntryId_140C560E0 tEntry) const;
 };
 
 // Where an entry is on the screen and how big it is there.
 // 0x0000000140C560E0
-D2UIRectStrc Panel_140C560E0::GetEntryRect(int nEntry) const
+D2UIRectStrc Panel_140C560E0::GetEntryRect(EntryId_140C560E0 tEntry) const
 {
-    const int& n = nEntry;
-    D2UIWidgetStrc* const pEntry = ppEntries[n];
+    D2UIWidgetStrc* const pEntry = ppEntries[tEntry.nIndex];
     Point tHome;
     const Point tPlace = *PositionPhysical_140C87220(reinterpret_cast<Widget*>(pEntry), &tHome);
     D2UIPointStrc tSize;
