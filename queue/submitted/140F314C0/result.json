@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F314C0",
+ "target": "sub_0000000140F314C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Drop, Shared_00000001405A5060::Delete, Shared_00000001405A5060::Release, Data_140F314C0, HasText_140F314C0, Ref_140F314C0::operator=, Ref_140F314C0::Set, Ref_140F314C0::Name, Ref_140F314C0::~Ref_140F314C0, Temp_140F314C0::Temp_140F314C0, Temp_140F314C0::~Temp_140F314C0, Temp_140F314C0::Move, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001405AD780",
+  "0x0000000140F314C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c07e0a871a21a38301b5a16bab0b9c2c96d0af893a397f2b48a68abc3319235b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:25:00",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
