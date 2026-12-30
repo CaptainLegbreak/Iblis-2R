@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD94E0",
+ "target": "sub_0000000140BD94E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, OptionalString_140BD94E0::OptionalString_140BD94E0, OptionalString_140BD94E0::~OptionalString_140BD94E0, ProtoString_140BD94E0::empty, ReceivedInvitation::GetInvitation, Notifications, ?0$0BH, _K::?$Optional_140BD94E0::?$Optional_140BD94E0, _K::?$Optional_140BD94E0::?$Optional_140BD94E0"
+ ],
+ "functions_verified": [
+  "0x0000000140BD94E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb31605d1b8afddf3d7248fcfd090eb39b45efbe45a8c88d914e471b926d69f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:13:12",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
