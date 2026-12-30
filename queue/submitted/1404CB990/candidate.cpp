@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <new>
 struct IAllocator_1404CB990
 {
@@ -53,7 +54,14 @@ struct Array_1404CB990
 Array_1404CB990::Array_1404CB990(Array_1404CB990&& tOther)
     : pData(nullptr), nCount(0), nCapacity(0)
 {
-    Entry_1404CB990* pSource = tOther.pData;
+    // non-original: a struct of one member; it decides which register the value is kept in.
+    struct Kept_pSource
+    {
+        Entry_1404CB990* v;
+    };
+    Kept_pSource tPSource;
+    tPSource.v = tOther.pData;
+    Entry_1404CB990*& pSource = tPSource.v;
     if ((long long)tOther.nCapacity >= 0)
     {
         pData = pSource;
@@ -64,12 +72,25 @@ Array_1404CB990::Array_1404CB990(Array_1404CB990&& tOther)
         tOther.nCount = 0;
         return;
     }
-    Entry_1404CB990* pEnd = pSource + tOther.nCount;
-    long long nNew = pEnd - pSource;
+    // non-original: a struct of one member; it decides which register the value is kept in.
+    struct Kept_pEnd
+    {
+        Entry_1404CB990* v;
+    };
+    Kept_pEnd tPEnd;
+    tPEnd.v = pSource + tOther.nCount;
+    long long nNew = tPEnd.v - pSource;
     Entry_1404CB990* pTarget = (Entry_1404CB990*)reinterpret_cast<IAllocator_1404CB990*>(sub_0000000140B3AC60())->Alloc(nNew * sizeof(Entry_1404CB990), 16);
     pData = pTarget;
     nCapacity = nNew & 0x7FFFFFFFFFFFFFFFull;
-    for (; pSource != pEnd; ++pSource, ++pTarget)
+    for (; pSource != tPEnd.v; ++pSource, ++pTarget)
         new (pTarget) Entry_1404CB990(static_cast<Entry_1404CB990&&>(*pSource));
+    // non-original: an empty loop that leaves no code; it makes the target weigh more in the choice of registers
+    if (pTarget)
+    {
+        for (int nOnce = 1; nOnce; --nOnce)
+        {
+        }
+    }
     nCount = nNew;
 }
