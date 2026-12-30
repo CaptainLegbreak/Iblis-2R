@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEEF80",
+ "target": "sub_0000000140BEEF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareText, TextView::TextView, TextView::Compare, Key::operator<"
+ ],
+ "functions_verified": [
+  "0x0000000140BEEF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a11d40186187903f6dc4676e718e511351168afa0b5cead31767f9e6045935e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:06:55",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:19:39",
+   "released": "2026-12-17 06:23:33",
+   "reason": "Five bounded custom-key comparator rounds165/native165 but RBP/R14 result/kind roles and min setup shift call offset; guarded original null behavior retained.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_0000000140BEEF80+0x63: memcmp is marked 0x1414e2da0 but the original uses 0xcbc734a6",
+   "best": true
+  }
+ ]
+}
