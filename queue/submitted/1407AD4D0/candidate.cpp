@@ -58,7 +58,9 @@ struct Network_14074FB60
     void* pClient;                              // 0x10
 };
 
-extern Network_14074FB60* g_0000000141CFB088;   // 0x0000000141CFB088
+// static (non-original): link-time code generation knew that no pointer reaches these globals. The setters at the end of
+// the file only keep the compiler from taking them for constants.
+static Network_14074FB60* g_0000000141CFB088;   // 0x0000000141CFB088
 extern unsigned long long g_0000000141C1C330;   // 0x0000000141C1C330
 void sub_00000001407B1AC0(ConnectionSet_1407B1AC0* pThis, Connection_1407B1AC0* pConnection);   // 0x00000001407B1AC0
 struct Object_1407AC2D0;
@@ -88,7 +90,7 @@ __forceinline Listener_1407ACB90* BeginListenerCall(Connection_1407ACB90* pThis)
     return pThis->pListener;
 }
 
-__forceinline void EndListenerCall(Connection_1407ACB90* pThis)
+__forceinline void EndListenerCall(Connection_1407ACB90* const& pThis)
 {
     EnterCriticalSection(&pThis->tListenerLock);
     Listener_1407ACB90* pPending = pThis->pPendingListener;
@@ -99,7 +101,7 @@ __forceinline void EndListenerCall(Connection_1407ACB90* pThis)
         pThis->pPendingListener = 0;
     }
     LeaveCriticalSection(&pThis->tListenerLock);
-    if (--pThis->nRefCount == 0)
+    if (pThis->nRefCount.fetch_sub(1) - 1 == 0)
         pThis->Release();
 }
 
@@ -138,3 +140,6 @@ void sub_00000001407AD4D0(Connection_1407ACB90* pThis)
     EnterCriticalSection(&pThis->tLock);
     EndListenerCall(pThis);
 }
+
+void SetOnly_g_0000000141CFB088(Network_14074FB60* value) { g_0000000141CFB088 = value; }
+
