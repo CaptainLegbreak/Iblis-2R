@@ -42,10 +42,10 @@ struct SelectionPtr
 };
 struct StringView_140C714D0
 {
-    const char* pText;                      // 0x00
-    unsigned long long nLength;             // 0x08
+    const char* pData;                      // 0x00
+    unsigned long long nSize;             // 0x08
 
-    StringView_140C714D0(const char* p, unsigned long long n) : pText(p), nLength(n) {}
+    StringView_140C714D0(const char* p, unsigned long long n) : pData(p), nSize(n) {}
 };
 struct Event_140C71380
 {
@@ -89,7 +89,7 @@ struct Panel_140C714D0
     virtual void Slot10();
     virtual EnumType_0000000140122310* GetType();   // +0x58
     char pad008[0x168 - 0x08];
-    SelectionPtr tSelection;                // 0x168
+    SelectionPtr pDetails;                // 0x168
     char pad170[0x3E8 - 0x170];
     Label_140C714D0* pLabel;                // 0x3E8
 
@@ -99,43 +99,44 @@ struct Panel_140C71E40;
 struct Widget
 {
     char pad000[0x178];
-    void* pList;                            // 0x178
+    void* pOwner;                            // 0x178
 };
 Widget* sub_0000000140C71E40(Panel_140C71E40* pThis);   // 0x0000000140C71E40
-struct Object_140C4D2B0;
-void sub_00000001405FECC0(Object_140C4D2B0* pObject);   // 0x00000001405FECC0
+struct D2UIWidgetStrc;
+void sub_00000001405FECC0(D2UIWidgetStrc* pObject);   // 0x00000001405FECC0
 void sub_00000001406420D0(void* pOwner, int nIndex, void* pArg1, void* pArg2);   // 0x00000001406420D0
-struct Panel_140C71870;
-void sub_0000000140C71870(Panel_140C71870* pPanel);   // 0x0000000140C71870
+struct Screen_140C71870;
+void sub_0000000140C71870(Screen_140C71870* pPanel);   // 0x0000000140C71870
 
 // Takes what was loaded into the panel, when it was loaded for this one: the selection, the line to show and the title.
 // 0x0000000140C71380
 void sub_0000000140C71380(Panel_140C714D0* pPanel, SharedPtr_140C71380 tEvent)
 {
     Event_140C71380* pEvent = tEvent.p;
-    if (!pPanel || !pEvent || pPanel->GetType() != pEvent->pTarget || !pEvent->tSelection.p)
-        return;
-    pPanel->tSelection.Reset(pEvent->tSelection.Take(), nullptr);
-    pPanel->Select(pPanel->tSelection.p->pEntry, pPanel->tSelection.p->nMode != 0);
-    if (pEvent->nScroll > -1)
+    if (pPanel && pEvent && pPanel->GetType() == pEvent->pTarget && pEvent->tSelection.p)
     {
-        Widget* pPage = sub_0000000140C71E40(reinterpret_cast<Panel_140C71E40*>(pPanel));
-        if (pPage)
+        pPanel->pDetails.Reset(pEvent->tSelection.Take(), nullptr);
+        pPanel->Select(pPanel->pDetails.p->pEntry, pPanel->pDetails.p->nMode != 0);
+        if (pEvent->nScroll > -1)
         {
-            void* pList = pPage->pList;
-            if (pList)
+            Widget* pPage = sub_0000000140C71E40(reinterpret_cast<Panel_140C71E40*>(pPanel));
+            if (pPage)
             {
-                sub_00000001405FECC0(reinterpret_cast<Object_140C4D2B0*>(pPage));
-                sub_00000001406420D0(pList, pEvent->nScroll, nullptr, reinterpret_cast<void*>(2));
+                void* pList = pPage->pOwner;
+                if (pList)
+                {
+                    sub_00000001405FECC0(reinterpret_cast<D2UIWidgetStrc*>(pPage));
+                    sub_00000001406420D0(pList, pEvent->nScroll, nullptr, reinterpret_cast<void*>(2));
+                }
             }
         }
-    }
-    else
-        sub_00000001405FECC0(reinterpret_cast<Object_140C4D2B0*>(pPanel));
-    if (pPanel->pLabel)
-    {
-        StringView_140C714D0 tText(pEvent->tText.pText, pEvent->tText.nLength);
-        sub_0000000140612A50(pPanel->pLabel, &tText);
-        sub_0000000140C71870(reinterpret_cast<Panel_140C71870*>(pPanel));
+        else
+            sub_00000001405FECC0(reinterpret_cast<D2UIWidgetStrc*>(pPanel));
+        if (pPanel->pLabel)
+        {
+            StringView_140C714D0 tText(pEvent->tText.pData, pEvent->tText.nSize);
+            sub_0000000140612A50(pPanel->pLabel, &tText);
+            sub_0000000140C71870(reinterpret_cast<Screen_140C71870*>(pPanel));
+        }
     }
 }
