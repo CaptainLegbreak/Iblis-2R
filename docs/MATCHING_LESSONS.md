@@ -6546,3 +6546,18 @@ Four passes over some 3,500 released sources, each with one kind of change. What
 - **0x141477CA0**: a search for the last backslash is the string library's FindLastOf with a set of one character.
 - **0x141475040**: a string that a called function fills in: a constructor with a tag that does nothing, so that no empty text is stored first.
 - **0x141473450, 0x141480540**: a map's operator[] of this library is FindPlace (parent and link, or the node itself), Allocate, construct, Link, with 0x1400A60F0's body in the unit; both sources can be copied for the next one.
+
+## Lane 31c: arrays of math functions, atomics without std::atomic, and searching (2r-l31k, 2026-12-30)
+
+- **The stream functions at 0x140E36000-0x140E4FFFF** (one operation over vectors of 1, 2, 3 or 4 floats, each side with a byte stride): one template `Stream<Func, FuncSs, N>`; a solved N gives the others. What it takes to get from one N to the next:
+  `// iblis: std:c++17` for the tangent and arcsine ones and not for the cosine ones; the inner loop counted in bytes (`for (unsigned long long nOffset = 0; nOffset < sizeof(float) * N; nOffset += sizeof(float))` with `++p; ++q;` in it) is not unrolled where `i < N` is; the output pointer copied to a local in the strided branch only.
+- **Table vectors read as `const Vec4& vSin = (const Vec4&)g_...;` instead of `const Vec4 vSin = g_...;`** keep the load next to its first use. By value, both tables were loaded at the top and the function needed two more registers (0x140E3C1A0: 250 differing instructions down to 56).
+- **Integer steps on a vector as small functions on the same class** (`AddInt`, `EqualInt`, `ShiftLeft`, `ToInt`, `Ints(n)` made where they are used) got the register numbering right at once; raw `_mm_` calls with the constants in members didn't.
+- **Which operand of a commutative SSE operation is copied first** does not follow the source order. It follows from how the two values are held: a class with operators against a raw `__m128`, a value used straight from the parameter against a named copy, a number in a union or an array of four against a plain float (0x140E3D140, 0x140E48B80). Change that, not the order.
+- **An atomic with only locked operations needs no std::atomic**: a plain `long` and `_InterlockedExchangeAdd`, `_InterlockedDecrement` (postfix `--` is the decrement, then `++n`), `_InterlockedCompareExchange` give the same bytes. A plain load that must not be folded does need it.
+- **A call's argument loaded before `lea` of the first one** (0x1406463F0): pass the text as one struct by reference to a small inline function (`Assign(&p->tText, tText)`), not its two fields.
+- `unsigned long long n; QueryPerformanceFrequency((LARGE_INTEGER*)&n);` and not a signed one converted later (0x14078EBC0).
+- An 8-byte struct parameter by value moves home slots (0x140C560E0); a member read straight through the pointer a function returned gives the 32-bit load (0x140641CE0).
+- A one-byte difference in a jump's target: a statement belongs inside or outside the `if` (0x1400A58C0), or an empty loop between two loops (0x1405959A0, 0x140898BE0).
+- A std::deque in the image: copy MSVC's iterator shape (block index, `--end()`, the element in one expression) (0x141299850).
+- Compare the open functions with everything matched since the last look (opcode groups of four, registers and constants left out). Many leftovers got a solved neighbour in the meantime.
