@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014076B860",
+ "target": "Atom_14076B860::ParseDisplay",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z, __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, GetAllocator, Allocate, ReadID, UnserializeString, ParseElementHeader, Display_14076B860::Display_14076B860, Display_14076B860::Init, Display_14076B860::ShallowCopy, Display_14076B860::operator new[], Display_14076B860::Parse, ??_EDisplay_14076B860@@QEAAPEAXI@Z, Atom_14076B860::Expand"
+ ],
+ "functions_verified": [
+  "0x000000014076B860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67f748f083ad97370fe3eac207c89bfc9b6353867902263871b040446346ad9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:43:28",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:23:19Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:26:17Z",
+   "released": "2026-12-27 05:43:04Z",
+   "reason": "only difference: the constant 0x7FFFFFFFFFFFFFFF of the rollover check is hoisted into r13, the original loads it at the compare; filed as equivalent",
+   "compiles": 3,
+   "distance": 19,
+   "last_problem": "Atom_14076B860::ParseDisplay: ours is 633 bytes, the original is 643",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:12:50Z",
+   "released": "2026-12-30 11:28:20Z",
+   "reason": "std:c++17 leaves 8 instructions",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Atom_14076B860::ParseDisplay+0x13c: sub_0000000140771800 is marked 0x140771800 but the original uses 0x18601fda0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look t"
+  }
+ ]
+}

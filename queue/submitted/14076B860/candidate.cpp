@@ -1,3 +1,4 @@
+// iblis: std:c++17
 class IMkvReader;
 struct Stream_140768600;
 long long sub_0000000140768600(Stream_140768600* pReader, long long nPos, int* pLength);   // 0x0000000140768600
@@ -146,7 +147,7 @@ struct Atom_14076B860
     {
         if (nItemsSize > nItemsCount)
             return true;
-        const int nSize = nItemsSize == 0 ? 1 : 2 * nItemsSize;
+        struct W_nSize_3 { int v; }; W_nSize_3 w_nSize; w_nSize.v = nItemsSize == 0 ? 1 : 2 * nItemsSize; int& nSize = w_nSize.v;
         Display_14076B860* const pNew = new Display_14076B860[nSize];
         if (!pNew)
             return false;
