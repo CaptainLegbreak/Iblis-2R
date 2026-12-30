@@ -1,5 +1,6 @@
 // Under the object's lock (taken by 0x140EE72F0, released at the end): resets every item (counter, entry flags and
 // bounds to max/lowest), then drops the references on all items, empties the list and clears the two state words.
+#include <atomic>
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -137,7 +138,7 @@ void sub_0000000140EE5D50(Pool_140EE5D50* pThis)
     for (long long i = (int)(0 - pThis->nItems); i < 0; ++i)
     {
         Item_140EE5D50* pItem = ppEnd[i];
-        if (pItem && _InterlockedExchangeAdd(&pItem->nRefs, -1) == 1)
+        if (pItem && ((*(std::atomic<int>*)(&pItem->nRefs))--) == 1)
         {
             pItem->Destroy(0);
             Free_140EE5D50(pItem);

@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1008,
   "last_problem": "sub_0000000140EE5D50: ours is 274 bytes, the original is 266"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:37:27Z",
+  "released": "2026-12-30 20:47:43Z",
+  "reason": "18 bytes: the end pointer before the release loop is built in rax and rcx (ours r9 and rax), and the store of the count and the address of the lock come before the exchange. The count is a std::atomic<int> with --, which gave the frame",
+  "compiles": 3,
+  "distance": 18,
+  "last_problem": "sub_0000000140EE5D50: 18 byte(s) differ, first at +0x26: ours 63 66 0f 1f 84 00 00 00 / original 5f 66 0f 1f 84 00 00 00",
+  "best": true
  }
 ]
