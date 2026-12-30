@@ -64,9 +64,10 @@ struct Array_140F414F0
     __forceinline void Clear()
     {
         unsigned int n = nCount;
-        T* pEnd = pData + n;
+        T* pFirst = pData;
+        unsigned long long nEnd = n;
         for (long long i = -(int)n; i < 0; ++i)
-            pEnd[i].~T();
+            pFirst[nEnd + i].~T();
         nCount = 0;
         if (pData)
         {

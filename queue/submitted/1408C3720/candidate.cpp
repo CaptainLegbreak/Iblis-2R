@@ -60,14 +60,10 @@ struct ItemArray_1408C3720
     void SetCount(unsigned int nNewCount)
     {
         unsigned int nOldCount = nCount;
-        struct W_pItems_1 { Item_1408C3720* v; }; W_pItems_1 w_pItems; w_pItems.v = pData; Item_1408C3720*& pItems = w_pItems.v;
-        long long nDelta = (int)(nNewCount - nOldCount);
-        if (nDelta < 0)
-        {
-            Item_1408C3720* pItem = &pItems[nOldCount + (long long)nDelta];
-            for (long long n = -(long long)nDelta; n; --n, ++pItem)
-                pItem->Destroy(0);
-        }
+        Item_1408C3720* pFirst = pData;
+        unsigned long long nEnd = nOldCount;
+        for (long long i = (int)(nNewCount - nOldCount); i < 0; ++i)
+            pFirst[nEnd + i].Destroy(0);
         nCount = nNewCount;
     }
     void Free()

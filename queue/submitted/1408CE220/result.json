@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408CE220",
+ "target": "sub_00000001408CE220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1408CE220::SetCount"
+ ],
+ "functions_verified": [
+  "0x00000001408CE220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "09f11a2d60974d1b2d65e004a9bb0a280b0710fb65a740745959d580bc7a0c4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:26:40",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:58:51",
+   "released": "2026-12-13 07:02:24",
+   "reason": "array SetCount(0) destroying 0x68-byte elements through the virtual destructor: body is equal in shape but the original saves rsi in the home slot and uses rdi for the count, loads nCount 32-bit and zero-extends it (mov ecx,eax) before lea [rdi+rcx]. Tried a plain index loop, an inline SetCount (int and unsigned count)",
+   "compiles": 4,
+   "distance": 60,
+   "last_problem": "sub_00000001408CE220: 61 byte(s) differ, first at +0x0: ours 40 56 48 83 ec 20 48 8b / original 48 89 74 24 10 57 48 83",
+   "best": true
+  }
+ ]
+}
