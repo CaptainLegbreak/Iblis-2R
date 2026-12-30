@@ -23,14 +23,6 @@ struct Counter
 {
     size_t* pCount;                         // 0x00
 };
-struct Length
-{
-    union
-    {
-        size_t n;
-        State_BC9CC0 tState;
-    };
-};
 // Places of parameters that the link knew the values of (1, 8 and null) and gave to locals; its one caller leaves them unset.
 struct PlaceOfCount { size_t n; };
 struct PlaceOfState { State_BC9CC0 tState; unsigned int nUnused; };
@@ -39,9 +31,16 @@ int sub_00000001400C5390(Text<const unsigned short>* pInput, Counter* pOutput, S
 int sub_00000001400C4F90(Text<const unsigned short>* pSource, Span<char>* pDest, State_BC9CC0* pState, int nFlags);   // 0x00000001400C4F90
 int sub_00000001400C51A0(Span<const unsigned short>* pInput, Counter* pOutput, State_BC9CC0* pState, int nFlags);   // 0x00000001400C51A0
 int sub_00000001400C4D80(Span<const unsigned short>* pSource, Span<char>* pDest, State_BC9CC0* pState, int nFlags);   // 0x00000001400C4D80
-int sub_00000001400C4B90(const unsigned int* pSource, Length nSource, char* pDest, size_t nDest, size_t* pnWritten, int nFlags);   // 0x00000001400C4B90
+int sub_00000001400C4B90(const unsigned int* pSource, size_t nSource, char* pDest, size_t nDest, size_t* pnWritten, int nFlags);   // 0x00000001400C4B90
 
-__forceinline int Has(int nFlags, int nMask) { return nFlags & nMask; }
+// The place for the number of bytes written; the caller may leave it out.
+struct WrittenPtr
+{
+    size_t* p;
+    __forceinline WrittenPtr(size_t* pIn) : p(pIn) { }
+    __forceinline WrittenPtr(const WrittenPtr& o) : p(o.p) { }
+    __forceinline operator size_t*() const { return p; }
+};
 // One run of a converter, with the number of bytes in *pnWritten.
 __forceinline int Convert(const unsigned short* pSource, size_t nSource, char* pDest, size_t nDest, size_t* pnWritten, size_t* pnRead, State_BC9CC0* pState, int nFlags, size_t& nCount, PlaceOfPointer& tPlace)
 {
@@ -101,42 +100,20 @@ __forceinline int Convert(const unsigned short* pSource, size_t nSource, char* p
         break;
     }
     }
+    size_t nTotal = nWritten;
     if (nFlags & 8)
     {
         if (!(nFlags & 2))
             pDest[nWritten] = 0;
-        ++nWritten;
+        nTotal = nWritten + 1;
     }
     if (pnWritten)
-        *pnWritten = nWritten;
+        *pnWritten = nTotal;
     if (pnRead)
         *pnRead = nRead;
     return nResult;
 }
 
-int sub_00000001400C4B90(const unsigned int* pSource, Length nSource, char* const pDest, long long nDest, size_t* pnWritten, int nFlags);   // 0x00000001400C4B90
-__forceinline int Again(const unsigned int* pCode, char* pDest, size_t nDest, size_t* pnWritten, int nFlags)
-{
-    Length tOne;
-    tOne.n = 1;
-    return sub_00000001400C4B90(pCode, tOne, pDest, nDest, pnWritten, nFlags);
-}
-
-// The place for the number of bytes written; the caller may leave it out.
-struct WrittenPtr
-{
-    size_t* p;
-    __forceinline WrittenPtr(size_t* pIn) : p(pIn) { }
-    __forceinline WrittenPtr(const WrittenPtr& o) : p(o.p) { }
-    __forceinline operator size_t*() const { return p; }
-};
-__forceinline int WriteReplacement(char* pDest, size_t nDest, size_t& nWritten, int nFlags)
-{
-    const unsigned int nReplacement = 0xFFFD;
-    Length tOne;
-    tOne.n = 1;
-    return sub_00000001400C4B90(&nReplacement, tOne, pDest + nWritten, nDest - nWritten, &nWritten, nFlags);
-}
 // Writes a UTF-16 unit as UTF-8 to a buffer of 8 bytes. The flags are those of 0x00000001400C4B90.
 // 0x00000001400C46F0
 int sub_00000001400C46F0(const unsigned short* pSource, PlaceOfCount nSource, char* pDest, PlaceOfState nDest, PlaceOfPointer pnWritten, int nFlags)
@@ -150,9 +127,8 @@ int sub_00000001400C46F0(const unsigned short* pSource, PlaceOfCount nSource, ch
         if (nFlags & 1)
         {
             const unsigned int nReplacement = 0xFFFD;
-            Length tOne;
-            tOne.n = sizeof(nReplacement) / 4;
-            nResult = sub_00000001400C4B90(&nReplacement, tOne, pDest + nWritten, 8 - nWritten, &nWritten, nFlags);
+            // The callee never reads its second argument and the original sets nothing there, so this 0 stands for the length of 1.
+            nResult = sub_00000001400C4B90(&nReplacement, 0, pDest + nWritten, 8 - nWritten, &nWritten, nFlags);
         }
         else
             nResult = 3;

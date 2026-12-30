@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400C46F0",
+ "target": "sub_00000001400C46F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WrittenPtr::WrittenPtr, ??BWrittenPtr@@QEBAPEA_KXZ, Convert"
+ ],
+ "functions_verified": [
+  "0x00000001400C46F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x132",
+   "callee": "0x00000001400C4B90",
+   "name": "sub_00000001400C4B90",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8eca63c96ce510ebab06386681ed691939b2df0ccad5f554fcc0dbedb17007c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:39:19",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:42:25Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:58:28Z",
+   "released": "2026-12-30 16:16:32Z",
+   "reason": "same instructions, but the locals don't go into the unused parameters' home slots; see NOTES.md",
+   "compiles": 8,
+   "distance": 1010,
+   "last_problem": "sub_00000001400C46F0: ours is 349 bytes, the original is 371",
+   "best": true
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:24:56Z",
+   "released": "2026-12-30 16:26:11Z",
+   "reason": "complete; only the order beside the dropped argument 1 of 0x1400C4B90 is left (tool case); see NOTES.md",
+   "compiles": 19,
+   "distance": 1002,
+   "last_problem": "sub_00000001400C46F0: ours is 373 bytes, the original is 371",
+   "best": true
+  }
+ ]
+}
