@@ -282,6 +282,9 @@ How it works:
 - 2026-12-30 10:43, 2r-l42k, `argument` (build 91923): 0x1405DEEA0 argument 0 (rcx, the vector). The verified body names the one global vector (0x141D39D20) itself and writes rcx before it ever reads it; its only
   call site, in 0x1405DC6D0, doesn't set rcx. The source passes the address of that same vector, which is the only one the callee can mean. With the entry 0x1405DC6D0 is EQUAL (347 bytes); source in
   `docs/handoff/lane42/waiting/1405DC6D0.cpp`.
+- 2026-12-30 10:43, 2r-l42k, `argument` (build 91923): 0x1400D0950 argument 6 (the seventh, on the stack at [rsp+0x30]). Its one call site, in 0x1400E3390, sets the slots for arguments 4, 5, 7, 8, 9, 10 and 11 but
+  never this one; the Debug program's twin of 0x1400E3390 passes the packet's 16-bit value at +0x51 there, and so does the source. With the entry 0x1400E3390 is EQUAL (120 bytes); source in
+  `docs/handoff/lane42/waiting/1400E3390.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
