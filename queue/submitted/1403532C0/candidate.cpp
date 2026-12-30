@@ -29,7 +29,7 @@ struct Skill
 {
     SkillsTxt* pSkillsTxt;                  // 0x00
     Skill* pNextSkill;                      // 0x08
-    char unk0x10[0x28];
+    char unk0x10[0x30];
     int nSkillLevel;                        // 0x38
 };
 
@@ -54,7 +54,7 @@ using D2UnitStrc = Unit;
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1500];
+    char unk0x00[0x14e0];
     int* pLimit_1500;                       // 0x1500
 };
 struct D2DataTablesSlotStrc
@@ -107,31 +107,38 @@ inline int STATLIST_GetUnitBaseStat(Unit* pUnit, int nStat, unsigned short nLaye
     return sub_000000014020BB00(pUnit->stats, (nStat << 16) + nLayer, pRecord);
 }
 
-inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nDataSet)
+__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nDataSet)
 {
     D2_ASSERT(nDataSet >= 1 && nDataSet <= 3);
     return g_aDataTables[nDataSet].pDataTables;
 }
 
-inline const int& DATATBLS_GetMaxLevel(unsigned char nDataSet)
+struct ExperienceRow
 {
-    return DATATBLS_GetDataTables(nDataSet)->pLimit_1500[0];
+    int aMaxLevels[9];                      // 0x00
+};
+struct ExperienceTable
+{
+    ExperienceRow* pRows;                   // 0x00
+    unsigned long long nRows;               // 0x08
+    __forceinline ExperienceRow& operator[](unsigned long long n) { return pRows[n]; }
+};
+__forceinline int DATATBLS_GetMaxLevel(unsigned char nVersion, int nClass)
+{
+    if (nClass < 0 || nClass >= 8)
+        nClass = 0;
+    ExperienceTable* pTable = reinterpret_cast<ExperienceTable*>(&DATATBLS_GetDataTables(nVersion)->pLimit_1500);
+    return (*pTable)[0].aMaxLevels[nClass];
 }
+#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-// The skill's level, held between 0 and the data's highest level. Both are read again from memory where they are used.
 inline int GetSkillLevel(Unit* pUnit, Skill* pSkill)
 {
-    unsigned char nDataSet = pUnit->nDataSet;
-    const volatile int* pLevel = &pSkill->nSkillLevel;
-    int nLevel = *pLevel;
-    const int* pMax = &DATATBLS_GetMaxLevel(nDataSet);
-    int nClamped = nLevel > 0 ? nLevel : 0;
-    if (nClamped >= *pMax)
-    {
-        D2_ASSERT((unsigned char)(nDataSet - 1) <= 2);
-        nClamped = *(const volatile int*)pMax;
-    }
-    return nClamped;
+    if (!pUnit || !pSkill)
+        return 0;
+    int nLevel = pSkill->nSkillLevel;
+    return D2_MIN(D2_MAX(nLevel, 0), DATATBLS_GetMaxLevel(!pUnit ? (unsigned char)0 : pUnit->nDataSet, 0));
 }
 
 inline void SendSkill(Unit* pUnit, unsigned short nSkillId, unsigned char nSkillLevel)
