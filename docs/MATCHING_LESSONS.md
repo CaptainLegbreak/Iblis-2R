@@ -6286,3 +6286,25 @@ Nearly everything here was never tried and goes quickly with the same few pieces
 - **`Min` in `substr`**: `nCount >= nLeft ? nLeft : nCount` for `cmp; cmovae` (0x14146EA20).
 - **Vectors and SSE** (EnTT and PopcornFX, same lane): a plain `const __m128` passed as `const __m128&` brings no stack cookie, a struct around it does (0x1405AE910); a visitor that takes the entity first has the component
   addresses worked out before the call (0x1405AEA90); local copies of a strided view's stride and count before the test (0x140FE6BC0).
+
+## Loops over SIMD streams, and calls whose effects the compiler knows (2r-l35k, 2026-12-30)
+
+From the PopcornFX flag reader and writer (0x140F932E0, 0x140F92FD0), 0x14007CA80, 0x14043F4C0, and 0x140FCB180/0x140FCB3D0 (released, two instructions out of order).
+
+- **A callee's body in the unit also tells the compiler what the call writes.** The body of a small callee keeps volatile registers live across the call (xmm1, r11), but a global read
+  before and after the call is then read again at each use (`mov r8d,[g]` ... `cmp r8d,[g]`) where retail loads it once after the call. Writing through a pointer the body computes itself,
+  `pOut = new (pOut) Slice();` for `*pOut = Slice();`, makes the call count as writing anything: same body bytes, retail's single load. `memset` or a member returning the struct don't do it.
+- **Uninitialised result, then a zeroed local filled field by field**: `Slice tGot(NONE); Slice tTo; Get(&tGot); tTo.pData = tGot.pData; ...` gives `mov eax,[stride]; test; imul eax,[count]`. Reading the result directly
+  puts the stride in another register.
+- **Two end pointers.** `float* pLast = end; float* pEnd = pLast; pLast -= 16; for (...)`, then `float* const pEnd2 = pEnd; pEnd = pEnd2 - 4; for (...)`, then `for (; p < pEnd2; ...)` gives retail's
+  `sub r8,40h` / `mov r10,rdx; sub rdx,10h`, and moved three stack slots into place as well. Subtracting in the loop's own variable, not in a new one, is what counts.
+- **`noalias` on a callee that got a local's address** turns a tail `jmp memset` into retail's `call memset` or back. If only that jump differs, take the `noalias` off.
+- **Memory filled in blocks.** Compute the four results into `__m128 a[4] = {...}` and store them in a loop over k: this keeps the early copies of an all-ones constant. `if (nStride != sizeof(T)) loop; else memset(...)`
+  puts the memset last. `*p |= n; p += 1;` in a do-while isn't vectorised where `*p++ |= n` is. `-(int)((*p++ & 0x80) != 0)` gives `shr 7; neg`.
+- **Constant first.** `r = ones; r = _mm_xor_ps(r, t);` keeps the constant's copy as the left operand, as does `r = zero; r = cmpeq(r, t);`.
+- **C++17 calls a plain C function pointer through a register** (`mov r8,[rax+18h]; call r8`), C++14 through memory (`call [rax+18h]`): an engine function that differs only there wants no `std:c++17` line.
+- **A tagged pointer** (`test byte ptr [rbx+70h],1; lea rcx,[rbx+70h]; je; mov rcx,[rcx]; and rcx,-2`) is `if (*(unsigned char*)this & 1) return (T*)(nTagged & ~1ull); return (T*)this;`. A bit field or a test of the whole word reads it once instead.
+- **An unused fifth argument hides how close a source is.** Its `mov [rsp+20h],0` makes the compiler keep a zero register and choose other registers everywhere (37 of 128 lines off). Declare the callee without it for the
+  search only, match that, then put the argument back: match.py compiles without it by itself when the table has the entry (0x14043F4C0).
+- **-1 as `int` and as `unsigned int`** are one shared constant or two: with `int` the compiler kept the -1 of two calls in a register for the owner checks too.
+- `nBase + Bonus()` with `const int nBase` read first, against `nLevel += Bonus()`, swaps which of two saved registers a parameter gets.
