@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141480540",
+ "target": "Series_141480540::sub_0000000141480540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_1400A60F0, RotateRight_1400A60F0, Total_141480540::Total_141480540, Total_141480540::operator=, PeriodEnd, Totals::End, Totals::LowerBound, Totals::Find, Totals::FindPlace, Totals::Link, Totals::operator[], Totals::FindOrAdd, Series_141480540::GetEnd"
+ ],
+ "functions_verified": [
+  "0x00000001400A60F0",
+  "0x0000000141480540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6240bc3d939d9b002bacd1c684b02e4689bee2593f1ac418c2b9bc8db5f872d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:47:04",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": []
+}
