@@ -1,4 +1,43 @@
 #include "D2Assert.h"
+// 0x1400DD5D0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1400DD5D0 {
+typedef unsigned char uint8_t;
+
+struct StatRecord
+{
+    char aData[0x144];
+};
+
+struct D2DataTablesStrc
+{
+    char unk0x00[0x1258];
+    StatRecord* pRecords_1368;                    // 0x1290
+    unsigned long long nRecords_1368;
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+
+// Returns the record for an id in the version's table, or null when the id is out of range.
+// 0x00000001400DD5D0
+static __declspec(noinline) StatRecord* sub_00000001400DD5D0(uint8_t nVersion, int nId)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    if (nId >= 0)
+    {
+        D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
+        if ((unsigned long long)nId < pDataTables->nRecords_1368)
+            return &pDataTables->pRecords_1368[nId];
+    }
+    return nullptr;
+}
+}
+#include "D2Assert.h"
 
 struct D2UnitStrc;
 struct D2QuestDataStrc;
@@ -93,14 +132,17 @@ struct D2QuestDataStrc
 };
 using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
-void sub_0000000140332B40(D2GameStrc* pGame, unsigned short nPartyId, UnitCallback pfnCallback, void* pArg);   // 0x0000000140332B40
+void PARTY_ForAllMembersDo(D2GameStrc* pGame, unsigned short nPartyId, UnitCallback pfnCallback, void* pArg);   // 0x0000000140332B40
+// iblis: differs the same object under the type this unit uses
 unsigned short sub_00000001403330E0(void* pParty, D2UnitStrc* pPlayer);   // 0x00000001403330E0
 Inventory* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
+// iblis: differs the same object under the type this unit uses
 D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x00000001402E4180
 int sub_000000014020BB00(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB00
-StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
+__forceinline StatRecord* call_1400DD5D0(unsigned char a0, int a1) { return (StatRecord*)callee_1400DD5D0::sub_00000001400DD5D0(a0, a1); }
 int sub_0000000140281330(D2BitBufferStrc* pQuestFlags, int nQuest, int nState);   // 0x0000000140281330
 int sub_00000001403CB1D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x00000001403CB1D0
+// iblis: differs the same object under the type this unit uses
 
 
 // 0x0000000141578EC0
@@ -148,7 +190,7 @@ inline int STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStat, unsigned short
 {
     if (!pUnit)
         return 0;
-    StatRecord* pRecord = sub_00000001400DD5D0(pUnit->tableIndex, nStat);
+    StatRecord* pRecord = call_1400DD5D0(pUnit->tableIndex, nStat);
     if (!pRecord)
         return 0;
     StatList* pStats = pUnit->stats;
@@ -167,7 +209,7 @@ inline bool HasHoradricMalus(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer)
     if (nPartyId != 0xFFFF)
     {
         pQuestDataEx->bPartyHasMalus = false;
-        sub_0000000140332B40(pQuest->pGame, nPartyId, sub_00000001403CB1D0, nullptr);
+        PARTY_ForAllMembersDo(pQuest->pGame, nPartyId, sub_00000001403CB1D0, nullptr);
         if (pQuestDataEx->bPartyHasMalus)
             return true;
     }
