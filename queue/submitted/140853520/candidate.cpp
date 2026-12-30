@@ -16,7 +16,30 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
-struct String_14005CDB0
+// Bytes first, then lengths.
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+{
+    unsigned long long nCompare = nLeft;
+    if (nRight < nLeft)
+        nCompare = nRight;
+    if (nCompare)
+    {
+        int nResult = memcmp(pLeft, pRight, nCompare);
+        if (nResult)
+            return nResult;
+    }
+    return (int)(nLeft - nRight);
+}
+// Text that belongs to someone else.
+struct TextView
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
+
+    TextView(const char* pTextIn, unsigned long long nLengthIn) : pText(pTextIn), nLength(nLengthIn) {}
+    int Compare(TextView tOther) const { return CompareText(pText, nLength, tOther.pText, tOther.nLength); }
+};
+struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -24,22 +47,10 @@ struct String_14005CDB0
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 
-    int Compare(const String_14005CDB0& o) const
-    {
-        unsigned long long n = o.nSize < nSize ? o.nSize : nSize;
-        int r = n ? memcmp(pData, o.pData, n) : 0;
-        if (!r)
-            r = (int)nSize - (int)o.nSize;
-        return r;
-    }
-    bool operator==(const String_14005CDB0& o) const { return Compare(o) == 0; }
+    int Compare(const String_1400357E0& o) const { return TextView(pData, nSize).Compare(TextView(o.pData, o.nSize)); }
+    bool operator==(const String_1400357E0& o) const { return Compare(o) == 0; }
 };
-struct StringView_14005CDB0
-{
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-};
-String_14005CDB0* sub_000000014005CDB0(String_14005CDB0* pString, const StringView_14005CDB0* pSource);   // 0x000000014005CDB0
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 int sub_0000000140843E20();   // 0x0000000140843E20
 
 struct Name_140853520
@@ -60,7 +71,7 @@ struct Info_140853520
 struct HeapStorage_140853520
 {
     void* pfManager;                        // 0x00
-    String_14005CDB0* pValue;                          // 0x08
+    String_1400357E0* pValue;                          // 0x08
 };
 
 // The manager of a 0x28-byte value held on the heap: copies it into a new block (0), moves the pointer (1),
@@ -74,8 +85,8 @@ void* sub_0000000140853520(int nOp, HeapStorage_140853520* pSrc, void* pDst)
     case 0:
     {
         void* pMemory = GetAllocator()->Allocate(0x28, 16);
-        String_14005CDB0* pValue = static_cast<String_14005CDB0*>(pMemory);
-        static_cast<HeapStorage_140853520*>(pDst)->pValue = pValue ? (sub_000000014005CDB0(pValue, reinterpret_cast<const StringView_14005CDB0*>(pSrc->pValue)), pValue) : nullptr;
+        String_1400357E0* pValue = static_cast<String_1400357E0*>(pMemory);
+        static_cast<HeapStorage_140853520*>(pDst)->pValue = pValue ? (sub_000000014005CDB0(pValue, pSrc->pValue->pData, pSrc->pValue->nSize), pValue) : nullptr;
         return nullptr;
     }
     case 6:
@@ -86,7 +97,7 @@ void* sub_0000000140853520(int nOp, HeapStorage_140853520* pSrc, void* pDst)
         return nullptr;
     case 2:
     {
-        String_14005CDB0* pValue = pSrc->pValue;
+        String_1400357E0* pValue = pSrc->pValue;
         if (pValue)
         {
             if (!pValue->bNotOwned)
@@ -99,7 +110,7 @@ void* sub_0000000140853520(int nOp, HeapStorage_140853520* pSrc, void* pDst)
         return nullptr;
     }
     case 3:
-        return *pSrc->pValue == *static_cast<String_14005CDB0*>(pDst) ? pDst : nullptr;
+        return *pSrc->pValue == *static_cast<String_1400357E0*>(pDst) ? pDst : nullptr;
     case 4:
     case 5:
         return pSrc->pValue;
