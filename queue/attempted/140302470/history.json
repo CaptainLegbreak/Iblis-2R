@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:15:49Z",
+  "released": "2026-12-30 11:34:20Z",
+  "reason": "one swap of r14 and r15 left, see NOTES.md",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140302470: ours is 710 bytes, the original is 703",
+  "best": true
+ }
+]
