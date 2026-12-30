@@ -170,8 +170,12 @@ static __forceinline bool bcIsDigit(unsigned int a0) { return dbg_1408DC050::bcI
 static __forceinline void sub_0000000143583EA0(void* a0, void* a1) { dbg_143583EA0::sub_0000000143583EA0((char**)a0, (char*)a1); }
 static __forceinline int sub_00000001437B8940(void* a0, void* a1, int a2, void* a3, unsigned char* f) { return dbg_1437B8940::sub_00000001437B8940((unsigned long long)(unsigned long long)a0, (void*)a1, a2, (dbg_1437B8940::Object_1437B7D00_1*)a3, f); }
 
+// __restrict, allowed with proof (owner, 2026-12-30). The cursor that pArg1 points to never overlaps the text, *pArg3 or *pArg4: the
+// function has four calls (0x140AD1035, 0x140AD10C0 and 0x140AD1325 in 0x140AD0FF0, 0x140AD16A2 in 0x140AD1540) and its address is
+// taken nowhere, and each call passes the addresses of three separate variables of its own stack frame (the cursor is the home
+// slot or a local, pArg3 a byte, pArg4 an int), while the text is the caller's own argument.
 // 0x0000000140AD0830
-bool sub_0000000140AD0830(char** pArg1, char* pArg2, unsigned char* pArg3, int* pArg4)
+bool sub_0000000140AD0830(char** __restrict pArg1, char* pArg2, unsigned char* pArg3, int* pArg4)
 {
     *pArg3 = 0;
     *pArg4 = 0;
