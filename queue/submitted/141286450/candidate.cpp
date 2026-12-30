@@ -1,3 +1,79 @@
+// iblis: differs it returns the stream, which the others do not use
+#include <chrono>
+#include <atomic>
+// 0x1402DD7E0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1402DD7E0 {
+extern "C" unsigned long long __cdecl strlen(const char* sz);
+#pragma intrinsic(strlen)
+
+struct sub_00000001402DD770_Buffer
+{
+    virtual void Unk00() = 0;
+    virtual void Unk08() = 0;
+    virtual void Unk10() = 0;
+    virtual void Unk18() = 0;
+    virtual void Unk20() = 0;
+    virtual void Unk28() = 0;
+    virtual void Unk30() = 0;
+    virtual void Unk38() = 0;
+    virtual void Unk40() = 0;
+    virtual void Unk48() = 0;
+    virtual long long Write(const char* pData, long long nCount) = 0;   // 0x50
+};
+
+struct sub_00000001402DD770_Base
+{
+    void* pVtable;                              // 0x00
+    sub_00000001402DD770_Buffer* pBuffer;       // 0x08
+    int nState;                                 // 0x10
+};
+
+struct sub_00000001402DD770_Stream
+{
+    int* pVbTable;                              // 0x00
+
+    sub_00000001402DD770_Base* Base()
+    {
+        return reinterpret_cast<sub_00000001402DD770_Base*>(reinterpret_cast<char*>(this) + pVbTable[1]);
+    }
+};
+
+sub_00000001402DD770_Stream* sub_00000001402DD770(sub_00000001402DD770_Stream* pThis, const char* pData, long long nCount);   // 0x00000001402DD770
+
+// The body of 0x1402DD770, which link-time code generation inlined for the constant "(null)" write.
+inline sub_00000001402DD770_Stream* WriteInline(sub_00000001402DD770_Stream* pThis, const char* pData, long long nCount)
+{
+    if (nCount > 0)
+    {
+        int nState = pThis->Base()->nState;
+        if (!nState)
+        {
+            if (pThis->Base()->pBuffer->Write(pData, nCount) != nCount)
+                pThis->Base()->nState |= 1;
+        }
+        else
+        {
+            pThis->Base()->nState = nState | 1;
+        }
+    }
+    return pThis;
+}
+
+inline long long StringLength(const char* pString)
+{
+    if (*pString)
+        return strlen(pString);
+    return 0;
+}
+
+// 0x00000001402DD7E0
+static __declspec(noinline) sub_00000001402DD770_Stream* sub_00000001402DD7E0(sub_00000001402DD770_Stream* pThis, const char* pString)
+{
+    if (pString)
+        return sub_00000001402DD770(pThis, pString, StringLength(pString));
+    return WriteInline(pThis, "(null)", 6);
+}
+}
 #include <chrono>
 #include <atomic>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -38,7 +114,8 @@ struct Category_141286450
     Sink_141286450* pSink;                 // 0x28
 };
 extern char g_0000000141DCE1A0[];   // 0x0000000141DCE1A0
-extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
+extern std::atomic<long long> g_0000000141DCE268;   // 0x0000000141DCE268
+// iblis: differs read on its own, as an atomic; the other units read it as a plain number
 bool sub_00000001412A3530();   // 0x00000001412A3530
 bool sub_00000001412A3480(int nLevel);   // 0x00000001412A3480
 
@@ -112,12 +189,12 @@ inline std::chrono::nanoseconds Now_141286450()
 }
 inline unsigned int NowMilliseconds_141286450() { return (unsigned int)std::chrono::duration_cast<std::chrono::milliseconds>(Now_141286450()).count(); }
 sub_00000001402DD770_Stream* sub_00000001410A4810(sub_00000001402DD770_Stream* pStream, int nValue);   // 0x00000001410A4810
-// iblis: differs it returns the stream, which the others do not use
+// iblis: differs returns the stream it was given, which the loggers go on with
 inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, unsigned int nValue)
 {
     return *sub_00000001410A4810(&tStream, (int)nValue);
 }
-sub_00000001402DD770_Stream* sub_00000001402DD7E0(sub_00000001402DD770_Stream* pStream, const char* szText);   // 0x00000001402DD7E0
+__forceinline sub_00000001402DD770_Stream* call_1402DD7E0(sub_00000001402DD770_Stream* a0, const char* a1) { return (sub_00000001402DD770_Stream*)callee_1402DD7E0::sub_00000001402DD7E0((callee_1402DD7E0::sub_00000001402DD770_Stream*)a0, a1); }
 // Text that ends at its zero.
 struct Text_141286450
 {
@@ -125,7 +202,7 @@ struct Text_141286450
 };
 inline sub_00000001402DD770_Stream& operator<<(sub_00000001402DD770_Stream& tStream, const Text_141286450& tText)
 {
-    return *sub_00000001402DD7E0(&tStream, tText.sz);
+    return *call_1402DD7E0(&tStream, tText.sz);
 }
 
 // Measures how long an event's handlers take.
