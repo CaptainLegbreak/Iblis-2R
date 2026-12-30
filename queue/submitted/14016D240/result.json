@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014016D240",
+ "target": "sub_000000014016D240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetX, UNITS_GetY, NextCastId_14016D240"
+ ],
+ "functions_verified": [
+  "0x000000014016D240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bda7cd97bf43213dbeefbb7e9e58863abda605fc4b83bd0a2b15a774a13cf56d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:43:12",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:37:27Z",
+   "released": "2026-12-22 18:39:59Z",
+   "reason": "7-byte register choice (global ptr rdx vs rax) left after every counter form tried",
+   "compiles": 14,
+   "distance": 7,
+   "last_problem": "sub_000000014016D240: 7 byte(s) differ, first at +0x79: ours 15 00 00 00 00 48 85 d2 / original 05 8a 6a c6 01 48 85 c0",
+   "best": true
+  }
+ ]
+}
