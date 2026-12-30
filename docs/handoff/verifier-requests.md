@@ -380,6 +380,10 @@ How it works:
 - 2026-12-30 19:45 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x0000000140935DD0` argument 1 (rdx, counted from 0), the first part of an effect's render step. Its two call sites, 0x14084F025
   in 0x14084EF70 and 0x1408E69D0 in 0x1408E6090, set rcx, r8 and r9 and never rdx. The body writes rdx (+2Fh, for its second call) before anything reads it; its first call, 0x1407EA880, takes no argument.
   With the entry 0x14084EF70 (339 bytes) is EQUAL. Source: docs/handoff/lane38b/waiting/14084EF70.cpp, which passes nullptr and says that the value isn't known. I haven't changed the table.
+- 2026-12-30 17:20 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x00000001408BDD90` argument 1 (rdx, counted from 0), which runs the bindings a filter accepts. None of its nine call sites
+  (0x14080DC39, 0x14084F403, 0x1408EB3BF, 0x140917F07, 0x1409182A1, 0x1409211E2, 0x14092B8D5, 0x14092BC1E, 0x140934889) sets rdx for it, and its address isn't stored anywhere in the image. The verified body names the
+  parameter pUnused and never reads it: rdx is written (`lea rdx,[rsp+30h]`, +90h) before any use. With the entry 0x14084F2F0 (351 bytes) is EQUAL. Source: docs/handoff/lane38b/waiting/14084F2F0.cpp, which passes nullptr and
+  says that the value isn't known. I haven't changed the table.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
