@@ -1,4 +1,4 @@
-inline void* operator new(unsigned long long, void* p) noexcept { return p; }
+#include <new>
 struct IAllocator_1400A58C0;
 struct AllocatorVtbl_1400A58C0
 {
@@ -21,12 +21,11 @@ inline void FreeMemory(void* pMemory)
     pAllocator->pVtbl->pfnFree(pAllocator, pMemory);
 }
 
-struct String_1400A58C0;
-void sub_00000001400648B0(String_1400A58C0* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
-void sub_000000014005CDB0(String_1400A58C0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks storage it does not own.
-struct String_1400A58C0
+struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -34,8 +33,9 @@ struct String_1400A58C0
     unsigned long long bNotOwned : 1;
     char aBuffer[16];                       // 0x18
 
-    String_1400A58C0(const String_1400A58C0& tOther) { sub_000000014005CDB0(this, tOther.pData, tOther.nSize); }
-    ~String_1400A58C0()
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+    String_1400357E0(const String_1400357E0& tOther) { sub_000000014005CDB0(this, tOther.pData, tOther.nSize); }
+    ~String_1400357E0()
     {
         if (!bNotOwned)
             FreeMemory(pData);
@@ -45,7 +45,7 @@ struct String_1400A58C0
 // An array of strings; the capacity's top bit marks storage it does not own.
 struct StringArray_1400A58C0
 {
-    String_1400A58C0* pData;                // 0x00
+    String_1400357E0* pData;                // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
@@ -54,50 +54,52 @@ struct StringArray_1400A58C0
 };
 
 
-inline String_1400A58C0* UninitializedCopy(const String_1400A58C0* pFirst, const String_1400A58C0* pLast, String_1400A58C0* pDest)
+inline String_1400357E0* UninitializedCopy(const String_1400357E0* pFirst, const String_1400357E0* pLast, String_1400357E0* pDest)
 {
     for (; pFirst != pLast; ++pFirst, ++pDest)
-        new (pDest) String_1400A58C0(*pFirst);
+        new (pDest) String_1400357E0(*pFirst);
     return pDest;
 }
-inline void UninitializedCopy2(const String_1400A58C0* pFirst, const String_1400A58C0* pLast, String_1400A58C0* pDest)
-{
-    while (pFirst != pLast)
-        new (pDest++) String_1400A58C0(*pFirst++);
-}
+
 // 0x00000001400A58C0
 StringArray_1400A58C0& StringArray_1400A58C0::operator=(const StringArray_1400A58C0& tOther)
 {
     if (this == &tOther)
         return *this;
-    String_1400A58C0* pDest = pData;
-    if (tOther.nSize <= nSize) {
-        for (const String_1400A58C0 *pSrc = tOther.pData, *pEnd = tOther.pData + tOther.nSize; pSrc != pEnd; ++pDest, ++pSrc)
-            sub_00000001400648B0(pDest, pSrc->pData, pSrc->nSize);
-        for (String_1400A58C0* pEnd = pData + nSize; pDest != pEnd; ++pDest)
-            pDest->~String_1400A58C0();
+    const unsigned long long nOther = tOther.nSize;
+    // non-original, no code: an empty loop; it keeps the compiler's order of the two size reads
+    for (int nOnce = 1; nOnce; --nOnce) { }
+    const unsigned long long nOwn = nSize;
+    String_1400357E0* pDest = pData;
+    if (nOther <= nOwn) {
+        for (const String_1400357E0 *pSrc = tOther.pData, *pEnd = tOther.pData + tOther.nSize; pSrc != pEnd; ++pDest, ++pSrc)
+            pDest->assign(pSrc->pData, pSrc->nSize);
+        for (String_1400357E0* pEnd = pData + nSize; pDest != pEnd; ++pDest)
+            pDest->~String_1400357E0();
         nSize = tOther.nSize;
     } else if (tOther.nSize <= nCapacity) {
-        for (const String_1400A58C0 *pSrc = tOther.pData, *pEnd = tOther.pData + nSize; pSrc != pEnd; ++pDest, ++pSrc)
-            sub_00000001400648B0(pDest, pSrc->pData, pSrc->nSize);
+        for (const String_1400357E0 *pSrc = tOther.pData, *pEnd = tOther.pData + nSize; pSrc != pEnd; ++pDest, ++pSrc)
+            pDest->assign(pSrc->pData, pSrc->nSize);
         UninitializedCopy(tOther.pData + nSize, tOther.pData + tOther.nSize, pDest);
         nSize = tOther.nSize;
     } else {
-        for (String_1400A58C0* pEnd = pData + nSize; pDest != pEnd; ++pDest)
-            pDest->~String_1400A58C0();
+        for (String_1400357E0* pEnd = pData + nSize; pDest != pEnd; ++pDest)
+            pDest->~String_1400357E0();
         if (!bNotOwned)
+        {
             FreeMemory(pData);
-        pData = nullptr;
+            pData = nullptr;
+        }
         unsigned long long nCount = tOther.nSize;
         IAllocator_1400A58C0* pAllocator = sub_0000000140B3AC60();
         auto pfnAllocate = pAllocator->pVtbl->pfnAllocate;
-        String_1400A58C0* pNew = (String_1400A58C0*)pfnAllocate(pAllocator, nCount * sizeof(String_1400A58C0), 16);
-        String_1400A58C0* pOut = pNew;
-        for (const String_1400A58C0 *pSrc = tOther.pData, *pEnd = tOther.pData + tOther.nSize; pSrc != pEnd; ++pOut, ++pSrc)
+        String_1400357E0* pNew = (String_1400357E0*)pfnAllocate(pAllocator, nCount * sizeof(String_1400357E0), 16);
+        String_1400357E0* pOut = pNew;
+        for (const String_1400357E0 *pSrc = tOther.pData, *pEnd = tOther.pData + tOther.nSize; pSrc != pEnd; ++pOut, ++pSrc)
             sub_000000014005CDB0(pOut, pSrc->pData, pSrc->nSize);
         nSize = tOther.nSize;
-        pData = pNew;
         nCapacity = tOther.nSize;
+        pData = pNew;
         bNotOwned = 0;
     }
     return *this;
