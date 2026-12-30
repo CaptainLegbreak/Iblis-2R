@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:41Z",
+  "released": "2026-12-30 10:08:23Z",
+  "reason": "written as in the Debug twin (0x1404F2A00); every instruction is there, but the second argument of 0x1401F76E0 is dropped and edx is then free for the version byte; match.py cannot compile without it because later arguments go on the stack",
+  "compiles": 3,
+  "distance": 1012,
+  "last_problem": "sub_00000001400DE360: ours is 218 bytes, the original is 201"
  }
 ]
