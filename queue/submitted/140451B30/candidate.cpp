@@ -16,7 +16,7 @@ struct D2MonStatsTxt;
 struct D2AiControlStrc;
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x12];
+    char unk0x00[0xa];
     unsigned char nComponent10;             // 0x12
     char unk0x13[0x38 - 0x13];
     D2AiControlStrc* pAiControl;            // 0x38
@@ -92,7 +92,7 @@ struct D2AiTickParamStrc
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
-    char unk0x30[0x3C - 0x30];
+    char unk0x30[0x8];
     unsigned char nDifficulty;              // 0x3C
 };
 struct ModeChange
@@ -109,27 +109,27 @@ struct ModeChange
 };
 struct SlotState_14038CB80;
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
 __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
 void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
+int AITACTICS_MoveToTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
 // iblis: differs the third argument is the unit to walk to, passed whole in r8
 inline void AITACTICS_WalkToTargetUnitWithFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
 {
-    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    AITACTICS_MoveToTarget(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+int AITACTICS_UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
 inline void AITACTICS_UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY)
 {
-    UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
+    AITACTICS_UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
 }
 struct D2PathInfoStrc
 {
@@ -165,37 +165,29 @@ inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsi
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
-inline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
+__forceinline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
 {
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    return (unsigned int)nSeed;
+    unsigned long long nSeed = (unsigned long long)pSeed->nLowSeed * 0x6AC690C5 + (unsigned long long)pSeed->nHighSeed;
+    pSeed->nHighSeed = *(unsigned int*)((char*)&nSeed + 4);
+    pSeed->nLowSeed = *(unsigned int*)((char*)&nSeed + 0);
+    return pSeed->nLowSeed;
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+__forceinline int SEED_RollLimited(D2SeedStrc* pSeed, int nMax)
 {
-    return AI_RollSeed(&pUnit->pSeed);
-}
-inline int AI_RollPercentage(D2UnitStrc* pUnit)
-{
-    return AI_RollSeed(&pUnit->pSeed) % 100;
+    if (nMax <= 0)
+        return 0;
+    if (((unsigned int)nMax - 1) & nMax)
+        return AI_RollSeed(pSeed) % nMax;
+    return AI_RollSeed(pSeed) & (nMax - 1);
 }
 // Walks to the target along one of two kinds of path.
 __forceinline int AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nNewDistance, int bDeleteEvent)
 {
     int nPathType = 6;
-    if ((AI_RollUnitSeed(pUnit) & 0xFF) < 128)
+    if (SEED_RollLimited(&pUnit->pSeed, 256) < 128)
         nPathType = 5;
     AITACTICS_SetAiParam(pUnit, nPathType, 0, nNewDistance);
-    return sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, bDeleteEvent ? 4 : 0);
-}
-inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
-{
-    if (nMax <= 0)
-        return 0;
-    if ((nMax - 1) & nMax)
-        return AI_RollSeed(pSeed) % (unsigned int)nMax;
-    return AI_RollSeed(pSeed) & (nMax - 1);
+    return AITACTICS_MoveToTarget(pGame, pUnit, pTarget, 2, 0, 0, 1, bDeleteEvent ? 4 : 0);
 }
 struct D2StaticPathStrc
 {
@@ -261,60 +253,18 @@ inline int AIUTIL_IsGettingHit(D2UnitStrc* pUnit)
     const int nAiState = pUnit->pMonsterData->nState;
     return nAiState == 3 || nAiState == 19;
 }
-inline unsigned int RA(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    return (unsigned int)nSeed;
-}
-inline unsigned int RB(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    return (unsigned int)nSeed;
-}
-inline unsigned int RC(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    return (unsigned int)nSeed;
-}
-inline int RD(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    return (int)((unsigned int)nSeed % 100);
-}
-inline int RE(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    return (int)((unsigned int)nSeed % 100);
-}
-inline unsigned long long RF(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    return nSeed;
-}
-inline unsigned long long RG(D2SeedStrc* pSeed)
-{
-    unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    return nSeed;
-}
 inline int RH(D2SeedStrc* pSeed, int nMax)
 {
     return nMax > 0 ? AI_RollSeed(pSeed) % nMax : 0;
 }
 
+__forceinline unsigned int RH(D2SeedStrc* pSeed)
+{
+    unsigned long long nSeed = (unsigned long long)pSeed->nLowSeed * 0x6AC690C5 + (unsigned long long)pSeed->nHighSeed;
+    pSeed->nHighSeed = *(unsigned int*)((char*)&nSeed + 4);
+    pSeed->nLowSeed = *(unsigned int*)((char*)&nSeed + 0);
+    return (unsigned int)nSeed;
+}
 // AITHINK_Fn028_Vampire: strikes in melee, casts its bolts, wall and meteor from range, and keeps away while its life is under a third until it is back at three quarters.
 // 0x0000000140451B30
 void sub_0000000140451B30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTick)
@@ -339,7 +289,8 @@ void sub_0000000140451B30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         if (!pAi->dwAiParam[0]) pAi->dwAiParam[0] = 1;
         if (nDistance < 30 && nDistance > pAi->dwAiParam[1]) pAi->dwAiParam[1] = nDistance;
         if (bCombat) {
-            if ((int)(AI_RollSeed(pSeed) % 100) <= 30 && bAttack) { if ((int)(AI_RollSeed(pSeed) % 100) < 50) { AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pTarget, 0, 0); return; } AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pTarget, 0, 0); return; }
+            if (SEED_RollLimited(pSeed, 100) <= 30 && bAttack) { if (SEED_RollLimited(pSeed, 100) < 50) { AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pTarget, 0, 0); return; } AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pTarget, 0, 0); return;
+ }
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
             return;
         }
@@ -362,18 +313,19 @@ void sub_0000000140451B30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
             AITACTICS_SetAiParam(pUnit, 0, nBonus, 0);
             if (AITACTICS_WalkAwayFromTarget(pGame, pUnit, pTarget, 8, 1)) return;
         }
-        if (nDistance < pStats->wAiParam[2][nDifficulty] && (int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[1][nDifficulty]) {
-            if (bSkill1 && pAi->dwAiParam[2] <= 0 && (int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[3][nDifficulty]) {
+        if (nDistance < pStats->wAiParam[2][nDifficulty] && SEED_RollLimited(pSeed, 100) < pStats->wAiParam[1][nDifficulty]) {
+            if (bSkill1 && pAi->dwAiParam[2] <= 0 && SEED_RollLimited(pSeed, 100) < pStats->wAiParam[3][nDifficulty]) {
                 AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[1], pStats->nSkill[1], pTarget, 0, 0);
                 pAi->dwAiParam[2] = 11;
                 return;
             }
-            if (bSkill2 && pAi->dwAiParam[2] <= 0 && (int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[3][nDifficulty]) {
+            if (bSkill2 && pAi->dwAiParam[2] <= 0 && SEED_RollLimited(pSeed, 100) < pStats->wAiParam[3][nDifficulty]) {
                 AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[2], pStats->nSkill[2], pTarget, 0, 0);
                 pAi->dwAiParam[2] = 11;
                 return;
             }
-            if (bAttack && pNewTarget && nNewDistance <= 20) { if ((int)(AI_RollSeed(pSeed) % 100) < 50) { AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); return; } AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); return; }
+            if (bAttack && pNewTarget && nNewDistance <= 20) { if (SEED_RollLimited(pSeed, 100) < 50) { AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); return; } AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); return;
+ }
             else AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0);
             return;
         }
@@ -386,14 +338,15 @@ void sub_0000000140451B30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     if (bCombat) {
         pAi->dwAiParam[0] = 1;
-        if ((int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[0][nDifficulty]) {
-            if (!bAttack || !pNewTarget || (int)(AI_RollSeed(pSeed) % 100) > 30) {
+        if (SEED_RollLimited(pSeed, 100) < pStats->wAiParam[0][nDifficulty]) {
+            if (!bAttack || !pNewTarget || SEED_RollLimited(pSeed, 100) > 30) {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
                 return;
             }
-            if (nNewDistance <= 20) { if ((int)(AI_RollSeed(pSeed) % 100) < 50) AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); else AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); return; }
+            if (nNewDistance <= 20) { if (SEED_RollLimited(pSeed, 100) < 50) AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); else AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); return;
+ }
         }
-        if ((int)(AI_RollSeed(pSeed) % 100) >= 33)
+        if (SEED_RollLimited(pSeed, 100) >= 33)
         {
             sub_00000001403D47E0(pGame, pUnit, 10);
             return;
@@ -403,28 +356,37 @@ void sub_0000000140451B30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     if (nDistance < pStats->wAiParam[2][nDifficulty]) {
         pAi->dwAiParam[0] = 1;
-        if ((int)SEED_RollLimitedRandomNumber(pSeed, 100) < pStats->wAiParam[1][nDifficulty]) {
-            if (bSkill1 && pAi->dwAiParam[2] <= 0 && (int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[3][nDifficulty]) {
+        if (SEED_RollLimited(pSeed, 100) < pStats->wAiParam[1][nDifficulty]) {
+            if (bSkill1 && pAi->dwAiParam[2] <= 0 && SEED_RollLimited(pSeed, 100) < pStats->wAiParam[3][nDifficulty]) {
                 AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[1], pStats->nSkill[1], pTarget, 0, 0);
                 pAi->dwAiParam[2] = 11;
                 return;
             }
-            if (bSkill2 && pAi->dwAiParam[2] <= 0 && (int)(AI_RollSeed(pSeed) % 100) < pStats->wAiParam[3][nDifficulty]) {
+            if (bSkill2 && pAi->dwAiParam[2] <= 0 && SEED_RollLimited(pSeed, 100) < pStats->wAiParam[3][nDifficulty]) {
                 AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[2], pStats->nSkill[2], pTarget, 0, 0);
                 pAi->dwAiParam[2] = 11;
                 return;
             }
             if (bAttack && pNewTarget && nNewDistance <= 20) {
-if (!((int)SEED_RollLimitedRandomNumber(pSeed, 100) < 75)) { AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0); return; } if ((int)(AI_RollSeed(pSeed) % 100) < 50) AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); else AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); return;
+if (SEED_RollLimited(pSeed, 100) < 75) { if (SEED_RollLimited(pSeed, 100) < 50) AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[0], pStats->nSkill[0], pNewTarget, 0, 0); else AITACTICS_UseSkill(pGame, pUnit, pStats->nSkillMode[3], pStats->nSkill[3], pNewTarget, 0, 0); }
+ else {
+                    int nPathType = 6;
+                    if (SEED_RollLimited(pSeed, 256) < 128)
+                        nPathType = 5;
+                    AITACTICS_SetAiParam(pUnit, nPathType, 0, 4);
+                    AITACTICS_MoveToTarget(pGame, pUnit, pTarget, 2, 0, 0, 1, 0);
+                }
+ return;
+
  } AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
             return;
         }
         if (nDistance > 20) { AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7); return; }
-        if (nDistance < 9 && (int)(AI_RollSeed(pSeed) % 100) < 50) {
+        if (nDistance < 9 && SEED_RollLimited(pSeed, 100) < 50) {
             AITACTICS_WalkAwayFromTarget(pGame, pUnit, pTarget, 8, 0);
             return;
         }
-        if ((int)(AI_RollSeed(pSeed) % 100) < 50)
+        if (SEED_RollLimited(pSeed, 100) < 50)
         {
             AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0);
             return;
