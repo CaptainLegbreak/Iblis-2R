@@ -29,5 +29,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:23Z",
+  "released": "2026-12-30 11:46:31Z",
+  "reason": "near: 9 lines of register order left; long variation and climb runs brought nothing",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140069990: ours is 368 bytes, the original is 370"
  }
 ]

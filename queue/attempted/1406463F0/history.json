@@ -19,5 +19,15 @@
   "distance": 10,
   "last_problem": "sub_00000001406463F0: 10 byte(s) differ, first at +0x8f: ours 4c 8b 86 60 05 00 00 48 / original 48 89 be 80 05 00 00 48",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:33:09Z",
+  "released": "2026-12-30 11:46:31Z",
+  "reason": "near: 10 lines of register order left",
+  "compiles": 3,
+  "distance": 10,
+  "last_problem": "sub_00000001406463F0: ours is 252 bytes, the original is 254"
  }
 ]

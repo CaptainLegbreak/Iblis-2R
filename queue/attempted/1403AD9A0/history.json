@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:23Z",
+  "released": "2026-12-30 11:46:31Z",
+  "reason": "near: one byte, a jump target at +0x3b goes to the shared exit",
+  "compiles": 11,
+  "distance": 1,
+  "last_problem": "sub_00000001403AD9A0: 1 byte(s) differ, first at +0x3b: ours 4e 4c 8b 51 10 4d 85 d2 / original 57 4c 8b 51 10 4d 85 d2",
+  "best": true
  }
 ]

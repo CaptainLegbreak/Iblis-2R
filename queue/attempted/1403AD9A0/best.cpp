@@ -51,48 +51,35 @@ struct Unit
     int dwAnimMode;                     // 0x0C
     MonsterData_1403AD9A0* pMonsterData;       // 0x10
 };
-inline unsigned char* GetBossName(Unit* p) { return p && p->dwUnitType == 1 && p->pMonsterData && (p->pMonsterData->nFlags & 1) ? p->pMonsterData->aName : nullptr; }
-inline const char* GetTitle(Unit* p) { return p && p->dwUnitType == 1 && p->pMonsterData && (p->pMonsterData->nFlags & 8) ? reinterpret_cast<const char*>(p->pMonsterData->aName) : nullptr; }
-
-// Tells a client the name of a boss or of another monster that has one.
-// 0x00000001403AD9A0
-void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
+inline int UnitGetType(Unit* p) { return p ? p->dwUnitType : 6; }
+inline bool IsMonster(Unit* const& p) { return p && p->dwUnitType == 1;  }
+inline MonsterData_1403AD9A0* UnitGetMonsterData(Unit* const& p) { if (p && 1 == p->dwUnitType) return p->pMonsterData; return 0; }
+inline int MonsterTestSummonerFlag(Unit* p, unsigned short nFlag) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; if (t->nFlags & nFlag) return 1; return 0; }
+inline int MonsterUniqueTestFlag(Unit* p, unsigned short nFlag) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; if (t->nTitle & nFlag) return 1; return 0; }
+inline const unsigned char* GetName(Unit* p) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); return t ? t->aName : nullptr; }
+inline unsigned short GetBoss(Unit* p) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; return t->nBoss; }
+inline unsigned short GetTitle(Unit* p) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; return t->nTitle; }
+struct NameRange_1403AD9A0
 {
-    unsigned short nSecond, nThird = 0, nFourth = 0, nFirst;
-    unsigned char nKind;
-    const char* pName = nullptr;
-    unsigned long long nName = 0;
-    if (const unsigned char* pBoss = GetBossName(pUnit))
-    {
-        nFirst = pUnit->pMonsterData->nBoss;
-        nSecond = pBoss[0] | pBoss[1] << 8;
-        nThird = pBoss[2];
-        nKind = 1;
-        if (pUnit->pMonsterData->nTitle & 4)
-            nFourth = 1;
-    }
-    else
-    {
-        pName = GetTitle(pUnit);
-        if (!pName)
-            return;
-        nFirst = pUnit->dwUnitType == 1 ? pUnit->pMonsterData->nBoss : 0;
-        nSecond = pUnit->pMonsterData->nTitle;
-        nName = 9;
-        nKind = 2;
-    }
+    const char* pData;
+    unsigned long long nSize;
+    NameRange_1403AD9A0() : pData(nullptr), nSize(0) {}
+    NameRange_1403AD9A0(const char* p, unsigned long long n) : pData(p), nSize(n) {}
+};
+inline void SendName(Target_140313930* pClient, int nUnitId, unsigned char nKind, unsigned short nFirst, unsigned short nSecond, unsigned short nThird, unsigned short nFourth, const NameRange_1403AD9A0& tName)
+{
     Packet_1403AD9A0 tPacket;
     tPacket.nCommand = 0x57;
-    tPacket.nUnitId = pUnit->dwUnitId;
+    tPacket.nUnitId = nUnitId;
     tPacket.nKind = nKind;
     tPacket.nFirst = nFirst;
     tPacket.nSecond = nSecond;
     tPacket.nThird = nThird;
     tPacket.nFourth = nFourth;
-    if (nName <= 0x10)
+    if (tName.nSize <= 0x10)
     {
-        tPacket.nName = static_cast<unsigned char>(nName);
-        memcpy(tPacket.aName, pName, tPacket.nName);
+        tPacket.nName = static_cast<unsigned char>(tName.nSize);
+        memcpy(tPacket.aName, tName.pData, tPacket.nName);
     }
     else
         tPacket.nName = 0;
@@ -102,4 +89,41 @@ void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
         StringRange_140313930 tRange = { (const char*)&tPacket, (const char*)(&tPacket + 1) };
         reinterpret_cast<IEventSink_140313930*>(g_0000000141915830)->Send(pClient->nId, &tRange);
     }
+}
+
+inline unsigned short W(const unsigned char* p) { const unsigned short n = p[0]; return (unsigned short)(n | (p[1] << 8)); }
+
+struct Name3 { unsigned char a[9]; };
+// Tells a client the name of a boss or of another monster that has one.
+// 0x00000001403AD9A0
+void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
+{
+    Unit*& l_pUnit = pUnit;
+    int nKind = 0;
+    unsigned short nFourth = 0, nThird = 0, nSecond = 0, nFirst = 0;
+    NameRange_1403AD9A0 tName;
+    if (MonsterTestSummonerFlag(l_pUnit, 1))
+    {
+        const unsigned char* pName = GetName(l_pUnit);
+        if (pName)
+        {
+            nKind = 1;
+            nFirst = GetBoss(l_pUnit);
+            nSecond = W(pName);
+            nThird = pName[2];
+            nFourth = (unsigned short)MonsterUniqueTestFlag(l_pUnit, 4);
+        }
+    }
+    else if (MonsterTestSummonerFlag(l_pUnit, 8))
+    {
+        if (const unsigned char* pName = GetName(l_pUnit))
+        {
+            nKind = 2;
+            nFirst = GetBoss(l_pUnit);
+            nSecond = GetTitle(l_pUnit);
+            tName = NameRange_1403AD9A0(reinterpret_cast<const char*>(pName), 9);
+        }
+    }
+    if (nKind != 0)
+        SendName(pClient, l_pUnit->dwUnitId, nKind, nFirst, nSecond, nThird, nFourth, tName);
 }
