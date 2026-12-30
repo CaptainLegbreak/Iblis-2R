@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:06:55Z",
+  "released": "2026-12-30 16:44:04Z",
+  "reason": "the double unlock in the hit and miss branches comes from an early return in Count; what is left is the null test of the gate: the original tests the result first and the gate twice after it, ours hoists the gate's test above the result's (or duplicates the call). Forms of the lock's constructor, its destructor and the condition don't change it",
+  "compiles": 6,
+  "distance": 1006,
+  "last_problem": "sub_0000000140AE4380: ours is 438 bytes, the original is 463",
+  "best": true
+ }
+]
