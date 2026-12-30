@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:30:00Z",
+  "released": "2026-12-30 11:37:36Z",
+  "reason": "PopcornFX explosion node: instructions agree but the original keeps rbx/rbp/rsi in the parameters home slots (frame 0xD0) and the Vector3 above the element; ours pushes and has 0xE8",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x41; moved the static guard's initialiser inline at +0xc0 (54 bytes); padded the loop heads again for their new place; the initialiser at +0xc2 shares the unwind entry around it): sub_00000001405D97E0: ours is 485 bytes, the original is 480",
+  "best": true
+ }
+]
