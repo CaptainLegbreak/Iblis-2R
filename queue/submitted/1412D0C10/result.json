@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412D0C10",
+ "target": "Reader_1412D0C10::sub_00000001412D0C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bytes_1412D0C10::begin, Bytes_1412D0C10::erase, min"
+ ],
+ "functions_verified": [
+  "0x00000001412D0C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1339d07de2972fb61d520ee0a1a7eaa13e6e602c1513000991820801a157b6e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:49:00",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
