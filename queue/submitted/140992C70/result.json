@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140992C70",
+ "target": "sub_0000000140992C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_140992BD0, FT_MulFix, ft_list_get_node_at, FT_List_Find, ft_mem_qalloc, ft_mem_alloc, FT_List_Add, ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x0000000140992BD0",
+  "0x0000000140992C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "720b4edff8315091559e5dc58bda17aa3e9ba26551bef86687216cfeaae9053a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:28:19",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": []
+}
