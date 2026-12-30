@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019BC80",
+ "target": "sub_000000014019BC80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, Tables_14019BC80::Tables_14019BC80, TestTable, GetSlot, CastToOwnType, CanPickUp, std::H$00::?$_Optional_destruct_base::?$_Optional_destruct_base, std::H::?$_Optional_construct_base::?$_Optional_construct_base, std::H::?$optional::?$optional"
+ ],
+ "functions_verified": [
+  "0x000000014019BC80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a5",
+   "callee": "0x00000001401B22F0",
+   "name": "sub_00000001401B22F0",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x7f",
+  "moved the static guard's initialiser inline at +0x97 (54 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "18f335c244f45b9ec0cb296f2b841e8d407c12c3dd2133a8bcdbb02051a4b8a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:39:59",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": []
+}
