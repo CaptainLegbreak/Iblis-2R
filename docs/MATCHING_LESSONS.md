@@ -6397,3 +6397,7 @@ Four passes over some 3,500 released sources, each with one kind of change. What
 - **A list's Add as a member of the {handlers; lock} struct**, not of the list, puts `lea rcx` last in the call's arguments (0x140FE0DB0).
 - **Range-based for that clears bytes over a {size, pointer} view** becomes `lea rax,[r8+rcx]; cmp; cmova` and a memset (0x140C90490).
 - **Sources carried over from an older build** often miss only moved struct offsets (0x1401B6F00: one member 0x38 lower).
+- **An empty macro of a library is `do { } while (0)`, not nothing.** bzip2 built with BZ_NO_STDIO defines `VPrintf` and `AssertD` that way, and the empty loops count in the compiler's weights: with them sendMTFValues
+  (0x140B685A0, 13,958 bytes) went from some 140 lines off to equal at once. Copy a library's own macros letter by letter, the ones that do nothing too.
+- **A parameter that only ever gets one constant** (bzip2's `maxLen`, always 17) isn't passed at all in the image: give the callee one parameter less and set the constant inside (0x140B6C010), and the caller's registers fall into place.
+- **Aliases stop the tool.** `#define mainSort sub_0000000140B6E0A0` and `// iblis: lang:c` keep match.py from seeing which call drops an argument; write the real names and compile as C++.
