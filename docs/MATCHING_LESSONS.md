@@ -6612,3 +6612,23 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - **Arguments read before the first store or after it** tell whether a helper took them by value: `stream->size = args->memory_size` after `stream->base = ...` is stored is no by-value argument.
 - **Jump tables end a function's code.** A script that compares up to the next symbol stops at the first table label in our object ($LN...) but reads the whole function from the image, so every distance is
   wrong by the code after the first `jmp rcx`. Cut both at the table that an ADDR32NB relocation (or the displacement in the image) names. 92 open functions have such tables; two were equal all along.
+
+## Lane 38b, fourth part: results set early, unwound time arithmetic, searches (2r-l38k, 2026-12-30)
+
+- **A result flag set to true before the work** (`bFound = true; *pKind = x; ... return bFound;`) moves the scratch copies from eax to ecx (0x140B96F80).
+- **A time that must stay `(ticks - epoch) * 100` with the offset added after it**, where ours folds the epoch into one constant: the subtraction in a local of its own and one empty loop before the product.
+  Without the loop the local alone gives the unfolded form in a function that takes the file time by pointer (0x140080280, 0x1412E5000) but not once it is inlined (0x140BA18D0).
+- **A callback's `Invoke` through a member function with by-value arguments, inlined**, shares the home of a file time read before it; the same call written on the pointer moved the whole frame by 8 (0x140BA18D0).
+- **A constructor's member written twice** (`: n30(0) { ...; n30 = 0; }`, one store left) keeps constants as immediates where ours used a zero register (0x140BA18D0).
+- **`v.m128_f32[2]` and `_mm_shuffle_ps` for the same element aren't merged**: two shuffles stay two, and the register order changes (0x14085BA90).
+- **A cast helper with the null test inside** (`AsRow(p)` that returns nullptr) moves the target of the `je` (0x140C79C00).
+- **Plain stores that another branch also does are merged into one tail.** Written through `reinterpret_cast<unsigned int&>` in one of the two they stay apart (0x140115DC0).
+- `const unsigned n = nKinds; if (n) { p = pKinds; for ... }` loads the pointer after the count's test (0x140B96DD0).
+- **Getters in the early-return form** (`if (!p || p->nType != 4) return 0; Data* d = p->pData; if (!d) return 0; return d->n;`) give `movzx eax` where the one-condition form gives `movzx edx` (0x1401233F0). In a loop, give the
+  tests of "not an item" and "no data" their own branch each, with the pointer read before the item is stored.
+- **A record copied whole** (`pRecord->tKey = tKey` with a packed 9-byte key) is `movsd` and a byte; three unused bytes after it cleared with memset are `xor eax,eax; mov word; mov byte` (0x140AF2A70). An index that is compared with -1 and
+  then used is an unsigned local read once.
+- **Objects destroyed by a function without /EHsc that inlined a noexcept destructor from a unit with it** (0x140B8BF70, 0x140AC1610): the code comes out equal with `eh:sc`, but the image's table has the EHs flag clear and starts at +0. No source gives
+  that today; `docs/handoff/lane38b/140B8BF70.near.cpp` keeps the source. 0x140AC1EB0, 0x140C08960 and 0x1412A57C0 are of the same kind.
+- **Leave the permuter running longer on a source that is one instruction off.** 0x1401233F0 stood at 11 bytes after 90 seconds and came out after 450, with two processes, while other functions were worked on. Then take the changes back one group of
+  lines at a time as long as the bytes stay equal; of 40 changes two were needed.
