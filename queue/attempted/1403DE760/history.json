@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:32:24Z",
+  "released": "2026-12-30 10:55:05Z",
+  "reason": "registers left (class id, game, stat list), see NOTES.md",
+  "compiles": 74,
+  "distance": 1010,
+  "last_problem": "sub_00000001403DE760: ours is 710 bytes, the original is 697",
+  "best": true
+ }
+]
