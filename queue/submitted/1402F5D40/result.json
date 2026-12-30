@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F5D40",
+ "target": "sub_00000001402F5D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, FindItem_1402F5D40"
+ ],
+ "functions_verified": [
+  "0x00000001402F5D40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x193",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1df",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2d1657fde85a62909f5cd4b128ec0637968705bf369073922a1d505a30ca01e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:57:09",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
