@@ -1,4 +1,4 @@
-// 0x00000001408E5E60  frees the owned entries of the global slot table in [nBegin, nEnd), then drops the shared handle
+// Frees the owned entries of the global slot table in [nBegin, nEnd), then drops the shared handle
 #include <intrin.h>
 
 struct IAllocator
@@ -13,20 +13,18 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
+static IAllocator* g_pAllocator;   // 0x0000000141E3F510
 extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
+static DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
 
 __forceinline IAllocator* GetAllocator()
 {
-    IAllocator* pAllocator = g_0000000141E3F510;
-    if (!pAllocator)
+    if (!g_pAllocator)
     {
-        g_0000000141E3F448.pVtbl = g_000000014169B820;
-        pAllocator = (IAllocator*)&g_0000000141E3F448;
-        g_0000000141E3F510 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return pAllocator;
+    return g_pAllocator;
 }
 
 struct RefCount_14016E960
@@ -52,7 +50,8 @@ struct Handle_140C2B730
         if (pOld && _InterlockedDecrement(&pOld->nUses) == 0)
         {
             pOld->Destroy();
-            if (_InterlockedDecrement(&pOld->nWeaks) == 0)
+            const long nOld = _InterlockedExchangeAdd(&pOld->nWeaks, -1);
+            if (nOld - 1 == 0)
                 pOld->DeleteThis();
         }
     }
@@ -65,6 +64,7 @@ struct Slot_1408E5E60
 };
 
 extern Slot_1408E5E60* g_0000000141D603B0[];   // 0x0000000141D603B0
+// iblis: differs the table holds pointers to these slots; the other units only take its address
 
 struct Owner_1408E5E60
 {
