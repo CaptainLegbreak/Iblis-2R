@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E4B040",
+ "target": "sub_0000000140E4B040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Exp2, Load, Stream"
+ ],
+ "functions_verified": [
+  "0x0000000140E4B040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8d98865088d4327c3042bbcfc44cd3508a8cf964fd8789909db2a33669d7e4cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:23:03",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:49:35Z",
+   "released": "2026-12-23 06:08:02",
+   "reason": "Only compiler scheduling: original loads the count stack argument into r8d once before cmp edx,0x10 and multiplies in the register (imul r8d,edx); ours sinks the load into each branch (imul from memory). Loop body instructions and constants match 454/454.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
