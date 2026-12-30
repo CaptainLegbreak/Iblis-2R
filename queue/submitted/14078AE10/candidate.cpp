@@ -8,7 +8,9 @@ struct Listener_14078AE10
     virtual void Destroy();
     long volatile nRefs;                    // 0x08
     char pad0C[8];
-    unsigned char nFlags;                   // 0x14, bit 2: enabled
+    unsigned short nFlags;                  // 0x14, bit 2: enabled
+
+    bool IsEnabled() const { return (nFlags >> 2) & 1; }
 };
 
 // A deferred call: the listener it belongs to, the context and the function.
@@ -35,14 +37,10 @@ struct PendingArray_14078AE10
     void Resize(unsigned int nNewCount)
     {
         unsigned int nOld = nCount;
-        Pending_14078AE10* pItems = pData;
-        int nDiff = (int)(nNewCount - nOld);
-        if (nDiff < 0)
-        {
-            Pending_14078AE10* p = pItems + (nDiff + (unsigned long long)nOld);
-            for (long long n = -(long long)nDiff; n != 0; --n, ++p)
-                p->~Pending_14078AE10();
-        }
+        Pending_14078AE10* pFirst = pData;
+        unsigned long long nEnd = nOld;
+        for (long long i = (int)(nNewCount - nOld); i < 0; ++i)
+            pFirst[nEnd + i].~Pending_14078AE10();
         nCount = nNewCount;
     }
 };
@@ -68,7 +66,7 @@ void sub_000000014078AE10(Dispatcher_14078AE10* pThis)
     for (unsigned int i = 0; i < pThis->tPending.nCount; ++i)
     {
         Pending_14078AE10* pEntry = &pThis->tPending.pData[i];
-        if (static_cast<bool>((pEntry->pListener->nFlags >> 2) & 1))
+        if (pEntry->pListener->IsEnabled())
             pEntry->pfnCall(pEntry->pContext);
     }
     pThis->tPending.Resize(0);
