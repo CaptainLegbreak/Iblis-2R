@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141308910",
+ "target": "ezOptionParser::reset",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, std::_Container_base0::_Orphan_all, std::_Iterator_base0::_Adopt, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::~?$basic_string, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAPEAXI@Z, ??_GezOptionValidator@@QEAAPEAXI@Z, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::clear, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::size, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::operator[], std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Destroy, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::PEAV?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, ??_GOptionGroup@@QEAAPEAXI@Z, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, std::D::DU?$char_traits::V?$basic_string::V?$_Tmap_traits::?$_Tree::clear, std::D::DU?$char_traits::V?$basic_string::V?$_Tmap_traits::?$_Tree::_Getal, std::D::DU?$char_traits::V?$basic_string::V?$_Tmap_traits::?$_Tree::_Get_scary, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Orphan_ptr, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, PEAVOptionGroup::?$vector::clear, PEAVOptionGroup::?$vector::size, PEAVOptionGroup::?$vector::operator[], PEAVOptionGroup::?$vector::_Destroy, PEAVOptionGroup::?$vector::_Getal, PEAVOptionGroup::V?$allocator::?$_Compressed_pair::_Get_first, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, HPEAVezOptionValidator::V?$_Tmap_traits::?$_Tree::begin, HPEAVezOptionValidator::V?$_Tmap_traits::?$_Tree::end, HPEAVezOptionValidator::V?$_Tmap_traits::?$_Tree::clear, HPEAVezOptionValidator::V?$_Tmap_traits::?$_Tree::_Getal, HPEAVezOptionValidator::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Min, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Orphan_ptr, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, std::$$CBHH::U?$pair::U?$_Tree_node::V?$allocator::?$_Default_allocator_traits::deallocate, std::H::HHU?$less::V?$_Tmap_traits::?$_Tree::clear, std::H::HHU?$less::V?$_Tmap_traits::?$_Tree::_Getal, std::H::HHU?$less::V?$_Tmap_traits::?$_Tree::_Get_scary, std::$$CBHH::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Orphan_ptr, std::$$CBHH::U?$pair::U?$_Tree_node::V?$allocator::?$_Compressed_pair::_Get_first, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::operator++, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator*, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator++, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator==, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator!=, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::operator*, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::operator->, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::operator++, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, $$CBHPEAVezOptionValidator::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, $$CBHPEAVezOptionValidator::PEAU?$pair::?$pointer_traits::pointer_to, std::D::DU?$char_traits::$$CBV?$basic_string::?$pair::~?$pair, ??_G?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@std@@QEAAPEAXI@Z, addressof, addressof, addressof, _Destroy_range, addressof, _Destroy_range, _Destroy_in_place, exchange, _Freenode, exchange, _Freenode, exchange, _Freenode, addressof, destroy, _Freenode0, destroy, _Freenode0, addressof, destroy, _Freenode0, _Destroy_in_place, _Destroy_in_place, _Destroy_in_place"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141308910",
+  "0x0000000141309BC0",
+  "0x0000000141309C20",
+  "0x0000000141309E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "57cae2993225f87b9fbf3e8f40fa07b3e746f5054a6aff77731f52d22cb5f581",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:29:46",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
