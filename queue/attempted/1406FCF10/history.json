@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:34:12Z",
+  "released": "2026-12-30 11:07:28Z",
+  "reason": "341 of 341 bytes, 6 instructions differ by register (NOTES.md)",
+  "compiles": 13,
+  "distance": 7,
+  "last_problem": "sub_00000001406FCF10: 7 byte(s) differ, first at +0x70: ours 42 0c 45 85 c0 0f 88 a1 / original 52 0c 45 85 c0 0f 88 a1",
+  "best": true
+ }
+]
