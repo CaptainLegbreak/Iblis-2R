@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:43:08Z",
+  "released": "2026-12-30 20:37:30Z",
+  "reason": "byte-equal, waits for the entry 0x14099FC40:2 (docs/handoff/lane34c/waiting/1409A0B50.cpp)",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001409A0B50: ours is 1394 bytes, the original is 1391",
+  "best": true
+ }
+]
