@@ -51,5 +51,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:57:46Z",
+  "released": "2026-12-30 12:02:03Z",
+  "reason": "Found: with 'pos = total;' written before 'nElementSize = total - nElementStart;' the shared tail is exactly the original's (872 bytes) and only registers differ: ours has total rax, avail rdx, size r10, len r8->rax; the original total rdx, avail r8, size rax. best.cpp (temporary first) has the right registers but keeps its own 'sub rax,[start]'. Tried on top: steering loops on seven variables at 35 places, goto into the shared store, inline setters, 25 other forms of the two statements.",
+  "compiles": 10,
+  "distance": 1004,
+  "last_problem": "sub_000000014076FB90: ours is 876 bytes, the original is 872"
  }
 ]
