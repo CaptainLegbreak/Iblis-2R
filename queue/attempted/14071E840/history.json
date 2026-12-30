@@ -9,5 +9,16 @@
   "distance": 61,
   "last_problem": "sub_000000014071E840: 61 byte(s) differ, first at +0x19: ours 49 8b e8 48 63 fa 41 0f / original 0f 57 ed 41 0f 10 10 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:55:21Z",
+  "released": "2026-12-30 16:20:40Z",
+  "reason": "19 to 23 instructions differ, all in the numbering of the xmm registers.",
+  "compiles": 5,
+  "distance": 23,
+  "last_problem": "sub_000000014071E840: 23 byte(s) differ, first at +0x1b: ours d2 41 0f 10 28 0f 28 cc / original ed 41 0f 10 10 0f 28 cc",
+  "best": true
  }
 ]

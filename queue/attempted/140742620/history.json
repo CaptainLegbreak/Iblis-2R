@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:28:01Z",
+  "released": "2026-12-30 16:20:40Z",
+  "reason": "22 bytes short: the original keeps the triangle's centre and its normal alive together (xmm8 is saved); ours works the centre out again.",
+  "compiles": 18,
+  "distance": 1022,
+  "last_problem": "sub_0000000140742620: ours is 511 bytes, the original is 533",
+  "best": true
+ }
+]
