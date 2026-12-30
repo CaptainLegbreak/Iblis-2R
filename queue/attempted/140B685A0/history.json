@@ -9,5 +9,15 @@
   "distance": 1027,
   "last_problem": "sub_0000000140B685A0: ours is 13985 bytes, the original is 13958",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:48:35Z",
+  "released": "2026-12-30 15:51:35Z",
+  "reason": "complete: sendMTFValues, published source; the empty VPrintf macros are do { } while (0) as in bzlib_private.h, and that settled the whole 50-item loop. Equal and consistent once argument 0 of 0x140AAD320 is in build/ltcg_dropped_args.json (asked for on 2026-12-30); submit docs/handoff/lane34c/waiting/140B685A0.cpp as it stands then",
+  "compiles": 2,
+  "distance": 1030,
+  "last_problem": "sub_0000000140B685A0: ours is 13988 bytes, the original is 13958"
  }
 ]
