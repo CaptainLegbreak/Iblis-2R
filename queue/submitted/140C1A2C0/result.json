@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1A2C0",
+ "target": "sub_0000000140C1A2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, Text_140C1A2C0::~Text_140C1A2C0, ??_GText_140C1A2C0@@QEAAPEAXI@Z, H::?$Optional::?$Optional, H::?$Optional::~?$Optional, ??B?$Optional@H@@QEBA_NXZ, H::?$Optional::operator*, _K::?$Optional::?$Optional, _K::?$Optional::~?$Optional, ??B?$Optional@_K@@QEBA_NXZ, _K::?$Optional::operator*, UText_140C1A2C0::?$Optional::?$Optional, UText_140C1A2C0::?$Optional::~?$Optional, Overrides_140B89610::Overrides_140B89610, Overrides_140B89610::~Overrides_140B89610, Message_140C1A2C0::set_first, Message_140C1A2C0::set_second, Message_140C1A2C0::set_platform"
+ ],
+ "functions_verified": [
+  "0x0000000140C1A2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1b00444d55394543e9d0f868338e815041fb5f47bb70773bba616830463d1e32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:15:23",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
