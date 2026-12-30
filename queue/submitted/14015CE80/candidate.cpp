@@ -1,4 +1,73 @@
 #include <new>
+// 0x14015C400's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_14015C400 {
+struct Node_14015C400
+{
+    Node_14015C400* pNext;                    // 0x00
+    int nValue;                        // 0x08
+    int nId;                           // 0x0C
+};
+
+struct Map_14015C400
+{
+    unsigned long long nBuckets;       // 0x00
+    Node_14015C400** ppBuckets;               // 0x08
+};
+
+struct Iterator_14015C400
+{
+    Node_14015C400* pNode;
+    Node_14015C400** ppBucket;
+    Node_14015C400** ppEnd;
+
+    Iterator_14015C400(Map_14015C400* pTable) : pNode(0), ppBucket(0), ppEnd(0)
+    {
+        if (pTable->ppBuckets)
+        {
+            ppBucket = pTable->ppBuckets;
+            pNode = *ppBucket;
+            ppEnd = pTable->ppBuckets + pTable->nBuckets;
+            if (pNode <= (Node_14015C400*)0)
+                SkipEmpty();
+        }
+    }
+
+    void SkipEmpty()
+    {
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+        {
+            pNode = *ppBucket;
+            if (pNode)
+                break;
+        }
+    }
+
+    void Next()
+    {
+        if (pNode > (Node_14015C400*)0)
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
+    }
+};
+
+extern Map_14015C400 g_00000001418FC798;   // 0x00000001418FC798
+// iblis: differs the whole map; the other declarations name its first member, the bucket count
+
+
+// Returns the value of the table entry with the given id, or -1.
+// 0x000000014015C400
+static __declspec(noinline) int sub_000000014015C400(int nId)
+{
+    for (Iterator_14015C400 it(&g_00000001418FC798); it.pNode; it.Next())
+    {
+        if (it.pNode->nId == nId)
+            return it.pNode->nValue;
+    }
+    return -1;
+}
+}
+#include <new>
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -41,7 +110,7 @@ struct Unit
     unsigned int flags;                     // 0x124
 };
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 void* GetPlayerData(Unit* pUnit);   // 0x0000000140236970
 
 struct Place_14015CE80
@@ -79,6 +148,7 @@ struct Offer_14015CE80
 #pragma pack(pop)
 struct Offers_14015CE80;
 void sub_00000001401602D0(Offers_14015CE80* pOffers, unsigned long long nCapacity);   // 0x00000001401602D0
+// iblis: differs the array is under the name this unit gives it
 struct Offers_14015CE80
 {
     Offer_14015CE80* pData;                 // 0x00
@@ -93,8 +163,9 @@ struct Offers_14015CE80
         ++nSize;
     }
 };
-bool sub_000000014015CA20(Places_14015CE80* pPlaces);   // 0x000000014015CA20
-int sub_000000014015C400(int nItemId);   // 0x000000014015C400
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) bool sub_000000014015CA20(Places_14015CE80* pPlaces);   // 0x000000014015CA20
+__forceinline int call_14015C400(int a0) { return (int)callee_14015C400::sub_000000014015C400(a0); }
 void sub_000000014015C880(Unit* pItem, Offers_14015CE80* pOffers);   // 0x000000014015C880
 
 inline Unit* GetFirstItem(const D2InventoryStrc* pInventory)
@@ -151,7 +222,7 @@ bool sub_000000014015CE80(Offers_14015CE80* pOffers)
             continue;
         int nItemId = pItem->id;
         if (pItem->flags & 0x200000)
-            nItemId = sub_000000014015C400(nItemId);
+            nItemId = call_14015C400(nItemId);
         const int nNone = -1;
         const int nClassId = pItem->nClassId;
         const int nFileIndex = GetFileIndex(pItem);
