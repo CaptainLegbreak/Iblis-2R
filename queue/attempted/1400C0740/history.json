@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:15Z",
+  "released": "2026-12-30 11:23:36Z",
+  "reason": "controller rumble after Debug 0x14051F280; 4 bytes long: in case 4 the original keeps the last time in r8d and the flag in r11b and tests the time again after the skill's test",
+  "compiles": 8,
+  "distance": 1016,
+  "last_problem": "sub_00000001400C0740: ours is 492 bytes, the original is 476",
+  "best": true
+ }
+]

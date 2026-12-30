@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:04:38Z",
+  "released": "2026-12-30 11:23:36Z",
+  "reason": "constructor after Debug 0x1415DDDD0; equal but for the order of the zero stores of the inline list (+0x88) and the hash table (+0x2A0): the original stores +0x90, +0x88, +0x2B0, +0x98, +0x2A0, +0x2A8, +0x2B8, +0x2C0",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x10d; moved the static guard's initialiser inline at +0x152 (50 bytes); padded the loop heads again for their new place): sub_0000000140601010+0x2b: g_0000000141652260 is marked 0x141652260 but the original uses 0x189601041. That is outside the image:",
+  "best": true
+ }
+]
