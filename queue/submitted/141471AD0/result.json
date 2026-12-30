@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141471AD0",
+ "target": "FlowControl_141471AD0::~FlowControl_141471AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::Release, Shared_141471AD0::~Shared_141471AD0, Text_141471AD0::~Text_141471AD0, Rules_141472430::~Rules_141472430"
+ ],
+ "functions_verified": [
+  "0x0000000141471AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a8e59fc9440202e7cfe096e021a6948afdb63a7c923c49b8f02c38604b653b27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:29:34",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
