@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 11:08:06Z",
+  "released": "2026-12-30 11:13:46Z",
+  "reason": "Logic complete, 489 of 485 bytes. The original saves rdi and never uses it, sends a granularity of zero straight to its fix, and shares one epilogue; a value that died late (a result of the check or of the correction) probably explains all three. Done: 'const int& r = nMaxCount; return r >= 10;' keeps the two tests of the count apart. Tried: codes, texts and out arguments for the check's result, early return and nested forms.",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "Cache_141454520::Cache_141454520: ours is 489 bytes, the original is 485",
+  "best": true
+ }
+]
