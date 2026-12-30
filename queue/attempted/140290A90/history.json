@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:34:36Z",
+  "released": "2026-12-30 05:41:48Z",
+  "reason": "only the clamp in the total frames setter left (16 of 187)",
+  "compiles": 17,
+  "distance": 1004,
+  "last_problem": "sub_0000000140290A90: ours is 660 bytes, the original is 653",
+  "best": true
+ }
+]
