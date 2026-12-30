@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A8920",
+ "target": "std::wstring::append",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, stdext::exception::exception, stdext::exception::~exception, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::~bad_array_new_length, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, wmemset, std::_J::?$numeric_limits::max, std::_Container_base0::_Orphan_all, std::_WG::?$_Char_traits::copy, std::_W::?$_WChar_traits::assign, std::_W::?$_WChar_traits::assign, std::_W::?$allocator::deallocate, std::_W::?$allocator::allocate, std::_W::V?$allocator::?$_Default_allocator_traits::max_size, std::_W::U?$_Simple_types::?$_String_val::_Myptr, std::_W::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::_W::_WU?$char_traits::?$basic_string::max_size, std::_W::_WU?$char_traits::?$basic_string::_Calculate_growth, std::_W::_WU?$char_traits::?$basic_string::_Calculate_growth, std::_W::_WU?$char_traits::?$basic_string::_Getal, std::_W::_WU?$char_traits::?$basic_string::_Getal, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, <lambda_a3050a43f3157934f354774ab3dd2e02>::operator(), _Reallocate_grow_by, _Unfancy, max, _Construct_in_place, min, _Get_size_of_n, addressof, _Voidify_iter, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x00000001405DB460",
+  "0x0000000140751440",
+  "0x0000000140751460",
+  "0x00000001407514A0",
+  "0x0000000140751510",
+  "0x0000000140751530",
+  "0x0000000140751550",
+  "0x0000000140751570",
+  "0x00000001412A8920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "57dda4efb24c6e62e30c4da61762eb92041ad38d1717cbcca28c820eb9e7b16f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:43:47",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:55:19",
+   "released": "2026-12-19 23:18:52",
+   "reason": "body matches; only the register save layout differs (r12 pushed vs saved lazily), 374 vs 372",
+   "compiles": 13,
+   "distance": 1002,
+   "last_problem": "sub_00000001412A8920: ours is 374 bytes, the original is 372",
+   "best": true
+  }
+ ]
+}
