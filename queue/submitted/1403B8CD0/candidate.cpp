@@ -125,6 +125,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 
 
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
+// iblis: differs the same object under the type this unit uses
 D2TxtRecord_0000000140254330* sub_0000000140254330(unsigned char nVersion, unsigned int nClassId);   // 0x0000000140254330
 void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, uint32_t dwFrame, void* pArg5, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 struct Quest;
