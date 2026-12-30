@@ -66,7 +66,7 @@ void sub_00000001405F7FA0(Widget* panel, void* event);   // 0x00000001405F7FA0
 void sub_000000014019E490(Widget* pPanel, void* pEvent);   // 0x000000014019E490
 void sub_000000014019E320(Widget*, Unit*);   // 0x000000014019E320
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 bool sub_000000014015BF20();   // 0x000000014015BF20
 void sub_000000014015C570();   // 0x000000014015C570
 void sub_00000001400909B0(int, int);   // 0x00000001400909B0
