@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "sub_0000000140E6CDD0: ours is 188 bytes, the original is 197",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:52:48Z",
+  "released": "2026-12-30 11:57:33Z",
+  "reason": "the 2-byte zero at +8 is an immediate and comes after the flag; one or the other so far",
+  "compiles": 7,
+  "distance": 9,
+  "last_problem": "sub_0000000140E6CDD0: 22 byte(s) differ, first at +0xa1: ours 33 c9 c7 40 10 06 00 00 / original c7 40 10 06 00 00 00 c7",
+  "best": true
  }
 ]

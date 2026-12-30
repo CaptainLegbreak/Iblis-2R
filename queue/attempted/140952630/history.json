@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Array_140952630::sub_0000000140952630: ours is 318 bytes, the original is 319",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:52:48Z",
+  "released": "2026-12-30 11:57:33Z",
+  "reason": "only the vtable of the last Free call is in r8 in the image, rax here",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "Array_140952630::sub_0000000140952630: ours is 318 bytes, the original is 319"
  }
 ]

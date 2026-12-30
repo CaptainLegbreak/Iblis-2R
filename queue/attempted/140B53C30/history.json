@@ -29,5 +29,15 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x1af7e4206. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:52:48Z",
+  "released": "2026-12-30 11:57:33Z",
+  "reason": "without the volatile: the result goes to ecx and 122 to eax in the image, ours keep eax and use ecx",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x1af7e4206. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
