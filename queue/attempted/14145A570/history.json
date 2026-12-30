@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 11:08:06Z",
+  "released": "2026-12-30 11:18:51Z",
+  "reason": "Logic complete, 600 of 597 bytes with tls:exe; every instruction is there. Left: the original keeps the clock's time at [rsp+30h] and saves three registers in the frame, not in the arguments' home slots (as if three 8-byte values that died late had them), and the set iterator's rax and rcx are swapped. Tried: range-for, iterators with ++ before and after, for_each and lambdas, time as classes with operators, optional forms.",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x72 (47 bytes); moved the static guard's initialiser inline at +0x8d (47 bytes); padded the loop heads again for their new place; the initialiser at +0x78 shares the unwind entry around it): Batcher_14145A570::sub_000000014145A570",
+  "best": true
+ }
+]
