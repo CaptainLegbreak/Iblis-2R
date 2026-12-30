@@ -6308,3 +6308,25 @@ From the PopcornFX flag reader and writer (0x140F932E0, 0x140F92FD0), 0x14007CA8
   search only, match that, then put the argument back: match.py compiles without it by itself when the table has the entry (0x14043F4C0).
 - **-1 as `int` and as `unsigned int`** are one shared constant or two: with `int` the compiler kept the -1 of two calls in a register for the owner checks too.
 - `nBase + Bonus()` with `const int nBase` read first, against `nLevel += Bonus()`, swaps which of two saved registers a parameter gets.
+
+## The game server's units, messages and lists (2r-l41k, 2026-12-30)
+
+From 0x1402DF330, 0x1402EE5F0, 0x14030F130, 0x140301040, 0x140303A10, 0x1403168C0, 0x1403165B0, 0x140379890, 0x1402F5F30 and some forty more in D2Game and D2Common.
+
+- **Try `// iblis: std:c++17` before anything about registers.** Twice in one day it was the whole rest (20 of 278 lines in 0x1402F5F30) after an hour of helper forms.
+- **Read the Debug build's callees too, not only the function.** Its small helpers show the out-parameters, the asserts and the order of the stores: room clients come through two out-parameters after a range-based loop
+  over the container (0x1403168C0), monster data is filled in the order of the Debug helper (0x1403165B0).
+- **An assert that vanishes still counts.** `D2_ASSERT(pCoords)` on the address of a local leaves no code, but without it the compiler read two ints as one qword. The same shape as a loop that vanishes, with a real reason.
+- **Range-based for over a list member** (`for (const Entry& t : pGame->tEntries)`) keeps the end pointer in the stack slot or register that a hand-written `pEnd` loses.
+- **A flag parameter keeps a load early.** `GetMonsterLevel(nVersion, nLevel, nDifficulty, nVersion != 1)` loads the version before the branch; testing the version inside the helper moves the load down.
+- **What a waiting call keeps** (0x1402FC860 and its three brothers): the closure is made as a local or a lambda and forwarded; the vtable goes in after the kept values (`new (p + 8) T(t); *(void***)p = vtbl;`) when those are copied
+  as registers, before them when they are copied with memcpy.
+- **`memcpy(&tMessage, pMessage, nSize)` after the assert on `nSize`** gives the stack cookie and keeps the parameters' home slots free; a fixed size doesn't.
+- **A reference to the message local** (`Message tStorage; memcpy(&tStorage, ...); const Message& t = tStorage;`) puts it above the other locals, next to the cookie.
+- **Constructor order decides separate stores or one constant.** `: pData(aInline), nCapacity(n) { nCount = 0; }` stores three fields one by one; count and capacity next to each other become one 16-byte constant.
+- **`const unsigned int&` for a packed cell** (`Point(const unsigned int& n) : X(n), Y(n >> 16)`) reads X from the message again at its use; by value the compiler keeps it in a register over the calls.
+- **`if (!p) return ~0u; return p->dwUnitId;`** gives `test; jne; mov eax,-1; jmp`, the conditional expression and the local set to -1 first give a preset register.
+- **An array header with `if (p) n = new ...; ` written as `p ? new (p) T(...) : nullptr`** clears the register on the failing path only.
+- **Give a dropped argument that would keep a value alive a constant.** With the townsperson passed as the unused argument of 0x14031F470 one more register was saved; nullptr, and a comment that the value isn't known, gave the rest at once.
+- **Seed rolls**: high half first, then low, then `return pSeed->nLowSeed`; through the Debug build's form the second roll reads the seed again, as retail does. The limited roll returns `unsigned` where its result is only added.
+- **Class ids and lists**: `inline int UNITS_GetClassId(p) { return p ? p->dwClassId : -1; }` in the argument of an inlined table search loads the id once before the loop.
