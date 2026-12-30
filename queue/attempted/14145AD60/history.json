@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "Tree_14E9390::sub_000000014145AD60: ours is 357 bytes, the original is 359",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 10:14:12Z",
+  "released": "2026-12-30 10:21:58Z",
+  "reason": "357 vs 359 B: all equal but rsi and r14 swapped (result pointer and slot pointer). Now written with an inline Find returning {node, slot} and an inline Link; result as a hidden pointer, an explicit pointer, named locals and empty loops on the slot change nothing.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "Set_14145AD60::sub_000000014145AD60: ours is 357 bytes, the original is 359"
  }
 ]
