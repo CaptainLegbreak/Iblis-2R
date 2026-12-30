@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406FE180",
+ "target": "sub_00000001406FE180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, IntArray_1406FE5A0::IntArray_1406FE5A0, IntArray_1406FE5A0::~IntArray_1406FE5A0, IntArray_1406FE5A0::GetCount, IntArray_1406FE5A0::Pop, ??__Eg_0000000141577DE0@@YAXXZ, ??__Eg_0000000141577FA0@@YAXXZ, ??__Eg_0000000141577FB0@@YAXXZ, Add, Min, Max, Cross, Abs, Rotate, MakeTransform, Bounds_1406FE180::GetCenter, Bounds_1406FE180::GetExtent, Overlaps, CastInput_1406FE180::GetRay, Node_1406FE180::IsLeaf, Callback_1406FE180::operator(), CrossAbs, IsAnyGreater, IsLess"
+ ],
+ "functions_verified": [
+  "0x00000001406FE180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "22399de8b8fd9dd733855bd36add8edff721e36ac9d0ff43b9efa2f24636baa1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:42:23",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
