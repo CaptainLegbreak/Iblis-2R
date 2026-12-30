@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E1580",
+ "target": "MONSTERUNIQUE_UMod2_HealthBonus",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MONSTERS_GetData, MONSTERS_GetInfo, MONSTERS_CheckTypeFlag, MONSTERS_SetInfo, MONSTERUNIQUE_SetTier"
+ ],
+ "functions_verified": [
+  "0x00000001403E1580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1ce98cfb908ccef234d239c93a1c4b176d411a2ffc7befcc45753b283e0ce5ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:03:13",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:32:40",
+   "released": "2026-12-17 11:37:22",
+   "reason": "Four probes234 then247/256. Ordinary56B aggregate snapshot reproduces entire unusual SIMD/stack tail, labelled fiftharg volatile capture restores nativeframe. Remaining9B merged noflag/invalidmonster speedcall arms vsnative3calls; actualCodexflagquery inert.",
+   "compiles": 4,
+   "distance": 1009,
+   "last_problem": "sub_00000001403E1580: ours is 247 bytes, the original is 256",
+   "best": true
+  },
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:07:54Z",
+   "released": "2026-12-24 03:11:48Z",
+   "reason": "three-call speed shape still merged to two; five more shapes tried, NOTES.md",
+   "compiles": 8,
+   "distance": 1009,
+   "last_problem": "sub_00000001403E1580: ours is 247 bytes, the original is 256"
+  }
+ ]
+}
