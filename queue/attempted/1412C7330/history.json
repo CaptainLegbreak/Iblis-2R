@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001412C7330: ours is 102 bytes, the original is 103",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:41Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "eh:sc leaves only a nop after __std_exception_destroy",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001412C7330: ours is 102 bytes, the original is 103"
  }
 ]

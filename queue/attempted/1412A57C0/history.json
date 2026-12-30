@@ -19,5 +19,15 @@
   "compiles": 95,
   "distance": 1001,
   "last_problem": "??_GExc_1412A57C0@@UEAAPEAXI@Z: ours is 103 bytes, the original is 102"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:41Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "eh:sc leaves only a nop after __std_exception_destroy",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001412A57C0: ours is 102 bytes, the original is 103"
  }
 ]

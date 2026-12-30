@@ -20,5 +20,16 @@
   "distance": 1007,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x23; moved the static guard's initialiser inline at +0x6c (47 bytes); moved the static guard's initialiser inline at +0x86 (51 bytes); the initialiser at +0x67 shares the unwind entry around it): sub_0000000140114C80: ours is 301 bytes, the original i",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:41Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "the thread offset 18h in esi: not reached",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x6c (47 bytes); moved the static guard's initialiser inline at +0x86 (51 bytes); the initialiser at +0x6e shares the unwind entry around it): sub_0000000140B3AC60: ours is 107 bytes, the original is 105",
+  "best": true
  }
 ]

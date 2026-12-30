@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140061F80: ours is 167 bytes, the original is 148",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:12:50Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "std:c++17 leaves 7 instructions",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000140061F80: ours is 152 bytes, the original is 148"
  }
 ]

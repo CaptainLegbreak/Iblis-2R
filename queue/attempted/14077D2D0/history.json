@@ -29,5 +29,15 @@
   "compiles": 16,
   "distance": 1004,
   "last_problem": "SmallArray_14077D620::Assign+0x51: sub_000000014077D500 is marked 0x14077d500 but the original uses 0x112b2dd26. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:12:50Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "std:c++17 leaves 7 instructions",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "SmallArray_14077D620::Assign: ours is 270 bytes, the original is 266"
  }
 ]

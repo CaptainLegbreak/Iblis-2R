@@ -19,5 +19,15 @@
   "distance": 1023,
   "last_problem": "Tracks_14076F030::ParseTrackEntry: ours is 1909 bytes, the original is 1932",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:12:50Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "std:c++17 leaves 10 instructions",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Tracks_14076F030::ParseTrackEntry+0x6bf: g_0000000141668540 is marked 0x141668540 but the original uses 0x188873e7c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo"
  }
 ]

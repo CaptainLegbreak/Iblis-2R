@@ -4,7 +4,7 @@ struct IListener_140886920
     virtual void OnClear(void** ppOwner);   // 0x08
 };
 
-extern unsigned long long g_0000000141C1DB28;   // 0x0000000141C1DB28, bit 0 set: pointer to the listener, else the listener itself
+static unsigned long long g_0000000141C1DB28;   // 0x0000000141C1DB28, bit 0 set: pointer to the listener, else the listener itself
 
 struct Item_140886920
 {

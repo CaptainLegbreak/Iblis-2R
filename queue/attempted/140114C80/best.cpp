@@ -1,3 +1,4 @@
+// iblis: tls:exe
 inline void* operator new(unsigned long long nSize, void* pWhere) noexcept { return pWhere; }
 
 struct IAllocator_415AEB00

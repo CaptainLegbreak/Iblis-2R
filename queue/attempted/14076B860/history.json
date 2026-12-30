@@ -19,5 +19,15 @@
   "distance": 19,
   "last_problem": "Atom_14076B860::ParseDisplay: ours is 633 bytes, the original is 643",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:12:50Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "std:c++17 leaves 8 instructions",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Atom_14076B860::ParseDisplay+0x13c: sub_0000000140771800 is marked 0x140771800 but the original uses 0x18601fda0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look t"
  }
 ]

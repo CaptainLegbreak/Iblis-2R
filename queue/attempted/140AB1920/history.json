@@ -30,5 +30,15 @@
   "compiles": 2,
   "distance": 1005,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x10; moved the static guard's initialiser inline at +0x31 (61 bytes); padded the loop heads again for their new place): Holder_140AB1920::~Holder_140AB1920: ours is 134 bytes, the original is 129"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:41Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "tls:exe with eh:sc is one register away: the thread offset in ecx",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x2a (61 bytes); padded the loop heads again for their new place): Holder_140AB1920::~Holder_140AB1920: ours is 134 bytes, the original is 129"
  }
 ]

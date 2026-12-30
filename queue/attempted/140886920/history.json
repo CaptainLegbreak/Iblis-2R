@@ -20,5 +20,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140886920: ours is 119 bytes, the original is 120",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:03:53Z",
+  "released": "2026-12-30 11:28:20Z",
+  "reason": "std:c++17 with every global static leaves 4 instructions",
+  "compiles": 1,
+  "distance": 26,
+  "last_problem": "sub_0000000140886920: 26 byte(s) differ, first at +0x14: ours 41 80 e0 01 74 09 48 f7 / original f6 c2 01 74 09 48 8b c2",
+  "best": true
  }
 ]
