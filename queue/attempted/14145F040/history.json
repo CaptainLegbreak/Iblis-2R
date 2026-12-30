@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 20:48:09Z",
+  "released": "2026-12-30 21:19:37Z",
+  "reason": "Two instructions off (makes the telemetry worker and starts its thread; source attached): in the worker constructor the image has `imul rax,rax,0F4240h` with `lea rcx,[r14+70h]` (this of the next callable) moved up before the `shr edx,5` of the maximum; ours has `imul rcx,rax` and the lea after. Everything else is equal: static allocator pointer, a cookie because the name is ended through a char*, a base class for the runner. A 64-bit result of the maximum gives `imul rax,rax` but costs a `mov ecx,edx` or a branch. Tried chrono, structs by value and by reference, seven forms of the callable constructor, settings as a member struct, climb.py and 4000 permuter edits.",
+  "compiles": 12,
+  "distance": 22,
+  "last_problem": "Service_14145F040::sub_000000014145F040: 22 byte(s) differ, first at +0x110: ours c1 ea 05 3b d0 0f 43 c2 / original 49 8d 4e 70 c1 ea 05 3b",
+  "best": true
+ }
+]
