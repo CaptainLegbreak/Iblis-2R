@@ -168,6 +168,9 @@ How it works:
   only the two setups and what they move are left. (2) `0x000000014106EE40` argument 2 (r8) and `0x000000014106F000` argument 2 (r8): neither body reads r8 before its first call, and 0x14106F160, the one caller of both, doesn't set it
   (the `shr r8, 0x38` before 0x14106F25C belongs to the hash). 0x14106F160 waits in queue/attempted. (3) `0x0000000140AEF300` arguments 1 (rdx) and 3 (r9): not read before the first call, and 7 of its 9 call sites leave both or
   one of them unset (0x140AE2EC4, 0x140AE46D1, 0x140AEE515, 0x140AF9DDC, 0x140AF9F2F, 0x140AFA022, 0x140AFA2E9); at 0x140AFA59F and 0x140AFA5D9 (in 0x140AFA500) rdx is written shortly before, please look at those two. 0x140AFA290 waits.
+- 2026-12-30 11:55, 2r-l34k, `argument` (build 91923): `0x00000001402A14E0` argument 0 and `0x00000001402A1580` argument 0 (rcx, the memory pool of the original source). Neither callee reads rcx before it writes it
+  (0x1402A14F4 `lea rcx`, 0x1402A15C7 `mov ecx`). None of the seven call sites of the first (five in 0x1402A1580, two in 0x1402A1700) and of the two of the second (both in 0x1402A1700) sets rcx; at the later
+  ones a call before them has destroyed it. With nullptr for both, 0x1402A1700 (492 bytes, DRLGPRESET_SpawnMapRivers) is byte-equal; source in queue/attempted/1402A1700.
 - 2026-12-25 05:05, 2r-l34k, `argument` (build 91923): argument 10 (the eleventh, on the stack) of `0x0000000140284430` (adds a value to an item's stat; matched, with ten parameters, and its sibling 0x140284210 with the
   eleventh is in the table). Three callers that call nothing else with stack arguments keep room for it: 0x1402863A0 has 0x60 bytes below one saved register where ten arguments need 0x50, and 0x140284CB0 and 0x140284EA0
   have 0x68 with one saved register at [rsp+60h] where ten need 0x58. None of them sets the slot. With it declared and 0 passed all three are byte-equal (157, 487 and 487 bytes; they wait in queue/attempted). It should also
