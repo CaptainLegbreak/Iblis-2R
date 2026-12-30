@@ -41,13 +41,14 @@ void sub_0000000140777760(RefArray_140777760* pArray)
 {
     if (pArray->pData)
     {
-        RefCounted_140777760** pEnd = pArray->pData + pArray->nCount;
-        for (long long i = -(int)pArray->nCount; i < 0; ++i)
+        unsigned int nCount = pArray->nCount;
+        RefCounted_140777760** pEnd = pArray->pData + nCount;
+        for (long long i = -(int)nCount; i < 0; ++i)
             Release_140777760(pEnd[i]);
-        if (pArray->pData)
-        {
-            Free_140777760(pArray->pData);
-            pArray->pData = nullptr;
-        }
+    }
+    if (pArray->pData)
+    {
+        Free_140777760(pArray->pData);
+        pArray->pData = nullptr;
     }
 }
