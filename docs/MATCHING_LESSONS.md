@@ -6598,6 +6598,21 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - A one-byte difference in a jump's target: a statement belongs inside or outside the `if` (0x1400A58C0), or an empty loop between two loops (0x1405959A0, 0x140898BE0).
 - A std::deque in the image: copy MSVC's iterator shape (block index, `--end()`, the element in one expression) (0x141299850).
 - Compare the open functions with everything matched since the last look (opcode groups of four, registers and constants left out). Many leftovers got a solved neighbour in the meantime.
+- **Text comparison is a method of a two-word view, taken by value** (Dec 30; 14 functions, among them seven heap
+  managers of 504 bytes and three key lookups). `int TextView::Compare(TextView tOther) const` that calls
+  `CompareText(pText, nLength, tOther.pText, tOther.nLength)`, with `nCompare = nLeft; if (nRight < nLeft) nCompare = nRight;`
+  and `return (int)(nLeft - nRight);`. The registers follow from it. When the original reads the other side's length again
+  for the last subtraction, take that side by `const TextView&`. Example: 0x140853940, 0x1408AF430, 0x140B9EDB0.
+- A kind test that the original does with `lea eax, [rcx-3]; cmp eax, 2` and two separate compares after it was written
+  `kind == 3 || kind == 4 || kind == 5`, not as a range or a switch (0x140B9EDB0).
+- A string's destructor frees a local copy: `char* const pMemory = pData; Allocator()->Free(pMemory);`. With `Free(pData)`
+  the text is read again after the call (0x140C007E0: one line, from 20 differences to one).
+- A string local under /EHsc: the original's destructor is `noexcept(false)`, returns early when the memory isn't its own
+  and has an empty scope object in it (see 0x140AA97D0): no `nop` after the last call, and the out-of-line copy equals
+  0x14005FB00. Together with the parameter kept in a small class (`ParamHold`), which frees its argument slot, that gave
+  0x140AA8520; early returns instead of a result variable set the last two registers.
+- An insert into a tree or hash table that gives a pair: look at the type the node holds first. Ports of solved neighbours
+  mostly differ in the element's size or type (0x140BB2350, 0x140E2AD70, 0x14110D830 and 0x1408C1D00 took one edit each).
 
 ## A library built from its own sources, second part: FreeType's switches, and functions with jump tables (2r-l34k, 2026-12-30)
 
