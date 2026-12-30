@@ -422,6 +422,10 @@ How it works:
 - 2026-12-30 20:52, 2r-l42k, `argument` (build 91923): `0x0000000140E686A0` argument 2 (r8, the first after the object and the result). Its one call site, in 0x140E666C0, sets rcx, rdx, r9 and [rsp+0x20] and leaves
   r8 as 0x140E66870 left it; the body (open) writes r8 (`xor r8d,r8d` at 0x140E68703) before any read. What it was is not known, so the source passes nullptr. With the entry 0x140E666C0 (153 bytes) is byte-equal:
   `docs/handoff/lane42/waiting/140E666C0.cpp`.
+- 2026-12-30 22:35, 2r-l35k, `argument`, one entry (build 91923): `0x000000014098CD10` argument 3 (r9), counter_masks of FreeType's psh_hint_table_init(table, hints, hint_masks, counter_masks, memory). The published
+  source marks it FT_UNUSED. The verified body only stores r9 to its home slot at entry (+0x5) and writes over that slot at +0xC2 before its first read (+0xE2). Its only two calls (0x14098DAA8 and 0x14098DAC6, both in
+  0x14098D670) set rcx, rdx, r8 and the fifth argument and not r9. Waits for it: psh_glyph_init, 0x14098D670 (1,149 bytes), equal with the entry added locally, source in docs/handoff/lane35b/waiting/14098D670.cpp
+  (it passes NULL there and says so, because the tool can't take a register argument out when a later one is on the stack).
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
