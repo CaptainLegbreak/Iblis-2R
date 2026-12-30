@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014020D2B0",
+ "target": "sub_000000014020D2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2StatsArrayStrc::begin, D2StatsArrayStrc::end, FindStat, STATLIST_GetStatsArray, STATLIST_GetOwner"
+ ],
+ "functions_verified": [
+  "0x000000014020D2B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x327",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x34d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7ee7f01e8da4de5a189b6ae02bd7d092f3c09d0ebde22ca7fab9b790564c48fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:06:17",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
