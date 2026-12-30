@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:40:00Z",
+  "released": "2026-12-30 15:55:27Z",
+  "reason": "equal once 0x140AA0BC0's body is in the unit; that one is 2 bytes off (NOTES.md)",
+  "compiles": 16,
+  "distance": 18,
+  "last_problem": "sub_0000000140AA0BC0: ours is 159 bytes, the original is 243",
+  "best": true
+ }
+]
