@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140236FE0",
+ "target": "D2UnitStrc::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140236FE0::ReleaseWeak, Holder_140236FE0::Release, Holder_140236FE0::Reset, Holder_140236FE0::operator=, Weak_140236FE0::Weak_140236FE0, Weak_140236FE0::~Weak_140236FE0, Weak_140236FE0::Swap, Weak_140236FE0::operator=, Move, ClassId_140236FE0::operator=, Mode_140236FE0::operator=, Move"
+ ],
+ "functions_verified": [
+  "0x0000000140236FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e2f5791dc0bead1bc40fd038e2395c23e7f1a2952d39ad3ed0252a3a5068e72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:14:00",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
