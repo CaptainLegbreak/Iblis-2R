@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:33:07Z",
+  "released": "2026-12-30 10:37:37Z",
+  "reason": "near: only the loop's table pointer, r9 for the original's r8 (3 bytes); bool, byte, struct and enum forms of the third parameter and asmclimb changed nothing",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_00000001400C1C10: ours is 457 bytes, the original is 450",
+  "best": true
+ }
+]

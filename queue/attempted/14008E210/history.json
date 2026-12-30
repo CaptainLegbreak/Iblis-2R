@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:40:47Z",
+  "released": "2026-12-30 10:37:37Z",
+  "reason": "near: registers (an extra r12); 0x140478A70 probably has a dropped fifth stack argument",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_000000014008E210: ours is 410 bytes, the original is 408",
+  "best": true
+ }
+]

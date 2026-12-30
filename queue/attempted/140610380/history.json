@@ -19,5 +19,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140610380: ours is 288 bytes, the original is 295",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:33:09Z",
+  "released": "2026-12-30 10:37:37Z",
+  "reason": "near: 45 instructions differ, registers and order",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_0000000140610380: ours is 289 bytes, the original is 295"
  }
 ]
