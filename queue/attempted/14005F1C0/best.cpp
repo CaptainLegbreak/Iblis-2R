@@ -53,7 +53,14 @@ __forceinline void OsPathStripFilename(char* szPath)
     }
     if (pEnd != szPath)
     {
-        char* pRoot = szPath + sub_0000000140B3B480(szPath);
+        // non-original: a struct of one member; it decides which register the value is kept in.
+        struct Kept_pRoot
+        {
+            char* v;
+        };
+        Kept_pRoot tPRoot;
+        tPRoot.v = szPath + sub_0000000140B3B480(szPath);
+        char*& pRoot = tPRoot.v;
         if (pEnd < pRoot)
         {
             *pRoot = 0;

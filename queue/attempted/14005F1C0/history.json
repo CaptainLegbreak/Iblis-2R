@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_000000014005F1C0: ours is 494 bytes, the original is 489",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:15:45Z",
+  "released": "2026-12-30 15:17:20Z",
+  "reason": "byte-equal; waits for the entries 0x14074F2F0 argument 0 and 0x140B3B3D0 argument 0 in the dropped-argument table (request in verifier-requests.md)",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): LOG_SetFolder, OsPathStripFilename, OsGetExeFolder, OsRequestDxDiag",
+  "best": true
  }
 ]
