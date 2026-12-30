@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E1D70",
+ "target": "Holder_1408E1D70::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResourceRef_1408E13E0::ResourceRef_1408E13E0, ResourceRef_1408E13E0::ResourceRef_1408E13E0, ResourceRef_1408E13E0::~ResourceRef_1408E13E0, RefCount_1408E1B00::AddUse, Shared_1408E1D70::Shared_1408E1D70, OwnerRef_1408E1D70::OwnerRef_1408E1D70, ResourcePointer_1408E1D70::ResourcePointer_1408E1D70, ??_GObject_1408E1A70@@QEAAPEAXI@Z, Load_1408E1D70, Lambda_1408E1D70::Lambda_1408E1D70, Lambda_1408E1D70::~Lambda_1408E1D70"
+ ],
+ "functions_verified": [
+  "0x00000001408E1D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cfbdae2a558fa8345d6e6573047ab8bf5fa788d1e782f904e7b0ff7c8807d9fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:41:01",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
