@@ -1,8 +1,6 @@
 // Makes a shared string out of multi-byte text: room for as many characters as bytes, converted, then cut to the length
 // that came out. No text, or none that converts, gives the shared empty string.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedIncrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedIncrement)
+#include <atomic>
 
 typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
 extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
@@ -12,7 +10,7 @@ void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
-    long volatile nRefs;   // 0x08
+    std::atomic<int> nRefs;   // 0x08
 };
 class RefObject_000000014152BD40;
 extern RefObject_000000014152BD40* g_0000000141D3BC30;   // 0x0000000141D3BC30
@@ -54,12 +52,12 @@ struct SharedRef_00000001405A5060
     __forceinline SharedRef_00000001405A5060(const SharedRef_00000001405A5060& tOther) : pShared(tOther.pShared)
     {
         if (pShared)
-            _InterlockedIncrement(&pShared->nRefs);
+            pShared->nRefs++;
     }
     __forceinline SharedRef_00000001405A5060(StringData_14078B910* p) : pShared(p)
     {
         if (pShared)
-            _InterlockedIncrement(&pShared->nRefs);
+            pShared->nRefs++;
     }
     __forceinline static void Delete(Shared_00000001405A5060* pMemory)
     {
@@ -71,31 +69,29 @@ struct SharedRef_00000001405A5060
     }
     __forceinline ~SharedRef_00000001405A5060()
     {
-        if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
+        if (pShared && pShared->nRefs-- == 1)
             Delete(pShared);
     }
 };
 
-struct View_14078BA70
+// The string under construction: a reference with something more behind it that this function never uses. The image keeps
+// it in 16 bytes of its frame, where a lone reference would go to a home slot.
+struct Builder_14078BA70 : SharedRef_00000001405A5060
 {
-    const char* p;
-    unsigned int n;
+    int nUnk08;
+
+    __forceinline Builder_14078BA70(const wchar_t* szText, unsigned int nLength) : SharedRef_00000001405A5060(szText, nLength) {}
 };
-struct Conv
-{
-    View_14078BA70 v;
-    __forceinline unsigned int Run(wchar_t* o, unsigned int m) const { return sub_000000014078B330(o, m, v.p, v.n); }
-};
+
 // 0x000000014078BA70
 SharedRef_00000001405A5060 sub_000000014078BA70(const char* pText, unsigned int nText, unsigned int nMax)
 {
-    const Conv v = { { pText, nText } };
     if (nMax)
     {
-        SharedRef_00000001405A5060 tNew(nullptr, nMax);
+        Builder_14078BA70 tNew(nullptr, nMax);
         if (tNew.pShared)
         {
-            const unsigned int nWritten = v.Run(tNew.pShared->GetText(), nMax);
+            const unsigned int nWritten = sub_000000014078B330(tNew.pShared->GetText(), nMax, pText, nText);
             if (nWritten)
             {
                 if (nWritten != nMax)
