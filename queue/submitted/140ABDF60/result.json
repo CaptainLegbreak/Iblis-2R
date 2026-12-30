@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ABDF60",
+ "target": "sub_0000000140ABDF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14355B420::sub_000000014355B420, dbg_14355A8E0::sub_000000014355B420, dbg_14355A8E0::sub_000000014355A8E0, dbg_14355A9F0::sub_000000014355A9F0, dbg_14355EFC0::Object_14355EFC0::sub_000000014355EFC0, dbg_14355EFC0::sub_000000014355A8E0, dbg_14355EFC0::sub_000000014355A9F0, dbg_143549240::Object_143549240::sub_0000000143549240, dbg_143552CD0::sub_0000000143549240, dbg_143552CD0::sub_0000000143552CD0, dbg_14355C970::Object_14355C970::sub_000000014355C970, dbg_14355B460::sub_000000014355B460, dbg_14355B230::sub_000000014355B460, dbg_14355B230::sub_000000014355B230, dbg_14055F300::sub_000000014055F300, dbg_14055FA70::sub_000000014055FA70, dbg_14355F0B0::sub_000000014055F300, dbg_14355F0B0::sub_000000014055FA70, dbg_14355F0B0::_bcObjectPoolBase::Call_sub_0000000140B4DDE0, dbg_14355F0B0::sub_000000014355F0B0, dbg_14355EF80::sub_000000014355B230, dbg_14355EF80::sub_000000014355F0B0, dbg_14355EF80::sub_000000014355EF80, std::H$03::?$_Atomic_storage::load, dbg_14355F270::sub_000000014355F270, dbg_14355F4C0::sub_000000014355F4C0, dbg_14355F8E0::sub_000000014355F8E0, dbg_14355F940::sub_000000014355F940, Object_14355EFC0::sub_000000014355EFC0, Call_sub_0000000140AB3C20, Call_sub_0000000140ABA850, sub_0000000143552CD0, sub_000000014355C970, sub_000000014355EF80, sub_000000014355F270, sub_000000014355F4C0, sub_000000014355F8E0, sub_000000014355F940, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140ABDF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "91387487239eb831511065ca010616e635ba869e3a1b61bb42a2adac579977dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:30:27",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 10:42:40",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but std::atomic<int> at +0x88 of the pool (this+0x130) has no locked write to support it, and the original's 0x140B4DDE0 changes that same field with a plain dec at 0x140B4DDF7. Read it as an ordinary int and resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
