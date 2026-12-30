@@ -20,5 +20,15 @@
   "distance": 1003,
   "last_problem": "Store_14075A9E0::sub_000000014075A9E0: ours is 475 bytes, the original is 480",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:06:51Z",
+  "released": "2026-12-30 21:17:33Z",
+  "reason": "ten instructions off: the reload of the reference count after the compare-exchange loop is in both exits in the image, after the merge in ours",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "Store_14075A9E0::sub_000000014075A9E0: ours is 475 bytes, the original is 480"
  }
 ]

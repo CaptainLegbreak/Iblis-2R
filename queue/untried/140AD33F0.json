@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-27 09:01:07Z",
   "reason": "calls 0x140AB7BF0, whose dropped argument 1 is proved but not reviewed"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "time": "2026-12-30 21:17:33Z",
+  "reason": "about 24 instructions off, register choice"
  }
 ]

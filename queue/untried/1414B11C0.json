@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 13:20:56Z",
   "reason": "controller output report with merged struct stores; not attempted"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "time": "2026-12-30 21:17:33Z",
+  "reason": "keyboard and overlay table loop that calls the open 0x1414B26D0; no source written yet"
  }
 ]

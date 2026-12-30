@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 05:21:52Z",
   "reason": "game session code next to the stb block (inlined hash lookup + LTCG register conventions); giving back to stay on stb_image"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "time": "2026-12-30 21:17:33Z",
+  "reason": "about 24 instructions off, register choice"
  }
 ]
