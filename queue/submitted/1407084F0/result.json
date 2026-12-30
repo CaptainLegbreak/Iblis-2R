@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407084F0",
+ "target": "sub_00000001407084F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Splat, Sub, Add, Mul, SplatX, SplatY, SplatZ, SplatW, AddTo, SubtractFrom, VectorSet, Transpose"
+ ],
+ "functions_verified": [
+  "0x00000001407084F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b610a42ec7a82b9f6f45b95ee0da58b1f1a58528ba6709f8bfa90014c77b426a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:43:32",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
