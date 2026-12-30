@@ -6401,3 +6401,23 @@ Four passes over some 3,500 released sources, each with one kind of change. What
   (0x140B685A0, 13,958 bytes) went from some 140 lines off to equal at once. Copy a library's own macros letter by letter, the ones that do nothing too.
 - **A parameter that only ever gets one constant** (bzip2's `maxLen`, always 17) isn't passed at all in the image: give the callee one parameter less and set the constant inside (0x140B6C010), and the caller's registers fall into place.
 - **Aliases stop the tool.** `#define mainSort sub_0000000140B6E0A0` and `// iblis: lang:c` keep match.py from seeing which call drops an argument; write the real names and compile as C++.
+
+## Time values, tagged slots, small copies and removed loops (2r-l38k, third part, 2026-12-30)
+
+- **Two nanosecond counts whose difference gets worked out all at once at the end** (both divisions after the second count, `sub` between the quotients): the compiler regroups `a*1e9 + b - (c*1e9 + d)`. Give the time a
+  one-member struct of its own with an `operator-` and the first count is worked out where it's taken (0x14084F2F0). The same struct swaps rax and rcx in 0x140CCC570.
+- **An error of two ints copied by value into each inline helper** (is it OK, pack it, send it) gives the image's five copies of `err >> 32` in five registers and the unmerged `mov ecx,1; test cl,cl` of the weak
+  reference's test in front (0x140BFBDC0). A reference in any one of the helpers merges them.
+- **rapidjson's member loop**: end the loop with `p != pValue->MemberEnd()` where `operator!=` takes the *constant* iterator by const reference, made from the plain one. The size then goes to edx and `p` is worked out
+  before the end (0x14059A850). `n == 13 ? -1 : n` after a search stays a `cmove` through a `static` function that takes `n` by value.
+- **A local at the home place of the first argument, written in a loop**: the function's first parameter is a one-pointer struct by value that the loop fills (0x14059A850).
+- **An optional of a number made in a call's argument list**: `Optional(const T& t) : bHas(true) { tValue = t; }` writes the flag first (0x140B9B2D0), `: tValue(t), bHas(true)` mixes it with the other stores (0x140BD94E0).
+- **The object of a call read before its arguments are built**: take the reference in a local first (0x140BD94E0).
+- **An aligned label (`nop [rax+rax]`) at a join that isn't in a loop, and a test of a value that must be 0 or positive there**: a loop was removed behind the constant folding. One labelled empty loop at the head of the
+  destructor, and `!(nCapacity & 0x8000000000000000)` for the test, not `>= 0` (0x140C04230). Loops over the elements that destroy nothing are taken out too early.
+- **`mov r14,rax; add rax,r15`** for the end of a new block, where ours has `lea rcx,[rax+r15]`: keep the allocation in a local and count from that, not from the member (0x140C04230).
+- **An argument's copy that shares its stack slot with copies in later cases**: the callee's body has to stand in the unit as `static __declspec(noinline)` (0x140AA01D0, 0x140866B60).
+- **`movzx eax,[m]; cmp al,imm`** where ours compares memory: the byte is a `std::atomic<unsigned char>` (0x140865610). `mov word [m],imm16` for two flags: two adjacent bytes, not a short.
+- **An unproven `xor edx,edx` or no store at `[rsp+20h]`** isn't a reason to give up: try the entry in a local copy of build/ltcg_dropped_args.json, put the table back, and ask for it (the bodies of 0x140B9B2D0, 0x1408BDD90).
+- **With dropped arguments, judge a variant with match.py**, not with a score that counts instructions.
+- The scheduler works differently with `// iblis: eh:sc`: when the original has no handler, leave the line out even if the score is worse for a while (0x14084F2F0: 26 off with it, equal without).
