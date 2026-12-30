@@ -264,6 +264,11 @@ How it works:
   before it writes it (first writes at +7a and +dd), but reads r9, the argument after it. None of its nine call sites sets r8: 0x140AFC251, 0x140B08975, 0x140B26647, 0x140B2F45D, 0x140B2F4AB, 0x140B2F50A,
   0x140B319F3, 0x140B3981E and 0x140B39D33 set ecx, edx and r9d only. libcurl passes PLATFORM_WINNT everywhere. Waits for it: 0x140AFC130 (393 bytes, libcurl's global_init), equal with the entry added locally;
   source in docs/handoff/lane35b/waiting/140AFC130.cpp. The other callers will need it too.
+- 2026-12-30 15:15, 2r-l35k, `argument`, one entry (build 91923): `0x0000000140B58AC0` arguments 2 (r8), 4, 5 and 6 (the fifth to seventh, on the stack). It is Storm's SErrDisplayError(error, file, line,
+  description, recoverable, exit code, frames to skip); Debug's 0x1437D66F0 has these seven, and its callers pass -4, false, 1 and 0 for the four. The Release body (three pushes, `sub rsp, 0x5d0`, so its fifth
+  argument would be at `[rsp+0x610]`) reads ecx, rdx and r9 only, and passes -4, 0 and 1 on by itself (+0x6b to +0x96). All five callers (0x140AA2F20, 0x140AA3740, 0x140AA46C0, 0x140AA78D0, 0x140AAD330) leave r8
+  and the stack alone but keep the room: 0x140AA2F20 has 0x40 below its first local where its other calls need 0x30. Waits for it: 0x140AA2F20 (345 bytes), equal with the entry added locally, source in
+  docs/handoff/lane35b/waiting/140AA2F20.cpp. The other four callers need it too.
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000140F2B910` argument 3 (r9). Its two call sites, in 0x140F2A7F0 and 0x140F6BCC0, set rcx, rdx, r8 and [rsp+20h] and never
   r9. Its verified body assigns the parameter before anything reads it (it only stores r9b to its home slot at the start). With the entry 0x140F2A7F0 (342 bytes) is equal but for our `xor r9d, r9d`; the source,
   with `false` there, is in queue/attempted.
