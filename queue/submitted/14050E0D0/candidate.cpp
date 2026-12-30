@@ -1,7 +1,11 @@
+// iblis: std:c++17
+#include <atomic>
 #include <utility>
 
-struct Inner_140533D80;
-void Payload_14025E210(Inner_140533D80* pDst, Inner_140533D80* pSrc);   // 0x000000014007A040
+struct String_14007A040
+{
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
+};
 
 struct RefCount_14050E0D0
 {
@@ -10,13 +14,11 @@ struct RefCount_14050E0D0
     virtual void Destroy();
     virtual void DeleteThis();
     volatile long nUses;    // 0x08
-    volatile long nWeaks;   // 0x0C
+    std::atomic<int> nWeaks;   // 0x0C
 };
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
 
-// An optional bool whose move-assignment is written out (not trivial).
+// A bool that may be missing. Assigning takes the other one into a temporary first.
 struct OptionalBool_14050E0D0
 {
     bool bValue;                    // 0x00
@@ -34,20 +36,27 @@ struct OptionalBool_14050E0D0
             bHas = false;
     }
 
+    OptionalBool_14050E0D0() : bHas(false) {}
+    OptionalBool_14050E0D0(OptionalBool_14050E0D0&& t) : bHas(false)
+    {
+        bHas = t.bHas;
+        if (t.bHas)
+            bValue = t.bValue;
+    }
+    OptionalBool_14050E0D0& Take(OptionalBool_14050E0D0&& tOther)
+    {
+        if (tOther.bHas && bHas)
+            bValue = tOther.bValue;
+        else if (tOther.bHas)
+            Construct(tOther.bValue);
+        else
+            Reset();
+        return *this;
+    }
     OptionalBool_14050E0D0& operator=(OptionalBool_14050E0D0&& tOther)
     {
-        if (tOther.bHas)
-        {
-            if (bHas)
-                bValue = tOther.bValue;
-            else
-                Construct(tOther.bValue);
-        }
-        else
-        {
-            Reset();
-        }
-        return *this;
+        OptionalBool_14050E0D0 t(static_cast<OptionalBool_14050E0D0&&>(tOther));
+        return Take(static_cast<OptionalBool_14050E0D0&&>(t));
     }
 };
 
@@ -65,7 +74,7 @@ struct WeakPtr_14050E0D0
         RefCount_14050E0D0* pOld = pRep;
         pObject = pOtherObject;
         pRep = pOtherRep;
-        if (pOld && _InterlockedExchangeAdd(&pOld->nWeaks, -1) == 1)
+        if (pOld && pOld->nWeaks-- == 1)
             pOld->DeleteThis();
         return *this;
     }
@@ -90,9 +99,9 @@ struct Object_14050E0D0
 Object_14050E0D0* sub_000000014050E0D0(Object_14050E0D0* pThis, Object_14050E0D0* pFrom)
 {
     pThis->nFirst = pFrom->nFirst;
-    Payload_14025E210((Inner_140533D80*)pThis->tFirst, (Inner_140533D80*)pFrom->tFirst);
+    ((String_14007A040*)pThis->tFirst)->MoveFrom(*(String_14007A040*)pFrom->tFirst);
     pThis->nSecond = pFrom->nSecond;
-    Payload_14025E210((Inner_140533D80*)pThis->tSecond, (Inner_140533D80*)pFrom->tSecond);
+    ((String_14007A040*)pThis->tSecond)->MoveFrom(*(String_14007A040*)pFrom->tSecond);
     pThis->bFlag = pFrom->bFlag;
     pThis->tChoice = std::move(pFrom->tChoice);
     pThis->tOwner = std::move(pFrom->tOwner);

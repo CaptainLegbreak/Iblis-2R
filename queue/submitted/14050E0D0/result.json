@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014050E0D0",
+ "target": "sub_000000014050E0D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, OptionalBool_14050E0D0::Construct, OptionalBool_14050E0D0::Reset, OptionalBool_14050E0D0::OptionalBool_14050E0D0, OptionalBool_14050E0D0::Take, OptionalBool_14050E0D0::operator=, WeakPtr_14050E0D0::operator=, move, move, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014050E0D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "311fa3e393aa4879f98b05feb398f7be0cfa76fc9e710a90a3aa0bfc050c2bdc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:54:58",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:42:30Z",
+   "released": "2026-12-21 05:46:57Z",
+   "reason": "optional move-assign shape not found; notes in NOTES.md",
+   "compiles": 4,
+   "distance": 1022,
+   "last_problem": "sub_000000014050E0D0: ours is 204 bytes, the original is 226",
+   "best": true
+  }
+ ]
+}
