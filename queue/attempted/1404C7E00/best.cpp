@@ -12,7 +12,8 @@ struct Second_1404C7E00 { int aData[12]; };
 struct Pack_1404C7E00;
 
 struct Visit_1404C7E00;
-void sub_00000001404CD580(const Visit_1404C7E00* pUnused, const Pack_1404C7E00* pPack);   // 0x00000001404CD580
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) void sub_00000001404CD580(const Visit_1404C7E00* pUnused, const Pack_1404C7E00* pPack);   // 0x00000001404CD580
 
 struct Visit_1404C7E00
 {
