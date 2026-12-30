@@ -1,3 +1,34 @@
+
+// 0x140B4BD10's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_140B4BD10 {
+extern const char g_00000001415C32E8[];   // 0x00000001415C32E8
+
+// Writes bytes as lower-case hex text (an empty text when they do not fit) and returns the length that all of them need.
+// 0x0000000140B4BD10
+static __declspec(noinline) long long sub_0000000140B4BD10(char* szOut, unsigned long long nCapacity, const unsigned char* pSource, unsigned long long nSize)
+{
+    unsigned long long nNeeded = nSize * 2;
+    if (szOut && nCapacity)
+    {
+        char* pOut = szOut;
+        char* const pEnd = szOut + nCapacity - 1;
+        long long i = 0;
+        while (pOut < pEnd)
+        {
+            if (i >= nSize || pEnd - pOut < 2)
+                break;
+            *pOut++ = g_00000001415C32E8[pSource[i] >> 4];
+            *pOut++ = g_00000001415C32E8[pSource[i] & 0xF];
+            ++i;
+        }
+        if (pOut != szOut + nNeeded)
+            *szOut = 0;
+        else
+            *pOut = 0;
+    }
+    return nNeeded;
+}
+}
 extern "C" unsigned long long strlen(const char* pString);
 #pragma intrinsic(strlen)
 
@@ -10,8 +41,10 @@ struct Adapter_140AB60C0
     virtual void Free(void* pMemory);
 };
 
-Adapter_140AB60C0* sub_0000000140AB60C0();   // 0x0000000140AB60C0
-long long sub_0000000140B4BD10(char* szOut, unsigned long long nCapacity, const unsigned char* pSource, unsigned long long nSize);   // 0x0000000140B4BD10
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) Adapter_140AB60C0* sub_0000000140AB60C0();   // 0x0000000140AB60C0
+// iblis: differs the hooks object is under the type this unit uses it as
+__forceinline long long call_140B4BD10(char* a0, unsigned long long a1, const unsigned char* a2, unsigned long long a3) { return (long long)callee_140B4BD10::sub_0000000140B4BD10(a0, a1, a2, a3); }
 void sub_0000000140B57020(const char*, int, const char*, int, const char*, ...);   // 0x0000000140B57020
 
 // One entry of the encoding header's size table.
@@ -71,7 +104,7 @@ unsigned char sub_0000000140ABE140(Encoding_140ABE140* pThis)
         if (nError)
         {
             char szKey[0x21];
-            sub_0000000140B4BD10(szKey, 0x21, pThis->aKey, 0x10);
+            call_140B4BD10(szKey, 0x21, pThis->aKey, 0x10);
             sub_0000000140B57020("tact", 4, "<>", 0, "Failed to extract encoding header size for key: %s", szKey);
             return nError;
         }
