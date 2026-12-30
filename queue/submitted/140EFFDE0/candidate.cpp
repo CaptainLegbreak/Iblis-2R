@@ -12,24 +12,22 @@ struct Entry_140EFFDE0
 struct Array_140EFFDE0
 {
     Entry_140EFFDE0* pEntries;              // 0x00
-    int nCount;                             // 0x08
+    unsigned int nCount;                         // 0x08
 
-    void SetCount(int nNewCount)
+    void SetCount(unsigned int nNewCount)
     {
-        int nDelta = nNewCount - nCount;
-        if (nDelta < 0)
+        const unsigned int nOld = nCount;
+        Entry_140EFFDE0* pEnd = pEntries + nOld;
+        for (long long i = (int)(nNewCount - nOld); i < 0; ++i)
         {
-            Entry_140EFFDE0* pEntry = &pEntries[(unsigned int)nCount + (long long)nDelta];
-            for (long long i = -(long long)nDelta; i != 0; --i, ++pEntry)
+            Entry_140EFFDE0* pEntry = &pEnd[i];
+            if (pEntry->pData)
             {
-                if (pEntry->pData)
-                {
-                    if (g_0000000141CF8068)
-                        g_0000000141CF8068(pEntry->pData, 0);
-                    else
-                        sub_0000000140771F10(pEntry->pData, 0);
-                    pEntry->pData = nullptr;
-                }
+                if (g_0000000141CF8068)
+                    g_0000000141CF8068(pEntry->pData, 0);
+                else
+                    sub_0000000140771F10(pEntry->pData, 0);
+                pEntry->pData = nullptr;
             }
         }
         nCount = nNewCount;
@@ -42,10 +40,10 @@ struct Owner_140EFFDE0
     int nUsed;                              // 0x48
     char unk0x4C[0x04];
     Array_140EFFDE0 tArray;                 // 0x50
-    char unk0x5C[0x04];
     int nCursor;                            // 0x60
 };
 
+#pragma pack(pop)
 // Clears the counters, frees every entry's buffer and empties the array.
 // 0x0000000140EFFDE0
 void sub_0000000140EFFDE0(Owner_140EFFDE0* pOwner)
