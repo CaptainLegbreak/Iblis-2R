@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141471CB0",
+ "target": "Rules_141472170::sub_0000000141471CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Trace, Built_141473160::~Built_141473160, SecondsBetween, Change_141472170::~Change_141472170, Saved_141471CB0::~Saved_141471CB0, Rules_141472170::SetTime"
+ ],
+ "functions_verified": [
+  "0x0000000141471CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b093da3a6af598ac78ee664e8a3496f03d89b5b62120e32b111512bf5ccc3f94",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:38:06",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
