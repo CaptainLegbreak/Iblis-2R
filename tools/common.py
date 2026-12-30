@@ -63,6 +63,10 @@ WS2_32_ORDINALS = {1: 'accept', 2: 'bind', 3: 'closesocket', 4: 'connect', 5: 'g
                    17: 'recvfrom', 18: 'select', 19: 'send', 20: 'sendto', 21: 'setsockopt', 22: 'shutdown', 23: 'socket',
                    51: 'gethostbyaddr', 52: 'gethostbyname', 57: 'gethostname', 111: 'WSAGetLastError', 112: 'WSASetLastError',
                    115: 'WSAStartup', 116: 'WSACleanup', 151: '__WSAFDIsSet'}
+# The same for the automation library: the eleven numbers this image imports, as the SDK's oleaut32.lib has them.
+OLEAUT32_ORDINALS = {2: 'SysAllocString', 4: 'SysAllocStringLen', 6: 'SysFreeString', 7: 'SysStringLen', 8: 'VariantInit', 9: 'VariantClear',
+                     10: 'VariantCopy', 19: 'SafeArrayGetUBound', 20: 'SafeArrayGetLBound', 23: 'SafeArrayAccessData', 24: 'SafeArrayUnaccessData'}
+IMPORT_ORDINALS = {'ws2_32.dll': WS2_32_ORDINALS, 'oleaut32.dll': OLEAUT32_ORDINALS}
 
 
 class Image:
@@ -122,7 +126,7 @@ class Image:
                     if not e:
                         break
                     nm = ('#%d' % (e & 0xFFFF)) if e >> 63 else self.cstr((e & 0x7FFFFFFF) + 2)
-                    self._imports[iat + 8 * i] = dll + '!' + (WS2_32_ORDINALS.get(e & 0xFFFF, nm) if e >> 63 and dll == 'ws2_32.dll' else nm)
+                    self._imports[iat + 8 * i] = dll + '!' + (IMPORT_ORDINALS.get(dll, {}).get(e & 0xFFFF, nm) if e >> 63 else nm)
                     i += 1
                 o += 20
         return self._imports
