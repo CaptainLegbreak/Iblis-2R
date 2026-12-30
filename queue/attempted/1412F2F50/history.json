@@ -9,5 +9,15 @@
   "distance": 1023,
   "last_problem": "Host_1412F2F50::sub_00000001412F2F50: ours is 361 bytes, the original is 330",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:17:43Z",
+  "released": "2026-12-30 21:25:21Z",
+  "reason": "offsets are now right (hook 0x270, map 0x400); left: ours has a stack cookie from the 16-byte text buffer, or home-slot saves without it (void* buffer), the image has pushes and no cookie",
+  "compiles": 7,
+  "distance": 1026,
+  "last_problem": "Host_1412F2F50::sub_00000001412F2F50: ours is 358 bytes, the original is 330"
  }
 ]

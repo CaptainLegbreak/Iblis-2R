@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1001,
   "last_problem": "sub_0000000140FBC710: ours is 370 bytes, the original is 369"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:17:43Z",
+  "released": "2026-12-30 21:25:21Z",
+  "reason": "only the two saved registers are swapped (type id wants esi, registry edi) and one temporary sits in the other home slot; Remove(unsigned) with a value index gives the rest",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000140FBC710+0x26: g_0000000141CFAEB8 is marked 0x141cfaeb8 but the original uses 0x188fc9000. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
