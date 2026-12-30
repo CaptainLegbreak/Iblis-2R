@@ -18,7 +18,7 @@ extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 
 struct Tables
 {
-    char a[0x2D0];
+    char a[0x298];
     int stateCount;
 };
 struct D2DataTablesSlotStrc
@@ -57,7 +57,7 @@ struct SkillsTxt_140181E70
 struct Skill_140181E70
 {
     SkillsTxt_140181E70* pSkillsTxt;        // 0x00
-    char unk0x08[0x3C];
+    char unk0x08[0x44];
     int nOwner;                             // 0x44
 };
 struct Skills_140181E70
@@ -86,25 +86,45 @@ struct D2UnitStrc
 };
 void sub_000000014020E6B0(D2UnitStrc* unit, int stat, int amount);   // 0x000000014020E6B0
 
-inline bool HasMove_140181E70(D2UnitStrc* u)
+
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
-    switch (u->dwUnitType)
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+
+inline int STATLIST_CheckState(Stats_140181E70* pStatList, int nState)
+{
+    if (!pStatList)
+        return 0;
+    if (!(pStatList->flags & 0x80000000))
+        return 0;
+    return (reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0)[nState >> 5] & (1 << (nState & 31))) != 0;
+}
+
+inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
+{
+    switch (UNITS_GetUnitType(pUnit))
     {
+    default:
+        return 0;
     case 0:
     case 1:
     case 3:
-        if (GetTables(u->tableIndex)->stateCount > 0x72)
-        {
-            Stats_140181E70* s = (Stats_140181E70*)u->stats;
-            return s ? (s->flags < 0 ? (s->stateFlags & 0x40000) != 0 : false) : false;
-        }
-    default:
-        return false;
+        break;
     }
+    if (nState < 0 || nState >= GetTables(pUnit->tableIndex)->stateCount)
+        return 0;
+    if (!pUnit)
+        return 0;
+    return STATLIST_CheckState((Stats_140181E70*)pUnit->stats, nState);
+
 }
+
 inline int GetStat_140181E70(D2UnitStrc* pUnit, int nStat)
 {
-    if (!HasMove_140181E70(pUnit))
+    if (!STATES_CheckState(pUnit, 0x72))
     {
         StatList* pStats = pUnit->stats;
         if (pStats)
