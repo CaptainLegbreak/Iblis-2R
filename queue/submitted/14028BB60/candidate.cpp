@@ -7,7 +7,7 @@ struct D2DynamicPathStrc
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
     char unk0x08[0x80 - 0x08];
-    float fDirection;                       // 0x80
+    float fUnitSize;                       // 0x80
 };
 struct D2StaticPathStrc
 {
@@ -77,21 +77,25 @@ inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
 }
 inline float PATH_GetDirectionAsFloat(D2DynamicPathStrc* pPath)
 {
-    if (!pPath) return 0.0f; return pPath->fDirection;
+    if (!pPath) return 0.0f; return pPath->fUnitSize;
 }
 
+// Why pPoint is __restrict: nothing else the function reads can overlap the point. The function has one call, 0x1402463C1 in
+// 0x1402462A0, and its address is taken nowhere in the image. That call passes the address of a 4-byte local in the caller's
+// own stack frame (rsp+0x60, the caller's first home slot), which nobody was given before. The path is the one the unit
+// points to, and the target unit and its path come from there, so none of them lies in the caller's frame.
 // The point a path leads to: its target's place, or a point at the path's distance in front of the target.
 // 0x000000014028BB60
-void sub_000000014028BB60(Point16* pPoint, Path_14028BB60* ptPath)
+void sub_000000014028BB60(Point16* __restrict pPoint, Path_14028BB60* ptPath)
 {
     D2_ASSERT(ptPath);
     D2_ASSERT(ptPath->hTarget);
     D2UnitStrc* hTarget = ptPath->hTarget;
-    pPoint->x = (unsigned short)UNITS_GetXPosition(hTarget);
-    pPoint->y = (unsigned short)UNITS_GetYPosition(hTarget);
+    pPoint->x = UNITS_GetXPosition(hTarget);
+    pPoint->y = UNITS_GetYPosition(hTarget);
     if (ptPath->nDistance)
     {
-        
+        const unsigned char nDistance = ptPath->nDistance;
         const unsigned char nDirection = (unsigned char)(int)PATH_GetDirectionAsFloat(UNITS_GetDynamicPath(hTarget));
         const int nAngle = (8 * nDirection - (ptPath->nDistance << 8)) & 511;
         const float fDistance = (float)ptPath->nDistance;
