@@ -294,6 +294,9 @@ How it works:
   writes edx and r8d before it reads them, stores r9d in its home slot and overwrites the slot before the first read, never reads the fifth argument's slot, and
   loads four globals (0x141CFAF00, 04, 08, 10) at its start. With 0 for the four, 0x14077F310 (388 bytes, source in queue/attempted/14077F310) is byte-equal
   once this entry stands in the table.
+- 2026-12-30 11:20, 2r-l31k, `question`: 0x1407C6AD0 (698 bytes, `docs/handoff/lane31c/1407C6AD0.cpp`, not submitted) is EQUAL with the byte at 0x128 of the shared object declared `std::atomic<bool>` and read with `.load()` (`movzx ecx,
+  byte [rax+128h]; test cl,cl`; a plain read folds into `cmp byte [..],0`). The proof I have: the loader 0x1407D5A10 tests the byte at the same offset the same way and sets it with `xchg [rsi+128h],al` at 0x1407D5BBF. What I can't
+  prove is that both functions hold the same type of object; that is inferred from the offset, the read and the neighbourhood. No barrier and no volatile. Does that count as a proven atomic here? I hold it until you say.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
