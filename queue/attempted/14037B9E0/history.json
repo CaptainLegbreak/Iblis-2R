@@ -9,5 +9,15 @@
   "distance": 1022,
   "last_problem": "sub_000000014037B9E0: ours is 203 bytes, the original is 181",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:08:35Z",
+  "released": "2026-12-30 10:44:33Z",
+  "reason": "terror-curse proc: needs dropped arguments 3 and 4 of 0x1403BD1C0 (no call site sets r9 or [rsp+20h]); even with them the store of the last argument is scheduled before mov r8, 11 bytes, all else equal",
+  "compiles": 3,
+  "distance": 1022,
+  "last_problem": "sub_000000014037B9E0: ours is 203 bytes, the original is 181"
  }
 ]

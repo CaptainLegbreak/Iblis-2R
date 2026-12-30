@@ -9,5 +9,15 @@
   "distance": 20,
   "last_problem": "Output_140E90760::Evaluate+0x63: sub_0000000140794420 is marked 0x140794420 but the original uses 0xcffb93df. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:40:54Z",
+  "released": "2026-12-30 10:44:33Z",
+  "reason": "the count is compared in memory and read again for the call (cmp [rsi+18h],0 ... mov r8d,[rsi+18h]); a 32-bit third argument of 0x140794420 is right, the reload is left",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Output_140E90760::Evaluate+0x63: sub_0000000140794420 is marked 0x140794420 but the original uses 0xd12560af. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there"
  }
 ]
