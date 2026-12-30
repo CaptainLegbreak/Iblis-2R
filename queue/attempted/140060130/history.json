@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:43:00Z",
+  "released": "2026-12-30 10:51:51Z",
+  "reason": "near: whole shape equal once 0x14007ACB0's fifth stack argument is dropped; three places differ only by when a global is read or written (the first flag after the parameters are moved, the new holder's store, the pause flag before the count)",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_0000000140060130: ours is 464 bytes, the original is 460",
+  "best": true
+ }
+]
