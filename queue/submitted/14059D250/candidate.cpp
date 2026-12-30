@@ -6,31 +6,36 @@ struct Key_14059D250
     unsigned long long nLength;
 };
 
-inline int CompareText_14059D250(const char* pA, unsigned long long nA, const char* pB, unsigned long long nB)
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
 {
-    unsigned long long n = nB >= nA ? nA : nB;
-    if (n != 0)
+    unsigned long long nCompare = nLeft;
+    if (nRight < nLeft)
+        nCompare = nRight;
+    if (nCompare)
     {
-        int nResult = memcmp(pA, pB, n);
-        if (nResult != 0)
+        int nResult = memcmp(pLeft, pRight, nCompare);
+        if (nResult)
             return nResult;
     }
-    return (int)(nA - nB);
+    return (int)(nLeft - nRight);
 }
+// Text that belongs to someone else.
+struct TextView
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
 
+    TextView(const char* pTextIn, unsigned long long nLengthIn) : pText(pTextIn), nLength(nLengthIn) {}
+    int Compare(TextView tOther) const { return CompareText(pText, nLength, tOther.pText, tOther.nLength); }
+    bool operator==(TextView tOther) const { return Compare(tOther) == 0; }
+};
 // A 0x58-byte entry compared by its name.
 struct Entry_14059D250
 {
     Key_14059D250 tKey;                     // 0x00
     char pad10[0x48];
 
-    bool operator==(const Entry_14059D250& tOther) const
-    {
-        unsigned long long n = tOther.tKey.nLength < tKey.nLength ? tOther.tKey.nLength : tKey.nLength;
-        if (n != 0 && memcmp(tKey.pText, tOther.tKey.pText, n) != 0)
-            return false;
-        return (int)tOther.tKey.nLength == (int)tKey.nLength;
-    }
+    bool operator==(const Entry_14059D250& tOther) const { return TextView(tKey.pText, tKey.nLength).Compare(TextView(tOther.tKey.pText, tOther.tKey.nLength)) == 0; }
 };
 
 // A view of entries.

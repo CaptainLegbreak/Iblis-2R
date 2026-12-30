@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059D250",
+ "target": "sub_000000014059D250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareText, TextView::TextView, TextView::Compare, Entry_14059D250::operator==, Span_14059D250::begin, Span_14059D250::end, Equal_14059D250"
+ ],
+ "functions_verified": [
+  "0x000000014059D250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "806cada52e66b4c96e7aa66dcee7bc9a952d1e06528420cf70acf47abca6bbff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:02:58",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:02:00",
+   "released": "2026-12-20 00:12:45",
+   "reason": "5 bytes off: rsi/rdi swapped in the loop",
+   "compiles": 20,
+   "distance": 5,
+   "last_problem": "sub_000000014059D250: 5 byte(s) differ, first at +0x92: ours 7c 1e 08 48 8b 73 08 4c / original 74 1e 08 48 8b 7b 08 4c",
+   "best": true
+  }
+ ]
+}
