@@ -9,5 +9,15 @@
   "distance": 31,
   "last_problem": "Message_1413944C0::ByteSize: 31 byte(s) differ, first at +0x1d: ours 26 01 00 00 b9 01 00 00 / original 25 01 00 00 b9 01 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:48:25Z",
+  "released": "2026-12-30 11:55:27Z",
+  "reason": "Tried 11 more shapes (BytesSize, reversed sums, swapped loops, plain += 2) and a short random walk on the best source: all still 2 of 144 off.",
+  "compiles": 3,
+  "distance": 31,
+  "last_problem": "Message_1413944C0::ByteSize: 31 byte(s) differ, first at +0x1d: ours 26 01 00 00 b9 01 00 00 / original 25 01 00 00 b9 01 00 00"
  }
 ]
