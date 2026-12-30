@@ -9,5 +9,15 @@
   "distance": 26,
   "last_problem": "Task_1407D68F0::sub_00000001407D68F0: 26 byte(s) differ, first at +0x1: ours 57 48 83 ec 40 41 83 38 / original 53 48 83 ec 50 41 83 38",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:38:48Z",
+  "released": "2026-12-30 21:45:19Z",
+  "reason": "the image has 16 unused bytes more in its frame and rbx/rdi the other way round; probably a dropped stack argument of 0x1407D2FE0, as in its sibling 0x1407D6A60",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Task_1407D68F0::sub_00000001407D68F0: ours is 270 bytes, the original is 272"
  }
 ]
