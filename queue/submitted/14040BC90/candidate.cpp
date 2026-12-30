@@ -34,7 +34,7 @@ struct D2DifficultyLevelsTxt
 };
 struct D2DataTables
 {
-    char p00[0x2D0];
+    char p00[0x298];
     int nStatesTxtRecordCount;              // 0x2D0
     char p2D4[0xF94];
     int nOverlayTxtRecordCount;             // 0x1268
@@ -101,10 +101,12 @@ struct D2UnitStrc
     unsigned char nTableIndex;              // 0x1BD
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
-void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
+void SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
+// iblis: differs the same object under the type this unit uses
 void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x00000001403EABE0
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
 int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+// iblis: differs the same object under the type this unit uses
 
 __forceinline D2DataTables* DATATBLS_GetDataTables(const unsigned char& nVersion)
 {
@@ -142,7 +144,10 @@ struct D2CurseStrc
     void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
 };
 int sub_000000014040F240(void* pUnused, D2UnitStrc* pUnit, int nStat, int nValue);   // 0x000000014040F240
-StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140363230
+// iblis: differs the same object under the type this unit uses
+// noalias: the link had this function's body and knew that it does not keep the record it gets
+__declspec(noalias) StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140363230
+// iblis: differs the same object under the type this unit uses
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 
 inline unsigned char GetVersion(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->nTableIndex; }
@@ -176,7 +181,8 @@ inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
         return GetOwner2(pArgs, pUnit);
     return pUnit;
 }
-void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
+void SUNIT_SetAlignment(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
+// iblis: differs the same object under the type this unit uses
 void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x00000001403EABE0
 
 typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
@@ -263,13 +269,16 @@ struct Damage_14034DCB0
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
 void sub_000000014020D2B0(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
 void STATLIST_FreeStatList(unsigned char nVersion, StatList* pStatList);   // 0x000000014020D610
+// iblis: differs the same object under the type this unit uses
 StatList* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
+// iblis: differs the same object under the type this unit uses
 void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
+// iblis: differs the same object under the type this unit uses
 #include <string.h>
 struct StatList
 {
     char p00[0x1C];
-    int nState;                             // 0x1C
+    int flags;                             // 0x1C
 };
 struct D2DamageCurseStrc
 {
@@ -334,7 +343,7 @@ int sub_000000014040BC90(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
     {
         SKILLS_RemoveStateAndRefreshPassives(pCallback->pGame->nItemsTxtVersion, pTarget, nState, pStatList);
         sub_000000014020D2B0(GetVersion(pTarget), pStatList);
-        if (pStatList->nState >= 0)
+        if (pStatList->flags >= 0)
             STATLIST_FreeStatList(pCallback->pGame->nItemsTxtVersion, pStatList);
     }
     if (pArgs->nOverlay > 0 && pArgs->nOverlay < DATATBLS_GetDataTables(pCallback->pGame->nItemsTxtVersion)->nOverlayTxtRecordCount)
