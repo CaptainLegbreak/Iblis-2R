@@ -257,6 +257,9 @@ How it works:
   passes 50. The Release body (three pushes, `sub rsp, 0x20`, so its fifth argument would be at `[rsp+0x60]`) never reads it. The caller 0x1402F2CA0 (457 bytes) has no other call with more than four arguments
   but keeps a frame of 0x30, 16 bytes more than its calls need, and never writes `[rsp+0x20]`. With the argument declared, ours differs only in that store. The three verified callers (0x1402F3E50,
   0x1402F3F10, 0x1402F44A0) also call a seven-argument function, so their frames don't show it; I haven't tried them with the entry. Source: `docs/handoff/lane35b/waiting/1402F2CA0.cpp`.
+- 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000140F2B910` argument 3 (r9). Its two call sites, in 0x140F2A7F0 and 0x140F6BCC0, set rcx, rdx, r8 and [rsp+20h] and never
+  r9. Its verified body assigns the parameter before anything reads it (it only stores r9b to its home slot at the start). With the entry 0x140F2A7F0 (342 bytes) is equal but for our `xor r9d, r9d`; the source,
+  with `false` there, is in queue/attempted.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
