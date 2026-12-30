@@ -19,6 +19,7 @@ extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 extern wchar_t g_0000000141568D18[];   // 0x0000000141568D18
 void __stdcall sub_000000014005F550(unsigned long nArgs, wchar_t** ppArgs);   // 0x000000014005F550
 int sub_000000014005F1C0(int nArgs, char** ppArgs);   // 0x000000014005F1C0
+// iblis: differs its result is returned here
 
 struct Argv_14005F3E0
 {
@@ -27,12 +28,12 @@ struct Argv_14005F3E0
     Argv_14005F3E0(char** p) : ppArgs(p) {}
     ~Argv_14005F3E0()
     {
-        IAllocator* pAllocator = GetAllocator();
         if (ppArgs)
-            pAllocator->Free(ppArgs);
+            GetAllocator()->Free(ppArgs);
     }
 };
-Argv_14005F3E0 sub_000000014005F3E0(int nArgs, wchar_t** ppArgs);   // 0x000000014005F3E0
+// noalias (non-original): link-time code generation knew that it changes nothing the caller reads
+__declspec(noalias) Argv_14005F3E0 sub_000000014005F3E0(int nArgs, wchar_t** ppArgs);   // 0x000000014005F3E0
 
 // Program entry: when the service is installed, hands this process to the service control dispatcher; otherwise
 // runs as a program with the command line converted to UTF-8.
@@ -47,7 +48,8 @@ int sub_000000014005F610(void* hInstance, void* hPrevInstance, char* pCmdLine, i
         {
             CloseServiceHandle(hService);
             CloseServiceHandle(hManager);
-            SERVICE_TABLE_ENTRYW aTable[2] = { { g_0000000141568D18, sub_000000014005F550 }, { nullptr, nullptr } };
+            // non-original: the alignment, which gives the table its place on the stack
+            alignas(16) SERVICE_TABLE_ENTRYW aTable[2] = { { g_0000000141568D18, sub_000000014005F550 }, { nullptr, nullptr } };
             if (StartServiceCtrlDispatcherW(aTable))
                 return 0;
         }

@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014005F610",
+ "target": "sub_000000014005F610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Argv_14005F3E0::~Argv_14005F3E0"
+ ],
+ "functions_verified": [
+  "0x000000014005F610",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "aca19b7a9a50ed53d3e96b8409d477b260465e232a06f96003ed9126c0f6f22a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:14:20",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:12:37Z",
+   "released": "2026-12-22 18:37:05Z",
+   "reason": "original keeps the hidden-return pointer in a register across a call (LTCG mod/ref of 0x14005F3E0), cl reloads it; import slots identified in NOTES.md",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "sub_000000014005F610: ours is 346 bytes, the original is 304",
+   "best": true
+  }
+ ]
+}
