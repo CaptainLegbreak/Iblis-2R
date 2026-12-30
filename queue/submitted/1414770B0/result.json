@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414770B0",
+ "target": "sub_00000001414770B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, FileFinder_140AF1EF0::FileFinder_140AF1EF0, FileFinder_140AF1EF0::~FileFinder_140AF1EF0, FileFinder_140AF1EF0::Close, FileFinder_140AF1EF0::Next, CompareN, Compare, Compare, operator+"
+ ],
+ "functions_verified": [
+  "0x00000001414770B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "51a980f7c26bab432282940090ac7b178d7db3fefd2a4c78bd0d645f27aaa6af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:50:08",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
