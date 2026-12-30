@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014145E7E0: ours is 277 bytes, the original is 275",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 10:14:12Z",
+  "released": "2026-12-30 10:17:57Z",
+  "reason": "Same bytes but for register choice (269 vs 275 B): the original keeps the lock pointer (this+0x28) in rsi and lets this die, ours works it out again. The index is (unsigned int)nIndex < 2 ? (long long)nIndex : 0; a guard with a reference member and a Count set in its constructor body are the nearest.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "Store_14145E7E0::sub_000000014145E7E0: ours is 269 bytes, the original is 275"
  }
 ]
