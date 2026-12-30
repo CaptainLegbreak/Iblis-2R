@@ -1,0 +1,71 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140393B00",
+ "target": "sub_0000000140393B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, UNITS_GetMode, UNITS_GetClassId, DUNGEON_GetFirstUnit, UNITS_GetRoomNext, UNITS_GetCoords, UNITS_GetXPosition, UNITS_GetYPosition, D2_Abs, UNITS_IsInRange, OBJECTS_OperateBarrel"
+ ],
+ "functions_verified": [
+  "0x0000000140393B00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2c5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2eb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x311",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x337",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x35d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1bf2dfe8ffa595759f6db1e8351207af337cff32b220348a155f7b95b67bc8ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 12:01:25",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
