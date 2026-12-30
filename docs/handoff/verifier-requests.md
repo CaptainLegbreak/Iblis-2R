@@ -388,6 +388,9 @@ How it works:
   None of its three call sites (0x140894A2F, 0x1408FD3F3, 0x140909CA7) sets rcx after the lock or log call before it, and its address isn't stored in the image. The body writes rcx (`mov rcx,r9`, +50h; `mov rcx,[r8]`, +10Fh) before it reads it on
   every path but one: at +AEh it calls 0x14092D1E0 with rcx untouched, whose verified body passes it on to 0x14092D2F0, and that one starts with `mov rcx,[141D63248h]`. With the entry 0x140909BD0 (362 bytes) is EQUAL. Source:
   docs/handoff/lane38b/waiting/140909BD0.cpp, which passes nullptr and says that the value isn't known. I haven't changed the table.
+- 2026-12-30 18:30 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x0000000140B9B2D0` arguments 4 and 5 (both on the stack, counted from 0), which shows a message of someone in the social window. Its one call site in the program,
+  0x140BE371F in 0x140BE35D0, stores argument 6 at [rsp+30h] and nothing at [rsp+20h] and [rsp+28h]; its address isn't stored in the image. The body reads argument 6 (`mov rax,[rsp+110h]`, +1Ch) and never [rsp+100h] or [rsp+108h]; it has 0 where
+  the two would go. With the entry (tried with a local table, not committed) 0x140BE35D0 (367 bytes) is EQUAL. Source: docs/handoff/lane38b/waiting/140BE35D0.cpp. The callee is in queue/submitted. I haven't changed the table.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
