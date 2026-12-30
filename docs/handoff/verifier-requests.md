@@ -9,6 +9,7 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-30 20:37, 2r-l34k, `argument` (build 91923): 0x000000014099FC40 argument 2 (r8, `maxContours` of FreeType 2.9.1`s tt_glyphzone_new). Its one call, 0x1409A0EBF in 0x1409A0B50, passes 0 in the published source and sets no r8; the body (submitted today) never reads it. With the entry 0x1409A0B50 (tt_size_init_bytecode, 1,391 bytes) is byte-equal. Source: `docs/handoff/lane34c/waiting/1409A0B50.cpp`.
 - 2026-12-30 16:52, 2r-l34k, `argument` (build 91923): 0x0000000140964FD0 argument 2 (r8, `ignore_width` of FreeType 2.9.1`s FT_Match_Size). Two call sites, 0x1409657AE in 0x140965710 and the tail jump 0x14097BFD3 in 0x14097BFD0 (which moves its own r8 to r9 first); neither sets it, and the matched body never reads it. With the entry 0x140965710 (FT_Request_Size, 294 bytes) is byte-equal. Source: `docs/handoff/lane34c/waiting/140965710.cpp`.
 - 2026-12-30 16:05, 2r-l34k, `ruling` by the owner, for 2r-c104 and every lane: **`__restrict` is allowed when the proof stands beside it** ("Allow with proof", 2026-12-30). It is in docs/handoff/verifier.md, section 5, with what
   counts as a proof, and at the top of docs/notes/claude.md. It covers `__restrict` only. Sources sent back only for `__restrict` may come in again with their proof; I am checking the 21 equal ones in queue/attempted one by one and submit those whose
