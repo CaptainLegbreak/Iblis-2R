@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027D570",
+ "target": "ReadZoneLevel::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, ReadInt, GetObject, ZoneLevel::ZoneLevel, ZoneLevels::Reserve, ZoneLevels::EmplaceBack"
+ ],
+ "functions_verified": [
+  "0x000000014027D570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a8b6fc6dfdc673091003c6503a2c657e06f6b408edd4b89f867d377755861e5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:32:21",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
