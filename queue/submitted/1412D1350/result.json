@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412D1350",
+ "target": "KeyHolder_1412D1350::KeyHolder_1412D1350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, ?A0x6b0c3f6b::ByteVector_1412D2830::MaxSize, ?A0x6b0c3f6b::ByteVector_1412D2830::CalculateGrowth, ?A0x6b0c3f6b::ByteVector_1412D2830::ResizeReallocate, ?A0x6b0c3f6b::ByteVector_1412D2830::ByteVector_1412D2830, ?A0x6b0c3f6b::ByteVector_1412D2830::~ByteVector_1412D2830, ?A0x6b0c3f6b::ByteVector_1412D2830::data, ?A0x6b0c3f6b::ByteVector_1412D2830::size, E::?$Allocator_1412D2950::allocate, E::?$Allocator_1412D2950::deallocate, ByteVector_1412D2950::GetAllocator, ByteVector_1412D2950::Capacity, ByteVector_1412D2950::CalculateGrowth, ByteVector_1412D2950::ChangeArray, ByteVector_1412D2950::Move, ByteVector_1412D2950::EmplaceReallocate, CopyRange, SecureVector_1413B3300::SecureVector_1413B3300, SecureVector_1413B3300::Assign, SecureVector_1413B3300::~SecureVector_1413B3300, MemorySource_1412D1350::MemorySource_1412D1350, MemorySource_1412D1350::~MemorySource_1412D1350, RefCount_1412D1350::Release, RefCountPointer_1412D1350::RefCountPointer_1412D1350, Object_1412D1350::Object_1412D1350, Object_1412D1350::Object_1412D1350, Object_1412D1350::~Object_1412D1350, Object_1412D1350::Reset, LoadKey"
+ ],
+ "functions_verified": [
+  "0x00000001412D1350",
+  "0x00000001412D2830",
+  "0x00000001412D2950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d33a3012aed20c38d6a9cc32fe91452c84c6183a3c50460bc9f2c75cb0522554",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:55:59",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
