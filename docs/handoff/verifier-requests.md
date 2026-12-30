@@ -266,6 +266,9 @@ How it works:
 - 2026-12-30 10:20 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: 0x140580B80 argument 4 and 0x1405808A0 argument 4 (both [rsp+20h] at the call; counted from 0). Each has one
   call site, both in 0x140581800, and the call stores the arguments at +28h and +30h but not this one. Neither body reads its slot ([rbp+3A0h] and [rsp+170h]); both read the two after it.
   With the entries in a local copy of the table 0x140581800 (340 bytes) is EQUAL; the source waits in docs/handoff/lane38b/waiting/140581800.cpp and passes nullptr there. I haven't changed the table.
+- 2026-12-30 10:20, 2r-l33k, `argument`, one entry (build 91923): `0x0000000140C97010` argument 0 (rcx), Debug's 0x143F9D0F0 `(records, record)`. Its one call site (0x140C38140+0xB5) sets only rdx; rcx still holds whatever the call before left.
+  The body (596 bytes) saves rdx, and writes ecx (the player index) before it reads rcx on the one path that uses it. The caller 0x140C38140 (457 bytes) differs only in our `mov rcx, rbx` and the register that keeps the pointer for it.
+  Source: `docs/handoff/lane33b/waiting/140C38140.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
