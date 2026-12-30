@@ -73,22 +73,23 @@ extern SteamContext_140617630 g_0000000141C43D50;   // 0x0000000141C43D50
 extern char g_0000000141C43D58[];   // 0x0000000141C43D58
 extern Context_140748070 g_0000000141C43D68;   // 0x0000000141C43D68
 
-template<class T> inline T* GetContext(char* pData, T* pDefault)
+template<class T> inline T* GetContextOf(sub_0000000140746EF0_Client* pClient, char* pData, T* pDefault)
 {
-    if (g_0000000141E51BB0)
+    if (pClient)
     {
-        void* (*pInit)(void* pContextData) = g_0000000141E51BB0->pRelease;
+        void* (*pInit)(void* pContextData) = pClient->pRelease;
         return static_cast<T*>(pInit(pData));
     }
     return pDefault;
 }
+template<class T> inline T* GetContext(char* pData, T* pDefault) { return GetContextOf(g_0000000141E51BB0, pData, pDefault); }
 inline ISteamUser_140753B40* SteamUser() { return GetContext(g_000000014189CDE8, &g_000000014189CDF8)->pInterface; }
-inline ISteamUtils_140753B40* SteamUtils() { return GetContext(g_0000000141C43D40, &g_0000000141C43D50)->pInterface; }
 inline ISteam_140748070* SteamUserStats() { return GetContext(g_0000000141C43D58, &g_0000000141C43D68)->pInterface; }
 
 struct Settings_140748070;
 struct Received_140753B40;
 void sub_0000000140748060(Settings_140748070* pSettings, Received_140753B40* pReceived);   // 0x0000000140748060
+// iblis: differs the settings and the answer, by their types here
 extern const char g_00000001416668E0[];   // 0x00000001416668E0
 
 struct Callback_140753B40
@@ -99,16 +100,20 @@ struct Callback_140753B40
     Settings_140748070* pOwner;             // 0x10
     void (*pfnRun)(Settings_140748070* pSettings, Received_140753B40* pReceived);   // 0x18
 
-    __forceinline Callback_140753B40(Settings_140748070* p, void (*pfn)(Settings_140748070* pSettings, Received_140753B40* pReceived))
+    __forceinline Callback_140753B40(Settings_140748070* p, void (*pfn)(Settings_140748070* pSettings, Received_140753B40* pReceived), sub_0000000140746EF0_Client*& pAfter)
     {
         pVtbl = g_00000001416668E0;
         pfnRun = pfn;
-        sub_0000000140746EF0_Client* const pClient = g_0000000141E51BB0;
+        sub_0000000140746EF0_Client* pClient = g_0000000141E51BB0;
         nFlags = 0;
         nCallback = 0;
         pOwner = p;
         if (pClient)
+        {
             pClient->pRegister(this, 0x44D);
+            pClient = g_0000000141E51BB0;
+        }
+        pAfter = pClient;
     }
 };
 // The player's achievements at Steam: they can be told once the player's stats have come.
@@ -118,14 +123,18 @@ struct Settings_140748070
     bool bEnabled;                          // 0x08
     Callback_140753B40 tReceived;           // 0x10
 
-    __forceinline Settings_140748070() : nAppId(0), bEnabled(false), tReceived(this, sub_0000000140748060)
+    __forceinline explicit Settings_140748070(sub_0000000140746EF0_Client* pClient = nullptr) : nAppId(0), bEnabled(false), tReceived(this, sub_0000000140748060, pClient)
     {
-        nAppId = SteamUtils()->GetAppId();
+        nAppId = GetContextOf(pClient, g_0000000141C43D40, &g_0000000141C43D50)->pInterface->GetAppId();
         if (SteamUserStats() && SteamUser() && SteamUser()->IsLoggedOn())
             SteamUserStats()->RequestCurrentStats();
     }
 };
-void sub_00000001407487C0(void* pUnused, Settings_140748070* pSettings);   // 0x00000001407487C0
+struct Object_1407487C0;
+struct Deleter_1407487C0
+{
+    void operator()(Object_1407487C0* pObject) const;   // 0x00000001407487C0
+};
 extern Settings_140748070* g_0000000141D3A9F8;   // 0x0000000141D3A9F8
 
 inline void* operator new(unsigned long long, void* p) { return p; }
@@ -141,7 +150,7 @@ bool sub_0000000140753B40()
         Settings_140748070* const pOld = g_0000000141D3A9F8;
         g_0000000141D3A9F8 = pNew;
         if (pOld)
-            sub_00000001407487C0(nullptr, pOld);
+            Deleter_1407487C0()(reinterpret_cast<Object_1407487C0*>(pOld));
     }
     return true;
 }
