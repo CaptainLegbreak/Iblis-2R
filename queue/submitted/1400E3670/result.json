@@ -1,0 +1,86 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E3670",
+ "target": "sub_00000001400E3670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit, GetObjectData_1400E3670, UNITS_GetClassId, SetObjectState, GetObjectFlags, SetObjectFlags, UpdatePortal"
+ ],
+ "functions_verified": [
+  "0x00000001400E3670"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfe",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x124",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x170",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a11cb558ad681cd1ce5aa906384b55bb8b1b1cb90e91cf0231cfdf5eff49e24f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:06:54",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:58:09Z",
+   "released": "2026-12-22 13:05:20Z",
+   "reason": "class 59/60 test folded to a range compare in our build (2 bytes)",
+   "compiles": 14,
+   "distance": 1025,
+   "last_problem": "sub_00000001400E3670: ours is 383 bytes, the original is 355",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:04:25Z",
+   "released": "2026-12-25 01:14:02Z",
+   "reason": "only the class test differs: the original compares with 3Bh and 3Ch, ours with a switch subtracts 3Bh first (2 bytes); every if form gives a range test",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_00000001400E3670: ours is 398 bytes, the original is 370",
+   "best": true
+  }
+ ]
+}
