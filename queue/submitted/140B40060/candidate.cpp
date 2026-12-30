@@ -1,3 +1,4 @@
+// iblis: tls:exe
 // Opens a UTF-8 address in the default browser: percent escapes are decoded in place, then the shell is asked to
 // open it; if it refuses and this is not a file:// address, the program that opens a temporary .html file is started with it.
 #include <string.h>
@@ -24,7 +25,7 @@ struct _SHELLEXECUTEINFOW
     void* hProcess;                 // 0x68
 };
 
-extern "C" __declspec(dllimport) HWND __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) HWND __stdcall GetActiveWindow();
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int CodePage, unsigned long dwFlags, const char* lpMultiByteStr,
     int cbMultiByte, wchar_t* lpWideCharStr, int cchWideChar);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
@@ -36,42 +37,14 @@ extern "C" __declspec(dllimport) HINSTANCE __stdcall FindExecutableW(const wchar
 extern "C" int __cdecl fclose(struct _iobuf* pFile);
 
 wchar_t* sub_00000001414E2A9C(const wchar_t* szText, wchar_t cFind);   // 0x00000001414E2A9C
-// iblis: differs the link folded the wide-character twin of this formatter into it
 int sub_0000000140B40350(wchar_t (&szBuffer)[0x104], const wchar_t* szFormat, ...);   // 0x0000000140B40350
-// iblis: differs this caller uses the returned stream
+// iblis: differs the link folded the wide-character twin of this formatter into it
 struct _iobuf* sub_00000001414F3CF4(const wchar_t* szFileName, const wchar_t* szMode);   // 0x00000001414F3CF4
+// iblis: differs this caller uses the returned stream
 
 extern const unsigned char g_00000001415C31D0[128];   // 0x00000001415C31D0
 
 static __declspec(thread) int g_LastError_140B40060;
-
-inline bool DecodeEscapes_140B40060(wchar_t* szText)
-{
-    wchar_t* pOut;
-    wchar_t* pDest = pOut = sub_00000001414E2A9C(szText, L'%');
-    if (!pDest)
-        return true;
-    const wchar_t* pSource = pOut;
-    for (; wchar_t c = *pSource++; pOut = pDest)
-    {
-        if (c == L'%')
-        {
-            wchar_t cHigh = *pSource++;
-            if (cHigh < 1 || cHigh > 0x7F)
-                return false;
-            wchar_t cLow = *pSource++;
-            if (cLow < 1 || cLow > 0x7F)
-                return false;
-            c = g_00000001415C31D0[cHigh];
-            c <<= 4;
-            c |= g_00000001415C31D0[cLow];
-        }
-        *pOut = c;
-        pDest = pOut + 1;
-    }
-    *pDest = 0;
-    return true;
-}
 
 // 0x0000000140B40060
 bool sub_0000000140B40060(void* pUnused, const char* szUrl)
@@ -79,7 +52,7 @@ bool sub_0000000140B40060(void* pUnused, const char* szUrl)
     if (!szUrl || !*szUrl)
         return false;
 
-    HWND hWnd = GetForegroundWindow();
+    HWND hWnd = GetActiveWindow();
     wchar_t szWideUrl[1024];
     if (!MultiByteToWideChar(0xFDE9, 0, szUrl, -1, szWideUrl, 1024))
     {
@@ -87,8 +60,29 @@ bool sub_0000000140B40060(void* pUnused, const char* szUrl)
         SetLastError(87);
         return false;
     }
-    if (!DecodeEscapes_140B40060(szWideUrl))
-        return false;
+    wchar_t* pDest = sub_00000001414E2A9C(szWideUrl, L'%');
+    const wchar_t* pSource = pDest;
+    if (pDest)
+    {
+        while (const wchar_t c = *pSource++)
+        {
+            if (c != L'%')
+            {
+                *pDest++ = c;
+            }
+            else
+            {
+                const wchar_t cHigh = *pSource++;
+                if (!cHigh || cHigh > 0x7F)
+                    return false;
+                const wchar_t cLow = *pSource++;
+                if (!cLow || cLow > 0x7F)
+                    return false;
+                *pDest++ = (wchar_t)((g_00000001415C31D0[cHigh] << 4) | g_00000001415C31D0[cLow]);
+            }
+        }
+        *pDest = 0;
+    }
 
     _SHELLEXECUTEINFOW tInfo = { sizeof(tInfo), 0, hWnd, L"open", szWideUrl, nullptr, nullptr, 1 };
     if (!ShellExecuteExW(&tInfo))
