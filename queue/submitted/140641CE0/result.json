@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140641CE0",
+ "target": "List_140641CE0::Recycle",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x65da84d2::D2UIPointStrc::D2UIPointStrc, ?A0x65da84d2::D2UIRectStrc::D2UIRectStrc, GetRectInlined_140641CE0, Vector2_140641CE0::Vector2_140641CE0, Vector2_140641CE0::Vector2_140641CE0, Vector2_140641CE0::operator+=, Vector2_140641CE0::operator*=, Vector2_140641CE0::operator*=, operator+, operator*, operator*, GetScreenRect_140641CE0, GetPosition_140641CE0, GetX_140641CE0, Abs_140641CE0"
+ ],
+ "functions_verified": [
+  "0x0000000140154A50",
+  "0x0000000140154A90",
+  "0x00000001405F8000",
+  "0x00000001405F8380",
+  "0x0000000140641CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9403525a3749dbbe1d758d558781f3ed6aea78da8163e8dfa4ace9056da7944e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:57:24",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:47:49Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
