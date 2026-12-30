@@ -338,6 +338,8 @@ How it works:
   two things stop it: the one-byte `nop` that the compiler puts behind the last call of an unwind state is taken for loop padding and widened to six bytes (it follows a call and its target isn't 16-aligned in our object), and
   with that left alone the `$ip2state$` table still holds the offset from before the move (0x3A, the original 0x77). Any function with both an unwind state and an inlined static guard will meet the same two. A change to
   the judge needs the owner's yes, which I don't have.
+- 2026-12-30 12:45, 2r-l31k, `question`, same kind as 11:20 and 11:55: 0x141299850 (217 bytes, `docs/handoff/lane31c/141299850.cpp`, not submitted) is EQUAL with the use count at 0x08 of a shared pointer's control block read as `std::atomic<int>`
+  (`mov eax, [rax+8]; cmp eax, 1`; a plain read folds into `cmp dword [rax+8], 1`). The proof: the matched release 0x1404881F0, which this function calls on the parts of the same kind, changes that count with `lock xadd [rbx+8], eax`. Please submit it or say that I may.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
