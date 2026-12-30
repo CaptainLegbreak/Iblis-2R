@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140778290",
+ "target": "Object_140778290::List",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Length_140778290, Data_140778290, Label_140778290::Label_140778290, Label_140778290::Label_140778290, Triple_140779200::Triple_140779200, TripleArray_140779200::Set, TripleArray_140779200::Room, TripleArray_140779200::Resize"
+ ],
+ "functions_verified": [
+  "0x0000000140778290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5335cb2af556bab240d82b24c360e3b244fa3d2fa69ece15b8953727309745ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:38:22",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:06:15Z",
+   "released": "2026-12-30 11:02:54Z",
+   "reason": "18 bytes: r14 and r15 swapped (the list and its data) and the two zeros for a missing name stand in the other order. The length read once more for the sign test comes from Length(p) and Data(p) as two helpers that each test for null",
+   "compiles": 2,
+   "distance": 18,
+   "last_problem": "Object_140778290::List: 18 byte(s) differ, first at +0x8: ours 56 48 83 ec 20 8b 59 78 / original 57 48 83 ec 20 8b 59 78",
+   "best": true
+  }
+ ]
+}

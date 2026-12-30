@@ -1,13 +1,5 @@
-#include <intrin.h>
-#include <atomic>
 struct Place {};
 inline void* operator new(unsigned long long, void* pWhere, Place) noexcept { return pWhere; }
-struct Packed
-{
-    unsigned int nLength : 30;
-    unsigned int bUnknown30 : 1;
-    unsigned int bElsewhere : 1;
-};
 struct RefObject_000000014152B9A0
 {
     virtual void Destroy(int bFree);        // 0x00
@@ -20,18 +12,14 @@ struct RefObject_000000014152B9A0
     union { char aText[16]; char* pText; }; // 0x20: the characters, or the address of them
 
 };
-// The length of a shared text, 0 for none.
-__forceinline unsigned int Length_140778290(const RefObject_000000014152B9A0* p) { return p ? p->nLength & 0x3FFFFFFF : 0; }
-// The characters of a shared text, which are in place or elsewhere, or null for none.
-__forceinline const char* Data_140778290(const RefObject_000000014152B9A0* p)
+static inline unsigned int Length_140778290(const RefObject_000000014152B9A0* p) { return p ? p->nLength & 0x3FFFFFFF : 0; }
+static __forceinline const char* Data_140778290(const RefObject_000000014152B9A0* p)
 {
-    const char* pText = nullptr;
-    if (p)
-    {
-        pText = p->aText;
-        if (p->nLength < 0)
-            pText = p->pText;
-    }
+    if (!p)
+        return nullptr;
+    const char* pText = p->aText;
+    if (p->nLength < 0)
+        pText = p->pText;
     return pText;
 }
 struct Label_140778290;
@@ -43,9 +31,7 @@ struct Label_140778290
     __forceinline Label_140778290() : nValue(0) {}
     __forceinline Label_140778290(const RefObject_000000014152B9A0* p)
     {
-        const unsigned int n = Length_140778290(p);
-        const char* const sz = Data_140778290(p);
-        sub_0000000140775600(this, sz, n);
+        sub_0000000140775600(this, Data_140778290(p), Length_140778290(p));
     }
     __forceinline Label_140778290(const char* szText, int nLength) { sub_0000000140775600(this, szText, nLength); }
 };
@@ -67,27 +53,6 @@ struct TripleArray_140779200
 
     typedef Triple_140779200 T;
     __forceinline T& operator[](long long n) { return pData[n]; }
-    static __forceinline void Fill(T* p, unsigned long long nEnd, long long n)
-    {
-        for (; n < 0; ++n)
-            new (&p[nEnd + n], Place()) T();
-    }
-    static __forceinline void Fill2(T* p, long long n)
-    {
-        for (; n < 0; ++n)
-            new (&p[n], Place()) T();
-    }
-    static __forceinline void Fill3(T* p, unsigned long long nEnd, int n)
-    {
-        for (; n < 0; ++n)
-            new (&p[nEnd + n], Place()) T();
-    }
-    static __forceinline void Fill4(T* p, unsigned int nEnd, int n)
-    {
-        for (int i = n; i < 0; ++i)
-            new (p + nEnd + i, Place()) T();
-    }
-    static __forceinline unsigned int More(unsigned int n) { return n == 0 ? 8 : n + n / 2 + 8; }
     __forceinline bool Set(unsigned int nCount) { return sub_0000000140779200(this, nCount); }
     __forceinline bool Room(unsigned int nCount)
     {
@@ -147,19 +112,18 @@ struct Object_140778290
 // 0x0000000140778290
 bool Object_140778290::List(TripleArray_140779200& tList) const
 {
+    const unsigned int n = nEntries;
     if (!tList.Resize(nEntries))
         return false;
-    const unsigned int nCount = tList.nSize;
-    for (unsigned int i = 0; i < nCount; ++i)
+    for (unsigned int i = 0; i < n; ++i)
     {
         const Entry_140778290* const pEntry = ppEntries[i];
         Triple_140779200& t = tList.pData[i];
-        if (pEntry)
-        {
-            t.tLabel = Label_140778290(pEntry->pName);
-            t.n04 = pEntry->n58;
-            t.n08 = pEntry->n5C;
-        }
+        if (!pEntry)
+            continue;
+        t.tLabel = Label_140778290(Data_140778290(pEntry->pName), Length_140778290(pEntry->pName));
+        t.n04 = pEntry->n58;
+        t.n08 = pEntry->n5C;
     }
     return true;
 }
