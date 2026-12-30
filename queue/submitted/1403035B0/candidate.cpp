@@ -87,8 +87,8 @@ struct D2GSPacketSrv27
 {
     unsigned char nHeader;                  // 0x00
     unsigned char nUnitType;                // 0x01
-    int nUnitId;                            // 0x02
-    NpcMessages_1403035B0 tMessages;        // 0x06
+    int dwUnitGUID;                            // 0x02
+    NpcMessages_1403035B0 tMessageList;        // 0x06
 };
 #pragma pack(pop)
 struct Node_140296930
@@ -106,9 +106,10 @@ struct List_140296930
 };
 
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
-int sub_0000000140303030(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2GSPacketCltUseObject* pPacket);   // 0x0000000140303030
+// noalias (non-original): link-time code generation knew that it keeps no pointer to the packet.
+__declspec(noalias) int sub_0000000140303030(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2GSPacketCltUseObject* pPacket);   // 0x0000000140303030
 D2UnitStrc* sub_0000000140377F60(D2UnitStrc* pUnit, int nUnitId);   // 0x0000000140377F60
-void sub_000000014031B340(D2ClientStrc* pClient, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, void* pExtra);   // 0x000000014031B340
+void sub_000000014031B340(D2UnitStrc* pClient, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, void* pExtra);   // 0x000000014031B340
 void sub_0000000140296930(List_140296930* pList);   // 0x0000000140296930
 void sub_000000014031C790(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nNpcGUID, unsigned short nMessage);   // 0x000000014031C790
 
@@ -280,22 +281,24 @@ int sub_00000001403035B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const D2GSPacke
     if (!pNpc)
         return 1;
     List_140296930* pList = NPCMSG_CreateList();
-    sub_000000014031B340(SUNIT_GetClientFromPlayer(pPlayer), pPlayer, pNpc, pList);
+    sub_000000014031B340((D2UnitStrc*)SUNIT_GetClientFromPlayer(pPlayer), pPlayer, pNpc, pList);
     D2GSPacketSrv27 tMenu;
     tMenu.nHeader = 0x27;
-    tMenu.nUnitId = pNpc->dwUnitId;
+    tMenu.dwUnitGUID = pNpc->dwUnitId;
     tMenu.nUnitType = (unsigned char)UNITS_GetUnitType(pNpc);
-    NPCMSG_CopyList(pList, &tMenu.tMessages);
+    NPCMSG_CopyList(pList, &tMenu.tMessageList);
     NPCMSG_FreeList(pList);
-    NpcMessage_1403035B0* pEnd = tMenu.tMessages.aMessages + tMenu.tMessages.nCount;
-    NpcMessage_1403035B0* pFirst = FindFirst(tMenu.tMessages.aMessages, pEnd);
+    NpcMessage_1403035B0* pEnd = tMenu.tMessageList.aMessages + tMenu.tMessageList.nCount;
+    NpcMessage_1403035B0* pFirst = FindFirst(tMenu.tMessageList.aMessages, pEnd);
     if (pFirst == pEnd || pFirst->nMenu != 0)
         return 1;
-    bool bValid = false;
+    bool bHeld = false;   // non-original: the flag set through a reference, which keeps its first value in a register
+    bool& bValid = bHeld;
 #define nClass UNITS_GetClassId(pNpc)
 
     const unsigned short nFirst = pFirst->nMessage;
-    bValid = nFirst == nMessage;
+    if (nFirst == nMessage)
+        bValid = true;
     if (nClass == 266 || nClass == 377)
     {
         if ((nFirst == 59 || nFirst == 60) && (nMessage == 59 || nMessage == 60))
