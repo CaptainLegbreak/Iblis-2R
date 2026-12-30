@@ -9,5 +9,15 @@
   "distance": 109,
   "last_problem": "Batch_140E7B850::Add: 109 byte(s) differ, first at +0x5: ours 30 48 89 7c 24 58 4c 8b / original 40 8b 41 0c 4c 8b f2 48",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:25:02Z",
+  "released": "2026-12-30 15:42:25Z",
+  "reason": "the clearing loop now matches (a local count, an end pointer and a long long index); the frame is 0x10 too small, as if two more eight-byte locals had been optimised away",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Batch_140E7B850::Add: ours is 309 bytes, the original is 313"
  }
 ]

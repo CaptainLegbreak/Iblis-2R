@@ -9,5 +9,15 @@
   "distance": 9,
   "last_problem": "sub_0000000140060AD0: ours is 169 bytes, the original is 144",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:14:15Z",
+  "released": "2026-12-30 15:42:25Z",
+  "reason": "four instructions left: the width goes through ecx and is stored after the height is computed; every order of the two stores, separate locals, a returned pair and a union tried; the compiler stores the width at once",
+  "compiles": 15,
+  "distance": 9,
+  "last_problem": "sub_0000000140060AD0: 13 byte(s) differ, first at +0x21: ours 80 b9 00 00 00 eb 11 f3 / original 88 b9 00 00 00 eb 11 f3"
  }
 ]

@@ -192,7 +192,7 @@ Result_1412B3F50 Tree_1412B3F50::Insert(Key_1412B3F50* const& pKey)
     }
     else
     {
-        const bool bGreater = Less(pParent->pKey, pKey);
+        const int bGreater = Less(pParent->pKey, pKey);
         _ReadWriteBarrier();
         pFound = pParent;
         if (!bGreater)

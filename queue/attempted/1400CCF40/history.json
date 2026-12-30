@@ -29,5 +29,15 @@
   "distance": null,
   "last_problem": "the bytes match, but only with a volatile that no locked instruction or repeated load in the image proves, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:01:33Z",
+  "released": "2026-12-30 15:42:25Z",
+  "reason": "equal only with __iso_volatile loads nobody has proven",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
  }
 ]

@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "Tree_1412B3F50::Insert+0xbc: sub_00000001400A00B0 is marked 0x1400a00b0 but the original uses 0xdf140b9b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:14:15Z",
+  "released": "2026-12-30 15:42:25Z",
+  "reason": "one byte with a compiler barrier that the rules refuse; without it the found node sits in r10 instead of rax (18 differences)",
+  "compiles": 5,
+  "distance": 1,
+  "last_problem": "Tree_1412B3F50::Insert+0xbc: sub_00000001400A00B0 is marked 0x1400a00b0 but the original uses 0xdf140b9b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
+  "best": true
  }
 ]
