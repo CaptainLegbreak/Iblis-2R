@@ -9,5 +9,15 @@
   "distance": 15,
   "last_problem": "sub_000000014096E0B0: 15 byte(s) differ, first at +0x93: ours 0a ff c1 c1 e5 02 48 89 / original 32 ff c6 c1 e5 02 89 b4",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:53:30Z",
+  "released": "2026-12-30 21:05:22Z",
+  "reason": "5 of 322 off, all one register (len in ecx, original esi); __restrict, loops, declaration order don't move it",
+  "compiles": 4,
+  "distance": 15,
+  "last_problem": "sub_000000014096E0B0: 15 byte(s) differ, first at +0x93: ours 0a ff c1 c1 e5 02 48 89 / original 32 ff c6 c1 e5 02 89 b4"
  }
 ]
