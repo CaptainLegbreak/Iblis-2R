@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406FC340",
+ "target": "sub_00000001406FC340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Negate, Cross, Rotate, Dot4, Normalize4, Lerp, LerpRotation, GetPoseAt, RayOutput_1406FC340::RayOutput_1406FC340, Abs, AbsT, ShouldCollide, RayCast"
+ ],
+ "functions_verified": [
+  "0x00000001406F39D0",
+  "0x00000001406FC340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5b10283d533ef8cc0ba39fd836adeee8e85aab215cd95f92806d0aa0e0a12444",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:43:32",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
