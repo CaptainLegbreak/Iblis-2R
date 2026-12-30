@@ -59,9 +59,10 @@ struct Layer_140C3F140
     char pad30[0x28];
 };
 extern Layer_140C3F140 g_0000000141D22920[4];   // 0x0000000141D22920
-extern int g_00000001418E5CE8;   // 0x00000001418E5CE8
-extern int g_00000001418E5CEC;   // 0x00000001418E5CEC
-extern int g_0000000141DDF16C;   // 0x0000000141DDF16C
+// iblis: differs the callee walks these as four 0x58-byte layers; this unit names their two path lists
+static int g_00000001418E5CE8;   // 0x00000001418E5CE8
+static int g_00000001418E5CEC;   // 0x00000001418E5CEC
+static int g_0000000141DDF16C;   // 0x0000000141DDF16C
 
 // Inlined across files (LTCG).
 inline void AUTOMAP_SetLayers(const LayerPaths_140C3F140* pPaths)
@@ -73,7 +74,7 @@ inline void AUTOMAP_SetLayers(const LayerPaths_140C3F140* pPaths)
     }
     sub_00000001400A0CD0();
 }
-inline void AUTOMAP_SetSize(int nWidth, const int& nHeight)
+inline void AUTOMAP_SetSize(int nWidth, int nHeight)
 {
     g_00000001418E5CE8 = nWidth;
     g_00000001418E5CEC = nHeight;
@@ -110,8 +111,6 @@ void AutoMapPanel_140C3F140::ApplyLayout()
             tOut.tMiniPaths.Append(tPath);
     }
     AUTOMAP_SetLayers(aPaths);
-    const int nWide = nWidth;
-    const float fShare = fOpacity;
-    AUTOMAP_SetSize(nWide, nHeight);
-    AUTOMAP_SetOpacity(fShare);
+    AUTOMAP_SetSize(nWidth, nHeight);
+    AUTOMAP_SetOpacity(fOpacity);
 }
