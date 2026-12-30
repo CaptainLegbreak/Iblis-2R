@@ -5068,6 +5068,21 @@ matched in one to five compiles. How to work with it:
 - **A local whose address goes to a pure function stays in a register over the call** when that function is declared `__declspec(noalias)` and really is pure (0x1403BACE0, in 0x140465A10).
 - **-1 kept in a register outside a loop**: `UNITS_GetClassId` as `unsigned int` with the early return `if (!pUnit) return 0xFFFFFFFFu;` (0x14046AAE0).
 - **Stat lists searched by flag, null held as a register at the end of the loop**: a separate inline `FindFlag(pFirst, nFlag)`, called after two separate early returns (0x140461680).
+## Lane 39k: the state check, look-ups through the list, function objects (2r-l39k, 2026-12-30)
+
+- **The state check in its original shape** (tables +0x298, stat list flags +0x1C, bits +0xAF0, table bound, unit types 0/1/3) is two helpers, each with separate early returns:
+  `STATLIST_CheckState(pStatList, nState) { if (!pStatList) return 0; if (pStatList->dwFlags >= 0) return 0; return pStatList->aStates[nState >> 5] & (1 << (nState & 31)); }` and
+  `STATES_CheckState(pUnit, nState) { switch (UNITS_GetUnitType(pUnit)) { case 0: case 1: case 3: if (nState >= GetDataTables(pUnit->nVersion)->nStates) return 0; return STATLIST_CheckState(pUnit->pStatListEx, nState); } return 0; }`,
+  with `UNITS_GetUnitType` returning 6 for null. It places the shared `xor eax,eax` right after the null list's test (0x14013EC10, 0x14041F970). `return (...) != 0;` fits other callers (0x140438AA0). Sources in the queue: 0x14013EC10.
+- **A skill look-up goes through the list**: `SKILLLIST_GetSkill(pUnit->pSkills, nSkillId, nOwnerGUID)` with `if (!pSkills) return nullptr; for ...; return nullptr;`. The same loop written on `pUnit->pSkills` keeps a second null test
+  or loses the `xor edx,edx` (0x1403D4660).
+- **`UNITS_GetUnitType(pUnit)` with an `if (!pUnit) return 6;` line instead of the member read** gives the `mov rcx, rax; test rax, rax` copy of a just returned unit (0x1402C72B0).
+- **A table version held in an `unsigned long long` local before the index is worked out** gives `movzx edx` early and `mov rax, rdx` at the look-up; the tables' getter takes it by `const unsigned char&` (0x1402CEF80).
+- **Function objects made with std::bind** are vtable, function, bound arguments and one unused pointer (0x28 bytes); fill a separate `MinionBind` first and copy its arguments as a struct (0x1403DC960, 0x1403DAC10).
+- **Getter with early returns plus a separate setter** (`PATHINFO_Set(GetPathInfo(pUnit), ...)`) keeps the pointer in rax (0x140453F10); a value stored through a pointer read before the call wants a helper `Set(p, f(...))` (0x14043D170).
+- **`UNITS_IsDead(D2UnitStrc* const& pUnit)`** keeps a just returned pointer in rax (0x14036B580). `lea eax,[a+b]` operand order: put the offsets in a small coordinate struct (0x140386730). A mask pointer by reference decides an `or/and` loop's operands (0x1403FF640).
+- **Old sources from build 95032 still have its layouts.** Offsets that moved: monster data +0x38 -> +0x30 (AI control), skill +0x44 -> +0x4C (owner), tables +0x2D0 -> +0x298, +0x11F0 -> +0x11B8, +0x1160 -> +0x1128, +0xF98 -> +0xF60,
+  +0x258 -> +0x220, +0x15C0 -> +0x15A0, +0x1698 -> +0x1678, +0x1500 -> +0x14E0; stat list bits +0xB30 -> +0xAF0, item data +0x2A8 -> +0x278. Change the padding first: many of these are then a few lines off.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
