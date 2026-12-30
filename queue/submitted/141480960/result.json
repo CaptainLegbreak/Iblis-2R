@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141480960",
+ "target": "Handlers_141480960::sub_0000000141480960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, String_141480960::String_141480960, String_141480960::~String_141480960, Key_141480960::Key_141480960, Key_141480960::~Key_141480960, Node_141480960::GetKey, Handlers_141480960::End, Handlers_141480960::Less, Handlers_141480960::Find"
+ ],
+ "functions_verified": [
+  "0x0000000141480960"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94",
+   "callee": "0x0000000141473790",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xbf",
+   "callee": "0x0000000141473790",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50765de0ec1774127bc30396b59c6390e06a5add017bc0d8f12452b20e447970",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:24:40",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
