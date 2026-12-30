@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x41; moved the static guard's initialiser inline at +0xc0 (54 bytes); padded the loop heads again for their new place; the initialiser at +0xc2 shares the unwind entry around it): sub_00000001405D97E0: ours is 485 bytes, the original is 480",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:52:28Z",
+  "released": "2026-12-30 16:44:29Z",
+  "reason": "near miss; everything but the PGO block layout agrees; best source recorded",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x44; moved the static guard's initialiser inline at +0xc0 (54 bytes); padded the loop heads again for their new place; the initialiser at +0xc2 shares the unwind entry around it): sub_00000001405D97E0: ours is 492 bytes, the original is 480"
  }
 ]
