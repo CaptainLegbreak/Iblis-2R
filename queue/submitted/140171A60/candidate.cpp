@@ -147,6 +147,8 @@ struct Resource_1408869A0
 {
     char a00[0xC4];
     long volatile nUses;                       // 0xC4
+    // Atomic: the loader (0x1407CE280) stores this byte with a locked `xchg` at 0x1407CE7A7 and takes a use of the same
+    // object at +0xC4 with `lock xadd` at 0x1407CE796, right before it gives it to this type's Release (0x1408869A0).
     volatile unsigned char nState;             // 0xC8
     char aC9[7];
     Entries_140171A60 tEntries;                        // 0xD0
@@ -196,12 +198,12 @@ struct Source_140171A60
     char a00[0xD8];
     unsigned long long nId;                    // 0xD8
 };
-struct Context_1404D6780
+struct Settings_1404D6780
 {
     char a00[0x20];
     Owner_1404EB430* pView;                    // 0x20
 };
-Context_1404D6780* sub_00000001404D6780();   // 0x00000001404D6780
+Settings_1404D6780* sub_00000001404D6780();   // 0x00000001404D6780
 struct SharedPtr_1400869B0;
 SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther);   // 0x00000001400869B0
 
