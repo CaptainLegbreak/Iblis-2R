@@ -12,8 +12,8 @@ struct D2MinionListStrc
 
 struct D2MonsterDataStrc
 {
-    char _unk0x00[0x38];
-    D2MinionListStrc* pAiControl;           // 0x38
+    char _unk0x00[0x30];
+    D2MinionListStrc* pAiControl;           // 0x30
 };
 
 struct D2GameStrc
@@ -30,16 +30,18 @@ struct D2UnitStrc
     char _unk0x0C[0x10 - 0x0C];
     D2MonsterDataStrc* pMonsterData;        // 0x10
     char _unk0x18[0x88 - 0x18];
-    D2StatListStrc* pStatListEx;            // 0x88
+    D2StatListStrc* stats;            // 0x88
     char _unk0x90[0x1BD - 0x90];
     unsigned char nDataSet;                 // 0x1BD
 };
 
 StatRecord_1400DD5D0* sub_00000001400DD5D0(unsigned char nVersion, int nStatId);   // 0x00000001400DD5D0
+// iblis: differs the same object under the type this unit uses
 int sub_000000014020BB70(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400DD5D0* pRecord);   // 0x000000014020BB70
-void sub_000000014020E5D0(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
+// iblis: differs the same object under the type this unit uses
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 int sub_000000014023CC10(D2UnitStrc* pUnit);   // 0x000000014023CC10
-void sub_00000001402C6F90(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnitGUID, int nValue);   // 0x00000001402C6F90
+void PLAYER_DropGold(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnitGUID, int nValue);   // 0x00000001402C6F90
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
@@ -50,7 +52,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
         return 0;
     }
 
-    D2StatListStrc* pStatList = pUnit->pStatListEx;
+    D2StatListStrc* pStatList = pUnit->stats;
     if (!pStatList)
     {
         return 0;
@@ -94,7 +96,7 @@ __forceinline void PLAYER_SetStatOrResetGold(D2UnitStrc* pUnit, int nStat, int n
 
     if (nValue < 0)
     {
-        sub_000000014020E5D0(pUnit, nStat, 0, 0);
+        STATLIST_SetUnitStat(pUnit, nStat, 0, 0);
         return;
     }
 
@@ -104,7 +106,7 @@ __forceinline void PLAYER_SetStatOrResetGold(D2UnitStrc* pUnit, int nStat, int n
         {
             if (nValue > sub_000000014023CC10(pUnit))
             {
-                sub_000000014020E5D0(pUnit, 14, 0, 0);
+                STATLIST_SetUnitStat(pUnit, 14, 0, 0);
                 return;
             }
         }
@@ -112,15 +114,22 @@ __forceinline void PLAYER_SetStatOrResetGold(D2UnitStrc* pUnit, int nStat, int n
         {
             if (nValue > UNITS_GetStashGoldLimit(pUnit))
             {
-                sub_000000014020E5D0(pUnit, 15, 0, 0);
+                STATLIST_SetUnitStat(pUnit, 15, 0, 0);
                 return;
             }
         }
     }
 
-    sub_000000014020E5D0(pUnit, nStat, nValue, 0);
+    STATLIST_SetUnitStat(pUnit, nStat, nValue, 0);
 }
 
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+inline int IsPlayer(D2UnitStrc* pUnit) { return pUnit && UNITS_GetUnitType(pUnit) == 0; }
 // Takes the gold a player loses in death: from the gold carried first, then from the stash, and drops what is left.
 // After Iblis-Codex's PLAYER_ApplyDeathGoldLoss.
 // 0x00000001402C72B0
@@ -144,14 +153,11 @@ void PLAYER_ApplyDeathGoldLoss(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
         }
         else if (pKiller->dwUnitType == 1)
         {
+
             D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(pKiller);
-            if (pOwner)
-            {
-                if (pOwner->dwUnitType == 0)
-                {
-                    bPlayerKill = 1;
-                }
-            }
+            if (pOwner && UNITS_GetUnitType(pOwner) == 0)
+                bPlayerKill = true;
+ 
         }
     }
 
@@ -180,14 +186,14 @@ void PLAYER_ApplyDeathGoldLoss(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStr
             PLAYER_SetStatOrResetGold(pPlayer, 14, nLoss);
         }
 
-        sub_00000001402C6F90(pGame, pPlayer, !pPlayer ? -1 : pPlayer->dwUnitId, nLoss);
+        PLAYER_DropGold(pGame, pPlayer, !pPlayer ? -1 : pPlayer->dwUnitId, nLoss);
     }
     else
     {
         if (!(nLoss > nGold))
         {
             const int nDrop = nGold - nLoss;
-            sub_00000001402C6F90(pGame, pPlayer, !pPlayer ? -1 : pPlayer->dwUnitId, nDrop);
+            PLAYER_DropGold(pGame, pPlayer, !pPlayer ? -1 : pPlayer->dwUnitId, nDrop);
         }
         else
         {
