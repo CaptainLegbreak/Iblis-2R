@@ -6263,3 +6263,26 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **A variable used for a second value** takes the original's register: the text that is found goes into the name's variable (0x1400671E0).
 - **A 20-byte entry without a stack cookie**: give the struct a constructor; as a plain struct of integers it draws one (0x1400717C0).
 - **A dropped fifth argument before a tail call** can't be judged yet: without the argument our compiler jumps, and tools/stackargs.py refuses (0x140090420, callee 0x140125EE0).
+
+## The telemetry service, 0x141450000 to 0x141480000 (2r-l43k, 2026-12-30)
+Nearly everything here was never tried and goes quickly with the same few pieces; take a submitted neighbour (0x14145EE00, 0x14145A970, 0x1414542E0, 0x1414504C0) as the start.
+- **Placement new**: `#include <new>` when no null test stands after the allocation, an own `inline void* operator new(unsigned long long, void* p) noexcept` when one does (0x141463B90). Give the control block a constructor
+  of its own (`Block() : Counts(), tObject() {}`), or its members are zeroed first.
+- **Copying a shared pointer is `lock cmpxchg` here**, not `lock xadd`: `if (pRep && !pRep->TryAddRef()) pObject = nullptr;`, also when the source is a shared one. The destructor reads the count block into a local
+  first (`IRefCount* const p = pRep;`); where eax and edx differ in an escaped one, both counts go through `Drop(volatile long* const pn)` (0x14145E680).
+- **A shared pointer and a weak one next to each other in the frame, both written to memory**: members of one struct (a pair that the loop copies), not two locals (0x14145EE00).
+- **`mov [p], r8` before `mov rbx, [p+8]` in an assignment**: `Exchange(pObject, tCopy.pObject)`, then the count block's exchange in a loop of one round, marked non-original (0x14145FC60); storing the object in both arms may do it too.
+- **A tuple keeps its first member last**: two values that come back from a call and are assigned "second, then first" are `std::tie(a, b) = f()`; an inline `Take(Result&& t)` gives the reads through the returned pointer (0x141457EF0).
+- **Lock guard**: `EnterCriticalSection(p); this->p = p;` in the body, not in the initializer list, decides who gets rbx (0x1414504C0, 0x141450610, 0x1414502E0, 0x14145DFA0). A guard that holds a reference does the same.
+- **A temporary bound to a const reference** (`const String& t = f();`) has another place in the frame than a local, and the value that is worked out from it must be kept before its destructor runs (0x1414502E0).
+- **`end()` as `pData + nSize`**: `*end() = c` and `*(end() - 1)` give the original's base and index order in a string's push_back (0x1414504C0).
+- **`movzx ecx, byte [p]; test cl, cl`**: a flag that other threads set, read as `__iso_volatile_load8(&bStopped) != 0`; std::atomic's `load()` picks another register or place (0x14145EE00, 0x141475E20, 0x141457350).
+- **Durations**: the clock writes to an address (`pClock->Now(&t)`), and the fallback writes the same variable; then `100 * (time - 116444736000000000)` isn't multiplied out (0x14145DFA0).
+- **A small constructor with many constants**: a loop that clears an array, a string's constructor and a branch in a member's constructor each end the scheduler's block, even though nothing of them is left. Zeros first,
+  constants after them, means an array cleared in a loop and the constants set in the body (0x1414517C0). Seconds turned into nanoseconds by a constructor with a limit do the same.
+- **Text constants**: `static const char* const sz = "4.0.0";` keeps `*sz ? strlen(sz) : 0` as `neg al; sbb r8, r8; and r8d, 5`, a literal or an array folds it (0x141461300). A setter that gets the string pointer by
+  reference reads it later than one that names the member.
+- **Set iteration, range-for with `return pNode` in the first arm of `Next`** matches at once (0x14145A7D0, 0x14145A970, 0x14145B170, 0x141457350).
+- **`Min` in `substr`**: `nCount >= nLeft ? nLeft : nCount` for `cmp; cmovae` (0x14146EA20).
+- **Vectors and SSE** (EnTT and PopcornFX, same lane): a plain `const __m128` passed as `const __m128&` brings no stack cookie, a struct around it does (0x1405AE910); a visitor that takes the entity first has the component
+  addresses worked out before the call (0x1405AEA90); local copies of a strided view's stride and count before the test (0x140FE6BC0).
