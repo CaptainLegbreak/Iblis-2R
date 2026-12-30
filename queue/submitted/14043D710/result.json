@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043D710",
+ "target": "sub_000000014043D710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, ExperienceTable::operator[], DATATBLS_GetMaxLevel, UNITS_GetVersion, SKILLS_GetHighestLevelSkill, SKILLS_GetSkillLevel, AIGENERAL_GetMinionOwner, AITACTICS_ChangeModeAndTargetCoordinates, PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, AITACTICS_Neutral, GAME_GetNextSkillUse, DATATBLS_GetMissileCount, STATLIST_UnitGetStatValue, MONSTERS_GetPathInfo, AITACTICS_SetVelocity, MONSTERS_GetAiControl, AIGENERAL_GetAiCommandFromParam"
+ ],
+ "functions_verified": [
+  "0x000000014043D710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4f4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x51a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x540",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3727f54c2a4df121a7579a8a7af23b1188e5cca982859f789fd7bb1d51cb84c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:20:19",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
