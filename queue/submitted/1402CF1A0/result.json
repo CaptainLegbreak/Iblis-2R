@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CF1A0",
+ "target": "ITEMMODE_UpdateBookScrollSkillQuantity",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetClient, D2GAME_PACKETS_SendPacket, D2GAME_PACKETS_SendPacket0x23, D2GAME_AssignLeftSkill, STATLIST_UnitGetStatValue, SKILLLIST_GetSkill, SKILLS_GetSkillById"
+ ],
+ "functions_verified": [
+  "0x00000001402CF1A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x28c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2b2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e584a2393381ec6ffe981b1d311fa5c3c4a9acc08ba3cc962d2b2ace5849eef7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:45:00",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:14:16Z",
+   "released": "2026-12-23 21:40:40Z",
+   "reason": "close: Codex structure, D2GAME_AssignSkill inlined at the left-hand call (as 0x1402CFC20, submitted). Differs only in register choice (orig: flag r12 pushed in prologue, bAdd r15, quantity r14, skill id rsi, 0 in rbp; ours rotates them) and the first inlined SKILLS_GetSkillById loop, which the original leaves unrotated (jmp to the test). Tried for/while/break/goto/found-variable loops and c++17. See NOTES.",
+   "compiles": 14,
+   "distance": 1015,
+   "last_problem": "ITEMMODE_UpdateBookScrollSkillQuantity: ours is 752 bytes, the original is 737",
+   "best": true
+  }
+ ]
+}

@@ -27,9 +27,9 @@ struct D2SkillStrc
 {
     D2SkillsTxtId* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char _unk0x10[0x40 - 0x10];
-    int nQuantity;                          // 0x40
-    int nOwnerGUID;                         // 0x44
+    char _unk0x10[0x48 - 0x10];
+    int nQuantity;                          // 0x48
+    int nOwnerGUID;                         // 0x4C
 };
 
 struct D2SkillListStrc
@@ -85,11 +85,13 @@ struct IEventSink_140313930
 extern char g_0000000141915830[];   // 0x0000000141915830
 
 int sub_00000001402CEF80(Unit* pItem);   // 0x00000001402CEF80
+// iblis: differs the same object under the type this unit uses
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
-int IsA(void* pItem, int nItemType);   // 0x000000014022CD00
+int ITEMSIsA(void* pItem, int nItemType);   // 0x000000014022CD00
+// iblis: differs the same object under the type this unit uses
 void sub_000000014020E6B0(Unit* unit, int stat, int amount);   // 0x000000014020E6B0
-void sub_0000000140367C30(unsigned char nFlag, Unit* pUnit, int nSkillId);   // 0x0000000140367C30
+void SKILLS_TryIncreaseSkillLevel(unsigned char nFlag, Unit* pUnit, int nSkillId);   // 0x0000000140367C30
 void sub_0000000140310F30(Client_140310F30* pClient, unsigned char nUnitType, int nUnitId, short n07, unsigned char n09);   // 0x0000000140310F30
 void* sub_0000000140248AB0(Unit* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x0000000140248AB0
 // iblis: differs the owner passed as unsigned: with an int the compiler makes the -1 from a constant it already holds (lea) where the original loads it (mov r8d,-1)
@@ -140,7 +142,7 @@ __forceinline void D2GAME_AssignLeftSkill(Unit* pUnit, int nSkillId, unsigned in
 
     sub_0000000140249320(pUnit, nSkillId, nOwnerGUID);
 
-    int nSkillOwner = -1;
+    unsigned int nSkillOwner = -1;
     if (pSkill->nOwnerGUID != nSkillOwner)
     {
         nSkillOwner = pSkill->nOwnerGUID;
@@ -174,23 +176,25 @@ inline int STATLIST_UnitGetStatValue(Unit* pUnit, int nStatId)
     return sub_000000014020BB70(pStatList, nStatId << 16, pRecord);
 }
 
+inline D2SkillStrc* SKILLLIST_GetSkill(D2SkillListStrc* pSkills, int nSkillId, int nOwnerGUID)
+{
+    if (!pSkills)
+        return nullptr;
+    D2SkillStrc* pSkill = pSkills->pFirstSkill;
+    if (!pSkill)
+        return nullptr;
+    while (pSkill)
+    {
+        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
+            return pSkill;
+        pSkill = pSkill->pNextSkill;
+    }
+    return nullptr;
+}
 inline D2SkillStrc* SKILLS_GetSkillById(Unit* pUnit, int nSkillId, int nOwnerGUID)
 {
     D2_ASSERT(pUnit);
-    if (!pUnit->pPath)
-    {
-        return nullptr;
-    }
-
-    for (D2SkillStrc* pSkill = pUnit->pPath->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
-    {
-        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
-        {
-            return pSkill;
-        }
-    }
-
-    return nullptr;
+    return SKILLLIST_GetSkill(pUnit->pPath, nSkillId, nOwnerGUID);
 }
 
 // 0x00000001402CF1A0
@@ -200,7 +204,7 @@ int ITEMMODE_UpdateBookScrollSkillQuantity(unsigned char nFlag, Unit* pUnit, Uni
     if (nSkillId != -1)
     {
         int nQuantity = STATLIST_UnitGetStatValue(hItem, 70);
-        if (nQuantity || !IsA(hItem, 0x12))
+        if (nQuantity || !ITEMSIsA(hItem, 0x12))
         {
             if (!nQuantity)
             {
@@ -215,7 +219,7 @@ int ITEMMODE_UpdateBookScrollSkillQuantity(unsigned char nFlag, Unit* pUnit, Uni
                 {
                     nNewQuantity = nQuantity;
                     sub_000000014020E6B0(pUnit, 5, nNewQuantity);
-                    sub_0000000140367C30(nFlag, pUnit, nSkillId);
+                    SKILLS_TryIncreaseSkillLevel(nFlag, pUnit, nSkillId);
                     hSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
                     D2_ASSERT(hSkill);
                 }
