@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014145FC60",
+ "target": "Session_14145FAE0::sub_000000014145FC60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, IRefCount::TryAddRef, IRefCount::Release, Program_141460F00::has_38, Program_141460F00::has_40, Program_141460F00::set_38, Program_141460F00::set_40, Context_141460F00::has_40, Context_141460F00::has_48, Context_141460F00::has_user, Context_141460F00::has_program, Context_141460F00::clear_40, Context_141460F00::clear_48, SharedPtr_14145FEC0::SharedPtr_14145FEC0, SharedPtr_14145FEC0::~SharedPtr_14145FEC0, SharedPtr_14145FEC0::operator=, Exchange, Exchange, Log_14145FC60"
+ ],
+ "functions_verified": [
+  "0x000000014145FC60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67354e50f27ced1b0dad38dcefce528c02552c4c5b7fa9ae4dfc5884dc47dbab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:21:28",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
