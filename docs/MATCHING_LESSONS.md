@@ -6154,3 +6154,21 @@ Eleven functions, most of them close on the first compile. Read the Debug source
 - A temporary whose release reads the pointer once (`T* const p = pShared; if (p) p->Release();`) and one that reads it again after `lock xadd`
   (`if (pShared && pShared->nRefs-- == 1) { T* const p = pShared; ... }`) stand side by side in one function: raw out-parameter temporaries take the first form.
 - `contrib/climb.py` finds these on its own: it took 0x1407748D0 from 56 differing lines to 11 and 0x140772C10 from 10 to 1. Run it before releasing.
+
+## The PopcornFX stream functions, and members of aligned pools (2r-l35k, 2026-12-30)
+
+Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two pool functions, 0x1409122D0 and 0x140912020. The search and the views below are in many functions from 0x140ED0000 to 0x140FD0000.
+
+- **The attribute search** (`mov eax,[key]; ...; mov r9d,[r10+30h]; ...; mov ecx,r8d; lea rdx,[rcx+rcx*2]; cmp eax,[r10+rdx*8+14h]`): the key is a one-field struct with `Empty()` (`nId == 0`) and
+  `operator==`, its **global is declared with that struct type** and goes by const reference to an inlined search with a do-while. With a plain `int`, or a cast of an `int` global, the key lands in r9d or r10d.
+  Copy it from `queue/submitted/1409113F0/candidate.cpp`.
+- **`mov eax,i; imul eax,stride` against `mov eax,stride; imul eax,i`**: no spelling of the product moves it. What does: whether the loop stands in an inlined function that takes the streams as typed view
+  references (`View<T>&` with `Count()` and `operator[]`), with the marked function as a thin wrapper that casts them. In the wrapper form i comes first (0x140911700, 0x1409113F0), without it the stride (0x140911530).
+- **`__declspec(noalias)` on the call that fills a view** lets the view's pointer and stride be read once before the loop.
+- **An element of 12 bytes copied through a local** (`const T t = in[i]; out[i] = t;`) gives `add rdx,[base]; movsd xmm0,[rdx]; mov r8d,[rdx+8]` (0x140911530).
+- **`movaps` to an array inside an object**: write the function as a member and assign with a member of the element (`void Reset() { *this = Item(); }`): both `this` pointers are then known to be aligned (0x140912020).
+- **One zero register for a whole block of vectors and `mov [t],rax; mov [t+8],eax; mov [t+0Ch],ax` over it**: `Item()` of a struct whose vectors have no constructor and whose bytes are objects of a class with
+  `: a()` for a one-byte array. The object is zeroed whole first, then the bytes are cleared again and merged (0x140912020).
+- **Out-pointers that nothing else can reach**: when the only caller passes the addresses of its own locals, the image keeps values across the stores through them: `__restrict` on those parameters, with the caller named (0x140912020).
+- **The class of a lock guard**: `Lock(T* p) { Acquire(p); pLock = p; }`, the field set after the call, gives another register order than an initializer (0x1409122D0).
+
