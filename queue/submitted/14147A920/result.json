@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014147A920",
+ "target": "Source_1414681C0::sub_000000014147A920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, Move, ScopedLock::ScopedLock, ScopedLock::~ScopedLock, Add, std::_N$00::?$_Atomic_storage::load, ??B?$atomic@_N@std@@QEBA_NXZ, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014147A920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "858f5069e3cfff141d3f6c81670790c36fb9c6d5a96a93ebc02b454c165609c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:32:21",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
