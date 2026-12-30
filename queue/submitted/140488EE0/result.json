@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140488EE0",
+ "target": "sub_0000000140488EE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_0000000140077380::StringView_0000000140077380, MessageOptions_140CC7CC0::MessageOptions_140CC7CC0, MessageOptions_140CC7CC0::~MessageOptions_140CC7CC0, Post_140488EE0, SetOnly_g_0000000141DD2390, SetOnly_g_0000000141DEBB2F, SetOnly_g_0000000141E076DB, SetOnly_g_0000000141C814A0, SetOnly_g_0000000141C78129, SetOnly_g_0000000141E076A8"
+ ],
+ "functions_verified": [
+  "0x0000000140488EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a7ce82784af4b5c832e428b982ff8ac9dda9511a9ca0c30eed64ab454e3f508f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:22:34",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:12:47Z",
+   "released": "2026-12-22 18:13:27Z",
+   "reason": "near miss: game-create result, sibling of 0x140489130 (same GoGame/UnloadAll/error-box source plus the registry's console-play flag cleared). Left: scheduling of the five global stores around the first hash's arguments (xor esi placement), and the same tail jump to the heap Free at the end of the failure path that 0x140489130 misses",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000140488EE0+0x23: g_0000000141C814A0 is marked 0x141c814a0 but the original uses 0xf0cc5bf2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+  },
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 21:57:42Z",
+   "released": "2026-12-22 22:20:56Z",
+   "reason": "near: right size, the seven stores after 0x140B8B7B0 come in another order",
+   "compiles": 27,
+   "distance": 18,
+   "last_problem": "data ??_C@_0BC@OHLBLBAK@rontEndNavigation@: 18 byte(s) differ, first at +0x0: ours 72 6f 6e 74 45 6e 64 4e / original cc cc cc cc cc cc 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-23 04:26:57Z",
+   "released": "2026-12-23 04:39:14Z",
+   "reason": "right size, all stores in the original's order; only the xor of the zero register and the movabs of the hash stand one store later than in the original (720 store orders tried)",
+   "compiles": 2,
+   "distance": 18,
+   "last_problem": "sub_0000000140488EE0+0x23: g_0000000141C814A0 is marked 0x141c814a0 but the original uses 0xf0cc5bf2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:03:53Z",
+   "released": "2026-12-30 11:28:20Z",
+   "reason": "std:c++17 with every global static leaves 4 instructions",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140488EE0+0x39: g_0000000141DD2390 is marked 0x141dd2390 but the original uses 0x141e076da"
+  }
+ ]
+}
