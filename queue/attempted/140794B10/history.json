@@ -19,5 +19,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140794B10: ours is 324 bytes, the original is 343",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:45:02Z",
+  "released": "2026-12-30 11:02:54Z",
+  "reason": "three-word fill: every instruction has its partner, registers differ: the original keeps the target in r10 and gives rcx to the pattern pointer, ours keeps it in rcx. Structure settled: char* for the target, a second end pointer that is lowered by 48, seven words of pattern, two single blocks after the loop, leftovers with shufps 0x39",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140794B10+0x7: __security_cookie is marked 0x14189c178 but the original uses 0x1b6d450a6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

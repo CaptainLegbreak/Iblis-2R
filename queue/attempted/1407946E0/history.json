@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001407946E0: ours is 381 bytes, the original is 383",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:45:02Z",
+  "released": "2026-12-30 11:02:54Z",
+  "reason": "three-short fill, like 0x140794B10: structure settled (eight dwords of pattern, bool & instead of &&, the third block repeats the second as in the original), registers differ because the original has the target in r10",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_00000001407946E0: ours is 397 bytes, the original is 383"
  }
 ]

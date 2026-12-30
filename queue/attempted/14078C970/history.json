@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:06:15Z",
+  "released": "2026-12-30 11:02:54Z",
+  "reason": "one block left: the original does not thread the jump from \"no used slot\" to the slot count (mov edi,eax; cmp; cmove), ours does in every form tried",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "Registry_14078C970::Remove: ours is 397 bytes, the original is 396",
+  "best": true
+ }
+]

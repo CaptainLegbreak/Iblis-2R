@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "sub_0000000140794C70: ours is 301 bytes, the original is 310",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:45:02Z",
+  "released": "2026-12-30 11:02:54Z",
+  "reason": "16-byte fill: the original writes the turned pattern to its stack slot after every turn (movaps [rsp]) and splits the pattern with shufps 0x55/0xAA/0xFF and movd in the short case; __m128 members, a union, int and float structs tried",
+  "compiles": 1,
+  "distance": 1037,
+  "last_problem": "sub_0000000140794C70: ours is 273 bytes, the original is 310"
  }
 ]
