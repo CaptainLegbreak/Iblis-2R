@@ -30,5 +30,15 @@
   "compiles": 3,
   "distance": 3,
   "last_problem": "sub_00000001412B4290: 3 byte(s) differ, first at +0x18: ours 51 08 48 89 44 24 20 48 / original 41 08 48 89 44 24 20 48"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:37:27Z",
+  "released": "2026-12-30 20:45:57Z",
+  "reason": "one register (the target in r10, the original has r8): equal but for that when the call also passes pSource, the fourth argument, in r9. So 0x1412B37C0 takes four arguments and the third (r8) was dropped; the counts are std::atomic<int> with operators",
+  "compiles": 24,
+  "distance": 3,
+  "last_problem": "sub_00000001412B4290: 11 byte(s) differ, first at +0x18: ours 51 08 48 89 44 24 20 48 / original 41 08 48 89 44 24 20 48"
  }
 ]
