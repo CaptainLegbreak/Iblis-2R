@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): callee_1409652F0::FT_DivFix, callee_1409652F0::FT_MulFix, callee_1409652F0::ft_recompute_scaled_metrics, call_140964FD0, FT_DivFix, FT_MulFix, FT_Select_Size, call_1409652F0",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:15:07Z",
+  "released": "2026-12-30 20:15:29Z",
+  "reason": "byte-equal, waits for the entry 0x140964FD0:2 (docs/handoff/lane34c/waiting/140965710.cpp)",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): callee_1409652F0::FT_DivFix, callee_1409652F0::FT_MulFix, callee_1409652F0::ft_recompute_scaled_metrics, call_140964FD0, FT_DivFix, FT_MulFix, FT_Select_Size, call_1409652F0"
  }
 ]
