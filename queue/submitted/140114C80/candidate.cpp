@@ -22,21 +22,38 @@ struct DefaultAllocator_140B3AC60 : IAllocator_415AEB00
 
 extern DefaultAllocator_140B3AC60 g_0000000141FA3C18;   // 0x0000000141FA3C18
 
-// Returns the process allocator, constructing the default one on first use.
-// The pointer is so it is stored when the guard runs, as retail does (otherwise our compiler folds it to a constant).
-// 0x0000000140B3AC60
-inline IAllocator_415AEB00* sub_0000000140B3AC60()
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+// The process allocator getter (0x140B3AC60), inlined where the list is freed.
+inline IAllocator_415AEB00* GetAllocator_140114C80()
 {
 	static IAllocator_415AEB00* s_pAllocator = new (&g_0000000141FA3C18) DefaultAllocator_140B3AC60();
 	return s_pAllocator;
 }
 
-struct Node_140114C80 { void* payload; Node_140114C80* next; };
+struct Node_140114C80
+{
+	void* payload;                              // 0x00
+	Node_140114C80* next;                       // 0x08
+};
+
+// Frees a list, its payloads and its owner.
 // 0x0000000140114C80
 void sub_0000000140114C80(Node_140114C80** owner)
 {
- if(!owner)return;
- auto node=*owner;
- while(node){auto next=node->next;sub_0000000140B3AC60()->Free(node->payload);sub_0000000140B3AC60()->Free(node);node=next;}
- sub_0000000140B3AC60()->Free(owner);
+	if (!owner)
+		return;
+	Node_140114C80* node = *owner;
+	if (node)
+	{
+		do
+		{
+			Node_140114C80* next = node->next;
+			GetAllocator_140114C80()->Free(node->payload);
+			GetAllocator_140114C80()->Free(node);
+			node = next;
+		}
+		while (node);
+	}
+	sub_0000000140B3AC60()->Free(owner);
 }

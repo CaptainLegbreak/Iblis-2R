@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140114C80",
+ "target": "sub_0000000140114C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140B3AC60::DefaultAllocator_140B3AC60, GetAllocator_140114C80"
+ ],
+ "functions_verified": [
+  "0x0000000140114C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "moved the static guard's initialiser inline at +0x6c (47 bytes)",
+  "moved the static guard's initialiser inline at +0x86 (51 bytes)",
+  "the initialiser at +0x6e shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f3deb193dabebab0e24ec240bb3099ce1254746bee44a7e69c08d3013264b767",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-30 11:45:48",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:53:43",
+   "released": "2026-12-17 12:02:57",
+   "reason": "Actual inline BB4BD0 naturally gives two inline loop guards/final out-of-line call; raw322, PGO317/native308, helper114/105. TLS indexed epoch setup and two-guard PGO layout differ; no manual TLS/tool changes.",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x86 (51 bytes)): sub_0000000140114C80: ours is 317 bytes, the original is 308",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:38:51Z",
+   "released": "2026-12-25 01:11:05Z",
+   "reason": "source is right; needs a pgo.py case: epoch offset in the pointer register then add of the slot (mov esi,0x18; add rsi,[rax]) with a nop-aligned loop",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x23; moved the static guard's initialiser inline at +0x6c (47 bytes); moved the static guard's initialiser inline at +0x86 (51 bytes); the initialiser at +0x67 shares the unwind entry around it): sub_0000000140114C80: ours is 301 bytes, the original i",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:18:41Z",
+   "released": "2026-12-30 11:28:20Z",
+   "reason": "the thread offset 18h in esi: not reached",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x6c (47 bytes); moved the static guard's initialiser inline at +0x86 (51 bytes); the initialiser at +0x6e shares the unwind entry around it): sub_0000000140B3AC60: ours is 107 bytes, the original is 105",
+   "best": true
+  }
+ ]
+}
