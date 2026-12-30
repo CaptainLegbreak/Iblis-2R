@@ -10,3 +10,7 @@ Left: the original's tail is a memcpy of ((end - p - 1) >> 2) + 1 words (the com
 memcpy); ours keeps the loop. `__restrict` on the output gives a vectorised version (309). Also the registers: the
 original keeps this in r14, left in ebp, index in edi. The registry's prototype for this function (char*, void*,
 void*, void*) comes from the caller 0x140797300; only the first two are used.
+
+## 2r-l38k (claude), 2026-12-30 10:26:40Z
+
+2r-l38k: EQUAL with __restrict on pOut; the question whether the image proves it is in docs/handoff/verifier-requests.md (Open), source in docs/handoff/lane38b/waiting.
