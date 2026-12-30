@@ -6,7 +6,8 @@ public:
     virtual int Length(long long* pTotal, long long* pAvailable) = 0;
 };
 
-long long ReadUInt(IMkvReader* pReader, long long nPos, long& nLength);   // 0x00000001407684E0
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) long long ReadUInt(IMkvReader* pReader, long long nPos, long& nLength);   // 0x00000001407684E0
 struct IAllocator
 {
     virtual void Slot0();
