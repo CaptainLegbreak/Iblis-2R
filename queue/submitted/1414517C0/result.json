@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414517C0",
+ "target": "Config_1414517C0::Config_1414517C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, Message_0000000141489AA0::Message_0000000141489AA0, Request_1414517C0::Request_1414517C0, Duration_1414517C0::Duration_1414517C0, Flag_1414517C0::Flag_1414517C0, Backoff_1414517C0::Backoff_1414517C0, Table_1414517C0::Table_1414517C0, Limits_1414517C0::Limits_1414517C0"
+ ],
+ "functions_verified": [
+  "0x00000001414517C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "42515e04a96cc6c0454abe66c9c96cd0a514dd1909e48873b623c19b726ebfde",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:15:21",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
