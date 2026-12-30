@@ -6339,3 +6339,14 @@ From 0x1402DF330, 0x1402EE5F0, 0x14030F130, 0x140301040, 0x140303A10, 0x1403168C
 - **Give a dropped argument that would keep a value alive a constant.** With the townsperson passed as the unused argument of 0x14031F470 one more register was saved; nullptr, and a comment that the value isn't known, gave the rest at once.
 - **Seed rolls**: high half first, then low, then `return pSeed->nLowSeed`; through the Debug build's form the second roll reads the seed again, as retail does. The limited roll returns `unsigned` where its result is only added.
 - **Class ids and lists**: `inline int UNITS_GetClassId(p) { return p ? p->dwClassId : -1; }` in the argument of an inlined table search loads the id once before the loop.
+- **Pushes and local slots where the original saves registers in the parameters' home slots, and a frame 0x10 to 0x18 larger** (0x140710B90, 0x1405D97E0): the caller passes
+  the address of a local of 16 bytes or more to a callee that the unit only declares, and then our compiler leaves the home slots alone. The original's link had
+  seen the callee. Put the matched callee's body in the unit as `static __declspec(noinline)`. If the callee isn't matched yet, match it first (0x1407117B0).
+- **A value read again after a call though its address went to a callee earlier** (0x1412D1350, a `std::vector`'s begin in rbx): same cause and same cure. The callees that got the
+  address keep it nowhere, and the compiler can only know that from their bodies.
+- **`*sz ? length : 0` tested at run time although the length is a constant** (0x1401F2EC0: `movzx eax, [text]; neg al; sbb; and 0xe`): a view built from an array,
+  `template<unsigned long long N> View(const char (&p)[N]) : pData(p), nSize(*p ? N - 1 : 0) {}`, over `extern const char g_X[15];`.
+- **An assert's `line` argument without its own `xor r9d, r9d`** (0x1400D11E0): the zero is a variable's that is set before the assert, and it lives through FOG_GetReturnAddress because
+  the link knew that function. Define FOG_GetReturnAddress in the unit (`static __declspec(noinline)`, `_ReturnAddress()`) in place of D2Assert.h's declaration.
+- **Domino's vector code** (0x1407117B0, 994 bytes at the first try): plain small helpers on `__m128` (Cross with one final shuffle, Dot as in DirectXMath's SSE2 version, Abs with
+  `_mm_srli_epi32(_mm_cmpeq_epi32(0, 0), 1)`), written in the order of the Debug source. A sign mask is `_mm_set1_ps(-0.0f)`, not an extern constant (0x14072B980).
