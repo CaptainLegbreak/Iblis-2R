@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:58:28Z",
+  "released": "2026-12-30 16:16:32Z",
+  "reason": "same instructions, but the locals don't go into the unused parameters' home slots; see NOTES.md",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_00000001400C46F0: ours is 349 bytes, the original is 371",
+  "best": true
  }
 ]
