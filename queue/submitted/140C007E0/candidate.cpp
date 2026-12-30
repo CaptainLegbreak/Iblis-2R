@@ -24,25 +24,35 @@ struct LocalString_140C007E0 : String_1400357E0
     }
     ~LocalString_140C007E0()
     {
-        if (!(nCapacity & 0x8000000000000000ull))
-            sub_0000000140B3AC60()->Free(pData);
+        if (!(nCapacity & 0x8000000000000000ull)) 
+        {
+            char* const pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
     }
 };
 
-inline int Compare_140C007E0(const String_1400357E0& tLeft, const String_1400357E0& tRight)
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
 {
-    unsigned long long nCount = tRight.nSize;
-    if (nCount >= tLeft.nSize)
-        nCount = tLeft.nSize;
-    if (nCount)
+    unsigned long long nCompare = nLeft; if (nRight < nLeft) nCompare = nRight;
+    if (nCompare)
     {
-        int nResult = memcmp(tLeft.pData, tRight.pData, nCount);
+        int nResult = memcmp(pLeft, pRight, nCompare);
         if (nResult)
             return nResult;
     }
-    return (int)(tLeft.nSize - tRight.nSize);
+    return (int)(nLeft - nRight);
 }
+// Text that belongs to someone else.
+struct TextView
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
 
+    TextView(const char* pTextIn, unsigned long long nLengthIn) : pText(pTextIn), nLength(nLengthIn) {}
+    int Compare(TextView tOther) const { return CompareText(pText, nLength, tOther.pText, tOther.nLength); }
+    bool operator==(TextView tOther) const { return Compare(tOther) == 0; }
+};
 struct Error_140C007E0
 {
     int nCode;                      // 0x00
@@ -57,13 +67,12 @@ bool sub_0000000140C005F0(Request_140C007E0* pRequest, String_1400357E0* pConten
 // 0x0000000140C007E0
 bool sub_0000000140C007E0(Request_140C007E0* pRequest, const String_1400357E0* pExpected, Error_140C007E0* pError)
 {
-    bool bOk = true;
-    LocalString_140C007E0 tType(g_0000000141568C30, 0);
-    if (!sub_0000000140C005F0(pRequest, &tType) || Compare_140C007E0(tType, *pExpected) != 0)
+    bool bOk = true; LocalString_140C007E0 tType(g_0000000141568C30, 0);
+    if (!sub_0000000140C005F0(pRequest, &tType) || !(TextView(tType.pData, tType.nSize) == TextView(pExpected->pData, pExpected->nSize)))
     {
+        bOk = false;
         pError->nCode = 1;
         sub_0000000140084AD0(pError->tMessage, "URL request returned incorrect content type: %s Expected: %s", tType.pData, pExpected->pData);
-        bOk = false;
     }
     return bOk;
 }
