@@ -3,8 +3,8 @@
 #include <new>
 #include <utility>
 
-struct IAllocator_140139450 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
-IAllocator_140139450* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct String_140091DD0
 {
@@ -28,11 +28,14 @@ String_140091DD0 sub_0000000140091DD0(Unit* pUnit);   // 0x0000000140091DD0
 
 struct Handle_1405F42B0;
 void sub_00000001405F42B0(Handle_1405F42B0* pHandle, const char* szName, void* pExtra);   // 0x00000001405F42B0
+// iblis: differs this unit declares it on its own view of the same types
 void sub_00000001405F4490(Handle_1405F42B0* pHandle);   // 0x00000001405F4490
+// iblis: differs this unit declares it on its own view of the same types
 
-struct Pool_140B4DC60;
-extern Pool_140B4DC60 g_0000000141D25580;   // 0x0000000141D25580
-void* sub_0000000140B4DC60(Pool_140B4DC60* pPool);   // 0x0000000140B4DC60
+struct Pool_15B2CC0;
+extern Pool_15B2CC0 g_0000000141D25580;   // 0x0000000141D25580
+void* sub_0000000140B4DC60(Pool_15B2CC0* pPool);   // 0x0000000140B4DC60
+// iblis: differs this unit declares it on its own view of the same types
 
 struct Handle_1405F42B0
 {
@@ -58,31 +61,32 @@ struct Handle_1405F42B0
 
 extern void* g_0000000141631550[];   // 0x0000000141631550
 void sub_0000000140139690(Handle_1405F42B0* pHandle);   // 0x0000000140139690
-struct Slot_0000000141D23640
+// iblis: differs this unit declares it on its own view of the same types
+struct PoolSlot_0000000141D23640
 {
     void** pVtbl;                           // 0x00  deleter
     void* pCapture;                         // 0x08
     bool bHasDeleter;                       // 0x10
-    Handle_1405F42B0* pHandle;              // 0x18
+    Handle_1405F42B0* pMemory;              // 0x18
 
     void Reset(Handle_1405F42B0* pNew)
     {
-        Handle_1405F42B0* pOld = pHandle;
-        pHandle = pNew;
+        Handle_1405F42B0* pOld = pMemory;
+        pMemory = pNew;
         if (pOld)
         {
             Handle_1405F42B0* pReleased = pOld;
-            ((void (*)(Slot_0000000141D23640*, Handle_1405F42B0**))pVtbl[1])(this, &pReleased);
+            ((void (*)(PoolSlot_0000000141D23640*, Handle_1405F42B0**))pVtbl[1])(this, &pReleased);
         }
         if (bHasDeleter)
-            ((void (*)(Slot_0000000141D23640*, bool))pVtbl[0])(this, false);
+            ((void (*)(PoolSlot_0000000141D23640*, bool))pVtbl[0])(this, false);
         bHasDeleter = true;
         pCapture = (void*)&sub_0000000140139690;
         pVtbl = g_0000000141631550;
     }
 };
-extern Slot_0000000141D23640 g_0000000141D23640[250];   // 0x0000000141D23640
-extern int g_0000000141DEBBD8;   // 0x0000000141DEBBD8
+extern PoolSlot_0000000141D23640 g_0000000141D23640[250];   // 0x0000000141D23640
+static int g_0000000141DEBBD8;   // 0x0000000141DEBBD8
 
 struct UI
 {
@@ -105,7 +109,8 @@ struct Optional_140139450
 };
 
 void sub_00000001400920B0(Unit* pUnit, Handle_1405F42B0* pHandle, Point_140139450 tPoint, float fScale, Optional_140139450<float> tOptional);   // 0x00000001400920B0
-void sub_00000001400CA5E0(Unit* pUnit, int nX, int nY, int nFlags);   // 0x00000001400CA5E0
+void GFX_DrawItemCel(Unit* pUnit, int nX, int nY, int nFlags);   // 0x00000001400CA5E0
+// iblis: differs this unit declares it on its own view of the same types
 
 // 0x0000000140139450
 void sub_0000000140139450(Unit* pUnit, Point_140139450 tPoint, float fScale, Optional_140139450<float> tOptional)
@@ -124,7 +129,7 @@ void sub_0000000140139450(Unit* pUnit, Point_140139450 tPoint, float fScale, Opt
         String_140091DD0 tName = sub_0000000140091DD0(pUnit);
         {
             Handle_1405F42B0 tHandle(tName.pData);
-            Handle_1405F42B0* __restrict pNew = (Handle_1405F42B0*)sub_0000000140B4DC60(&g_0000000141D25580);
+            Handle_1405F42B0* pNew = (Handle_1405F42B0*)sub_0000000140B4DC60(&g_0000000141D25580);
             pNew->pFirst = nullptr;
             pNew->pSecond = nullptr;
             *pNew = std::move(tHandle);
@@ -132,11 +137,11 @@ void sub_0000000140139450(Unit* pUnit, Point_140139450 tPoint, float fScale, Opt
             g_0000000141D23640[g_0000000141DEBBD8].Reset(pNew);
         }
 
-        sub_00000001400920B0(pUnit, g_0000000141D23640[g_0000000141DEBBD8].pHandle, tPoint, fScale, tOptional);
+        sub_00000001400920B0(pUnit, g_0000000141D23640[g_0000000141DEBBD8].pMemory, tPoint, fScale, tOptional);
         g_0000000141DEBBD8 = (g_0000000141DEBBD8 + 1) % 250;
     }
     else
     {
-        sub_00000001400CA5E0(pUnit, tPoint.nX, tPoint.nY, 0);
+        GFX_DrawItemCel(pUnit, tPoint.nX, tPoint.nY, 0);
     }
 }
