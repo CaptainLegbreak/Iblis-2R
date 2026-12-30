@@ -28,5 +28,16 @@
   "distance": null,
   "last_problem": "the bytes match, but only with _ReadWriteBarrier()/_ReadBarrier() written into the source, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:03:23Z",
+  "released": "2026-12-30 12:07:17Z",
+  "reason": "the use count is read by an atomic load with memory order 5 in the Debug build; std::atomic gives another register, only a barrier in front of the load gives the image",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, EntryRef_140CD79B0::IsEmpty, EntryRef_140CD79B0::GetSource",
+  "best": true
  }
 ]

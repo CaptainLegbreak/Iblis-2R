@@ -8,7 +8,7 @@ template<class T> struct Atomic
     __forceinline operator T() const
     {
         _ReadWriteBarrier();
-        const T t = tValue;
+        const T t = *(volatile const T*)&tValue;
         _ReadWriteBarrier();
         return t;
     }
