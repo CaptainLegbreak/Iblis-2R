@@ -28,5 +28,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:29:57Z",
+  "released": "2026-12-30 05:30:32Z",
+  "reason": "525/525, only the stack layout differs: the original has both index results in home slots (rcx and r9), ours one of them in the frame; see NOTES",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "Map_140772A00::Add+0x25: Table_140773420::sub_0000000140773420 is marked 0x140773420 but the original uses 0x146022a29. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); ",
+  "best": true
  }
 ]
