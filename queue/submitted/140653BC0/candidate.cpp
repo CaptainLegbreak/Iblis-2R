@@ -10,6 +10,7 @@ inline unsigned long long HashName(const char* szName)
 }
 struct Child_140C4C190;
 void sub_00000001405FDE30(Child_140C4C190* pChild);   // 0x00000001405FDE30
+// iblis: differs the button it takes, seen here as the dialog's child; nothing reads the result
 void sub_00000001405FDF10(Child_140C4C190* pChild, bool bValue);   // 0x00000001405FDF10
 
 struct ActionData_140653BC0
@@ -57,7 +58,7 @@ struct Widget_140C38070
 inline bool IsPending() { return g_0000000141E076A8 && g_0000000141E076A8->pending; }
 inline void SetPending() { if (g_0000000141E076A8) g_0000000141E076A8->pending = true; }
 inline bool IsSelected(const Widget_140C38070* p) { return g_0000000141E076A8->group->selected == p; }
-inline bool CanPress(const Widget_140C38070* p, const Button_140653BC0* b) { return b && b->bEnabled && IsSelected(p); }
+inline bool CanPress(const Widget_140C38070* p, const Button_140653BC0* const& b) { return b && b->bEnabled && IsSelected(p); }
 __forceinline bool IsInput(Message_140C38070* pMessage)
 {
     return pMessage->nTarget == HashName("InputMessage");
