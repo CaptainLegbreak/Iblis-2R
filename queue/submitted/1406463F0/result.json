@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406463F0",
+ "target": "Panel_1406463F0::CreateLabel",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1406463F0::Init, Construct_1406463F0, Assign_1406463F0"
+ ],
+ "functions_verified": [
+  "0x00000001406463F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8521fb641cd8f556789479de7e04234ca77a4536ae20e6d0469707babd1c3004",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:51:31",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:27:53Z",
+   "released": "2026-12-29 05:34:22Z",
+   "reason": "equal but for one store: the new widget is stored at +580h before the lea of its text, ours after the argument loads",
+   "compiles": 2,
+   "distance": 10,
+   "last_problem": "sub_00000001406463F0: 10 byte(s) differ, first at +0x8f: ours 4c 8b 86 60 05 00 00 48 / original 48 89 be 80 05 00 00 48",
+   "best": true
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 05:33:09Z",
+   "released": "2026-12-30 11:46:31Z",
+   "reason": "near: 10 lines of register order left",
+   "compiles": 3,
+   "distance": 10,
+   "last_problem": "sub_00000001406463F0: ours is 252 bytes, the original is 254"
+  }
+ ]
+}
