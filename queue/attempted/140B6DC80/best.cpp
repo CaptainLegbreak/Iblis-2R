@@ -1,6 +1,7 @@
-// iblis: lang:c
-/* bzip2 (published source): mainQSort3, with the types and macros it uses. */
-#define AssertD(cond,msg)
+/* bzip2 (published source): mainQSort3, with the functions, types and macros it uses.
+   BZ_N_RADIX and __restrict on budget are what link-time code generation knew: the only call of mainQSort3 passes 2, and budget is the
+   address of a local of BZ2_blockSort (0x140B6BC30), which nothing else reaches. */
+#define AssertD(cond,msg) do { } while (0)
 #define False ((Bool)0)
 #define True  ((Bool)1)
 #define MAIN_QSORT_STACK_SIZE 100
@@ -37,6 +38,14 @@
      tz = nextLo[az]; nextLo[az] = nextLo[bz]; nextLo[bz] = tz; \
      tz = nextHi[az]; nextHi[az] = nextHi[bz]; nextHi[bz] = tz; \
      tz = nextD [az]; nextD [az] = nextD [bz]; nextD [bz] = tz; }
+#define VPrintf0(...) do { } while (0)
+#define BZ_N_SHELL 18
+#define BZ_N_OVERSHOOT (BZ_N_RADIX + BZ_N_QSORT + BZ_N_SHELL + 2)
+#define BIGFREQ(b) (ftab[((b)+1) << 8] - ftab[(b) << 8])
+#define SETMASK (1 << 21)
+#define CLEARMASK (~(SETMASK))
+#define VPrintf4(...) do { } while (0)
+#define VPrintf3(...) do { } while (0)
 
 typedef unsigned char Bool;
 typedef unsigned int UInt32;
@@ -49,8 +58,8 @@ static const Int32 g_00000001415C6528[14] = { 1, 4, 13, 40, 121, 364, 1093, 3280
                    9841, 29524, 88573, 265720,
                    797161, 2391484 };
 __declspec(noreturn) void sub_0000000140AAD320();   // 0x0000000140AAD320
-#define incs g_00000001415C6528
 #define BZ2_bz__AssertH__fail(n) sub_0000000140AAD320()
+#define incs g_00000001415C6528
 
 // 0x0000000140B6D5B0
 static __declspec(noinline) Bool sub_0000000140B6D5B0(UInt32 i1, UInt32 i2, UChar* block, UInt16* quadrant, UInt32 nblock, Int32* budget)
@@ -174,7 +183,7 @@ static __declspec(noinline) Bool sub_0000000140B6D5B0(UInt32 i1, UInt32 i2, UCha
 #define mainGtU sub_0000000140B6D5B0
 
 // 0x0000000140B6D820
-static __declspec(noinline) void sub_0000000140B6D820(UInt32* ptr, UChar* block, UInt16* quadrant, Int32 nblock, Int32 lo, Int32 hi, Int32 d, Int32* budget)
+static __declspec(noinline) void sub_0000000140B6D820(UInt32* ptr, UChar* block, UInt16* quadrant, Int32 nblock, Int32 lo, Int32 hi, Int32 d, Int32* __restrict budget)
 {
    Int32 i, j, h, bigN, hp;
    UInt32 v;

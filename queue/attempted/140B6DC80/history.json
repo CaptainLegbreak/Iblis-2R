@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "sub_0000000140B6D820: ours is 1027 bytes, the original is 1105",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:55:12Z",
+  "released": "2026-12-30 15:56:41Z",
+  "reason": "equal, but with __restrict on budget (the image keeps ptr[j-h] over mainGtU's store to *budget, which only its caller's local can hold): asked in docs/handoff/verifier-requests.md on 2026-12-30 whether that proof counts; don't submit before the answer. Source: docs/handoff/lane34c/waiting/",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): mmed3",
+  "best": true
  }
 ]
