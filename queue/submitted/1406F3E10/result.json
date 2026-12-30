@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F3E10",
+ "target": "sub_00000001406F3E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bounds_1406F3B50::Bounds_1406F3B50, Bounds_1406F3B50::Bounds_1406F3B50, ?A0x39fd985f::VectorSet, ?A0x39fd985f::VectorSet, ?A0x39fd985f::Scale, Abs, Negate, TransformPoint, TransformVector, Min, Max, GetBounds, GetBounds, GetBounds, Transform, GetBounds"
+ ],
+ "functions_verified": [
+  "0x00000001406F3E10",
+  "0x0000000140710AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e3b531889240b69520ce8050032489aaa4d138feedbaa37dd257f95b539e245",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:22:40",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
