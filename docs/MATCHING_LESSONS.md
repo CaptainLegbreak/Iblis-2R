@@ -6502,6 +6502,37 @@ Four passes over some 3,500 released sources, each with one kind of change. What
   (0x1402855B0).
 - A one-member struct for a code value fixes its register (0x14022F0B0).
 
+Second part (Dec 30, evening):
+
+- **`__restrict` with a written proof is worth a second look at every "the original doesn't read it again" note.** Where the
+  original keeps a value over a store through another out pointer, the link had seen the call sites. List every call and what it
+  passes: 0x14028BB60 and 0x14030D2F0 have one call each with a local's address, 0x140269640 has 18, all locals.
+- **The callee's own body beside its caller** (`__declspec(noinline)`, equal at its own address) says that it writes nothing.
+  `__declspec(noalias)` doesn't say that for what its arguments point to: 0x1404C1F20 kept a string's length and data over the
+  search only with the body of 0x14005F000.
+- **A `const T&` bound to the returned object** (`const ItemPosition& tFirst = BeltPosition(...); pFrom[0] = tFirst;`) gives that
+  temporary a life of its own, so that the next one gets the other slot (0x14030D2F0). A plain local is folded into the callee's.
+- **A weak reference's `Lock()` as an inline of its own that returns the strong one** changed which long-lived pointer gets r14
+  (0x14030D2F0): written out in the getter, the unit weighed more than the packet.
+- **The place of a char array in the frame**: /GS puts pure arrays next to the cookie, above structs with pointers. A union with a
+  pointer takes the array out of that group and puts it below (0x1404C1F20). A local struct of more than 8 bytes with no pointer
+  in it draws a cookie: give the padding as `void* aRest[n]` (0x1402D5820), or put an array of pointers in a small struct (0x14029C800).
+- **`mov reg,-1` as an immediate, where ours has `lea reg,[other-n]`**: that -1 is unsigned (`unsigned int nCost = (unsigned int)-1`,
+  0x1402C8A80; id getters that return `unsigned int`, 0x1402CC510).
+- **Ratio helpers**: 0x140269640 needed `const int& operator[](int)` on the record's three-value rows (the value is loaded once and
+  kept), plain casts for the 64-bit products and, last, two empty loops in the helper for the order of the factors.
+- **`movsd` or two registers for a copied 12-byte struct**: `#pragma pack(4)` with a `long long` and an int copies through rax; int
+  arrays go through xmm (0x140236FE0).
+- Two byte stores merge into one `mov word,imm16` (0x1402CC510, 0x14029C800); fields that are zeroed together must have the
+  same width for one `movdqu` (0x14029C800).
+- A search's element compared by reference (`[&tPick](z) { return z.id == tPick.id; }`) is loaded after the end is worked out
+  (0x14027A880). `T* const& p = &t` keeps a `lea` in each branch (0x14020DFF0).
+- One inline helper that returns the same constant on every path keeps `lea ebx,[rax+2]` (0x1402410D0).
+- `nTotal += a[n].nWeight; ++n;` as two statements gives the loop test of the original (0x1403D7340).
+- Plain 0 for an argument that the callee never reads, and `size_t n = nWritten; if (flag) n = nWritten + 1; *p = n;` for a merged
+  store (0x1400C46F0).
+- `D2SkillsTxt* p = nullptr;` before the branches and the flag test after they meet (0x140470C20).
+
 ## Domino (0x1406E0000 to 0x140760000), build 91923: what the Release build needs beside the Debug source (2r-l33k, 2026-12-30)
 
 - **Write the Debug source out with inline helpers and typed structs first.** 0x1406FCAA0, 0x140729D00 and 0x14072A2F0 were equal on the first try that way, 0x14072A7E0 on the third.
