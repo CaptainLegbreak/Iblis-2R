@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140115DC0",
+ "target": "sub_0000000140115DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, GetSelection, ResetMouseState, ClearSelection, Show"
+ ],
+ "functions_verified": [
+  "0x0000000140115DC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x169",
+   "callee": "0x00000001401184F0",
+   "name": "sub_00000001401184F0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8bce0b03f71b545b87654ddbae7ec03c1d240bca07205ef378f62185087b8818",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:51:05",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146E400",
+ "target": "sub_000000014146E400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::operator new, ProtoString_14132B2C0::ProtoString_14132B2C0, CreateString, Tag_14148D790::set_name, Tag_14148D790::set_value, Tag_14148D790::set_value, Object_14148CB20::operator new, Object_14148CB20::set_name, Object_14148CB20::add_tags, Object_14148CB20::set_kind, Object_14148CB20::set_time, Object_14148CB20::set_value, Object_14148CB20::Has, CreateMetric, Next, Iterator_14146E400::operator!=, Iterator_14146E400::operator*, Iterator_14146E400::operator++, Tags_14146E400::begin, Tags_14146E400::end, Milliseconds, KindOf, UObject_14148CB20::?$Unique::?$Unique, UObject_14148CB20::?$Unique::operator->, UObject_14148CB20::?$Unique::~?$Unique"
+ ],
+ "functions_verified": [
+  "0x000000014146E400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8aa8b5d8b5f93c1627197a68d2702a1bfa955fee431e78c654cc917cb14d196",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:43:23",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

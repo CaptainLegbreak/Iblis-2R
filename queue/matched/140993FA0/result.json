@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140993FA0",
+ "target": "sub_0000000140993FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): load_sbit_image, TT_Get_HMetrics, TT_Get_VMetrics, FT_MulFix, ft_mem_free, FT_List_Finalize, tt_loader_done, FT_Outline_Translate, tt_loader_init_glyf"
+ ],
+ "functions_verified": [
+  "0x0000000140993FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6debef31ef21ec981d6b0a2145efedd10c6c46f4417d06bcdaf9b96e142f83ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:25:59",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140963D80",
+ "target": "sub_0000000140963D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_glyphslot_clear, FT_Get_Font_Format, FT_Outline_Check, ft_glyphslot_grid_fit_metrics, FT_MulDiv, FT_Lookup_Renderer, ft_lookup_glyph_renderer, FT_Outline_Transform, FT_Outline_Translate, FT_Render_Glyph_Internal, FT_Render_Glyph"
+ ],
+ "functions_verified": [
+  "0x0000000140963D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8c2f11cae40648e493bc07f776c5bca0f3fe223a78df63c8f1adccf5ff9066c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:28:50",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140728AB0",
+ "target": "sub_0000000140728AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Negate, Abs, IsZeroOrLess, AllLess"
+ ],
+ "functions_verified": [
+  "0x0000000140728AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4557f8b965064e9c48aaf378e318e1ccec9b2b556920c81bb1de65085c71d7f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:58:15",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:05:14Z",
+   "released": "2026-12-22 13:20:07Z",
+   "reason": "near miss 404/411: logic and loop shapes complete, register allocation and folded xor differ",
+   "compiles": 13,
+   "distance": 1004,
+   "last_problem": "sub_0000000140728AB0: ours is 404 bytes, the original is 411",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

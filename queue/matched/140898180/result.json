@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140898180",
+ "target": "Visitor_140898180::sub_0000000140898180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_140898180::Vec2_140898180, Vec2_140898180::operator=, Set4, Span_140898180::begin, Span_140898180::end, Table_140898180::End, Circular, Apply_140898180::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140898180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "de72d114945488f48c47ecc2bcda0f7480fe9ec623c703053727336b6d3e7573",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:26:04",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

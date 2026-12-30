@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C1900",
+ "target": "sub_00000001400C1900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_140180A70::X, Known_140180A70::Y, dbg_1405319C0::Array_1405319C0::operator[], dbg_140336690::sub_0000000140336690, dbg_140336790::sub_0000000140336690, dbg_140336790::sub_0000000140336790, dbg_1403682C0::sub_0000000140336790, dbg_1403682C0::sub_00000001403682C0, dbg_14048CD30::Array_14048CD30::operator[], dbg_140489010::sub_000000014048CD30, dbg_140489010::sub_0000000140489010, dbg_140521330::sub_0000000140521330, dbg_140536C90::sub_0000000140536C90, dbg_140536CA0::sub_0000000140536CA0, dbg_1409F3CD0::UnitGetType, Array_1405319C0::operator[], sub_0000000140336790, sub_00000001403682C0, Ask_sub_000000014006B290, Call, Call_sub_000000014006B290, sub_0000000140489010, Call_sub_00000001400BFB10, sub_0000000140521330, sub_0000000140536C90, sub_0000000140536CA0, Ask_sub_0000000140180A70, Call, Call_sub_0000000140180A70, UnitGetType"
+ ],
+ "functions_verified": [
+  "0x000000014006B290",
+  "0x00000001400C1900",
+  "0x0000000140180A70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140180A70"
+  },
+  {
+   "at": "+0xf9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140180A70"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ff25ad2b96118f9ecc037810b1ebeb0d4c08d8d44275ad5b4b533847b40278ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:38:45",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

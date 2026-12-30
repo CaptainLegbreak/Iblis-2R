@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E5F480",
+ "target": "sub_0000000140E5F480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_140E5F480::~Entry_140E5F480, ??_GEntry_140E5F480@@QEAAPEAXI@Z, Array_140E5F480::SetCount"
+ ],
+ "functions_verified": [
+  "0x0000000140E5F480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4edfd790dec2197a6e48a48c035d6293ab6a77337268ad204e81f753ff9a335b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:29:37",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:10:34",
+   "released": "2026-12-14 06:13:14",
+   "reason": "prologue register choice in resize-to-zero loop",
+   "compiles": 11,
+   "distance": 1009,
+   "last_problem": "sub_0000000140E5F480: ours is 136 bytes, the original is 126",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

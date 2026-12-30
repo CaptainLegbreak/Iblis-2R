@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140853940",
+ "target": "sub_0000000140853940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, CompareText, View::View, View::Compare, String_1404883D0::Compare, String_1404883D0::operator==, Name_140853940::Name_140853940, Info_140853940::Info_140853940"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000140853940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "32be8ef749c83c472cd4c2ace6cac8a65de44e018a172457a0c6e67b1a34a865",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:48:50",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:12:05Z",
+   "released": "2026-12-22 03:14:24Z",
+   "reason": "heap manager; held type copy/destroy still to write",
+   "compiles": 1,
+   "distance": 1092,
+   "last_problem": "sub_0000000140853940: ours is 412 bytes, the original is 504",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:50:02Z",
+   "released": "2026-12-22 03:50:52Z",
+   "reason": "string-held heap manager, 3 bytes: one register in the compare",
+   "compiles": 4,
+   "distance": 3,
+   "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

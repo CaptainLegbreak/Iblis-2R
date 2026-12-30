@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141460F00",
+ "target": "sub_0000000141460F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141460F00::empty, String_141460F00::begin, String_141460F00::end, Program_141460F00::has_id, Program_141460F00::has_name, Program_141460F00::has_version, Program_141460F00::id, Program_141460F00::name, Program_141460F00::version, Context_141460F00::has_program, Context_141460F00::program, IsLetter_141460F00, IsDigit_141460F00, IsIdentifier_141460F00, Refuse_141460F00"
+ ],
+ "functions_verified": [
+  "0x0000000141460F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c49c96a8f02a53e3aab810b6b0cea10bb119cfd15847fcb9c8848701bb6cec0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:20:03",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

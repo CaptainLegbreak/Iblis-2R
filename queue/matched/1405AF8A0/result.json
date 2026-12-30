@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405AF8A0",
+ "target": "sub_00000001405AF8A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator*, Load, Vec4_1405AF8A0::Vec4_1405AF8A0, Vec4_1405AF8A0::ToVec3, Scene_1405AF8A0::SetDirection, Split, Change_1405AF8A0::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001405AF8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6f133fc97141cb6077802cc92912f422610e42853006773449f518c04f55aca5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:39:41",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:36:48Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

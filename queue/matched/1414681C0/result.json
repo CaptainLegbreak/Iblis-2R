@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414681C0",
+ "target": "sub_00000001414681C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::clear, String_14007A040::empty, String_14007A040::~String_14007A040, Move, Logs, Find, FindIn, Min, StartsWith, StartsWith, Part, TakeError"
+ ],
+ "functions_verified": [
+  "0x000000014005F000",
+  "0x00000001414681C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9bf60b16ec7c8692fe1cedda1c7dd856c286c591f978ef3311c952c80947c6d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:25:10",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

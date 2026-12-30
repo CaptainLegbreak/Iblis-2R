@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402E9950",
+ "target": "sub_00000001402E9950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_GetLevelList, DUNGEON_GetLevelFlag, DUNGEON_GetLevelIdFromRoom, HasRoom, DUNGEON_GetAdjacentRooms, UNITS_GetGameVersion, UNITS_GetLevelFlags, UNITS_SetLevelFlags, CLIENTS_GetPlayer, ANY_Of, GAME_IsLevelDesecrated, CLIENTS_UpdateLevelFlags"
+ ],
+ "functions_verified": [
+  "0x00000001402E9950"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2ae",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d69494ea7a1cabdb7f51f6edfb2cd77550741f932514d93dcea68c10fd316584",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:24:59",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140720150",
+ "target": "sub_0000000140720150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??__Eg_0000000141577070@@YAXXZ, ??__Eg_0000000141737850@@YAXXZ, Cross, Rotate, InverseRotate, Negate, Abs, Select, Invert, SetW, Rotate, CrossMatrix, Multiply, Subtract, Add, Scale, TripleProduct, Pack, Solve"
+ ],
+ "functions_verified": [
+  "0x0000000140720150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fd70426d90e3785ab9d62f14661fd20482698e5124a03301746b2f3349ab62eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:37:07",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

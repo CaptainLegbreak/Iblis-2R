@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B538B0",
+ "target": "sub_0000000140B538B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsUpper, ToLower, IsSpace, BitsToFloat"
+ ],
+ "functions_verified": [
+  "0x0000000140B538B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a9147a43e8ab18be173af37e7cbf48b90ef1da66a7dd7444c2f7085b75f48c08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:16:23",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

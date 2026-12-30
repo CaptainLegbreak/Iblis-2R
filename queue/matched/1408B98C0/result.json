@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B98C0",
+ "target": "sub_00000001408B98C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Timer_1408B98C0::GetMs, Timer_1408B98C0::IsOver, Timer_1408B98C0::GetSeconds, Work"
+ ],
+ "functions_verified": [
+  "0x00000001408B98C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d82f0f27f8122ed092c916223c6d2bb76724ceea04f2ffeac9ad974549393106",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:33:02",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

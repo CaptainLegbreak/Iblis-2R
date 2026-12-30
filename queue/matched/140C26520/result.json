@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C26520",
+ "target": "sub_0000000140C26520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetFileDirection"
+ ],
+ "functions_verified": [
+  "0x0000000140C26520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0ca2f0617eed754596117e24254fe31d979f866a80207a4d3ad84382eb00b067",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:04:06",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:23:37",
+   "released": "2026-12-20 02:29:51",
+   "reason": "265/268 B: logic settled; left block placement of the type-4 case and a test-with-register vs immediate. NOTES.md",
+   "compiles": 7,
+   "distance": null,
+   "last_problem": "sub_0000000140C26520: ours ends after 265 bytes, but the original continues (next byte 33)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

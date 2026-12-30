@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B5F30",
+ "target": "sub_00000001401B5F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetVersion, DataTablesGetInstance, DataTablesGetNumStates, DataTablesGetNumStats, STATLIST_GetStat"
+ ],
+ "functions_verified": [
+  "0x00000001401B5F30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x185",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ac107436f89bcc9de44791c1bcb677e6224e626518b5fab5c6b96950d3f92678",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:07:37",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:06:07",
+   "released": "2026-12-19 16:12:21",
+   "reason": "Wholeliteralprimary409normalized/native412 earlystate/tableECX/EDXvsR8 roles; all downstreamsame.3semanticbodies state-range/PODboundariesworse, no fakeeffects. FirstsourceembeddedNOTES; rawmetrichelpernotbestnormalized.",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_00000001401B5F30: ours is 464 bytes, the original is 412",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

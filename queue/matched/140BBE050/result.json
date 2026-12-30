@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BBE050",
+ "target": "sub_0000000140BBE050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, GetAllocator, operator new, operator new, Vector_14106FF30::Vector_14106FF30, Session_1410A0F20::Session_1410A0F20, Table_140BBE050::Table_140BBE050, Link_140BBE050::Link_140BBE050, Index_140BBE050::Index_140BBE050, EmptyCallback_140BBE050::EmptyCallback_140BBE050, Holder_140BBE050::Holder_140BBE050, Owned_140BBE050::Owned_140BBE050, Subscription_140BBE050::Subscription_140BBE050, Owner_140BBE050::Owner_140BBE050"
+ ],
+ "functions_verified": [
+  "0x0000000140BBE050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1e98ce528e39401ecf236235b12bc0add9e364a61e13cfb34380797200aa39a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:19:27",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-22 22:21:16Z",
+   "released": "2026-12-22 22:37:47Z",
+   "reason": "every instruction equal, five of them placed differently: the original loads the vtable address and the allocator pointer before the stores into the new object, and stores the null holder before copying it; tried real vtables, plain fields, class operator new, noexcept, helper pointers, c++17.",
+   "compiles": 3,
+   "distance": 1008,
+   "last_problem": "data ??_7Base_140BBE050@@6B@ would sit at 0x149231a31, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

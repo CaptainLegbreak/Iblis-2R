@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F1C60",
+ "target": "sub_00000001406F1C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): KeepHomeSlot"
+ ],
+ "functions_verified": [
+  "0x00000001406F1C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "28b9083b628e64e02df23dee6f344107b4443ade3adb938848c1212e1c6b0a4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:34:09",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:34:44Z",
+   "released": "2026-12-29 05:41:28Z",
+   "reason": "equal but for the third parameter: the original stores r8b in its home slot first, never reads it and keeps the edge handle there (5 lines)",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001406F1C60+0x7f: g_0000000141577E20 is marked 0x141577e20 but the original uses 0x145972cb5. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

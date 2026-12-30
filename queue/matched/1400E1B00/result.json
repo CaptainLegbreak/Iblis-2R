@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E1B00",
+ "target": "sub_00000001400E1B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_HandleEvent"
+ ],
+ "functions_verified": [
+  "0x00000001400E1B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "74f2e062908151146bcd86b8bd1e80362f1e083003b8a68d3c7644a2c1bf7c57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:37:32",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:22Z",
+   "released": "2026-12-22 21:39:15",
+   "reason": "Twin unpack loops over two record layouts: same callees (1400B2F80/1400BA4F0/1400CF410/1400D8320/cookie/memcpy); 1400E19A0 advances rdx by 0x17 and reads +0xf/+0x11/+0x15/+6 dword/+0xb word/+0xd word/+0xa byte/+0x16 byte; 1400E1B00 advances by 0x16 and reads +0xe/+0x10/+0x14/+6 word/+9 byte/+0xa dword/+8 byte/+0x15 byte.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

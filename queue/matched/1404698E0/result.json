@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404698E0",
+ "target": "sub_00000001404698E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_Roll, SEED_RollLimited, UNITS_GetSeed, AITACTICS_ChangeModeAndTargetUnit, UNITS_GetDynamicPath, MONSTERS_GetPathInfo, PATHINFO_Set, AITACTICS_SetVelocity, MONSTERS_GetAiControl, AIGENERAL_GetAiCommandFromParam, AITACTICS_IdleInline, UNITS_GetClassId, UNITS_GetAnimMode, PATH_SetDirection"
+ ],
+ "functions_verified": [
+  "0x00000001404698E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x44e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x474",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x49a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4c0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4e6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "497b0b962e64df3eb2fe5afd4d39a76ad34dc419ed2a507b9b2c737e4c3ee443",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:27:57",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

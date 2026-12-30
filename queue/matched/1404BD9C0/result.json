@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404BD9C0",
+ "target": "sub_00000001404BD9C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPlayer, GetVersion, GetGameVersion, Rooms::begin, Rooms::end, Rooms::operator[], DUNGEON_GetLevelId, DUNGEON_ForEachNearRoom, <lambda_25cdb06f34630b3c5621cee54d37ab36>::operator(), <lambda_25cdb06f34630b3c5621cee54d37ab36>::<lambda_25cdb06f34630b3c5621cee54d37ab36>, Partition, <lambda_1f768a10b2022ac6726f683fd1181099>::operator(), <lambda_1f768a10b2022ac6726f683fd1181099>::<lambda_1f768a10b2022ac6726f683fd1181099>, Partition"
+ ],
+ "functions_verified": [
+  "0x00000001404BD9C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x210",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c503a07568d0bb40e2eb3bffeec0db18c55479611c713c04de574c6e64953bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:32:49",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

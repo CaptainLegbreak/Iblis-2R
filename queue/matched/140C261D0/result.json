@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C261D0",
+ "target": "sub_0000000140C261D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetFileDirection, GetHash, IsSame"
+ ],
+ "functions_verified": [
+  "0x0000000140C261D0",
+  "0x0000000140C26520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bf5dc731138cb574a16049fdc43099f35d975e3f4b1ae4d53b23b39177b4e91b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:49:19",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

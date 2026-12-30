@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406FC930",
+ "target": "sub_00000001406FC930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, Arena_14071E320::Free, Min, Max"
+ ],
+ "functions_verified": [
+  "0x00000001406FC930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "25635da1f84aac8eb9a30f14dd583acf503d45104a15f3720e90ed751de62de3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:26:32",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

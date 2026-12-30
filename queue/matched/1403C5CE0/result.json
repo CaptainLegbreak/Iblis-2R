@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C5CE0",
+ "target": "sub_00000001403C5CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, BITMANIP_Initialize, PLRTRADE_GetItemFlags"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403C5CE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x252",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6cbf606f34e95faa4aeb630c0801c1aa6027d952dc199e4ca6fa94ff38f6d1f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:32:04",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

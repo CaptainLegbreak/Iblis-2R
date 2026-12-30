@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140196B30",
+ "target": "sub_0000000140196B30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Coords_140196B30::Coords_140196B30, DUNGEON_GetRoomCoords"
+ ],
+ "functions_verified": [
+  "0x0000000140196B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0cc71f04f46fb5516eea769ffb033e5c08d9849faa0b179a9c8683e10a28ac1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:34:51",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 23:16:39",
+   "released": "2026-12-20 23:24:08",
+   "reason": "local offset struct shape (frame size, dword reads) and r10/r11 swap (notes)",
+   "compiles": 7,
+   "distance": 98,
+   "last_problem": "sub_0000000140196B30: 98 byte(s) differ, first at +0x5: ours 10 4c 8b d1 4d 8b d9 8b / original 20 4c 8b d9 4d 8b d1 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:34:55Z",
+   "released": "2026-12-25 04:36:44Z",
+   "reason": "only r10/r11 left (pool and origin swapped, 7 instructions): the offset goes through an out pointer with memset/memcpy into a pair of offsets (frame 0x20, movups); an empty loop behind (int)(long long)pPool frees the rest",
+   "compiles": 7,
+   "distance": 7,
+   "last_problem": "sub_0000000140196B30: 7 byte(s) differ, first at +0x8: ours d1 4d 8b d9 8b 89 08 77 / original d9 4d 8b d1 8b 89 08 77",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

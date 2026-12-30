@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405CC090",
+ "target": "Visitor_1405CC090::sub_00000001405CC090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Iterator_base0::_Adopt, UElement_1405CE3A0::?$vector::push_back, UElement_1405CE3A0::?$vector::begin, UElement_1405CE3A0::?$vector::_Orphan_range, UElement_1405CE3A0::?$vector::_Getal, UElement_1405CE3A0::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Storage_1405CC090::Emplace, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::?$_Vector_const_iterator, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::operator*, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::_Verify_offset, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::operator+=, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::operator+, UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_const_iterator::operator[], UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::operator[], UElement_1405CE3A0::U?$_Simple_types::V?$_Vector_val::?$_Vector_iterator::?$_Vector_iterator, Span_1405CC090::begin, Span_1405CC090::end, Table_1405CC090::End, Circular, Apply_1405CC090::operator(), as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], addressof, move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward"
+ ],
+ "functions_verified": [
+  "0x00000001405CC090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "16139bf9840fb6826b862447f4be157ea79982f9506dfdb52038ea53795b8ed8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:48:37",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F23B0",
+ "target": "GameMaster::sub_00000001412F23B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::assign, GetEmptyStringAlreadyInited, CreateString, Text::Text, Text::~Text, Object_1413A3410::Object_1413A3410, Object_1413A3410::set_name, Object_1413A3410::Set, Object_1413A3410::set_local, Object_1413A3410::set_remote, Object_1413A3410::set_token, Object_1413A3410::set_time, Object_1413A3410::set_index, Attempts::begin, Attempts::end, Attempts::clear, Guard::Guard, Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x00000001412F23B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "83df00cd1f97d9ce161136aa4eeb244b56978fe7b8fc85b6683d91a81e78fa65",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:32:24",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-28 05:41:15Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-29 05:26:46Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

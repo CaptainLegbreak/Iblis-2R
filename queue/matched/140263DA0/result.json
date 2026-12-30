@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140263DA0",
+ "target": "sub_0000000140263DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): COLLISION_GetGridEdges"
+ ],
+ "functions_verified": [
+  "0x0000000140263DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0fae6e2b74143aafc0c538fc4477a36326b073aef2d797a61b2ae08b0fa4a452",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:39:17",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

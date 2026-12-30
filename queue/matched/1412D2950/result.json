@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D2950",
+ "target": "sub_00000001412D2950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): E::?$Allocator_1412D2950::allocate, E::?$Allocator_1412D2950::deallocate, ByteVector_1412D2830::GetAllocator, ByteVector_1412D2830::Capacity, ByteVector_1412D2830::CalculateGrowth, ByteVector_1412D2830::ChangeArray, ByteVector_1412D2830::Move, ByteVector_1412D2830::EmplaceReallocate"
+ ],
+ "functions_verified": [
+  "0x00000001412D2950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "898c3320575b197f3c535e17bc753f3c5364cdebd2e02d93a9a4d229697ccf4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:36:37",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:25:34Z",
+   "released": "2026-12-22 06:26:54Z",
+   "reason": "vector<unsigned char>::push_back from matched 141309A40 (max 0x7FFF..., no allocate overflow check): every instruction matches but the register plan: original keeps pLast in r14 and the new block in rsi (rsi/rdi/r12 saved in that order); ours uses rdi and r14. 274 vs 278.",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "Vector_1412D2950::push_back: ours is 274 bytes, the original is 278",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014071B4E0",
+ "target": "sub_000000014071B4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX, GetY, GetZ, VectorSet"
+ ],
+ "functions_verified": [
+  "0x000000014071B4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0d508d7374522d3c82a5f5772f10f4b6c64dbd2d502b2f5bfbbeb51d8a62970e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:57:16",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:55:59",
+   "released": "2026-12-20 00:07:11",
+   "reason": "maths and layout match; original keeps one more saved vector register (xmm9 unused), 372 vs 385",
+   "compiles": 21,
+   "distance": 1001,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14071B4E0\\candidate.cpp(30): error C2065: 'fXS': undeclared identifier",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

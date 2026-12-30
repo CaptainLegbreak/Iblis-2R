@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C5760",
+ "target": "sub_00000001400C5760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteReplacement"
+ ],
+ "functions_verified": [
+  "0x00000001400C5760",
+  "0x0000000140B4F920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ac03e149eae0c0810167e7ce82e82f85fac237730bf585cbcb0d12ec882a1062",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:10:33",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

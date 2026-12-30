@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412EDD80",
+ "target": "GameMaster::Diagnose",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard::Guard, Guard::~Guard, Step::Step, End::End, Ends::Ends, Tests::Tests, PingTest::PingTest, UpnpTest::UpnpTest, BindTest::BindTest"
+ ],
+ "functions_verified": [
+  "0x00000001412EDD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "89df40938ef358d4d553c81fa894e908c3a338893eef128cbd8244a24cb7c0d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:31:04",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 05:51:18Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-27 05:25:52Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

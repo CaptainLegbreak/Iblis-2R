@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027A310",
+ "target": "sub_000000014027A310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_14027DE10::Free, Array_14027DE10::~Array_14027DE10, Array_14027DE10::operator=, Group_14027A310::operator=, Group_14027A310::~Group_14027A310, ??_GGroup_14027A310@@QEAAPEAXI@Z, move, Groups_14027A310::begin, Groups_14027A310::end, Groups_14027A310::clear, Groups_14027A310::erase, move, EraseIf, RemoveIf"
+ ],
+ "functions_verified": [
+  "0x000000014027A310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e68e9c43111e1a142be904aa46c35c33c5a8945c9707475b959c25fe8f2907dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:53:56",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

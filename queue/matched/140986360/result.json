@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140986360",
+ "target": "sub_0000000140986360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qalloc, ft_mem_alloc, ft_mem_qrealloc, ft_mem_realloc, FT_MulFix, FT_DivFix, FT_RoundFix, cf2_setError, cf2_stack_count, cf2_stack_init, cf2_stack_free, cf2_stack_pushInt, cf2_stack_pushFixed, cf2_stack_popInt, cf2_stack_popFixed, cf2_stack_getReal, cf2_stack_setReal, cf2_stack_pop, cf2_stack_roll, cf2_stack_clear, cf2_arrstack_init, cf2_arrstack_finalize, cf2_arrstack_setCount, cf2_arrstack_clear, cf2_arrstack_size, cf2_arrstack_getBuffer, cf2_arrstack_getPointer, cf2_buf_readByte, cf2_buf_isEnd, cf2_hintmask_init, cf2_hintmask_isValid, cf2_hintmask_isNew, cf2_hintmask_setCounts, cf2_hintmask_read, cf2_hintmap_isValid, cf2_hintmap_init, cf2_glyphpath_init, cf2_glyphpath_finalize, cf2_glyphpath_moveTo, cf2_getDefaultWidthX, cf2_getNominalWidthX, cf2_getMaxstack, cf2_initGlobalRegionBuffer, cf2_initLocalRegionBuffer, cf2_freeSeacComponent, cf2_getT1SeacComponent, cf2_freeT1SeacComponent, cff_random, ps_builder_check_points, cf2_glyphpath_closeOpenPath_inlined, ft_hash_num_lookup"
+ ],
+ "functions_verified": [
+  "0x0000000140980B40",
+  "0x0000000140986360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9c68d5e6bb25be103342c057fc8f133a66524ba20cd1fceb4ba44aa2c58522f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:41:03",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

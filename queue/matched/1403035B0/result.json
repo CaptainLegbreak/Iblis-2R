@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403035B0",
+ "target": "sub_00000001403035B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_CheckFlagEx, UNITS_CheckSecondaryFlag, UNITS_GetUnitType, UNITS_GetClassId, UNITS_GetMode, UNITS_IsDead, INVENTORY_GetCursorItem, SUNIT_GetClientFromPlayer, NPCMSG_CreateList, NPCMSG_FreeList, NPCMSG_CopyList, operator<, FindFirst, HasState"
+ ],
+ "functions_verified": [
+  "0x00000001403035B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x404",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x42a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x450",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d4b4163995a4df65977de0892d4dcf78ba25408e0960165368ca0f8fca560b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:03:10",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:28:15Z",
+   "released": "2026-12-27 05:44:03Z",
+   "reason": "logic complete, 27 of 295 instructions: the image keeps the flag's false as xor al,al + cmove, ours folds it to sete, and one register swap follows; see NOTES.md",
+   "compiles": 10,
+   "distance": 1003,
+   "last_problem": "sub_00000001403035B0: ours is 1131 bytes, the original is 1113",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

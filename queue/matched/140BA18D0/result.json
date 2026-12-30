@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BA18D0",
+ "target": "Leaderboards_140BA66E0::sub_0000000140BA18D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSystemTimeNanoseconds, Callback_140BA1A90::Callback_140BA1A90, Callback_140BA1A90::Get, Callback_140BA1A90::operator(), Callback_140BA1A90::~Callback_140BA1A90, Lambda_140BA1A90::Lambda_140BA1A90, Lambda_140BA1A90::~Lambda_140BA1A90, String_14132D010::String_14132D010, String_14132D010::~String_14132D010, Base_14132D010::Base_14132D010, Base_14132D010::~Base_14132D010, Object_14132D010::Object_14132D010, Object_14132D010::~Object_14132D010, Leaderboards_140BA66E0::HasTime, Leaderboards_140BA66E0::Now"
+ ],
+ "functions_verified": [
+  "0x0000000140BA18D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d994eb2503a76f0df50b38ccc8f5538a0f8c7a4e91f5225885b53aede58de1dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:21:13",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

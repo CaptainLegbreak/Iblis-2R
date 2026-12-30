@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140796400",
+ "target": "Map_140796400::Find",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_1407762A0::ROTL64, callee_1407762A0::getblock64, callee_1407762A0::fmix64, call_1407762A0, Lookup_140796400"
+ ],
+ "functions_verified": [
+  "0x00000001407762A0",
+  "0x0000000140796400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0844b646407826edaa1529465d511c105bea6dddae3856a515c2ecf3cbbcd5f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:54:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 07:35:39Z",
+   "released": "2026-12-22 07:40:00Z",
+   "reason": "Locked hash-map find returning a shared reference (node +0x30, hash 0x1407762A0, key compare open 0x140774F60). Shape and shrink-wrap match; left is the known blocker 'zero kept in a saved register by our compile' (ours xor r14d,r14d for the three null stores; the image stores immediates). Source at d2r/lane1-near/140796400.cpp.",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "Map_140796400::Find: ours is 219 bytes, the original is 228",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

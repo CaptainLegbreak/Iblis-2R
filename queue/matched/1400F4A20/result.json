@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400F4A20",
+ "target": "sub_00000001400F4A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetY_1400F4A20"
+ ],
+ "functions_verified": [
+  "0x00000001400F4A20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x170",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f2361cedb5c7ab6fea4ed13f31a5465b793068160e3a1ba85a38184c7a6de748",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:31:40",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:42:25Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

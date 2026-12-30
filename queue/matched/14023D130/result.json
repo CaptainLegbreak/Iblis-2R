@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014023D130",
+ "target": "sub_000000014023D130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UnitGetType, STATES_CheckState, MONSTERS_HasLinkedFlag, UNITS_CanBeTargeted, SUNIT_IsDead, MONSTERUNIQUE_CheckMonTypeFlag"
+ ],
+ "functions_verified": [
+  "0x000000014023D130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "aa0baacf604dce36dc48d7fe40b3af10982d32009970358f366248e120fb2dc4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:27:27",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:49:03",
+   "released": "2026-12-17 09:58:34",
+   "reason": "Raw498/LTCG484 vsnative499: classID snapshot fixes GPRs; native retainedState unit-kind residue and flag-view phases missing. Eight grounded probes, minimized no-qualifier source retained.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_000000014023D130: ours is 498 bytes, the original is 499",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:26:33Z",
+   "released": "2026-12-22 13:34:36Z",
+   "reason": "the type is known to be 1 after the first test, yet the original still runs the state check's switch on it (test ecx, ecx / sub ecx, ecx / cmp ecx, 2 at +0x3A); ours folds the switch away. The rest is equal but for registers",
+   "compiles": 4,
+   "distance": 1013,
+   "last_problem": "sub_000000014023D130: ours is 512 bytes, the original is 499"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

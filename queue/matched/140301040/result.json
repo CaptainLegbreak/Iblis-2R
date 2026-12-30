@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140301040",
+ "target": "sub_0000000140301040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UNITS_GetId, AEB_K::?$Forwarded::?$Forwarded, Forward, URetry_140301040::?$Forwarded::?$Forwarded, EmplaceFront, ?0AEB_KURetry_140301040, ?0AEB_KURetry_140301040, ?0URetry_140301040"
+ ],
+ "functions_verified": [
+  "0x0000000140301040"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8689d098830c20d8d36144fefb490ae1d6d947bbfc165002258813982db3466f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:12:52",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

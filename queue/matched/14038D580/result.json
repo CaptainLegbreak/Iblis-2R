@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038D580",
+ "target": "sub_000000014038D580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRoomLevel"
+ ],
+ "functions_verified": [
+  "0x000000014038D580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fc3f795821a6ad73fb9c805fe3f45a5ade5bfcc34926acf7d628a2f76918ca68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:16:09",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:26:18",
+   "released": "2026-12-17 03:29:20",
+   "reason": "Dispatcher193B native vs193 source wrong blocklayout/relocation abort; byte representation comparison keeps generic tableindex, plain==228; sharedgoto169 merges two native epilogues. See full notes.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_000000014038D580: ours is 169 bytes, the original is 193",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

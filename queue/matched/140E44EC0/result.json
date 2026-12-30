@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E44EC0",
+ "target": "sub_0000000140E44EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4::Vec4, Vec4::Vec4, Vec4::operator=, Vec4::XXXX, Vec4::YYYY, Vec4::ZZZZ, Vec4::WWWW, operator+, operator-, operator*, operator&, operator<, Min, Max, Exp2, Load, Stream"
+ ],
+ "functions_verified": [
+  "0x0000000140E44EC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "80c682edaff4dba9b9778c94ee18f04948de2709f2c60ee96983ddc5f60e7726",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:37:19",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

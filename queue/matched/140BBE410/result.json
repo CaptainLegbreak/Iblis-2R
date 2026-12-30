@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BBE410",
+ "target": "sub_0000000140BBE410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, operator new, Vector_14106FF30::Vector_14106FF30, Session_1410A0F20::Session_1410A0F20, Mutex_140BBE410::Mutex_140BBE410, Map_140BBE410::Map_140BBE410, Guarded_140BBE410::Guarded_140BBE410, Maps_140BBE410::Maps_140BBE410, Payload_140BBE410::Payload_140BBE410, Object_140BBE410::Section::Section, Object_140BBE410::Object_140BBE410"
+ ],
+ "functions_verified": [
+  "0x0000000140BBE410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "73317cd4ca75c59af800ddc6f311303431ba9001187066808724d50be34e32ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:17:58",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:20:11Z",
+   "released": "2026-12-23 04:51:48Z",
+   "reason": "Same size, one swap: the image loads g_pAllocator for the second allocation before it stores the derived vtable (mov rcx,[alloc]; lea rax,[vtbl]; mov [rdi],rax), ours after. The object: base Session (0x1410A0F20's class, vtable 0x1416D2860) with Subscribe() in its constructor, derived vtable 0x1416CFF90, two maps allocated for +0x28, two lock/state/map groups written as direct members (a struct for the group adds a base register), a third lock, two empty function slots. A named local in the inline operator new settled the same swap for the first vtable store. Tried: seven forms of the second new, make helpers, wrapper members, C++17, asmclimb.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "data ??_7Session_140BBE410@@6B@+0x0: Session_140BBE410::Destroy is marked 0x141066df0 but the original uses 0x0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:22:13Z",
+   "released": "2026-12-23 05:23:06Z",
+   "reason": "Second look, no closer: the held-value forms around the second new, its allocator and the owner leave the one swap (load of g_pAllocator against the derived vtable store).",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "data ??_7Session_140BBE410@@6B@+0x0: Session_140BBE410::Destroy is marked 0x141066df0 but the original uses 0x0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

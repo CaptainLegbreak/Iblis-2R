@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014072F6B0",
+ "target": "sub_000000014072F6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX, Splat, SplatX, DotScalar, Dot, Negate, DotSum, Add, Subtract, Rotate, InverseRotate, Clamp, Max, Hold5, Min"
+ ],
+ "functions_verified": [
+  "0x000000014072F6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5e214d8c33a1b84554b1f8da442438cb5b863f6157ad8e8c4efd4471f9426b08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:51:54",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C41180",
+ "target": "sub_0000000140C41180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UIPointStrc::D2UIPointStrc, D2UIRectStrc::D2UIRectStrc, D2UIRectStrc::D2UIRectStrc, D2UIRectStrc::GetPosition, D2UIRectStrc::GetSize, D2UIWidgetStrc::GetRectInline, D2UIWidgetStrc::GetSize, D2UIWidgetStrc::SetRect, Expand, SelectImage, CreateTooltip"
+ ],
+ "functions_verified": [
+  "0x0000000140C41180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4d45ce95514b485b16ab0c57209d8a1007095c592f52cb73ed048beecb92d494",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:41:19",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

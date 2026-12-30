@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B4D8E0",
+ "target": "_bcObjectPoolBase::_MergeAndCompact",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14379F840::_bcObjectPoolBase::_DeleteBlock, dbg_1437A1530::sub_00000001437A1530, dbg_1437A0130::sub_00000001437A0130, dbg_1437A01D0::sub_00000001437A1530, dbg_1437A01D0::sub_00000001437A0130, dbg_1437A01D0::sub_00000001437A01D0, dbg_1437A1660::sub_00000001437A1660, dbg_1437A1620::sub_00000001437A1620, dbg_1437A1C00::_bcObjectPoolBlock::Capacity, dbg_1437A1C80::_bcObjectPoolBlock::Capacity, dbg_1437A1C80::_bcObjectPoolBlock::IsEmpty, dbg_1437A1D30::_bcObjectPoolAllocationToBlock, dbg_1437A1DF0::_bcObjectPoolRoundUpToNextMultiple, _bcObjectPoolBase::_DeleteBlock, sub_00000001437A01D0, sub_00000001437A1620, _bcObjectPoolBlock::IsEmpty, _bcObjectPoolAllocationToBlock, sub_00000001437A1DF0"
+ ],
+ "functions_verified": [
+  "0x0000000140B4D8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4fdd962d3860be29b4eff0cd8b957775497478ce751167e0290a565797b1ef77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:35:00",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

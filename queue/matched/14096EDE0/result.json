@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014096EDE0",
+ "target": "sub_000000014096EDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_Seek, FT_Stream_ExtractFrame, ft_mem_free, FT_Stream_ReleaseFrame, ft_mem_qalloc, ft_mem_alloc, ft_mem_qrealloc, ft_mem_realloc, cff_index_forget_element, cff_index_get_pointers, cff_parser_init, cff_parser_done, FT_Stream_Read, cff_index_read_offset"
+ ],
+ "functions_verified": [
+  "0x000000014096C560",
+  "0x000000014096EDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c84cd4b20e596932d8826ee6c601efb45ac9ea8f82e1f632444644e24b8c95ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:55:08",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014100AD80",
+ "target": "sub_000000014100AD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Floats_140FF6480::Floats_140FF6480"
+ ],
+ "functions_verified": [
+  "0x000000014100AD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f882a6c5644aa9ee3476bcd67603edb1bee3827e9690524a3ab0775891ec2c75",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:27:38",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

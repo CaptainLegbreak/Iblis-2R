@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140582FA0",
+ "target": "sub_0000000140582FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_140589D90"
+ ],
+ "functions_verified": [
+  "0x0000000140582FA0",
+  "0x0000000140589D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d9f69594bb3766259df2ab430d0b37c975ef148e8b80d59c5ea4961b51060799",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:36:27",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:20:08",
+   "released": "2026-12-13 08:25:31",
+   "reason": "matches in shape, but the original keeps the loop counter in r11 across the call to sub_140589D90 (LTCG register knowledge, MATCHING_LESSONS line 159); ours uses rbx/rdi and is 3 bytes longer",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000140582FA0: ours is 101 bytes, the original is 98",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

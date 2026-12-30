@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046AF10",
+ "target": "sub_000000014046AF10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AIUTIL_GetNearestPlayer, SEED_Roll, SEED_RollLimited, UNITS_GetSeed, MONSTERS_GetAiControl, AIGENERAL_GetAiCommandFromParam, QUESTS_GetQuestData, ACT2Q4_IsAtHome, ACT2Q4_GetPortalCoords, ACT2Q4_IsFinished"
+ ],
+ "functions_verified": [
+  "0x000000014046AF10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3ea",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x410",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "35fb377d78c6cb20b00bd127b0296d3fe7340b8a09b9bd9cc2a2ebc214ab5dd2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:45:07",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

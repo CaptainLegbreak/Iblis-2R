@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB3060",
+ "target": "sub_0000000140CB3060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1405FE710::Point_1405FE710::Point_1405FE710, Known_1405FE710::Point_1405FE710::operator=, Known_1405FE710::Point_1405FE710::operator+, Known_1405FE710::SetTextPosition, Known_1405FE7B0::Point_1405FE710::Point_1405FE710, Known_1405FE7B0::Point_1405FE710::operator=, Known_1405FE7B0::Point_1405FE710::operator+, Known_1405FE7B0::CopyOf, Known_1405FE7B0::SetFrame, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Localize, Widget::SetTooltip, UI_IsPanelOpen, UI_IsPanelOpen, SetDisabled, UpdateChildren, $0IA::?$FixedString::?$FixedString, $0IA::?$FixedString::~?$FixedString"
+ ],
+ "functions_verified": [
+  "0x00000001405FE710",
+  "0x00000001405FE7B0",
+  "0x0000000140CB3060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c0546a70f186e15e866a6e5b8139ec28b5db69b9b81f8912b90e224540f97dfa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:33:16",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:48:41Z",
+   "released": "2026-12-23 06:40:30Z",
+   "reason": "one place left, +0x5E..+0x75: the flag 'difficulty is chosen' (r14b) is written as a constant (test rcx; je; mov r14b,1; jmp; xor r14b,r14b) in the original; ours either folds the flag into the pointer (r15 kept instead) or computes it (setne)",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140CB3060: ours is 879 bytes, the original is 863",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

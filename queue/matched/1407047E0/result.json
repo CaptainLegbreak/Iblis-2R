@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407047E0",
+ "target": "sub_00000001407047E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Skeleton_1407045C0::GetBone, SetWorlds_1407045C0, GetWorld, GetType, IsFinite_1406F2780, At, IsFinite_1406F2810, At, UEntry_1406F2780::?$ArrayView::operator[], UEntry_1406F2810::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001406F2780",
+  "0x00000001406F2810",
+  "0x00000001407047E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b580f1fc08399335547ba9d507990e5cb7fb9ade491d79d05d6c74dd25c21819",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:27:08",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

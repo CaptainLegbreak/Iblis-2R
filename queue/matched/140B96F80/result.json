@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B96F80",
+ "target": "Chats_140B96F80::sub_0000000140B96F80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_0000000140077380::StringView_0000000140077380, Kind_140B96F80::operator=, Length, Compare, Is, Is"
+ ],
+ "functions_verified": [
+  "0x0000000140B96F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fb2cba9989cca09cf3f797f45dbdc4e441404e9237029ba821bcbd90241b8d9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:54:19",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

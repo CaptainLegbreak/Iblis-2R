@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C68A0",
+ "target": "Visitor_1407C68A0::sub_00000001407C68A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_1401A97E0::Array_1401A97E0, Array_1401A97E0::~Array_1401A97E0, Draw_1407BAEE0::Draw_1407BAEE0, Draw_1407BAEE0::~Draw_1407BAEE0, UDraw_1407BAEE0::?$vector::push_back, UDraw_1407BAEE0::?$vector::operator[], UDraw_1407BAEE0::?$vector::_Orphan_range, UDraw_1407BAEE0::?$vector::_Getal, UDraw_1407BAEE0::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Storage_1407C68A0::Emplace, Span_1407C68A0::begin, Span_1407C68A0::end, Table_1407C68A0::End, Circular, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward"
+ ],
+ "functions_verified": [
+  "0x00000001407C68A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5aa5021e7611b51db30a5055c76859e1ed9dbc3d2d5123ef2a648269e13d84a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:49:34",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

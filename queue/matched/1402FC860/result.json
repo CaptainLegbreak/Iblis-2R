@@ -1,0 +1,107 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FC860",
+ "target": "sub_00000001402FC860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, ItemPosition::ItemPosition, ItemPosition::ItemPosition, D2TransmuteStrc::~D2TransmuteStrc, OptionalInt_140C567B0::OptionalInt_140C567B0, OptionalInt_140C567B0::~OptionalInt_140C567B0, DATATBLS_GetDataTables, UNITS_GetType, UNITS_GetMode, UNITS_IsDead, STATES_CheckState, INVENTORY_Check, INVENTORY_GetCursorItem, INVENTORY_GetFirstItem, ITEMS_GetItemData, ITEMS_GetLink, INVENTORY_GetNextItem, ITEMS_GetInvPage, SUNIT_GetServerUnit, MakeCell, MakePage, IsBefore, Transmute_1402FC860::~Transmute_1402FC860, UNITS_GetId, AEB_K::?$Forwarded::?$Forwarded, Forward, UTransmute_1402FC860::?$Forwarded::?$Forwarded, EmplaceFront, ?0AEB_KUTransmute_1402FC860, ?0AEB_KUTransmute_1402FC860, ?0UTransmute_1402FC860, UTransmute_1402FC860::?$Holder_1402FC860::?$Holder_1402FC860"
+ ],
+ "functions_verified": [
+  "0x00000001402FC380",
+  "0x00000001402FC860",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x441",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402FC380"
+  },
+  {
+   "at": "+0x467",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402FC380"
+  },
+  {
+   "at": "+0x48d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402FC380"
+  },
+  {
+   "at": "+0x4b3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402FC380"
+  },
+  {
+   "at": "+0x4d9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001402FC380"
+  },
+  {
+   "at": "+0x1c5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1eb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "03bd566787645de5b2102abc3eab86f46d758c9c3be3e7b30a804898d56184c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:38:10",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:36:39Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

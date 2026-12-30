@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ADBE10",
+ "target": "sub_0000000140ADBE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ranges_140ADBE10::Push"
+ ],
+ "functions_verified": [
+  "0x0000000140ADBE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bbd623706fdeb55cc160b774d0d1fbbe602b915aab2561cfac43ccb93a17cd28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:41:40",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:37:31Z",
+   "released": "2026-12-22 13:44:55Z",
+   "reason": "2r-c9q2: 5 bytes, 2 lines: in the CheckRange loop the original loads r8d=[rdi] before r9d=[rdi+4]; ours loads r9 first. Everything else equal (the forceinline Push keeps the two pushes apart). Tried: locals in both orders, a const& and a by-value copy of the element (14 lines), getters, a wrapper inline, unsigned/long parameter widths, a range-for, a pService local. Pass the range by value as one 64-bit argument and the loop becomes one qword load (3 lines).",
+   "compiles": 27,
+   "distance": 5,
+   "last_problem": "sub_0000000140ADBE10: 5 byte(s) differ, first at +0x160: ours 4f 04 44 8b 07 48 8b 88 / original 07 44 8b 4f 04 48 8b 88",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

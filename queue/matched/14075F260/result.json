@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014075F260",
+ "target": "sub_000000014075F260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StrCopy, StrCat, IsSlash"
+ ],
+ "functions_verified": [
+  "0x000000014075F260",
+  "0x0000000140B3B560",
+  "0x0000000140B4CA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "97de154a419778e4b840d3de012346b081e5e337883311709aafaa34da3886d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:35:28",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:33:59Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

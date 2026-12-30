@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014085BA90",
+ "target": "sub_000000014085BA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator*, SinCos_140585910::SinCos_140585910, Vec4_140585910::Vec4_140585910, Vec4_140585910::Vec4_140585910, Vec4_140585910::FromAxisAngle, ??BVec4_140585910@@QEBAAEBT__m128@@XZ, Compose, GetX, GetZ, Sqrt, LengthXZ, Max, Snap"
+ ],
+ "functions_verified": [
+  "0x000000014085BA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b33091a1ea84e2fa2ec1afde4e823e05301773b9c37f915b87e961ea75579849",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:40:09",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

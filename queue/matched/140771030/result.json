@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140771030",
+ "target": "sub_140771030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Allocate, AllocateOrNull, operator new[], UnserializeInt"
+ ],
+ "functions_verified": [
+  "0x0000000140771030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "91505eec5e697514827902f6cfdbaf71a998b7b19f0c05497bf5c7851c956527",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:18:16",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:29:48Z",
+   "released": "2026-12-27 05:43:04Z",
+   "reason": "Block::Parse: only stack slots differ, len at [rsp+78] and size at [rsp+20] in the EBML branch, the original has them the other way round",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "sub_140771030: 10 byte(s) differ, first at +0x28a: ours 28 48 c1 e5 04 48 03 e8 / original 20 48 c1 e5 04 48 03 e8",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

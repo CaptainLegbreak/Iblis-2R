@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140797400",
+ "target": "Source_140797400::sub_0000000140797400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Int4_1407977C0::Int4_1407977C0, Int4_1407977C0::Load, Int4_1407977C0::Store, Int4_1407977C0::AsInt, Int4_1407977C0::ByteShiftLeft, Int4_1407977C0::ByteShiftRight, Int4_1407977C0::ShiftLeft, Int4_1407977C0::ShiftRight, operator^, operator&, Next, Random_140797400::Next, Random_140797400::NextUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140797400",
+  "0x00000001407977C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8b767e2508d26f18b6bf49e77e60c9672db4802c459963314ff83d162f5c6a8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:22:53",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:18:21",
+   "released": "2026-12-14 00:22:58",
+   "reason": "LTCG keeps this in rdx across the refill call, no rbx save, 6 bytes",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "Random_140797400::RangeF: ours is 123 bytes, the original is 117",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

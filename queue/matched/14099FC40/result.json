@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014099FC40",
+ "target": "sub_000000014099FC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x000000014099FC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93420aaa490d425430d5ecb1fbb79375a0d861759cca654e93e4a2c18f70a137",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:16:14",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:59:08Z",
+   "released": "2026-12-22 11:01:04Z",
+   "reason": "Tried once (271 vs 383): buffer setup (allocator callbacks at +8; three n*8 buffers at +0x10/+0x18/+0x20 and an n-byte one at +0x28, each memset; on failure store the null, free via 0x14099FBA0, return 0x40; then +0x30=0, count word +8, word +0xA=0, return 0). Orig keeps four separate failure blocks (each stores its own field before freeing, 'lea edi,[rax+0x40]'), recomputes n*8 after each memset, and in the n==0 path rewrites +0x18/+0x20/+0x28; ours tail-merges the failures. Candidate in work/14099FC40.",
+   "compiles": 1,
+   "distance": 1112,
+   "last_problem": "sub_000000014099FC40: ours is 271 bytes, the original is 383",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

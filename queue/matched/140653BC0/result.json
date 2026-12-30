@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140653BC0",
+ "target": "sub_0000000140653BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, IsPending, IsSelected, CanPress, IsInput"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x0000000140653BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d2ddfd28d991f6eb2c45d290758ec455bf8998736c9faa20d33f0a9cd870d31e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:59:07",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:00:18Z",
+   "released": "2026-12-22 12:01:24Z",
+   "reason": "three-button dialog input handler: logic, hoisted InputMessage seed in rbp and the re-check before marking handled all match; 1 byte longer because the UI pointer lands in r8 (original rcx) and the button code in ecx (original edx). Tried a pending helper, unsigned codes, direct reads",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_0000000140653BC0: ours is 337 bytes, the original is 336",
+   "best": true
+  },
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:57:22Z",
+   "released": "2026-12-27 07:09:19Z",
+   "reason": "one byte long: UI pointer in r8 instead of rcx; about 20 forms tried",
+   "compiles": 20,
+   "distance": 18,
+   "last_problem": "sub_0000000140653BC0: ours is 329 bytes, the original is 336",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

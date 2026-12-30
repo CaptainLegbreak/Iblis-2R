@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141480210",
+ "target": "sub_0000000141480210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, ProtoString_14132B2C0::operator new, ProtoString_14132B2C0::ProtoString_14132B2C0, CreateString, Tag_14148D790::set_name, Tag_14148D790::set_value, Tag_14148D790::set_value, Repeated::Repeated, Set_141480210::Set_141480210, Set_141480210::add_tags, Set_141480210::set_kind, Set_141480210::Has, RefCount_141480210::RefCount_141480210, Control_141480210::Control_141480210, Shared_141480210::Shared_141480210, Shared_141480210::operator->, Exchange, CreateSet, Next, Iterator_14146E400::operator!=, Iterator_14146E400::operator*, Iterator_14146E400::operator++, Tags_14146E400::begin, Tags_14146E400::end"
+ ],
+ "functions_verified": [
+  "0x0000000141480210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b8c8dfdee5970da95191bf69929128beeab2f7b102929329d84226acb10f8dc5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:49:45",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

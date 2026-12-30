@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140790710",
+ "target": "Registry_140790710::AddListener",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140790710, Realloc_140790710, operator new, Lock_140790710::Enter, Lock_140790710::Leave, Guard_140790710::Guard_140790710, Guard_140790710::~Guard_140790710, UListener_140790710::?$Array_140790710::operator[], UListener_140790710::?$Array_140790710::Grow, UListener_140790710::?$Array_140790710::Room, UListener_140790710::?$Array_140790710::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140790710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0907e731c65e384013233fd7da85589986be93d9641c6b082c7e70e9adfb2d4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:12:44",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

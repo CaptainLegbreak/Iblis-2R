@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E01F0",
+ "target": "sub_00000001400E01F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindUnit, SetFlag, ClosePanel, StopTalk, EndUnit"
+ ],
+ "functions_verified": [
+  "0x00000001400E01F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "de22ed68864fffeb6dc318b3ec165c312f4d6a479c78517ff58f09d18f0e60cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:36:51",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:09:42Z",
+   "released": "2026-12-22 11:13:31Z",
+   "reason": "zero kept in edi for global stores (size-opt look), 228 vs 232 B",
+   "compiles": 9,
+   "distance": 1003,
+   "last_problem": "sub_00000001400E01F0: ours is 228 bytes, the original is 232",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:04:25Z",
+   "released": "2026-12-25 01:14:02Z",
+   "reason": "91923: the id and the type are read first and the unit starts as null. Left: the original keeps a zero in edi for the whole function (all the zero stores use it), ours uses immediates",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_00000001400E01F0: ours is 252 bytes, the original is 256"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

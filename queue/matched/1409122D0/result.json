@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409122D0",
+ "target": "sub_00000001409122D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_1409122D0::Entry_1409122D0, Entries_1409122D0::begin, Entries_1409122D0::end, Entries_1409122D0::Erase, Entries_1409122D0::Add, Bits_1409122D0::Test, Bits_1409122D0::Set, Lock_1409122D0::Lock_1409122D0, Lock_1409122D0::~Lock_1409122D0, Item_1409122D0::Item_1409122D0, Pool_1409122D0::IsSlot, Pool_1409122D0::IsTaken, Pool_1409122D0::FindFree"
+ ],
+ "functions_verified": [
+  "0x00000001409122D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "72fc33eb7589c3faed97b820415f1a17862048b78e38355c197440f64e81345e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:41:06",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:36:39Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

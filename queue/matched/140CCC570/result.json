@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CCC570",
+ "target": "Slider_140CCC420::sub_0000000140CCC570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator-, AsTime, NowInNanoseconds, Lesser, Lesser"
+ ],
+ "functions_verified": [
+  "0x0000000140CCC570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3774e770d721b5be4e5a17dcd26ede1d3370cc8a9f60bc84dd8005d62788b014",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:23:34",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

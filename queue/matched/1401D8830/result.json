@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401D8830",
+ "target": "sub_00000001401D8830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x839a80f3::D2UIPointStrc::D2UIPointStrc, ?A0x839a80f3::D2UIRectStrc::D2UIRectStrc, GetRectOf, GetUIRect, GetPosition, GetScreenPosition, GetWidgetScale, GetScale, Enabled, Clamp, SetRect, KeepOnScreen"
+ ],
+ "functions_verified": [
+  "0x0000000140091C90",
+  "0x0000000140154A50",
+  "0x00000001401D8830",
+  "0x00000001405F8000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3b00c765fe215f51ab679d755151b75ecbe0d2e38965605fb8f4c35cc4842413",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:43:19",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

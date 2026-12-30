@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014035F3C0",
+ "target": "sub_000000014035F3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStyle, DATATBLS_GetDataTables, DATATBLS_GetDifficultyLevelsTxtRecord, UNITS_GetUnitType, DUNGEON_GetLevelIdFromRoom, MONSTERS_GetMonStatsTxt, GAME_GetPlayerCount, ANY_Of, GAME_IsLevelDesecrated, GAME_GetDesecratedPlayerCount, MaxOf, GetHitPointRatio, GetExperienceRatio"
+ ],
+ "functions_verified": [
+  "0x000000014035F3C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a6816f1e5d968b81504bbfbe14593697db16254120c9c17312c98575fa9512d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:31:29",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E48B80",
+ "target": "sub_0000000140E48B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Splat, AsinK1::AsinK1, MAdd, Asin::Apply, AsinSs::Apply, Stream"
+ ],
+ "functions_verified": [
+  "0x00000001400AFBD0",
+  "0x0000000140E48B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "44368f7c427cecc318017477928ce110a5cb278c721bc8dc0b374cbcb6228789",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:13:47",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 05:32:47Z",
+   "released": "2026-12-30 15:14:11Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141478310",
+ "target": "sub_0000000141478310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, GetAllocator, File_141478310::File_141478310, File_141478310::~File_141478310, File_141478310::Close, File_141478310::Write, Bytes_141478310::Bytes_141478310, Bytes_141478310::~Bytes_141478310, WriteTo"
+ ],
+ "functions_verified": [
+  "0x0000000141478310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dbb4dd025811709ce16ad1c642b2c386375431387d8133672edba38a7c43ab80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:38:32",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

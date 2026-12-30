@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C53B0",
+ "target": "sub_00000001403C53B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x8157f386::ITEMS_FindServerItem, ?A0x8157f386::ITEMS_IsIdentified, ITEMS_GetParentInventory, UNITS_GetClassId, PLRTRADE_IsWrongItem, DroppedBuffer, <lambda_498a008c9337f0952652cd2f945776df>::operator(), <lambda_498a008c9337f0952652cd2f945776df>::<lambda_498a008c9337f0952652cd2f945776df>, none_of, _Adl_verify_range, _Get_unwrapped"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403C53B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x117",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x18 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "435cff27208a3bad355f35877ae5b7f4b6133aff14fdcab1267814347bac4a33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:39:26",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:38:07",
+   "released": "2026-12-17 02:45:49",
+   "reason": "Five compiles incl namespace-brace fix;298norm/295 with actual generic377260, nullable owner accessor LEA/TEST vs nativeADD/JE and game/end RSI/RBP roles remain",
+   "compiles": 5,
+   "distance": 1017,
+   "last_problem": "?A0x5f2d0057::sub_00000001403C53B0: ours is 312 bytes, the original is 295",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

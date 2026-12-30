@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C40C0",
+ "target": "sub_00000001403C40C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, STATLIST_GetUnitStat, STATLIST_AddGold, UItemPosition::?$BlzArray::~?$BlzArray, UItemPosition::?$BlzArray::data, UItemPosition::?$BlzArray::size, UItemPosition::?$BlzFixedArray::?$BlzFixedArray, UItemPosition::?$BlzFixedArray::~?$BlzFixedArray, H::?$BlzArray::~?$BlzArray, H::?$BlzArray::data, H$0BBN::?$BlzFixedArray::?$BlzFixedArray, H$0BBN::?$BlzFixedArray::~?$BlzFixedArray, <lambda_c222745c8505c496168b5fd235d0ea62>::operator(), <lambda_c222745c8505c496168b5fd235d0ea62>::<lambda_c222745c8505c496168b5fd235d0ea62>, MakeGuard, V<lambda_c222745c8505c496168b5fd235d0ea62>::?$BlzScopeGuard::?$BlzScopeGuard, V<lambda_c222745c8505c496168b5fd235d0ea62>::?$BlzScopeGuard::~?$BlzScopeGuard, V<lambda_c222745c8505c496168b5fd235d0ea62>::?$BlzScopeGuard::Dismiss, <lambda_655238c49185e56853571260296e2c37>::operator(), <lambda_655238c49185e56853571260296e2c37>::<lambda_655238c49185e56853571260296e2c37>, MakeGuard, V<lambda_655238c49185e56853571260296e2c37>::?$BlzScopeGuard::?$BlzScopeGuard, V<lambda_655238c49185e56853571260296e2c37>::?$BlzScopeGuard::~?$BlzScopeGuard, V<lambda_655238c49185e56853571260296e2c37>::?$BlzScopeGuard::Dismiss, <lambda_ad77993c014c6165e236a7ef28df24b5>::operator(), <lambda_ad77993c014c6165e236a7ef28df24b5>::<lambda_ad77993c014c6165e236a7ef28df24b5>, MakeGuard, V<lambda_ad77993c014c6165e236a7ef28df24b5>::?$BlzScopeGuard::?$BlzScopeGuard, V<lambda_ad77993c014c6165e236a7ef28df24b5>::?$BlzScopeGuard::~?$BlzScopeGuard, V<lambda_ad77993c014c6165e236a7ef28df24b5>::?$BlzScopeGuard::Dismiss, <lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>::operator(), <lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>::<lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>, MakeGuard, V<lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>::?$BlzScopeGuard::?$BlzScopeGuard, V<lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>::?$BlzScopeGuard::~?$BlzScopeGuard, V<lambda_f7ee71ca43932ecf907c5f8e0eb24e2a>::?$BlzScopeGuard::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001403C40C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x77a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7a0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7c6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7ec",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "76363385f09531f06bd0c44b0bd8f3f024c995db94c629474a5b19f24f3a7152",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:36:17",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

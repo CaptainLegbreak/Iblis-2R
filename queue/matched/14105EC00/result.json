@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014105EC00",
+ "target": "sub_000000014105EC00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Assign, Matrices_14105EC00::Grow, Matrices_14105EC00::Resize, Children_14105EC00::Size, Children_14105EC00::Data, Children_14105EC00::operator[]"
+ ],
+ "functions_verified": [
+  "0x000000014105EC00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6ae2cd8bab9794326a0bd90dbcdcd69ffb8af25208e7f4271a4cdad8db1afca2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:07:12",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

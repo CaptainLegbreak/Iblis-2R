@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007CA80",
+ "target": "sub_000000014007CA80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextString::TextString, TextString::~TextString, MessageOptions_140CC7CC0::MessageOptions_140CC7CC0, MessageOptions_140CC7CC0::~MessageOptions_140CC7CC0, UI_GetString, Registry_14007CA80, Callback_14007CA80::Get, ?0$0BF, ?0$05"
+ ],
+ "functions_verified": [
+  "0x000000014007CA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5ab8850c30ca3cadf89c902888e09121c799b39fa0cd2331d2b8aa2a8d81a260",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:51:23",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:36:39Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

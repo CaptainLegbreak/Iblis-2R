@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141475040",
+ "target": "Sender_141475040::sub_0000000141475040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, Next, Codes::Codes, Codes::~Codes, Stats::~Stats, Stats::Stats, Entry::~Entry, Entry::Entry, UEntry::?$Map::begin, UEntry::?$Map::end, Entries::~Entries, Group::Group, Group::~Group, UGroup::?$Map::begin, UGroup::?$Map::end, UGroup::?$Map::Iterator::operator*, UGroup::?$Map::Iterator::operator++, UGroup::?$Map::Iterator::operator!=, UEntry::?$Map::Iterator::operator*, UEntry::?$Map::Iterator::operator++, UEntry::?$Map::Iterator::operator!="
+ ],
+ "functions_verified": [
+  "0x0000000141475040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6fcaabf8d72f7ddb3ebd7fedcdcbbc1f8fc6ef839bd3ecaa0fd8bbc5dea466ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:43:59",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

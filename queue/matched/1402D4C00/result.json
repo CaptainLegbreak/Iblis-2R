@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402D4C00",
+ "target": "sub_00000001402D4C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1409F3CD0::UnitGetType, dbg_1409F4C50::UnitGetItemData, dbg_140A40170::UnitGetType, dbg_140A40170::UnitGetItemData, dbg_140A40170::ITEMSDataTestFlagsDebug, dbg_140A40430::UnitGetType, dbg_140A40430::UnitGetItemData, dbg_140A40430::sub_0000000140A40430, dbg_140C99C80::Ask_sub_000000014032BC10, Call, dbg_140C99C80::Call_sub_000000014032BC10, dbg_140C99C80::SUNIT_GetServerUnit, UnitGetType, ITEMSDataTestFlagsDebug, sub_0000000140A40430, SUNIT_GetServerUnit"
+ ],
+ "functions_verified": [
+  "0x00000001402D4C00",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x73",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dbb0d9a30f03026aad05377a10a6f17ae13a6b25335d08d2fbd385925f912d04",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:31:33",
+ "contributor": "claude",
+ "chat": "2r-w4zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 16:54:11",
+   "released": "2026-12-14 16:57:22",
+   "reason": "item flag tests are mov+and with a pItemData reload (likely LTCG-inlined helper); masked locals, helpers and bitfields give test byte",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001402D4C00: ours is 137 bytes, the original is 138",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:24:02",
+   "released": "2026-12-18 16:29:34",
+   "reason": "Actual private hash preserved; fresh source-equivalent masked DWORD memcmp probe normalizes134 versus native138. No closer result; retained baseline and notes. Native DWORD AND versus byte TEST phase remains unresolved.",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001402D4C00: ours is 141 bytes, the original is 138"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:51"
+}

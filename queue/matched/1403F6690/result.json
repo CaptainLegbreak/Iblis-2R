@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F6690",
+ "target": "sub_00000001403F6690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UnitGetType, GetMonsterData_1403F6690, MONSTERUNIQUE_CheckMonTypeFlag, MONSTERS_IsBoss, UnitGetClass, MONSTERS_ValidateClassId"
+ ],
+ "functions_verified": [
+  "0x00000001403F6690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x144",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x16a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c96ca50e1ae4c486c409ba4dc54f71663064e9d4b977b9d53bf45568db419312",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 15:26:38",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:30:49Z",
+   "released": "2026-12-22 10:38:13Z",
+   "reason": "Near miss (371 vs 378 with the two assert args stripped). AI step: boss test (monster type 1 with unique type flag 8 at monsterdata+0x1A, else MonStats 0x1400670E0 flag 0x40 at +0x3C), or class id 250 when valid against the MonStats count at tables+0xF98; then if tick count (+0x20) < 20, pending ptr (+0x10) non-null with *p == 0, state flags (+0x38) lack 0x10: set unit+0xB8=0, +0xB2=0x11, 0x140262540(unit), unit flagsEx |= 0x400, state flags |= 0x10, 0x1403D47E0(game, unit, 20), return 1. Remaining gap is the boss test: orig re-tests type==1 on the null-monsterdata path and returns the boss flag as 'movzx/and 0x40' int; tried D2MOO-style MONSTERUNIQUE_CheckMonTypeFlag/MONSTERS_IsBoss(nullptr, unit) helpers, a GetMonsterData getter, byte/dword flags. Candidate in work/1403F6690.",
+   "compiles": 9,
+   "distance": 1005,
+   "last_problem": "sub_00000001403F6690: ours is 385 bytes, the original is 378",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

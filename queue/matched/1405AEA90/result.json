@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405AEA90",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_14046D1F0::bcGetY, dbg_1406EA8B0::bcGetX, dbg_1406EA8E0::bcGetZ, dbg_1408A7690::bcVecSet, dbg_1418037B0::bcNormalize4, bcGetY, bcGetX, bcGetZ, bcVecSet, bcNormalize4, TransformPoint, Visit_1405AE910::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UTransform_1405AE910@@UEmitter_1405AE910@@$$CBUActive_1405AE910@@@entt@@QEBA_NXZ, get, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UTransform_1405AE910::?$vector::operator[], get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UEmitter_1405AE910::?$vector::operator[], get_as_tuple, forward_as_tuple, get, get_as_tuple, make_tuple, tuple_cat, tuple_cat, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, make_tuple, apply, forward, forward, _Apply_impl, get, get, get, invoke, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUTransform_1405AE910, forward, ?0AEAUEmitter_1405AE910, forward, forward, forward, forward_as_tuple, _Tuple_cat, forward, forward, forward_as_tuple, _Tuple_cat, forward, ?0W4entity, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, ?0AEAUTransform_1405AE910, ?0V?$tuple, forward, get, get, get, get, get, ?0W4entity, ?0U_Exact_args_t, ?BW4entity, ?0U_Exact_args_t, ?0AEAUTransform_1405AE910, ?0AEAUEmitter_1405AE910, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x00000001405AEA90",
+  "0x0000000140B519C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4576a6e9cd5faeb0ef54061006b875e48d90cd3d79c9e4532eb9201483dd69db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:53:48",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

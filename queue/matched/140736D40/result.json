@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140736D40",
+ "target": "sub_0000000140736D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??__Eg_0000000141578960@@YAXXZ, Splat, SplatX, DotScalar, Dot, Cross, Rotate, Abs, Select, Invert, Rotate, Normalize, Add, Subtract, LengthV, Scale, IsLess, Reciprocal"
+ ],
+ "functions_verified": [
+  "0x0000000140736D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0b7c73ab222bf71a5216910bf05396c9a9238add05aa1449ebbdec5b44809388",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:03:44",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

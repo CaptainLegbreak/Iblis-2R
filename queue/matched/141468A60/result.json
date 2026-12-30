@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141468A60",
+ "target": "sub_0000000141468A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WideString::WideString, WideString::WideString, WideString::~WideString, CompareChars, CompareN, Compare, Find, Substr, CompareText"
+ ],
+ "functions_verified": [
+  "0x0000000141468A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f05eb15838a10153c9544cb3d334393b020a16bebd9c0bb6f00fc349c697a3ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 12:04:52",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

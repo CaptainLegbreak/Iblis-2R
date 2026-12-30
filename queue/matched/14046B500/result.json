@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046B500",
+ "target": "sub_000000014046B500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitId, PLAYER_CountBoundTo, MONSTERS_GetAiControl, AIGENERAL_GetAiCommandFromParam, CLIENTS_GetUnitX, CLIENTS_GetUnitY, AITACTICS_ChangeModeAndTargetCoordinates, UNITS_GetClassId, UNITS_GetAnimMode, QUESTS_GetQuestData, QUESTS_ChangeState, ACT5Q3_Start, ACT5Q3_IsWaiting"
+ ],
+ "functions_verified": [
+  "0x000000014046B500"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x406",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x42c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a129960e7130350023d7f84717c55ff148af9473ae72d20356b0cde0e779aed2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:44:47",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}

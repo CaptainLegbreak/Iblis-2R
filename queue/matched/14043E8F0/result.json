@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014043E8F0",
+ "target": "sub_000000014043E8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetUnitType, MONSTERS_GetAiControl, AIGENERAL_GetMinionOwner, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel"
+ ],
+ "functions_verified": [
+  "0x000000014043E8F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x147",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "640d7ea0c069c5705be166e6e5edded5fc32137d75563d75dc460ee9750cb57c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-27 08:44:06",
+ "contributor": "claude",
+ "chat": "2r-k7wd",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:37:18Z",
+   "released": "2026-12-25 05:44:35Z",
+   "reason": "Decompiled; 356 of 350 bytes. Ours clamps to the skill's maximum with cmovge from memory, the original with cmp, jl and a second load; and it keeps the master in rsi and the level in rdi, ours the other way round. Tried: ten forms of the two clamps, a reference to the parameter, the id as a local.",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_000000014043E8F0: ours is 356 bytes, the original is 350",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-30 21:15:52"
+}
