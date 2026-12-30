@@ -486,7 +486,7 @@ typedef struct FT_GlyphLoaderRec_
     FT_GlyphLoadRec current;
     void* other;
   } FT_GlyphLoaderRec, *FT_GlyphLoader;
-void FT_GlyphLoader_Add( FT_GlyphLoader loader );   // 0x00000001489A16AD
+void FT_GlyphLoader_Add( FT_GlyphLoader loader );   // 0x00000001409635E0
 // iblis: differs this is the library's own prototype
 typedef FT_Error
   (*FT_Face_InitFunc)( FT_Stream stream,
@@ -1321,7 +1321,7 @@ enum {
   TT_Err_Max };
 FT_Error tt_get_metrics( TT_Loader loader, FT_UInt glyph_index );   // 0x0000000140991690
 // iblis: differs this is the library's own prototype
-FT_Error TT_Process_Simple_Glyph( TT_Loader loader );   // 0x00000001372C1697
+FT_Error TT_Process_Simple_Glyph( TT_Loader loader );   // 0x0000000140992460
 // iblis: differs this is the library's own prototype
 FT_Error TT_Process_Composite_Component( TT_Loader loader, FT_SubGlyph subglyph, FT_UInt start_point, FT_UInt num_base_points );   // 0x00000001409926E0
 // iblis: differs this is the library's own prototype
