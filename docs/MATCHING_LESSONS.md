@@ -6226,6 +6226,20 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **A destructor's unlink, vtable reset and self-link** are three separate steps in 0x140ABD180; as one helper the stores come in another order.
 - **Whole verified functions as inline bodies** (0x14075F260 holds 0x140B4CA00 and 0x140B3B560): copy the verified source and mark it inline before writing anything new.
 
+## One-member structs, masks and views (2r-l38k, second part, 2026-12-30)
+
+- **A one-member struct for a flag word or a mask** settled more than any other change. In 0x1404DEAE0 it swapped the registers of the mask and of the loop's pointer; in 0x14100F310 `nFlags = Flags(nFlags.nBits & ~b)` put the
+  store of the flags where the original has it, and `n = t == 1 ? tNone : tZero` with two const index objects gives `mov eax,-1; cmp; cmove` (an int gives `setne; dec`).
+- **`lea eax,[n+n*2]; lea p,[base+rax*4]` with 32-bit registers** is `pFloats + n * 3`; a pointer to a struct of three floats multiplies in 64 bits (0x14100AD80, 0x14100F8F0).
+- **A loop's record looked up again each time through an accessor that returns the slot's address** (`GetSlot(n)->pTables`) keeps the slot in a register and the end pointer in the lower one; one reference taken before the loop
+  swaps the two (0x1404DEAE0).
+- **`movups` to the frame of a 16-byte view**: the inline helper takes it by const reference and copies it into a const local; by value gives `movaps` (0x140FD2F30).
+- **A stack parameter that is loaded late instead of kept in a register**: the constructor it goes to takes it by const reference (0x140FDF310).
+- **`mov r15,[rax]; mov rbx,[rax+8]; mov [rax],0; mov [rax+8],0` after a call that returns a shared pointer**: the move is from another pointer type, so the temporary is not elided (0x140CD29C0). Its counts want `n - 1 == 0` for the
+  first and the second count alike.
+- **`movd eax,xmm0` three times for one float test** is `_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)))`, written out in each test. The four results go into an array, not into named locals (0x140FC6570).
+- **An inline array's `test r8,r8` before the store of a new element**: the three-argument placement new of the small arrays (`new (p, Place()) T(t)`); the usual two-argument one loses the test when the array is a local (0x140E781D0, frame only left).
+
 ## System library: arrays, shared text, fills (2r-l34k, 2026-12-30)
 
 - **A register saved in the prologue and never used** is an object whose pointer member folded away: a lock guard that holds a pointer to the lock (0x140790710).
