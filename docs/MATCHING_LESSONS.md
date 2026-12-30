@@ -6558,6 +6558,32 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - **0x141475040**: a string that a called function fills in: a constructor with a tag that does nothing, so that no empty text is stored first.
 - **0x141473450, 0x141480540**: a map's operator[] of this library is FindPlace (parent and link, or the node itself), Allocate, construct, Link, with 0x1400A60F0's body in the unit; both sources can be copied for the next one.
 
+### More from the same service (2r-l43k, 2026-12-30, evening)
+
+- `mov rax,[size]; mov rcx,[data]; mov [rax+rcx],c` against ours with the two registers swapped: the compiler numbers
+  the two members in the order it first meets them. When the size comes first (`if (t.nSize == 0)`), a statement that
+  only names the pointer (`(void)*t.pData;`, no code) before it turns the pair. Saves in locals instead of home slots:
+  the callee takes one more argument that was still in its register (0x1414766E0 gets the flag in dl), so no setup
+  shows in the listing (0x141476AC0).
+- The library's `new[]`: take the allocator first, then `if (nSize == 0) nSize = 1;`, then Allocate; `nSize ? nSize :
+  1` in the call reads the table before the test. The build's wide helpers (MakeWide, Narrow), LoadLibraryA with a
+  typed pointer and _wgetenv_s gave the rest at once (0x1414766E0).
+- `[base + index]` operand orders and the two loads before a store were the reverse of the original's in every string.
+  `nSize` read through a small `size()` in `end()` and in push_back's `nSize + 1` turned them all round at once.
+  Touches such as `(void)*t.pData;` work only in the function itself, never in a helper that is compiled in. The
+  frame's order came right when the second half was a helper of its own, with the act on each folder a helper in that
+  (0x141476D80, makes every folder of a path).
+- A vector's size stayed in memory while its data pointer and capacity were kept in registers. The text was built from
+  the pair (first, last) and took its length as `pLast - pFirst`; reading the size straight kept it in a register,
+  too. The capacity test had to be `n >= 16`, and `const String& t = f();` with the text made in a small helper gave
+  the frame's order (0x141478020, reads a file into a text).
+- Which loop head got the alignment nop was settled by one ordered test, `if (pNode > (Node*)0) break;` in begin()'s
+  bucket scan. vary.py ignores a jump that lands elsewhere, so run match.py on each of its zeros: `if (!pNode)` in
+  Next() was right, `<=` one byte off (0x141464EB0, a destructor that walks a hash map).
+- `lea rdx,[temporary]` after building an argument text, where ours passes `rax`: the text's constructor is an inline
+  one that calls 0x14005CDB0 as a void function. A text that sits last in the frame instead of first was bound to a
+  reference, `String&& t = Pack();` (0x14147F720, Windows' version from the registry).
+
 ## Lane 31c: arrays of math functions, atomics without std::atomic, and searching (2r-l31k, 2026-12-30)
 
 - **The stream functions at 0x140E36000-0x140E4FFFF** (one operation over vectors of 1, 2, 3 or 4 floats, each side with a byte stride): one template `Stream<Func, FuncSs, N>`; a solved N gives the others. What it takes to get from one N to the next:
