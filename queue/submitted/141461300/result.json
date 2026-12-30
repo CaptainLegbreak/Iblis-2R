@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141461300",
+ "target": "sub_0000000141461300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::operator new, ProtoString_14132B2C0::ProtoString_14132B2C0, ProtoString_14132B2C0::clear, Version_1414606A0::has_label, Version_1414606A0::Clear, Sdk_1414607C0::set_name, Sdk_1414607C0::set_version, Sdk_1414607C0::version, Sdk_1414607C0::mutable_parsed, Sdk_1414607C0::clear_parsed"
+ ],
+ "functions_verified": [
+  "0x0000000141461300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8f91e175e7e2c2910a7c4c08af95c6625695c79d79ffb32e527e08de7b1d0c85",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:24:31",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": []
+}
