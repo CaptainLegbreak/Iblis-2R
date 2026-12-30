@@ -2,8 +2,8 @@
 
 struct Storage_140855750;
 void* sub_0000000140855750(int nOp, Storage_140855750* pSrc, void* pDst);   // 0x0000000140855750
-struct Storage_140855650;
-void* sub_0000000140855650(int nOp, Storage_140855650* pSrc, void* pDst);   // 0x0000000140855650
+struct Storage_140855860;
+void* sub_0000000140855860(int nOp, Storage_140855860* pSrc, void* pDst);   // 0x0000000140855860
 extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
 struct IAllocator_415AEB00
 {
@@ -15,6 +15,29 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
+// Bytes first, then lengths.
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+{
+    unsigned long long nCompare = nLeft;
+    if (nRight < nLeft)
+        nCompare = nRight;
+    if (nCompare)
+    {
+        int nResult = memcmp(pLeft, pRight, nCompare);
+        if (nResult)
+            return nResult;
+    }
+    return (int)(nLeft - nRight);
+}
+// Text that belongs to someone else.
+struct View
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
+
+    View(const char* pTextIn, unsigned long long nLengthIn) : pText(pTextIn), nLength(nLengthIn) {}
+    int Compare(View tOther) const { return CompareText(pText, nLength, tOther.pText, tOther.nLength); }
+};
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
 struct String_1404883D0
 {
@@ -24,14 +47,7 @@ struct String_1404883D0
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 
-    int Compare(const String_1404883D0& o) const
-    {
-        unsigned long long n = o.nSize < nSize ? o.nSize : nSize;
-        int r = n ? memcmp(pData, o.pData, n) : 0;
-        if (!r)
-            r = (int)nSize - (int)o.nSize;
-        return r;
-    }
+    int Compare(const String_1404883D0& o) const { return View(pData, nSize).Compare(View(o.pData, o.nSize)); } 
     bool operator==(const String_1404883D0& o) const { return Compare(o) == 0; }
 };
 struct StringView_1404883D0
@@ -79,7 +95,7 @@ void* sub_0000000140853940(int nOp, HeapStorage_140853940* pSrc, void* pDst)
     }
     case 6:
     case 7:
-        static_cast<HeapStorage_140853940*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_0000000140855750 : (void*)&sub_0000000140855650;
+        static_cast<HeapStorage_140853940*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_0000000140855750 : (void*)&sub_0000000140855860;
     case 1:
         static_cast<HeapStorage_140853940*>(pDst)->pValue = pSrc->pValue;
         return nullptr;
