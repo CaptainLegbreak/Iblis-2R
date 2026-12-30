@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014015C880",
+ "target": "sub_000000014015C880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Offer_14015C880::Offer_14015C880, Offers_14015C880::Add, AtM, GetFirstItem, GetId, GetFileIndex, GetClass, GetX, GetY, GetX, GetY, GetInvData, GetNextItem"
+ ],
+ "functions_verified": [
+  "0x000000014015C880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "108c00aa36e47ba8b3d7fb68a34eda82db1f75cedb96fbe110276c7d765502ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:23:08",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
