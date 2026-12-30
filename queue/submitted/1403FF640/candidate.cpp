@@ -1,6 +1,145 @@
 // iblis: std:c++17
 #include "D2Assert.h"
-#include "D2R/SkillLevel.h"
+// 0x140400150's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_140400150 {
+struct D2GameStrc
+{
+    char unk0x00[0x106];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char unk0x107[0x69];
+    int dwGameFrame;                        // 0x170
+};
+struct D2StatListStrc
+{
+    char unk0x00[0x1C];
+    int dwFlags;                            // 0x1C
+    int nState;                             // 0x20
+    float fDelay;                    // 0x24
+    char unk0x28[0x40];
+    D2StatListStrc* pNext;                  // 0x68
+    char unk0x70[0x60];
+    D2StatListStrc* pFirstList;             // 0xD0
+    D2StatListStrc* pSecondList;            // 0xD8
+};
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x000
+    char unk0x04[0x8];
+    int mode;                         // 0x00C
+    char unk0x10[0x114];
+    unsigned int dwFlagEx;                  // 0x124
+    unsigned int secondaryFlags;                  // 0x128
+    char unk0x12C[0x91];
+    unsigned char nItemsTxtVersion;         // 0x1BD
+};
+struct D2SkillsTxt
+{
+    char unk0x000[0x74];
+    short wAuraStat;                        // 0x074
+    char unk0x76[0xA];
+    unsigned int dwAuraLenCalc;             // 0x080
+    char unk0x84[0x1AB];
+    unsigned char n22F;                 // 0x22F
+};
+
+struct Record_1401B7560;
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+struct Object_1401B5340;
+int sub_000000014028D240(unsigned char version, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
+struct StatList;
+int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
+void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0
+struct Unit14020F2F0;
+void Gfx(Unit14020F2F0* pUnit, int nState);   // 0x0000000140255720
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void sub_000000014020D2B0(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
+struct List;
+void STATLIST_FreeStatList(unsigned char nVersion, List* pStatList);   // 0x000000014020D610
+
+inline bool SUNIT_IsDead(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return true;
+    if (pUnit->dwFlagEx & 0x10000)
+        return true;
+    switch (pUnit->dwUnitType)
+    {
+    case 0:
+        return pUnit->mode == 0 || pUnit->mode == 17;
+    case 1:
+        return pUnit->mode == 0 || pUnit->mode == 12;
+    default:
+        if (pUnit->secondaryFlags & 0x4000000)
+            return true;
+        return false;
+    }
+}
+
+inline unsigned char UNITS_GetItemsTxtVersion(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0;
+    return pUnit->nItemsTxtVersion;
+}
+
+inline void STATLIST_SetExpireFrame(D2StatListStrc* pStatList, int nExpireFrame)
+{
+    if (!pStatList)
+        return;
+    if (nExpireFrame > 0)
+        pStatList->dwFlags |= 2;
+    pStatList->fDelay = static_cast<float>(nExpireFrame);
+}
+
+// What the skill's code keeps by reference for the step below.
+struct SkillChargeStep
+{
+    D2UnitStrc*& pUnit;                     // 0x00
+    D2GameStrc*& pGame;                     // 0x08
+    int& nSkillId;                          // 0x10
+    int& n22F;                          // 0x18
+    bool& bRenewOnly;                       // 0x20
+    D2SkillsTxt*& pSkillsTxt;               // 0x28
+    D2StatListStrc*& pStatList;             // 0x30
+    bool& bUsed;                            // 0x38
+    short& nState;                          // 0x40
+    int& nCalcSkillId;                      // 0x48
+    int& nSkillLevel;                       // 0x50
+};
+
+// Takes a skill's cost from the charges that a state on the unit holds: it shows what is left, or ends the state.
+// 0x0000000140400150
+static __declspec(noinline) void sub_0000000140400150(SkillChargeStep* pStep)
+{
+    if (SUNIT_IsDead(pStep->pUnit))
+        return;
+    D2SkillsTxt* pUsedSkillsTxt = reinterpret_cast<D2SkillsTxt*>(sub_0000000140067390(pStep->pGame->nItemsTxtVersion, pStep->nSkillId));
+    pStep->n22F -= !pStep->bRenewOnly && pUsedSkillsTxt ? pUsedSkillsTxt->n22F : 0;
+    if (pStep->n22F > 0 && pStep->pSkillsTxt)
+    {
+        pStep->bUsed = true;
+        if (pStep->pStatList)
+            STATLIST_SetStatValue(pStep->pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStep->pStatList), pStep->pSkillsTxt->wAuraStat, pStep->n22F, 0);
+        sub_00000001402554A0(pStep->pUnit, pStep->nState, 1);
+        Gfx(reinterpret_cast<Unit14020F2F0*>(pStep->pUnit), pStep->nState);
+        if (pStep->bRenewOnly)
+        {
+            const int nLength = sub_000000014028D240(pStep->pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pStep->pUnit), pStep->pSkillsTxt->dwAuraLenCalc, pStep->nCalcSkillId, pStep->nSkillLevel);
+            const int nExpireFrame = pStep->pGame->dwGameFrame + nLength;
+            STATLIST_SetExpireFrame(pStep->pStatList, nExpireFrame);
+            EVENT_ScheduleTimer(pStep->pGame, pStep->pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
+        }
+    }
+    else
+    {
+        D2StatListStrc* pStatList = pStep->pStatList;
+        sub_000000014020D2B0(UNITS_GetItemsTxtVersion(pStep->pUnit), reinterpret_cast<void*>(pStatList));
+        if (pStep->pStatList && pStep->pStatList->dwFlags >= 0)
+            STATLIST_FreeStatList(pStep->pGame->nItemsTxtVersion, reinterpret_cast<List*>(pStep->pStatList));
+    }
+}
+}
+#include "D2Assert.h"
 
 struct D2UnitStrc;
 struct D2GameStrc
@@ -29,8 +168,8 @@ struct D2StatListStrc
 {
     char unk0x00[0x1C];
     int dwFlags;                            // 0x1C
-    char unk0x20[0xB10];
-    int aStateBits[1];                      // 0xB30
+    char unk0x20[0xB10 - 0x40];
+    int aStateBits[1];                      // 0xAF0
 };
 struct D2SkillsTxtId
 {
@@ -41,7 +180,7 @@ struct D2SkillStrc
     D2SkillsTxtId* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
     int nSkillMode;                         // 0x10
-    char unk0x14[0x24];
+    char unk0x14[0x2c];
     int nSkillLevel;                        // 0x38
     char unk0x3C[0x8];
     int nOwnerGUID;                         // 0x44
@@ -91,16 +230,16 @@ struct D2StateIdVector
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x2D0];
-    unsigned long long nStatesTxtRecordCount; // 0x2D0
-    char unk0x02D8[0x50];
-    int* pProgressiveStateMask;             // 0x328
-    char unk0x0330[0x128];
-    D2StateIdVector tProgressiveStates;     // 0x458
-    char unk0x0468[0xE30];
-    int nItemStatCostTxtRecordCount;        // 0x1298
-    char unk0x129C[0x264];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x0000[0x298];
+    unsigned long long nStatesTxtRecordCount; // 0x298
+    char unk0x02A0[0x50];
+    int* pProgressiveStateMask;             // 0x2F0
+    char unk0x02F8[0x128];
+    D2StateIdVector tProgressiveStates;     // 0x420
+    char unk0x0430[0xE30];
+    int nItemStatCostTxtRecordCount;        // 0x1260
+    char unk0x1264[0x27C];
+    int* pLimit_1500;                       // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -129,13 +268,14 @@ int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000
 int GetTotal(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 D2StatListStrc* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
+// iblis: differs the same object under the type this unit uses
 int* sub_000000014020F2F0(Unit14020F2F0* pUnit);   // 0x000000014020F2F0
-int sub_000000014024B130(Game_14024AAB0* pUnit, Entry_14024AAB0* pSkill, int nFlags);   // 0x000000014024B130
+int SKILLS_GetBonusSkillLevel(Game_14024AAB0* pUnit, Entry_14024AAB0* pSkill, int nFlags);   // 0x000000014024B130
 unsigned int sub_0000000140255660(D2UnitStrc* pUnit, int nState);   // 0x0000000140255660
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
 void sub_000000014036F000(D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nSkill, unsigned short nLevel, int nSeed, int nArg6, unsigned char nCharges);   // 0x000000014036F000
-void sub_0000000140400150(SkillChargeStep* pStep);   // 0x0000000140400150
+__forceinline void call_140400150(SkillChargeStep* a0) { callee_140400150::sub_0000000140400150((callee_140400150::SkillChargeStep*)a0); }
 
 // The helpers defined inline have no call here: the link inlined them.
 inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, int nSkillId)
@@ -161,17 +301,34 @@ inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, in
     return pHighestLevelSkill;
 }
 
+struct ExperienceRow
+{
+    int aMaxLevels[9];                      // 0x00
+};
+struct ExperienceTable
+{
+    ExperienceRow* pRows;                   // 0x00
+    unsigned long long nRows;               // 0x08
+    __forceinline ExperienceRow& operator[](unsigned long long n) { return pRows[n]; }
+};
+__forceinline int DATATBLS_GetMaxLevel(unsigned char nVersion, int nClass)
+{
+    if (nClass < 0 || nClass >= 8)
+        nClass = 0;
+    ExperienceTable* pTable = reinterpret_cast<ExperienceTable*>(&DATATBLS_GetDataTables(nVersion)->pLimit_1500);
+    return (*pTable)[0].aMaxLevels[nClass];
+}
+inline unsigned char UNITS_GetVersion2(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->nItemsTxtVersion; }
+#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
 {
     if (!pUnit || !pSkill)
         return 0;
     int nLevel = pSkill->nSkillLevel;
-    nLevel = nLevel > 0 ? nLevel : 0;
     if (bBonus && pSkill->nOwnerGUID == -1)
-        nLevel += sub_000000014024B130(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
-    if (nLevel >= *DATATBLS_GetDataTables(pUnit->nItemsTxtVersion)->pLimit_1500)
-        nLevel = *DATATBLS_GetDataTables(pUnit->nItemsTxtVersion)->pLimit_1500;
-    return nLevel;
+        nLevel += SKILLS_GetBonusSkillLevel(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
+    return D2_MIN(D2_MAX(nLevel, 0), DATATBLS_GetMaxLevel(UNITS_GetVersion2(pUnit), 0));
 }
 
 inline bool SUNIT_IsDead(D2UnitStrc* pUnit)
@@ -309,7 +466,7 @@ inline int* STATLIST_GetStateBits(D2UnitStrc* pUnit)
 }
 
 // One step of the mask, as long as there is one.
-inline bool STATES_ClearMaskWord(D2UnitStrc* pUnit, int* pUpdated, int* pStates, const int* pMask, int& i)
+inline bool STATES_ClearMaskWord(D2UnitStrc* pUnit, int* pUpdated, int* const& pStates, const int* pMask, int& i)
 {
     if (i >= static_cast<int>((DATATBLS_GetDataTables(pUnit->nItemsTxtVersion)->nStatesTxtRecordCount + 31) / 32))
         return false;
@@ -318,8 +475,6 @@ inline bool STATES_ClearMaskWord(D2UnitStrc* pUnit, int* pUpdated, int* pStates,
     ++i;
     return true;
 }
-
-// Takes the states of a mask off a unit, and marks them as changed.
 inline void STATES_ClearByMask(D2UnitStrc* pUnit, const int* pMask)
 {
     int* pUpdated = sub_000000014020F2F0(reinterpret_cast<Unit14020F2F0*>(pUnit));
@@ -369,7 +524,7 @@ struct SkillChargeGuard
 
     __forceinline ~SkillChargeGuard()
     {
-        sub_0000000140400150(&tStep);
+        call_140400150(&tStep);
     }
 };
 
