@@ -1,46 +1,55 @@
-// Non-original inferred abstract string source; it is passed indirectly and is not modified by this parsing body.
-struct Source_BC4F70{const char*text;};
-inline unsigned int Digit_BC4F70(char c){if((unsigned char)(c-'0')<=9)return c-'0';if((unsigned char)(c-'a')<=25)return c-'a'+10;if((unsigned char)(c-'A')<=25)return c-'A'+10;return ~0u;}
-// Parses a signed 32-bit number after optional white space and a sign. When it does not fit, gives the largest value (or,
-// after '-', the smallest).
+// Parses a signed decimal integer at the cursor: skips white space, takes an optional sign, then reads digits in any
+// base-36 spelling but stops at the first one that isn't decimal. Overflow gives the largest or the least number. The
+// cursor is not moved.
 // 0x0000000140B4AAA0
-int sub_0000000140B4AAA0(const Source_BC4F70* source)
+int sub_0000000140B4AAA0(const char** ppText)
 {
-    const char* text = source->text;
-    char c = *text;
-    const char* next = text + 1;
-    char sign;
-    for (;;)
+    const char* pText = *ppText;
+    return [&]() -> int
     {
-        sign = c;
-        if (!(c == ' ' || (unsigned char)(c - 9) <= 4))
-            break;
-        c = *next++;
-    }
-    if (c == '+' || c == '-')
-        c = *next++;
-    bool overflow = false;
-    int value = 0;
-    for (;;)
-    {
-        auto digit = Digit_BC4F70(c);
-        if (digit >= 10)
-            break;
-        int old = value;
-        value = value * 10 + digit;
-        if (value < old)
-            overflow = true;
-        c = *next++;
-    }
-    if (overflow)
-    {
-        int limit = sign != '-' ? 0x7FFFFFFF : (int)0x80000000;
-        if (value == limit)
-            overflow = false;
-        else
-            value = limit;
-    }
-    if (sign == '-' && !overflow)
-        return -value;
-    return value;
+        char c = *pText++;
+        char cSign;
+    loop:
+        cSign = c;
+        if (c == ' ' || (unsigned char)(c - 9) <= 4)
+        {
+            c = *pText++;
+            goto loop;
+        }
+        if (c == '+' || c == '-')
+            c = *pText++;
+        bool bOverflow = false;
+        int nValue = 0;
+        while (true)
+        {
+            unsigned int nDigit;
+            if ((unsigned char)(c - '0') <= 9)
+                nDigit = c - '0';
+            else if ((unsigned char)(c - 'a') <= 25)
+                nDigit = c - 'a' + 10;
+            else if ((unsigned char)(c - 'A') <= 25)
+                nDigit = c - 'A' + 10;
+            else
+                break;
+            if (static_cast<unsigned int>(nDigit) >= 10)
+                break;
+            const int nOld = nValue;
+            nValue = nValue * 10 + nDigit;
+            if (nValue < nOld)
+                bOverflow = true;
+            c = *pText++;
+        }
+        if (bOverflow)
+        {
+            const int nWas = nValue;
+            nValue = cSign != '-' ? 0x7FFFFFFF : static_cast<int>(0x80000000);
+            if (nWas != nValue)
+                return nValue;
+            bOverflow = false;
+        }
+    done:
+        if (cSign == '-' && !bOverflow)
+            nValue = -nValue;
+        return nValue;
+    }();
 }

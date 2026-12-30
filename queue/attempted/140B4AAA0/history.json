@@ -20,5 +20,16 @@
   "distance": 28,
   "last_problem": "sub_0000000140B4AAA0: 28 byte(s) differ, first at +0x9a: ours 80 fb 2d b8 00 00 00 80 / original 8b c1 41 80 fb 2d 41 b9",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:17:31Z",
+  "released": "2026-12-30 16:21:42Z",
+  "reason": "One byte: the jne after the clamp's compare goes to the return in ours, to the sign test in the original. With `if (nWas == nValue) bOverflow = false;` written plainly ours makes a cmov (219 bytes); with `if (nWas != nValue) return nValue;` everything is equal but that jump target. Tried goto, one-round loops, references, int and char flags, five forms of the last test, a lambda and an inline helper (300 forms).",
+  "compiles": 25,
+  "distance": 1,
+  "last_problem": "sub_0000000140B4AAA0: 1 byte(s) differ, first at +0xb3: ours 11 45 32 d2 41 80 fb 2d / original 03 45 32 d2 41 80 fb 2d",
+  "best": true
  }
 ]
