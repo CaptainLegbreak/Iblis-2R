@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:10:49Z",
+  "released": "2026-12-30 10:12:43Z",
+  "reason": "right but for registers: the original keeps rdx/r8 in r11/r10 over the calls of 0x140C1F850 and 0x1400CCB70, so 0x140C1F850 (625 bytes, open) has to be matched and put in the unit first; the source is otherwise complete",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_0000000140C21A90: ours is 444 bytes, the original is 425",
+  "best": true
+ }
+]
