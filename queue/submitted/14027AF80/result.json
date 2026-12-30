@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027AF80",
+ "target": "sub_000000014027AF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetActiveSeconds, GetBreakSeconds, GetCycleSeconds, FloorDivide, GetIndexAt, GetStartTime, GetBreakStartTime, _J::?$Optional_14027AE60::Ptr, _J::?$Optional_14027AE60::Get, _J::?$Optional_14027AE60::Get, _J::?$Optional_14027AE60::?$Optional_14027AE60, _J::?$Optional_14027AE60::?$Optional_14027AE60, _J::?$Optional_14027AE60::?$Optional_14027AE60, _J::?$Optional_14027AE60::~?$Optional_14027AE60, _J::?$Optional_14027AE60::Reset, _J::?$Optional_14027AE60::HasValue, _J::?$Optional_14027AE60::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140279340",
+  "0x000000014027AE60",
+  "0x000000014027AF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "97f99f7a65dda6b36283c5a701eb28baa137ee75e061c49a2c3889166509e5b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:13:17",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:33:45",
+   "released": "2026-12-17 09:37:21",
+   "reason": "233/native238 nontrivial optionalTime lifetime hypothesis lacksGS/native singletempslot/RSI-EDI capture; plainoptional212. Actual private logger19B independentlyEQUAL.",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_000000014027AF80: ours is 212 bytes, the original is 238",
+   "best": true
+  }
+ ]
+}
