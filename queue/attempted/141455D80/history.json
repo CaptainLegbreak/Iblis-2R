@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "Map_141455D80::operator[]: ours is 320 bytes, the original is 327",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 10:14:12Z",
+  "released": "2026-12-30 10:25:47Z",
+  "reason": "319 vs 327 B: logic equal, written like 0x1400844F0; the original keeps the key in r14, the bucket in r15 and saves rbx for the hash constant and rdi for the node apart, ours shares rdi. Taking ppBuckets after the hash gives the load order.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000141455D80: ours is 319 bytes, the original is 327"
  }
 ]
