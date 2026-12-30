@@ -9,5 +9,16 @@
   "distance": 1018,
   "last_problem": "sub_0000000140EE88C0: ours is 329 bytes, the original is 351",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:38:47Z",
+  "released": "2026-12-30 20:32:05Z",
+  "reason": "registers only (8 bytes): the description is in rbp and index*3 in rsi in the original, ours r15 and rbp. Writing the entries as ints with index*3 in a variable of its own gave the rest",
+  "compiles": 9,
+  "distance": 8,
+  "last_problem": "sub_0000000140EE88C0: 8 byte(s) differ, first at +0x25: ours 4c 8b fa 8b 42 60 4c 8b / original 48 8b ea 8b 42 60 4c 8b",
+  "best": true
  }
 ]
