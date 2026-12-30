@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023A530",
+ "target": "sub_000000014023A530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, EmptyMap::EmptyMap, Slots_14023A530::Slots_14023A530, Maps_14023A530::Maps_14023A530, D2PlayerDataStrc::D2PlayerDataStrc, DATATBLS_GetDataTables, DATATBLS_GetPortalLevelFlag, D2Alloc, WAYPOINTS_Set, WAYPOINTS_Create, CreateData, ?1??sub_000000014023A530::Scope::~Scope"
+ ],
+ "functions_verified": [
+  "0x000000014023A530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2c3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x30f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f61916fe7dd7ca4f38d049bf36e2218c8514425c7db6213fb60c5c52fe828d7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:20:10",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
