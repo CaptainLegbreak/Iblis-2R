@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 11:25:06Z",
+  "released": "2026-12-30 11:41:33Z",
+  "reason": "equal in length and instructions but one register: the kind sits in ebp in the original and in r12d here (two saved registers are unused in both, r12 and r15 there, rbp and r15 here); permuter, weights and factory shapes tried",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "data ??_7Event_14146B900@@6B@+0x0: Event_14146B900::Slot0 has no address marker; the original uses 0x14146bb80. Declare it with a trailing \"// 0x000000014146bb80\"",
+  "best": true
+ }
+]
