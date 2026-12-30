@@ -1,3 +1,4 @@
+ 
 #include "D2Assert.h"
 
 struct BitWriter_14075C470
@@ -15,7 +16,7 @@ struct Writer_14075C470
     BitWriter_14075C470* pWriter;
     Writer_14075C470(BitWriter_14075C470* pWriterIn) : pWriter(pWriterIn) {}
 };
-void BITMANIP_Write(Writer_14075C470 tWriter, int nValue, unsigned long long nBits);   // 0x000000014075C470
+__declspec(noalias) void BITMANIP_Write(BitWriter_14075C470* pWriter, int nValue, unsigned long long nBits);   // 0x000000014075C470
 
 struct D2StatStrc
 {
@@ -46,7 +47,7 @@ struct StatRecord
     unsigned char nSaveBits;                // 0x0A
     unsigned char nSaveParamBits;           // 0x0B
 };
-StatRecord* STATLIST_FindStat(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
+__declspec(noalias) StatRecord* STATLIST_FindStat(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 
 inline void BITMANIP_Initialize(BitWriter_14075C470* pWriter, unsigned char* pBuffer, unsigned long long nSize)
 {
@@ -71,7 +72,7 @@ __forceinline void BITMANIP_WriteInline(BitWriter_14075C470* pWriter, int nValue
     if (!pWriter->nBitPos)
         *pWriter->pCurrent = 0;
 
-    while (nBits)
+    for (; nBits;)
     {
         unsigned long long nFree = 8 - pWriter->nBitPos;
         unsigned long long nCount = nFree <= nBits ? nFree : nBits;
@@ -79,12 +80,11 @@ __forceinline void BITMANIP_WriteInline(BitWriter_14075C470* pWriter, int nValue
         pWriter->nBitPos += nCount;
         if (pWriter->nBitPos != 8)
             return;
-        ++pWriter->nBytePos;
-        unsigned char* pNext = pWriter->pCurrent + 1;
-        pWriter->pCurrent = pNext;
+        ++pWriter->pCurrent;
         pWriter->nBitPos = 0;
+        ++pWriter->nBytePos;
         if (static_cast<unsigned long long>(pWriter->nBytePos * 8) < pWriter->nCapacityBits)
-            *pNext = 0;
+            *pWriter->pCurrent = 0;
         nValue >>= nCount;
         nBits -= nCount;
     }
@@ -135,7 +135,7 @@ int sub_0000000140355A30(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char**
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnit(pPlayer);
     if (pStatList)
     {
-        D2StatStrc aStats[0x200];
+        alignas(8) char aRaw[0x1000]; D2StatStrc (&aStats)[0x200] = reinterpret_cast<D2StatStrc (&)[0x200]>(aRaw);
         const int nStats = STATLIST_CopyStats(pStatList, aStats, 0x200);
         for (int i = 0; i < nStats; ++i)
         {
