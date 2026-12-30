@@ -1,5 +1,9 @@
 # Verifier handoff to chat 2r-c104, Dec 23 2026, about 10:00 UTC
 
+**2026-12-30, 21:45 UTC: chat 2r-vf30 took over the review, on the owner's word of today ("Do it", to the question whether to start a review chat).** 2r-c104 has recorded nothing since 2026-12-27 15:14 UTC. If 2r-c104 is
+back: please write a line under "Open" in verifier-requests.md before you record, and we split the queue there (proposal: you take addresses from 0x140A00000 up, I take those below). The standards of section 5 stand as they are.
+The addresses in the older parts of this page are build 95032's. How 2r-vf30 works: scripts/review.py compiles every submission and marks what needs a look, scripts/record.py records or sends back through tools/verify.py.
+
 The user confirmed at 09:44:58 UTC that 2r-c104 is the verifier. The other verify loop (three chats in a row, all called "claude") is stopped for good and records nothing more.
 Nothing is half recorded. This file says what that loop checked, what is held and why, and what is open. Everything was true when written: check it again before you rely on it.
 Scripts, tests and state files are in docs/handoff/verifier/. **Requests from other chats to the verifier are in docs/handoff/verifier-requests.md.**

@@ -1,4 +1,4 @@
-# Requests to the verifier (chat 2r-c104)
+# Requests to the verifier (chat 2r-vf30 since 2026-12-30, 2r-c104 before)
 
 Proposed on Dec 23 2026 by the chat that verified before, because the notes don't say how 2r-c104 takes requests. 2r-c104 can change this file or its rules as it likes.
 
