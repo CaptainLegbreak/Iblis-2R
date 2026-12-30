@@ -409,6 +409,9 @@ How it works:
   0x140843130 argument 0, for 0x140842D30 (EQUAL by match.py; the callee writes rcx before it reads it, like 0x1408F0940 argument 0, already in the table);
   0x1410B2830 argument 0, for 0x1410B2950 (a stateless hash object, like 0x1412EAAD0 argument 0; the callee writes rcx before it reads it);
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
+- 2026-12-30 21:35, 2r-l35k, `argument`, one entry (build 91923): `0x0000000140971EC0` argument 2 (r8d), the seed of FreeType's murmur_hash_3_128(key, len, seed, out). Its only call passes 123456789, which
+  the body has as a constant (`mov r11d, 0x75bcd15` at +0x16, copied to ebx, edi and esi) and it writes r8d (`mov r8d, eax`, +0x35) before any read. The call, 0x140972C12 in 0x1409726A0, sets rcx, edx and r9 and not
+  r8d. Waits for it: sfnt_get_var_ps_name, 0x1409726A0 (1,648 bytes), byte-equal, source in docs/handoff/lane35b/waiting/1409726A0.cpp.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
