@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:46:08Z",
+  "released": "2026-12-30 16:56:37Z",
+  "reason": "registers only (13 bytes): the loop pointer before the loop is in rax and at its end in rcx, ours the other way round. Loop forms, pointer order, helpers and the constructor in or out of line were tried",
+  "compiles": 12,
+  "distance": 13,
+  "last_problem": "sub_0000000140AB66D0: 13 byte(s) differ, first at +0x39: ours 48 8d 4e 20 4c 8b e0 49 / original 4c 8b e0 49 8d 7e 20 48",
+  "best": true
+ }
+]
