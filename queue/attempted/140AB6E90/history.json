@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:03:26Z",
+  "released": "2026-12-30 16:40:16Z",
+  "reason": "registers only: same statements, but ours stores the argument before the links and reuses the task's register for the link (add rdi,0x10) where the original keeps rbx = task and rdi = link. The zero store to +0x18 survives because the links are set through a base-class pointer (Task : Call, Link)",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "data t_bHoldingLock would sit at 0x189b388b8, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ }
+]

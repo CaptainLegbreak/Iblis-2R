@@ -29,5 +29,15 @@
   "distance": 31,
   "last_problem": "sub_00000001404F9CD0: 31 byte(s) differ, first at +0x5a: ours 48 89 44 24 30 f3 0f 11 / original f3 0f 11 84 24 90 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:24:12Z",
+  "released": "2026-12-30 16:40:16Z",
+  "reason": "one store: the callable's table pointer goes to the stack right after it is loaded, the original stores it last, just before the call. C++17 settles the rest. Tried real virtual classes, body assignment, placement forms, nTag = 1 first; masking the tag afterwards puts the store in the right place but costs an extra and",
+  "compiles": 17,
+  "distance": 31,
+  "last_problem": "sub_00000001404F9CD0: 31 byte(s) differ, first at +0x5a: ours 48 89 44 24 30 f3 0f 11 / original f3 0f 11 84 24 90 00 00"
  }
 ]
