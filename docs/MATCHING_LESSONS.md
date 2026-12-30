@@ -6230,3 +6230,17 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **A fill that must not become `rep stosw`**: `if (p < pEnd) do { ... } while (p < pEnd);` instead of `while`; a `char*` cursor, and the end lowered in two steps (0x140794EA0).
 - **A loop's first test `cmp r14d,ebp` where ours has `test`**: bind the array through a const reference in the inline helper (0x14077B5F0).
 - **A frame 0x10 larger than the locals need, with a call that seems to set one argument**, is a dropped fifth argument, not a missing local (0x14077F310).
+
+## One idea on every open function at once, and four things the link knew (2r-l42k, 2026-12-30)
+
+- **`contrib/sweep/sweep.py`** scores every open function's best source in a minute, then tries a kind of rewrite on all near misses (`sweep.py base`, then `sweep.py statics 12`). A hit says what the original knew;
+  write that into the source by hand and check it with match.py. The next four came out of it, each after permuters had found nothing.
+- **A global declared `static` instead of `extern`** (same address marker): the compiler then knows that no pointer in the function reaches it, as the link did. It settles a load in front of a store, a global that isn't read
+  again after a store, and a pointer kept in a register (0x140C3F140, 0x140C9D2C0, 0x1405E0A90, 0x1408E5E60). Only for a global whose address the unit doesn't use.
+- **An argument passed on without an instruction**: when the callee is given fewer arguments than the caller has, look whether the caller's own next argument still stands in its register at the call. The callee takes it
+  too. Declaring it changed the registers of the whole function (0x1402EC260, whose allocator 0x1402EB720 also takes the unit).
+- **The width of one parameter in a callee's declaration**: a `long long` that gets an `unsigned int`, or a 16-bit position, changes the code in front of the call (0x140ABF470, 0x140ADBE10, and 0x1400B2F80 for the packet functions).
+- **`lea eax,[rdi-1]; test eax,eax` after `lock xadd`** where the same helper gives `cmp eax,1` elsewhere in the function: `const long nOld = _InterlockedExchangeAdd(p, -1); if (nOld - 1 == 0)` (0x1405E0A90, 0x1408E5E60).
+- **Saved registers restored in the middle of the last instructions**, and a zeroed block written as one store for each eight bytes: the work stands in inline helpers that test the pointer each time
+  (`GetFirst(p)`, `SetFirst(p, e)`, `GetType(p)`), with a real `memset` (0x1402EB720).
+- **Three class-size stores, `x / y` of two float pairs**: a plain struct of two floats returned by value from the conversion and from `operator/`, without constructors, gives the original's xmm registers (0x1400A0CD0).
