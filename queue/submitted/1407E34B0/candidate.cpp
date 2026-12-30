@@ -1,3 +1,4 @@
+// iblis: eh:sc
 // iblis: std:c++17
 #include <atomic>
 // Takes the next job for the resource (from a locked reference to the source); with a job it is set up and counted,
@@ -19,6 +20,19 @@ struct Resource_1407DB7D0
     bool bDetached;                     // 0x24
     char pad25[0xF];
     std::atomic<int> nArrived;          // 0x34
+
+    void SetState(unsigned char nNew)
+    {
+        const unsigned char nOld = _InterlockedExchange8(&nState, nNew);
+        if (!bDetached && nOld <= 1)
+            _InterlockedExchangeAdd(&g_0000000141D5BD1C, -1);
+    }
+    void ChangeState(char nFrom, char nTo)
+    {
+        if (_InterlockedCompareExchange8(&nState, nTo, nFrom) == nFrom && !bDetached)
+            _InterlockedExchangeAdd(&g_0000000141D5BD1C, -1);
+    }
+    __forceinline void Arrive() { nArrived.fetch_add(1); }
 };
 
 struct RefCount_1407E34B0
@@ -60,9 +74,13 @@ struct Locked_1407E34B0
 };
 struct Job_1407E34B0;
 Job_1407E34B0* sub_00000001407DC660(Locked_1407E34B0 tSource);   // 0x00000001407DC660
+__forceinline void AddOne(long volatile* p) { _InterlockedExchangeAdd(p, 1); }
+__forceinline void AddOneRef(long volatile& r) { _InterlockedExchangeAdd(&r, 1); }
 struct Holder_1407E34B0
 {
+    __forceinline Resource_1407DB7D0& Resource() { return *pResource; }
     Resource_1407DB7D0* pResource;      // 0x00
+    Resource_1407DB7D0* Get() const { return pResource; }
 };
 void sub_00000001407DBC20(Holder_1407E34B0* pHolder, Job_1407E34B0* pJob, int nIndex);   // 0x00000001407DBC20
 
@@ -83,21 +101,15 @@ bool sub_00000001407E34B0(Loader_1407E34B0* pThis)
     Job_1407E34B0* pJob = sub_00000001407DC660(Locked_1407E34B0(pThis->tSource));
     Holder_1407E34B0* pHolder = &pThis->tHolder;
     if (pJob)
-    {
         sub_00000001407DBC20(pHolder, pJob, pThis->nIndex);
-        _InterlockedExchangeAdd((long volatile*)&pHolder->pResource->nArrived, 1);
-        if (pHolder->pResource->nArrived == pThis->nExpected)
-        {
-            Resource_1407DB7D0* pResource = pHolder->pResource;
-            if (_InterlockedCompareExchange8(&pResource->nState, 2, 1) == 1 && !pResource->bDetached)
-                _InterlockedExchangeAdd(&g_0000000141D5BD1C, -1);
-        }
+    else
+        pHolder->Get()->SetState(3);
+    pHolder->Get()->nArrived.fetch_add(1);
+    if (pJob)
+    {
+        if (pHolder->Get()->nArrived == pThis->nExpected)
+            pHolder->Get()->ChangeState(1, 2);
         return true;
     }
-    Resource_1407DB7D0* pResource = pHolder->pResource;
-    unsigned char nOld = _InterlockedExchange8(&pResource->nState, 3);
-    if (!pResource->bDetached && nOld <= 1)
-        _InterlockedExchangeAdd(&g_0000000141D5BD1C, -1);
-    pHolder->pResource->nArrived.fetch_add(1);
     return false;
 }

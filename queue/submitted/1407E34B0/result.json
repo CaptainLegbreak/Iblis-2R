@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E34B0",
+ "target": "sub_00000001407E34B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::fetch_add, ??B?$atomic@H@std@@QEBAHXZ, Resource_1407DB7D0::SetState, Resource_1407DB7D0::ChangeState, RefCount_1407E34B0::IncrefNz, Locked_1407E34B0::Locked_1407E34B0, Holder_1407E34B0::Get, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E34B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6dad314dce7f1beb75c01b456754b5501b8b1536cb2782d6aad1b9a8ccf1416d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:22:33",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:24:17Z",
+   "released": "2026-12-22 11:34:00Z",
+   "reason": "3 bytes off. Everything else matches in the candidate: the locked source built straight into the by-value argument (needs std:c++17 plus a declared copy ctor and dtor on the argument type so the prvalue is not copied), the success path (atomic fetch_add then atomic load and compare, 1->2 state cmpxchg), the failure path (state 3 xchg). Only the last increment differs: the original does add rax,0x34; lock xadd [rax],ecx, ours lock xadd [rax+0x34],ecx. Tried fetch_add (seq_cst, relaxed), +=, ++, a reference local, _InterlockedExchangeAdd.",
+   "compiles": 14,
+   "distance": 1003,
+   "last_problem": "sub_00000001407E34B0: ours is 249 bytes, the original is 252",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:44:56Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
