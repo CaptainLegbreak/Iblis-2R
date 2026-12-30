@@ -5065,7 +5065,7 @@ matched in one to five compiles. How to work with it:
 - **`unsigned char` version passed on with no second `movzx`**: the record check takes a `short` id and tests `nId < 0` first, `if (nId < 0 || nId >= count) return -1;` (0x14045E510).
 - **Finding an AI command** (Anya 0x14046B500, 0x14046AF10): get the AI control from its own inline getter with early returns; written out in the search, two registers change places.
 - **Only the order of the cold blocks differs**: hold the thing in a small object whose destructor does the work (0x14046E440, `ScopeObject`).
-- **A local whose address goes to a pure function stays in a register over the call** when that function is declared `__declspec(noalias)` and really is pure (0x1403BACE0, in 0x140465E60).
+- **A local whose address goes to a pure function stays in a register over the call** when that function is declared `__declspec(noalias)` and really is pure (0x1403BACE0, in 0x140465A10).
 - **-1 kept in a register outside a loop**: `UNITS_GetClassId` as `unsigned int` with the early return `if (!pUnit) return 0xFFFFFFFFu;` (0x14046AAE0).
 - **Stat lists searched by flag, null held as a register at the end of the loop**: a separate inline `FindFlag(pFirst, nFlag)`, called after two separate early returns (0x140461680).
 
