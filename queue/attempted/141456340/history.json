@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 20:48:09Z",
+  "released": "2026-12-30 21:09:24Z",
+  "reason": "One instruction off (queues a response for a handler that is still there; source attached): in the shared pointer copy the image loads the use count after `lea r8,[r14+10]; mov rdx,rbp`, ours before them. Everything else is equal. What got there: a CAS that takes the expected count by reference (an unused 8-byte slot), the null-pointer branch in Construct2 (block pointer survives), Take(block, handler) so that the copy comes after the new block, lock() that fills a named result. Tried for the load: std::atomic, iso_volatile, ten forms of the copy, by-reference counts, forceinline or not, 2000 permuter edits.",
+  "compiles": 16,
+  "distance": 10,
+  "last_problem": "Queue_141456340::sub_0000000141456340: 10 byte(s) differ, first at +0x188: ours 8b 43 08 4d 8d 46 10 48 / original 4d 8d 46 10 48 8b d5 8b",
+  "best": true
+ }
+]
