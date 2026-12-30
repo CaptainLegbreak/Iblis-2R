@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:41Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "mov rcx,rax before mov edx,35h, and r9 against rdx (4 instructions)",
+  "compiles": 5,
+  "distance": 12,
+  "last_problem": "sub_00000001401DA6C0: 12 byte(s) differ, first at +0x26: ours ba 35 00 00 00 48 8b c8 / original 48 8b c8 ba 35 00 00 00"
  }
 ]

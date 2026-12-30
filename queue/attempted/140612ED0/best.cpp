@@ -1,9 +1,9 @@
 // Resets the panel's layout: picks the width and the area for the enabled or disabled UI mode, restores the saved
 // rectangle, marks it dirty, clears the HD-only flag outside HD mode, notifies the child, and restores the frame.
 struct Obj_1405E6300 { char pad[0xB9]; bool bEnabled; };
-extern Obj_1405E6300* g_0000000141E076A8;   // 0x0000000141E076A8
+static Obj_1405E6300* g_0000000141E076A8;   // 0x0000000141E076A8
 extern float g_0000000141DEF328;   // 0x0000000141DEF328
-extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
+static bool g_0000000141DCF25F;   // 0x0000000141DCF25F
 
 // The verified 0x1405E6300 body, inlined here.
 inline bool sub_00000001405E6300()
@@ -20,9 +20,7 @@ struct Rect16_140612ED0
 
 struct Layout_140612ED0
 {
-    Rect16_140612ED0 tArea;                 // 0x00
-    Rect16_140612ED0 tFrame;                // 0x10
-    float a20[2];                           // 0x20
+    Rect16_140612ED0 tArea; Rect16_140612ED0 tFrame; float a20[2];
 };
 
 struct Child_140612ED0
@@ -60,6 +58,9 @@ struct Panel_140612ED0
     bool bDirty;                            // 0x7DA
 
     void ResetLayout();
+    __forceinline void SetDirty() { bDirty = true; }
+    __forceinline void SetLayout(const Layout_140612ED0& t) { tLayout = t; bDirty = true; }
+    __forceinline void SetLayout2(const Layout_140612ED0& t) { bDirty = true; tLayout = t; }
 };
 #pragma pack(pop)
 
@@ -68,8 +69,7 @@ void Panel_140612ED0::ResetLayout()
 {
     nWidth = sub_00000001405E6300() ? nEnabledWidth : nDisabledWidth;
     tArea = sub_00000001405E6300() ? tEnabledArea : tDisabledArea;
-    tLayout = tSavedLayout;
-    bDirty = true;
+    tLayout = tSavedLayout; bDirty = true;
     if (b588 && !g_0000000141DCF25F)
         b459 = false;
     tChild.Refresh();

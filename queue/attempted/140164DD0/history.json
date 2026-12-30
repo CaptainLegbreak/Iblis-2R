@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:41Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "order of three stores after the memset, and argument 1 of 0x14014ED20",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_0000000140164DD0: ours is 271 bytes, the original is 269",
+  "best": true
  }
 ]

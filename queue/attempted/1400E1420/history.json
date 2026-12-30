@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": 1002,
   "last_problem": "sub_00000001400E1420: ours is 362 bytes, the original is 360"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:39:28Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "lea edx,[rbp+9] where ours has lea edx,[rsi+0xa]; nothing else",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_00000001400E1420: ours is 367 bytes, the original is 360"
  }
 ]

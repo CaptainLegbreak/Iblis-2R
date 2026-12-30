@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 1007,
   "last_problem": "Panel_140612ED0::ResetLayout: ours is 241 bytes, the original is 234"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:36:46Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "g_141E076A8 as a static global settles the width and the second load; left: the dirty byte is stored after the layout copy, ours before the area",
+  "compiles": 3,
+  "distance": 34,
+  "last_problem": "Panel_140612ED0::ResetLayout: ours is 229 bytes, the original is 234",
+  "best": true
  }
 ]

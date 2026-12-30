@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1007,
   "last_problem": "sub_0000000140339C80: ours is 374 bytes, the original is 367"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:40:54Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "the game in rbp and the inventory in rsi, ours the other way round",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_0000000140339C80: ours is 374 bytes, the original is 367"
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "SKILLDESC_CltDoFrameSteps: ours is 352 bytes, the original is 345",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:39:28Z",
+  "released": "2026-12-30 11:18:30Z",
+  "reason": "the list iterator in rdx, ours rax",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "SKILLDESC_CltDoFrameSteps: ours is 354 bytes, the original is 345"
  }
 ]
