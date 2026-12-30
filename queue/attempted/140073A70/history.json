@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:33:07Z",
+  "released": "2026-12-30 10:41:32Z",
+  "reason": "near: 0x1401F76E0's second argument (rdx) is dropped, and the pass that leaves register arguments out refuses a callee with stack arguments; with a table entry and nullptr only the order of two instructions and the loop's alignment are left (source kept)",
+  "compiles": 19,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x146; moved the static guard's initialiser inline at +0x17c (50 bytes)): sub_0000000140073A70: ours is 459 bytes, the original is 457",
+  "best": true
+ }
+]
