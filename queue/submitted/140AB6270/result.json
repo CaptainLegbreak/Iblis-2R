@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AB6270",
+ "target": "String_140B54510::String_140B54510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140B54510::Init, String_140B54510::IsInline, String_140B54510::Data, String_140B54510::Size, String_140B54510::Clear, String_140B54510::Take"
+ ],
+ "functions_verified": [
+  "0x0000000140AB6270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "68137aed24388cdd5383a18cdebc4faaf04ea66b76be1a0735c24c7cb791120b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:50:49",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:03:06",
+   "released": "2026-12-16 19:07:11",
+   "reason": "159/155B: early inlinebuffer LEA consumesRCX, source tagR9 vsRCX;8 move/union/tag/ctor probes flat",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "String_140AB6270::String_140AB6270: ours is 159 bytes, the original is 155",
+   "best": true
+  }
+ ]
+}
