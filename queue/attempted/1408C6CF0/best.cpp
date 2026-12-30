@@ -1,3 +1,4 @@
+#include <iso646.h>
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedIncrement)
@@ -107,6 +108,7 @@ bool Object_1408C6CF0::sub_00000001408C6CF0(void* pContext, const Obj_1408CACC0*
 {
     if (nWantedId != nId)
         return false;
+    Obj_1408CACC0* pCurrent;
     if (bStarted)
     {
         pNext->pSource->GetId(&nWantedId);
@@ -114,17 +116,21 @@ bool Object_1408C6CF0::sub_00000001408C6CF0(void* pContext, const Obj_1408CACC0*
         tCurrent.pSource->GetId(&nOwnId);
         if (nOwnId != nWantedId)
             return false;
+        
     }
+    else
+        pCurrent = &tCurrent;
+    
     if (!tStage.pShared)
     {
         bStarted = true;
-        sub_00000001408CACC0(&tCurrent, pNext);
+        sub_00000001408CACC0(pCurrent, pNext);
         tStage = *pStage;
         tCurrent.pSource->GetId(&nWantedId);
-        bNoSource = (nWantedId == g_0000000141DCC0C4 ? tCurrent.pSource : nullptr) == nullptr;
+        bNoSource = (g_0000000141DCC0C4 == nWantedId ? tCurrent.pSource : nullptr) == nullptr;
         return Start(pNext, pStage);
     }
-    if (tStage.pShared != pStage->pShared && (!CanSwitch(pContext, &tCurrent, pNext) || !tStage.pShared->IsSame(pStage->pShared)))
+    if (tStage.pShared != pStage->pShared and (!CanSwitch(pContext, pCurrent, pNext) or !tStage.pShared->IsSame(pStage->pShared)))
         return false;
     return Start(pNext, pStage);
 }

@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "Object_1408C6CF0::sub_00000001408C6CF0: ours is 376 bytes, the original is 385",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:43:03Z",
+  "released": "2026-12-30 15:49:06Z",
+  "reason": "two instructions left: when both arms of the started test set a pointer to the current item (null on a mismatch, then a null test) the shared lea r8 pair and the registers match, but the null test stays; the original has none. Solving it also gives 0x1408C7300, 0x1408C78E0, 0x1408C8310, 0x1408C8A60, 0x1408C9360 and 0x1408C9AB0 (same body, other offsets)",
+  "compiles": 23,
+  "distance": 1002,
+  "last_problem": "Object_1408C6CF0::sub_00000001408C6CF0: ours is 393 bytes, the original is 385",
+  "best": true
  }
 ]
