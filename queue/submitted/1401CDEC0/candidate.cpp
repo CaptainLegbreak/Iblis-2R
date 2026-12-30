@@ -9,7 +9,7 @@ struct D2Skill_1401CDEC0
 {
     D2SkillsTxt_1401CDEC0* pSkillsTxt;      // 0x00
     D2Skill_1401CDEC0* pNextSkill;          // 0x08
-    char pad10[0x28];
+    char pad10[0x30];
     int nSkillLevel;                        // 0x38
     char pad3C[8];
     int nOwnerGUID;                         // 0x44
@@ -33,17 +33,17 @@ struct D2UnitStrc
 struct Record_1401B7560
 {
     char pad00[0x2C];
-    unsigned char nClass;                   // 0x2C
+    unsigned char nGroup;                   // 0x2C
     char pad2D[0x2EC - 0x2D];
 };
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x11E8];
+    char unk0x00[0x11b0];
     Record_1401B7560* pRecords_11E8;        // 0x11E8
     unsigned long long nRecords_11F0;       // 0x11F0
-    char unk0x11F8[0x1500 - 0x11F8];
-    int* pTable_1500;                       // 0x1500
+    char unk0x11F8[0x320];
+    int* pLimit_1500;                       // 0x1500
 };
 
 struct D2DataTablesSlotStrc
@@ -82,35 +82,64 @@ inline D2Skill_1401CDEC0* GetSkill(D2UnitStrc* pUnit, int nSkillId, int nOwnerGU
     return nullptr;
 }
 
-inline int GetMaxLevel(unsigned char nVersion)
+struct ExperienceRow
 {
-    return *DATATBLS_GetDataTables(nVersion)->pTable_1500;
+    int aMaxLevels[9];                      // 0x00
+};
+struct ExperienceTable
+{
+    ExperienceRow* pRows;                   // 0x00
+    unsigned long long nRows;               // 0x08
+    __forceinline ExperienceRow& operator[](unsigned long long n) { return pRows[n]; }
+};
+__forceinline int DATATBLS_GetMaxLevel(unsigned char nVersion, int nGroup)
+{
+    if (nGroup < 0 || nGroup >= 8)
+        nGroup = 0;
+    ExperienceTable* pTable = reinterpret_cast<ExperienceTable*>(&DATATBLS_GetDataTables(nVersion)->pLimit_1500);
+    return (*pTable)[0].aMaxLevels[nGroup];
+}
+inline unsigned char UNITS_GetVersion2(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->tableIndex; }
+#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
+#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
+inline int GetSkillLevel(D2UnitStrc* pUnit, D2Skill_1401CDEC0* pSkill)
+{
+    if (!pUnit || !pSkill)
+        return 0;
+    int nLevel = pSkill->nSkillLevel;
+    return D2_MIN(D2_MAX(nLevel, 0), DATATBLS_GetMaxLevel(!pUnit ? (unsigned char)0 : pUnit->tableIndex, 0));
 }
 
+inline unsigned char UNITS_GetVersion(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0;
+    return pUnit->tableIndex;
+}
+inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwClassId;
+}
 // 0x00000001401CDEC0
 bool sub_00000001401CDEC0(D2UnitStrc* pUnit)
 {
     if (g_0000000141E7D738)
         return true;
 
-    D2_ASSERT(pUnit);
-    unsigned char nVersion = pUnit->tableIndex;
+    unsigned char nVersion = UNITS_GetVersion(pUnit);
     for (int i = 0; i < (int)DATATBLS_GetDataTables(nVersion)->nRecords_11F0; ++i)
     {
         Record_1401B7560* pRecord = GetRecord(nVersion, i);
-        if (!pRecord || pRecord->nClass != (unsigned char)pUnit->dwClassId)
+        if (!pRecord || pRecord->nGroup != (unsigned char)UNITS_GetClassId(pUnit))
             continue;
 
         D2Skill_1401CDEC0* pSkill = GetSkill(pUnit, i, -1);
         if (!pSkill)
             continue;
 
-        int nLevel = pSkill->nSkillLevel;
-        if (nLevel < 0)
-            nLevel = 0;
-        if (nLevel >= GetMaxLevel(nVersion))
-            nLevel = GetMaxLevel(nVersion);
-        if (nLevel)
+        if (GetSkillLevel(pUnit, pSkill))
         {
             g_0000000141E7D738 = true;
             return true;
