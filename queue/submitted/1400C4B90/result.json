@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400C4B90",
+ "target": "sub_00000001400C4B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Convert, WrittenPtr::WrittenPtr, ??BWrittenPtr@@QEBAPEA_KXZ"
+ ],
+ "functions_verified": [
+  "0x00000001400C4B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "24eeba039c5137aab43f3cf41cef5fb74f5ca083077d9cca058cc2a9fbae0c10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:21:52",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:34:17Z",
+   "released": "2026-12-23 03:34:44Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:58:28Z",
+   "released": "2026-12-30 16:16:24Z",
+   "reason": "complete, two registers swapped (pDest and nDest); see NOTES.md",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "sub_00000001400C4B90: ours is 398 bytes, the original is 399",
+   "best": true
+  }
+ ]
+}

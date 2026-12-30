@@ -28,6 +28,7 @@ int sub_00000001400C5760(Text<unsigned int>* pSource, Span<char>* pDest, State_B
 int sub_00000001400C5940(Span<const unsigned int>* pInput, Counter* pOutput, State_BC9CC0* pState, int nFlags);   // 0x00000001400C5940
 int sub_00000001400C5580(Span<unsigned int>* pSource, Span<char>* pDest, State_BC9CC0* pState, int nFlags);   // 0x00000001400C5580
 
+// The number of code points, always 1; the original keeps its state in the parameter's place once that is known.
 struct Length
 {
     union
@@ -38,7 +39,7 @@ struct Length
 };
 
 __forceinline int Has(int nFlags, int nMask) { return nFlags & nMask; }
-// 0x00000001400C4B90 has it inlined: one run of a converter, with the number of bytes in *pnWritten.
+// One run of a converter, with the number of bytes in *pnWritten.
 __forceinline int Convert(const unsigned int* pSource, size_t nSource, char* pDest, size_t nDest, size_t* pnWritten, size_t* pnRead, State_BC9CC0* pState, int nFlags)
 {
     if ((nFlags & (2 | 8)) == 8)
@@ -114,6 +115,14 @@ __forceinline int Again(const unsigned int* pCode, char* pDest, size_t nDest, si
     return sub_00000001400C4B90(pCode, tOne, pDest, nDest, pnWritten, nFlags);
 }
 
+// The place for the number of bytes written; the caller may leave it out.
+struct WrittenPtr
+{
+    size_t* p;
+    __forceinline WrittenPtr(size_t* pIn) : p(pIn) { }
+    __forceinline WrittenPtr(const WrittenPtr& o) : p(o.p) { }
+    __forceinline operator size_t*() const { return p; }
+};
 // Writes a code point as UTF-8 and gives the number of bytes. Flag 1 writes U+FFFD for what isn't valid, 2 only counts,
 // 4 says that the source ends with a 0, 8 adds a 0 to the output.
 // 0x00000001400C4B90
@@ -125,12 +134,12 @@ int sub_00000001400C4B90(const unsigned int* pSource, Length nSource, char* cons
         pnWritten = &nMore;
     State_BC9CC0& tState = nSource.tState;
     tState = {};
-    int nResult = Convert(pSource, 1, pDest, nDest, pnWritten, nullptr, &tState, nFlags);
+    int nResult = Convert(pSource, 1, pDest, nDest, WrittenPtr(pnWritten), nullptr, &tState, nFlags);
     if (nResult == 1)
     {
         if (nFlags & 1)
         {
-            const unsigned int nReplacement = 0xFFFD;
+                        const unsigned int nReplacement = 0xFFFD;
             Length tOne;
             tOne.n = 1;
             nResult = sub_00000001400C4B90(&nReplacement, tOne, pDest + *pnWritten, (size_t)(nDest - *pnWritten), &nMore, nFlags);
