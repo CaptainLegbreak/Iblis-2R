@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ECF100",
+ "target": "sub_0000000140ECF100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Reallocate, Delegate_1408D2B50::Delegate_1408D2B50, Ref_140ECF100::Ref_140ECF100, Index_140ECF100::Index_140ECF100, Array_140ECF100::Find, Array_140ECF100::SetCapacity, Array_140ECF100::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140ECF100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3188d9e80a73fc68871ee68ad1460c43f6e936b49ca88819017bf87c3ac97939",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:47:08",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
