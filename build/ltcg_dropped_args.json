@@ -5767,6 +5767,618 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads rcx and none of its 2 call sites sets it. Checked by the verifier on 91923 (2026-12-27), added on the owner's yes of that day. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014099FC40": {
+   "name": "sub_000000014099FC40",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140964FD0": {
+   "name": "sub_0000000140964FD0",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001406F1C60": {
+   "name": "sub_00000001406F1C60",
+   "dropped": [
+    2
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 9 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014098CD10": {
+   "name": "sub_000000014098CD10",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 3 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B6CBB0": {
+   "name": "sub_0000000140B6CBB0",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140AAD320": {
+   "name": "sub_0000000140AAD320",
+   "dropped": [
+    0
+   ],
+   "sites": 16,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 16 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014076C800": {
+   "name": "sub_000000014076C800",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014074F2F0": {
+   "name": "sub_000000014074F2F0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B3B3D0": {
+   "name": "sub_0000000140B3B3D0",
+   "dropped": [
+    0
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 7 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001402A14E0": {
+   "name": "sub_00000001402A14E0",
+   "dropped": [
+    0
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 7 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001402A1580": {
+   "name": "sub_00000001402A1580",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B451A0": {
+   "name": "sub_0000000140B451A0",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 6 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B453B0": {
+   "name": "sub_0000000140B453B0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140AC9AF0": {
+   "name": "sub_0000000140AC9AF0",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001401211C0": {
+   "name": "sub_00000001401211C0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140C22FA0": {
+   "name": "sub_0000000140C22FA0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140C22E20": {
+   "name": "sub_0000000140C22E20",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 5 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001402F2270": {
+   "name": "sub_00000001402F2270",
+   "dropped": [
+    4
+   ],
+   "sites": 8,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 8 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B267F0": {
+   "name": "sub_0000000140B267F0",
+   "dropped": [
+    2
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 9 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B58AC0": {
+   "name": "sub_0000000140B58AC0",
+   "dropped": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2, 4, 5, 6 and none of the 5 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140AEB1E0": {
+   "name": "sub_0000000140AEB1E0",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B08020": {
+   "name": "sub_0000000140B08020",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B11820": {
+   "name": "sub_0000000140B11820",
+   "dropped": [
+    2
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 5 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140F2B910": {
+   "name": "sub_0000000140F2B910",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 3 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001400CBA30": {
+   "name": "sub_00000001400CBA30",
+   "dropped": [
+    3
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 3 and none of the 6 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140580B80": {
+   "name": "sub_0000000140580B80",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001405808A0": {
+   "name": "sub_00000001405808A0",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140C97010": {
+   "name": "sub_0000000140C97010",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140714760": {
+   "name": "sub_0000000140714760",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 3 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The function still sets it for its own recursion, as 0x1400C4B90 does: pass the comparison 0x140713D60 that it passes there."
+  },
+  "0x000000014019EF40": {
+   "name": "sub_000000014019EF40",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140748070": {
+   "name": "sub_0000000140748070",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001407487C0": {
+   "name": "sub_00000001407487C0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000141455110": {
+   "name": "sub_0000000141455110",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 4 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001402D0B00": {
+   "name": "sub_00000001402D0B00",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014031F470": {
+   "name": "sub_000000014031F470",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001405DEEA0": {
+   "name": "sub_00000001405DEEA0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001400D0950": {
+   "name": "sub_00000001400D0950",
+   "dropped": [
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 6 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001409A2790": {
+   "name": "sub_00000001409A2790",
+   "dropped": [
+    5
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 5 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001401E4920": {
+   "name": "sub_00000001401E4920",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001404CD580": {
+   "name": "sub_00000001404CD580",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014079D990": {
+   "name": "sub_000000014079D990",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014077F4A0": {
+   "name": "sub_000000014077F4A0",
+   "dropped": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1, 2, 3, 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001403D79D0": {
+   "name": "sub_00000001403D79D0",
+   "dropped": [
+    2
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000141464340": {
+   "name": "sub_0000000141464340",
+   "dropped": [
+    4
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000141464170": {
+   "name": "sub_0000000141464170",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140AECB60": {
+   "name": "sub_0000000140AECB60",
+   "dropped": [
+    2
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 7 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001414A8FA0": {
+   "name": "sub_00000001414A8FA0",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001407E07F0": {
+   "name": "sub_00000001407E07F0",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 5 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140935DD0": {
+   "name": "sub_0000000140935DD0",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001408BDD90": {
+   "name": "sub_00000001408BDD90",
+   "dropped": [
+    1
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 9 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014092CF60": {
+   "name": "sub_000000014092CF60",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B9B2D0": {
+   "name": "sub_0000000140B9B2D0",
+   "dropped": [
+    4,
+    5
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4, 5 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014034D920": {
+   "name": "sub_000000014034D920",
+   "dropped": [
+    0
+   ],
+   "sites": 12,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 12 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001403D52B0": {
+   "name": "sub_00000001403D52B0",
+   "dropped": [
+    2
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 10 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140E81680": {
+   "name": "sub_0000000140E81680",
+   "dropped": [
+    4
+   ],
+   "sites": 23,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 23 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140843130": {
+   "name": "sub_0000000140843130",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001410B2830": {
+   "name": "sub_00000001410B2830",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001402F2CA0": {
+   "name": "sub_00000001402F2CA0",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140971EC0": {
+   "name": "sub_0000000140971EC0",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The body has the published seed 123456789 as a constant: pass that."
+  },
+  "0x0000000140AB8F50": {
+   "name": "sub_0000000140AB8F50",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140E686A0": {
+   "name": "sub_0000000140E686A0",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B6DC80": {
+   "name": "sub_0000000140B6DC80",
+   "dropped": [
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 6 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001412BC250": {
+   "name": "sub_00000001412BC250",
+   "dropped": [
+    2,
+    3,
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 2, 3, 4 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x00000001409D6550": {
+   "name": "sub_00000001409D6550",
+   "dropped": [
+    6
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 6 and none of the 3 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014107CC60": {
+   "name": "sub_000000014107CC60",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140E6AFB0": {
+   "name": "sub_0000000140E6AFB0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 0 and none of the 1 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x000000014030E370": {
+   "name": "sub_000000014030E370",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never uses the incoming value of argument 1 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
   }
  }
 }
