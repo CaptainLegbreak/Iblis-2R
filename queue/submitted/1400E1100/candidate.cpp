@@ -38,9 +38,10 @@ inline void Unpack_1400E1060(const void* pData, Header_1400E1060* pHeader)
 }
 
 extern int g_PlayerIndex;   // 0x0000000141DD2314
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
-void sub_000000014020E5D0(Unit* p, int stat, int value, unsigned short layer);   // 0x000000014020E5D0
-void sub_00000001400B2F80(void* pObject, int nFirst, int nSecond, int nThird, int nFourth, int nFifth);   // 0x00000001400B2F80
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
+void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
+void sub_00000001400B2F80(void* pObject, unsigned short nFirst, unsigned short nSecond, int nThird, int nFourth, int nFifth);   // 0x00000001400B2F80
+// iblis: differs the two positions are 16-bit here: the setup of the call shows the zero extension of a short argument
 
 inline unsigned short Offset_1400E1100(unsigned char nDelta)
 {
@@ -58,6 +59,6 @@ void sub_00000001400E1100(const void* pData)
     Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
     if (!pPlayer)
         return;
-    sub_000000014020E5D0(pPlayer, 10, tHeader.nA << 8, 0);
+    STATLIST_SetUnitStat(pPlayer, 10, tHeader.nA << 8, 0);
     sub_00000001400B2F80(pPlayer, tHeader.nB, tHeader.nC, 0, (unsigned short)(tHeader.nB + Offset_1400E1100(tHeader.nD)), (unsigned short)(tHeader.nC + Offset_1400E1100(tHeader.nE)));
 }
