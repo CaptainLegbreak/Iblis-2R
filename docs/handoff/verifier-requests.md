@@ -404,6 +404,10 @@ How it works:
   0x1408E0C70, 0x1408E0E50, 0x1408E11A0): none writes the slot, and the callers leave 16 bytes free above the shadow space for it. The callee (open, no source yet) saves its registers in the home slots and never
   reads the fifth argument. In the Debug build the typed wrappers around it (0x142FDCE30 for a float, 0x1f as its type number like here) pass 0 in that slot, so the sources pass false. With the entry three functions
   are byte-equal: 0x1408E11A0 (108 bytes), 0x1408E0E50 (253) and 0x1408E0B70 (255); all three lie in the folder of `docs/handoff/lane42/waiting/1408E11A0.cpp`.
+- 2026-12-30, 2r-l31k, `argument`: three functions that are equal but for one argument the link dropped, sources in docs/handoff/lane31c/:
+  0x140843130 argument 0, for 0x140842D30 (EQUAL by match.py; the callee writes rcx before it reads it, like 0x1408F0940 argument 0, already in the table);
+  0x1410B2830 argument 0, for 0x1410B2950 (a stateless hash object, like 0x1412EAAD0 argument 0; the callee writes rcx before it reads it);
+  0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
