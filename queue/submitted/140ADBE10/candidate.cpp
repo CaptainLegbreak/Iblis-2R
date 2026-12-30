@@ -57,7 +57,7 @@ public:
     virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
     virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
     virtual bool CheckAll(const Guid_140ADBE10* pId);                       // 0x78
-    virtual bool CheckRange(const Guid_140ADBE10* pId, int nStart, int nLength);   // 0x80
+    virtual bool CheckRange(const Guid_140ADBE10* pId, long long nStart, unsigned int nLength);   // 0x80
 };
 
 struct Host_140ADBE10
@@ -118,7 +118,7 @@ bool sub_0000000140ADBE10(Edit_140ADBE10* pEdit)
         {
             for (Range_140ADBE10* p = pEdit->tRanges.pData, *pEnd = p + pEdit->tRanges.nSize; p != pEnd; ++p)
             {
-                if (pEdit->pHost->pService->CheckRange(&pEdit->tId, p->nStart, p->nLength))
+                if (pEdit->pHost->pService->CheckRange(&pEdit->tId, (unsigned int)p->nStart, p->nLength))
                 {
                     char szId[0x21];
                     sub_0000000140B4BD10(szId, sizeof(szId), pEdit->tId.aBytes, sizeof(pEdit->tId.aBytes));
