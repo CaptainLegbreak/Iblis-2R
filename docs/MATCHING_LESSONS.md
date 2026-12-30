@@ -6364,3 +6364,22 @@ From 0x1402DF330, 0x1402EE5F0, 0x14030F130, 0x140301040, 0x140303A10, 0x1403168C
   the link knew that function. Define FOG_GetReturnAddress in the unit (`static __declspec(noinline)`, `_ReturnAddress()`) in place of D2Assert.h's declaration.
 - **Domino's vector code** (0x1407117B0, 994 bytes at the first try): plain small helpers on `__m128` (Cross with one final shuffle, Dot as in DirectXMath's SSE2 version, Abs with
   `_mm_srli_epi32(_mm_cmpeq_epi32(0, 0), 1)`), written in the order of the Debug source. A sign mask is `_mm_set1_ps(-0.0f)`, not an extern constant (0x14072B980).
+
+## Going over the near misses again (2r-l34k, 2026-12-30)
+
+Four passes over some 3,500 released sources, each with one kind of change. What solved functions:
+
+- **Globals that no pointer reaches.** The link knew which globals never have their address taken, so a call or a store through a pointer doesn't make the code read them again. In one unit, write the global as
+  `static T* g_X;` and put a small setter at the end of the file so that it isn't folded away; a global that the function itself writes needs no setter. 0x140777490, 0x140488EE0, 0x1407AD4D0 and 0x141321DD0 were
+  this alone, and some forty more came closer. With the globals static the order of plain stores counts again: try the orders (0x140488EE0).
+- **A released source is worth another try whenever one of its callees has been solved.** Put the callee's body in the unit (contrib/splice_callees.py); try each body alone as well as all together.
+- **A pointer kept as `unsigned long long`** (`const unsigned long long hItem = (unsigned long long)GetCursorItem(); bool b = IsA((Unit*)hItem, 0x35); Unit* pItem = (Unit*)hItem;`) gives `mov rcx,rax` before the other
+  argument where a plain pointer has it after (0x1401DA6C0; the first call of 0x1401DA5F0).
+- **The last reference's test**: `n.fetch_sub(1) - 1 == 0` gives `lea eax,[rsi-1]; test eax,eax`, `--n == 0` and `fetch_sub(1) == 1` something else (0x1407AD4D0). `_InterlockedExchangeAdd(&g, 1) + 1` for a new id
+  computes the sum after the stores in between, `_InterlockedIncrement` before them (0x1409CBA90).
+- **Forwarding to a solved callee**: keep its body in a namespace of its own and call it through a small inline; pulled into the target's own types it changes which saved registers are used (0x140360910). In that inline
+  and in the unit's small helpers a reference parameter (`const int& nCalc`, `T* const& p`) can settle the registers (0x1401B6F00, 0x140BE9C30, 0x140796400).
+- **A guard object with a constructor** instead of `{ a, b, true }` moves its stores after the member stores before it (0x1409CBA90).
+- **A list's Add as a member of the {handlers; lock} struct**, not of the list, puts `lea rcx` last in the call's arguments (0x140FE0DB0).
+- **Range-based for that clears bytes over a {size, pointer} view** becomes `lea rax,[r8+rcx]; cmp; cmova` and a memset (0x140C90490).
+- **Sources carried over from an older build** often miss only moved struct offsets (0x1401B6F00: one member 0x38 lower).
