@@ -97,7 +97,7 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
+    char unk0x000[0x298];
     int nStatesTxtRecordCount;                // 0x2D0
     char unk0x2D4[0xE8C];
     int nMissilesTxtRecordCount;              // 0x1160
@@ -176,7 +176,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -245,14 +245,16 @@ struct Record_1401B7560
 struct Linked_140067150
 {
     char unk0x00[0x5];
-    unsigned char nFlags5;                  // 0x05
+    unsigned char nFlags;                  // 0x05
 };
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
 int sub_000000014024D2D0(D2UnitStrc* pUnit, int bIncludeDead);   // 0x000000014024D2D0
 D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
-D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);   // 0x0000000140265040
-D2UnitStrc* sub_00000001403AEEA0(D2GameStrc* pGame, MissileParams* pParams);   // 0x00000001403AEEA0
+// noalias: the link had this function's body and knew what it can touch
+__declspec(noalias) D2ActiveRoomStrc* COLLISION_GetFreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);   // 0x0000000140265040
+D2UnitStrc* Create(D2GameStrc* pGame, MissileParams* pParams);   // 0x00000001403AEEA0
+// iblis: differs the same object under the type this unit uses
 
 inline int MONSTERS_CanBurst(D2UnitStrc* pUnit)
 {
@@ -261,7 +263,7 @@ inline int MONSTERS_CanBurst(D2UnitStrc* pUnit)
     Linked_140067150* pMonStats2Txt = sub_0000000140067150(pUnit->nItemsTxtVersion, pUnit->dwClassId);
     if (!pMonStats2Txt)
         return 0;
-    return pMonStats2Txt->nFlags5 & 0x10;
+    return pMonStats2Txt->nFlags & 0x10;
 }
 
 // The missile for the size of the corpse.
@@ -273,9 +275,9 @@ inline int SKILLS_GetCorpseMissile(D2GameStrc* pGame, D2UnitStrc* pTarget, Recor
     Linked_140067150* pMonStats2Txt = sub_0000000140067150(pGame->nItemsTxtVersion, pTarget->dwClassId);
     if (!pMonStats2Txt)
         return -1;
-    if (pMonStats2Txt->nFlags5 & 8)
+    if (pMonStats2Txt->nFlags & 8)
         nMissile = pSkillsTxt->aSrvMissiles[2];
-    else if (pMonStats2Txt->nFlags5 & 4)
+    else if (pMonStats2Txt->nFlags & 4)
         nMissile = pSkillsTxt->aSrvMissiles[1];
     return nMissile;
 }
@@ -294,16 +296,16 @@ int sub_0000000140424D50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     if (!MONSTERS_CanBurst(pTarget))
         return 0;
-    const int nX = UNITS_GetXPosition(pTarget);
-    const int nY = UNITS_GetYPosition(pTarget);
-    Coord tCoord = { nX, nY };
+    Coord tCoord;
+    tCoord.x = UNITS_GetXPosition(pTarget);
+    tCoord.y = UNITS_GetYPosition(pTarget);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pTarget);
     if (!pRoom)
         return 0;
-    pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
+    pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, tCoord.x, tCoord.y);
     if (!pRoom)
         return 0;
-    if (!FreeCoordinatesImpl(pRoom, &tCoord, nullptr, 2, 0x1000, 0x1000, 1, 50, 1))
+    if (!COLLISION_GetFreeCoordinatesImpl(pRoom, &tCoord, nullptr, 2, 0x1000, 0x1000, 1, 50, 1))
         return 0;
     const int nMissile = SKILLS_GetCorpseMissile(pGame, pTarget, pSkillsTxt);
     if (nMissile < 0 || nMissile >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nMissilesTxtRecordCount)
@@ -317,7 +319,7 @@ int sub_0000000140424D50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     tParams.nMissile = nMissile;
     tParams.nSkill = nSkillId;
     tParams.nSkillLevel = nSkillLevel;
-    sub_00000001403AEEA0(pGame, &tParams);
+    Create(pGame, &tParams);
     STATES_ToggleStateOn(pTarget, 104);
     STATES_ToggleStateOn(pTarget, 118);
     sub_0000000140262540(pTarget);
