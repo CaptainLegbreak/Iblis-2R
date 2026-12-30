@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "ITEMMODE_UseBookOrScroll: ours is 527 bytes, the original is 534",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:54:27Z",
+  "released": "2026-12-30 12:02:06Z",
+  "reason": "7 bytes: the dropped register argument beside stack ones (tool case)",
+  "compiles": 5,
+  "distance": 1021,
+  "last_problem": "ITEMMODE_UseBookOrScroll: ours is 581 bytes, the original is 560"
  }
 ]
