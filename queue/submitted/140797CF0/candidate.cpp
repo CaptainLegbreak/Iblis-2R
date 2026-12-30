@@ -145,17 +145,6 @@ struct Raw_140797CF0
             p->Release();
     }
 };
-__forceinline Text_140797CF0 Make_140797CF0(const char* sz)
-{
-    Raw_140797CF0 tRaw;
-    return Text_140797CF0((Text_140797CF0&&)*sub_00000001407737E0((String_1407737E0*)&tRaw, sz));
-}
-__forceinline Text_140797CF0 Make2_140797CF0(const char* sz)
-{
-    if (sz && *sz)
-        return Make_140797CF0(sz);
-    return Text_140797CF0();
-}
 struct New_140797CF0 : Text_140797CF0
 {
     __forceinline New_140797CF0(const char* sz)
@@ -183,8 +172,7 @@ static inline void Trim_140797CF0(char* sz, unsigned long n)
 }
 
 // The system's words for the last error, without the line ends after them.
-// 0x0000000140797CF0
-Text_140797CF0 sub_0000000140797CF0()
+static __forceinline Text_140797CF0 LastErrorText()
 {
     char* szMessage;
     const unsigned long nError = GetLastError();
@@ -197,4 +185,9 @@ Text_140797CF0 sub_0000000140797CF0()
         return tText;
     }
     return Text_140797CF0();
+}
+// 0x0000000140797CF0
+Text_140797CF0 sub_0000000140797CF0()
+{
+    return LastErrorText();
 }
