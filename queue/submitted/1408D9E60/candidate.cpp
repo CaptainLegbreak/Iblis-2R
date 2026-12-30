@@ -17,15 +17,22 @@ struct Inner_1408B92E0
     Inner_1408B92E0();   // 0x00000001408B8DC0
 };
 
+struct Handle_1408D9E60
+{
+    void* p;                            // 0x00
+    int n08;                            // 0x08
+    int n0C;                            // 0x0C
+
+    Handle_1408D9E60() : p(nullptr), n08(0), n0C(-1) {}
+};
+
 struct Entry_1408D9E60
 {
     int n00 = 0;                        // 0x00
     int n04;
     int n08 = -1;                       // 0x08
     char pad0C[0xC];
-    void* p18 = nullptr;                // 0x18
-    int n20 = 0;                        // 0x20
-    int n24 = -1;                       // 0x24
+    Handle_1408D9E60 tHandle;           // 0x18
     bool b28 = false;                   // 0x28
     char pad29[7];
     bool b30 = false;                   // 0x30
@@ -76,9 +83,13 @@ bool Array_1408D9E60::sub_00000001408D9E60(unsigned int nCount)
     {
         if (!Reserve(nCount))
             return false;
-        Entry_1408D9E60* pEnd = &pData[nCount];
-        for (long long i = static_cast<int>(nOld - nCount); i < 0; ++i)
-            ::new (static_cast<void*>(&pEnd[i])) Entry_1408D9E60;
+        Entry_1408D9E60* pEnd = pData + nCount;
+        for (int i = static_cast<int>(nOld - nCount); i < 0; ++i)
+        {
+            Entry_1408D9E60* p = &pEnd[i];
+            if (p)
+                ::new (p) Entry_1408D9E60;
+        }
     }
     nSize = nCount;
     return true;
