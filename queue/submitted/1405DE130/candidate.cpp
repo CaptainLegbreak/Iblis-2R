@@ -1,6 +1,5 @@
 // Takes the object's two locks and, when it has a handle, asks the global service about it. False without an object.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+#include <atomic>
 struct _RTL_SRWLOCK_STUB;
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
@@ -11,8 +10,18 @@ struct RefCount_1405DAED0
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
+    std::atomic<int> nUses;                 // 0x08
+    std::atomic<int> nWeaks;                // 0x0C
+
+    void Release()
+    {
+        if (nUses.fetch_sub(1) == 1)
+        {
+            Destroy();
+            if (nWeaks.fetch_sub(1) - 1 == 0)
+                DeleteThis();
+        }
+    }
 };
 struct Service_1405DE130
 {
@@ -72,22 +81,13 @@ struct Service_1405DE130
 };
 struct Handle_1405DAED0
 {
-    Service_1405DE130* pObject;             // 0x00
+    Service_1405DE130* pRenderer;           // 0x00
     RefCount_1405DAED0* pControl;           // 0x08
 
     ~Handle_1405DAED0()
     {
-        RefCount_1405DAED0* pRep = pControl;
-        if (pRep)
-        {
-            if (_InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
-            {
-                pRep->Destroy();
-                long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
-                if (nWeaks - 1 == 0)
-                    pRep->DeleteThis();
-            }
-        }
+        if (pControl)
+            pControl->Release();
     }
 };
 struct LockedHandle_1405DAED0
@@ -116,8 +116,8 @@ struct Guard_1405DE130
 {
     void** ppLock;
 
-    explicit Guard_1405DE130(void** pp) : ppLock(pp) { AcquireSRWLockExclusive((_RTL_SRWLOCK_STUB*)ppLock); }
-    ~Guard_1405DE130() { ReleaseSRWLockExclusive((_RTL_SRWLOCK_STUB*)ppLock); }
+    explicit Guard_1405DE130(void** pp) : ppLock(pp) { AcquireSRWLockExclusive(reinterpret_cast<_RTL_SRWLOCK_STUB*>(pp)); }
+    ~Guard_1405DE130() { ReleaseSRWLockExclusive(reinterpret_cast<_RTL_SRWLOCK_STUB*>(ppLock)); }
 };
 
 // 0x00000001405DE130
@@ -130,6 +130,6 @@ bool sub_00000001405DE130(Object_1405DE130** ppObject)
     pObject->bClosing = true;
     Guard_1405DE130 tInner(&pObject->pInnerLock);
     if (pObject->pHandle)
-        return sub_00000001405DAED0().tHandle.pObject->Query(&pObject->pHandle);
+        return sub_00000001405DAED0().tHandle.pRenderer->Query(&pObject->pHandle);
     return true;
 }
