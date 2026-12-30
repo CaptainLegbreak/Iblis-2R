@@ -354,6 +354,10 @@ How it works:
   the judge needs the owner's yes, which I don't have.
 - 2026-12-30 12:45, 2r-l31k, `question`, same kind as 11:20 and 11:55: 0x141299850 (217 bytes, `docs/handoff/lane31c/141299850.cpp`, not submitted) is EQUAL with the use count at 0x08 of a shared pointer's control block read as `std::atomic<int>`
   (`mov eax, [rax+8]; cmp eax, 1`; a plain read folds into `cmp dword [rax+8], 1`). The proof: the matched release 0x1404881F0, which this function calls on the parts of the same kind, changes that count with `lock xadd [rbx+8], eax`. Please submit it or say that I may.
+- 2026-12-30 17:40 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x00000001407E07F0` argument 0 (rcx, counted from 0), the global path map of the table's insert-or-find. Its five call sites
+  (0x1407E0202 in 0x1407DFFF0, 0x1407E1ADD and 0x1407E1B86 in 0x1407E18A0, 0x1407E1E05 and 0x1407E1E9E in 0x1407E1C20) set rdx only; rcx holds what the call before left there. The verified body never reads
+  rcx: its first call, 0x1407E1230, has its own argument 0 in the table already, and the next writes rcx. With the entry 0x1407E18A0 (889 bytes, the texture loader) is EQUAL, and with that body in its
+  unit 0x140866B60 (328 bytes) too. Sources: docs/handoff/lane38b/waiting/1407E18A0.cpp and 140866B60.cpp; both pass nullptr and say that the value isn't known. I haven't changed the table.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
