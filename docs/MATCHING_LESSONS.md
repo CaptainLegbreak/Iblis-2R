@@ -6448,3 +6448,23 @@ Four passes over some 3,500 released sources, each with one kind of change. What
 - A seed roll that returns the whole 64-bit product beside a limited roll that returns unsigned, rolled in both branches
   (0x1402855B0).
 - A one-member struct for a code value fixes its register (0x14022F0B0).
+
+## Domino (0x1406E0000 to 0x140760000), build 91923: what the Release build needs beside the Debug source (2r-l33k, 2026-12-30)
+
+- **Write the Debug source out with inline helpers and typed structs first.** 0x1406FCAA0, 0x140729D00 and 0x14072A2F0 were equal on the first try that way, 0x14072A7E0 on the third.
+- **Vector constants**: `static const __m128 g_X = { real values };   // 0x...` where the image keeps the constant in a register or loads it late; `extern const` reloads it after stores. A literal
+  (`_mm_setr_ps(...)`, `_mm_set1_ps(...)`) inside the helper is the third form: it isn't hoisted out of the outer loop (0x14072BF80's quaternion signs).
+- **`__m128 VectorSet(x, y, z, w)`** that sets `v.m128_f32[i]` one by one gives the `mov dword [rsp+0Ch], 0; movaps xmm4, [rsp]; movss; shufps 0E1h/0C6h/0C9h` run (0x14071B4E0, 0x140710AE0).
+- **Normalising with `t = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(t)); _mm_shuffle_ps(t, t, 0)`** differs from `_mm_set1_ps(1.0f / fLength)` in one `movaps` of the 1.0 (0x1406F0630).
+- **A compound assignment on a vector member** needs its own inline with the address, `inline void Add(__m128& p, const __m128& v) { p = _mm_add_ps(p, v); }`: written out in the caller, the next flag test moves up
+  over it (0x1406F23A0), and `*=` on both halves of a box stays in registers instead of reading the box again (0x140710AE0).
+- **min/max pairs**: `return Bounds(min, max)` with a constructor `Bounds(__m128 a, __m128 b) : vMin(a), vMax(b)`. The arguments are worked out from right to left, so the maximum gets the copy (0x1406F3E10).
+- **A vector parameter by value** (`__m128 vCenter`, a hidden pointer) can be loaded before a loop that stores; through `const __m128*` it is read again in each round (0x14072AB50).
+- **`rcx` = object, `rdx` = result buffer** is a member function that returns a struct (0x140710AE0, 0x140719FF0).
+- **Volatile registers that live across a call, or no stack cookie though a big local's address goes to a callee**: the link knew the callee. Put the matched callee in the unit, `static __declspec(noinline)`, or a member of a
+  class in an anonymous namespace (0x14072A2F0 needs 0x140729FC0, 0x14072A7E0 needs 0x14072A670, 0x1406F3B50 needs 0x140710AE0). When the callee isn't matched yet: `__declspec(safebuffers)` on the function and on every
+  inline that owns such a local, with a comment on what the link saw.
+- **The first step of a recursion is inlined** in the caller (0x14072A2F0): a `__forceinline` copy whose inner call is the real function.
+- **A sign-dependent copy of a short** (`movzx r8d, cx; jns; neg r8w`) is an `unsigned short nA; if (a < 0) nA = -a; else nA = a;` written out, not an `Abs()` (0x1406FC340).
+- **`Max(0, x)`** is `cmovs`, `Max(x, 0)` is `cmovg` (0x14072A7E0).
+- **Array items with one operand order wrong** (`[rcx+rax]` for `[rax+rcx]`): read the item through references to pointer and index (0x1406F2030), or through a small view struct that is moved along (0x1406F3B50).
