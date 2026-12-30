@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401AFD40",
+ "target": "sub_00000001401AFD40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xca62b861::D2UIPointStrc::D2UIPointStrc, ?A0xca62b861::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1405FA6A0, Vector2_1405FA6A0::Vector2_1405FA6A0, Vector2_1405FA6A0::Vector2_1405FA6A0, Vector2_1405FA6A0::operator+=, Vector2_1405FA6A0::operator*=, Vector2_1405FA6A0::operator*=, operator+, operator*, operator*, Vector4::Vector4, IntRect::IntRect, Extents::Extents, SpriteParams::SpriteParams, Rect::Rect, Enabled, IsValid, DrawSprite3, GetRectPhysical, GetDrawMode, DrawBox"
+ ],
+ "functions_verified": [
+  "0x0000000140154A50",
+  "0x0000000140154A90",
+  "0x00000001401AFD40",
+  "0x00000001405F8000",
+  "0x00000001405F8380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "714552083d048fd2d031093ed7d21ddfb00ec70a61ebb904d85821ff29ba484b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:51:06",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
