@@ -6,7 +6,7 @@ struct Message
     int nState;                             // 0x0C
 };
 
-extern volatile bool g_0000000141DEBB3D;   // 0x0000000141DEBB3D
+static bool g_0000000141DEBB3D;   // 0x0000000141DEBB3D
 
 static __forceinline bool Pick(bool b, int n)
 {

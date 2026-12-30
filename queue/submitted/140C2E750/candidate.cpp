@@ -31,11 +31,11 @@ struct Object_140C2E750
 {
     char pad000[0x198];             // 0x00
     char member198[0x28];           // 0x198
-    void* volatile pData1;          // 0x1C0
+    void* pData1;          // 0x1C0
     char pad1C8[0x08];
     long long nCapacity1;           // 0x1D0
     char pad1D8[0x18];
-    void* volatile pData2;          // 0x1F0
+    void* pData2;          // 0x1F0
     char pad1F8[0x08];
     long long nCapacity2;           // 0x200
     char pad208[0x60];
