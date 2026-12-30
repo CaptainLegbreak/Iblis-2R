@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140BF5D70: ours is 255 bytes, the original is 272",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:33:39Z",
+  "released": "2026-12-30 21:38:38Z",
+  "reason": "weak lock now by value (std::atomic counts); left: the image has 16 more bytes of locals and three more used home slots than ours, so two or three small locals are missing",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140BF5D70: ours is 264 bytes, the original is 272"
  }
 ]
