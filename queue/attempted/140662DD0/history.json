@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:30:02Z",
+  "released": "2026-12-30 11:02:10Z",
+  "reason": "font glyph lookup (Debug 0x1416E2330), complete: with entries 0x1409658C0:3, 0x140665550:0, 0x1406652F0:0 in the dropped table only two spots differ: lea rdx,[rsp+38h] (the iterator's address for 0x140665550) comes two instructions after lea r8 in retail and five later in ours, and rbx is saved in home slot 2, ours slot 4. Tried: key built six ways, find as member or free function, iterator with and without a constructor, inline wrappers, 4 min random walk. c++14, since c++17 calls the FreeType pointer through r8.",
+  "compiles": 16,
+  "distance": 1003,
+  "last_problem": "LayoutGlyph_140662DD0::operator(): ours is 463 bytes, the original is 456",
+  "best": true
  }
 ]
