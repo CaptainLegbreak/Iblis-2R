@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:01:11Z",
+  "released": "2026-12-30 16:09:03Z",
+  "reason": "Transfer reset (curl easy reset, slist free, two stringstreams emptied, weak pointer dropped). Whole flow written, 658 of 684 bytes. Left: ours turns `state = 0; if (!pBuffer) state = 1` into cmove in both streams, makes a base register for the second stream (lea rdi,[rsi+0E0h]) and aligns the first loop; the original does none of these. Tried real virtual bases, helper forms, loops, unions; a volatile state store brings the branch back but not the rest.",
+  "compiles": 6,
+  "distance": 1018,
+  "last_problem": "Transfer_141479870::sub_0000000141479BC0: ours is 666 bytes, the original is 684",
+  "best": true
+ }
+]
