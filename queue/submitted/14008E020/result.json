@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008E020",
+ "target": "sub_000000014008E020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStat, Min, CopyText, CopyText2, Append"
+ ],
+ "functions_verified": [
+  "0x000000014008E020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3cc4b2677adc753c02ad972e598c1252f67a8091fde32a9a0d70323da0c9aa2a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:41:51",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
