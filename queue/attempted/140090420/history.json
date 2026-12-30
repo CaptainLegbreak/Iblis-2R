@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:18:15Z",
+  "released": "2026-12-30 11:21:02Z",
+  "reason": "written after Debug 0x1404073F0 (same calls, all bytes but the call at the end). The fifth argument (stack) of 0x140125EE0 is dropped and in the table, but with it left out our compiler turns the last call into a jump and tools/stackargs.py refuses (\"a tail call\"); with a number passed for the three dropped arguments only their setups differ.",
+  "compiles": 12,
+  "distance": 1011,
+  "last_problem": "sub_0000000140090420: ours is 507 bytes, the original is 477",
+  "best": true
+ }
+]
