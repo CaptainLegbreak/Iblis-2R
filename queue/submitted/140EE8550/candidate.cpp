@@ -30,14 +30,19 @@ extern unsigned int g_0000000141E8269C;   // 0x0000000141E8269C
 
 inline bool Resize(Array_1407A5400* pArray, unsigned int nCount)
 {
+    const unsigned int nOld = pArray->nCount;
     if (nCount > pArray->nCapacity && !sub_00000001407A5400(pArray, nCount))
         return false;
-    int nDelta = (int)(pArray->nCount - nCount);
-    if (nDelta < 0)
+    const int nDelta = (int)(nOld - nCount);
+    Value_140EE8550* pEnd = pArray->pData + nCount;
+    if (nCount > nOld)
     {
-        Value_140EE8550* p = pArray->pData + nCount + nDelta;
-        for (long long i = -(long long)nDelta; i; --i, ++p)
-            new (p) Value_140EE8550();
+        for (long long i = nDelta; i < 0; ++i)
+        {
+            Value_140EE8550* p = &pEnd[i];
+            if (p)
+                new (p) Value_140EE8550();
+        }
     }
     pArray->nCount = nCount;
     return true;
