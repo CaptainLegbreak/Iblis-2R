@@ -272,6 +272,10 @@ How it works:
   argument would be at `[rsp+0x610]`) reads ecx, rdx and r9 only, and passes -4, 0 and 1 on by itself (+0x6b to +0x96). All five callers (0x140AA2F20, 0x140AA3740, 0x140AA46C0, 0x140AA78D0, 0x140AAD330) leave r8
   and the stack alone but keep the room: 0x140AA2F20 has 0x40 below its first local where its other calls need 0x30. Waits for it: 0x140AA2F20 (345 bytes), equal with the entry added locally, source in
   docs/handoff/lane35b/waiting/140AA2F20.cpp. The other four callers need it too.
+- 2026-12-30 15:40, 2r-l35k, `argument`, one entry (build 91923): `0x0000000140AEB1E0` argument 1 (edx), the size of the header buffer. Debug's 0x143625F00 returns false when it is below 30, and its caller
+  passes 30; that test is gone in Release. The body only stores edx to its home slot at entry (+0xf) and writes over that slot at +0xf0, before the first read (+0x150 on takes its address). None of its three
+  call sites (0x140AE29DB, 0x140AE37BB, 0x140AEA1BF) sets edx; all set rcx, r8, r9 and the fifth argument. Waits for it: 0x140AEA140 (215 bytes), equal with the entry added locally, source in
+  docs/handoff/lane35b/waiting/140AEA140.cpp.
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000140F2B910` argument 3 (r9). Its two call sites, in 0x140F2A7F0 and 0x140F6BCC0, set rcx, rdx, r8 and [rsp+20h] and never
   r9. Its verified body assigns the parameter before anything reads it (it only stores r9b to its home slot at the start). With the entry 0x140F2A7F0 (342 bytes) is equal but for our `xor r9d, r9d`; the source,
   with `false` there, is in queue/attempted.
