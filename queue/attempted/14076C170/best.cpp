@@ -1,9 +1,9 @@
 class IMkvReader;
 struct Stream_140768600;
-long long sub_0000000140768600(Stream_140768600* pReader, long long nPos, int* pLength);   // 0x0000000140768600
-long long ReadUInt(IMkvReader* pReader, long long nPos, long& nLength);   // 0x00000001407684E0
+__declspec(noalias) long long sub_0000000140768600(Stream_140768600* pReader, long long nPos, int* pLength);   // 0x0000000140768600
+__declspec(noalias) long long ReadUInt(IMkvReader* pReader, long long nPos, long& nLength);   // 0x00000001407684E0
 struct Reader_1407687F0;
-long long sub_00000001407687F0(Reader_1407687F0* pReader, long long nOffset, long long nBytes);   // 0x00000001407687F0
+__declspec(noalias) long long sub_00000001407687F0(Reader_1407687F0* pReader, long long nOffset, long long nBytes);   // 0x00000001407687F0
 struct IAllocator
 {
     virtual void Slot0();
@@ -73,9 +73,9 @@ __forceinline long ParseElementHeader(IMkvReader* pReader, long long& nPos, long
 }
 
 struct Buffer_140771880;
-Buffer_140771880* sub_0000000140771880(Buffer_140771880* pBuffer);   // 0x0000000140771880
+__declspec(noalias) Buffer_140771880* sub_0000000140771880(Buffer_140771880* pBuffer);   // 0x0000000140771880
 struct Block_140771900;
-Block_140771900* sub_0000000140771900(Block_140771900* pThis);   // 0x0000000140771900
+__declspec(noalias) Block_140771900* sub_0000000140771900(Block_140771900* pThis);   // 0x0000000140771900
 
 struct NoThrow_14076C170
 {
@@ -215,7 +215,7 @@ struct ContentEncoding_14076C170
             return -2;
         return 0;
     }
-    long ParseEncryptionEntry(long long nStart, long long nSize, IMkvReader* pReader, Encryption_14076C170* pEncryption);   // 0x000000014076C800
+    __declspec(noalias) long ParseEncryptionEntry(long long nStart, long long nSize, IMkvReader* pReader, Encryption_14076C170* pEncryption);   // 0x000000014076C800
     long Parse(long long nStart, long long nSize, IMkvReader* pReader);
 };
 
@@ -315,3 +315,4 @@ long ContentEncoding_14076C170::Parse(long long nStart, long long nSize, IMkvRea
         return -2;
     return 0;
 }
+
