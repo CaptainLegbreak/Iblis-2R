@@ -1,4 +1,20 @@
-extern const unsigned int g_00000001415CE010[256];   // 0x00000001415CE010
+// The table of the CRC-16 with polynomial 0x8005, most significant bit first.
+struct Crc16Table_140D833A0
+{
+    unsigned int an[256];
+
+    constexpr Crc16Table_140D833A0() : an()
+    {
+        for (unsigned int i = 0; i < 256; ++i)
+        {
+            unsigned int n = i << 8;
+            for (int nBit = 0; nBit < 8; ++nBit)
+                n = ((n << 1) ^ ((n & 0x8000) != 0 ? 0x8005 : 0)) & 0xFFFF;
+            an[i] = n;
+        }
+    }
+};
+static constexpr Crc16Table_140D833A0 g_tCrc16Table;
 
 struct BitReader_140D83460
 {
@@ -12,15 +28,14 @@ struct BitReader_140D83460
     unsigned int nCrc16Align;               // 0x20 (bits of the current word already in the CRC)
 };
 
-#define CRC16_UPDATE(data, crc) ((((crc) << 8) & 0xffff) ^ g_00000001415CE010[((crc) >> 8) ^ (data)])
+#define CRC16_UPDATE(data, crc) ((((crc) << 8) & 0xffff) ^ g_tCrc16Table.an[((crc) >> 8) ^ (data)])
 
 int sub_0000000140D83460(BitReader_140D83460* pReader);   // 0x0000000140D83460
 
 // Copied in: its body tells the compiler which registers the call leaves alone.
 // Adds the rest of a consumed word to the running CRC-16.
-// __restrict: the original moves the store to nCrc16Align above the last table read, so the link knew the reader is not the table.
 // 0x0000000140D833A0
-static __declspec(noinline) void sub_0000000140D833A0(BitReader_140D83460* __restrict pReader, unsigned int nWord)
+static __declspec(noinline) void sub_0000000140D833A0(BitReader_140D83460* pReader, unsigned int nWord)
 {
     unsigned int nCrc = pReader->nReadCrc16;
     switch (pReader->nCrc16Align)
