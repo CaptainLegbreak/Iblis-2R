@@ -1,5 +1,6 @@
 // The queues of a D3D11 device: sorts the asked-for queues by kind, puts all of them in one block of memory and
 // starts each.
+#include <atomic>
 #include <intrin.h>
 #include <new>
 
@@ -232,7 +233,7 @@ struct GraphicsQueue_1409CA270 : CmdQueueBase_1409CA270
     int nType;                          // 0x38
     Device_1409CA270* pDevice;                // 0x40
     void* p48 = nullptr;
-    long nId = _InterlockedIncrement(&g_0000000141C1DD88);   // 0x50
+    long nId = ++*(std::atomic<int>*)&g_0000000141C1DD88;   // 0x50
     Query_1409CA270* pQuery = nullptr;        // 0x58
     Range_1409CA270 t60;
     Array_1409CA270 t70;
@@ -263,7 +264,7 @@ struct ComputeQueue_1409CA270 : CmdQueueBase_1409CA270
     int nType;                          // 0x38
     Device_1409CA270* pDevice;                // 0x40
     void* p48 = nullptr;
-    long nId = _InterlockedIncrement(&g_0000000141C1DD88);   // 0x50
+    long nId = ++*(std::atomic<int>*)&g_0000000141C1DD88;   // 0x50
     Query_1409CA270* pQuery = nullptr;        // 0x58
     Range_1409CA270 t60;
     Array_1409CA270 t70;
@@ -292,7 +293,7 @@ struct CopyQueue_1409CA270 : CmdQueueBase_1409CA270
     int nType;                          // 0x38
     Device_1409CA270* pDevice;                // 0x40
     void* p48 = nullptr;
-    long nId = _InterlockedIncrement(&g_0000000141C1DD88);   // 0x50
+    long nId = ++*(std::atomic<int>*)&g_0000000141C1DD88;   // 0x50
     Query_1409CA270* pQuery = nullptr;        // 0x58
     Range_1409CA270 t60;
     Array_1409CA270 t70;
