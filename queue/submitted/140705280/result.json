@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140705280",
+ "target": "sub_0000000140705280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): fabsf, Splat, Abs, Select, Invert, Clamp, SetW, VectorSet, Abs, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140705280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "70d0003db9ccc6336b4d4af3816d869181023f2f3f73b3924d38b6643c15e580",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:40:48",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
