@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013EC10",
+ "target": "sub_000000014013EC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetUnitType, STATLIST_CheckState, STATES_CheckState"
+ ],
+ "functions_verified": [
+  "0x000000014013EC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "be95e70572e48b412d8f9ca33e26a74cff942b6f7a34f4bddd3510aabc06e6e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:15:52",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 01:53:07",
+   "released": "2026-12-20 01:58:35",
+   "reason": "block placement of the zero return after the null test; logic exact",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "sub_000000014013EC10: ours is 187 bytes, the original is 180",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:59:19Z",
+   "released": "2026-12-23 23:00:52Z",
+   "reason": "still block placement only: the image keeps the shared `xor eax,eax; jmp` zero right after the attached-list null test, and every other failing path jumps into it; ours places it last whatever the form. Tried this session: early returns in each order, a positive count test, a separate attached-flag helper, ternaries, a helper returning the active list. Looks like profile-guided placement.",
+   "compiles": 9,
+   "distance": 1007,
+   "last_problem": "sub_000000014013EC10: ours is 187 bytes, the original is 180"
+  }
+ ]
+}
