@@ -6030,7 +6030,7 @@
    ],
    "sites": 2,
    "manual": true,
-   "evidence": "The body never uses the incoming value of argument 3 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The function still sets it for its own recursion, as 0x1400C4B90 does: pass the comparison 0x140713D60 that it passes there."
+   "evidence": "The body never uses the incoming value of argument 3 and the one call site outside it doesn't set it. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The function still sets it for its own recursion, as 0x1400C4B90 does: pass the comparison 0x140713D60 that it passes there."
   },
   "0x000000014019EF40": {
    "name": "sub_000000014019EF40",
