@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141472600",
+ "target": "sub_0000000141472600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H::?$atomic::compare_exchange_weak, IRefCount::Lock, SamplerPtr::SamplerPtr, GetAllocator, Key::Key, Key::~Key, Value::Value, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000141472600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7bfeb5b4aefc72de773decc665ee43ff1551664003e5fa2677617b4e7302393e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:15:51",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:07:30Z",
+   "released": "2026-12-21 05:14:47Z",
+   "reason": "tree-node deep copy (two strings + weak-lock refcount), logic matches; the original saves rbp and keeps the parent in r14 but never uses rbp, an LTCG saved-but-unused register; best 238 of 260 bytes",
+   "compiles": 2,
+   "distance": 1022,
+   "last_problem": "sub_0000000141472600: ours is 238 bytes, the original is 260",
+   "best": true
+  }
+ ]
+}
