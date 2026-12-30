@@ -1,5 +1,3 @@
-// The helpers defined inline have no call here: the link inlined them.
-
 #include "D2Assert.h"
 
 struct D2UnitStrc;
@@ -7,7 +5,7 @@ struct Record_140316D60;
 struct D2PlayerDataStrc
 {
     char unk0x00[0x98];
-    Record_140316D60** ppPetLists;          // 0x98
+    Record_140316D60** pPetList;          // 0x98
 };
 
 struct D2UnitStrc
@@ -27,8 +25,8 @@ struct D2GameStrc
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1300];
-    int nPetTypeCount;                      // 0x1300
+    char unk0x00[0x12E0];
+    int nPetTypeCount;                      // 0x12E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -61,8 +59,10 @@ struct D2PetArgStrc
 void sub_0000000140317670(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType);   // 0x0000000140317670
 void sub_0000000140317DA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nPetType, int nBaseMax, bool bUpdate);   // 0x0000000140317DA0
 Record_140316D60* sub_0000000140316D60(unsigned char nVersion, Record_140316D60** ppRecords, int nIndex);   // 0x0000000140316D60
-bool sub_00000001403183B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, Record_140316D60* pEntry, D2UnitStrc* pPet, const D2PetInfoStrc* pPetInfo);   // 0x00000001403183B0
+bool sub_00000001403183B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, Record_140316D60* pEntry, D2UnitStrc* pPet, int nUnread, const D2PetInfoStrc* pPetInfo);   // 0x00000001403183B0
+// iblis: differs its definition names the entry and the pet record by names of its own; the fifth argument, a pointer there, is never read
 void sub_0000000140318550(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x0000000140318550
+// iblis: differs the callback type of 0x000000014032D800 needs the game, the unit and an untyped argument
 void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);   // 0x000000014032D800
 
 inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)
@@ -71,18 +71,14 @@ inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)
     return pUnit->pPlayerData;
 }
 
-inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
-    if (!pUnit)
-        return -1;
-    return pUnit->id;
+    if (!pUnit) return -1; return pUnit->id;
 }
 
-inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
-    if (!pUnit)
-        return -1;
-    return pUnit->dwClassId;
+    if (!pUnit) return -1; return pUnit->dwClassId;
 }
 
 // Adds a pet to the player's list of its type and tells every player about it.
@@ -96,10 +92,11 @@ void PLAYERPETS_AddPet(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pPet,
     sub_0000000140317670(pGame, pPlayer, nPetType);
     sub_0000000140317DA0(pGame, pPlayer, nPetType, nPetMax, true);
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pPlayer);
-    if (!pPlayerData || !pPlayerData->ppPetLists)
+    if (!pPlayerData || !pPlayerData->pPetList)
         return;
-    Record_140316D60* pEntry = sub_0000000140316D60(pGame->nItemsTxtVersion, pPlayerData->ppPetLists, nPetType);
-    if (!pEntry || !sub_00000001403183B0(pGame, pPlayer, pEntry, pPet, pPetInfo))
+    Record_140316D60* pEntry = sub_0000000140316D60(pGame->nItemsTxtVersion, pPlayerData->pPetList, nPetType);
+    // the fifth argument is never read, and the image sets none: its value isn't known
+    if (!pEntry || !sub_00000001403183B0(pGame, pPlayer, pEntry, pPet, 0, pPetInfo))
         return;
     D2PetArgStrc tArg;
     tArg.nPetType = nPetType;
