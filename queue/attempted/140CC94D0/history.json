@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x181 (145 bytes)): sub_0000000140CC94D0: ours is 573 bytes, the original is 564",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:36:46Z",
+  "released": "2026-12-30 10:38:17Z",
+  "reason": "g_141E759A7 as a static global (whole-program alias knowledge) fixes the load before the select-cmov: 2 instructions left (mov edx,18h before the TLS read); the volatile stores of g_141DEBBA8 are still needed, which is refused",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x13d; gave the index register to the guard read at +0x15f; moved the static guard's initialiser inline at +0x181 (145 bytes)): sub_0000000140CC94D0+0x14c: g_0000000141E759A7 is marked 0x141e759a7 but the original uses 0x165d12168. That is outside the "
  }
 ]
