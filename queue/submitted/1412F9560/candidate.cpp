@@ -93,7 +93,10 @@ void Handler_1412F9560::sub_00000001412F9560(void* pSender, const bool* pbValue)
     {
         pOwner->bActive = true;
         pOwner->tNotifier.Hide();
-        // non-original: __restrict, gives the original's order of loads and stores
+        // non-original: `__restrict` on pTarget says what link-time code generation knew. Proof that nothing else here overlaps *pTarget:
+        // until its last use, the arguments of Request, the only memory written is tStorage, this function's own local. Its address
+        // is first given away by that very call (0x1412F95CA), and the owner, reached through this handler, existed before the function
+        // was entered. The owner's fields are read at +48h, +110h and +120h and never written meanwhile.
         Owner_1412F9560* __restrict pTarget = pOwner;
         Function_1412F9560* pCallback = (Function_1412F9560*)tStorage.abStorage;
         pTarget->pService->Request(pTarget->pKey, pTarget->pArg, static_cast<Function_1412F9560&&>(*new (pCallback) Function_1412F9560((const char*)g_0000000141713D20, pTarget)));
