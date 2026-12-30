@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140531720",
+ "target": "Owner_140531720::RemoveAt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member20_14050F630::Member20_14050F630, Member20_14050F630::~Member20_14050F630, Block_140531720::Block_140531720, Block_140531720::operator=, Entry_140531720::Pair::Pair, Entry_140531720::Pair::operator=, Entry_140531720::Entry_140531720, Entry_140531720::operator=, Entry_140531720::~Entry_140531720"
+ ],
+ "functions_verified": [
+  "0x0000000140531720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "09a89b4553b13944d1fbcae1a16677961a027520963ef0a9d48fb173d1d0231d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:08:04",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:13:26Z",
+   "released": "2026-12-22 11:20:36Z",
+   "reason": "2r-c9q2: swap-remove of a 0x38 entry {16-byte block, int 0x10, qword 0x18, shared_ptr 0x20 via 0x1400869B0, intrusive ptr 0x30 via 0x14050FB00 (16-bit count, freed to pool 0x140750C80+0x1A8)}; back dtor 0x140533DF0. Best (attached) 294 vs 282. Any implicit 16-byte struct copy of the block (member, base, float/qword struct) adds a /GS cookie; copying it with memcpy in a user copy ctor gives the movups without the cookie. What is left: the original keeps the temp's block/int/qword in xmm0/r10d/r8 and forwards them into the slot; ours stores the temp then reloads after the source-nulling stores (alias). Interleaving load/null in the move ctor did not help.",
+   "compiles": 11,
+   "distance": 1012,
+   "last_problem": "Owner_140531720::RemoveAt: ours is 294 bytes, the original is 282",
+   "best": true
+  }
+ ]
+}

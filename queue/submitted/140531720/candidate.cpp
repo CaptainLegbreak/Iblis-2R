@@ -21,7 +21,8 @@ struct Pools
 };
 Pools* sub_0000000140750C80();   // 0x0000000140750C80
 struct SharedPointer_14050FB00;
-SharedPointer_14050FB00* sub_000000014050FB00(SharedPointer_14050FB00* pThis, SharedPointer_14050FB00* pOther);   // 0x000000014050FB00
+// noalias (non-original): link-time code generation knew that it keeps neither pointer
+__declspec(noalias) SharedPointer_14050FB00* sub_000000014050FB00(SharedPointer_14050FB00* pThis, SharedPointer_14050FB00* pOther);   // 0x000000014050FB00
 struct Owner_140533DF0;
 void sub_0000000140533DF0(Owner_140533DF0* pThis);   // 0x0000000140533DF0
 
@@ -46,8 +47,8 @@ struct Member20_14050F630
     Member20_14050F630(Member20_14050F630&& tOther)
     {
         pObject = tOther.pObject;
-        tOther.pObject = nullptr;
         pRefCount = tOther.pRefCount;
+        tOther.pObject = nullptr;
         tOther.pRefCount = nullptr;
     }
     __forceinline ~Member20_14050F630()
@@ -65,7 +66,9 @@ struct Member20_14050F630
         }
     }
 };
-Member20_14050F630* OwnedPair_14050F400(Member20_14050F630* pThis, Member20_14050F630* pRight);   // 0x00000001400869B0
+// noalias (non-original): link-time code generation knew that it keeps neither pointer
+struct SharedPtr_1400869B0;
+__declspec(noalias) SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pRight);   // 0x00000001400869B0
 
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 #pragma intrinsic(memcpy)
@@ -82,13 +85,13 @@ struct Block_140531720
 struct Entry_140531720
 {
     Block_140531720 tBlock;                 // 0x00
-    int n10;                                // 0x10
-    long long n18;                          // 0x18
+    // the two copied one by one, as a small class with its own copy functions
+    struct Pair { int n10; long long n18; Pair(const Pair& o) : n10(o.n10), n18(o.n18) {} Pair& operator=(const Pair& o) { n10 = o.n10; n18 = o.n18; return *this; } } tPair;   // 0x10
     Member20_14050F630 tShared;             // 0x20
     SharedObject* pObject;                  // 0x30
 
     Entry_140531720(Entry_140531720&& t)
-        : tBlock(t.tBlock), n10(t.n10), n18(t.n18), tShared(static_cast<Member20_14050F630&&>(t.tShared))
+        : tBlock(t.tBlock), tPair(t.tPair), tShared(static_cast<Member20_14050F630&&>(t.tShared))
     {
         pObject = t.pObject;
         t.pObject = nullptr;
@@ -96,9 +99,8 @@ struct Entry_140531720
     Entry_140531720& operator=(Entry_140531720&& t)
     {
         tBlock = t.tBlock;
-        n10 = t.n10;
-        n18 = t.n18;
-        OwnedPair_14050F400(&tShared, &t.tShared);
+        tPair = t.tPair;
+        sub_00000001400869B0((SharedPtr_1400869B0*)&tShared, (SharedPtr_1400869B0*)&t.tShared);
         sub_000000014050FB00((SharedPointer_14050FB00*)&pObject, (SharedPointer_14050FB00*)&t.pObject);
         return *this;
     }
