@@ -41,10 +41,10 @@ struct D2ItemsTxt
 
 struct D2DataTablesStrc
 {
-    char unk0x0[0x258];
-    Table_140761FF0* pItemsLinker;          // 0x258
-    char unk0x260[0x1360];
-    D2ItemsTxt* pItemsTxt;                  // 0x15C0
+    char unk0x0[0x220];
+    Table_140761FF0* pItemCodes;          // 0x220
+    char unk0x228[0x1378];
+    D2ItemsTxt* pItemsTxt;                  // 0x15A0
 };
 
 struct D2DataTablesSlotStrc
@@ -63,10 +63,13 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 int sub_000000014020FB70(D2UnitStrc* pUnit);   // 0x000000014020FB70
-int IsA(D2UnitStrc* pItem, int nItemType);   // 0x000000014022CD00
+int ITEMSIsA(D2UnitStrc* pItem, int nItemType);   // 0x000000014022CD00
+// iblis: differs the item is UNIT there and D2UnitStrc here, the name of the same record in this unit
 D2UnitStrc* PLAYER_CreateStartItemStack(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2CharStatsTxt* pCharStatsTxt, D2StartItemStrc* pStartItem, int nCount, int nItemId);   // 0x00000001402C5860
 D2InventoryPlaceStrc* sub_00000001402D0D30(D2InventoryPlaceStrc* pPlace, D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x00000001402D0D30
-bool sub_00000001402D13C0(void*,Unit357E70*,void*,int,bool); // 0x00000001402D13C0
+// iblis: differs the result is OptionalPosition there and D2InventoryPlaceStrc here, the same record
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) bool sub_00000001402D13C0(void*,Unit357E70*,void*,int,bool); // 0x00000001402D13C0
 void sub_00000001402E4020(D2GameStrc* game,D2UnitStrc* item);   // 0x00000001402E4020
 int sub_0000000140761FF0(const Table_140761FF0* pTable, unsigned int nKey);   // 0x0000000140761FF0
 
@@ -80,7 +83,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 inline D2ItemsTxt* DATATBLS_GetItemRecordFromItemCode(unsigned char nVersion, unsigned int dwCode, int* pItemId)
 {
     D2DataTablesStrc* pDataTables = DATATBLS_GetDataTables(nVersion);
-    const int nItemId = sub_0000000140761FF0(pDataTables->pItemsLinker, dwCode);
+    const int nItemId = sub_0000000140761FF0(pDataTables->pItemCodes, dwCode);
     *pItemId = nItemId;
     if (nItemId < 0)
         return nullptr;
@@ -103,10 +106,10 @@ void PLAYER_CreateStartItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2CharStatsT
     for (int i = 0; i < pStartItem->nItemCount; ++i)
     {
         D2UnitStrc* pItem = PLAYER_CreateStartItemStack(pGame, pPlayer, pCharStatsTxt, pStartItem, nCount, nItemId);
-        ITEMS_SetItemFlag(pItem, 0x20000);
         int nItemGUID = !pItem ? -1 : pItem->dwUnitId;
+        ITEMS_SetItemFlag(pItem, 0x20000);
 
-        if (IsA(pItem, 5))
+        if (ITEMSIsA(pItem, 5))
             STATLIST_SetUnitStat(pItem, 70, 250, 0);
         else
             STATLIST_SetUnitStat(pItem, 72, sub_000000014020FB70(pItem), 0);
