@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140545570",
+ "target": "Handler_140545570::sub_0000000140545570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_00000001407D5F40::DecUse, RefCount_00000001407D5F40::DecWeak, RefCount_00000001407D5F40::IncrefNz, SharedPtr_1405041F0::SharedPtr_1405041F0, SharedPtr_1405041F0::~SharedPtr_1405041F0, HashKey, Map_140545570::Find, H::?$Par_E::?$Par_E"
+ ],
+ "functions_verified": [
+  "0x0000000140545570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x133",
+   "callee": "0x00000001404DE9D0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b74ceef3b8e12ae113b801c50647e683bb3f0822283868bf873ac774754ebec5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:46:37",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 4,
+ "history": []
+}
