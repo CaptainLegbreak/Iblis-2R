@@ -6660,6 +6660,24 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - An insert into a tree or hash table that gives a pair: look at the type the node holds first. Ports of solved neighbours
   mostly differ in the element's size or type (0x140BB2350, 0x140E2AD70, 0x14110D830 and 0x1408C1D00 took one edit each).
 
+### The standard library's own code (2026-12-30)
+
+The game builds the MSVC 14.28 library with exceptions switched off, so its containers match from the real headers. This head
+matched eleven functions at the first or second try (ready to copy: `docs/handoff/lane31c/stl_head.txt`):
+
+- `// iblis: std:c++17` and `#define _HAS_EXCEPTIONS 0` before the first include. Without the define `_Insert_range`, `_Emplace_reallocate` and
+  `append` carry a try block that the image lacks. C++17 decides the order in `_Eos` (text pointer first, then the size).
+- `namespace std { template <> void _Deallocate<16>(void*, size_t) noexcept; // 0x140752EC0 ... template <> __declspec(allocator) void* _Allocate<16>(const size_t); // 0x140752F30 }`.
+  The `<16, 0>` spelling only compiles without C++17. `_Xlength_error` is 0x1414B8D88, `_Xout_of_range` 0x1414B8DAC, `_Raise_handler` 0x141C76418.
+- `operator new` is `void* p = GetAllocator()->Allocate(n, 16); if (!p) return nullptr; return p;` (one register for the null and the result), and
+  `g_pAllocator` is `static`: with `extern`, the load for a `delete` moves behind the last stores of the destructor before it.
+- Print the function with an explicit instantiation behind its marker: `template size_t Map::_Mybase::count(const Text&) const;`,
+  `template void std::vector<T*>::_Insert_range(const_iterator, T* const*, T* const*, std::forward_iterator_tag);`, `_Try_emplace`, `append`.
+  A constructor needs a small derived class (0x140753850). A comparison that the image inlines everywhere: a `__forceinline` comparer (0x141309C80).
+- One node allocation of three that stays a call: specialise that `std::allocator<Node>::allocate` to call 0x140752F30 (0x1413097A0).
+- Two equal calls to a noreturn helper that the image does not merge: give the helper an `int` template parameter (0x1412A8590).
+- 0x141307FB0 to 0x14130A180 is **ezOptionParser** (published, MIT), 0x1412A8590 is `std::wstring_convert::from_bytes`.
+
 ## A library built from its own sources, second part: FreeType's switches, and functions with jump tables (2r-l34k, 2026-12-30)
 
 - **The build's options are readable from what is missing.** FreeType 2.9.1 here has FT_CONFIG_OPTION_DISABLE_STREAM_SUPPORT set and FT_CONFIG_OPTION_MAC_FONTS, FT_CONFIG_OPTION_GUESSING_EMBEDDED_RFORK and
