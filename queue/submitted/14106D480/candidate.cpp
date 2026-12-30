@@ -38,7 +38,7 @@ struct Message_0000000141141380
     }
     ~Message_0000000141141380()
     {
-        *(const void* volatile*)&pVtbl = g_00000001416E5810;
+        *(const void**)&pVtbl = g_00000001416E5810;
     }
     void MergeFrom(const Message_0000000141141380& from);   // 0x0000000141141380
 };
@@ -83,7 +83,8 @@ inline void Combine_14106D480(U64& nSeed, U64 nValue)
 void sub_000000014106D480(Map_14106D480* pMap, const Message_0000000141141380& tId)
 {
     Message_0000000141141380 tKey(tId);
-    Node_14106D480** ppBuckets = pMap->ppBuckets;
+    Node_14106D480** pFirst = pMap->ppBuckets;
+    Node_14106D480**& ppBuckets = pFirst;
     if (ppBuckets)
     {
         U64 nHash = 0;
@@ -91,7 +92,8 @@ void sub_000000014106D480(Map_14106D480* pMap, const Message_0000000141141380& t
         Combine_14106D480(nHash, Mix_14106D480(tKey.f_20));
         Node_14106D480** ppLink = &ppBuckets[nHash & (pMap->nBucketCount - 1)];
         Node_14106D480* pCur = *ppLink;
-        Node_14106D480* pNode = pCur;
+        Node_14106D480* pFound = pCur;
+        Node_14106D480*& pNode = pFound;
         if (pCur)
         {
             do
@@ -106,17 +108,23 @@ void sub_000000014106D480(Map_14106D480* pMap, const Message_0000000141141380& t
                 pCur = *ppLink;
             } while (pCur);
         }
-        // non-original: a use that leaves no code; it only weighs the values for the register allocator
-        { bool q_ = false; if (tKey.f_20) q_ = (pMap) != 0; if (q_) { for (int nOnce = 1; nOnce; --nOnce) {} } }
-        // non-original: a use that leaves no code; it only weighs the value for the register allocator
-        if (ppBuckets) { for (int nOnce = 1; nOnce; --nOnce) {} }
+        // non-original: an empty loop that leaves no code; it only weighs the values for the register allocator
+        bool bUsed = false;
+        if (tKey.f_20)
+            bUsed = pMap != nullptr;
+        if (bUsed)
+        {
+            for (int nOnce = 1; nOnce; --nOnce)
+            {
+            }
+        }
         if (pNode)
         {
             Node_14106D480* pNext = pNode->pNext;
             pNode->tValue.~Message_0000000141141380();
-            *(const void* volatile*)&pNode->tValue.pVtbl = g_000000014167F0C8;
+            *(const void**)&pNode->tValue.pVtbl = g_000000014167F0C8;
             pNode->tKey.~Message_0000000141141380();
-            *(const void* volatile*)&pNode->tKey.pVtbl = g_000000014167F0C8;
+            *(const void**)&pNode->tKey.pVtbl = g_000000014167F0C8;
             sub_0000000140B3AC60()->Free(pNode);
             *ppLink = pNext;
             --pMap->nSize;
