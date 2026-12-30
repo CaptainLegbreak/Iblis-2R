@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 15:41:58Z",
+  "released": "2026-12-30 16:00:53Z",
+  "reason": "6 bytes: the text's length in GetText (put end minus put start) sits in rax, rcx in the original; everything else is equal. Tried: thirty forms of GetText, returns by value, by reference and through the result pointer, both C++ standards, the permuter. The class with a novtable ~OutStream that stores its own table needs no volatile (worth using in the 0x14129xxxx family).",
+  "compiles": 15,
+  "distance": 6,
+  "last_problem": "sub_0000000141480DB0: 6 byte(s) differ, first at +0x1cc: ours 44 24 50 48 2b 44 24 48 / original 4c 24 50 48 2b 4c 24 48",
+  "best": true
+ }
+]
