@@ -6598,3 +6598,17 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - A one-byte difference in a jump's target: a statement belongs inside or outside the `if` (0x1400A58C0), or an empty loop between two loops (0x1405959A0, 0x140898BE0).
 - A std::deque in the image: copy MSVC's iterator shape (block index, `--end()`, the element in one expression) (0x141299850).
 - Compare the open functions with everything matched since the last look (opcode groups of four, registers and constants left out). Many leftovers got a solved neighbour in the meantime.
+
+## A library built from its own sources, second part: FreeType's switches, and functions with jump tables (2r-l34k, 2026-12-30)
+
+- **The build's options are readable from what is missing.** FreeType 2.9.1 here has FT_CONFIG_OPTION_DISABLE_STREAM_SUPPORT set and FT_CONFIG_OPTION_MAC_FONTS, FT_CONFIG_OPTION_GUESSING_EMBEDDED_RFORK and
+  FT_CONFIG_OPTION_INCREMENTAL off. A function that is 10% too long with whole calls the image doesn't have usually wants an option turned off, not a rewrite: cff_slot_load and load_truetype_glyph went from
+  300 instructions off to a dozen with the last one.
+- **Constant arguments make a second copy of a callee.** Where one call of a function passes constants, link-time code generation may inline that call alone: tt_loader_init with TRUE in TT_Load_Glyph
+  (0x140993FA0), FT_MulDiv with 64 in Ins_MUL (0x14099D630) and Ins_ISECT, Round_None in Ins_NROUND. Write an inline copy for that call and leave the other calls to the function itself.
+- **A static function in the unit whose address goes into a pointer member is called directly after a compare** (`cmp rax, <function>; jne`), once this compiler sees every candidate. The image doesn't have
+  those compares. Declare such functions only (`FT_F26Dot6 sub_...(...); // 0x...`) and take their addresses.
+- **A table that writes through pointers could change is loaded again; a `static const` one is not.** Pop_Push_Count had to stand in the unit with its values.
+- **Arguments read before the first store or after it** tell whether a helper took them by value: `stream->size = args->memory_size` after `stream->base = ...` is stored is no by-value argument.
+- **Jump tables end a function's code.** A script that compares up to the next symbol stops at the first table label in our object ($LN...) but reads the whole function from the image, so every distance is
+  wrong by the code after the first `jmp rcx`. Cut both at the table that an ADDR32NB relocation (or the displacement in the image) names. 92 open functions have such tables; two were equal all along.
