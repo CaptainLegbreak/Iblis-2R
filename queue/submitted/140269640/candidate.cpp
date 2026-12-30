@@ -1,38 +1,48 @@
 #include "D2Assert.h"
 
+
 typedef unsigned char uint8_t;
 
-struct D2MonStatsTxt
+typedef short Shorts3[3];
+
+struct Record_1400670E0
 {
     char unk0x000[0x3C];
-    uint8_t nMonStatsFlags[0x102 - 0x3C];   // 0x3C
-    short nMinHP[3];                        // 0x102
-    short nMaxHP[3];                        // 0x108
-    short nAC[3];                           // 0x10E
-    short nA1TH[3];                         // 0x114
-    short nA2TH[3];                         // 0x11A
-    short nS1TH[3];                         // 0x120
-    short nExp[3];                          // 0x126
-    short nA1MinD[3];                       // 0x12C
-    short nA1MaxD[3];                       // 0x132
-    short nA2MinD[3];                       // 0x138
-    short nA2MaxD[3];                       // 0x13E
-    short nS1MinD[3];                       // 0x144
-    short nS1MaxD[3];                       // 0x14A
+    uint8_t nFlags3C;                       // 0x3C
+    char unk0x03D[0x102 - 0x3D];
+    Shorts3 nMinHP;                         // 0x102
+    Shorts3 nMaxHP;                         // 0x108
+    Shorts3 nAC;                            // 0x10E
+    Shorts3 nA1TH;                          // 0x114
+    Shorts3 nA2TH;                          // 0x11A
+    Shorts3 nS1TH;                          // 0x120
+    Shorts3 nExp;                           // 0x126
+    Shorts3 nA1MinD;                        // 0x12C
+    Shorts3 nA1MaxD;                        // 0x132
+    Shorts3 nA2MinD;                        // 0x138
+    Shorts3 nA2MaxD;                        // 0x13E
+    Shorts3 nS1MinD;                        // 0x144
+    Shorts3 nS1MaxD;                        // 0x14A
     char unk0x150[0x160 - 0x150];
-    short nElMinD[3][3];                    // 0x160
-    short nElMaxD[3][3];                    // 0x172
-    short nElDur[3][3];                     // 0x184
+    Shorts3 nElMinD[3];                     // 0x160
+    Shorts3 nElMaxD[3];                     // 0x172
+    Shorts3 nElDur[3];                      // 0x184
     char unk0x196[0x1FC - 0x196];
 };
 
-struct D2MonLvlTxt
+// One value for each difficulty.
+struct Ints3
 {
-    int dwAC[2][3];                         // 0x00
-    int dwTH[2][3];                         // 0x18
-    int dwHP[2][3];                         // 0x30
-    int dwDM[2][3];                         // 0x48
-    int dwXP[2][3];                         // 0x60
+    int a[3];
+    const int& operator[](int n) const { return a[n]; }
+};
+struct Record_140265E50
+{
+    Ints3 dwAC[2];                          // 0x00
+    Ints3 dwTH[2];                          // 0x18
+    Ints3 dwHP[2];                          // 0x30
+    Ints3 dwDM[2];                          // 0x48
+    Ints3 dwXP[2];                          // 0x60
 };
 
 struct D2MonStatsInitStrc
@@ -42,8 +52,8 @@ struct D2MonStatsInitStrc
     int nAC;                                // 0x08
     int nTH;                                // 0x0C
     int nExp;                               // 0x10
-    int nA1MinD;                            // 0x14
-    int nA1MaxD;                            // 0x18
+    int nMinD;                              // 0x14
+    int nMaxD;                              // 0x18
     int nA2MinD;                            // 0x1C
     int nA2MaxD;                            // 0x20
     int nS1MinD;                            // 0x24
@@ -55,8 +65,8 @@ struct D2MonStatsInitStrc
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1180];
-    unsigned long long nMonLvlTxtRecordCount;   // 0x1180
+    char unk0x00[0x1148];
+    unsigned long long nMonLvlTxtRecordCount;   // 0x1148
 };
 
 struct D2DataTablesSlotStrc
@@ -65,65 +75,79 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141D259C0[];   // 0x0000000141D259C0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
-D2MonStatsTxt* sub_00000001400670E0(uint8_t nVersion, int nId);   // 0x00000001400670E0
-D2MonLvlTxt* sub_0000000140265E50(uint8_t nVersion, int nIndex);   // 0x0000000140265E50
+Record_1400670E0* sub_00000001400670E0(uint8_t nVersion, int nId);   // 0x00000001400670E0
+Record_140265E50* sub_0000000140265E50(uint8_t nVersion, int nIndex);   // 0x0000000140265E50
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_0000000141D259C0[nVersion].pDataTables;
+    return g_aDataTables[nVersion].pDataTables;
 }
 
-inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
+// a * b / d without an overflow. The two empty loops are non-original: they make no code and only settle which factor of the
+// products goes to which register; ordinary code was tried first (the wide products as casts, locals and helpers, if/else and
+// early returns, the overflow check as it is in the Debug build).
+inline int DATATBLS_ApplyRatio(int a, int b, int d)
 {
-    if (!nDivisor)
+    if (d == 0)
         return 0;
-
-    if (nValue > 0x100000)
+    if (a > 0x100000)
     {
-        if (nDivisor > (nValue >> 4))
-            return (int)((long long)nMultiplier * nValue / nDivisor);
-
-        return (int)((unsigned int)nMultiplier * (unsigned int)(nValue / nDivisor));
+        if (d > (a >> 4))
+        {
+            return (int)((long long)a * b / d);
+        }
+        else
+        {
+            for (int nNone = 0; nNone < 0; ++nNone) {}   // non-original, see above
+            return (a / d) * b;
+        }
     }
-
-    if (nMultiplier > 0x10000)
+    for (int nNone = 0; nNone < 0; ++nNone) {}   // non-original, see above
+    if (b > 0x10000)
     {
-        if (nDivisor > (nMultiplier >> 4))
-            return (int)((long long)nMultiplier * nValue / nDivisor);
-
-        return (int)((unsigned int)nValue * (unsigned int)(nMultiplier / nDivisor));
+        if (d > (b >> 4))
+        {
+            return (int)((long long)a * b / d);
+        }
+        else
+        {
+            return (b / d) * a;
+        }
     }
-
-    return (int)((unsigned int)nMultiplier * (unsigned int)nValue) / nDivisor;
+    return (a * b) / d;
 }
 
-#define MONSTATS_NORATIO(pRecord) ((pRecord)->nMonStatsFlags[0] & 4)
+#define MONSTATS_NORATIO(pRecord) ((pRecord)->nFlags3C & 4)
 
 // Fills the requested parts of a monster's stats (life, defense, experience, attack and elemental damage) for a
 // difficulty and level, scaled by monlvl unless the monster has NoRatio; experience first gets the bonus percent.
+// Why pMonStatsInit is __restrict: nothing else the function reads can overlap it. The function's address is taken nowhere in
+// the image, and each of its 18 calls passes the address of a local record in the caller's own stack frame: 0x1401CB018,
+// 0x1401CB5D7, 0x1401CC22D, 0x1401CCE92, 0x14035DAC5, 0x14038A6E1, 0x1403D6051, 0x1403D60E4, 0x1403D6177, 0x1403D638C,
+// 0x1403DB8B8, 0x1403DEC27, 0x14041267A, 0x140413DD1, 0x140C9CCC1, 0x140C9D014, 0x140C9D0A0 and 0x140C9D129. What it reads are
+// the two records that 0x1400670E0 and 0x140265E50 find in the loaded data tables, which lie on no stack.
 // 0x0000000140269640
-int DATATBLS_CalculateMonsterStatsByLevel(uint8_t nVersion, int nMonsterId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* pMonStatsInit, int nExpBonus)
+int DATATBLS_CalculateMonsterStatsByLevel(uint8_t nVersion, int nMonsterId, int nGameType, int nDifficulty, int nLevel, int nFlags, D2MonStatsInitStrc* __restrict pMonStatsInit, int nExpBonus)
 {
-    D2MonStatsTxt* pMonStatsTxtRecord = sub_00000001400670E0(nVersion, nMonsterId);
+    Record_1400670E0* pMonStatsTxtRecord = sub_00000001400670E0(nVersion, nMonsterId);
     if (!pMonStatsTxtRecord)
     {
         return 0;
     }
 
     const int nMaxLevel = (int)DATATBLS_GetDataTables(nVersion)->nMonLvlTxtRecordCount - 1;
-    D2MonLvlTxt* pMonLvlTxtRecord = sub_0000000140265E50(nVersion, nLevel < nMaxLevel ? nLevel : nMaxLevel);
+    const Record_140265E50* pMonLvlTxtRecord = sub_0000000140265E50(nVersion, nLevel < nMaxLevel ? nLevel : nMaxLevel);
     if (!pMonLvlTxtRecord)
     {
         return 0;
     }
 
-    nDifficulty = nDifficulty > 0 ? nDifficulty : 0;
-    nDifficulty = nDifficulty < 2 ? nDifficulty : 2;
+    nDifficulty = (nDifficulty > 0 ? nDifficulty : 0) < 2 ? (nDifficulty > 0 ? nDifficulty : 0) : 2;
 
-    const int bExpansion = nGameType != 0;
+    const int bExpansion = nGameType ? 1 : 0;
 
     if (nFlags & 1)
     {
@@ -156,7 +180,7 @@ int DATATBLS_CalculateMonsterStatsByLevel(uint8_t nVersion, int nMonsterId, int 
         short nExp = pMonStatsTxtRecord->nExp[nDifficulty];
         if (nExpBonus)
         {
-            nExp += DATATBLS_ApplyRatio(nExp, nExpBonus, 100);
+            nExp = nExp + DATATBLS_ApplyRatio(nExp, nExpBonus, 100);
         }
 
         if (MONSTATS_NORATIO(pMonStatsTxtRecord))
@@ -174,14 +198,14 @@ int DATATBLS_CalculateMonsterStatsByLevel(uint8_t nVersion, int nMonsterId, int 
         if (MONSTATS_NORATIO(pMonStatsTxtRecord))
         {
             pMonStatsInit->nTH = pMonStatsTxtRecord->nA1TH[nDifficulty];
-            pMonStatsInit->nA1MinD = pMonStatsTxtRecord->nA1MinD[nDifficulty];
-            pMonStatsInit->nA1MaxD = pMonStatsTxtRecord->nA1MaxD[nDifficulty];
+            pMonStatsInit->nMinD = pMonStatsTxtRecord->nA1MinD[nDifficulty];
+            pMonStatsInit->nMaxD = pMonStatsTxtRecord->nA1MaxD[nDifficulty];
         }
         else
         {
             pMonStatsInit->nTH = DATATBLS_ApplyRatio(pMonLvlTxtRecord->dwTH[bExpansion][nDifficulty], pMonStatsTxtRecord->nA1TH[nDifficulty], 100);
-            pMonStatsInit->nA1MinD = DATATBLS_ApplyRatio(pMonLvlTxtRecord->dwDM[bExpansion][nDifficulty], pMonStatsTxtRecord->nA1MinD[nDifficulty], 100);
-            pMonStatsInit->nA1MaxD = DATATBLS_ApplyRatio(pMonLvlTxtRecord->dwDM[bExpansion][nDifficulty], pMonStatsTxtRecord->nA1MaxD[nDifficulty], 100);
+            pMonStatsInit->nMinD = DATATBLS_ApplyRatio(pMonLvlTxtRecord->dwDM[bExpansion][nDifficulty], pMonStatsTxtRecord->nA1MinD[nDifficulty], 100);
+            pMonStatsInit->nMaxD = DATATBLS_ApplyRatio(pMonLvlTxtRecord->dwDM[bExpansion][nDifficulty], pMonStatsTxtRecord->nA1MaxD[nDifficulty], 100);
         }
     }
 
