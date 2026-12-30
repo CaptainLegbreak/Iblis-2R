@@ -5031,6 +5031,22 @@ matched in one to five compiles. How to work with it:
 - **A new object cleared field by field**: memset, or assignments in an inlined constructor called on the raw memory; placement new adds a null check.
 - **A child vector scanned from `mov rcx, [this]` after a store to another member**: pass the vector, not the owner, to the inlined loop (0x1401D8B30).
 
+## Monster behaviour functions: rolls, seeds and small layout switches (2r-l39k, 2026-12-30)
+
+- **The game's limited roll, exact**: `if (nMax <= 0) return 0; if (((unsigned int)nMax - 1) & nMax) return SEED_Roll(pSeed) % nMax; return SEED_Roll(pSeed) & (nMax - 1);` as a `__forceinline int`, where
+  `SEED_Roll` writes high, then low, through `*(unsigned int*)((char*)&nSeed + 4)` and `+ 0` and returns `pSeed->nLowSeed`. The unsigned test and the signed mask keep the two `lea r, [n-1]` apart. Every
+  percentage of a monster's think function goes through it with 100, and the coin of the random path type with 256 (0x140451B30, 0x1404476B0, 0x140453480).
+- **One roll of several in other registers than the original's** (0x140451B30, 2,711 bytes, stuck at 57 lines): the roll inside an inlined walk helper took `&pUnit->pSeed`; written with the function's own
+  `pSeed` at that one place, all of it fell into place.
+- **`mov rX, [target]; mov rY, [target+8]` with the second load after the next constant**: an inline helper that takes the target and reads `pTarget ? pTarget->dwUnitType : 6` and
+  `pTarget ? pTarget->dwUnitId : -1` into two locals, not the fields in the argument list (0x14036A470).
+- **A skill or list search that the original enters by a jump to its test**: after `p = pInfo->pFirst;` a null test of its own, `if (!p) return nullptr;`, before `while (p) { ... }` (0x14036A470).
+- **A pointer to the member vector first, then the value**: `PetStates* pStates = &pElement->tStates; const int nId = p->nState; Push(pStates, nId);` gives `lea rdi, [rax+8]` before the loads of the vector;
+  with the address in the argument list the first loads go through rax (0x14046E440).
+- **A list by one state or another**: `pList = Find(first); if (!pList) pList = Find(second); return pList;`, where Find's loop returns inside and nullptr at its end (0x140286DF0).
+- **`mov eax, -1` instead of a register that already holds it**: `if (!pUnit) return 0xFFFFFFFFu;` as an early return in an `unsigned int` getter (0x1401D4F30).
+- **remove_if and erase by hand**: remove_if with `pNext = pFirst + 1` before the test, then a separate source and target loop, with the end read once (0x14027A310).
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
