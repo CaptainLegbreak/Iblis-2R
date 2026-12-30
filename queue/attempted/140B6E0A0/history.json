@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140B6E0A0: ours is 2442 bytes, the original is 2411",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:45:10Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "the loop at the end as if + do/while brings it from 27 to 8 instructions",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "sub_0000000140B6E0A0: ours is 2415 bytes, the original is 2411"
  }
 ]

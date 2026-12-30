@@ -9,5 +9,16 @@
   "distance": 37,
   "last_problem": "Table_140EFFE70::GetValue: 40 byte(s) differ, first at +0xb: ours 26 48 c1 e0 04 48 03 41 / original 23 48 c1 e0 04 48 03 41",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:45:10Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "loop as do/while: the return of 0 is in front in the image",
+  "compiles": 1,
+  "distance": 24,
+  "last_problem": "Table_140EFFE70::GetValue: 24 byte(s) differ, first at +0xb: ours 2a 48 c1 e0 04 48 03 41 / original 23 48 c1 e0 04 48 03 41",
+  "best": true
  }
 ]

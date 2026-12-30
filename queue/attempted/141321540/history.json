@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000141321540+0x17: g_0000000141D21388 is marked 0x141d21388 but the original uses 0x1413221f0",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:49:36Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "the vtable load comes before the first global store in the image; ours sinks it behind the second",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000141321540+0x14: g_0000000141D21388 is marked 0x141d21388 but the original uses 0xd647a2a0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

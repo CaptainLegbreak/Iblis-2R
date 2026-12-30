@@ -30,5 +30,15 @@
   "distance": 17,
   "last_problem": "Owner_14109AF10::sub_000000014109AF10: 17 byte(s) differ, first at +0x5: ours 56 48 83 ec 30 4c 8b f1 / original 57 48 83 ec 30 4c 8b f9",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:45:10Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "loop as do/while leaves only the place of one saved register",
+  "compiles": 1,
+  "distance": 41,
+  "last_problem": "Owner_14109AF10::sub_000000014109AF10: 41 byte(s) differ, first at +0x5f: ours 48 89 6c 24 58 48 89 74 / original 4c 89 74 24 20 45 8b f4"
  }
 ]

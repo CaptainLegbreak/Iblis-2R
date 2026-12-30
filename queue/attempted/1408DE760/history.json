@@ -29,5 +29,15 @@
   "compiles": 5,
   "distance": 1002,
   "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:12:50Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "std:c++17: only the bucket address is in r13 in the image, rdi here",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
  }
 ]

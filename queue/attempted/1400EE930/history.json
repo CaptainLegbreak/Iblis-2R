@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001400EE930: ours is 431 bytes, the original is 429",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:18:19Z",
+  "released": "2026-12-30 11:52:34Z",
+  "reason": "the player's and the unit's coordinates don't share their slots as in the image (frame 0x40 against 0x30)",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001400EE930: ours is 436 bytes, the original is 429"
  }
 ]

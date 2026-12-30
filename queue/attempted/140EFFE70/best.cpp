@@ -32,11 +32,10 @@ float Table_140EFFE70::GetValue(unsigned char nRow, unsigned char nKey) const
 	unsigned int i = 0;
 	if (!nCount)
 		return 0.0f;
-	while (pValues[i].nKey != nWanted)
-	{
+	{  do { {
 		if (++i >= nCount)
 			return 0.0f;
-	}
+	}  } while (pValues[i].nKey != nWanted); }
 	return pValues[i].fValue;
 	return 0.0f;
 }
