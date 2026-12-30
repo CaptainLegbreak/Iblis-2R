@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:40:46Z",
+  "released": "2026-12-30 21:06:01Z",
+  "reason": "size right, order of stores differs; near source in docs/handoff/lane38b",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "Camera_1407E5BE0::Camera_1407E5BE0+0xf: g_00000001415C3590 is marked 0x1415c3590 but the original uses 0x14f7f6cf2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look"
+ }
+]
