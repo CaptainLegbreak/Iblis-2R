@@ -20,7 +20,7 @@ int sub_000000014072BE80(void* pContext, unsigned char* pVisited, short* pOrder,
     int nEdges = pGraph->pEdgeCount[nNode];
     for (int i = 0; i < nEdges; ++i)
     {
-        int nNext = pEdges[i];
+        short nNext = pEdges[i];
         if (nNext < nNodes && !(pVisited[nNext >> 3] & (1 << (nNext & 7))))
         {
             pOrder[nResult] = (short)nNext;
