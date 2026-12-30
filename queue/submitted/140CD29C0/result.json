@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD29C0",
+ "target": "sub_0000000140CD29C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1404DD490::DropUse, RefCount_1404DD490::Release, VLibrary_140CD29C0::?$Shared_140CD29C0::?$Shared_140CD29C0, VLibrary_140CD29C0::?$Shared_140CD29C0::~?$Shared_140CD29C0, VLibrary_140CD29C0::?$Shared_140CD29C0::Swap, VLibrary_140CD29C0::?$Shared_140CD29C0::operator=, VLibrary_140CD29C0::?$Shared_140CD29C0::Reset, VLibraryBody_140CD29C0::?$Shared_140CD29C0::~?$Shared_140CD29C0, ?0VLibraryBody_140CD29C0"
+ ],
+ "functions_verified": [
+  "0x0000000140CD29C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a7fafe1bfc8f5c0c6699c06c6d8be7b109af990e48f599ffe8a96ecababffbd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:15:48",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
