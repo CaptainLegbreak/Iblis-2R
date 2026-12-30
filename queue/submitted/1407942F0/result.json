@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407942F0",
+ "target": "sub_00000001407942F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LeadingZeros, AsFloat"
+ ],
+ "functions_verified": [
+  "0x00000001407942F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7a4522fef6a72abeee569c5f4c947b81cf62cfd93b53702ed931decbf80a90b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:39:01",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:28:39",
+   "released": "2026-12-14 04:35:42",
+   "reason": "constant shift arithmetic folded by our compiler but kept in the original; see NOTES.md",
+   "compiles": 12,
+   "distance": null,
+   "last_problem": "sub_00000001407942F0: ours ends after 112 bytes, but the original continues (next byte 6e)"
+  }
+ ]
+}
