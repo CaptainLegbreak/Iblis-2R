@@ -1,3 +1,60 @@
+// iblis: differs the same object under the type this unit uses
+// 0x1401666C0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1401666C0 {
+struct WidgetType {
+    unsigned char reserved[16];
+    WidgetType* parent;
+};
+struct Widget {
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual void slot2() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual void slot8() = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual WidgetType* type() = 0;
+};
+const char* sub_000000014008FF60(int); // 0x14008FF60
+struct UI;
+extern UI* g_0000000141E076A8; // 0x141E076A8
+Widget* sub_0000000140620140(UI*, const char*); // 0x140620140
+WidgetType* sub_000000014019C840(); // 0x14019C840
+
+
+// 0x1401666C0
+static __declspec(noinline) Widget* sub_00000001401666C0()
+{
+    if (!g_0000000141E076A8)
+        return nullptr;
+    Widget* child = sub_0000000140620140(g_0000000141E076A8, sub_000000014008FF60(1));
+    if (!child)
+        return nullptr;
+    WidgetType* expected = sub_000000014019C840();
+    for (WidgetType* type = child->type(); type; type = type->parent) {
+        if (type == expected)
+            return child;
+    }
+    return nullptr;
+}
+}
+
+// 0x140133DC0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_140133DC0 {
+extern void* g_0000000141DEBBA0;   // 0x0000000141DEBBA0
+// iblis: differs the same object, seen through the types this unit names
+
+
+// 0x0000000140133DC0
+static __declspec(noinline) void* sub_0000000140133DC0()
+{
+    return g_0000000141DEBBA0;
+}
+}
 struct WidgetType
 {
     char unk0x00[0x10];
@@ -9,6 +66,7 @@ struct GridSpot_1401DA6C0
     int nX;
     int nY;
 };
+struct UNIT;
 struct Widget
 {
     virtual void Slot0();
@@ -43,14 +101,15 @@ struct UI
     PanelGroup* group;                      // 0x0D0
 };
 extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
-Widget* sub_00000001401666C0(Widget* pWidget);   // 0x00000001401666C0
-void* sub_0000000140133DC0();   // 0x0000000140133DC0
-int IsA(void*,int);   // 0x000000014022CD00
+__forceinline Widget* call_1401666C0(Widget* a0) { return (Widget*)callee_1401666C0::sub_00000001401666C0(); }
+__forceinline void* call_140133DC0() { return (void*)callee_140133DC0::sub_0000000140133DC0(); }
+int ITEMSIsA(UNIT* pItem, int nItemType);   // 0x000000014022CD00
 Widget* sub_00000001405F7C10(Widget* pObject, const char* szName);   // 0x00000001405F7C10
-// iblis: differs the same object under the type this unit uses
+// iblis: differs the panel lookup returns a widget, used as one here; its own unit names only the entry
 WidgetType* sub_00000001406034D0();   // 0x00000001406034D0
 void sub_000000014019EC50(Widget* pPanel, bool bSecond);   // 0x000000014019EC50
 void sub_00000001406042F0(Widget* pWidget, int nButton);   // 0x00000001406042F0
+// iblis: differs the button handler of the base class: takes the widget and the button at this call
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
 {
@@ -66,21 +125,15 @@ inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
     return nullptr;
 }
 
-inline bool IsAnyCursor(void** pp) { *pp = sub_0000000140133DC0(); return IsA(*pp, 0x35) != 0; }
-struct Cur { void* p; bool bAny; };
-inline Cur GetCur() { Cur t; t.p = sub_0000000140133DC0(); t.bAny = IsA(t.p, 0x35) != 0; return t; }
-struct Ref { void* p; Ref(void* q) : p(q) {} bool Any() const { return IsA(p, 0x35) != 0; } };
-inline Ref GetR() { return Ref(sub_0000000140133DC0()); }
-inline bool IsAnyR(Ref t) { return IsA(t.p, 0x35) != 0; }
-inline bool IsAnyP(void* p) { return IsA(p, 0x35) != 0; }
-inline void* Set(void*& a, void* b) { a = b; return b; }
-struct UnitX { int n; };
 // A button of the pad over the inventory while an item is on the cursor: put it down in the grid or in a slot.
 // 0x00000001401DA6C0
 void sub_00000001401DA6C0(Widget* pWidget, int nButton)
 {
-    Widget* pPanel = sub_00000001401666C0(pWidget);
-    const unsigned long long nItem = (unsigned long long)sub_0000000140133DC0(); const bool bAny = IsA((void*)nItem, 0x35) != 0; void* pItem = (void*)nItem;
+    Widget* pPanel = call_1401666C0(pWidget);
+    // The cursor's item, kept as a handle.
+    const unsigned long long hItem = (unsigned long long)call_140133DC0();
+    const bool bAny = ITEMSIsA((UNIT*)hItem, 0x35) != 0;
+    UNIT* pItem = (UNIT*)hItem;
     if (g_0000000141E076A8->group->pFocus == pPanel && pItem && !bAny)
     {
         if (nButton == 1)
