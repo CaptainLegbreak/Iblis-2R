@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014145B6A0",
+ "target": "Block_14145B6A0::Block_14145B6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::TryAddRef, Shared::Shared, String::String, Message_14145B6A0::program, Counts::Counts, MakeName, Metrics_14145B6A0::Metrics_14145B6A0"
+ ],
+ "functions_verified": [
+  "0x000000014145B6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "df38299c3226d777d8cd3f6ce5a94fb22e12bacf4e0aa49d82141529f2833a91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:13:59",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
