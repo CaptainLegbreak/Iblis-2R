@@ -315,6 +315,10 @@ How it works:
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000141455110` argument 0 (rcx, the bucket's number). The verified body never reads it: it writes rcx (`lea rcx, [rbx+8]`) before any read.
   Of its four call sites, the one in 0x141454BD0 works the number out in rdx and never sets rcx after the call before it. In the other three (0x141452F70, 0x141453790, 0x141454D20) rcx is only the register the
   number was worked out in; nothing moves it there. With the entry 0x141454BD0 (328 bytes) is equal; the source, with 0 there, is in queue/attempted.
+- 2026-12-30 15:56, 2r-l34k, `question`: 0x140B6D820 (bzip2's mainSimpleSort, 1105 bytes) and 0x140B6DC80 (mainQSort3, 1041 bytes) are EQUAL with `__restrict` on one parameter, `budget`, and on nothing else. The image keeps `ptr[j-h]`
+  in r14d over the call of mainGtU, which decrements `*budget`; that is only right if the two never overlap. They can't: `budget` comes down unchanged from 0x140B6BC30, the only caller of the only caller, as the address of its own local (`lea rax,[rsp+60h]` at
+  0x140B6BCD9), and `ptr` is the allocated array of the state. I know that published source without `__restrict` was sent back for PCRE, so I have not submitted them: does this proof count? Sources: docs/handoff/lane34c/waiting/. mainSort (0x140B6E0A0, 2411 bytes)
+  follows from the same answer, and also needs argument 6 of 0x140B6DC80 dropped, on the stack, while that callee's body stands in the unit, which tools/stackargs.py doesn't try.
 - 2026-12-30, 2r-l38k, `question`: 0x1407A5CD0 (228 bytes) is EQUAL with `__restrict` on one local pointer, and I think the image proves it. Source: docs/handoff/lane38b/waiting/1407A5CD0.cpp.
   Its last loop, `for (; p < pEnd; ++p) *pOut++ = *p;`, is a call of memcpy in the image, with the trip count of the loop (`dec; shr 2; inc; shl 2`) as the length. I compiled that loop in fifteen forms with
   the project's switches: every form in which the compiler knows that the pointers don't overlap (`__restrict` on either one, a local array, two static arrays) becomes that call, and none of the others does. A hand-written
