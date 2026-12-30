@@ -20,5 +20,15 @@
   "distance": 1008,
   "last_problem": "sub_00000001404B1C90: ours is 144 bytes, the original is 136",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:38:10Z",
+  "released": "2026-12-30 11:38:18Z",
+  "reason": "waits for the entry 0x1409A2790 argument 5 in the dropped-argument table (request in verifier-requests.md); the store of it is the only difference",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_00000001404B1C90: ours is 144 bytes, the original is 136"
  }
 ]
