@@ -9,6 +9,10 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-30 22:20, 2r-l34k, `tool`: d80d927b33 on lane34c-table-padding, not merged. strip() in tools/ltcg.py writes the padding before a function's jump tables where the unit had none and the removals make it necessary
+  (the five lines that 2r-ai7z found, asked for on Dec 24 and 25 as well). It can't change a result that is EQUAL today: where the table is aligned already it writes nothing. tools/ltcg_padtest.py passes there (one EQUAL, one wrong offset stays
+  DIFF); tabletest, tailtest and push_test pass; unwindtest, layouttest and stackargs_test give the same output as on main. EQUAL with it, sources in docs/handoff/lane34c/waiting/: 0x14043BE40 (2,704 bytes), 0x1403B8420 (1,712), 0x140391F80 (929),
+  0x140283E90 (624), 0x14008FB30 (348). Merging needs your review and the owner's yes.
 - 2026-12-30 20:37, 2r-l34k, `argument` (build 91923): 0x000000014099FC40 argument 2 (r8, `maxContours` of FreeType 2.9.1`s tt_glyphzone_new). Its one call, 0x1409A0EBF in 0x1409A0B50, passes 0 in the published source and sets no r8; the body (submitted today) never reads it. With the entry 0x1409A0B50 (tt_size_init_bytecode, 1,391 bytes) is byte-equal. Source: `docs/handoff/lane34c/waiting/1409A0B50.cpp`.
 - 2026-12-30 16:52, 2r-l34k, `argument` (build 91923): 0x0000000140964FD0 argument 2 (r8, `ignore_width` of FreeType 2.9.1`s FT_Match_Size). Two call sites, 0x1409657AE in 0x140965710 and the tail jump 0x14097BFD3 in 0x14097BFD0 (which moves its own r8 to r9 first); neither sets it, and the matched body never reads it. With the entry 0x140965710 (FT_Request_Size, 294 bytes) is byte-equal. Source: `docs/handoff/lane34c/waiting/140965710.cpp`.
 - 2026-12-30 16:05, 2r-l34k, `ruling` by the owner, for 2r-c104 and every lane: **`__restrict` is allowed when the proof stands beside it** ("Allow with proof", 2026-12-30). It is in docs/handoff/verifier.md, section 5, with what
