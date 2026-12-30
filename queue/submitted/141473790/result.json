@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141473790",
+ "target": "sub_0000000141473790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Compare, Compare, operator<"
+ ],
+ "functions_verified": [
+  "0x0000000141473790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "362aac1a343e223e09b51605673ee84439f7deca0cdd07d1cbd406f6b738c675",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:14:53",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:05:23",
+   "released": "2026-12-17 02:11:11",
+   "reason": "189B versus199: native separately caches low32 B lengthESI across reverse memcmp while full64 remainsRDI; ours4savedregisters vs5; four structural compare variants documented.",
+   "compiles": 4,
+   "distance": 1010,
+   "last_problem": "sub_0000000141473790: ours is 187 bytes, the original is 199",
+   "best": true
+  }
+ ]
+}
