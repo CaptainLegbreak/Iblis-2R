@@ -4986,6 +4986,28 @@ matched in one to five compiles. How to work with it:
 - The empty loop `for (int nOnce = 1; nOnce; --nOnce) {}` at the start of an inlined constructor puts the loads and zeroes ahead of the stores (first seen in 0x14030A5B0, again in 0x1403C34B0).
 - `push_back(int(p->nId))` binds to the member itself; `const int nId = p->nId; push_back(nId);` gives the copy on the stack.
 
+## Curse skills, bone armor, psychic hammer (2r-l39k, 2026-12-30)
+
+- **Two `cmov`s of one compare, `mov ebx, 0; sub eax, d; cmp edi, d; cmovg ebx, eax`**, where ours subtracts in a copy: the getter's result goes into a `const` of its own, `const int nFirst = Get(..); int nValue = nFirst; if (nFirst > 0)`, and both
+  are written `nValue <= nDamage ? 0 : nValue - nDamage` and `nValue <= nDamage ? nDamage - nValue : 0` (0x140415B00).
+- **A six-turn loop with a 32-bit counter that ends in `jl`/`jge`, a walking pointer for two arrays 0x18 apart and `mov r8d, [diff + ptr]` with the difference on the stack**: an `int` index gives a 64-bit counter, an `unsigned int` one gives `jb`.
+  Walk pointers instead: `int* pValue = tArg.nAuraStatCalc; ... for (int i = 0; i < 6; ++i, ++pRecordStat, ++pValue, ++pRecordCalc) { pValue[-6] = ..; *pValue = Calc(*pRecordCalc) }` (0x140410790). If the difference comes out 0x18 off, start
+  the other pointer the same six places on (`pRecordCalc = p->dwAuraStatCalc + 6`, read `[-6]`, 0x14040FAC0).
+- **The two `lea`s of such a loop in the wrong order**: the pointer read first in the loop is set up first. Step the record's own pointer by the element size and read its member, `pWalk->wAuraStat[0]`, and that `lea` comes second (0x14040FAC0).
+- **`mov ebx, [flag]` at the loop's end and `cmovne ebx, 1; mov [flag], ebx` inside**: `int bUpdate = tArg.bFlag;` as the first line of the loop body, set, then written back (0x14040FAC0).
+- **A struct that is needed by one part only, with the stack slots of the parts before it shared**: put the struct and everything after it in a block of its own (0x14040FAC0).
+- **The game pointer and another parameter have their saved registers swapped**: send one of the calls that takes `pGame->nItemsTxtVersion` through a small inline helper with the version as a byte parameter, and copy the last argument into a local
+  just before the call in the loop (0x14040FAC0).
+- **SUNIT_GetTargetUnit has a path getter of its own**: `D2UnitStrc* pTarget = PATH_GetTarget(pUnit->pDynamicPath); if (pTarget == pUnit) return nullptr; return pTarget;` with `PATH_GetTarget` testing the path for null. It gives one register for path
+  and target and one shared null exit (0x1403FC180, 0x140412E70).
+- **min of max**: `D2_Min(nLevel > 1 ? nLevel : 1, nMax)` through reference templates differs from the plain `(n > 1 ? n : 1) < m ? (n > 1 ? n : 1) : m`; the plain one gave the two bare `cmov`s (0x1403FC180).
+- **An unused parameter that keeps a home slot ours doesn't have**: read it into a value that nothing uses, `const T* pUnused = pParam; pUnused;`, which frees the slot. An optional's constructor sets the flag first and the value in its body (0x1403C2E30).
+- **`std::none_of` with a by-reference lambda, and a parameter boxed in a one-member class**; copy the captured parameter to a local first inside the lambda (0x1403C53B0).
+- **A stack argument loaded early**: declare the last one `long long` and narrow it into a local at the top (0x1403E1580).
+- **One register for the `-1` of both the unit id and the class id getters**: both return `unsigned int` and `-1` (0x140396C90).
+- **The unit moved into `rcx` before a client getter's type test**: `if (UNITS_GetUnitType(pUnit) != 0) return nullptr;` (0x140395750).
+- **A 2-D `extern` array isn't tied to its marker**: use a struct with an inner array. DATATBLS getters used twice want `__forceinline` (0x140423860).
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
