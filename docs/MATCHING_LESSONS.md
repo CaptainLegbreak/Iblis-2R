@@ -5047,6 +5047,28 @@ matched in one to five compiles. How to work with it:
 - **`mov eax, -1` instead of a register that already holds it**: `if (!pUnit) return 0xFFFFFFFFu;` as an early return in an `unsigned int` getter (0x1401D4F30).
 - **remove_if and erase by hand**: remove_if with `pNext = pFirst + 1` before the test, then a separate source and target loop, with the end read once (0x14027A310).
 
+## The skill level cap in plain source, and more on monster behaviour (2r-l39k, 2026-12-30)
+
+- **The skill level cap needs no volatile** (`cmp r,[max]; jl; mov r,[max]`, table at +0x14E0). 0x14043F140 has it twice and came out equal, without `D2R/SkillLevel.h`, from the
+  source the Debug build shows. All three parts matter:
+  1. Min and Max are macros that name their arguments twice: `#define D2_MAX(a, b) ((a) > (b) ? (a) : (b))`, `#define D2_MIN(a, b) ((a) < (b) ? (a) : (b))`,
+     `return D2_MIN(D2_MAX(nLevel, 0), DATATBLS_GetMaxLevel(UNITS_GetVersion(pUnit), 0));`
+  2. The limit comes from a `__forceinline DATATBLS_GetMaxLevel(version, class)`, so the table getter's assert is there twice too. The original keeps the second one in places
+     (`jl; dec cl; cmp cl,2; ja; mov r,[max]`): 0x140185280, 0x140306390, 0x140318D70, 0x1403532C0, 0x1403695F0, 0x14036C9D0, 0x1403FF640, 0x14043FD20, 0x140466510,
+     0x140C1CE40, 0x140C517D0, 0x140C54310 are open and have it.
+  3. The getter reads the limit through the table's `operator[]`, which returns a reference: `(*pTable)[0].aMaxLevels[nClass]` with `struct { Row* pRows; size_t nRows; }` at
+     +0x14E0. With a plain `int*` the compiler reads the limit once and keeps it in a register.
+- **An argument that is a constant beside a zero**: `xor edx,edx; mov r8d,-1` instead of `lea r8d,[rdx-1]` means the callee's parameter is `unsigned int` (0x14043F140).
+- **Look for a spawn point** (0x14045E510): the Debug build's 0x140D8C3A0 is inlined whole; make it `__forceinline`, roll with the room's seed at +0xA0, take the room's eight ints at
+  +0x80 by one struct copy. The behaviour's early exits must be nested (`if (near) { if (...) { ...; return; } if (...) { ... } } Idle(...)`) with one Idle at the end: with an Idle in
+  every exit the game pointer keeps a register over the loop and everything moves.
+- **`unsigned char` version passed on with no second `movzx`**: the record check takes a `short` id and tests `nId < 0` first, `if (nId < 0 || nId >= count) return -1;` (0x14045E510).
+- **Finding an AI command** (Anya 0x14046B500, 0x14046AF10): get the AI control from its own inline getter with early returns; written out in the search, two registers change places.
+- **Only the order of the cold blocks differs**: hold the thing in a small object whose destructor does the work (0x14046E440, `ScopeObject`).
+- **A local whose address goes to a pure function stays in a register over the call** when that function is declared `__declspec(noalias)` and really is pure (0x1403BACE0, in 0x140465E60).
+- **-1 kept in a register outside a loop**: `UNITS_GetClassId` as `unsigned int` with the early return `if (!pUnit) return 0xFFFFFFFFu;` (0x14046AAE0).
+- **Stat lists searched by flag, null held as a register at the end of the loop**: a separate inline `FindFlag(pFirst, nFlag)`, called after two separate early returns (0x140461680).
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
