@@ -39,5 +39,15 @@
   "compiles": 18,
   "distance": 1021,
   "last_problem": "ITEMMODE_UseBookOrScroll: ours is 581 bytes, the original is 560"
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:06:38Z",
+  "released": "2026-12-30 12:06:45Z",
+  "reason": "tool case; the complete source stands in NOTES.md",
+  "compiles": 18,
+  "distance": 1021,
+  "last_problem": "ITEMMODE_UseBookOrScroll: ours is 581 bytes, the original is 560"
  }
 ]
