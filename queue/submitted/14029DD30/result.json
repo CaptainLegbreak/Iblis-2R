@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014029DD30",
+ "target": "sub_000000014029DD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Load"
+ ],
+ "functions_verified": [
+  "0x000000014029DD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "59d89b80d28a7a5c6d347b36b3ef799d275180de137dd6c86ed3387db973264d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:50:31",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:09:48",
+   "released": "2026-12-17 10:14:13",
+   "reason": "285B/21diff: nativeother.active CMP before outputpublication; cachedbool adds2B, distinctrealLoad/nonLoad publicationarms285/31swapNVroles. Both load sequences fully recovered.",
+   "compiles": 3,
+   "distance": 21,
+   "last_problem": "sub_000000014029DD30: 31 byte(s) differ, first at +0x1d: ours f8 48 8b da 0f b6 f1 0f / original d8 48 8b fa 0f b6 f1 0f",
+   "best": true
+  }
+ ]
+}
