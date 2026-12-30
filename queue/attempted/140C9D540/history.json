@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:55:40Z",
+  "released": "2026-12-30 20:40:24Z",
+  "reason": "6 bytes off: order of two subtractions, near source in docs/handoff/lane38b",
+  "compiles": 19,
+  "distance": 6,
+  "last_problem": "sub_0000000140C9D540: ours is 389 bytes, the original is 422",
+  "best": true
+ }
+]
