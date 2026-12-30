@@ -29,5 +29,15 @@
   "compiles": 21,
   "distance": 1004,
   "last_problem": "sub_0000000140248AB0: ours is 103 bytes, the original is 96"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:39:32Z",
+  "released": "2026-12-30 11:40:24Z",
+  "reason": "the loop is entered by a jump to its test at the bottom (profile layout); std:c++17, every loop form and /O settings give the same as before; the Debug twin listed for it is another function",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_0000000140248AB0: ours is 100 bytes, the original is 96"
  }
 ]
