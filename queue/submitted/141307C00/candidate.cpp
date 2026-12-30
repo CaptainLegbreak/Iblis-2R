@@ -42,13 +42,6 @@ struct Owner_141307C00
     char aLock[0x28];                       // 0x1C8
 };
 
-struct Lock_141307C00
-{
-    _RTL_CRITICAL_SECTION* pSection;
-    explicit Lock_141307C00(_RTL_CRITICAL_SECTION* p) : pSection(p) { EnterCriticalSection(pSection); }
-    ~Lock_141307C00() { LeaveCriticalSection(pSection); }
-};
-
 struct Handle_141307C00
 {
     char unk00[8];
@@ -63,11 +56,16 @@ bool Handle_141307C00::sub_0000000141307C00()
     Owner_141307C00* p = pOwner;
     if (!p || !p->bActive)
         return false;
-    Lock_141307C00 tLock((_RTL_CRITICAL_SECTION*)p->aLock);
-    if (!p->pSource || !p->bActive)
+    _RTL_CRITICAL_SECTION* const pLock = (_RTL_CRITICAL_SECTION*)p->aLock;
+    EnterCriticalSection(pLock);
+    if (p->pSource && p->bActive)
+    {
+        p->tCallback.Get()->Invoke(p->pSource->GetFirst(), p->pSource->GetSecond());
+        Source_141307C00* pSource = p->pSource;
+        pSource->Seek(pSource->GetSecond());
+        LeaveCriticalSection(pLock);
         return true;
-    p->tCallback.Get()->Invoke(p->pSource->GetFirst(), p->pSource->GetSecond());
-    Source_141307C00* pSource = p->pSource;
-    pSource->Seek(pSource->GetSecond());
+    }
+    LeaveCriticalSection(pLock);
     return true;
 }
