@@ -2,14 +2,15 @@
 // reads the inventory panel's mode from the settings map and builds UTF-8 text.
 #include <cstring>
 
-struct StringView_1401A9400
+struct StringView_0000000140077380
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
 struct String_1400357E0
 {
-    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    // noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+    __declspec(noalias) String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 struct ItemData_1401D3970
 {
@@ -60,12 +61,14 @@ struct Map_1401D3970
     }
 };
 extern Map_1401D3970* g_0000000141E076B0;   // 0x0000000141E076B0
+// iblis: differs the settings map, which this function searches inline
 extern void* g_00000001419018F8;   // 0x00000001419018F8
 
-void* sub_0000000140477C70(unsigned short wKey, void* pDefault);   // 0x0000000140477C70
-void* sub_0000000140477D70(const StringView_1401A9400* pName);   // 0x0000000140477D70
-char* sub_000000014008C9F0(char* szText, int nColor);   // 0x000000014008C9F0
-int sub_000000014014C520(D2UnitStrc* pItem, unsigned char bPlayerItem, int* pSetIndex, char* szName, bool bShop);   // 0x000000014014C520
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals and fields alone.
+__declspec(noalias) void* sub_0000000140477C70(unsigned short wKey, void* pDefault);   // 0x0000000140477C70
+__declspec(noalias) const char* StrGetStringByKey(const StringView_0000000140077380& tName);   // 0x0000000140477D70
+__declspec(noalias) char* sub_000000014008C9F0(char* szText, int nColor);   // 0x000000014008C9F0
+__declspec(noalias) int NPCMENU_GetTradeCostText(D2UnitStrc* pItem, unsigned char bPlayerItem, int* pSetIndex, char* szName, bool bShop);   // 0x000000014014C520
 
 inline const char* D2LANG_GetStringFromTblIndex(unsigned short nIndex, void* pDefault)
 {
@@ -106,8 +109,8 @@ void sub_00000001401D3970(String_1400357E0* pText, D2UnitStrc* pItem, unsigned c
     if (!pItem)
         return;
 
-    StringView_1401A9400 view = { "newline", 7 };
-    const char* szNewline = (const char*)sub_0000000140477D70(&view);
+    StringView_0000000140077380 view = { "newline", 7 };
+    const char* szNewline = StrGetStringByKey(view);
     const int nMode = GetSettingInt_1401D3970(0x838E27F92C679132ull);
     const bool bShop = nMode == 3;
     char szText[0x400];
@@ -120,7 +123,7 @@ void sub_00000001401D3970(String_1400357E0* pText, D2UnitStrc* pItem, unsigned c
 
     memset(szText, 0, sizeof(szText));
     int nSetIndex;
-    if (sub_000000014014C520(pItem, bPlayerItem, &nSetIndex, szText, bShop))
+    if (NPCMENU_GetTradeCostText(pItem, bPlayerItem, &nSetIndex, szText, bShop))
     {
         if (szText[0])
         {
