@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:21:19Z",
+  "released": "2026-12-30 15:21:31Z",
+  "reason": "All but one block is equal: in the inlined QUESTS_SetGlobalState the bit set takes other registers (original: index rax, byte rdx, buffer r8, table rcx, or [rdx+r8]; ours: index r9, byte r8, buffer rdx, table rax). About 1500 forms of the set/get helpers tried, all give one of two colourings. Debug twin 0x140EA0810.",
+  "compiles": 10,
+  "distance": 1058,
+  "last_problem": "sub_00000001403B47F0: ours is 1707 bytes, the original is 1643",
+  "best": true
+ }
+]
