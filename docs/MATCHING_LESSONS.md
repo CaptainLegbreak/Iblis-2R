@@ -6421,3 +6421,30 @@ Four passes over some 3,500 released sources, each with one kind of change. What
 - **An unproven `xor edx,edx` or no store at `[rsp+20h]`** isn't a reason to give up: try the entry in a local copy of build/ltcg_dropped_args.json, put the table back, and ask for it (the bodies of 0x140B9B2D0, 0x1408BDD90).
 - **With dropped arguments, judge a variant with match.py**, not with a score that counts instructions.
 - The scheduler works differently with `// iblis: eh:sc`: when the original has no handler, leave the line out even if the score is worse for a while (0x14084F2F0: 26 off with it, equal without).
+
+## Slots, registers and guards from the item, save and text units (2r-l41k, 2026-12-30)
+
+- **A verified callee's body in the unit also tells the compiler that it keeps no pointer.** Then the locals whose addresses
+  it gets share one stack slot, inside a loop too (0x1400C5940), and the /GS cookie goes when the callee fills a local struct
+  (0x14023F460, 0x140240590). Without `static` where the unit always passes a local: a `static` body is compiled for its one
+  caller and changes (0x14023E110 was 8 bytes longer).
+- **A scope guard is a lambda in a `Finally()` object**, and what it captures by reference and by value decides the
+  registers: `[&pGame, pItem]` in 0x1402C8760.
+- **A pointer handed on through a class with its own copy constructor** settled two swapped registers (0x1400C4B90). As a
+  counterpart, a result held in a small struct and used through a reference gave eax (0x1400C5390).
+- **One more level of inlined helper changes the weights**, and with them which local gets the better register:
+  0x14024A1E0 needed the getter that takes the entry, looks up the record and calls the clamp.
+- An argument read into a `const` local before the call sets the order of the two loads (`const int nClassId = pItem->dwClassId;`,
+  0x14023F460).
+- A bitfield word that is read once while another pointer is written between: a copy of the state, changed and written back
+  (0x140B4F820).
+- A parameter that the link knew the value of keeps its home slot: `mov [rsp+0x10],rdx` at the top and then a local there. Give
+  the parameter a struct type and write the local into it (0x1400C4B90).
+- `__declspec(noalias)` on the callee that gets a local's address lets that local share its slot with another (0x1402D0EA0) and
+  keeps fields in registers across the call (0x140355A30).
+- An empty destructor on an optional or scope object fixes the order of the cold assert blocks (0x14023A530, 0x1402D0EA0).
+- `new (p) T()` with default member initialisers on the pointers gives the zeroing member by member, then the constructor's
+  own stores (0x14023A530).
+- A seed roll that returns the whole 64-bit product beside a limited roll that returns unsigned, rolled in both branches
+  (0x1402855B0).
+- A one-member struct for a code value fixes its register (0x14022F0B0).
