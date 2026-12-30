@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014147FC10",
+ "target": "Registry_14147F720::sub_000000014147FC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, Move, Length, String_0000000140B472D0::String_0000000140B472D0, String_0000000140B472D0::~String_0000000140B472D0, CW2AEX::CW2AEX, ??BCW2AEX@@QEBAPEADXZ, CW2AEX::~CW2AEX, CA2WEX::CA2WEX, ??BCA2WEX@@QEBAPEA_WXZ, CA2WEX::~CA2WEX, MakeWide, MakeText, Widen, Narrow"
+ ],
+ "functions_verified": [
+  "0x000000014147FC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3c3f0d6bc9286b36d3a69710a896a3b1e97e97f6263268d54c0d523e1ccea3f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:34:15",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
