@@ -49,5 +49,15 @@
   "distance": null,
   "last_problem": "the bytes match, but _ReadWriteBarrier() is still written into IncrefNz(), which the rules refuse (docs/handoff/verifier.md, section 5). Try std::atomic for the use count: the lock cmpxchg on the same field at 0x14057D298 proves it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:28:28Z",
+  "released": "2026-12-30 11:30:05Z",
+  "reason": "without the barrier one move is left: the save of rsi comes before the load of the use count, ours after it (atomic, interlocked and plain forms all tried)",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "sub_000000014057D210: 11 byte(s) differ, first at +0x76: ours 8b 47 08 48 89 b4 24 70 / original 48 89 b4 24 70 01 00 00"
  }
 ]
