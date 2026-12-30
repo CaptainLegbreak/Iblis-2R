@@ -1,5 +1,3 @@
-extern "C" void* memset(void* pDst, int nValue, unsigned long long nSize);
-
 struct State_14012DB00
 {
     unsigned char _unk0x00[1];
@@ -30,7 +28,17 @@ struct Owner_140C90490
     long long nListeners;               // 0x60
 };
 
-// Resets every enabled listener, then clears the shared state block (its size checked against wrapping).
+// The bytes of the shared state block.
+struct Bytes_140C90490
+{
+    unsigned long long nBytes;
+    unsigned char* pBytes;
+
+    unsigned char* begin() const { return pBytes; }
+    unsigned char* end() const { return pBytes + nBytes; }
+};
+
+// Resets every enabled listener, then clears the shared state block.
 // 0x0000000140C90490
 void sub_0000000140C90490(Owner_140C90490* pOwner)
 {
@@ -40,10 +48,6 @@ void sub_0000000140C90490(Owner_140C90490* pOwner)
         if ((*ppListener)->bEnabled)
             (*ppListener)->Reset();
     }
-    unsigned long long nSize = g_00000001418FC7C0;
-    char* pBegin = reinterpret_cast<char*>(g_00000001418FC7B8);
-    char* pEnd = pBegin + nSize;
-    unsigned long long nClear = pBegin > pEnd ? 0 : nSize;
-    if (nClear)
-        memset(pBegin, 0, nClear);
+    for (unsigned char& nByte : Bytes_140C90490{ g_00000001418FC7C0, reinterpret_cast<unsigned char*>(g_00000001418FC7B8) })
+        nByte = 0;
 }
