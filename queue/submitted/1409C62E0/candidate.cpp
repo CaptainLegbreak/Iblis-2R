@@ -1,4 +1,5 @@
 extern const unsigned int g_0000000141590210[];   // 0x0000000141590210
+extern const unsigned int g_000000014158EB30[];   // 0x000000014158EB30
 
 // The two verified callees, kept in this unit so that the compiler knows which registers they leave alone, as the link did.
 // 0x00000001409EE480
@@ -203,19 +204,22 @@ struct Extent_1409C6450
     unsigned int nHeight;                   // 0x04
     unsigned int nDepth;                    // 0x08
 };
-struct Place_1409C6450
+// Where the texels lie in a buffer, and which box of which image they are.
+struct CopyRegion_1409C6160
 {
-    unsigned int nSlice;                    // 0x00
-    unsigned int nMip;                      // 0x04
-    unsigned int nX;                        // 0x08
-    unsigned int nY;                        // 0x0C
-    unsigned int nZ;                        // 0x10
+    unsigned int nOffset;                   // 0x00
+    unsigned int nRowPitch;                 // 0x04
+    unsigned int nSlice;                    // 0x08
+    unsigned int nMip;                      // 0x0C
+    unsigned int nX;                        // 0x10
+    unsigned int nY;                        // 0x14
+    unsigned int nZ;                        // 0x18
+    Extent_1409C6450 tSize;                 // 0x1C
 };
-struct CopyRegion_1409C6450
+struct Buffer_1409C6160
 {
-    Place_1409C6450 tFrom;                        // 0x00
-    Place_1409C6450 tTo;                          // 0x14
-    Extent_1409C6450 tSize;                       // 0x28
+    void* pVtable;                          // 0x00
+    void* pResource;                        // 0x08
 };
 // A box of texels, and one image of a texture, as Direct3D 12 lays them out.
 struct Box_1409C6450
@@ -234,7 +238,15 @@ struct CopyLocation_1409C6450
     union
     {
         unsigned int nSubresource;          // 0x10
-        unsigned long long aFootprint[4];
+        struct
+        {
+            unsigned long long nOffset;     // 0x10
+            unsigned int nFormat;           // 0x18
+            unsigned int nWidth;            // 0x1C
+            unsigned int nHeight;           // 0x20
+            unsigned int nDepth;            // 0x24
+            unsigned int nRowPitch;         // 0x28
+        } tFootprint;
     };
 };
 struct CommandList_1409C6450
@@ -279,35 +291,33 @@ struct Context_1409C6450
     char aUnknown38[0x40 - 0x38];
     void* pPending;                         // 0x40
 
-    void CopyTexture(Texture_1409C6450* pFrom, Texture_1409C6450* pTo, const CopyRegion_1409C6450& tRegion);
+    void CopyBufferToTexture(Buffer_1409C6160* pFrom, Texture_1409C6450* pTo, const CopyRegion_1409C6160& tRegion);
 };
 
-// Records a copy of a box of texels from one texture to another.
+// Records a copy of a box of texels from a buffer to a texture.
 // 0x00000001409C62E0
-void Context_1409C6450::CopyTexture(Texture_1409C6450* pFrom, Texture_1409C6450* pTo, const CopyRegion_1409C6450& tRegion)
+void Context_1409C6450::CopyBufferToTexture(Buffer_1409C6160* pFrom, Texture_1409C6450* pTo, const CopyRegion_1409C6160& tRegion)
 {
     if (pPending)
         sub_00000001409C5EB0(this);
-    const unsigned char nFormat = pFrom->GetFormat();
+    const unsigned char nFormat = pTo->GetFormat();
     Extent_1409C6450 tSize = tRegion.tSize;
     RoundToBlocks(nFormat, tSize.nWidth, tSize.nHeight);
 
     CopyLocation_1409C6450 tSource;
     tSource.pResource = pFrom->pResource;
-    tSource.nType = 0;
-    tSource.nSubresource = pFrom->GetSubresource(tRegion.tFrom.nSlice, tRegion.tFrom.nMip);
+    tSource.nType = 1;
+    tSource.tFootprint.nOffset = tRegion.nOffset;
+    tSource.tFootprint.nFormat = g_000000014158EB30[nFormat];
+    tSource.tFootprint.nWidth = tSize.nWidth;
+    tSource.tFootprint.nHeight = tSize.nHeight;
+    tSource.tFootprint.nDepth = tSize.nDepth;
+    tSource.tFootprint.nRowPitch = tRegion.nRowPitch;
 
     CopyLocation_1409C6450 tTarget;
     tTarget.pResource = pTo->pResource;
     tTarget.nType = 0;
-    tTarget.nSubresource = pTo->GetSubresource(tRegion.tTo.nSlice, tRegion.tTo.nMip);
+    tTarget.nSubresource = pTo->GetSubresource(tRegion.nSlice, tRegion.nMip);
 
-    Box_1409C6450 tBox;
-    tBox.left = tRegion.tFrom.nX;
-    tBox.top = tRegion.tFrom.nY;
-    tBox.front = tRegion.tFrom.nZ;
-    tBox.right = tRegion.tFrom.nX + tSize.nWidth;
-    tBox.bottom = tRegion.tFrom.nY + tSize.nHeight;
-    tBox.back = tRegion.tFrom.nZ + tSize.nDepth;
-    pCommands->CopyTextureRegion(&tTarget, tRegion.tTo.nX, tRegion.tTo.nY, tRegion.tTo.nZ, &tSource, &tBox);
+    pCommands->CopyTextureRegion(&tTarget, tRegion.nX, tRegion.nY, tRegion.nZ, &tSource, nullptr);
 }
