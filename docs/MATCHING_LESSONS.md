@@ -6244,3 +6244,22 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **Saved registers restored in the middle of the last instructions**, and a zeroed block written as one store for each eight bytes: the work stands in inline helpers that test the pointer each time
   (`GetFirst(p)`, `SetFirst(p, e)`, `GetType(p)`), with a real `memset` (0x1402EB720).
 - **Three class-size stores, `x / y` of two float pairs**: a plain struct of two floats returned by value from the conversion and from `operator/`, without constructors, gives the original's xmm registers (0x1400A0CD0).
+
+## From the Debug twins of 440 to 520 bytes (2r-l33k, 2026-12-30)
+- **A struct parameter that is read again after calls, with its fields kept or read again from memory** (`movzx ecx, [r13+1]` after the call although nothing was spilled): the source takes the struct
+  **by value** (more than 8 bytes, so a pointer to a private copy arrives) and hands its address on. No `__restrict` needed (0x140243820; the same lets a store move past the read of a field in 0x14006F800).
+- **A static known body** (`python3 contrib/known.py VA cand.cpp`) for a class with a constructor: keep the class in an unnamed namespace (it needs no linkage to give its registers away) and declare the global
+  it copies from outside, under a type of its own with the same alignment, then cast (0x140C76380).
+- **A single iteration loop that stays in the source** (`for (int i = 0; i < 1; ++i) {}`) keeps two values apart: the subtraction before the `*100` of a time (0x140754B00, 0x1412E5DA0), the size worked out before the
+  allocator's table is read (0x1400717C0), an argument read before the test of the next one in an inlined body (0x1403381C0), the order in which many arguments are read (0x14047A970). Mark it non-original.
+- **`mov [p+20h], r8` before `mov rbx, [p+28h]`** when a shared pointer is assigned from a weak one: store the object in both arms (`if (!pRep || pRep->Lock()) to.p = p; else to.p = nullptr;`), then swap the counts (0x140C26350).
+- **An unused pointer parameter that the original still stores in its home slot**: an empty inline `KeepHomeSlot(const void* const&)` called with the pointer cast to another type; without the cast nothing is stored (0x140C26350, 0x1406F1C60).
+- **Two `StringView` keys in the same stack slot**: one local, assigned again (`tKey = StringView("...")`), not two locals and not two calls of a helper (0x1401F2EC0).
+- **Flags tested from the byte that holds the bit** (`test byte [p+25h], 80h; je`): `*reinterpret_cast<const int*>(pFlags + (n >> 3)) & (1 << (n & 7))` (0x14037AD80).
+- **Room or widget coordinates through `movd; psrldq`**: getters that test the pointer for null (0x1402ED220, 0x1402ECF60).
+- **A search loop compared with signed jumps** (`jl`, `jge` on pointers): compare the addresses as `long long` (0x14006F800, 0x140131090).
+- **SSE registers of small vectors**: a `Vec2` class with a two-float constructor and `{ a.x + b.x, a.y + b.y }` returns, not member by member (0x1400D5020).
+- **`-1` for a missing object**: `int n = -1; if (p) n = p->id; return n;` where the ternary gives a cmov.
+- **A variable used for a second value** takes the original's register: the text that is found goes into the name's variable (0x1400671E0).
+- **A 20-byte entry without a stack cookie**: give the struct a constructor; as a plain struct of integers it draws one (0x1400717C0).
+- **A dropped fifth argument before a tail call** can't be judged yet: without the argument our compiler jumps, and tools/stackargs.py refuses (0x140090420, callee 0x140125EE0).
