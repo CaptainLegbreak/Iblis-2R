@@ -150,8 +150,10 @@ static __forceinline UNIT* Call_sub_000000014006B290(int a0) { return (UNIT*)sub
 static __forceinline void* sub_000000014040F460(int a0, int a1, int a2, void* a3, int a4) { return (void*)(unsigned long long)dbg_14040F460::sub_000000014040F460(a0, a1, a2, (void*)a3, a4); }
 static __forceinline int StatsGetCurrentStat(void* a0, int a1, unsigned short a2) { return dbg_140912380::StatsGetCurrentStat((dbg_140912380::UNIT*)a0, a1, (unsigned short)a2); }
 
-// non-original: __restrict stands for what link-time code generation knew: the only caller (0x1401CBD30) passes the
-// addresses of two different locals of its own, so the two values never overlap.
+// non-original: `__restrict` on the low value says what link-time code generation knew. Proof that nothing else here overlaps it: the function
+// has one call, 0x1401CC5CD in 0x1401CBD30, and its address is taken nowhere in the image. That call passes the addresses of two separate
+// 4-byte locals of the caller, [rsp+68h] and [rsp+6Ch]. The caller hands these addresses only to this function and to its twin right
+// beside it (0x1401CC5B9 and 0x1401CC5CD), and neither keeps them, so the skill text's object and the callees can't reach them.
 // 0x00000001401C0000
 void sub_00000001401C0000(Object_14084D8D0* pArg1, int* __restrict pArg2, int* pArg3)
 {
