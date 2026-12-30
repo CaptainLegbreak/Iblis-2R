@@ -182,6 +182,11 @@ static __declspec(noinline) Bool sub_0000000140B6D5B0(UInt32 i1, UInt32 i2, UCha
 }
 #define mainGtU sub_0000000140B6D5B0
 
+// `__restrict` on `budget` is not in bzip2's source; it says what link-time code generation knew. Proof that nothing else here overlaps it:
+// it comes down unchanged from BZ2_compressBlock (0x140B6BC30, with BZ2_blockSort inlined), which passes the address of its own local at
+// [rsp+60h] (`lea` at 0x140B6BCD9, the only one) to mainSort (0x140B6BCF9, the only call of 0x140B6E0A0); mainSort hands it to mainQSort3
+// (0x140B6E70E, the only call of 0x140B6DC80), and that to mainSimpleSort (0x140B6E03F, the only call of 0x140B6D820). None of these
+// functions' addresses is taken anywhere in the image. ptr, block and quadrant are the allocated arrays of the compressor's state.
 // 0x0000000140B6D820
 static __declspec(noinline) void sub_0000000140B6D820(UInt32* ptr, UChar* block, UInt16* quadrant, Int32 nblock, Int32 lo, Int32 hi, Int32 d, Int32* __restrict budget)
 {
