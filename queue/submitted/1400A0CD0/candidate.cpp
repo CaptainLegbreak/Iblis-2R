@@ -62,12 +62,15 @@ struct Layer_1400A0CD0
 struct Vec2_1400A0CD0
 {
     float x, y;
-
-    Vec2_1400A0CD0() {}
-    Vec2_1400A0CD0(float fx, float fy) : x(fx), y(fy) {}
-    template <class T> explicit Vec2_1400A0CD0(const T& t) : x((float)t.x), y((float)t.y) {}
-    Vec2_1400A0CD0 operator/(const Vec2_1400A0CD0& o) const { return Vec2_1400A0CD0(x / o.x, y / o.y); }
 };
+static __forceinline Vec2_1400A0CD0 ToVec2(const IntPair_1400A0CD0& t)
+{
+    return { (float)t.x, (float)t.y };
+}
+static __forceinline Vec2_1400A0CD0 operator/(const Vec2_1400A0CD0& a, const Vec2_1400A0CD0& b)
+{
+    Vec2_1400A0CD0 tVec = { a.x / b.x, a.y / b.y }; return tVec;
+}
 
 extern char g_0000000141D22920[352];   // 0x0000000141D22920
 extern const IntPair_1400A0CD0 g_00000001415695B0[4];   // 0x00000001415695B0
@@ -85,11 +88,7 @@ void sub_00000001400A0CD0()
     for (int i = 0; i < 4; ++i)
     {
         sub_00000001400A0E50(&aLayers[i]);
-        Vec2_1400A0CD0 tScale;
-        const IntPair_1400A0CD0& tRef = g_00000001415695B0[i];
-        const IntPair_1400A0CD0& tSize = aLayers[i].tSize;
-        tScale.x = (float)tSize.x / (float)tRef.x;
-        tScale.y = (float)tSize.y / (float)tRef.y;
+        Vec2_1400A0CD0 tRef = ToVec2(g_00000001415695B0[i]); Vec2_1400A0CD0 tSize = ToVec2(aLayers[i].tSize); Vec2_1400A0CD0 tScale = tSize / tRef;
         if (i == 0)
             *(double*)&g_0000000141DE1180 = *(double*)&tScale;
     }
