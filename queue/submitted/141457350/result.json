@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141457350",
+ "target": "Sender_141457350::sub_0000000141457350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::TryAddRef, IRefCount::ReleaseWeak, IRefCount::Release, Shared::Shared, Shared::~Shared, Next, Iterator_14145AD60::Iterator_14145AD60, Iterator_14145AD60::operator!=, Iterator_14145AD60::operator++, Iterator_14145AD60::operator*, Set_14145AD60::begin, Set_14145AD60::end, State_141464020::IsStopped, Metrics_14145A970::CountRejected, ?0UBatch_14145A970"
+ ],
+ "functions_verified": [
+  "0x0000000141457350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b2a6feaf52273d39ed0cb090b71e2d37e29e225e8014cec77a301e95c6d4780",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:15:56",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
