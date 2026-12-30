@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 37,
   "last_problem": "sub_00000001401E1A40: 37 byte(s) differ, first at +0x1ef: ours 93 a4 01 00 00 48 89 93 / original 83 00 02 00 00 48 89 93"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:26:12Z",
+  "released": "2026-12-30 11:32:02Z",
+  "reason": "flat int members in the Debug order: one store is left, the second string pointer goes in before the 8 zero bytes at +0x1A4, ours after",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "Object_1401E1A40::Object_1401E1A40: 6 byte(s) differ, first at +0x1ef: ours 93 a4 01 00 00 48 89 83 / original 83 00 02 00 00 48 89 93",
+  "best": true
  }
 ]

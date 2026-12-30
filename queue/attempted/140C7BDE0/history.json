@@ -38,5 +38,16 @@
   "distance": null,
   "last_problem": "the bytes match, but only with _ReadWriteBarrier()/_ReadBarrier() written into the source, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:26:12Z",
+  "released": "2026-12-30 11:32:02Z",
+  "reason": "needs the kind stored at run time without a barrier, and the thread offset 18h loaded first",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): CalibrationPanel_0000000140C7BDE0::CalibrationPanel_0000000140C7BDE0, CalibrationPanel_0000000140C7BDE0::~CalibrationPanel_0000000140C7BDE0, RuntimeKind",
+  "best": true
  }
 ]
