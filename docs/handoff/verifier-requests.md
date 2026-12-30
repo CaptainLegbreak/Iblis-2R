@@ -279,6 +279,9 @@ How it works:
 - 2026-12-30 11:55, 2r-l41k, `tool`, no code from me, only the case: a dropped stack argument that is stored twice for one call. In 0x14040D830 (757 bytes) two calls of 0x14040CFF0 end in one shared call, and each path stores the arguments
   before it; the table has argument 9 of that callee. tools/stackargs.py refuses it ("no single store of argument 11 before the call"), and our two stores of argument 9, one on each path, are the only difference left. The source is the
   candidate of 0x14040D830. If it is taken up, it needs the owner's yes like the other tool changes.
+- 2026-12-30 10:43, 2r-l42k, `argument` (build 91923): 0x1405DEEA0 argument 0 (rcx, the vector). The verified body names the one global vector (0x141D39D20) itself and writes rcx before it ever reads it; its only
+  call site, in 0x1405DC6D0, doesn't set rcx. The source passes the address of that same vector, which is the only one the callee can mean. With the entry 0x1405DC6D0 is EQUAL (347 bytes); source in
+  `docs/handoff/lane42/waiting/1405DC6D0.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
