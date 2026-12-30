@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FE0DB0",
+ "target": "sub_0000000140FE0DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, callee_140E8AF90::Reallocate, callee_140E8AF90::Delegate_140E8AF90::Delegate_140E8AF90, callee_140E8AF90::Index_140E8AF90::Index_140E8AF90, callee_140E8AF90::Array_140E8AF90::SetCapacity, callee_140E8AF90::Array_140E8AF90::Add, Event_140FE0DB0::Add, call_140E8AF90, MakeFlags"
+ ],
+ "functions_verified": [
+  "0x0000000140E8AF90",
+  "0x0000000140FE0DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f4e519d0e9d1cccba5d30bd5e3619faa9d3889f78e1f2b2f6e9b14ed33b51583",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:29:44",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:19:09Z",
+   "released": "2026-12-22 08:29:58Z",
+   "reason": "Near miss in work/140FE0DB0/candidate.cpp: logic, flag packing (bool Horner MakeFlags gives the exact unfolded shr/and/add sequence) and home-slot layout match (third param 8 bytes, its home slot is the Add index result). Left: the original still tail-calls 140FE08E0 though the r8 home slot's address escapes to 140E8AF90 (MSVC plain and LTCG both turn it into call+ret here; a local index gives the tail call but moves the slots), register permutation (original this=rdi, one source var in rbx; ours this=rbx, old=rsi new=rdi even with one variable), and 140E8AF90's rcx set last in the original.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_0000000140FE0DB0: ours is 299 bytes, the original is 298",
+   "best": true
+  }
+ ]
+}
