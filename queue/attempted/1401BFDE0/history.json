@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "the bytes match, but only with __restrict on pArg2. That the one caller passes two different locals shows what the link knew, not that the source had __restrict, so the rules refuse it (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:07:09Z",
+  "released": "2026-12-30 11:13:08Z",
+  "reason": "byte-equal with the bodies of its three solved callees in the unit and __restrict on argument 2; without __restrict 9 bytes differ (the store through argument 2 and the load after it), so it stays given back",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): dbg_140367E00::sub_0000000140367E00, dbg_14040F460::sub_000000014040F460, dbg_1409F4E40::UNITS_GetStatListEx, dbg_1409F3830::UnitGetGameVersion, dbg_140912380::UNITS_GetStatListEx, dbg_140912380::UNITS_GetDataSet, dbg_140912380::Call_sub_00",
+  "best": true
  }
 ]
