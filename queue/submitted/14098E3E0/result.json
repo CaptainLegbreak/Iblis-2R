@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014098E3E0",
+ "target": "sub_000000014098E3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, psh_glyph_load_points, FT_MulFix, psh_globals_set_scale, psh_glyph_compute_extrema, psh_blues_snap_stem, psh_dimension_quantize_len, psh_hint_snap_stem_side_delta, psh_hint_table_align_hints, FT_DivFix, psh_hint_table_deactivate, psh_glyph_find_blue_points, psh_glyph_interpolate_strong_points, cplusplus_typeof, psh_glyph_save_points, psh_glyph_done"
+ ],
+ "functions_verified": [
+  "0x0000000140962BD0",
+  "0x000000014098CC00",
+  "0x000000014098CF60",
+  "0x000000014098D060",
+  "0x000000014098DAF0",
+  "0x000000014098DD10",
+  "0x000000014098DEF0",
+  "0x000000014098E190",
+  "0x000000014098E3E0",
+  "0x000000014098EB30",
+  "0x000000014098EEC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7e4c633695708f9da6190c75bfd7e1eac6f14476078c89bbe5b53509d521c04d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:38:59",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": []
+}
