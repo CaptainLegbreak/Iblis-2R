@@ -1,40 +1,44 @@
+// iblis: std:c++17
+// argument 4 of sub_0000000141464340: never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 int sub_000000014144F570();   // 0x000000014144F570
+struct String_1400357E0;
+struct Owner_0000000141462AA0
+{
+    void Add(void* pKey, void* pValue);   // 0x0000000141462AA0
+};
+extern "C" char __iso_volatile_load8(const volatile char* pAddress);
+#pragma intrinsic(__iso_volatile_load8)
 
 struct State_141464020
 {
-    char pad00[0x10];
-    bool b10;          // 0x10
-    char pad11[2];
-    bool b13;          // 0x13
-};
+    char a00[0x10];
+    char bStopped;                              // 0x10: other threads set it; read without ordering, as the library writes it
+    char a11[2];
+    bool bEnabled;                              // 0x13
 
-struct Object_141464020;
-struct Tag_141464020
+    __forceinline bool IsOpen() const { return __iso_volatile_load8(&bStopped) == 0 && bEnabled; }
+};
+struct Enqueuer_141464170;
+bool sub_0000000141464340(Enqueuer_141464170* pThis, const String_1400357E0& tFirst, const String_1400357E0& tSecond, const String_1400357E0& tData, int nUnused, void* pContext);   // 0x0000000141464340
+struct Enqueuer_141464170
 {
-};
-bool sub_0000000141464340(Object_141464020* pObject, void* pA, void* pB, void* pC, Tag_141464020 tTag, void* pD);   // 0x0000000141464340
-void sub_0000000141462AA0(void* pTarget, void* pA, void* pB);   // 0x0000000141462AA0
+    char a00[0x18];
+    State_141464020* pState;                    // 0x18
+    Owner_0000000141462AA0* pMetrics;                // 0x20
 
-struct Object_141464020
-{
-    char pad00[0x18];
-    State_141464020* pState;   // 0x18
-    void* pTarget;             // 0x20
+    bool sub_0000000141464020(const String_1400357E0& tFirst, const String_1400357E0& tSecond, const String_1400357E0& tData);
 };
 
-// Hands the request to 0x141464340 when the state is not set but its +0x13 flag is; otherwise passes the first two
-// arguments to the target's handler (0x141462AA0) and returns false.
+// Queues bytes under two names, or counts them as rejected while the queue is closed.
 // 0x0000000141464020
-bool sub_0000000141464020(Object_141464020* pObject, void* pA, void* pB, void* pC)
+bool Enqueuer_141464170::sub_0000000141464020(const String_1400357E0& tFirst, const String_1400357E0& tSecond, const String_1400357E0& tData)
 {
     if (sub_000000014144F570())
         sub_000000014144F570();
-    State_141464020* pState = pObject->pState;
-    bool bFlag = pState->b10;
-    if (!bFlag && pState->b13)
-        return sub_0000000141464340(pObject, pA, pB, pC, *(Tag_141464020*)&bFlag, 0);
+    if (pState->IsOpen())
+        return sub_0000000141464340(this, tFirst, tSecond, tData, 0, nullptr);
     if (sub_000000014144F570())
         sub_000000014144F570();
-    sub_0000000141462AA0(pObject->pTarget, pA, pB);
+    pMetrics->Add((void*)&tFirst, (void*)&tSecond);
     return false;
 }

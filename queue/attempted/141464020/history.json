@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000141464020: ours is 147 bytes, the original is 145",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 11:10:30Z",
+  "released": "2026-12-30 11:10:40Z",
+  "reason": "Complete: equal and consistent once the dropped arguments asked for on 2026-12-30 (0x141464340 argument 4, 0x141464170 argument 2) are in the table; submit the source as it stands.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "Enqueuer_141464170::sub_0000000141464020: ours is 147 bytes, the original is 145",
+  "best": true
  }
 ]
