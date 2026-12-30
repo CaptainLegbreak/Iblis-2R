@@ -8,5 +8,16 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_0000000140118D70+0x174: sub_00000001400C4B90 is marked 0x1400c4b90 but the original uses 0xcb5ce321. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs"
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:16:52Z",
+  "released": "2026-12-30 16:24:49Z",
+  "reason": "every instruction, but the dummy count's stack slot and one order beside a dropped argument; see NOTES.md",
+  "compiles": 30,
+  "distance": 1002,
+  "last_problem": "sub_0000000140118D70: ours is 413 bytes, the original is 411",
+  "best": true
  }
 ]
