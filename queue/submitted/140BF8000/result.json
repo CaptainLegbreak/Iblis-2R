@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF8000",
+ "target": "Handler_140BF8000::sub_0000000140BF8000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::fetch_add, std::H$03::?$_Atomic_integral::operator--, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, ??B?$atomic@H@std@@QEBAHXZ, RefCount_140BF8000::AddRefIfUsed, RefCount_140BF8000::Release, Shared_140BF8000::Shared_140BF8000, Shared_140BF8000::~Shared_140BF8000, Shared_140BF8000::Get, Weak_140BF8000::Lock, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Array_1406B4820::Array_1406B4820, Array_1406B4820::~Array_1406B4820, Reply_140BF8000::Reply_140BF8000, Reply_140BF8000::~Reply_140BF8000, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140BF8000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x20 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e2e44c2597ecbe03db67a5bb88d6505ec03300ada8a0016239a9a712b8fa34ba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:37:51",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:24Z",
+   "released": "2026-12-22 21:39:15",
+   "reason": "Twin object cleanup: 140BF2990 uses frame 0x98 and helper 140BF2060; 140BF8000 uses frame 0xa8, helper 140BF74E0 and an extra dword store at [rsp+0x80]; other callees 1406B4820/140B3AC60/cookie same.",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
