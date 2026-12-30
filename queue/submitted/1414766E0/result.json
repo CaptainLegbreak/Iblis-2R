@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414766E0",
+ "target": "sub_00000001414766E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new[], operator delete[], Length, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::end, String_1400357E0::push_back, Move, Length, String_0000000140B472D0::String_0000000140B472D0, String_0000000140B472D0::~String_0000000140B472D0, CW2AEX::CW2AEX, ??BCW2AEX@@QEBAPEADXZ, CW2AEX::~CW2AEX, MakeWide, MakeText, Narrow, GetAllocator, AddSlash"
+ ],
+ "functions_verified": [
+  "0x00000001414766E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b83d2b9185f51e7206b4c820c6703d98647064c46dbcb2bda6fc9e4b7780de3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:52:28",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
