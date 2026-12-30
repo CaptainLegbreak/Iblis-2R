@@ -1,7 +1,5 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedExchangeAdd)
+#include <atomic>
+#include <intrin.h>
 
 struct RefCount_14089E520 { virtual void Slot0(); virtual void Slot1(); virtual void Destroy(); virtual void DeleteThis(); long volatile nUses, nWeaks; };
 struct Handle_14089E520
@@ -33,7 +31,7 @@ struct Handle_14089E520
     ~Handle_14089E520()
     {
         auto p = (RefCount_14089E520*)pControl;
-        if (p && _InterlockedExchangeAdd(&p->nUses, -1) == 1)
+        if (p && --*(std::atomic<int>*)&p->nUses == 0)
         {
             p->Destroy();
             long n = _InterlockedExchangeAdd(&p->nWeaks, -1);
@@ -47,13 +45,15 @@ struct Body_1408F6BD0;
 struct Owner_1408F6BD0;
 Body_1408F6BD0* sub_00000001408F6BD0(Owner_1408F6BD0* pOwner, void* pPosition, Handle_14089E520 tValue);   // 0x00000001408F6BD0
 
-struct Owner_1408F6B30;
-Owner_1408F6B30* sub_00000001408F6B30(Owner_1408F6B30* pOwner, void* pValue);   // 0x00000001408F6B30
+struct Element;
+Element* sub_00000001408F6B30(Element* pElement, void* pValue);   // 0x00000001408F6B30
 
-struct Array_1407D2660;
+struct OwnerArray_1407D2EB0;
 struct Shared_1407D2660;
-void sub_00000001407D2660(Array_1407D2660* pArray, Shared_1407D2660* const& pValue);   // 0x00000001407D2660
-Array_1407D2660* sub_00000001409066F0(void* pMap, const int* pKey);   // 0x00000001409066F0
+void sub_00000001407D2660(OwnerArray_1407D2EB0* pArray, Shared_1407D2660* const& pValue);   // 0x00000001407D2660
+struct List_1409066F0;
+struct Table_1409066F0;
+List_1409066F0* sub_00000001409066F0(Table_1409066F0* pMap, const int* pKey);   // 0x00000001409066F0
 
 struct SharedList_1408F8B40
 {
@@ -71,12 +71,21 @@ struct Entry_1408F8B40
     char aPad0[0x60];
     char tMap[0xFC - 0x60];             // 0x60
     Settings_1408F8B40 tSettings;       // 0xFC
+
+    List_1409066F0* Under(const int& nKey) { return sub_00000001409066F0((Table_1409066F0*)tMap, &nKey); }
 };
 
-inline void AddAll_1408F8B40(Array_1407D2660* pArray, Shared_1407D2660** pFirst, Shared_1407D2660** pLast)
+// Adds what it is called with to an array.
+struct Adder_1408F8B40
+{
+    OwnerArray_1407D2EB0* pArray;
+
+    void operator()(Shared_1407D2660* const& pShared) const { sub_00000001407D2660(pArray, pShared); }
+};
+template <class T, class F> inline void ForEach_1408F8B40(T* pFirst, T* pLast, F tCall)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_00000001407D2660(pArray, *pFirst);
+        tCall(*pFirst);
 }
 
 struct Builder_1408F8B40
@@ -97,9 +106,10 @@ Entry_1408F8B40* Builder_1408F8B40::sub_00000001408F8B40(void* pPosition, Handle
     Owner_1408F6BD0* pList = pOwner;
     Body_1408F6BD0* pBody = sub_00000001408F6BD0(pList, pPosition, tHandle);
     void* pValue = *ppValue;
-    Entry_1408F8B40* pEntry = (Entry_1408F8B40*)sub_00000001408F6B30((Owner_1408F6B30*)pBody, pValue);
-    int nKey = 10;
-    AddAll_1408F8B40(sub_00000001409066F0(pEntry->tMap, &nKey), pShared->pData, pShared->pData + pShared->nCount);
+    Entry_1408F8B40* pEntry = (Entry_1408F8B40*)sub_00000001408F6B30((Element*)pBody, pValue);
+    Shared_1407D2660** const pFirst = pShared->pData;
+    Shared_1407D2660** const pLast = pFirst + pShared->nCount;
+    ForEach_1408F8B40(pFirst, pLast, Adder_1408F8B40{ (OwnerArray_1407D2EB0*)pEntry->Under(10) });
     pEntry->tSettings = *pSettings;
     return pEntry;
 }
