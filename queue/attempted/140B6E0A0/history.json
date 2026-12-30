@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1004,
   "last_problem": "sub_0000000140B6E0A0: ours is 2415 bytes, the original is 2411"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:55:12Z",
+  "released": "2026-12-30 15:56:59Z",
+  "reason": "mainSort is equal but for the store of mainQSort3's sixth argument (always 2, dropped on the stack) and the error codes: with both sort helpers' bodies in the unit and the first loop as published everything else lines up. Waits for the answer on 0x140B6D820, 0x140AAD320:0 and 0x140B6DC80:6. Source: docs/handoff/lane34c/waiting/",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Z:\\tmp\\z.cpp(276): error C3892: 'dSt': you cannot assign to a variable that is const"
  }
 ]
