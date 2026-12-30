@@ -360,14 +360,13 @@ cc += 1 + LINK_SIZE;
 return cc;
 }
 
-// The link knew that `private_data_start` overlaps nothing else here; `__restrict` says so. Proof: the function's address is never
-// taken and it has two calls: its own (0x00000001412ED210), which passes `private_data_start` on unchanged, and one in
-// _pcre_jit_compile (0x0000000141308D4A), which passes &private_data_size, its own local. set_private_data_ptrs got that address
-// before and returned; no copy of it is kept.
+// The loop below reads *private_data_start once into a local, where PCRE's text reads it again after each store: nothing
+// it stores to in between can be that number, which is a local of _pcre_jit_compile.
 // 0x0000000141268760
-void detect_fast_fail(compiler_common *common, pcre_uchar *cc, int * __restrict private_data_start, sljit_s32 depth)
+void detect_fast_fail(compiler_common *common, pcre_uchar *cc, int *private_data_start, sljit_s32 depth)
 {
   pcre_uchar *next_alt;
+  sljit_s32 private_data_ptr, private_data_end;
 
   SLJIT_ASSERT(*cc == OP_BRA || *cc == OP_CBRA);
 
@@ -411,15 +410,17 @@ void detect_fast_fail(compiler_common *common, pcre_uchar *cc, int * __restrict 
 
     if (is_accelerated_repeat(cc))
       {
-      common->private_data_ptrs[(cc + 1) - common->start] = *private_data_start;
+      private_data_ptr = *private_data_start;
+      common->private_data_ptrs[(cc + 1) - common->start] = private_data_ptr;
 
       if (common->fast_fail_start_ptr == 0)
-        common->fast_fail_start_ptr = *private_data_start;
+        common->fast_fail_start_ptr = private_data_ptr;
 
-      *private_data_start += sizeof(sljit_sw);
-      common->fast_fail_end_ptr = *private_data_start;
+      private_data_end = private_data_ptr + (int)sizeof(sljit_sw);
+      *private_data_start = private_data_end;
+      common->fast_fail_end_ptr = private_data_end;
 
-      if (*private_data_start > SLJIT_MAX_LOCAL_SIZE)
+      if (private_data_end > SLJIT_MAX_LOCAL_SIZE)
         return;
       }
 
