@@ -260,6 +260,9 @@ How it works:
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000140F2B910` argument 3 (r9). Its two call sites, in 0x140F2A7F0 and 0x140F6BCC0, set rcx, rdx, r8 and [rsp+20h] and never
   r9. Its verified body assigns the parameter before anything reads it (it only stores r9b to its home slot at the start). With the entry 0x140F2A7F0 (342 bytes) is equal but for our `xor r9d, r9d`; the source,
   with `false` there, is in queue/attempted.
+- 2026-12-30 10:05, 2r-l33k, `argument`, one entry (build 91923): `0x00000001400CBA30` argument 3 (r9), Debug's 0x14053D130 `(unit, x, y, 0, 0)`. Its six call sites (in 0x1400C8230, 0x1400C9AF0, 0x1400C9E40, 0x1400D3A30, 0x1400F3390,
+  0x1400F5240) set rcx, rdx, r8 and `[rsp+20h]` and never r9. The body stores r9d to its home slot at the start and writes both the register and the slot before it reads either (the slot is the output of the call to 0x14024CFD0).
+  The caller 0x1400F3390 (400 bytes) differs only in our `xor r9d, r9d`. Source: `docs/handoff/lane33b/waiting/1400F3390.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
