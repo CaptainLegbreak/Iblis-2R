@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:01:11Z",
+  "released": "2026-12-30 16:36:36Z",
+  "reason": "Constructor of {tree copied from arg 3, vector of vectors of wide strings copied from arg 2}. The whole flow is written and the inner loop is equal; 559 of 587 bytes. Left: the outer copy loop's pointer. The original keeps r14 = element + 0x10 with rsi = source + 8 and r12 = source taken relative to it, ours keeps the element itself, and that turns the other registers. Tried the constructor's store order, nested structs, a base class, a capacity class, five loop forms and the permuter. The capacity must be a 63-bit and a 1-bit field, both assigned.",
+  "compiles": 10,
+  "distance": 1004,
+  "last_problem": "Batch::Batch: ours is 559 bytes, the original is 587",
+  "best": true
+ }
+]
