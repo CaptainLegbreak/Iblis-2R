@@ -1,7 +1,6 @@
 #include <intrin.h>
-
-extern "C" unsigned long long __cdecl strlen(const char*);
-#pragma intrinsic(strlen)
+#include <atomic>
+#include <string.h>
 
 // A shared object's reference counts.
 struct RefCount_140BF4030
@@ -10,27 +9,26 @@ struct RefCount_140BF4030
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
+    std::atomic<int> nUses;                 // 0x08
+    std::atomic<int> nWeaks;                // 0x0C
 
-    __forceinline bool IncrefNz()
+    bool AddRefIfUsed()
     {
-        long nCount = __iso_volatile_load32(reinterpret_cast<volatile int*>(&nUses));
-        while (nCount != 0)
+        int nCount;
+        do
         {
-            const long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
-            if (nOld == nCount)
-                return true;
-            nCount = nOld;
-        }
-        return false;
+            nCount = nUses;
+            if (nCount == 0)
+                return false;
+        } while (_InterlockedCompareExchange((long*)&nUses, nCount + 1, nCount) != nCount);
+        return true;
     }
-    __forceinline void Decref()
+    void Release()
     {
-        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        if (nUses.fetch_sub(1) == 1)
         {
             Destroy();
-            if (_InterlockedExchangeAdd(&nWeaks, -1) == 1)
+            if (nWeaks-- == 1)
                 DeleteThis();
         }
     }
@@ -40,11 +38,13 @@ struct Shared_140BF4030
 {
     void* pObject;
     RefCount_140BF4030* pRep;
-    __forceinline ~Shared_140BF4030()
+    Shared_140BF4030() : pObject(nullptr), pRep(nullptr) {}
+    ~Shared_140BF4030()
     {
         if (pRep)
-            pRep->Decref();
+            pRep->Release();
     }
+    void* Get() const { return pObject; }
 };
 
 struct Weak_140BF4030
@@ -52,27 +52,41 @@ struct Weak_140BF4030
     void* pObject;                          // 0x00
     RefCount_140BF4030* pRep;               // 0x08
 
-    __forceinline Shared_140BF4030 Lock() const
+    Shared_140BF4030 Lock() const
     {
         Shared_140BF4030 tShared;
-        tShared.pObject = nullptr;
-        tShared.pRep = nullptr;
-        RefCount_140BF4030* pCount = pRep;
-        if (pCount && pCount->IncrefNz())
+        tShared.pRep = pRep;
+        if (tShared.pRep)
         {
-            tShared.pObject = pObject;
-            tShared.pRep = pCount;
+            if (tShared.pRep->AddRefIfUsed())
+                tShared.pObject = pObject;
+            else
+                tShared.pRep = nullptr;
         }
         return tShared;
     }
 };
 
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
-extern const char g_0000000141568C30[];   // 0x0000000141568C30
+extern const char g_debug[];   // 0x0000000141568C30
 
-struct String_140BF4030
+// A text and its length.
+struct View_140BF4030
+{
+    const char* pText;
+    unsigned long long nLength;
+    View_140BF4030(const char* sz) : pText(sz), nLength(*sz ? strlen(sz) : 0) {}
+};
+struct String_1400357E0
 {
     char aData[0x28];
+
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+    void Set(const View_140BF4030& tText) { assign(tText.pText, tText.nLength); }
+    String_1400357E0& operator=(const char* sz)
+    {
+        Set(View_140BF4030(sz));
+        return *this;
+    }
 };
 
 struct State_140BF4030
@@ -81,7 +95,7 @@ struct State_140BF4030
     void* p10;                              // 0x10
     const char* pDefault;                   // 0x18
     char pad20[0x10];
-    String_140BF4030 tText;                 // 0x30
+    String_1400357E0 tText;                 // 0x30
 };
 
 struct Owner_140BF4030
@@ -123,18 +137,14 @@ void sub_0000000140BF4030(Request_140BF4030* pRequest, const Status_140BF4030* p
     Status_140BF4030 tStatus = *pStatus;
     if (tStatus.nCode || tStatus.nCategory)
         return;
-    if (!pRequest->tSelf.Lock().pObject)
+    void* const p = pRequest->tSelf.Lock().Get();
+    if (!p)
         return;
     Owner_140BF4030* pOwner = pRequest->pOwner;
     const char* szText = *pReply->ppText;
     pOwner->pState->p10 = nullptr;
-    pOwner->pState->pDefault = g_0000000141568C30;
+    pOwner->pState->pDefault = g_debug;
     if (State_140BF4030* pState = pOwner->pState)
-    {
-        unsigned long long nLength = 0;
-        while (szText[nLength])
-            ++nLength;
-        sub_00000001400648B0(&pState->tText, szText, nLength);
-    }
+        pState->tText = szText;
     pOwner->nStatus = 3;
 }
