@@ -69,6 +69,11 @@ inline const unsigned char* ReadNumber(T* pOut, const unsigned char* pFrom, unsi
 }
 
 // Looks a key up in a CDN index file: its size and offset, and the whole key when asked for; 6 when it isn't there.
+// non-original: `__restrict` on pSize says what link-time code generation knew. Proof that nothing else here overlaps it: the function's
+// address is taken nowhere in the image, and its four calls (0x140AC8842, 0x140AC88D0, 0x140AC89BA, 0x140AC89FC) are in 0x140AC87B0, which
+// hands on its own pSize. 0x140AC87B0 has one call, 0x140AD04EC in 0x140AD0460, and that passes the address of a 4-byte local of
+// 0x140AD0460 ([rsp+40h], `lea` at 0x140AD04C2, the only one). pOffset and pFullKey are 0x140AD0460's own arguments, and the reader and
+// the index file's bytes belong to the object it is called on; all of them are older than that local.
 // 0x0000000140ADCE80
 unsigned char sub_0000000140ADCE80(IndexReader_140ADDBB0* pThis, const void* pKey, unsigned char nLength, unsigned long long* pOffset, unsigned int* __restrict pSize, unsigned char* pFullKey)
 {
