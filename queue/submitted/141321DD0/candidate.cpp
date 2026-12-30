@@ -4,7 +4,9 @@ struct Source_141321F90
     virtual void* Allocate(unsigned int nSize);
     virtual void Release(void* pItem);
 };
-extern Source_141321F90* g_0000000141D21388;   // 0x0000000141D21388
+// static (non-original): link-time code generation knew that no pointer reaches these globals. The setters at the end of
+// the file only keep the compiler from taking them for constants.
+static Source_141321F90* g_0000000141D21388;   // 0x0000000141D21388
 
 // zlib 1.2.11
 typedef void* (*alloc_func)(void* opaque, unsigned int items, unsigned int size);
@@ -152,3 +154,5 @@ bool sub_0000000141321DD0(void** ppCore, unsigned int* pSize, const void* pPacke
     *ppCore = pCore;
     return true;
 }
+
+void SetOnly_g_0000000141D21388(Source_141321F90* value) { g_0000000141D21388 = value; }
