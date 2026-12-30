@@ -9,5 +9,15 @@
   "distance": 24,
   "last_problem": "Batch_1408D62B0::Setup: ours is 495 bytes, the original is 484",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:53:32Z",
+  "released": "2026-12-30 10:57:44Z",
+  "reason": "as 2r-m19c found: 0x140951200 needs arguments 3 and 4 in the dropped table. New: 0x140E5F670 also gets the views (r8) and the sort flag (r9) passed on, which the call shows by not moving them; with zeros for the two dropped ones the zero register differs",
+  "compiles": 4,
+  "distance": 31,
+  "last_problem": "Batch_1408D62B0::Setup: ours is 496 bytes, the original is 484"
  }
 ]
