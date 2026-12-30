@@ -43,7 +43,9 @@ struct D2DrlgMapStrc
 struct D2PoolSystemStrc;
 
 void sub_00000001402A14E0(void* pUnused, D2DrlgMapStrc* pDrlgMap, int nX, int nY, int nIndex);   // 0x00000001402A14E0
-void DRLGPRESET_AddPresetRiverObjects(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgMap, int nOffsetX, D2DrlgGridStrc* pDrlgGrid);   // 0x00000001402A1580
+// iblis: differs the map is under its own type, which this unit reads
+// noalias (non-original): link-time code generation knew that this callee leaves the caller's locals alone.
+__declspec(noalias) void DRLGPRESET_AddPresetRiverObjects(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgMap, int nOffsetX, D2DrlgGridStrc* pDrlgGrid);   // 0x00000001402A1580
 
 // Source/D2Common/DRLG/DrlgGrid.cpp, inlined by LTCG
 inline void DRLGGRID_AssignCellsOffsetsAndFlags(D2DrlgGridStrc* pDrlgGrid, unsigned long long* pCellPos, D2DrlgCoordStrc* pDrlgCoord, int nWidth, int* pCellFlags)
@@ -77,6 +79,7 @@ __forceinline void DRLGPRESET_SpawnRiver(D2DrlgMapStrc* pDrlgMap, int nX, int nY
 
     while (nSubtileY < nEndSubtileY)
     {
+        // The first argument is never read and the original doesn't pass it; its value isn't known.
         sub_00000001402A14E0(nullptr, pDrlgMap, nSubtileX, nSubtileY, 65);
         nSubtileY += 40;
     }
@@ -85,6 +88,7 @@ __forceinline void DRLGPRESET_SpawnRiver(D2DrlgMapStrc* pDrlgMap, int nX, int nY
 // 0x00000001402A1700
 void DRLGPRESET_SpawnMapRivers(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgMap)
 {
+    D2DrlgMapStrc*& pMap = pDrlgMap;   // non-original: read through a reference, which decides its register
     D2DrlgCoordStrc tDrlgCoord;
     D2DrlgGridStrc tDrlgGrid;
     int nCellFlags[256];
@@ -92,18 +96,26 @@ void DRLGPRESET_SpawnMapRivers(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgM
     tDrlgGrid.pUnk0x00 = nullptr;
     tDrlgCoord.nPosX = 0;
     tDrlgCoord.nPosY = 0;
-    tDrlgCoord.nWidth = pDrlgMap->tCoords.nWidth;
-    tDrlgCoord.nHeight = pDrlgMap->tCoords.nHeight;
-    DRLGGRID_AssignCellsOffsetsAndFlags(&tDrlgGrid, (unsigned long long*)pDrlgMap->ptFile->pFloorLayer[0], &tDrlgCoord, pDrlgMap->tCoords.nWidth + 1, nCellFlags);
+    tDrlgCoord.nWidth = pMap->tCoords.nWidth;
+    tDrlgCoord.nHeight = pMap->tCoords.nHeight;
+    DRLGGRID_AssignCellsOffsetsAndFlags(&tDrlgGrid, (unsigned long long*)pMap->ptFile->pFloorLayer[0], &tDrlgCoord, pMap->tCoords.nWidth + 1, nCellFlags);
     unsigned long long* const pCells = tDrlgGrid.pCellsFlags;   // non-original: see the loop below
 
-    tDrlgCoord.nPosX = pDrlgMap->tCoords.nPosX;
-    tDrlgCoord.nPosY = pDrlgMap->tCoords.nPosY;
+    tDrlgCoord.nPosX = pMap->tCoords.nPosX;
+    tDrlgCoord.nPosY = pMap->tCoords.nPosY;
 
-    if (pDrlgMap->pLvlPrestTxtRecord->dwDef == 27)
+    // non-original: an empty loop that leaves no code; it makes the map weigh more in the choice of registers
+    if ((int)(long long)pDrlgMap)
     {
-        DRLGPRESET_SpawnRiver(pDrlgMap, tDrlgCoord.nPosX - 1 + 1, tDrlgCoord.nPosY, pMemPool);
-        DRLGPRESET_AddPresetRiverObjects(nullptr, pDrlgMap, -1, &tDrlgGrid);
+        for (int nOnce = 1; nOnce < 2; ++nOnce)
+        {
+        }
+    }
+
+    if (pMap->pLvlPrestTxtRecord->dwDef == 27)
+    {
+        DRLGPRESET_SpawnRiver(pMap, tDrlgCoord.nPosX - 1 + 1, tDrlgCoord.nPosY, pMemPool);
+        DRLGPRESET_AddPresetRiverObjects(nullptr, pMap, -1, &tDrlgGrid);
     }
     else
     {
@@ -114,8 +126,8 @@ void DRLGPRESET_SpawnMapRivers(D2PoolSystemStrc* pMemPool, D2DrlgMapStrc* pDrlgM
             const unsigned long long nGridEntry = (pCells + nCellFlags[0])[nOffsetX];
             if (((unsigned char)(nGridEntry >> 20) & 0x3F) == 2 && (unsigned char)(nGridEntry >> 8) == 24)
             {
-                DRLGPRESET_SpawnRiver(pDrlgMap, tDrlgCoord.nPosX + nOffsetX + 1, tDrlgCoord.nPosY, pMemPool);
-                DRLGPRESET_AddPresetRiverObjects(nullptr, pDrlgMap, nOffsetX, &tDrlgGrid);
+                DRLGPRESET_SpawnRiver(pMap, tDrlgCoord.nPosX + nOffsetX + 1, tDrlgCoord.nPosY, pMemPool);
+                DRLGPRESET_AddPresetRiverObjects(nullptr, pMap, nOffsetX, &tDrlgGrid);
                 nOffsetX += 4;
             }
         }
