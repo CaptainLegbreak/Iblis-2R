@@ -5008,6 +5008,15 @@ matched in one to five compiles. How to work with it:
 - **The unit moved into `rcx` before a client getter's type test**: `if (UNITS_GetUnitType(pUnit) != 0) return nullptr;` (0x140395750).
 - **A 2-D `extern` array isn't tied to its marker**: use a struct with an inner array. DATATBLS getters used twice want `__forceinline` (0x140423860).
 
+## Sweeps over old near misses: shifted offsets, noalias, a callee's body (2r-l39k, 2026-12-30)
+
+- **The same three repairs over all stored near misses solved a handful in minutes**: a pad changed by the offset difference that the two listings show (0x140C3DB40: a member less; 0x14040BC90: 0x38 less in the tables), `__declspec(noalias)` on
+  the one callee that gets the address of a local (0x1403D8060, 0x140424D50, 0x140412E70), and `contrib/splice_callees.py` with one body at a time instead of all at once (0x1403CB250 with 0x1400DD5D0 alone).
+- **Coordinates stored one by one**: `Coord t; t.x = GetX(p); t.y = GetY(p);` plus `noalias` on the callee that gets `&t`. Without it the store of x makes the compiler read the unit's type again for y (0x140424D50).
+- **A result struct bound to a const reference** (`const Point& tSize = pWidget->GetSize();`), the other members of the next argument stored right after that call, `noalias` on what gets their address (0x140C7B8C0).
+- **A type test through the getter** (`UNITS_GetUnitType(p) != 1`) instead of the field changes a jump's target (0x140412E70).
+- **An old source's text argument**: 91923 passes a real text (`"[INTERNAL] Failed agent request"`) where the older build passed the empty one (0x1412DDA60).
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
