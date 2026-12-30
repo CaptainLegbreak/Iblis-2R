@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140797730",
+ "target": "Source_140797730::sub_0000000140797730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Int4_1407977C0::Int4_1407977C0, Int4_1407977C0::Load, Int4_1407977C0::Store, Int4_1407977C0::AsInt, Int4_1407977C0::ByteShiftLeft, Int4_1407977C0::ByteShiftRight, Int4_1407977C0::ShiftLeft, Int4_1407977C0::ShiftRight, operator^, operator&, Next, Random_1407A5CD0::Next, Strided_140797730::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140797730",
+  "0x00000001407977C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ec5331e5628cfdd232f7a87f0cca94a3432f88a0be3d98ce6beb05662049333e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:23:57",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:55:58",
+   "released": "2026-12-14 17:02:42",
+   "reason": "LTCG register use: original keeps volatile regs live across the twist call",
+   "compiles": 4,
+   "distance": 1022,
+   "last_problem": "sub_0000000140797730: ours is 160 bytes, the original is 138",
+   "best": true
+  }
+ ]
+}
