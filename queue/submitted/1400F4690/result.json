@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400F4690",
+ "target": "sub_00000001400F4690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitPath, PATH_SetDirection"
+ ],
+ "functions_verified": [
+  "0x00000001400F4690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7a",
+   "callee": "0x000000014024CFD0",
+   "name": "sub_000000014024CFD0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x115",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x13b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x161",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x187",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a0db8b61762d46232cde7bc0568d999b1af2f57b57d81da61ec739f968799f2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:57:32",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
