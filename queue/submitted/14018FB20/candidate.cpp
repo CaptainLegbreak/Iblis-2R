@@ -15,7 +15,7 @@ struct Unit_140067700;
 Unit_140067700* sub_0000000140067470(Unit_140067700** ppTable, int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
 extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
 struct D2UnitStrc;
-int sub_000000014023BB60(D2UnitStrc* pUnit);   // 0x000000014023BB60
+int UNITS_GetMeleeRange(D2UnitStrc* pUnit);   // 0x000000014023BB60
 int sub_000000014023CB60(D2UnitStrc* pUnit);   // 0x000000014023CB60
 struct Search_140193010
 {
@@ -40,7 +40,7 @@ struct HitClassSound
     int nUnk04;                             // 0x04
 };
 extern HitClassSound g_00000001418F8250[];   // 0x00000001418F8250
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 struct Registry_140244490;
 Registry_140244490* Events();   // 0x0000000140244490
 void Notify(char* pTarget, const void* pEvent);   // 0x000000014006E4A0
@@ -54,7 +54,7 @@ struct D2SkillStrc
     SkillRecord* pSkillsTxt;                // 0x00
     char pad08[0x24];
     int nTargetType;                        // 0x2C
-    int nTargetId;                          // 0x30
+    int nTargetGUID;                          // 0x30
 };
 struct SkillEvent_14018FB20
 {
@@ -117,21 +117,24 @@ inline void SendFailed(Unit* pUnit, D2SkillStrc* pSkill)
 inline void SetInt(int* p, int n) { *p = n; }
 inline void Fill(SkillEvent_14018FB20& tEvent, Unit* pUnit, D2SkillStrc* pSkill) { tEvent.pUnit = pUnit; tEvent.nSkill = pSkill->pSkillsTxt->id; tEvent.nState = 2; Notify(reinterpret_cast<char*>(Events()) + 0x288, &tEvent); }
 // Starts a skill's attack at its target, or at the nearest one in reach; without any the unit only waits.
+// __restrict, allowed with proof (owner, 2026-12-30). pStarted never overlaps the unit, the skill or the target: the function
+// has two calls, 0x14018FE1B and 0x14018FE77, both in 0x14018FCE0, and its address is taken nowhere. Both calls pass the address
+// of an int of the caller's own stack frame (rsp+0x90) that no other object is given, while units and skills are game objects.
 // 0x000000014018FB20
-void sub_000000014018FB20(Unit* pUnit, D2SkillStrc* pSkill, int nUnused, int* pStarted)
+void sub_000000014018FB20(Unit* pUnit, D2SkillStrc* pSkill, int nUnused, int* __restrict pStarted)
 {
     const int nTargetType = pSkill->nTargetType;
-    const int nTargetId = pSkill->nTargetId;
+    const int nTargetGUID = pSkill->nTargetGUID;
     Unit* pTarget = nullptr;
     if (nTargetType != 6)
-        pTarget = FindUnit(nTargetId, nTargetType);
+        pTarget = FindUnit(nTargetGUID, nTargetType);
     if (!pTarget)
-        pTarget = FindNearest(pUnit, 0, 0, sub_000000014023BB60(reinterpret_cast<D2UnitStrc*>(pUnit)) + 4, 0x100583, -1, nullptr);
+        pTarget = FindNearest(pUnit, 0, 0, UNITS_GetMeleeRange(reinterpret_cast<D2UnitStrc*>(pUnit)) + 4, 0x100583, -1, nullptr);
     if (pTarget)
     {
         sub_0000000140237D10(reinterpret_cast<Unit_140237D10*>(pUnit), reinterpret_cast<Link_140237D10*>(pTarget));
         sub_000000014006C370(reinterpret_cast<Unit_14006C370*>(pUnit), 0);
-        sub_00000001400F0180(GetHitClassSound(sub_000000014023CB60(reinterpret_cast<D2UnitStrc*>(pUnit))), pUnit, nullptr, nullptr, false);
+        SOUNDINST_PlaySound(GetHitClassSound(sub_000000014023CB60(reinterpret_cast<D2UnitStrc*>(pUnit))), pUnit, nullptr, nullptr, false);
         *pStarted = 1;
         SendStarted(pUnit, pSkill);
         return;
