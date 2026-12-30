@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B6CE0",
+ "target": "sub_00000001408B6CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H$03::?$_Atomic_integral::operator--, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, ??B?$atomic@H@std@@QEBAHXZ, RefCount_1408B6CE0::AddRefIfUsed, RefCount_1408B6CE0::AddRefIfUsedInner, RefCount_1408B6CE0::Release, RefCount_1408B6CE0::ReleaseInner, Strong_1408B6CE0::Strong_1408B6CE0, Strong_1408B6CE0::~Strong_1408B6CE0, Weak_1408B6CE0::Lock, Held_1408B6CE0::Held_1408B6CE0, Held_1408B6CE0::~Held_1408B6CE0, GetShown, Read, GetComponent, _Atomic_address_as, _Atomic_reinterpret_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408B6CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8392ff9cab3fe065cbbb273c8729ee220e82ad7762e943c2ec950175332f3861",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:11:57",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:27:53Z",
+   "released": "2026-12-29 05:34:22Z",
+   "reason": "right structure (do-while cmpxchg for the first lock, the older loop for the second, one local for the value); registers differ: original keeps -1 in ebp and the value in sil, ours the other way round",
+   "compiles": 3,
+   "distance": 1028,
+   "last_problem": "sub_00000001408B6CE0: ours is 324 bytes, the original is 296",
+   "best": true
+  }
+ ]
+}
