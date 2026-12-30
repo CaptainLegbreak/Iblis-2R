@@ -26,9 +26,7 @@ struct Owner_1401F81F0
     Room_1401F81F0* pRoom;                  // 0x18
 };
 
-// 0x00000001401F81F0
-void* sub_00000001401F81F0(Owner_1401F81F0* pOwner, int nX, int nY)
-{
+static __forceinline void* Body_sub_00000001401F81F0(Owner_1401F81F0* pOwner, int nX, int nY) {
     Room_1401F81F0* pRoom = pOwner->pRoom;
     TileGrid_1401F81F0* pGrid = pRoom->pGrid;
     D2_ASSERT(pGrid);
@@ -37,3 +35,6 @@ void* sub_00000001401F81F0(Owner_1401F81F0* pOwner, int nX, int nY)
     long long nRow = pGrid->pRowOffsets[nY / 5 - pRoom->nCellY];
     return pGrid->ppTiles[nRow + (nX / 5 - pRoom->nCellX)];
 }
+// 0x00000001401F81F0
+void* sub_00000001401F81F0(Owner_1401F81F0* pOwner, int nX, int nY)
+{ return Body_sub_00000001401F81F0(pOwner, nX, nY); }
