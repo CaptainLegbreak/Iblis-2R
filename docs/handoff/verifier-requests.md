@@ -276,6 +276,9 @@ How it works:
   Its last loop, `for (; p < pEnd; ++p) *pOut++ = *p;`, is a call of memcpy in the image, with the trip count of the loop (`dec; shr 2; inc; shl 2`) as the length. I compiled that loop in fifteen forms with
   the project's switches: every form in which the compiler knows that the pointers don't overlap (`__restrict` on either one, a local array, two static arrays) becomes that call, and none of the others does. A hand-written
   memcpy folds the count to `and -4; add 4`, so it isn't one. May it be submitted as it stands? I won't before you say so.
+- 2026-12-30 11:55, 2r-l41k, `tool`, no code from me, only the case: a dropped stack argument that is stored twice for one call. In 0x14040D830 (757 bytes) two calls of 0x14040CFF0 end in one shared call, and each path stores the arguments
+  before it; the table has argument 9 of that callee. tools/stackargs.py refuses it ("no single store of argument 11 before the call"), and our two stores of argument 9, one on each path, are the only difference left. The source is the
+  candidate of 0x14040D830. If it is taken up, it needs the owner's yes like the other tool changes.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
