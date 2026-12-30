@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140797580",
+ "target": "Source_140797580::sub_0000000140797580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Int4_1407977C0::Int4_1407977C0, Int4_1407977C0::Load, Int4_1407977C0::Store, Int4_1407977C0::AsInt, Int4_1407977C0::ByteShiftLeft, Int4_1407977C0::ByteShiftRight, Int4_1407977C0::ShiftLeft, Int4_1407977C0::ShiftRight, operator^, operator&, Next, Random_1407A5F90::Next, Random_1407A5F90::NextUnit, Random_1407A5F90::NextFloat, Strided_140797580::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140797580",
+  "0x00000001407977C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4a90f13a442235eba73aa75486e257544746c5296c94df1dd0bfa82cc3bf05e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:26:06",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
