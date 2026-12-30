@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:40:14Z",
+  "released": "2026-12-30 20:35:19Z",
+  "reason": "2r-l43k: makes the default telemetry context (707 of 733 bytes, all instructions there but the block order). The function's exit (release of the shared pointer, epilogue) stands behind the FIRST failure in the image, with the later failures jumping back to it, and at the end in ours. Result is { shared pointer, bool }, built as Result(p, tNew, b) with the raw pointer kept in a register. No effect: early returns against nesting, checks as inline helpers, a switch, one-round loops, an explicit out pointer, seven forms of the shared pointer's copy, 80 s of fastwalk.",
+  "compiles": 15,
+  "distance": 1004,
+  "last_problem": "sub_0000000141461A20: ours is 707 bytes, the original is 733",
+  "best": true
+ }
+]
