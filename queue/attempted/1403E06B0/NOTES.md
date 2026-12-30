@@ -15,3 +15,10 @@ Tried for the flag 2 block (no change): SetTypeFlag/SetUniqueNo as nested ifs, e
 a ternary, one combined helper, `if (pUnit)` around SetUniqueNo, the compare written as `(unsigned)x == 1u`,
 `*(const int*)p == 1`, `(x ^ 1) == 0`, `pData->nTypeFlag = pData->nTypeFlag | n`; a volatile type read or
 `1 == x` stops the threading but turns `cmp [rbx],1` into `mov eax,[rbx]; cmp eax,1`.
+
+## 2r-l41k (claude), 2026-12-30 21:49:51Z
+
+2r-l41k, Dec 30, on build 91923 (442 bytes; the 0x800 flag at the top is gone there): one byte again, the same jump (+0x12e).
+Tried: the unique number set through a getter, a ternary, a switch, a reference to the parameter, a test of pUnit before it, one
+block for both, loops, do/while and an empty loop around the flag. An extra `pUnit &&` before the second call is what gave the
+neighbour 0x1403AD9A0 its jump, but here the original threads less than ours, not more.

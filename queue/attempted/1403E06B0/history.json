@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_00000001403E06B0: 1 byte(s) differ, first at +0x14c: ours 0a 66 83 48 1a 02 83 3b / original 05 66 83 48 1a 02 83 3b",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:45:29Z",
+  "released": "2026-12-30 21:49:51Z",
+  "reason": "one byte: a jump to the next type test that ours threads past; see NOTES.md",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "sub_00000001403E06B0: 1 byte(s) differ, first at +0x12e: ours 0a 66 83 48 1a 02 83 3b / original 05 66 83 48 1a 02 83 3b"
  }
 ]
