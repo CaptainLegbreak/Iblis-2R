@@ -309,6 +309,9 @@ How it works:
 - 2026-12-30 14:10, 2r-l33k, `argument`, one entry (build 91923): `0x00000001407487C0` argument 0 (rcx), the deleter itself (Debug's `default_delete::operator()`); the settings to delete are in rdx. The body (103 bytes) tests rdx
   and writes rcx (`lea rcx, [rdx+10h]`) before any read. Its one call site (0x140753B40+0x1CE) sets rdx only. The caller 0x140753B40 (475 bytes, starts the achievements at Steam) differs only in our `xor ecx, ecx`.
   Source: `docs/handoff/lane33b/waiting/140753B40.cpp`.
+- 2026-12-30 17:30, 2r-l33k, `argument`, one entry (build 91923): `0x00000001406F1C60` argument 2 (r8b), whether to wake the body. It is always 1. The submitted body stores r8b to its home slot and writes that slot
+  (`mov [rsp+40h], eax`) before any read. Its two call sites (0x1405D2790+0x425 and 0x1406F23A0+0xDB) set rcx only and leave r8 as it was. With the entry the caller 0x1406F23A0 (659 bytes, an impulse at a point) is equal.
+  Source: `docs/handoff/lane33b/waiting/1406F23A0.cpp`.
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000141455110` argument 0 (rcx, the bucket's number). The verified body never reads it: it writes rcx (`lea rcx, [rbx+8]`) before any read.
   Of its four call sites, the one in 0x141454BD0 works the number out in rdx and never sets rcx after the call before it. In the other three (0x141452F70, 0x141453790, 0x141454D20) rcx is only the register the
   number was worked out in; nothing moves it there. With the entry 0x141454BD0 (328 bytes) is equal; the source, with 0 there, is in queue/attempted.
