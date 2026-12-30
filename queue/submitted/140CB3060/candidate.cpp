@@ -194,6 +194,7 @@ struct String_1400357E0
     }
     __forceinline String_1400357E0(const char* szText);
     __forceinline String_1400357E0(const char* pText, unsigned long long nLength);
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
     __forceinline ~String_1400357E0()
     {
         if (!bNotOwned)
@@ -204,7 +205,6 @@ struct String_1400357E0
     }
 };
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 void* sub_0000000140084AD0(void* pThis, const char* szFormat, ...);   // 0x0000000140084AD0
 __forceinline String_1400357E0::String_1400357E0(const char* szText)
 {
@@ -219,10 +219,11 @@ struct StringView
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-const char* sub_0000000140477D70(const StringView* pName);   // 0x0000000140477D70
+const char* StrGetStringByKey(const StringView* pName);   // 0x0000000140477D70
+// iblis: differs this unit declares it on its own view of the same types
 inline const char* Localize(const StringView& tKey)
 {
-    return sub_0000000140477D70(&tKey);
+    return StrGetStringByKey(&tKey);
 }
 struct WidgetType
 {
@@ -265,7 +266,7 @@ struct Widget
     char unk0x57B[0x48D];
     String_1400357E0 tTooltip;              // 0xA08
 
-    void SetTooltip(const String_1400357E0& tText) { sub_00000001400648B0(&tTooltip, tText.pData, tText.nSize); }
+    void SetTooltip(const String_1400357E0& tText) { tTooltip.assign(tText.pData, tText.nSize); }
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x00000001405F7CC0
 struct D2CharacterInfo
@@ -274,6 +275,7 @@ struct D2CharacterInfo
     unsigned short wSaveFlags;              // 0x122
 };
 D2CharacterInfo* sub_000000014047D030();   // 0x000000014047D030
+// iblis: differs this unit declares it on its own view of the same types
 void* sub_0000000140B87C30();   // 0x0000000140B87C30
 struct UI;
 extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
@@ -283,6 +285,7 @@ struct Panel_140620140
     bool bOpen;                             // 0x51
 };
 Panel_140620140* sub_0000000140620140(UI* pUI, const char* szName);   // 0x0000000140620140
+// iblis: differs this unit declares it on its own view of the same types
 extern const char g_0000000141568C30[];   // 0x0000000141568C30
 template <unsigned int N>
 struct FixedString : String_1400357E0
@@ -314,6 +317,7 @@ struct EditBox_140CB3060
     char unk0x0000[0x558];
     const char* szText;                     // 0x0558
     unsigned long long nText;               // 0x0560
+    unsigned long long Length() const { return nText; }
     char unk0x0568[0x12E8 - 0x568];
     bool bValid;                            // 0x12E8
 };
@@ -329,7 +333,7 @@ struct Panel_140CB3060
     char unk0x190[8];
     EditBox_140CB3060* pName;               // 0x198
     char unk0x1A0[8];
-    Widget* pDifficulty;                    // 0x1A8
+    EditBox_140CB3060* pDifficulty;                    // 0x1A8
     char unk0x1B0[0x10];
     EditBox_140CB3060* pLevel;              // 0x1C0
     EditBox_140CB3060* pPassword;           // 0x1C8
@@ -370,7 +374,7 @@ void sub_0000000140CB3060(Panel_140CB3060* pThis)
     }
     UI* pUI;
     void* pTime = sub_0000000140B87C30();
-    const bool bDifficulty = pThis->pDifficulty && pThis->pDifficulty + 1 != pThis->pDifficulty;
+    const bool bDifficulty = pThis->pDifficulty && (pThis->pDifficulty->nText == 0 || pThis->pDifficulty->nText >= 1);
     if (pThis->pName && pThis->pName->nText > 0 && bDifficulty && pThis->pPassword->bValid && pThis->pLevel->bValid && !(bHardcore && bDied)
         && (!pTime || UI_IsPanelOpen("BlockingPanel")))
     {
