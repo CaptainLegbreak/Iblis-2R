@@ -19,5 +19,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001408B5E30: ours is 279 bytes, the original is 280",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:53:32Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "0x14066B4D0 takes the caller own first argument (void*); then only the filter pointer in rdx and the state byte in ecx are left (5 instructions)",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_00000001408B5E30: ours is 279 bytes, the original is 280"
  }
 ]

@@ -48,7 +48,7 @@ struct Callable_1412B4290
     void* pTarget;
 };
 
-void sub_00000001412B37C0(void* pTarget, Handle_1412B4290* pHandle);   // 0x00000001412B37C0
+void sub_00000001412B37C0(void* pTarget, Handle_1412B4290* pHandle, void* x0, Handle_1412B4290* x1);   // 0x00000001412B37C0
 
 // Move the incoming handle into the call and clear the object if its reference has expired.
 // 0x00000001412B4290
@@ -65,11 +65,11 @@ void sub_00000001412B4290(Callable_1412B4290* pThis, void* pArg2, void* pArg3, H
     {
         if (!pRep->TryAcquire())
             tHandle.pObject = nullptr;
-        sub_00000001412B37C0(pTarget, &tHandle);
+        sub_00000001412B37C0(pTarget, &tHandle, pArg3, pSource);
         pRep->Release();
     }
     else
     {
-        sub_00000001412B37C0(pTarget, &tHandle);
+        sub_00000001412B37C0(pTarget, &tHandle, pArg3, pSource);
     }
 }

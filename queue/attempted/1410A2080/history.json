@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_00000001410A2080+0x2c: import EnterCriticalSection, but the original uses 0x15712526b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:53:32Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "0x1410A2A10 leaves r8 alone or gets the event passed on; registers left",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "Graph_1410A16F0::AddLink: ours is 361 bytes, the original is 355"
  }
 ]

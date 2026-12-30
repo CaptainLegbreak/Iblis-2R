@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_00000001412B4290: ours is 157 bytes, the original is 162",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:53:32Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "0x1412B37C0 gets the third and fourth argument passed on; then only r8 against r10 for the target is left",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "sub_00000001412B4290: 3 byte(s) differ, first at +0x18: ours 51 08 48 89 44 24 20 48 / original 41 08 48 89 44 24 20 48",
+  "best": true
  }
 ]

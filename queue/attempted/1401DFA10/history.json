@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1014,
   "last_problem": "sub_00000001401DFA10: ours is 195 bytes, the original is 209"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:32:27Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "14 instructions: width and height read from the home slot of rcx; needs GetCursorItem not folded",
+  "compiles": 2,
+  "distance": 1015,
+  "last_problem": "Widget_1401DCA20::sub_00000001401DFA10: ours is 209 bytes, the original is 224"
  }
 ]

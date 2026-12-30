@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "Widget_1401DCA20::sub_00000001401DCA20+0x78: Area_1401DCB50::sub_00000001401DFA10 is marked 0x1401DFA10 but the original uses 0x1ae31683c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:41Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "the first argument of 0x1401DFA10 is dropped, and eax against edx",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "Widget_1401DCA20::sub_00000001401DCA20: ours is 299 bytes, the original is 296",
+  "best": true
  }
 ]

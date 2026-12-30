@@ -28,5 +28,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:31:41Z",
+  "released": "2026-12-30 11:03:42Z",
+  "reason": "r14 and r15 swapped (4 bytes)",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "sub_000000014015D510: ours is 726 bytes, the original is 718",
+  "best": true
  }
 ]
