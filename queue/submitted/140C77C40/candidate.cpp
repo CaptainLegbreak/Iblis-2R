@@ -96,20 +96,31 @@ WidgetType* sub_00000001406063D0();   // 0x00000001406063D0
 WidgetType* sub_00000001405FE8A0();   // 0x00000001405FE8A0
 WidgetType* sub_000000014060C380();   // 0x000000014060C380
 WidgetType* sub_00000001405FC540();   // 0x00000001405FC540
-// Finds the named descendant when its type is, or derives from, the wanted one.
 template <typename T, WidgetType* (*pfnType)()>
-__forceinline T* FindTyped(Widget* pPanel, const char* szName)
+__forceinline T* Cast(Widget* pWidget)
 {
-    if (Widget* pChild = UI_FindDescendantByName(pPanel, szName))
+    if (pWidget)
     {
-        WidgetType* const pWanted = pfnType();
-        for (WidgetType* pType = pChild->GetType(); pType; pType = pType->parent)
+        WidgetType* pWanted = pfnType();
+        WidgetType* pType = pWidget->GetType();
+        if (pType)
         {
-            if (pType == pWanted)
-                return static_cast<T*>(pChild);
+            do
+            {
+                if (pType == pWanted)
+                    return static_cast<T*>(pWidget);
+                pType = pType->parent;
+            }
+            while (pType);
         }
     }
     return nullptr;
+}
+template <typename T, WidgetType* (*pfnType)()>
+__forceinline T* FindTyped(Widget* pPanel, const char* szName)
+{
+    Widget* pChild = UI_FindDescendantByName(pPanel, szName);
+    return Cast<T, pfnType>(pChild);
 }
 void sub_00000001405F42B0(void* pBuffer, void* pSource, void* pExtra);   // 0x00000001405F42B0
 struct Size_1405F4570
@@ -187,36 +198,13 @@ struct AttributeBallWidget : Widget
     __forceinline const AttributeStats& GetStats() const { return g_00000001415CCE70[m_attribute]; }
     void OnLoaded();
 };
-struct WantedType
-{
-    WidgetType* p;
-
-    __forceinline bool IsBaseOf(WidgetType* pType) const
-    {
-        for (; pType; pType = pType->parent)
-        {
-            if (pType == p)
-                return true;
-        }
-        return false;
-    }
-};
-__forceinline bool IsPanel(Widget* pWidget)
-{
-    if (!pWidget)
-        return false;
-    const WantedType tWanted = { sub_00000001405FE8A0() };
-    return tWanted.IsBaseOf(pWidget->GetType());
-}
 // The panel a widget is on.
 __forceinline Widget* GetPanel(Widget* pWidget)
 {
-    // non-original: the panel is held in a class of one member, which settles its register
-    struct Held { Widget* p; } tPanel;
-    tPanel.p = pWidget->pParent;
-    while (!IsPanel(tPanel.p))
-        tPanel.p = tPanel.p->pParent;
-    return tPanel.p;
+    Widget* pPanel = pWidget->pParent;
+    while (!Cast<Widget, sub_00000001405FE8A0>(pPanel))
+        pPanel = pPanel->pParent;
+    return pPanel;
 }
 struct Position
 {
@@ -266,7 +254,7 @@ void AttributeBallWidget::OnLoaded()
     }
     InterpolatedStat& tStat = m_stat;
     const bool bOneWay = m_oneWay;
-    tStat.Init(GetStats().nValueStat, GetStats().nMaxValueStat, SecondsToNanoseconds(m_changeSeconds), SecondsToNanoseconds(m_delaySeconds), bOneWay);
+    tStat.Init(GetStats().nValueStat, GetStats().nMaxValueStat, SecondsToNanoseconds(m_changeSeconds), SecondsToNanoseconds(m_delaySeconds), m_oneWay);
     if (!m_textName.IsEmpty())
     {
         const String_1400357E0 tName(m_textName);
