@@ -289,6 +289,11 @@ How it works:
   0x14079D6B0, 0x1407A1F9D in 0x1407A1C80) set rdx, r8, r9 and the stack arguments and leave rcx alone. The callee stores rcx in its home slot on entry
   and overwrites that slot at +0x210 before the slot's only read at +0x24C; it reads rcx nowhere else. With the argument written as `nullptr`,
   0x14079D6B0 (289 bytes, source in queue/attempted/14079D6B0) is byte-equal once this entry stands in the table.
+- 2026-12-30 11:02, 2r-l34k, `argument` (build 91923): `0x000000014077F4A0` arguments 1, 2, 3 (rdx, r8, r9) and 4 (the first on the stack). Its one direct call
+  site (0x14077F38A in 0x14077F310) sets rcx alone, and the caller's frame is 0x10 larger than its locals need, which is the room for a fifth argument. The callee
+  writes edx and r8d before it reads them, stores r9d in its home slot and overwrites the slot before the first read, never reads the fifth argument's slot, and
+  loads four globals (0x141CFAF00, 04, 08, 10) at its start. With 0 for the four, 0x14077F310 (388 bytes, source in queue/attempted/14077F310) is byte-equal
+  once this entry stands in the table.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
