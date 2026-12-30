@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "ITEMS_ChangeQuantity: ours is 547 bytes, the original is 523",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:04:08Z",
+  "released": "2026-12-30 12:06:30Z",
+  "reason": "registers; also the dropped register argument of 0x1403122E0 (tool case)",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "ITEMS_ChangeQuantity: ours is 520 bytes, the original is 523"
  }
 ]
