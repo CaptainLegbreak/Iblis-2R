@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "data $LN60: 2 byte(s) differ, first at +0x5: ours 60 03 00 00 83 fe 03 0f / original 52 03 00 00 83 fe 03 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:49:22Z",
+  "released": "2026-12-30 21:49:45Z",
+  "reason": "58 instructions off on build 91923; the walk's best is no nearer",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "sub_00000001402866E0: ours is 1164 bytes, the original is 1148"
  }
 ]
