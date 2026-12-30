@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF9050",
+ "target": "Handler_140BF9050::sub_0000000140BF9050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::fetch_add, std::H$03::?$_Atomic_integral::operator--, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, ??B?$atomic@H@std@@QEBAHXZ, RefCount_140BF9050::AddRefIfUsed, RefCount_140BF9050::Release, Shared_140BF9050::Shared_140BF9050, Shared_140BF9050::~Shared_140BF9050, Shared_140BF9050::Get, Weak_140BF9050::Lock, Request_140BF9050::GetCreateResult, Request_140BF9050::Finish, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140BF9050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "126c736afce28cd5787224c4ff69f9f48bfc4ddc13606b143f10ebd7ae41a588",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:38:16",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
