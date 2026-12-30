@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:30:26Z",
+  "released": "2026-12-30 05:31:05Z",
+  "reason": "8 bytes: r14 and r15 the other way round; see NOTES.md",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "sub_000000014023B310: ours is 402 bytes, the original is 395",
+  "best": true
  }
 ]
