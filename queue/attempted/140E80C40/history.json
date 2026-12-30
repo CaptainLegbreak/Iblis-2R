@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140E80C40: ours is 174 bytes, the original is 170",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:17:43Z",
+  "released": "2026-12-30 21:46:11Z",
+  "reason": "nine instructions: which register holds the index read again after the grow call",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_0000000140E80C40: ours is 174 bytes, the original is 170"
  }
 ]

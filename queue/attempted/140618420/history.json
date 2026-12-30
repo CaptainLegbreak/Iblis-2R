@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "sub_0000000140618420: ours is 125 bytes, the original is 109",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:17:43Z",
+  "released": "2026-12-30 21:46:11Z",
+  "reason": "the image has two dead home slots and pushes three registers; ours saves them in home slots",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140618420: ours is 125 bytes, the original is 109"
  }
 ]

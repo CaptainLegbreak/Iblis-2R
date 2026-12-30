@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "Library_1407DFF00::sub_00000001407DFF00: ours is 223 bytes, the original is 239",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:06:51Z",
+  "released": "2026-12-30 21:46:11Z",
+  "reason": "byte compare loop has its counter tested apart in the image",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Library_1407DFF00::sub_00000001407DFF00+0xa8: g_0000000141D5CC38 is marked 0x141d5cc38 but the original uses 0x15e094863. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
  }
 ]

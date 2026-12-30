@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001407804B0: ours is 133 bytes, the original is 135",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:37:27Z",
+  "released": "2026-12-30 21:46:11Z",
+  "reason": "only the block order of the early false return is left",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001407804B0+0x61: g_0000000141CF8068 is marked 0x141cf8068 but the original uses 0x100fd52e0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

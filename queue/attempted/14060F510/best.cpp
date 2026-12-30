@@ -35,7 +35,7 @@ struct InlineString_14060F510
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aInline[0x10];
-    InlineString_14060F510() : pData(aInline), nSize(0), nCapacity(0x800000000000000FULL) { aInline[0] = 0; }
+    InlineString_14060F510() : pData(aInline), nSize(0), nCapacity(0x800000000000000FULL) { pData[0] = 0; }
 };
 
 struct Vtbl_14060F510 : Base_14060F510
@@ -64,9 +64,9 @@ struct Object_14060F510 : Vtbl_14060F510
         }
     } tHeader;
     char pad0FC[4];
-    bool b100 = false;                      // 0x100
-    bool b101 = true;                       // 0x101
-    bool b102 = false;                      // 0x102
+    bool b100 = false; bool b101 = true; bool b102 = false;//                     // 0x100
+    //                     // 0x101
+    //                    // 0x102
     char pad103;
     unsigned long long n104 = 0;            // 0x104
     int n10C = 0;                           // 0x10C
@@ -79,7 +79,11 @@ struct Object_14060F510 : Vtbl_14060F510
     InlineString_14060F510 tText;           // 0x150
     long long n178 = -1;                    // 0x178
 
-    Object_14060F510(void* pFirst, void* pSecond) : Vtbl_14060F510(pFirst, pSecond) {}
+    Object_14060F510(void* pFirst, void* pSecond) : Vtbl_14060F510(pFirst, pSecond)
+    {
+        
+        
+    }
 };
 #pragma pack(pop)
 static_assert(sizeof(Object_14060F510) == 0x180, "size");
