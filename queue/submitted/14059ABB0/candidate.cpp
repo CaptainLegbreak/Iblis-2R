@@ -62,8 +62,12 @@ __forceinline void FindNames(const Table_14059ABB0* pTable, int nClass, int nKin
     }
 }
 
+// __restrict, allowed with proof (owner, 2026-12-30). The function writes only through pszFirst and pszSecond, and neither overlaps the
+// table: it has three calls (0x1405983E6 in 0x140598090, 0x140598B9D in 0x1405986B0, 0x140598FCF in 0x140598D50) and its address
+// is taken nowhere, and each call passes the addresses of two pointers of its own stack frame there. pTable and pDefaults may be
+// one table, but both are only read.
 // 0x000000014059ABB0
-void sub_000000014059ABB0(const Table_14059ABB0* pTable, const Table_14059ABB0* pDefaults, int nClass, int nKind, int nLevel, const char** pszFirst, const char** pszSecond)
+void sub_000000014059ABB0(const Table_14059ABB0* __restrict pTable, const Table_14059ABB0* pDefaults, int nClass, int nKind, int nLevel, const char** pszFirst, const char** pszSecond)
 {
     FindNames(pTable, nClass, nKind, nLevel, pszFirst, pszSecond);
     if (IsEmpty(*pszFirst) || IsEmpty(*pszSecond))
