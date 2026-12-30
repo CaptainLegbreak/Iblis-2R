@@ -70,12 +70,11 @@ static __forceinline FT_Long FT_MulFix(FT_Long a_, FT_Long b_)
 
 }
 
-// non-original: __restrict on `x` is not in FreeType's source. It stands for what whole-program linking knew: the
-// image names this function's address nowhere but in these direct calls, and each passes the address of a local of
-// the caller that is stored nowhere else.
-//   0x1409F8397 in 0x140985700 (cf2_glyphpath_lineTo): x at [rsp+0x88], y at [rsp+0x80]
-//   0x1409F8501 in 0x1409858B0 (cf2_glyphpath_curveTo): x at [rsp+0xA8], y at [rsp+0xB0]
-//   0x1409F8547 in 0x1409858B0: x at [rsp+0xB8], y at [rsp+0xA0]
+// `__restrict` on `x` is not in FreeType's source; it says what link-time code generation knew. Proof that nothing else here overlaps it:
+// the function has three calls and its address is taken nowhere in the image. 0x140985787 in 0x140985700 (cf2_glyphpath_lineTo) passes
+// x at [rsp+88h] and y at [rsp+80h]; 0x1409858F1 in 0x1409858B0 (cf2_glyphpath_curveTo) passes x at [rsp+0A8h] and y at [rsp+0B0h];
+// 0x140985937, there too, x at [rsp+0B8h] and y at [rsp+0A0h]. Each x is a 4-byte local of the caller whose address goes to nothing
+// else, and y is another one. The only other memory touched is the glyph path, which is older than the caller.
 // 0x0000000140985470
 void sub_0000000140985470(CF2_GlyphPath glyphpath, CF2_Fixed x1, CF2_Fixed y1, CF2_Fixed x2, CF2_Fixed y2, CF2_Fixed* __restrict x, CF2_Fixed* y)
 {
