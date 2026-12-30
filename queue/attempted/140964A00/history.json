@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:43:08Z",
+  "released": "2026-12-30 20:14:26Z",
+  "reason": "FreeType ft_open_face_internal: complete; three dropped arguments, and the order around the two open_face calls depends on the dropped set-up (NOTES)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140964A00+0xc6: callee_140964840::sub_0000000140964840 is marked 0x140964840 but the original uses 0xc686d6c9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
+ }
+]

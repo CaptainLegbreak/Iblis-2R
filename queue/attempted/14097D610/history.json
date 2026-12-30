@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:43:08Z",
+  "released": "2026-12-30 20:14:26Z",
+  "reason": "FreeType tt_face_load_sbit_image: complete; three dropped arguments and the order of one struct copy (NOTES)",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "sub_000000014097D610: ours is 710 bytes, the original is 693",
+  "best": true
+ }
+]

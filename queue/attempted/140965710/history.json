@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_0000000140965710: ours is 306 bytes, the original is 294",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:43:08Z",
+  "released": "2026-12-30 20:14:26Z",
+  "reason": "FreeType FT_Request_Size: byte-equal once 0x140964FD0:2 stands in the dropped-argument table (docs/handoff/lane34c/waiting/140965710.cpp, request filed)",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): callee_1409652F0::FT_DivFix, callee_1409652F0::FT_MulFix, callee_1409652F0::ft_recompute_scaled_metrics, call_140964FD0, FT_DivFix, FT_MulFix, FT_Select_Size, call_1409652F0",
+  "best": true
  }
 ]
