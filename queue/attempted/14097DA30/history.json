@@ -19,5 +19,15 @@
   "compiles": 13,
   "distance": 1028,
   "last_problem": "sub_000000014097DA30: ours is 544 bytes, the original is 516"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:43:08Z",
+  "released": "2026-12-30 20:20:20Z",
+  "reason": "FreeType afm_parser_read_vals: complete but for where the loop index is cleared and two base/index orders (NOTES)",
+  "compiles": 2,
+  "distance": 1008,
+  "last_problem": "sub_000000014097DA30: ours is 524 bytes, the original is 516"
  }
 ]
