@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140AAD330: ours is 179 bytes, the original is 152",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 12:05:38Z",
+  "released": "2026-12-30 15:15:17Z",
+  "reason": "Every instruction right in this form (natural order: -8 stores the size, clears the hint, returns 0; an error is reported; else clears the hint, returns 1); left are 0x20 more frame and one 'xor r8d,r8d', both from the dropped arguments of 0x140B58AC0 (2,4,5,6; request filed) and of 0x140B653E0 (4,5,6: block size 9, 0, 0). With the full calls our compiler duplicates the tail and match.py doesn't remove register and stack arguments together.",
+  "compiles": 10,
+  "distance": 1003,
+  "last_problem": "sub_0000000140AAD330: ours is 155 bytes, the original is 152"
  }
 ]
