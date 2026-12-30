@@ -297,6 +297,10 @@ How it works:
 - 2026-12-30 10:43, 2r-l42k, `argument` (build 91923): 0x1400D0950 argument 6 (the seventh, on the stack at [rsp+0x30]). Its one call site, in 0x1400E3390, sets the slots for arguments 4, 5, 7, 8, 9, 10 and 11 but
   never this one; the Debug program's twin of 0x1400E3390 passes the packet's 16-bit value at +0x51 there, and so does the source. With the entry 0x1400E3390 is EQUAL (120 bytes); source in
   `docs/handoff/lane42/waiting/1400E3390.cpp`.
+- 2026-12-30 11:36, 2r-l34k, `argument` (build 91923): `0x00000001401E4920` argument 0 (rcx, the unused owner). Its three direct call sites are all in 0x1401E4890: each sets rdx and calls, and the second and
+  third follow a call that destroys rcx. The callee's body reads rdx only. With 0 there, 0x1401E4890 (144 bytes) is byte-equal; source in queue/attempted/1401E4890. It is already in the list that ltcg_prove.py makes.
+- 2026-12-30 11:36, 2r-l34k, `argument` (build 91923): `0x00000001404CD580` argument 0 (rcx, the visitor's own address; the visitor holds nothing). Both call sites are in 0x1404C7E00. At 0x1404C7EE0 rcx still holds an element's
+  address that was worked out for the pack on the stack, and nothing sets it for the call. The callee reads rdx only. With nullptr there, 0x1404C7E00 is byte-equal; source in queue/attempted/1404C7E00.
 - 2026-12-30 10:46, 2r-l34k, `argument` (build 91923): `0x000000014079D990` argument 0 (rcx). Its two direct call sites (0x14079D7A4 in
   0x14079D6B0, 0x1407A1F9D in 0x1407A1C80) set rdx, r8, r9 and the stack arguments and leave rcx alone. The callee stores rcx in its home slot on entry
   and overwrites that slot at +0x210 before the slot's only read at +0x24C; it reads rcx nowhere else. With the argument written as `nullptr`,
