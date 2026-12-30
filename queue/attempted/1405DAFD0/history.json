@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001405DAFD0: ours is 243 bytes, the original is 244",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:17:43Z",
+  "released": "2026-12-30 21:28:24Z",
+  "reason": "three instructions left: a jump over the second null test after the first copy fails (the image falls into the test), and the place of one register save",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_00000001405DAFD0: ours is 246 bytes, the original is 244"
  }
 ]
