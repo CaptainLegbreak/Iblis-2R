@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AFF500",
+ "target": "sub_0000000140AFF500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_now, Curl_splaycomparekeys, Curl_splaygetbest"
+ ],
+ "functions_verified": [
+  "0x0000000140AFF500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf7c4426d1172deb05f4d85b73e84fd42f7ea65d2c8b7e958c5ad8ba2980a880",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:20:27",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": []
+}
