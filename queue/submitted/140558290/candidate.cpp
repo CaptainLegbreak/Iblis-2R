@@ -16,6 +16,29 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
+// Bytes first, then lengths.
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+{
+    unsigned long long nCompare = nLeft;
+    if (nRight < nLeft)
+        nCompare = nRight;
+    if (nCompare)
+    {
+        int nResult = memcmp(pLeft, pRight, nCompare);
+        if (nResult)
+            return nResult;
+    }
+    return (int)(nLeft - nRight);
+}
+// Text that belongs to someone else.
+struct View
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
+
+    View(const char* pTextIn, unsigned long long nLengthIn) : pText(pTextIn), nLength(nLengthIn) {}
+    int Compare(View tOther) const { return CompareText(pText, nLength, tOther.pText, tOther.nLength); }
+};
 struct String_1401F2B60
 {
     char* pData;                            // 0x00
@@ -24,14 +47,7 @@ struct String_1401F2B60
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 
-    int Compare(const String_1401F2B60& o) const
-    {
-        unsigned long long n = o.nSize < nSize ? o.nSize : nSize;
-        int r = n ? memcmp(pData, o.pData, n) : 0;
-        if (!r)
-            r = (int)nSize - (int)o.nSize;
-        return r;
-    }
+    int Compare(const String_1401F2B60& o) const { return View(pData, nSize).Compare(View(o.pData, o.nSize)); }
     bool operator==(const String_1401F2B60& o) const { return Compare(o) == 0; }
 };
 struct StringView_1401F2B60

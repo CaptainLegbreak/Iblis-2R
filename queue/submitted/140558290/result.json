@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140558290",
+ "target": "sub_0000000140558290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, CompareText, View::View, View::Compare, String_1401F2B60::Compare, String_1401F2B60::operator==, Name_140558290::Name_140558290, Info_140558290::Info_140558290"
+ ],
+ "functions_verified": [
+  "0x0000000140558290",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fcd29f647e2d3c2f33f5966f244a198a346b7a24d7741d97e3dc9f1c9d75c863",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:51:40",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:12:05Z",
+   "released": "2026-12-22 03:13:07Z",
+   "reason": "heap manager; held type copy/destroy still to write",
+   "compiles": 1,
+   "distance": 1092,
+   "last_problem": "sub_0000000140558290: ours is 412 bytes, the original is 504",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:44:52Z",
+   "released": "2026-12-22 03:46:27Z",
+   "reason": "string-held heap manager, 3 bytes: one register in the compare",
+   "compiles": 4,
+   "distance": 3,
+   "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:52:53Z",
+   "released": "2026-12-22 11:57:08Z",
+   "reason": "string-held EnTT heap manager, still one register (3 B) in the string compare: game loads pSrc->pValue into rax, ours into rcx. Also tried: one function-scope pValue, void* instance with static_cast, Equal(const void*, const void*), const reference parameter, friend operator==, std:c++17, 650 random small edits",
+   "compiles": 1,
+   "distance": 3,
+   "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89"
+  }
+ ]
+}
