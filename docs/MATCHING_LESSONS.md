@@ -5237,7 +5237,7 @@ return sub_140227820(pItem) != 4
 (2r-8osc, 2026-12-23.) `rejudge.py` without `--all` compares only the waiting functions. Run with `--all --part 0/2` and `1/2` it found
 sources that had become equal through later judge changes and dropped-argument entries. Run it after each batch of new entries.
 An EQUAL there isn't ready to submit by itself: read `docs/handoff/verifier.md`, section 5, and the function's `history.json` first. Many released sources
-are equal only through `_ReadWriteBarrier()`, a hand-written volatile, `__restrict` or a made-up value for an unused argument, and the verifier sends all of
+are equal only through `_ReadWriteBarrier()`, a hand-written volatile, `__restrict` without a proof or a made-up value for an unused argument, and the verifier sends all of
 those back (72 of mine on 2026-12-24).
 
 ## Two flag tests that load the item data twice, and -1 as an unsigned constant (2r-8osc, 2026-12-23)
@@ -5454,7 +5454,7 @@ Solved with these: 0x1402FBE60, 0x1402FACF0, 0x14030B450, 0x140339DF0, 0x14030AD
 - **A saved register held by the wrong long-lived value in a loop**: an int of its own around the loop's condition, `Hold(!IsBeltable(pItem))` with `int n = b; int& r = n; return r;` (0x14030AD80, 0x140337B50).
 - **A value and its zero in each other's registers**: move the block that makes the value into a helper that returns it early, `const int bHasItems = ITEMS_HasItems(pItem);`, and not `int b = 0; if (...) b = 1;` (0x1402F95F0).
 - **The unit's fields read again after each store into a local place** (`cmp [rdi],4` where the image keeps the type in r8d): `__declspec(noalias)` on the callees that get the place's address
-  (0x1402D7E10 and 0x1402D8700 in 0x140337B50). A `__restrict` pointer does it too, but the verifier refuses that.
+  (0x1402D7E10 and 0x1402D8700 in 0x140337B50). A `__restrict` pointer does it too; it needs its proof beside it (owner, 2026-12-30).
 - **`add eax,-4` before a jump table**, ours `sub eax,4`: `switch (nQuality - 4) { case 0: ... }` (0x140337B50).
 - **A 12-byte copy (`mov rax,[rdx]; ... mov eax,[rdx+8]`) into a 16-byte temp, then `movaps`/`movdqa` of the temp onto itself, before a call that takes an ICU StringPiece by value** (0x1402DD980): build the piece in a lambda, `Call([&] { StringPiece t; t.pText = p->pText; t.nLength = p->nLength; return t; }())`. Copying `*p` gives one movups; member assignment into a named local, a brace temporary or a derived class with a copy constructor give the copy but save rbx/rsi one home slot too far on (`[rsp+0x18]` for `[rsp+0x10]`). The ICU calls there: 0x140A47CD0 is `UnicodeString(StringPiece)` (hidden result pointer), 0x140A47DD0 copyFrom, 0x140A47C50 the destructor; a default UnicodeString is the vtable 0x141645A08 plus flags 2.
 - **Twins over neighbouring table ranges** (0x1402DDD30 and 0x1402DDF90): one walks [0x15E0, 0x15E8), the other [0x15D8, 0x15E0) of the data tables; the second matched from the first source with the offsets changed. Look for a same-size sibling before writing from scratch.
@@ -6228,7 +6228,7 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **`mov eax,ebx; cmovae eax,ecx; mov r11d,eax`** (the smaller of two, both kept): `unsigned int n = nHave; if (nLeft < n) n = nLeft;`. `?:` and `std::min` give `cmovb` into one of the two.
 - **`const T& r = t;` for a local object that is only read through r** keeps a home slot free, so a saved register goes one or two slots further (0x1407A5F90). tools/homeslot.py corrects such a slot by itself, but not when the
   displacement passes 7Fh and the instruction gets longer.
-- **A plain copy loop that the image does with memcpy**, the length made by `dec; shr 2; inc; shl 2`: the compiler knew that the pointers don't overlap (0x1407A5CD0; whether `__restrict` may say so is asked in verifier-requests.md).
+- **A plain copy loop that the image does with memcpy**, the length made by `dec; shr 2; inc; shl 2`: the compiler knew that the pointers don't overlap (0x1407A5CD0; `__restrict` may say so with the proof beside it).
 - **Members reached by an index each time (`g.a[n].x`)** keep base and index in two registers through the function; a reference to the element makes one pointer (0x1405863A0, against 0x1405042E0).
 - **A range-based for over an iterator class** instead of a loop over pointers swaps the registers of the end pointer and of the body's values (0x1412AA8A0). `// iblis: std:c++17` alone settles many ties of two or three registers
   (0x140797580, 0x1412AA8A0): try it before anything else.

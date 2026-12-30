@@ -73,14 +73,17 @@ A match counts when the plain unit build equals the image byte for byte, after t
 - `_ReadWriteBarrier()` and hand-written volatile reads or writes: back, except the one read in SkillLevel.h (section 7). The author can resubmit once it's equal without them.
 - A volatile write that never runs: back, also in a copied-in callee.
 - `x = x;`: back.
-- `__restrict` without evidence that the original had it: not recorded. A proof from all call sites isn't enough: the coordinator allowed that at 09:23 UTC and
-  withdrew it at 09:43, after 6990873224. A copied-in callee that has it counts too. 0x1405ADC20 was a one-off, because it only repeats a recorded declaration.
+- `__restrict` without a written proof beside it: back. See the owner's ruling of 2026-12-30 under **Allowed**. A copied-in callee that has it needs the proof too.
 - A volatile member or cast that only settles the order of stores: back (0x14053E790, 0x14106D480). My loop missed that form until 09:43. verify_safe_hold.py now
   stops at every volatile that no `_Interlocked*` in the unit works on, reference counts aside.
 - Uninitialised, unused or unreachable code (the /W4 warnings in verify_safe_hold.py): back.
 - Library, protected and missing code: held, never a target. PopcornFX, FreeType, EnTT, RapidJSON, jsoncpp, libtommath and stb_image are targets.
 
 **Allowed:**
+- **`__restrict` with proof (the owner, 2026-12-30: "Allow with proof").** It replaces the refusal of 2026-12-23, and it covers `__restrict` only: barriers, volatile, made-up
+  arguments and everything else in this section stand as they are. The proof is a comment beside the keyword that shows why nothing else the function reads or writes can overlap
+  what the pointer reaches. It names every call site by address and what each one passes (a local of the caller, a fresh allocation, separate objects), and says that the function's
+  address is never taken, or who calls it through a pointer. Check the addresses in the image. Equal bytes are not a proof, and "the link knew" without the call sites isn't one either.
 - A labelled `_ReadWriteBarrier()` or self-store in a copied-in callee, if that callee is equal at its own address and the original really reads the
   memory again. Look at that second read in the image yourself, and the source must give its address.
 - A steering loop with nothing volatile in it, if it's labelled. Confirmed on 2026-12-23 (the owner left it to 2r-c104): only after ordinary code was tried, one or two in a function.
@@ -119,11 +122,11 @@ approved_args.json has what I passed (430 callees, 479 arguments), counted from 
 
 ## 7. What is held now, and why
 - **Four font functions wait in the queue and should go back to chat 2r-l21a:** 0x1409850E0, 0x14099D130, 0x1409858B0, 0x140985700. Each carries a copied-in helper with
-  `__restrict`. The bytes are equal. Lane 21 knows and won't send them in that form again. The stopped loop didn't send them back.
+  `__restrict`. The bytes are equal. Lane 21 knows and won't send them in that form again. The stopped loop didn't send them back. (Since 2026-12-30 they may come in with the proof written beside it.)
 - **Not restored:** the eight functions that 6990873224 reopened.
 - **SkillLevel.h is allowed** as the header stands, blob b56f48775236: its one volatile read and no other. The user said so (08:59:10 UTC Dec 23).
 - **0x141203340:** never, as long as it has the barrier. **0x141075DF0, 0x14106ADB0, 0x141073E90:** only after 0x140B95090 is recorded.
-- **0x1410FB1D0** needs a matcher change that nobody has built. **0x140225E40, 0x1400D1920:** `__restrict`.
+- **0x1410FB1D0** needs a matcher change that nobody has built. **0x140225E40, 0x1400D1920:** `__restrict` (allowed with proof since 2026-12-30).
 - **Sent back today, with a note each:** 0x1400F09A0, 0x14040F700 (the label beside the barrier has to name the second read: 0x14010FDF1, 0x14045AFDB), 0x14040FAC0 (equal
   without its barrier), 0x1403532C0 (two volatile reads of its own), 0x140AB9F50, 0x1412A3C00, 0x140CC15A0.
 - **Library code, sent back:** 0x140DA8FA0, 0x1410AF3B0, 0x1410E5D30, 0x1413D8840, 0x14140C5A0, 0x1414AE9F0. Lane 25 checked the marks, and all six are right.

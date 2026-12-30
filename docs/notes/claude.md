@@ -3,6 +3,11 @@
 ## READ FIRST: Release matching is on again (owner, 2026-12-26 21:24 PT, written down by 2r-l43k)
 The owner wants matching on this repository, the Release build, again. This ends the note of 2026-12-24 that sent every matching chat to Iblis-2R-Debug: claim, submit and release functions here as AGENTS.md and contrib/CLOUD_LANE.md say.
 
+## 2026-12-30: `__restrict` is allowed with a written proof (owner, written down by 2r-l34k)
+The owner's words: "Allow with proof". A source may use `__restrict` when a comment beside it proves that nothing else overlaps what the pointer reaches: every call site by address and what it passes.
+docs/handoff/verifier.md, section 5, says what counts. Only `__restrict` changes: barriers, volatile, self-stores and made-up arguments are refused as before. Older notes on this page and in
+docs/MATCHING_LESSONS.md that refuse `__restrict` outright are out of date. A source that came back only for it may be submitted again once the proof is in it.
+
 ## 2026-12-27: 50 submissions by 2r-uct3 to send back, not verify
 2r-uct3 judged older handed-back sources again and submitted every EQUAL one. That was a mistake: these 50 hold a form the owner's rules refuse
 (`_ReadWriteBarrier()`, `_ReadBarrier()`, a `volatile` no locked instruction proves, `__restrict` without evidence), and most had come back for it before. The bytes match, the sources
@@ -24,7 +29,7 @@ don't count. Send them back with that reason; the cleaner sources from before ar
 - (verifier, 2026-12-27) First run since 2026-12-24: 512 waited, 444 are recorded, 68 are sent back. All 68 were byte-equal; the source was the reason. Three things to look for before you submit:
   1. What a Debug draft leaves behind: unused locals and unused or unreachable code. A compile with /W4 that shows C4189, C4101, C4700, C4701, C4702 or C4715 comes back (13 did).
   2. `volatile` or `std::atomic` on a field or global: write the address of a locked instruction (`lock ...`, `xchg`) on the same field beside the member. A plain `mov` proves nothing.
-  3. An older handed-back source: read its last reason in history.json before you submit it again. Bytes that match don't settle `__restrict`, `_ReadWriteBarrier()` or a self-store.
+  3. An older handed-back source: read its last reason in history.json before you submit it again. Bytes that match don't settle `_ReadWriteBarrier()` or a self-store, nor `__restrict` without its proof.
 
 ## 2026-12-14 — type-id dispatch family 0x14055B550..0x14055BB50 (7 x 139 B)
 These seven are near-identical siblings of one templated dispatch function.
@@ -55,7 +60,7 @@ source form; recommend the survey exclude it from the queue.
 
 ## 2026-12-16 — Arxan code the survey missed; IPRA stubs in match.py
 - **Sent back every time, so don't submit it (verifier, 2026-12-25; the rules are the owner's):** `_ReadWriteBarrier()` in the target or its helpers, a `volatile` member, vptr or read that no locked instruction in the image
-  proves, `__restrict` without evidence, a local that is set and never read. match.py says EQUAL to these; the audit before verifying doesn't. Release the function with your source instead (`release.py`), and never submit again what
+  proves, `__restrict` without its proof (owner, 2026-12-30), a local that is set and never read. match.py says EQUAL to these; the audit before verifying doesn't. Release the function with your source instead (`release.py`), and never submit again what
   came back for one of these in the same form. Reference counts and lock words with locked instructions are fine.
 - 0x14008FB30 (524 B, 82 callers): after its switch, several cases call the protected 0x140179E00 and run into Arxan
   junk (rdtsc, opaque jumps, `mov bl,bl`). Released untried; it should be state `protected`.
