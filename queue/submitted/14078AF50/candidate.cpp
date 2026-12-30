@@ -1,11 +1,18 @@
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 #include <atomic>
 #include <intrin.h>
+// 0x1405AD780's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1405AD780 {
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedExchangeAdd)
 #pragma intrinsic(_InterlockedIncrement)
+
 typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
-extern Free_00000001405A5060 g_0000000141CF8068;      // 0x0000000141CF8068
-void sub_0000000140771F10(void* pMemory, int nFlags); // 0x0000000140771F10
-// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
+
+
 struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
@@ -15,7 +22,49 @@ struct SharedRef_00000001405A5060
 {
     Shared_00000001405A5060* pShared;
 };
-void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared);             // 0x00000001405AD780
+
+// Assigns a new shared object: takes a reference to it and drops the old one, destroying and freeing it on the last.
+// 0x00000001405AD780
+static __declspec(noinline) void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared)
+{
+    Shared_00000001405A5060* pOld = pRef->pShared;
+    if (pShared == pOld)
+    {
+        return;
+    }
+    if (pShared)
+    {
+        _InterlockedIncrement(&pShared->nRefs);
+        pOld = pRef->pShared;
+    }
+    pRef->pShared = pShared;
+    if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+    {
+        pOld->Destroy(0);
+        if (g_0000000141CF8068)
+            g_0000000141CF8068(pOld, 0);
+        else
+            sub_0000000140771F10(pOld, 0);
+    }
+}
+}
+#include <atomic>
+#include <intrin.h>
+#pragma intrinsic(_InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedIncrement)
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;      // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags); // 0x0000000140771F10
+struct Shared_00000001405A5060
+{
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;
+};
+struct SharedRef_00000001405A5060
+{
+    Shared_00000001405A5060* pShared;
+};
+__forceinline void call_1405AD780(SharedRef_00000001405A5060* a0, Shared_00000001405A5060* a1) { callee_1405AD780::sub_00000001405AD780((callee_1405AD780::SharedRef_00000001405A5060*)a0, (callee_1405AD780::Shared_00000001405A5060*)a1); }
 
 struct Node_14078AF50;
 
@@ -42,7 +91,7 @@ struct NodeRef_14078AF50
                 sub_0000000140771F10(p, 0);
         }
     }
-    void Assign(Node_14078AF50* p) { sub_00000001405AD780((SharedRef_00000001405A5060*)this, (Shared_00000001405A5060*)p); }
+    void Assign(Node_14078AF50* p) { call_1405AD780((SharedRef_00000001405A5060*)this, (Shared_00000001405A5060*)p); }
     Node_14078AF50* operator->() const { return pNode; }
     explicit operator bool() const { return pNode != nullptr; }
 };
