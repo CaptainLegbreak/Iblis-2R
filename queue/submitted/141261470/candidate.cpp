@@ -83,11 +83,11 @@ return i + 1;
 
 }
 
-// The link knew that `cd` and what it points to never overlap `start_bits`; `__restrict` says so here. Proof: the function's
-// address is never taken and all its calls (0x00000001412E661A, 0x00000001412E698D, 0x00000001412E69C5 and 0x00000001412E6A03) are in set_start_bits (0x00000001412617F0), which hands
-// on its own `start_bits` and `cd` unchanged. set_start_bits is called by itself (0x00000001412E63F1, 0x00000001412E646F),
-// again unchanged, and by pcre_study (0x00000001412E6D11) with its own locals `pcre_uint8 start_bits[32]` and
-// `compile_data compile_block`, two separate objects whose addresses go nowhere else.
+// `__restrict` on `cd` is not in PCRE's source; it says what link-time code generation knew. Proof that `start_bits` never overlaps *cd or
+// the tables it points to: the function's address is taken nowhere in the image, and its four calls (0x141261ACA, 0x141261E3D,
+// 0x141261E75, 0x141261EB3) are in set_start_bits (0x1412617F0), which hands on its own `start_bits` and `cd`. set_start_bits is called by
+// itself (0x1412618A1, 0x14126191F) with the same two, and by pcre_study (0x1412621C1) with two locals of its own: start_bits[32] at
+// [rsp+100h] and compile_block at [rsp+40h]. The tables are the pattern's or the library's, never pcre_study's stack.
 // 0x0000000141261470
 void set_type_bits(pcre_uint8 *start_bits, int cbit_type, unsigned int table_limit, compile_data * __restrict cd)
 {
