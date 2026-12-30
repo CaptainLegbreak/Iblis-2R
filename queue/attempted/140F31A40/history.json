@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "Owner_140F31A40::GetShared: ours is 331 bytes, the original is 295",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:55:27Z",
+  "released": "2026-12-30 21:06:36Z",
+  "reason": "one register left (this passed from rax, original rbx); std::atomic post-increment/decrement and a by-value GetNode() helper give the rest",
+  "compiles": 19,
+  "distance": 4,
+  "last_problem": "sub_0000000140F31A40: 4 byte(s) differ, first at +0x4: ours 10 48 89 6c 24 18 48 89 / original 08 48 89 6c 24 18 48 89",
+  "best": true
  }
 ]
