@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403AC460",
+ "target": "sub_00000001403AC460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, UNITS_GetClassId, UNITS_GetUnitId, UNITS_GetSkillContext"
+ ],
+ "functions_verified": [
+  "0x00000001403AC460"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "228d59b280e26d531614d655bbd235be5104dd0b48e6fd195c2b9e3e76f4250a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:35:21",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:46:59",
+   "released": "2026-12-17 10:53:38",
+   "reason": "Two source probes raw186 normalized179 vs182; args/sentinel NV roles reverse, cold exit reuses sentinel instead of fresh constant, initial ID branch layout differs. Actual field phases recovered, no fake clobbers.",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_00000001403AC460: ours is 186 bytes, the original is 182",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:08:35Z",
+   "released": "2026-12-30 11:18:30Z",
+   "reason": "the arguments in rdi and the -1 in esi, ours the other way round",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001403AC460: ours is 186 bytes, the original is 182"
+  }
+ ]
+}
