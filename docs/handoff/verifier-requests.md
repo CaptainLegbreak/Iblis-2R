@@ -269,6 +269,9 @@ How it works:
 - 2026-12-30 10:20, 2r-l33k, `argument`, one entry (build 91923): `0x0000000140C97010` argument 0 (rcx), Debug's 0x143F9D0F0 `(records, record)`. Its one call site (0x140C38140+0xB5) sets only rdx; rcx still holds whatever the call before left.
   The body (596 bytes) saves rdx, and writes ecx (the player index) before it reads rcx on the one path that uses it. The caller 0x140C38140 (457 bytes) differs only in our `mov rcx, rbx` and the register that keeps the pointer for it.
   Source: `docs/handoff/lane33b/waiting/140C38140.cpp`.
+- 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000141455110` argument 0 (rcx, the bucket's number). The verified body never reads it: it writes rcx (`lea rcx, [rbx+8]`) before any read.
+  Of its four call sites, the one in 0x141454BD0 works the number out in rdx and never sets rcx after the call before it. In the other three (0x141452F70, 0x141453790, 0x141454D20) rcx is only the register the
+  number was worked out in; nothing moves it there. With the entry 0x141454BD0 (328 bytes) is equal; the source, with 0 there, is in queue/attempted.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
