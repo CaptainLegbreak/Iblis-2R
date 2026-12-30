@@ -358,6 +358,10 @@ How it works:
   (0x1407E0202 in 0x1407DFFF0, 0x1407E1ADD and 0x1407E1B86 in 0x1407E18A0, 0x1407E1E05 and 0x1407E1E9E in 0x1407E1C20) set rdx only; rcx holds what the call before left there. The verified body never reads
   rcx: its first call, 0x1407E1230, has its own argument 0 in the table already, and the next writes rcx. With the entry 0x1407E18A0 (889 bytes, the texture loader) is EQUAL, and with that body in its
   unit 0x140866B60 (328 bytes) too. Sources: docs/handoff/lane38b/waiting/1407E18A0.cpp and 140866B60.cpp; both pass nullptr and say that the value isn't known. I haven't changed the table.
+- 2026-12-30 17:10, 2r-l43k, `tool`: 1a0b8b17d on branch oleaut-ordinals (on today's main, not merged). The same as winsock-ordinals, for the automation library: the image imports eleven of its functions by number, and match.py
+  compares `SysStringLen` with `oleaut32.dll!#7`. The branch gives the eleven numbers their names in Image.imports(), all read from the import entries of the SDK's x64 OleAut32.Lib; no two of the 556 imports share a name
+  afterwards. 0x14147BF10 (648 bytes) is EQUAL with it and DIFF only by that name without it. Twelve functions call these imports: 0x1412A7xxx (one) and 0x14147A250, 14147ABA0, 14147B160, 14147B8F0, 14147BF10, 14147C1A0,
+  14147C5D0, 14147CCF0, 14147D350, 14147DBA0, 14147E040. Merging needs the owner's yes, which I don't have.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
