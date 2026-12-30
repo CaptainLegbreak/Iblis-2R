@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141467E90",
+ "target": "sub_0000000141467E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::clear, String_14007A040::empty, String_14007A040::~String_14007A040, Move, Logs, callee_14005F000::?A0x1057b4ad::sub_000000014005F000, Find, FindIn, Min, Part, ScopedLock::ScopedLock, ScopedLock::~ScopedLock, std::_N$00::?$_Atomic_storage::load, ??B?$atomic@_N@std@@QEBA_NXZ, Source_1414681C0::Caption, TakeError, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141467E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ae69463d8eee5dc0378db5519d5b7a42f764b06311ea771d84bd20bdc5b211bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:20:58",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": []
+}
