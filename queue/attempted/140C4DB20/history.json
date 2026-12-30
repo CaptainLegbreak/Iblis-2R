@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:57:31Z",
+  "released": "2026-12-30 15:33:10Z",
+  "reason": "near miss (4 instructions): the order in which a key's fields are stored; source saved",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "data ??_C@_08HNILENDK@ShowRule@ would sit at 0x1080cfc05, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ }
+]

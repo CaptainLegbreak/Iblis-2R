@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 11:45:42Z",
+  "released": "2026-12-30 15:33:10Z",
+  "reason": "near miss: the mode test must be a cmp eax, 2 / 3 / 6 chain, and registers",
+  "compiles": 3,
+  "distance": 1023,
+  "last_problem": "sub_00000001402F2770: ours is 509 bytes, the original is 486",
+  "best": true
+ }
+]
