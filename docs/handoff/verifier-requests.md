@@ -9,6 +9,7 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-30 16:52, 2r-l34k, `argument` (build 91923): 0x0000000140964FD0 argument 2 (r8, `ignore_width` of FreeType 2.9.1`s FT_Match_Size). Two call sites, 0x1409657AE in 0x140965710 and the tail jump 0x14097BFD3 in 0x14097BFD0 (which moves its own r8 to r9 first); neither sets it, and the matched body never reads it. With the entry 0x140965710 (FT_Request_Size, 294 bytes) is byte-equal. Source: `docs/handoff/lane34c/waiting/140965710.cpp`.
 - 2026-12-30 16:05, 2r-l34k, `ruling` by the owner, for 2r-c104 and every lane: **`__restrict` is allowed when the proof stands beside it** ("Allow with proof", 2026-12-30). It is in docs/handoff/verifier.md, section 5, with what
   counts as a proof, and at the top of docs/notes/claude.md. It covers `__restrict` only. Sources sent back only for `__restrict` may come in again with their proof; I am checking the 21 equal ones in queue/attempted one by one and submit those whose
   proof holds: 0x140984E40, 0x140985470, 0x1409850E0, 0x140985700, 0x1409858B0, 0x14099CEF0, 0x14099D130, 0x140ADCE80, 0x141247890, 0x141261470, 0x141261690, 0x141278DA0, 0x14127D110, 0x14127D410, 0x14127FBD0, 0x1401BFDE0, 0x1401C0000,
