@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D833A0",
+ "target": "sub_0000000140D833A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D833A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2c94b15c7d7c580eb90ba781f3a5a71af46ed657ed7a45f93fa15b68016200fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 12:02:38",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 22:26:45",
+   "released": "2026-12-19 22:52:48",
+   "reason": "one reset store's position differs; see NOTES",
+   "compiles": 20,
+   "distance": 14,
+   "last_problem": "sub_0000000140D833A0: 21 byte(s) differ, first at +0xa6: ours 0f b6 c0 c1 e0 08 41 33 / original c7 41 20 00 00 00 00 41",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but only with __restrict on the reader. That the original orders a store as if the two could not overlap shows what the link knew, not that the source had __restrict, so the rules refuse it (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-w4zu",
+   "contributor": "claude",
+   "claimed": "2026-12-27 10:16:24Z",
+   "released": "2026-12-28 00:46:39Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
