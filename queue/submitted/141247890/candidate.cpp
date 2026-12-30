@@ -85,10 +85,12 @@ void free(void* pMemory);   // 0x00000001414E8158
 #define pcre_free free
 #define pcre_malloc malloc
 
-// The link knew that nothing here writes into `cd` except through `cd`; `__restrict` says so here. Proof: the function's address is
-// never taken and its three calls (0x00000001412D1F17, 0x00000001412D2113, 0x00000001412D3CFC) are in compile_branch, which passes on
-// its own `cd`. That is always &compile_block, a local of pcre_compile2, handed down unchanged; no copy of it is stored. The
-// other memory touched is the new block from malloc and the old workspace, neither of which holds `cd`.
+// `__restrict` on `cd` is not in PCRE's source; it says what link-time code generation knew. Proof that nothing here reaches *cd except
+// through `cd`: the function's address is taken nowhere in the image, and its three calls (0x14124D3C7, 0x14124D5C3, 0x14124F1AC) are in
+// compile_branch (0x14124B070), which hands on its own `cd`. compile_branch gets it from compile_regex (0x1412500CC, its own `cd` again)
+// and from pcre_compile2 (0x14125149C, 0x141251534); compile_regex from compile_branch (0x14124ED2E) and pcre_compile2 (0x14125190D).
+// pcre_compile2 always passes &compile_block, its own local at [rbp+20h]. The other memory touched is the new block from malloc and the
+// old workspace, which is another local or an earlier block from malloc; neither overlaps compile_block.
 // 0x0000000141247890
 int expand_workspace(compile_data * __restrict cd)
 {
