@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:30:26Z",
+  "released": "2026-12-30 05:31:00Z",
+  "reason": "2 lines: the restore of rbp comes 4 instructions early; see NOTES.md",
+  "compiles": 4,
+  "distance": 19,
+  "last_problem": "DecalSlots_140863C50::sub_0000000140863C50: 19 byte(s) differ, first at +0x114: ours 48 8b 6c 24 58 89 02 48 / original 89 02 48 8d 43 10 48 ff",
+  "best": true
  }
 ]
