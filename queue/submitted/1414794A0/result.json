@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414794A0",
+ "target": "Transfer_141479870::sub_00000001414794A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Trace, Transfer_141479870::Check"
+ ],
+ "functions_verified": [
+  "0x00000001414794A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "91764e65cb28cc911d51eddcae72963c602b8d7d5f4f948a5e748d3608c76af9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:47:53",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
