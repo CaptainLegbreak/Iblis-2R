@@ -1,3 +1,4 @@
+// iblis: lang:c
 // cf2_doBlend from the published source of FreeType 2.9.1 (src/psaux/psintrp.c), with cf2_stack_count,
 // cf2_stack_getReal, cf2_stack_setReal and cf2_stack_pop (src/psaux/psstack.c) and FT_MulFix (src/base/ftcalc.c,
 // 64-bit path) inlined, and its record types cut down to the fields used here. It is FreeType's own code, not a
