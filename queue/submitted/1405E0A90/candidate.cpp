@@ -28,10 +28,11 @@ inline void Release_1405E0A90(RefCount_1405E0A90* pCount)
 {
         if (pCount)
         {
-            if (_InterlockedDecrement(&pCount->nUses) == 0)
+            if (_InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
             {
                 pCount->Destroy();
-                if (_InterlockedDecrement(&pCount->nWeaks) == 0)
+                const long nOld = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+                if (nOld - 1 == 0)
                     pCount->DeleteThis();
             }
         }
@@ -74,15 +75,19 @@ struct Node_1405E0A90
     Node_1405E0A90* pNext;                  // 0x00
 };
 
-extern Element_1405E0A90* g_0000000141997420;   // 0x0000000141997420  elements
-extern long long g_0000000141997428;            // 0x0000000141997428  element count
-extern void* g_0000000141D39D38;                // 0x0000000141D39D38  shared pointer: object
-extern RefCount_1405E0A90* g_0000000141D39D40;  // 0x0000000141D39D40  shared pointer: reference count
-extern void* g_0000000141D39D48;                // 0x0000000141D39D48  shared pointer: object
-extern RefCount_1405E0A90* g_0000000141D39D50;  // 0x0000000141D39D50  shared pointer: reference count
-extern unsigned long long g_0000000141997400;   // 0x0000000141997400  bucket count
-extern Node_1405E0A90** g_0000000141997408;     // 0x0000000141997408  buckets
-extern unsigned long long g_0000000141997410;   // 0x0000000141997410  node count
+static Element_1405E0A90* g_0000000141997420;   // 0x0000000141997420
+// iblis: differs the first word of that array: its data pointer, read here without the array around it
+extern long long g_0000000141997428;            // 0x0000000141997428
+extern void* g_0000000141D39D38;                // 0x0000000141D39D38
+extern RefCount_1405E0A90* g_0000000141D39D40;  // 0x0000000141D39D40
+// iblis: differs the same shared pointer's reference count, on this unit's own view of it
+extern void* g_0000000141D39D48;                // 0x0000000141D39D48
+extern RefCount_1405E0A90* g_0000000141D39D50;  // 0x0000000141D39D50
+// iblis: differs the same shared pointer's reference count, on this unit's own view of it
+extern unsigned long long g_0000000141997400;   // 0x0000000141997400
+extern Node_1405E0A90** g_0000000141997408;     // 0x0000000141997408
+// iblis: differs the same bucket array, on this unit's own view of its nodes
+extern unsigned long long g_0000000141997410;   // 0x0000000141997410
 
 // 0x00000001405E0A90
 void sub_00000001405E0A90()
