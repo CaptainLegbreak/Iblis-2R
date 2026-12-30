@@ -731,11 +731,11 @@ switch(*cc)
   }
 }
 
-// The link knew that `needs_control_head` overlaps nothing else here; `__restrict` says so. Proof: the function's address is never
-// taken and it has six calls: 0x00000001412FDA6F in compile_recurse_matchingpath, 0x00000001412FE312 in compile_assert_matchingpath,
-// 0x00000001412FFD95 in compile_bracket_matchingpath, 0x00000001413011D0 in compile_bracketpos_matchingpath, 0x0000000141303C28 in
-// compile_then_trap_matchingpath and 0x00000001413080E6 in compile_recurse. Each passes &needs_control_head, its own local BOOL,
-// which it gives to nothing else.
+// `__restrict` on `needs_control_head` is not in PCRE's source; it says what link-time code generation knew. Proof that nothing else here
+// overlaps it: the function's address is taken nowhere in the image, and it has six calls: 0x141278E3F in 0x141278DA0, 0x141279692 in
+// 0x141279590, 0x14127B115 in 0x14127AEB0, 0x14127C550 in 0x14127C440, 0x14127EFA8 in 0x14127EF00 and 0x141283436 in 0x1412833B0. Each
+// passes the address of its own local BOOL ([rsp+60h], +44h, +60h, +40h, +70h, +0D0h), and that address goes to nothing else. The
+// compiler_common, the pattern and the private data offsets read here are older than any of these callers.
 // 0x0000000141269030
 static __declspec(noinline) int get_framesize(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL * __restrict needs_control_head)
 {
