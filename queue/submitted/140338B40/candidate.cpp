@@ -14,7 +14,7 @@ struct StatList
 {
     char unk00[0x1C];
     int flags;                      // +0x1C
-    char unk20[0xB0];
+    char unk20[0x70];
     List* last;                     // +0xD0
     List* lastDynamic;              // +0xD8
     char unkE0[0xA50];
@@ -41,7 +41,7 @@ struct Record_14006E750
 };
 struct D2DataTablesStrc
 {
-    char unk00[0x2D0];
+    char unk00[0x298];
     int nStatesTxtRecordCount;      // +0x2D0
 };
 struct D2DataTablesSlotStrc
@@ -55,7 +55,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 Record_14006E750* sub_000000014006E750(unsigned char nVersion, int nId);   // 0x000000014006E750
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
 int sub_000000014020BB70(StatList* pStatList, int nLayerStat, StatRecord* pRecord);   // 0x000000014020BB70
-void sub_000000014020D2B0(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
+void Expire(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
 void STATLIST_FreeStatList(unsigned char nVersion, List* pStatList);   // 0x000000014020D610
 void sub_000000014020E6B0(D2UnitStrc* pUnit, int nStat, int nValue);   // 0x000000014020E6B0
 int STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FAB0
@@ -98,25 +98,43 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 }
 
 // States.cpp, inlined by LTCG
+
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+
+inline int STATLIST_CheckState(StatList* pStatList, int nState)
+{
+    if (!pStatList)
+        return 0;
+    if (pStatList->flags >= 0)
+        return 0;
+    return (reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0)[nState >> 5] & (1 << (nState & 31))) != 0;
+}
+
 inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
-    switch (pUnit->dwUnitType)
+    switch (UNITS_GetUnitType(pUnit))
     {
+    default:
+        return 0;
     case 0:
     case 1:
     case 3:
-        if (DATATBLS_GetDataTables(pUnit->nVersion)->nStatesTxtRecordCount > nState)
-        {
-            StatList* pStatList = pUnit->stats;
-            return pStatList && pStatList->flags < 0 && (pStatList->aStateFlags[nState >> 5] & (1 << (nState & 31))) != 0;
-        }
-    default:
-        return 0;
+        break;
     }
+    if (nState < 0 || nState >= DATATBLS_GetDataTables(pUnit->nVersion)->nStatesTxtRecordCount)
+        return 0;
+    return STATLIST_CheckState(pUnit->stats, nState);
 }
 
+
+template <class T> inline const T& MAX(const T& a, const T& b) { return a < b ? b : a; }
 // DataTbls.cpp (0x00000001400F5E80), inlined by LTCG
-inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
+__forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
     if (!nDivisor)
     {
@@ -164,11 +182,9 @@ bool EVENTS_ManaRegen(D2GameStrc* pGame, D2UnitStrc* pUnit)
         if (!nManaRegen)
             nManaRegen = 7500;
 
-        int nManaMultiplier = nMaxMana / nManaRegen;
-        if (nManaMultiplier < 1)
-            nManaMultiplier = 1;
+        nManaRecovery = MAX(nMaxMana / nManaRegen, 1);
 
-        nManaRecovery = DATATBLS_ApplyRatio(nManaMultiplier, STATLIST_UnitGetStatValue(pUnit, 27, 0) + 100, 100);
+        nManaRecovery = DATATBLS_ApplyRatio(nManaRecovery, STATLIST_UnitGetStatValue(pUnit, 27, 0) + 100, 100);
     }
 
     nManaRecovery += STATLIST_UnitGetStatValue(pUnit, 26, 0);
@@ -177,7 +193,7 @@ bool EVENTS_ManaRegen(D2GameStrc* pGame, D2UnitStrc* pUnit)
         List* pManaPotStatList = STATLIST_GetStatListFromUnitAndState(pUnit, 106);
         if (pManaPotStatList)
         {
-            sub_000000014020D2B0(pUnit->nVersion, pManaPotStatList);
+            Expire(pUnit->nVersion, pManaPotStatList);
             if (pManaPotStatList->flags >= 0)
                 STATLIST_FreeStatList(pGame->nVersion, pManaPotStatList);
         }
@@ -189,8 +205,9 @@ bool EVENTS_ManaRegen(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (nManaRecovery < -nMana)
         nManaRecovery = -nMana;
 
-    if (nManaRecovery)
-        sub_000000014020E6B0(pUnit, 8, nManaRecovery);
+    if (!nManaRecovery)
+        return false;
 
+    sub_000000014020E6B0(pUnit, 8, nManaRecovery);
     return true;
 }
