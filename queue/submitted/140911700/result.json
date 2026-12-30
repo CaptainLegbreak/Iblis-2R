@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140911700",
+ "target": "sub_0000000140911700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_140911700::Empty, Key_140911700::operator==, FindAttribute_140911700, Inner_140911700, $$CBH::?$View_140911700::operator[], UPair_140911700::?$View_140911700::Count, UPair_140911700::?$View_140911700::operator[], H::?$View_140911700::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140911700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e36cbd66fdebbac693951b18d6d50465b4feb60c654bbd12111d06c8791e55db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:23:14",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 03:47:15Z",
+   "released": "2026-12-22 03:49:18Z",
+   "reason": "register allocation only (r14/r15/rdi vs ours rbx/rsi/rdi), 220 vs 219; see NOTES.md",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000140911700: ours is 220 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
