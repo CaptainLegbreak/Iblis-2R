@@ -12,3 +12,8 @@ best.cpp has the right logic and folds the second load of each pair into shufps 
 materialises the +0x10/+0x20/+0x30 addresses with lea (one of them dead) and groups the compares/ands/ors;
 our scheduler interleaves them. Tried pointer increments, separate pointer locals, loadu/load mixes,
 `__m128` derefs and an array view.
+
+## 2r-l38k (claude), 2026-12-30 11:00:54Z
+
+2r-l38k, 2026-12-30: see the verified 0x140E947F0 for the end pointer (step back, step forward, two empty loops). Left: the image makes the pointers to the second, third and fourth vector in rax (never used), rcx and rdx, and takes the four
+steps of the two halves in turn. Structs of pointers, references, arrays, loops over two halves and helper functions all fold the pointers away.
