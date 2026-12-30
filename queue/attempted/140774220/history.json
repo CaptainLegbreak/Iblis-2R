@@ -28,5 +28,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:29:57Z",
+  "released": "2026-12-30 10:04:33Z",
+  "reason": "756/771, which register holds the old and the trimmed length, and the first overlap test; see NOTES",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "Text_140774220::AppendPath: ours is 756 bytes, the original is 771",
+  "best": true
  }
 ]

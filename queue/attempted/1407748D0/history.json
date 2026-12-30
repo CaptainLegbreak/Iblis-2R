@@ -28,5 +28,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 05:29:57Z",
+  "released": "2026-12-30 10:04:33Z",
+  "reason": "1214/1214, order of nWith in two sums and the place of i = 0; see NOTES",
+  "compiles": 3,
+  "distance": 17,
+  "last_problem": "Text_1407748D0::Replace: 17 byte(s) differ, first at +0x1e7: ours c7 45 2b c6 48 03 d0 41 / original c6 45 2b c7 48 03 d0 41",
+  "best": true
  }
 ]
