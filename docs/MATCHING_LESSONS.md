@@ -6216,3 +6216,17 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **`lea eax,[r-1]; test eax,eax`**: `n = xadd(...); if (n - 1 == 0)`.
 - **A destructor's unlink, vtable reset and self-link** are three separate steps in 0x140ABD180; as one helper the stores come in another order.
 - **Whole verified functions as inline bodies** (0x14075F260 holds 0x140B4CA00 and 0x140B3B560): copy the verified source and mark it inline before writing anything new.
+
+## System library: arrays, shared text, fills (2r-l34k, 2026-12-30)
+
+- **A register saved in the prologue and never used** is an object whose pointer member folded away: a lock guard that holds a pointer to the lock (0x140790710).
+- **`lea ebp,[rcx+8]` in `n + n/2 + 8`**: read the parameter through a const reference inside the growth helper (`const unsigned int& n = nNewSize;`), and `// iblis: std:c++17` (0x14078ACB0).
+- **`__declspec(noalias)` on the callee that fills a local** lets the local's pointer stay in a register across an import call. The release helper tests the known pointer and reads the local again only before it destroys (0x14078BBE0).
+- **Shared text whose length is tested twice**: one inline helper for the length (`p ? p->nLength & 0x3FFFFFFF : 0`), another for the characters that tests `p` again (0x140773310, 0x14078F130).
+- **`call rax` with the function pointer loaded last**: the adjusted `this` first, then the pointer into a local, then the call (0x1407852E0).
+- **Two release sequences**, the held pointer on one path and the member read again after a call on the other, give the load that is shared by both (0x140786530).
+- **Two counters that step together**: a second one declared inside `if (i < n) { ... do {} while }` keeps both steps. Character tests as a chain of `||`, not a switch, give the `bt` mask, and leave a character
+  outside the mask's 64 for a second test (0x14079D7E0).
+- **A fill that must not become `rep stosw`**: `if (p < pEnd) do { ... } while (p < pEnd);` instead of `while`; a `char*` cursor, and the end lowered in two steps (0x140794EA0).
+- **A loop's first test `cmp r14d,ebp` where ours has `test`**: bind the array through a const reference in the inline helper (0x14077B5F0).
+- **A frame 0x10 larger than the locals need, with a call that seems to set one argument**, is a dropped fifth argument, not a missing local (0x14077F310).
