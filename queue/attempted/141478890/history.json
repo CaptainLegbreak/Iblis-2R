@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:40:14Z",
+  "released": "2026-12-30 16:43:45Z",
+  "reason": "ATL's CW2AEX<260>::Init from atlconv.h: same state as 0x141478670 (its note), only the AtlThrow tails and one joined store differ, plus rbp and r14 swapped by it.",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "CW2AEX::Init: ours is 555 bytes, the original is 574",
+  "best": true
+ }
+]

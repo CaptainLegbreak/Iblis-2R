@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:40:14Z",
+  "released": "2026-12-30 16:43:45Z",
+  "reason": "ATL's CA2WEX<260>::Init from atlconv.h, with AtlConvAllocMemory in line: the library's own source gives every instruction and register. Left: the original keeps four `mov ecx,hr; call AtlThrow; int3` tails apart (ours joins all equal ones into one) and joins the two `mov [m_psz],rax` that ours keeps apart; the late save of r15 follows from that. Tried noreturn spellings, AtlThrow as macro, inline and noinline, inline/static/__forceinline for the helper, dropped buffers.",
+  "compiles": 6,
+  "distance": 1025,
+  "last_problem": "CA2WEX::Init: ours is 509 bytes, the original is 534",
+  "best": true
+ }
+]
