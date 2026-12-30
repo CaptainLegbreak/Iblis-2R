@@ -6507,6 +6507,17 @@ Four passes over some 3,500 released sources, each with one kind of change. What
 - **`Max(0, x)`** is `cmovs`, `Max(x, 0)` is `cmovg` (0x14072A7E0).
 - **Array items with one operand order wrong** (`[rcx+rax]` for `[rax+rcx]`): read the item through references to pointer and index (0x1406F2030), or through a small view struct that is moved along (0x1406F3B50).
 
+More levers from the larger Domino functions (600 to 1,260 bytes):
+
+- `const __m128` against plain `__m128` for a local copy changes the order the members are loaded in (0x140746150).
+- A float threshold written as a literal (`1.17549435e-35f`) in place of the `extern const float` moves its load behind the vector constants, or keeps it in a register over a loop (0x140745410, 0x140740660).
+- The way a vector is normalized differs per function; try `1.0f / _mm_cvtss_f32(_mm_sqrt_ss(DotScalar(v, v)))` with `_mm_set1_ps` (0x14072CC80), `t = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(t))` with a shuffle (0x14071C980) and `v * SplatX(div)` (0x140745410).
+- Two named locals in front of a subtraction keep two separate loads, in the order the locals are written (0x14072DB50).
+- When the original works out a dot product in every round of a loop although neither side changes there, pass that one's arguments by pointer (`Dot(&a, &b)`): the compiler then doesn't move it out of the loop (0x140740660).
+- `_mm_cmpgt_ps(Abs(a), Abs(b))` against `_mm_cmplt_ps(Abs(b), Abs(a))` changes which side's mask is built first (0x140740660).
+- `T* const* pp = &p; const I* pi = &i; return (*pp)[*pi];` in a small `ItemAt` helper swaps base and index of an address (0x1407372C0).
+- `_Sort_unchecked`, `_Partition_by_median_guess_unchecked`, `_Med3_unchecked` and `_Pop_heap_hole_by_index` match by explicit instantiation with the callees declared as specializations (0x140704C00, 0x140704900).
+
 ## The telemetry service, second part (2r-l43k, 2026-12-30)
 
 - a function's returned string bound to `const String& t = f();` instead of `const String t(f());` puts it above the later locals in the frame (0x1414639E0); rfind('.') is the string library's FindLastOf(&c, npos, 1).
