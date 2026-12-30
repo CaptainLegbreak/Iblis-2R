@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405DC6D0",
+ "target": "sub_00000001405DC6D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_1405DEEA0::IncrefNz, RefCount_1405DEEA0::Decref, Entry_1405DEEA0::Entry_1405DEEA0, Entry_1405DEEA0::Entry_1405DEEA0, Entry_1405DEEA0::~Entry_1405DEEA0, ??_GEntry_1405DEEA0@@QEAAPEAXI@Z, Vector_141527AB0::Reserve, Vector_141527AB0::PushBack, GetAllocator, Lock_1405DC6D0::Lock_1405DC6D0, Two_1405DC6D0::Two_1405DC6D0, Sound_1405DC6D0::Sound_1405DC6D0, RefCount_1405DC6D0::RefCount_1405DC6D0, AllocateSound, SharedB_1405DC6D0::SharedB_1405DC6D0, SharedB_1405DC6D0::Set, MakeB, LockIt"
+ ],
+ "functions_verified": [
+  "0x00000001405DC6D0",
+  "0x00000001405DEEA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x125",
+   "callee": "0x00000001405DEEA0",
+   "name": "sub_00000001405DEEA0",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0d5b166373cb8b40cea81afaf628cb9179795d93cfb997312523c11ae7ce9580",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:50:36",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:34:44Z",
+   "released": "2026-12-29 05:41:28Z",
+   "reason": "equal but for one swap: original does lea rcx,[lock] before the store of the object pointer at [rsp+20h], ours after; argument 0 of 0x1405DEEA0 is dropped (its matched body never reads it)",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001405DC6D0: ours is 349 bytes, the original is 347",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:40:54Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
