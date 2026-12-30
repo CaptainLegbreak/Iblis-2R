@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_00000001401DA5F0: ours is 202 bytes, the original is 195",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:38:31Z",
+  "released": "2026-12-30 15:39:07Z",
+  "reason": "Putting the body of 0x140133DC0 in the unit and keeping the item as an unsigned long long handle settles the first call (same trick solved 0x1401DA6C0). Left: the type record is copied to rcx, so the two body locations sit in al and cl and the slot's in edx; ours has r8b, dl and ecx. Copies, handles, references, arrays and small structs for the record and the pair all fold away.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001401DA5F0: ours is 202 bytes, the original is 195"
  }
 ]
