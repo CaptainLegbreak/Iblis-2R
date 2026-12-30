@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409BB800",
+ "target": "Context_1409BB800::BeginPass",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): View_1409BB800::GetFormat, View_1409BB800::GetWidth, View_1409BB800::GetHeight, ColorAction_1409BB800::KeepsOnly, DepthAction_1409BB800::KeepsOnly, StencilAction_1409BB800::KeepsOnly, ToD3D12, MakeClearValue, MakeClearValue, MakeClearValue, GetClear, GetClear, GetClear, Context_1409BB800::Flush, Context_1409BB800::Touch, Context_1409BB800::Discard, SetBeginningAccess, SetEndingAccess, SetBeginningAccess, SetEndingAccess, SetBeginningAccess, SetEndingAccess"
+ ],
+ "functions_verified": [
+  "0x00000001409BB800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "20442eaf13fe4be24fe1b91c1b93b9be9a919c61b142956f90745713a66f04ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:26:14",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": []
+}
