@@ -5934,7 +5934,7 @@ Shapes:
 - **Walking every node of a hash map and then clearing it** (0x140B8B4E0): use the global map's members directly, not a reference to the map, or its
   loads aren't shared between the two loops. The first bucket is found by a struct's `SkipEmpty`, the next one in the loop itself with a plain local
   node: `p = p->pNext; if (p) continue; if (++it.ppBucket >= it.ppEnd) break; p = it.Scan();`. That gives one threaded exit and one that is tested again.
-- **A register saved before the first volatile read** where ours reads first: `_ReadBarrier();` in front of the read (0x140B8B4E0, 0x140B8B350).
+- **A register saved before the first volatile read** where ours reads first (0x140B8B4E0, 0x140B8B350): still open. A barrier in front of the read gives the bytes, but the verifier refuses barriers under any name.
 - **`mov rcx,rax; lea edx,..; mov rax,[rax]; call [rax+8]`** where ours loads the vtable into r9 at the end: `// iblis: std:c++17` (0x140B8B350).
 - **A loop in two forms, by two rounds or by one, chosen on `n & 1`** (0x141322280, RC5) was unrolled by the image's compiler. Write both loops; keep the
   parity in a local with an empty loop between it and its test, or the test becomes `test cl,1`; the paired loop steps its pointer after each round.
@@ -6172,3 +6172,25 @@ Seven callbacks at 0x1409112E0 to 0x140911A50 (light and other handles) and two 
 - **Out-pointers that nothing else can reach**: when the only caller passes the addresses of its own locals, the image keeps values across the stores through them: `__restrict` on those parameters, with the caller named (0x140912020).
 - **The class of a lock guard**: `Lock(T* p) { Acquire(p); pLock = p; }`, the field set after the call, gives another register order than an initializer (0x1409122D0).
 
+## Four-word vectors, callees with a body, and register ties without tricks (2r-l38k, 2026-12-30)
+
+- **`_mm_load_ps`, not `_mm_loadu_ps`, though both come out as `movups`**: only the aligned load may be moved below other instructions and folded into `andps xmm0,[r8]`. It alone settled the order in 0x1407977C0, the refill
+  of the SFMT state, which had stopped several attempts. Two copies of one instruction in the wrong place next to a load are the sign.
+- **A verified callee's body in the unit, `static __declspec(noinline)`**, tells the compiler which registers the callee leaves alone, as link-time code generation did: values stay in r8 to r11 across the call. It opened ten functions
+  around 0x1407977C0 (0x140797230 to 0x140797730, 0x1407A5DC0 to 0x1407A5F90), and before that 0x140E81D90, 0x140ABA2E0 (nearly), 0x14009DB00 and 0x14023B310 (nearly). It also moves home slots, and lets locals share a slot.
+- **Constants and range limits loaded before the loop and kept in registers** (0x1407A5E80, 0x1407A5F90, 0x1407A5DC0): they are members of a small function object, or a local at the top of the loop body, not literals in the expression.
+  Otherwise the loop is unrolled, or the value is made again in the inner loop's head.
+- **`mov eax,ebx; cmovae eax,ecx; mov r11d,eax`** (the smaller of two, both kept): `unsigned int n = nHave; if (nLeft < n) n = nLeft;`. `?:` and `std::min` give `cmovb` into one of the two.
+- **`const T& r = t;` for a local object that is only read through r** keeps a home slot free, so a saved register goes one or two slots further (0x1407A5F90). tools/homeslot.py corrects such a slot by itself, but not when the
+  displacement passes 7Fh and the instruction gets longer.
+- **A plain copy loop that the image does with memcpy**, the length made by `dec; shr 2; inc; shl 2`: the compiler knew that the pointers don't overlap (0x1407A5CD0; whether `__restrict` may say so is asked in verifier-requests.md).
+- **Members reached by an index each time (`g.a[n].x`)** keep base and index in two registers through the function; a reference to the element makes one pointer (0x1405863A0, against 0x1405042E0).
+- **A range-based for over an iterator class** instead of a loop over pointers swaps the registers of the end pointer and of the body's values (0x1412AA8A0). `// iblis: std:c++17` alone settles many ties of two or three registers
+  (0x140797580, 0x1412AA8A0): try it before anything else.
+- **An int in a struct of one member, passed by value**, changes which register it gets (0x140ACD460, 0x140AC1D30, 0x14009DB00).
+- **A saved register that is only saved after the first test** (shrink-wrapping): put the work in an inline member that takes the smart pointer by const reference, so that the outer function holds nothing but its destructor (0x1405042E0).
+- **`T*& r = p; if (r) f(r, b);`** keeps the store of `b` in front of the load of `p` (0x1405042E0).
+- **A loop that ends with `p = nullptr; break;`** instead of `return nullptr` keeps the later `test p,p` (0x140AB4710).
+- **`lea eax,[r-1]; test eax,eax`**: `n = xadd(...); if (n - 1 == 0)`.
+- **A destructor's unlink, vtable reset and self-link** are three separate steps in 0x140ABD180; as one helper the stores come in another order.
+- **Whole verified functions as inline bodies** (0x14075F260 holds 0x140B4CA00 and 0x140B3B560): copy the verified source and mark it inline before writing anything new.

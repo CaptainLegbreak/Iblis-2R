@@ -272,6 +272,10 @@ How it works:
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000141455110` argument 0 (rcx, the bucket's number). The verified body never reads it: it writes rcx (`lea rcx, [rbx+8]`) before any read.
   Of its four call sites, the one in 0x141454BD0 works the number out in rdx and never sets rcx after the call before it. In the other three (0x141452F70, 0x141453790, 0x141454D20) rcx is only the register the
   number was worked out in; nothing moves it there. With the entry 0x141454BD0 (328 bytes) is equal; the source, with 0 there, is in queue/attempted.
+- 2026-12-30, 2r-l38k, `question`: 0x1407A5CD0 (228 bytes) is EQUAL with `__restrict` on one local pointer, and I think the image proves it. Source: docs/handoff/lane38b/waiting/1407A5CD0.cpp.
+  Its last loop, `for (; p < pEnd; ++p) *pOut++ = *p;`, is a call of memcpy in the image, with the trip count of the loop (`dec; shr 2; inc; shl 2`) as the length. I compiled that loop in fifteen forms with
+  the project's switches: every form in which the compiler knows that the pointers don't overlap (`__restrict` on either one, a local array, two static arrays) becomes that call, and none of the others does. A hand-written
+  memcpy folds the count to `and -4; add 4`, so it isn't one. May it be submitted as it stands? I won't before you say so.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
