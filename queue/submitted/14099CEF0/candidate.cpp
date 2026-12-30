@@ -76,10 +76,10 @@ static __forceinline FT_Long FT_MulFix(FT_Long a_, FT_Long b_)
 
 }
 
-// non-original: __restrict on `worker` is not in FreeType's source. It stands for what whole-program linking knew:
-// the image names this function's address nowhere but in these direct calls, and each passes the address of a local
-// of the caller that is stored nowhere else.
-//   0x140A0FEC0, 0x140A0FEEA and 0x140A0FF0C, all in 0x14099D130 (Ins_IUP): the worker record V at [rsp+0x30]
+// `__restrict` on `worker` is not in FreeType's source; it says what link-time code generation knew. Proof that nothing else here overlaps
+// it: the function has three calls, 0x14099D2B0, 0x14099D2DA and 0x14099D2FC, all in 0x14099D130 (Ins_IUP), and its address is taken
+// nowhere in the image. Each passes the address of the caller's own local record V ([rsp+30h]), which goes to nothing else. The points
+// that are read and written through it (orgs, curs, orus) are the glyph zone's arrays, never the record on the stack.
 // 0x000000014099CEF0
 void sub_000000014099CEF0(IUP_Worker __restrict worker, FT_UInt p1, FT_UInt p2, FT_UInt ref1, FT_UInt ref2)
 {
