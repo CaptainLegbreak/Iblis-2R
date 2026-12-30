@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:26:47Z",
+  "released": "2026-12-30 20:19:44Z",
+  "reason": "waits for the table entry 0x14034D920:0 (2r-l39k's line, 16:29); source also in docs/handoff/lane39k/waiting",
+  "compiles": 8,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
