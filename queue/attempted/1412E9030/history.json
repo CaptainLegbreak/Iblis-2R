@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 05:28:32Z",
+  "released": "2026-12-30 05:36:58Z",
+  "reason": "Everything right but the frame (0x150, wants 0x120): the address copies of the two arms and the iterator share one slot in the original, ours gives the second arm its own. Also the original re-reads the byte count at the loop's end. Ordering null tests in the iterator, as in 0x1410C0F20, gave the loop.",
+  "compiles": 18,
+  "distance": 1007,
+  "last_problem": "Lobby::sub_00000001412E9030: ours is 762 bytes, the original is 786",
+  "best": true
  }
 ]

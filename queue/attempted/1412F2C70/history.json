@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 05:28:32Z",
+  "released": "2026-12-30 05:36:58Z",
+  "reason": "Size right, two instructions: the listener's vtable is stored through the block pointer in the original, ours through the object pointer; and `mov r14d, -1` one line early. A string whose capacity is a 63-bit field with a flag gave the value-initialised address.",
+  "compiles": 19,
+  "distance": 13,
+  "last_problem": "GameMaster::sub_00000001412F2C70: 13 byte(s) differ, first at +0xe2: ours 49 89 0c 24 4c 89 6e 18 / original 48 89 4e 10 4c 89 6e 18",
+  "best": true
  }
 ]
