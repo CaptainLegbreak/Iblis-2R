@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047D950",
+ "target": "sub_000000014047D950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::Length, Tagged14005F1C0::Get, Validators_1402DABE0::Validators_1402DABE0, Validators_1402DABE0::~Validators_1402DABE0, GetValidators, IsValidName"
+ ],
+ "functions_verified": [
+  "0x000000014047D950",
+  "0x0000000141524F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x5c",
+  "gave the guard read at +0x6b the registers of the original",
+  "moved the static guard's initialiser inline at +0x7d (54 bytes)",
+  "the initialiser at +0x78 shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a745d44d84d6c1e68316f7aeb3b53930c26acec0b18385f2bc87a7fe82e1d607",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:23:22",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": []
+}
