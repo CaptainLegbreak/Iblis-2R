@@ -6138,3 +6138,19 @@ Eleven functions, most of them close on the first compile. Read the Debug source
 - **The string library**: length is `*sz ? strlen(sz) : 0`; `rfind` is a search for the last of a set of characters with a count; a view reassigned with `pData = sz; n = length(sz); nSize = n;` stores the pointer first.
 - **A placement of /GS locals**: a class that holds a char array (optional storage) goes high in the frame, plain structs low (0x140083990).
 
+## Shared text library, second round (2r-l34k, 2026-12-30)
+
+- **`// iblis: std:c++17` changes code**: with C++17 the object of `a.f(b)` is evaluated before `b`. `Make(tScope).Add(":").Add(Make(tName))` builds
+  the scope first only that way (0x140772C10, 273 differing lines to 68). Try it wherever temporaries appear left to right.
+- **A counter used through a reference** (`unsigned int n = 0; unsigned int& nOut = n;`) keeps `nOut += nWith` in one branch and `++nOut` in the
+  other as two instructions; a plain local gives `mov eax, nWith` / `mov eax, 1` and one shared `add`.
+- **`mov rdx, r9; and edx, 0Fh; mov ecx, edx`** in the inlined SSE strlen: a 64-bit offset used with two different casts,
+  `(mask >> (int)nOffset) << (unsigned int)nOffset`, and the block address written as `p & ~15ull` beside it (0x140772C10).
+- **`mov [rsp+34h], ecx` between `bsf` and `cmove`**: the bit scan is an inline helper with two returns, `if (!_BitScanForward(&n, m)) return 32; return n;`.
+- **`__declspec(noalias)` on a callee that fills a local** can add as many reloads as it removes: 0x140772A00 went from 506 to its 525 bytes with it on
+  both callees, because the values are then kept in registers and only refreshed after `lock inc`.
+- **A class returned by value from two places** needs a move constructor that clears its source, or the return adds a reference and drops it again.
+- **A move assignment that swaps, then clears the argument** (`old = p; p = t.p; t.p = old; Assign(&t, nullptr)`) gives `mov [tmp], 0; call` on the temporary.
+- A temporary whose release reads the pointer once (`T* const p = pShared; if (p) p->Release();`) and one that reads it again after `lock xadd`
+  (`if (pShared && pShared->nRefs-- == 1) { T* const p = pShared; ... }`) stand side by side in one function: raw out-parameter temporaries take the first form.
+- `contrib/climb.py` finds these on its own: it took 0x1407748D0 from 56 differing lines to 11 and 0x140772C10 from 10 to 1. Run it before releasing.
