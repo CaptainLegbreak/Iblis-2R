@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014147F2E0",
+ "target": "System_14147F2E0::sub_000000014147F2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, String_14007A040::Clear, Move, Hasher::Hasher, Hasher::Add, Hasher::Get, Id::Id, MakeId, SaveId"
+ ],
+ "functions_verified": [
+  "0x000000014147F2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e407e0deb599f0d2d7827b27e0e3082afdbace8991ae29928c21313b355338a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:05:00",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
