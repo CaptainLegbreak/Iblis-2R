@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:39:09Z",
+  "released": "2026-12-30 21:44:31Z",
+  "reason": "7 bytes: order of rcx and rdx before 0x14024CFD0, whose dropped fifth argument stood between them; see NOTES.md",
+  "compiles": 17,
+  "distance": 1004,
+  "last_problem": "UnitTokens_1404AE600::GetPath: ours is 576 bytes, the original is 564",
+  "best": true
+ }
+]
