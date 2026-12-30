@@ -6,11 +6,10 @@ struct D2UIRectStrc {D2UIPointStrc tPosition,tSize;D2UIRectStrc()=default;D2UIRe
 struct D2UIWidgetStrc {char _unk0x00[0x30];D2UIWidgetStrc* pParent;char _unk0x38[0x1a];bool bFitToParent;char _unk0x53[0x1d];D2UIRectStrc tRect;float fScale;
  __declspec(noinline)
  D2UIRectStrc GetRect()const; // 0x00000001405F8000
- __declspec(noinline) D2UIPointStrc sub_0000000140154A90()const;
 };
 struct sub_0000000140154A50_Node {char unk0x00[0x30];sub_0000000140154A50_Node* pParent;char unk0x38[0x48];float fScale;};
 __declspec(noinline)
-static float sub_0000000140154A50(sub_0000000140154A50_Node* p); // 0x0000000140154A50
+__declspec(noalias) static float sub_0000000140154A50(sub_0000000140154A50_Node* p); // 0x0000000140154A50
 // Actual verified recursive scale body; internal noinline exposes its real preserved-register set.
 __declspec(noinline)
 // 0x0000000140154A50
@@ -22,17 +21,16 @@ D2UIRectStrc D2UIWidgetStrc::GetRect()const {if(bFitToParent){const D2UIRectStrc
 // non-original: one call-site copy of verified GetRect retains the original LTCG inline level; parent recursion calls the real compared member.
 __forceinline D2UIRectStrc InlineRect_140154A90(const D2UIWidgetStrc* p){if(p->bFitToParent){const auto parent=p->pParent->GetRect();return D2UIRectStrc(0,0,parent.tSize.nX,parent.tSize.nY);}return p->tRect;}
 // Returns scaled dimensions from the selected local or parent rectangle.
+__declspec(noinline)
 // 0x0000000140154A90
-D2UIPointStrc D2UIWidgetStrc::sub_0000000140154A90()const {auto p=this;float scale=(p->pParent?sub_0000000140154A50((sub_0000000140154A50_Node*)p->pParent):1.0f)*p->fScale;D2UIRectStrc rect=InlineRect_140154A90(p);const D2UIPointStrc size=rect.tSize;D2UIPointStrc result;result.nX=(int)(size.nX*scale);result.nY=(int)(size.nY*scale);
-// non-original: return the temporary as an lvalue to retain its observed final packed copy.
-return static_cast<const D2UIPointStrc&>(result);}
-
+static D2UIPointStrc* sub_0000000140154A90(const D2UIWidgetStrc* p, D2UIPointStrc* pResult) {float scale=(p->pParent?sub_0000000140154A50((sub_0000000140154A50_Node*)p->pParent):1.0f)*p->fScale;D2UIRectStrc rect=InlineRect_140154A90(p);const D2UIPointStrc size=rect.tSize;D2UIPointStrc result;result.nX=(int)(size.nX*scale);result.nY=(int)(size.nY*scale);
+*pResult = result; return pResult;}
 }
 
 
 struct Point { int x, y; };
 struct Widget;
-Point* PositionPhysical_140C87220(Widget*, Point*); // 0x1405F8380
+__declspec(noalias) Point* PositionPhysical_140C87220(Widget*, Point*); // 0x1405F8380
 
 inline Point GetPosition_140641BC0(void* p)
 {
@@ -56,26 +54,28 @@ bool Container_140641BC0::IsClipped(int nSide)
 {
     Container_140641BC0** ppList = ppChildren;
     Point tTemp;
+    D2UIPointStrc tSizeTemp;
     Point tFirst = *PositionPhysical_140C87220((Widget*)ppList[0], &tTemp);
-    Container_140641BC0* o_pLast = ppList[nChildren - 1];
-    Container_140641BC0*& pLast = o_pLast;
+    Container_140641BC0* pLast = ppList[nChildren - 1];
     Point tLast = *PositionPhysical_140C87220((Widget*)pLast, &tTemp);
-    D2UIPointStrc tLastSize;
-    tLastSize = ((const D2UIWidgetStrc*)pLast)->sub_0000000140154A90();
+    D2UIPointStrc tLastSize = *sub_0000000140154A90((const D2UIWidgetStrc*)pLast, &tSizeTemp);
     bool bClipped = false;
     switch (nSide)
     {
     case 0:
     {
-        bClipped = tFirst.y > GetPosition_140641BC0(this).y;
+        Point tPos;
+        *(unsigned long long*)&tPos = *(const unsigned long long*)PositionPhysical_140C87220((Widget*)this, &tTemp);
+        bClipped = tFirst.y > tPos.y;
         break;
     }
     case 1:
     {
-        Point tPos = GetPosition_140641BC0(this);
+        Point tPos;
+        *(unsigned long long*)&tPos = *(const unsigned long long*)PositionPhysical_140C87220((Widget*)this, &tTemp);
         D2UIPointStrc tSize;
-        tSize = ((const D2UIWidgetStrc*)this)->sub_0000000140154A90();
-        bClipped = tLastSize.nY + tLast.y < tPos.y + tSize.nY;
+        tSize = *sub_0000000140154A90((const D2UIWidgetStrc*)this, &tSizeTemp);
+        bClipped = tLastSize.nY + tLast.y < tSize.nY + tPos.y;
         break;
     }
     case 2:
@@ -83,9 +83,10 @@ bool Container_140641BC0::IsClipped(int nSide)
         break;
     case 3:
     {
-        Point tPos = GetPosition_140641BC0(this);
+        Point tPos;
+        *(unsigned long long*)&tPos = *(const unsigned long long*)PositionPhysical_140C87220((Widget*)this, &tTemp);
         D2UIPointStrc tSize;
-        tSize = ((const D2UIWidgetStrc*)this)->sub_0000000140154A90();
+        tSize = *sub_0000000140154A90((const D2UIWidgetStrc*)this, &tSizeTemp);
         bClipped = tLastSize.nX + tLast.x < tSize.nX + tPos.x;
         break;
     }
