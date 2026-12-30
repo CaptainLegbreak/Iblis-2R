@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:27:02Z",
+  "released": "2026-12-30 21:05:29Z",
+  "reason": "6 of 540 off: the original compares and passes table_len from the stack, ours keeps it in r9d; static callee bodies, noalias, loops, array/struct/pointer forms don't move it",
+  "compiles": 39,
+  "distance": 9,
+  "last_problem": "sub_00000001409985F0: 85 byte(s) differ, first at +0x26a: ours d6 48 89 74 24 40 45 33 / original ce 48 89 74 24 40 45 33",
+  "best": true
+ }
+]
