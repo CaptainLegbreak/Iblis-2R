@@ -47,12 +47,11 @@ struct Unit
 {
     int dwUnitType;                     // 0x00
     int dwClassId;                      // 0x04
-    int dwUnitId;                       // 0x08
+    int id;                       // 0x08
     int dwAnimMode;                     // 0x0C
     MonsterData_1403AD9A0* pMonsterData;       // 0x10
 };
-inline int UnitGetType(Unit* p) { return p ? p->dwUnitType : 6; }
-inline bool IsMonster(Unit* const& p) { return p && p->dwUnitType == 1;  }
+
 inline MonsterData_1403AD9A0* UnitGetMonsterData(Unit* const& p) { if (p && 1 == p->dwUnitType) return p->pMonsterData; return 0; }
 inline int MonsterTestSummonerFlag(Unit* p, unsigned short nFlag) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; if (t->nFlags & nFlag) return 1; return 0; }
 inline int MonsterUniqueTestFlag(Unit* p, unsigned short nFlag) { MonsterData_1403AD9A0* t = UnitGetMonsterData(p); if (!t) return 0; if (t->nTitle & nFlag) return 1; return 0; }
@@ -93,7 +92,6 @@ inline void SendName(Target_140313930* pClient, int nUnitId, unsigned char nKind
 
 inline unsigned short W(const unsigned char* p) { const unsigned short n = p[0]; return (unsigned short)(n | (p[1] << 8)); }
 
-struct Name3 { unsigned char a[9]; };
 // Tells a client the name of a boss or of another monster that has one.
 // 0x00000001403AD9A0
 void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
@@ -114,7 +112,7 @@ void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
             nFourth = (unsigned short)MonsterUniqueTestFlag(l_pUnit, 4);
         }
     }
-    else if (MonsterTestSummonerFlag(l_pUnit, 8))
+    else if (l_pUnit && MonsterTestSummonerFlag(l_pUnit, 8))
     {
         if (const unsigned char* pName = GetName(l_pUnit))
         {
@@ -125,5 +123,5 @@ void sub_00000001403AD9A0(Unit* pUnit, Target_140313930* pClient)
         }
     }
     if (nKind != 0)
-        SendName(pClient, l_pUnit->dwUnitId, nKind, nFirst, nSecond, nThird, nFourth, tName);
+        SendName(pClient, l_pUnit->id, nKind, nFirst, nSecond, nThird, nFourth, tName);
 }
