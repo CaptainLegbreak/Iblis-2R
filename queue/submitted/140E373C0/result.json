@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E373C0",
+ "target": "sub_0000000140E373C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4::Vec4, Vec4::Vec4, Vec4::XXXX, Vec4::YYYY, Vec4::ZZZZ, Vec4::WWWW, operator+, operator*, operator&, operator|, operator^, operator<, AndNot, AddInt, SubInt, EqualInt, ToInt, ToFloat, Ints, ShiftLeft, Not, Select, Cos::Apply, Splat, Stream"
+ ],
+ "functions_verified": [
+  "0x0000000140E373C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a59c3d7b5c4f31712b6ff2b9b33d0f24da587bf6c948dc71bc0c9c84a867be7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:18:42",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
