@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:55:53Z",
+  "released": "2026-12-30 16:02:36Z",
+  "reason": "two loads swapped: the call to 0x1410412C0 loads its count before its pointer; the original loads the pointer first (its other caller 0x141040ED0 does too). Free function, member function, references, locals, inline wrappers and C++17 all give the same order",
+  "compiles": 10,
+  "distance": 6,
+  "last_problem": "Sampler_140FCAE70::Sample: 6 byte(s) differ, first at +0x67: ours 8b 56 08 48 8b 0e e8 00 / original 48 8b 0e 8b 56 08 e8 de",
+  "best": true
+ }
+]

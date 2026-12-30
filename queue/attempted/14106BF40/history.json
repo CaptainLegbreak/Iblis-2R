@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:55:53Z",
+  "released": "2026-12-30 16:02:36Z",
+  "reason": "11 instructions: the whole shape is right; in the not-found branch the compiler folds the callback's empty test into its pointer load (the original keeps the memory test there as in the other branch), and the reply iterator sits in rdi/rbp instead of rbx/rdi",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "Object_14106BF40::OnReply: ours is 363 bytes, the original is 370",
+  "best": true
+ }
+]
