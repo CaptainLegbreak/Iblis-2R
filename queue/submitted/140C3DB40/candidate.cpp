@@ -99,12 +99,11 @@ struct Object_140C3DB40 : Middle_140C3DB40
     void* p180;                             // 0x180
     void* p188;                             // 0x188
     void* p190;                             // 0x190
-    void* p198;                             // 0x198
-    bool b1A0;                              // 0x1A0
-    bool b1A1;                              // 0x1A1
-#define INIT1A0 b1A0(false), b1A1(true)
+    bool b198;                              // 0x198
+    bool b199;                              // 0x199
+#define INIT198 b198(false), b199(true)
 
-    char pad1A2[0x3E];
+    char pad19A[0x3E];
     UIntHashTable_14007C1C0 tMap;           // 0x1E0
     char pad200[8];
     void* p208;                             // 0x208
@@ -136,7 +135,7 @@ struct Object_140C3DB40 : Middle_140C3DB40
 
 // 0x0000000140C3DB40
 Object_140C3DB40::Object_140C3DB40()
-    : p168(nullptr), p170(nullptr), p178(nullptr), p180(nullptr), p188(nullptr), p190(nullptr), p198(nullptr), INIT1A0,
+    : p168(nullptr), p170(nullptr), p178(nullptr), p180(nullptr), p188(nullptr), p190(nullptr), INIT198,
       p208(nullptr), p210(nullptr), p218(nullptr), p220(nullptr), p228(nullptr), p230(nullptr),
       b28A(false), n28C(0), n290(0), b292(true), p298(nullptr), n2A0(0), b2A2(false) TAILINIT
 {
