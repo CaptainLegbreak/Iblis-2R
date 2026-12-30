@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 05:37:16Z",
+  "released": "2026-12-30 10:51:33Z",
+  "reason": "Needs 0x140E92EE0's body in the unit (its registers r9 and r10 live across the call). With it the loop is right; left are a stack cookie (the original has none) and movdqa where ours stores the two arguments with movaps, so the vector type is another one.",
+  "compiles": 3,
+  "distance": 1027,
+  "last_problem": "sub_0000000140FCBC60: ours is 361 bytes, the original is 334",
+  "best": true
+ }
+]

@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "sub_0000000140E92EE0: ours is 318 bytes, the original is 327",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 10:26:45Z",
+  "released": "2026-12-30 10:51:33Z",
+  "reason": "Best 327 B, all instructions right, registers of the copy of x and of the sign mask swapped (xmm7/xmm9) and small copied instead of the ratio for one `and`. Found by a hill climb over statement orders and operand orders; written as flat SSE statements.",
+  "compiles": 10,
+  "distance": 1003,
+  "last_problem": "sub_0000000140E92EE0+0xbe: g_00000001417394E0 is marked 0x1417394e0 but the original uses 0x194f873a4. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
  }
 ]

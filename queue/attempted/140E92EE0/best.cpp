@@ -7,38 +7,49 @@ struct Vector_140E92EE0
 
 extern const __m128 g_00000001417394E0;   // 0x00000001417394E0
 
-// Estimated atan2(y, x) in the first lane: a short odd polynomial on y/x (or on -x/y when |y/x| > 1), then the
+static __forceinline __m128 Abs(__m128 v) { return _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(v), 1), 1)); }
+
+// Estimated atan2(y, x) in the first lane: an odd polynomial on r = y/x, or on -1/r where |r| > 1, then the
 // quadrant offsets for x <= 0 and the x == 0 case.
 // 0x0000000140E92EE0
 Vector_140E92EE0 sub_0000000140E92EE0(Vector_140E92EE0 tY, Vector_140E92EE0 tX)
 {
-    const __m128 vHalfPi = _mm_set_ss(1.5707964f);
     const __m128 vOne = _mm_set_ss(1.0f);
     const __m128 vSign = _mm_castsi128_ps(_mm_cvtsi32_si128((int)0x80000000));
-    const __m128 vZero = _mm_setzero_ps();
-
-    __m128 vX = tX.v;
-    __m128 vY = tY.v;
-    __m128 vXNonZero = _mm_cmpneq_ss(vX, vZero);
-    __m128 vXNonPositive = _mm_cmple_ss(vX, vZero);
-    __m128 vYHalfPi = _mm_or_ps(_mm_and_ps(vY, vSign), vHalfPi);
-    __m128 vRatio = _mm_div_ss(vY, vX);
-    __m128 vAbs = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(vRatio), 1), 1));
-    __m128 vSmall = _mm_cmple_ss(vAbs, vOne);
-    __m128 vRecip = _mm_rcp_ss(_mm_sub_ss(_mm_setzero_ps(), vRatio));
-    __m128 vT = _mm_or_ps(_mm_andnot_ps(vSmall, vRecip), _mm_and_ps(vRatio, vSmall));
-    __m128 vOffset = _mm_and_ps(_mm_or_ps(_mm_and_ps(_mm_cmple_ss(vRatio, vOne), vSign), vHalfPi),
-                                _mm_xor_ps(vSmall, g_00000001417394E0));
-    __m128 vQuadrant = _mm_and_ps(_mm_add_ss(vYHalfPi, _mm_and_ps(vYHalfPi, vXNonZero)), vXNonPositive);
-
-    __m128 vT2 = _mm_mul_ss(vT, vT);
-    __m128 vPoly = _mm_mul_ss(_mm_set_ss(0.087292947f), vT2);
-    vPoly = _mm_add_ss(vPoly, _mm_set_ss(-0.30189478f));
-    vPoly = _mm_mul_ss(vPoly, vT2);
-    vPoly = _mm_add_ss(vPoly, vOne);
-    vPoly = _mm_mul_ss(vPoly, vT);
+    const __m128 vX = tX.v;
+    const __m128 vY = tY.v;
+    const __m128 vZero = _mm_set_ss(0.0f);
+    const __m128 vXNonZero = _mm_cmpneq_ss(vX, vZero);
+    const __m128 vXNonPositive = _mm_cmple_ss(vX, vZero);
+    const __m128 vRatio = _mm_div_ss(vY, vX);
+    const __m128 vThird = _mm_set_ss(0.087292947f);
+    const __m128 vAbs = Abs(vRatio);
+    const __m128 vSmall = _mm_cmple_ss(vAbs, vOne);
+    const __m128 vHalfPi = _mm_set_ss(1.5707964f);
+    const __m128 vYSign = _mm_and_ps(vY, vSign);
+    const __m128 vNegative = _mm_sub_ss(_mm_setzero_ps(), vRatio);
+    const __m128 vRecip = _mm_rcp_ss(vNegative);
+    const __m128 vBig1 = _mm_andnot_ps(vSmall, vRecip);
+    const __m128 vSmall1 = _mm_and_ps(vRatio, vSmall);
+    const __m128 vT = _mm_or_ps(vBig1, vSmall1);
+    const __m128 vBelow = _mm_cmple_ss(vRatio, vOne);
+    const __m128 vMinus = _mm_and_ps(vBelow, vSign);
+    const __m128 vSide = _mm_or_ps(vMinus, vHalfPi);
+    const __m128 vBig = _mm_xor_ps(vSmall, g_00000001417394E0);
+    const __m128 vOffset = _mm_and_ps(vSide, vBig);
+    const __m128 vT2 = _mm_mul_ss(vT, vT);
+    const __m128 vP1 = _mm_mul_ss(vThird, vT2);
+    const __m128 vP2 = _mm_add_ss(vP1, _mm_set_ss(-0.30189478f));
+    const __m128 vP3 = _mm_mul_ss(vP2, vT2);
+    const __m128 vP4 = _mm_add_ss(vP3, vOne);
+    const __m128 vPoly = _mm_mul_ss(vP4, vT);
+    const __m128 vWhole = _mm_add_ss(vOffset, vPoly);
+    const __m128 vAngle = _mm_and_ps(vWhole, vXNonZero);
+    const __m128 vYHalfPi = _mm_or_ps(vYSign, vHalfPi);
+    const __m128 vSum = _mm_add_ss(vYHalfPi, _mm_and_ps(vYHalfPi, vXNonZero));
+    const __m128 vQuadrant = _mm_and_ps(vSum, vXNonPositive);
 
     Vector_140E92EE0 tResult;
-    tResult.v = _mm_add_ss(_mm_and_ps(_mm_add_ss(vOffset, vPoly), vXNonZero), vQuadrant);
+    tResult.v = _mm_add_ss(vAngle, vQuadrant);
     return tResult;
 }
