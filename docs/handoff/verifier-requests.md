@@ -419,6 +419,9 @@ How it works:
 - 2026-12-30 20:50, 2r-l42k, `argument` (build 91923): `0x0000000140AB8F50` argument 4 (the fifth, a flag, on the stack at [rsp+0x20]). Its one call site, in 0x140AB8B20, does not write the slot but leaves the 16
   bytes for it in its frame. The Debug build shows the argument: 0x143563520, the twin of 0x140AB8B20, takes a flag in r9b and hands it on at [rsp+0x20] to 0x143564180; the source declares and passes the same. With
   the entry 0x140AB8B20 (270 bytes) is byte-equal: `docs/handoff/lane42/waiting/140AB8B20.cpp`.
+- 2026-12-30 20:52, 2r-l42k, `argument` (build 91923): `0x0000000140E686A0` argument 2 (r8, the first after the object and the result). Its one call site, in 0x140E666C0, sets rcx, rdx, r9 and [rsp+0x20] and leaves
+  r8 as 0x140E66870 left it; the body (open) writes r8 (`xor r8d,r8d` at 0x140E68703) before any read. What it was is not known, so the source passes nullptr. With the entry 0x140E666C0 (153 bytes) is byte-equal:
+  `docs/handoff/lane42/waiting/140E666C0.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
