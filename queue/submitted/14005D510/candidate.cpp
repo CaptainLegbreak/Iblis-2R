@@ -18,32 +18,32 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // An operating-system error code.
-struct SystemError_140AD7100
+struct SystemError_140B4C340
 {
     unsigned int nCode;
 };
-extern const SystemError_140AD7100 g_000000014157AB8C;   // 0x000000014157AB8C
+extern const int g_000000014157AB8C;   // 0x000000014157AB8C
 
 struct File_14005D510
 {
     void* hFile;                            // 0x00
 
     bool IsOpen() const { return hFile != (void*)-1; }
-    SystemError_140AD7100 Write(const void* pData, unsigned int nSize)
+    SystemError_140B4C340 Write(const void* pData, unsigned int nSize)
     {
         unsigned int nWritten;
         if (!WriteFile(hFile, pData, nSize, &nWritten, nullptr))
             return { GetLastError() };
-        return g_000000014157AB8C;
+        return reinterpret_cast<const SystemError_140B4C340&>(g_000000014157AB8C);
     }
-    SystemError_140AD7100 Flush()
+    SystemError_140B4C340 Flush()
     {
         if (!FlushFileBuffers(hFile))
             return { GetLastError() };
-        return g_000000014157AB8C;
+        return reinterpret_cast<const SystemError_140B4C340&>(g_000000014157AB8C);
     }
 };
-unsigned int sub_0000000140B4C340(File_14005D510* pFile, const char* szName, unsigned int nAccess, unsigned int nShare);   // 0x0000000140B4C340
+SystemError_140B4C340 sub_0000000140B4C340(void** phFile, const char* szPath, unsigned int nMode, unsigned int nFlags);   // 0x0000000140B4C340
 
 struct Lock_14005D510
 {
@@ -56,7 +56,7 @@ struct Guard_14005D510
 {
     Lock_14005D510& tLock;
 
-    Guard_14005D510(Lock_14005D510& t) : tLock(t) { tLock.Lock(); }
+    Guard_14005D510(Lock_14005D510& t) : tLock(t) { t.Lock(); }
     ~Guard_14005D510() { tLock.Unlock(); }
 };
 
@@ -77,6 +77,7 @@ struct String_14005D510
     }
 };
 
+template <class T> inline void Swap2(T& a, T& b) { T t = a; a = b; b = t; }
 struct Link_14005D510
 {
     Link_14005D510* pPrev;                  // 0x00
@@ -115,12 +116,8 @@ struct Lines_14005D510
     }
     void Swap(Lines_14005D510& tOther)
     {
-        const Link_14005D510 tMine = tEnds;
-        tEnds = tOther.tEnds;
-        tOther.tEnds = tMine;
-        const unsigned long long nMine = nCount;
-        nCount = tOther.nCount;
-        tOther.nCount = nMine;
+        Swap2(tEnds, tOther.tEnds);
+        Swap2(nCount, tOther.nCount);
         Relink();
         tOther.Relink();
     }
@@ -160,7 +157,7 @@ bool LogFile_14005D510::Flush()
     Guard_14005D510 tFileGuard(tFileLock);
     if (!tFile.IsOpen())
     {
-        if (sub_0000000140B4C340(&tFile, szName, 6, 0))
+        if (sub_0000000140B4C340(&tFile.hFile, szName, 6, 0).nCode)
             return false;
     }
     Lines_14005D510 tLines;
