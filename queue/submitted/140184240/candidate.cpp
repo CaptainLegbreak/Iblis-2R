@@ -10,22 +10,22 @@ struct MonsterRecord
 };
 struct SkillRecord
 {
-    short nId;                              // 0x00
+    short id;                              // 0x00
 };
 struct D2SkillStrc
 {
-    SkillRecord* pRecord;                   // 0x00
+    SkillRecord* pSkillsTxt;                   // 0x00
     D2SkillStrc* pNext;                     // 0x08
     char aPad10[0x20];
-    int nFlags;                             // 0x30
-    char aPad34[0x10];
-    int nOwnerId;                           // 0x44
+    int nTargetGUID;                             // 0x30
+    char aPad34[0x18];
+    int nOwnerGUID;                           // 0x44
 };
 struct SkillList
 {
-    D2SkillStrc* pFirst;                    // 0x00
+    D2SkillStrc* first;                    // 0x00
     char aPad08[0x10];
-    D2SkillStrc* pCurrent;                  // 0x18
+    D2SkillStrc* used;                  // 0x18
 };
 struct Path
 {
@@ -33,20 +33,20 @@ struct Path
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char aPad14[0x5C];
-    Unit* pTargetUnit;                      // 0x70
+    Unit* target;                      // 0x70
     char aPad78[0xC];
-    float fDirection;                       // 0x84
+    float newDirection;                       // 0x84
 };
 struct Unit
 {
     int nType;                              // 0x000
     int nClassId;                           // 0x004
     char aPad008[0x30];
-    Path* pPath;                            // 0x038
+    Path* pDynamicPath;                            // 0x038
     char aPad040[0xC0];
     SkillList* pSkills;                     // 0x100
     char aPad108[0x24];
-    int nSkillUseId;                        // 0x12C
+    int nTargetIndex;                        // 0x12C
     char aPad130[0x8D];
     unsigned char nVersion;                 // 0x1BD
 };
@@ -65,78 +65,98 @@ struct SkillArgs
     char aPad14[4];
     int nY;                                 // 0x18
     char aPad1C[4];
-    int nOwnerId;                           // 0x20
+    int nOwnerGUID;                           // 0x20
 };
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 bool sub_000000014023D4E0(D2UnitStrc* pUnit);   // 0x000000014023D4E0
-D2SkillStrc* sub_0000000140183D60(Unit* pUnit, int nSkillId);   // 0x0000000140183D60
+// iblis: differs the same object under the type this unit uses
+D2SkillStrc* SKILLS_SwapDualWieldSkill(Unit* pUnit, int nSkillId);   // 0x0000000140183D60
+// iblis: differs the same object under the type this unit uses
 void sub_0000000140239EE0(Unit* pUnit, int nX, int nY);   // 0x0000000140239EE0
+// iblis: differs the same object under the type this unit uses
 MonsterRecord* sub_00000001400670E0(unsigned char nVersion, int nClassId);   // 0x00000001400670E0
 void sub_0000000140225230(Path* pPath, float fDirection);   // 0x0000000140225230
-int sub_00000001401821F0(Unit* pUnit, int nSkillId, int nSkillLevel, int nOwnerId, int nUnk);   // 0x00000001401821F0
+// iblis: differs the same object under the type this unit uses
+int SKILLS_StartClientSkill(Unit* pUnit, int nSkillId, int nSkillLevel, int nOwnerGUID, int nUnk);   // 0x00000001401821F0
 
 inline D2UnitStrc* Cast(Unit* pUnit) { return reinterpret_cast<D2UnitStrc*>(pUnit); }
 
-__forceinline int CLIENT_GetNextSkillUseId()
+// non-original: the pointer in a class of its own decides where it is loaded
+inline unsigned int CLIENT_GetNextSkillUseId()
 {
-    // non-original: the pointer in a class of its own decides where it is loaded
-    struct { Settings_077F30* p; } tGame = { g_0000000141D22448 };
+    struct
+    {
+        Settings_077F30* p;
+    } tGame;
+    tGame.p = g_0000000141D22448;
     if (!tGame.p)
-        return -1;
-    const int nId = tGame.p->nSkillUseCounter == 0x7FFFFFFE ? 1 : tGame.p->nSkillUseCounter + 1;
-    tGame.p->nSkillUseCounter = nId;
-    return nId;
+        return 0xFFFFFFFF;
+    const int nCastId = tGame.p->nSkillUseCounter == 0x7FFFFFFE ? 1 : tGame.p->nSkillUseCounter + 1;
+    tGame.p->nSkillUseCounter = nCastId;
+    return nCastId;
 }
 inline D2SkillStrc* UNITS_GetCurrentSkill(Unit* pUnit)
 {
     D2_ASSERT(pUnit);
     if (!pUnit->pSkills)
         return nullptr;
-    return pUnit->pSkills->pCurrent;
+    return pUnit->pSkills->used;
 }
-inline D2SkillStrc* UNITS_GetAttackSkill(Unit* pUnit)
+inline D2SkillStrc* SKILLLIST_GetSkill(SkillList* pSkills, int nSkillId, unsigned int nOwnerGUID)
 {
-    if (pUnit->pSkills)
+    if (!pSkills)
+        return nullptr;
+    D2SkillStrc* pSkill = pSkills->first;
+    if (!pSkill)
+        return nullptr;
+    while (pSkill)
     {
-        for (D2SkillStrc* pSkill = pUnit->pSkills->pFirst; pSkill; pSkill = pSkill->pNext)
-        {
-            if (pSkill->pRecord->nId == 0 && pSkill->nOwnerId == -1)
-                return pSkill;
-        }
+        if (pSkill->pSkillsTxt->id == nSkillId && (unsigned int)pSkill->nOwnerGUID == nOwnerGUID)
+            return pSkill;
+        pSkill = pSkill->pNext;
     }
     return nullptr;
 }
+inline D2SkillStrc* UNITS_GetAttackSkill(Unit* pUnit)
+{
+    
+    return SKILLLIST_GetSkill(pUnit->pSkills, 0, -1);
+}
 __forceinline void UNITS_SetCurrentSkill(Unit* pUnit, D2SkillStrc* pSkill)
 {
-    const int nId = CLIENT_GetNextSkillUseId();
+    const int id = CLIENT_GetNextSkillUseId();
     if (pUnit->pSkills)
-        pUnit->pSkills->pCurrent = pSkill;
-    pUnit->nSkillUseId = nId;
+        pUnit->pSkills->used = pSkill;
+    pUnit->nTargetIndex = id;
 }
 
-inline void PATH_SetTargetPos(Unit* pUnit, int nX, int nY)
+__forceinline void PATH_SetTargetPos(Unit* pUnit, int nX, int nY)
 {
     D2_ASSERT(pUnit->nType != 5);
-    Path* const pPath = pUnit->pPath;
+    Path* const pPath = pUnit->pDynamicPath;
     if (pPath)
     {
         pPath->nTargetX = (unsigned short)nX;
         pPath->nTargetY = (unsigned short)nY;
-        pPath->pTargetUnit = nullptr;
+        pPath->target = nullptr;
     }
 }
 inline unsigned char PATH_GetNewDirection(Unit* pUnit)
 {
     D2_ASSERT(pUnit->nType != 5);
-    if (!pUnit->pPath)
+    if (!pUnit->pDynamicPath)
         return 0;
-    return (unsigned char)(int)pUnit->pPath->fDirection;
+    return (unsigned char)pUnit->pDynamicPath->newDirection;
+}
+inline void PATH_SetNewDirection(Unit* pUnit, unsigned char nDirection)
+{
+    sub_0000000140225230(pUnit->pDynamicPath, (float)nDirection);
 }
 inline void UNITS_SetTargetUnitForDynamicUnit(Unit* pUnit, Unit* pTarget)
 {
     if (pUnit->nType == 0 || pUnit->nType == 1 || pUnit->nType == 3)
     {
-        pUnit->pPath->pTargetUnit = pTarget;
+        pUnit->pDynamicPath->target = pTarget;
         return;
     }
     D2_ASSERT(false);
@@ -146,23 +166,23 @@ inline void UNITS_SetTargetUnitForDynamicUnit(Unit* pUnit, Unit* pTarget)
 // 0x0000000140184240
 int sub_0000000140184240(Unit* pUnit, SkillArgs* pArgs)
 {
+    const int nX = pArgs->nX;
     const int nY = pArgs->nY;
     int nSkill = pArgs->nSkillId;
-    const int nX = pArgs->nX;
     const int nOldSkill = nSkill;
     int bSwapped = 0;
-    D2SkillStrc* pCurrent = UNITS_GetCurrentSkill(pUnit);
+    D2SkillStrc* used = UNITS_GetCurrentSkill(pUnit);
     const unsigned char nVersion = pUnit->nVersion;
     if (sub_000000014023D4E0(Cast(pUnit)) && pUnit->nType != 1)
     {
         D2SkillStrc* const pAttack = UNITS_GetAttackSkill(pUnit);
-        const int nFlags = pAttack->nFlags;
-        pCurrent = sub_0000000140183D60(pUnit, nSkill);
-        if (pCurrent)
+        const int nTargetGUID = pAttack->nTargetGUID;
+        used = SKILLS_SwapDualWieldSkill(pUnit, nSkill);
+        if (used)
         {
-            nSkill = pCurrent->pRecord->nId;
-            bSwapped = nFlags != (pAttack->pRecord->nId == 0 ? pAttack->nFlags : -1);
-            UNITS_SetCurrentSkill(pUnit, pCurrent);
+            nSkill = used->pSkillsTxt->id;
+            bSwapped = nTargetGUID != (pAttack->pSkillsTxt->id == 0 ? pAttack->nTargetGUID : -1);
+            UNITS_SetCurrentSkill(pUnit, used);
         }
     }
 
@@ -170,23 +190,23 @@ int sub_0000000140184240(Unit* pUnit, SkillArgs* pArgs)
     sub_0000000140239EE0(pUnit, nX, nY);
     if (pUnit->nType == 1)
     {
-        MonsterRecord* const pRecord = sub_00000001400670E0(nVersion, pUnit->nClassId);
-        if (pRecord && pRecord->dwCode == 0x20204250)
+        MonsterRecord* const pSkillsTxt = sub_00000001400670E0(nVersion, pUnit->nClassId);
+        if (pSkillsTxt && pSkillsTxt->dwCode == 0x20204250)
         {
             unsigned char nDirection = PATH_GetNewDirection(pUnit);
             nDirection -= 8;
             nDirection &= 0x3F;
-            sub_0000000140225230(pUnit->pPath, (float)nDirection);
+            sub_0000000140225230(pUnit->pDynamicPath, (float)nDirection);
         }
     }
 
     UNITS_SetTargetUnitForDynamicUnit(pUnit, nullptr);
-    const int nResult = sub_00000001401821F0(pUnit, nSkill, pArgs->nSkillLevel, pArgs->nOwnerId, 0);
+    const int nResult = SKILLS_StartClientSkill(pUnit, nSkill, pArgs->nSkillLevel, pArgs->nOwnerGUID, 0);
     if (!nResult && bSwapped)
     {
         D2SkillStrc* const pNow = UNITS_GetCurrentSkill(pUnit);
-        D2SkillStrc* const pOld = sub_0000000140183D60(pUnit, nOldSkill);
-        if (pNow && pNow == pCurrent && pNow != pOld)
+        D2SkillStrc* const pOld = SKILLS_SwapDualWieldSkill(pUnit, nOldSkill);
+        if (pNow && pNow == used && pNow != pOld)
             UNITS_SetCurrentSkill(pUnit, pOld);
     }
     return nResult;
