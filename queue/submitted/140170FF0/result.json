@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140170FF0",
+ "target": "sub_0000000140170FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetRange, SetFalloff, SetScale, RollRange"
+ ],
+ "functions_verified": [
+  "0x0000000140170FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c79b812b839751ab4b8500c6bde6a8bd493e900f33b40fa5997d8308151f737c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:54:51",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:28:59Z",
+   "released": "2026-12-23 22:39:21Z",
+   "reason": "register choice only: handle and record swap rsi/rdi (11 bytes); filed equivalent; asmclimb only matched with an aliasing hack; see NOTES",
+   "compiles": 15,
+   "distance": 11,
+   "last_problem": "sub_0000000140170FF0: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9",
+   "best": true
+  },
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:39:38Z",
+   "released": "2026-12-23 22:39:54Z",
+   "reason": "correction of my previous line: NOT filed equivalent (equiv.py refuses: call at +0x102); register choice only, handle and record swap rsi/rdi (11 bytes); see NOTES",
+   "compiles": 16,
+   "distance": 11,
+   "last_problem": "sub_0000000140170FF0: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9"
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:07:46Z",
+   "released": "2026-12-25 02:09:07Z",
+   "reason": "2 instructions off now: an empty loop behind (int)(long long)pHandle puts handle and record in the right registers; left is the order of mov rbx,[rdi] and movzx [rsi+0xC5] at +0x7C",
+   "compiles": 2,
+   "distance": 11,
+   "last_problem": "sub_0000000140170FF0: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9"
+  }
+ ]
+}

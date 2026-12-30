@@ -86,9 +86,13 @@ inline int RollRange(int nMin, int nMax)
 // 0x0000000140170FF0
 void sub_0000000140170FF0(Handle_1405DE340* pHandle, SoundRecord_140170FF0* pRecord, int nCategory, int* pVolume)
 {
-    int nVolume;
+    int nVolume = 0;
     if (!pVolume)
         pVolume = &nVolume;
+    int nPitch = 0;
+    int* pPitch = nullptr;   // no caller asks for the pitch: the link put null in place of the argument
+    if (!pPitch)
+        pPitch = &nPitch;
 
     SetRange(pHandle, (float)pRecord->nRange / 100.0f);
     SetFalloff(pHandle, (float)pRecord->nFalloff);
@@ -97,10 +101,8 @@ void sub_0000000140170FF0(Handle_1405DE340* pHandle, SoundRecord_140170FF0* pRec
     *pVolume = RollRange(pRecord->nVolMin, pRecord->nVolMax);
     sub_00000001405DE340(pHandle, *pVolume);
 
-    int nPitch = 100;
+    *pPitch = 100;
     if (pRecord->nPitchMin && pRecord->nPitchMax)
-    {
-        nPitch = RollRange(pRecord->nPitchMin, pRecord->nPitchMax);
-    }
-    sub_00000001405DE3D0((Shared_1405DE3D0**)pHandle, nPitch);
+        *pPitch = RollRange(pRecord->nPitchMin, pRecord->nPitchMax);
+    sub_00000001405DE3D0((Shared_1405DE3D0**)pHandle, *pPitch);
 }
