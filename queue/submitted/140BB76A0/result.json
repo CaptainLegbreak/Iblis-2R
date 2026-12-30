@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BB76A0",
+ "target": "Login_140BB76A0::Start",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007E0E0, FunctionImplBase::FunctionImplBase, Function_14007E0E0::Get, Function_14007E0E0::~Function_14007E0E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::Length, String_1400357E0::operator=, GetInterfaceSlot_14007F510, FunctionImpl_140BB76A0::FunctionImpl_140BB76A0, ?0UFunctionImpl_140BB76A0"
+ ],
+ "functions_verified": [
+  "0x0000000140BB76A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x00000001407483B0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9be269827556de12a96b61412d8b0ec8269269679d6af8abdc4c2f206c818e72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:47:36",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
