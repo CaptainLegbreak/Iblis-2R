@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141481C00",
+ "target": "sub_0000000141481C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, GetAllocator, Next, IRefCount::IRefCount, std::H$03::?$_Atomic_storage::?$_Atomic_storage, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H$03::?$_Atomic_integral::?$_Atomic_integral, std::H::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::H::?$atomic::compare_exchange_weak, std::H::?$atomic::?$atomic, IRefCount::Lock, IRefCount::Release, SamplerPtr::SamplerPtr, SamplerPtr::SamplerPtr, SamplerPtr::~SamplerPtr, SamplerPtr::Take, Logs, Sampler::Sampler, EverySampler::EverySampler, SenderSampler::SenderSampler, SenderSampler::IsIn, MakeShared, MakeShared, Key::~Key, Key::Key, Entry::~Entry, Entry::Entry, Samplers::Samplers, Samplers::Samplers, Samplers::~Samplers, Made::Made, Made::~Made, UEntry::?$Map::begin, UEntry::?$Map::end, UEntry::?$Map::Iterator::operator*, UEntry::?$Map::Iterator::operator++, UEntry::?$Map::Iterator::operator!=, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, addressof, ?0M, ?0MI"
+ ],
+ "functions_verified": [
+  "0x0000000141480FF0",
+  "0x0000000141481C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7c35bf36eb0a3f9aff8a99d35ee0eab7ed4c43774cbb06f52d2a17f453ce717f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:12:14",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
