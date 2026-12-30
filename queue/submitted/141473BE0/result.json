@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141473BE0",
+ "target": "RuleStore_141473BE0::sub_0000000141473BE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, Length, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::assign, Message_1414822E0::Message_1414822E0, Message_1414822E0::set_etag, Message_1414822E0::set_time, Message_1414822E0::set_rules, Message_1414822E0::set_endpoint, Rules_141473BE0::Assign, Log"
+ ],
+ "functions_verified": [
+  "0x0000000141473BE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "886385152927af96dbcf805a01b9f596d53d8abadc400b9a8214e0a549c23b84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:40:39",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
