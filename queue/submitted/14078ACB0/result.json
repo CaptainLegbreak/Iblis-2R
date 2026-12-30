@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014078ACB0",
+ "target": "Queue_14078ACB0::Call",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_14078ACB0, Realloc_14078ACB0, operator new, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Object_14078ACB0::AddRef, Object_14078ACB0::Release, Ref_14078ACB0::Ref_14078ACB0, Ref_14078ACB0::Set, Callback_14078ACB0::Callback_14078ACB0, Callback_14078ACB0::operator=, Waiting_14078ACB0::Waiting_14078ACB0, UWaiting_14078ACB0::?$Array_14078ACB0::operator[], UWaiting_14078ACB0::?$Array_14078ACB0::Grow, UWaiting_14078ACB0::?$Array_14078ACB0::Room, UWaiting_14078ACB0::?$Array_14078ACB0::Add, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014078ACB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1aaabda4283274ca532976c27e939b447e5994978ac672f264b1d91fbcd6c4b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:29:17",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
