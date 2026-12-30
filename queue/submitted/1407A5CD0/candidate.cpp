@@ -58,7 +58,7 @@ struct Random_1407A5CD0
 };
 struct Numbers_1407A5CD0
 {
-    unsigned int* __restrict p;                        // 0x00
+    unsigned int* p;                        // 0x00
     unsigned int nCount;                    // 0x08
 };
 // Fills a run of numbers with random ones.
@@ -66,9 +66,12 @@ struct Numbers_1407A5CD0
 void sub_00000001407A5CD0(Random_1407A5CD0* pRandom, const Numbers_1407A5CD0& tOut)
 {
     unsigned int nLeft = tOut.nCount;
-    // __restrict: the image calls memcpy for the plain copy loop at the end, with the loop's own trip count
-    // (((bytes - 1) >> 2) + 1) as the length. This compiler only turns a loop into that call when it knows that the
-    // two pointers don't overlap; without the promise the loop stays a loop.
+    // __restrict (allowed with a proof by the owner, 2026-12-30). pOut and p never overlap: p walks the generator's own
+    // state, 0x9C0 bytes that the constructor 0x140797890 allocates, and the numbers go to the caller's array. Only the
+    // generator knows the state's address: its class (vtable 0x141669DA0) keeps it in the object, the refill 0x1407977C0
+    // is called from that class's functions alone, and none of them, nor the constructors, returns or stores it elsewhere.
+    // The original compiler had the promise too: the image calls memcpy for the last loop, with the loop's trip count
+    // (((bytes - 1) >> 2) + 1) as the length, which this compiler does only when it knows that the two don't overlap.
     unsigned int* __restrict pOut = tOut.p;
     unsigned int nIndex = pRandom->nIndex;
     while (nLeft)
