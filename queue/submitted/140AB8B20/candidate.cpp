@@ -1,5 +1,4 @@
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedDecrement)
+#include <atomic>
 
 // A 20-byte key: 16 bytes and a size.
 struct Key_140AB8B20
@@ -52,7 +51,7 @@ struct Shared_140AB8B20
 {
     virtual void Slot0();
     virtual void Release();             // 0x08
-    long volatile nRefs;                // 0x08
+    std::atomic<int> nRefs;             // 0x08
 };
 
 struct SharedRef_140AB8B20
@@ -62,14 +61,17 @@ struct SharedRef_140AB8B20
     SharedRef_140AB8B20() : pObject(nullptr) {}
     ~SharedRef_140AB8B20()
     {
-        if (pObject && _InterlockedDecrement(&pObject->nRefs) == 0)
+        if (pObject && pObject->nRefs.fetch_sub(1) - 1 == 0)
             pObject->Release();
     }
 };
 
 struct Resolver_140AB8B20;
 bool sub_0000000140AB9770(Resolver_140AB8B20* pThis, const char* szPath, Info_140AB8B20* pInfo);   // 0x0000000140AB9770
-bool sub_0000000140AB8F50(Resolver_140AB8B20* pThis, const char* szPath, Info_140AB8B20* pInfo, SharedRef_140AB8B20&& tOut);   // 0x0000000140AB8F50
+// iblis: differs this unit's own types for the same values
+// LTCG dropped the last argument. In the Debug build (0x143563520) it is a flag, the last parameter of the function
+// below handed on.
+bool sub_0000000140AB8F50(Resolver_140AB8B20* pThis, const char* szPath, Info_140AB8B20* pInfo, SharedRef_140AB8B20&& tOut, bool bLast);   // 0x0000000140AB8F50
 
 // strncmp as written inline: stops at the end of the text or the first difference.
 inline int CompareN_140AB8B20(const char* szText, const char* szPattern, unsigned long long nLength)
@@ -88,18 +90,18 @@ struct Resolver_140AB8B20
 {
     Defaults_140AB8B20* pDefaults;      // 0x00
 
-    bool sub_0000000140AB8B20(const char* szPath, Info_140AB8B20* pInfo);
+    bool sub_0000000140AB8B20(const char* szPath, Info_140AB8B20* pInfo, bool bLast);
 };
 
 // Resolves a path: ".tact:" paths by key, other paths by lookup; with no path, fills in the defaults.
 // 0x0000000140AB8B20
-bool Resolver_140AB8B20::sub_0000000140AB8B20(const char* szPath, Info_140AB8B20* pInfo)
+bool Resolver_140AB8B20::sub_0000000140AB8B20(const char* szPath, Info_140AB8B20* pInfo, bool bLast)
 {
     if (szPath && *szPath)
     {
         if (!CompareN_140AB8B20(szPath, ".tact:", 6))
             return sub_0000000140AB9770(this, szPath + 6, pInfo);
-        return sub_0000000140AB8F50(this, szPath, pInfo, SharedRef_140AB8B20());
+        return sub_0000000140AB8F50(this, szPath, pInfo, SharedRef_140AB8B20(), bLast);
     }
     const DefaultInfo_140AB8B20& tDefault = this->pDefaults->tDefault;
     pInfo->tFirst = tDefault.tFirst;
