@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C04230",
+ "target": "sub_0000000140C04230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Array_88280::operator=, Bytes_140C04230::Bytes_140C04230, Bytes_140C04230::Reset, Bytes_140C04230::Owns, Bytes_140C04230::~Bytes_140C04230, Bytes_140C04230::operator=, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H::?$atomic::operator=, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140C04230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9c1fa343b131102c0dba64291ec094e95f865ca5c5bd21b98fabaf91861c3276",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:19:04",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
