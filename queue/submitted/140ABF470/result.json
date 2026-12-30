@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ABF470",
+ "target": "sub_0000000140ABF470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Spans_140ABF470::Grow, Spans_140ABF470::Push, Spans_140ABF470::Add, EncodedHeader_140ABF470::BlocksTo, NumberSet_140ABF470::Hash, NumberSet_140ABF470::Contains"
+ ],
+ "functions_verified": [
+  "0x0000000140ABF470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2d1b1fdf4f783c7bc5644b524c070eb3392bfb5eeff1e2c9bb3a470314b72657",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:41:11",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:00:02Z",
+   "released": "2026-12-24 08:31:37Z",
+   "reason": "one pair in the wrong order at +0x17A: the offset argument's mov r8d stands before the span's load; see notes",
+   "compiles": 11,
+   "distance": 9,
+   "last_problem": "sub_0000000140ABF470: 9 byte(s) differ, first at +0x17a: ours 45 8b c6 8b d0 48 8b 44 / original 8b d0 48 8b 44 24 60 45",
+   "best": true
+  }
+ ]
+}

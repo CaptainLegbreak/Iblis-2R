@@ -135,7 +135,7 @@ struct Residency_140ABF470
     virtual void Slot13();
     virtual void Slot14();
     virtual void Slot15();
-    virtual bool Invalidate(const unsigned char* pKey, unsigned int nOffset, unsigned int nSize);   // 0x80
+    virtual bool Invalidate(const unsigned char* pKey, long long nOffset, unsigned int nSize);   // 0x80
 };
 
 struct Tact_140ABF470
