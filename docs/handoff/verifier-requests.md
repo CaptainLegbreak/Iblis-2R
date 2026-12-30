@@ -253,6 +253,10 @@ How it works:
 - 2026-12-29 05:55, 2r-l33k, `argument`, two entries (build 91923): `0x0000000140C22FA0` argument 0 (rcx) and `0x0000000140C22E20` argument 0 (rcx), the node cache. 0x140C22FA0 (146 bytes) saves rdx and writes rcx
   (`lea rcx, [0x141DBBA28]`) before any read; 0x140C22E20 (384 bytes) writes rcx on every path but the one with a node in rdx, which calls 0x140C23160 as 0x140C22FA0 does with a leftover in rcx. The caller 0x1404B4F60
   (320 bytes) sets only rdx, and rdx and r8d. With both entries it is equal (`docs/handoff/lane33b/waiting/1404B4F60.cpp`). I haven't looked at the other calls.
+- 2026-12-30 05:55, 2r-l35k, `argument`, one entry (build 91923): `0x00000001402F2270` argument 4 (the fifth, on the stack). Debug's 0x140CCE200 takes `(game, unit, type, guid, 50)` and every Debug caller
+  passes 50. The Release body (three pushes, `sub rsp, 0x20`, so its fifth argument would be at `[rsp+0x60]`) never reads it. The caller 0x1402F2CA0 (457 bytes) has no other call with more than four arguments
+  but keeps a frame of 0x30, 16 bytes more than its calls need, and never writes `[rsp+0x20]`. With the argument declared, ours differs only in that store. The three verified callers (0x1402F3E50,
+  0x1402F3F10, 0x1402F44A0) also call a seven-argument function, so their frames don't show it; I haven't tried them with the entry. Source: `docs/handoff/lane35b/waiting/1402F2CA0.cpp`.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,

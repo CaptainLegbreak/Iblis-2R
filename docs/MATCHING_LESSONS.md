@@ -6121,3 +6121,20 @@ Addresses in this section are build 95032's; the shapes hold for the same functi
   0x20 bytes of storage. An empty one is cleared by a loop over eight `int`s.
 - **Hash map iterators**: `begin()` as a constructor that sets the end first, then the node, with its own `SkipEmpty()` branch (0x1412F8AC0). In `++`, return early when the
   next node is there (0x1412E7F00).
+
+## Functions written by hand from their Debug source (2r-l35k, 2026-12-30)
+
+Eleven functions, most of them close on the first compile. Read the Debug source of the function and of every callee that the Release function doesn't call (`contrib/debugdraft/pairs.tsv`), then write it with the tree's types.
+
+- **A "named" pair can still be wrong.** 0x1402F2CA0 is Debug's 0x140CCF050, not the listed 0x140CCEB00: look for the Release strings (`bPathLen too long`) in the Debug tree and go to the caller.
+- **A small callee's verified body in the unit** (`static __declspec(noinline)`) does more than `__declspec(noalias)`: locals whose address it takes can share a stack slot with later ones, keep their fields
+  in registers, and unused slots stay (0x1402FC860: its frame was 16 bytes short with noalias, equal with the body of 0x1402FC380). 0x140083990 needed four such bodies.
+- **Keep the exact null checks of the Debug helpers** (`if (!p || type != 4) return 255; data = ...; if (!data) return 255;`): they decide which jumps are threaded to the end of a loop (0x1402FC380).
+- **emplace(piecewise_construct, forward_as_tuple(key), forward_as_tuple(closure))**: two one-member structs holding `T&&`, the callable's constructor taking the closure by value. The list is bound to a
+  reference before the closure is built (0x1402FC860).
+- **`mov eax, -1; test p, p; je; mov eax, [p+8]`**: `unsigned int nId = 0xFFFFFFFF; if (p) nId = p->nId;` (a signed -1 became `lea ecx, [rax-5]`).
+- **A copy of a parameter in a second register for one loop** (0x140322000): the inlined table lookup takes `unsigned int nKey` and starts with `int nId = nKey;`.
+- **The assert blocks in another order**: an empty destructor on a struct that is declared at the start (an optional, a message record) fixes it, as an extra object does.
+- **The string library**: length is `*sz ? strlen(sz) : 0`; `rfind` is a search for the last of a set of characters with a count; a view reassigned with `pData = sz; n = length(sz); nSize = n;` stores the pointer first.
+- **A placement of /GS locals**: a class that holds a char array (optional storage) goes high in the frame, plain structs low (0x140083990).
+
