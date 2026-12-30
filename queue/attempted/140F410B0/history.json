@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; moved the static guard's initialiser inline at +0x33 (56 bytes); padded the loop heads again for their new place): sub_0000000140F410B0: ours is 256 bytes, the original is 245",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 21:12:18Z",
+  "released": "2026-12-30 21:24:40Z",
+  "reason": "loop as an inline Construct(T*, n) with do/while and an if (p), as a Resize method taking the count by value or by const reference: all give rax/rcx in the loop and rbx at rsp+8; best.cpp stays the best",
+  "compiles": 47,
+  "distance": 1005,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; moved the static guard's initialiser inline at +0x33 (56 bytes); padded the loop heads again for their new place): sub_0000000140F410B0: ours is 250 bytes, the original is 245"
  }
 ]
