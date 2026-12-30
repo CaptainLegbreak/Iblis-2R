@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AD6670",
+ "target": "sub_0000000140AD6670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Key_140AD6670::Key_140AD6670, String_140AD6670::IsEmbedded, String_140AD6670::GetAllocator, String_140AD6670::String_140AD6670, String_140AD6670::~String_140AD6670, Entry_140AD6670::Entry_140AD6670, Entry_140AD6670::~Entry_140AD6670, ??_GEntry_140AD6670@@QEAAPEAXI@Z, Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140AD6670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "22d4c5e7e9bc23ea99274289b88dabdf3407ec0d54e848c3a02df7ce1818a0c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:54:11",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
