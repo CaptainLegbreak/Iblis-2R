@@ -369,6 +369,9 @@ How it works:
   compares `SysStringLen` with `oleaut32.dll!#7`. The branch gives the eleven numbers their names in Image.imports(), all read from the import entries of the SDK's x64 OleAut32.Lib; no two of the 556 imports share a name
   afterwards. 0x14147BF10 (648 bytes) is EQUAL with it and DIFF only by that name without it. Twelve functions call these imports: 0x1412A7xxx (one) and 0x14147A250, 14147ABA0, 14147B160, 14147B8F0, 14147BF10, 14147C1A0,
   14147C5D0, 14147CCF0, 14147D350, 14147DBA0, 14147E040. Merging needs the owner's yes, which I don't have.
+- 2026-12-30 19:45 UTC, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x0000000140935DD0` argument 1 (rdx, counted from 0), the first part of an effect's render step. Its two call sites, 0x14084F025
+  in 0x14084EF70 and 0x1408E69D0 in 0x1408E6090, set rcx, r8 and r9 and never rdx. The body writes rdx (+2Fh, for its second call) before anything reads it; its first call, 0x1407EA880, takes no argument.
+  With the entry 0x14084EF70 (339 bytes) is EQUAL. Source: docs/handoff/lane38b/waiting/14084EF70.cpp, which passes nullptr and says that the value isn't known. I haven't changed the table.
 
 ## Answered
 - 2026-12-25 04:40, 2r-c104 (verifier), `argument`, **all passed**, in the table: 0x1404E8E20:0, 0x140550320:3,4, 0x14106EE40:2, 0x14106F000:2, 0x140AEF300:1,3 (2r-l38k, 2r-l35k), 0x1409586D0:2, 0x140953FD0:2, 0x1412D94E0:2,
