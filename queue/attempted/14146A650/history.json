@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "Table_000000014146A650::sub_000000014146A650: ours is 275 bytes, the original is 286",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 16:17:31Z",
+  "released": "2026-12-30 16:29:02Z",
+  "reason": "Header map find (Murmur step over the upper-cased name, 0x1404CB310 walks the bucket). Best source: 280 of 286 bytes, every register equal but rsi/rdi swapped. Left: the original computes n*8 once after the call (lea rdi,[rdi*8]) and adds the bucket pointer twice; ours has two lea [rdi+rsi*8]. The bucket pointer and the count must be locals read through references (`Node** const pp1 = ppBuckets; Node** const& pp = pp1;`), or the two ends are one value and a cmov; members with noalias callees are read again. A struct copy of the map used through a reference gave the lea [n*8] but reads n too early (284 bytes).",
+  "compiles": 29,
+  "distance": 1001,
+  "last_problem": "Headers::Find: ours is 280 bytes, the original is 286",
+  "best": true
  }
 ]
