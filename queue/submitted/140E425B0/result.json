@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E425B0",
+ "target": "sub_0000000140E425B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): V4::V4, operator+, operator-, operator*, operator/, operator&, operator|, operator^, operator>, AndNot, Select, Whole, V1::V1, operator+, operator-, operator*, operator/, operator&, operator|, operator^, operator>, AndNot, Select, Whole, Tan::Tan, Tan::Apply, TanSs::TanSs, TanSs::Apply, Angles::Angles, Coeffs::Coeffs, TanLane::Apply, Stream"
+ ],
+ "functions_verified": [
+  "0x0000000140E425B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "07ce3788ef8ed06e0c8ecdbaf79cb693f9e7ca5501ba3e5dceaefa59490b8e4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:27:24",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:39:32Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:29:15Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
