@@ -275,6 +275,8 @@ How it works:
 - 2026-12-30 12:50, 2r-l33k, `argument`, one entry (build 91923): `0x000000014019EF40` argument 1 (rdx), the key of the property that it sets. It is always 0x918FED1164DE6C2D: the verified body stores rdx to its home slot,
   loads that constant itself and never reads the register or the slot. Both call sites (0x14019D840+0x135 and 0x1401A8950+0x9C) set rcx and r8 only.
   The caller 0x14019D840 (474 bytes, the inventory panel's messages) differs only in our `mov rdx, key`. Source: `docs/handoff/lane33b/waiting/14019D840.cpp`.
+- 2026-12-30 13:05, 2r-l33k, `argument`, one entry (build 91923): `0x0000000140748070` argument 0 (rcx), the unused first parameter of the verified source. The body (184 bytes) writes rcx (`lea rcx, [rsp+20h]`) before any read,
+  and its one call site (0x140754B00+0x129) sets dl, r8 and r9 only. With the entry the caller 0x140754B00 (473 bytes, an achievement's progress) is equal. Source: `docs/handoff/lane33b/waiting/140754B00.cpp`.
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000141455110` argument 0 (rcx, the bucket's number). The verified body never reads it: it writes rcx (`lea rcx, [rbx+8]`) before any read.
   Of its four call sites, the one in 0x141454BD0 works the number out in rdx and never sets rcx after the call before it. In the other three (0x141452F70, 0x141453790, 0x141454D20) rcx is only the register the
   number was worked out in; nothing moves it there. With the entry 0x141454BD0 (328 bytes) is equal; the source, with 0 there, is in queue/attempted.
