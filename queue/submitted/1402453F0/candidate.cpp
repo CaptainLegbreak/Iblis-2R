@@ -20,7 +20,7 @@ struct D2DynamicPathStrc
     char aPad008[0x40];
     unsigned int dwFlags;                   // 0x048
     char aPad04C[0x1B4];
-    int nSavedStepsCount;                   // 0x200
+    int nPoints;                   // 0x200
     D2PathPointStrc aSavedSteps[10];        // 0x204
 };
 
@@ -64,10 +64,14 @@ __forceinline void PATH_NormalizeStep(int* pX, int* pY)
 }
 
 // Follows a path's step from tile to tile until something is in the way; returns where it stopped and how many steps it took.
+// __restrict, allowed with proof (owner, 2026-12-30). pOutCoord never overlaps the path or *pSteps: the function has one call,
+// at 0x140245736 in 0x140245640, and its address is taken nowhere. That call hands on its own second and third argument, and
+// 0x140245640 has one call too, at 0x140246470 in 0x1402462A0, which passes the addresses of two separate locals of its stack
+// frame (rsp+0x78 for the coordinates, rsp+0x60 for the steps); the path is the unit's own object, loaded from the unit (+0x38).
 // 0x00000001402453F0
-int sub_00000001402453F0(D2DynamicPathStrc* pPath, D2CoordStrc tDelta, D2FP32_16* pOutCoord, int* pSteps)
+int sub_00000001402453F0(D2DynamicPathStrc* pPath, D2CoordStrc tDelta, D2FP32_16* __restrict pOutCoord, int* pSteps)
 {
-    pPath->nSavedStepsCount = 0;
+    pPath->nPoints = 0;
     D2CoordStrc tStep;
     tStep = tDelta;
     PATH_NormalizeStep(&tStep.nX, &tStep.nY);
@@ -96,7 +100,7 @@ int sub_00000001402453F0(D2DynamicPathStrc* pPath, D2CoordStrc tDelta, D2FP32_16
             if (!sub_00000001402450E0(pPath, tNext, tCurrent))
             {
                 const unsigned int dwX = (tCoord.dwPrecisionX & 0xFFFF0000) + 0x8000;
-                const int nTaken = pPath->nSavedStepsCount;
+                const int nTaken = pPath->nPoints;
                 const unsigned int dwY = (tCoord.dwPrecisionY & 0xFFFF0000) + 0x8000;
                 pOutCoord->dwPrecisionX = dwX;
                 pOutCoord->dwPrecisionY = dwY;
@@ -104,15 +108,15 @@ int sub_00000001402453F0(D2DynamicPathStrc* pPath, D2CoordStrc tDelta, D2FP32_16
                 return 1;
             }
             if (bSaveSteps)
-                pPath->aSavedSteps[pPath->nSavedStepsCount] = tNext;
-            ++pPath->nSavedStepsCount;
-            if (pPath->nSavedStepsCount >= 10)
+                pPath->aSavedSteps[pPath->nPoints] = tNext;
+            ++pPath->nPoints;
+            if (pPath->nPoints >= 10)
                 break;
         }
         tCoord = tNextCoord;
         tCurrent = tNext;
     }
-    const int nSteps = pPath->nSavedStepsCount;
+    const int nSteps = pPath->nPoints;
     if (nSteps)
         pPath->dwFlags |= 8;
     *pOutCoord = tEndCoord;
