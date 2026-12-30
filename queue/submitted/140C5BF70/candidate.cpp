@@ -5,9 +5,9 @@ struct StringView
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-const char* sub_0000000140477D70(const StringView* pName);   // 0x0000000140477D70
+const char* StrGetStringByKey(const StringView* pName);   // 0x0000000140477D70
 // iblis: differs the same function, seen through the types this unit names
-__forceinline const char* Localize(const StringView& tKey) { return sub_0000000140477D70(&tKey); }
+__forceinline const char* Localize(const StringView& tKey) { return StrGetStringByKey(&tKey); }
 struct String_1400357E0;
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 // A string made from a text.
@@ -42,8 +42,9 @@ extern Class_141D22FEC g_0000000141D22FEC[];   // 0x0000000141D22FEC
 extern void* g_00000001419018F8;   // 0x00000001419018F8
 extern const char g_0000000141568C30[];   // 0x0000000141568C30
 int sub_00000001401CFD50(D2UnitStrc* pPlayer, bool bLeft);   // 0x00000001401CFD50
+// iblis: differs this unit declares it on its own view of the same types
 int sub_0000000140C9CB30(int nAttackRating);   // 0x0000000140C9CB30
-extern const int g_0000000141C79000[8];   // 0x0000000141C79000
+extern const unsigned int g_0000000141C79000[8];   // 0x0000000141C79000
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
 char* sub_0000000140477C70(unsigned short wKey, void* pDefault);   // 0x0000000140477C70
 // iblis: differs the text a key stands for
@@ -60,7 +61,7 @@ __forceinline unsigned int GetClassIndex(const D2UnitStrc* pUnit)
     {
         if (g_0000000141C79000[i] == pUnit->nClass)
             return i;
-    } //
+    }
     return -1;
 }
 __forceinline short GetClass(unsigned int nMonster) { return g_0000000141D22FEC[nMonster].nMonStats; }
@@ -77,8 +78,8 @@ __forceinline const char* SkipForm(const char* szName)
         {
             bFound = true;
             break;
-        } //
-    } //
+        }
+    }
     if (!bFound)
         bFound = szName[n] == ']';
     if (bFound && n >= 3 && szName[n - 3] == '[')
@@ -100,7 +101,8 @@ NewString CharacterStatsPanel::GetChanceToHitText(D2UnitStrc* pPlayer, bool bLef
         return NewString(g_0000000141568C30, 0);
     const unsigned char nVersion = UNITS_GetVersion(pPlayer);
     nChance = Clamp(nChance, 5, 95);
-    const short nClass = GetClass(GetClassIndex(pPlayer));
+    const unsigned int nIndex = GetClassIndex(pPlayer);
+    const short nClass = GetClass(nIndex);
     Record_1400670E0* const monsterStats = sub_00000001400670E0(nVersion, nClass);
     char szText[0x100] = {};
     char szLine[0x100];
