@@ -66,8 +66,9 @@ extern const char g_00000001416CEC78[];   // 0x00000001416CEC78
 struct Object_140F139F0
 {
     const void* pVtbl;                      // 0x00
-    std::atomic<int> n08;                      // 0x08
-    std::atomic<int> n0C;                      // 0x0C
+    // The reference count. Atomic: 0x140F3A3A0 takes a use of what this constructor returns with `lock inc [rax+8]` at 0x140F3A4FC.
+    std::atomic<int> n08;                   // 0x08
+    int n0C;                                // 0x0C
     void* p10;                              // 0x10
     void* p18;                              // 0x18
     void* pShared;                          // 0x20
@@ -144,7 +145,7 @@ Object_140F139F0* sub_0000000140F139F0(Object_140F139F0* pThis)
 {
     pThis->pVtbl = g_00000001416C91C8;
     pThis->n08.store(0, std::memory_order_relaxed);
-    pThis->n0C.store(0, std::memory_order_relaxed);
+    pThis->n0C = 0;
     pThis->p10 = nullptr;
     pThis->p18 = nullptr;
     pThis->pShared = nullptr;
