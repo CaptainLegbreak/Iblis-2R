@@ -1,4 +1,3 @@
-// iblis: std:c++17
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
