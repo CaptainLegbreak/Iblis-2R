@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412A8590",
+ "target": "wstring_convert::from_bytes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, stdext::exception::exception, stdext::exception::~exception, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::~bad_array_new_length, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, std::_J::?$numeric_limits::max, std::_Container_base0::_Orphan_all, std::_Container_base0::_Alloc_proxy, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::_WG::?$_Char_traits::copy, std::_W::?$_WChar_traits::assign, std::_W::?$allocator::?$allocator, std::_W::?$allocator::deallocate, std::_W::?$allocator::allocate, std::_W::V?$allocator::?$_Default_allocator_traits::max_size, std::_W::V?$allocator::?$_Default_allocator_traits::select_on_container_copy_construction, std::_W::U?$_Simple_types::?$_String_val::?$_String_val, std::_W::U?$_Simple_types::?$_String_val::_Myptr, std::_W::U?$_Simple_types::?$_String_val::_Myptr, std::_W::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::_W::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::_W::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::_W::U?$_Simple_types::?$_String_val::~?$_String_val, std::_W::_WU?$char_traits::?$basic_string::?$basic_string, std::_W::_WU?$char_traits::?$basic_string::?$basic_string, std::_W::_WU?$char_traits::?$basic_string::_Memcpy_val_from, std::_W::_WU?$char_traits::?$basic_string::_Take_contents, std::_W::_WU?$char_traits::?$basic_string::_Construct_lv_contents, std::_W::_WU?$char_traits::?$basic_string::~?$basic_string, std::_W::_WU?$char_traits::?$basic_string::operator[], std::_W::_WU?$char_traits::?$basic_string::push_back, std::_W::_WU?$char_traits::?$basic_string::size, std::_W::_WU?$char_traits::?$basic_string::max_size, std::_W::_WU?$char_traits::?$basic_string::_Calculate_growth, std::_W::_WU?$char_traits::?$basic_string::_Calculate_growth, std::_W::_WU?$char_traits::?$basic_string::_Tidy_init, std::_W::_WU?$char_traits::?$basic_string::_Tidy_deallocate, std::_W::_WU?$char_traits::?$basic_string::_Getal, std::_W::_WU?$char_traits::?$basic_string::_Getal, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, std::_W::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, _WDU_Mbstatet::?$codecvt::in, Emit_1412A8590, <lambda_25953b27f3c43b57ba59f021c7f225c5>::operator(), _Reallocate_grow_by, move, ?0V?$allocator, ?0$$V, _Destroy_in_place, min, _Construct_in_place, _Unfancy, max, addressof, addressof, _Get_size_of_n, forward, addressof, _Voidify_iter, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x00000001405DB460",
+  "0x0000000140751440",
+  "0x0000000140751460",
+  "0x00000001407514A0",
+  "0x0000000140751510",
+  "0x0000000140751530",
+  "0x0000000140751550",
+  "0x0000000140751570",
+  "0x00000001412A8590",
+  "0x00000001412A8C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "36b84f27a2b57f93e87ae43c409d856bd629f9b2eecc142550631bbbf2794983",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:49:00",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
