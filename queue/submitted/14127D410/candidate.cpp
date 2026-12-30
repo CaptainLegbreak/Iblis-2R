@@ -875,10 +875,11 @@ return MAX_255(c) ? common->fcc[c] != c : FALSE;
 
 #define BACKTRACK_AS(type) ((type *)backtrack)
 
-// The link knew that no two of these five pointers overlap; `__restrict` says so here. Proof: the function's address is
-// never taken and it has two calls, 0x0000000141302193 in compile_iterator_matchingpath (0x000000014127D410) and 0x00000001413048C4 in
-// compile_iterator_backtrackingpath (0x000000014127FBD0). Each passes &opcode, &type, &max, &exact and &end of its own
-// locals, which neither function gives to anything else.
+// `__restrict` on the five out-pointers is not in PCRE's source; it says what link-time code generation knew. Proof that none of them
+// overlaps another or anything else here: the function's address is taken nowhere in the image, and it has two calls. 0x14127D513 in
+// compile_iterator_matchingpath (0x14127D410) passes the addresses of its locals at [rbp+67h], [rbp+6Fh], [rbp-5Dh], [rbp-1] and
+// [rbp-31h]; 0x14127FC44 in compile_iterator_backtrackingpath (0x14127FBD0) those at 10h, 8, 18h and 20h above and 50h below its stack
+// pointer at the entry. They are five separate variables, and each caller takes their addresses for this call only.
 // 0x000000014127D110
 static __declspec(noinline) pcre_uchar *get_iterator_parameters(compiler_common *common, pcre_uchar *cc, pcre_uchar * __restrict opcode, pcre_uchar * __restrict type, sljit_u32 * __restrict max, sljit_u32 * __restrict exact, pcre_uchar ** __restrict end)
 {
