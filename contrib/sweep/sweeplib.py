@@ -65,7 +65,7 @@ def work(a):
         f='%s/v%d.cpp'%(d,i); open(f,'w').write(src); fs[f]=(VA,tag)
     out=[]
     try: R=compile_units(list(fs))
-    except Exception as e: return [(9997,0,0)+fs[f] for f in fs]
+    except (Exception,SystemExit) as e: return [(9997,0,0)+fs[f] for f in fs]
     for f,ob in R.items():
         VA,tag=fs[f]
         if not ob: out.append((9999,0,0,VA,tag)); continue
