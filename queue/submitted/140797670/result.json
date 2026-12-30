@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140797670",
+ "target": "Source_140797670::sub_0000000140797670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Int4_1407977C0::Int4_1407977C0, Int4_1407977C0::Load, Int4_1407977C0::Store, Int4_1407977C0::AsInt, Int4_1407977C0::ByteShiftLeft, Int4_1407977C0::ByteShiftRight, Int4_1407977C0::ShiftLeft, Int4_1407977C0::ShiftRight, operator^, operator&, Next, Random_1407A5E80::Next, Random_1407A5E80::NextUnit, Strided_140797670::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140797670",
+  "0x00000001407977C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4154ff05dc1f1e9cb1c45936d7786ab934d500b90daba30f7e3120ee500b1446",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:24:17",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:02:56Z",
+   "released": "2026-12-22 09:10:13Z",
+   "reason": "Mersenne-twister float fill (624-word state at +0x18, index +0x20; packed views go to 0x1407A5E80 with a {data,count} copy, strided ones get ((r & 0x7FFFFF) | 0x3F800000) as float - 1.0f). Blocked by IPRA on the open twist 0x1407977C0: r8 (this), rdx (view) and r11 (i) stay live across it in the image, so it needs that callee matched and kept in the unit. The bit cast must also be a register movd (not through memory).",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_0000000140797670: ours is 208 bytes, the original is 179",
+   "best": true
+  }
+ ]
+}
