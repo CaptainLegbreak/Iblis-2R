@@ -278,6 +278,12 @@ How it works:
   passes 30; that test is gone in Release. The body only stores edx to its home slot at entry (+0xf) and writes over that slot at +0xf0, before the first read (+0x150 on takes its address). None of its three
   call sites (0x140AE29DB, 0x140AE37BB, 0x140AEA1BF) sets edx; all set rcx, r8, r9 and the fifth argument. Waits for it: 0x140AEA140 (215 bytes), equal with the entry added locally, source in
   docs/handoff/lane35b/waiting/140AEA140.cpp.
+- 2026-12-30 16:55, 2r-l35k, `argument`, two entries (build 91923), for libcurl's multi_runsingle, 0x140AFDB90 (6,508 bytes, byte-equal with them; docs/handoff/lane35b/waiting/140AFDB90.cpp):
+  - `0x0000000140B08020` argument 2 (r8d): Curl_is_connected(data, conn, sockindex, connected). sockindex is 0 at its only call, so the constant went into the body, which writes r8 (`mov r8d, eax` at
+    +0xAC, after two API calls) before any read. One direct call site, none sets it. The original passes data, data->conn and &connected in rcx, rdx and r9.
+  - `0x0000000140B11820` argument 2 (r8d): Curl_ssl_connect_nonblocking(data, conn, sockindex, done). Five direct call sites in five callers, none sets it; the body does `xor r8d, r8d` at +0x6A for the 0 it hands on to
+    the TLS backend, and before that only 0x140B11780 runs, which reads rcx alone. On the two error paths Curl_failf, which takes variable arguments, stores r8 to its home slot; that isn't a use of the value.
+  The source passes FIRSTSOCKET (0) in both places, as the published text of 7.75.0 does.
 - 2026-12-30 (chat 2r-l43k), `argument`, for build/ltcg_dropped_args.json: `0x0000000140F2B910` argument 3 (r9). Its two call sites, in 0x140F2A7F0 and 0x140F6BCC0, set rcx, rdx, r8 and [rsp+20h] and never
   r9. Its verified body assigns the parameter before anything reads it (it only stores r9b to its home slot at the start). With the entry 0x140F2A7F0 (342 bytes) is equal but for our `xor r9d, r9d`; the source,
   with `false` there, is in queue/attempted.
