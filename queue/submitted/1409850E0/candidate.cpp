@@ -169,10 +169,11 @@ static __forceinline FT_Long FT_DivFix(FT_Long a_, FT_Long b_)
 }
 
 // cf2_glyphpath_computeIntersection
-// non-original: __restrict on `intersection` is not in FreeType's source. It stands for what whole-program linking
-// knew: the image names this function's address nowhere but in these direct calls, and each passes the address of a
-// local of the caller that is stored nowhere else.
-//   0x1409F7D8A in 0x1409850E0 (cf2_glyphpath_pushPrevElem): ptIntersect at [rbp-0x50]
+// `__restrict` on `intersection` is not in FreeType's source; it says what link-time code generation knew. Proof that nothing else here
+// overlaps it: this function has one call, 0x14098517A in 0x1409850E0 (cf2_glyphpath_pushPrevElem), and its address is taken nowhere in
+// the image. That call passes the address of the caller's own local ptIntersect ([rbp-50h], `lea` at 0x14098515F, the only one), which
+// goes to nothing else. u1, u2, v1 and v2 point into the glyph path, to the caller's local at [rbp-48h] and to a point that existed
+// before the caller was entered; the glyph path itself is older than the caller too.
 // 0x0000000140984E40
 static __declspec(noinline) FT_Bool sub_0000000140984E40(CF2_GlyphPath glyphpath, const FT_Vector* u1, const FT_Vector* u2, const FT_Vector* v1, const FT_Vector* v2, FT_Vector* __restrict intersection)
 {
