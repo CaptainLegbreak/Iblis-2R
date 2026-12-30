@@ -5016,6 +5016,20 @@ matched in one to five compiles. How to work with it:
 - **A result struct bound to a const reference** (`const Point& tSize = pWidget->GetSize();`), the other members of the next argument stored right after that call, `noalias` on what gets their address (0x140C7B8C0).
 - **A type test through the getter** (`UNITS_GetUnitType(p) != 1`) instead of the field changes a jump's target (0x140412E70).
 - **An old source's text argument**: 91923 passes a real text (`"[INTERNAL] Failed agent request"`) where the older build passed the empty one (0x1412DDA60).
+### Lane 39k, Dec 30: what solved the last thirteen (a function is easiest when a neighbour of the same class is already matched)
+- **A global reloaded after every store through a parameter, where the original keeps it in a register**: the link saw that nobody takes its address.
+  Declare it `static T* g_...;` in the unit (0x1401D8830: 98 differing lines to 7 with that alone). Reloads after calls stay as in the original.
+- **Two messages (or other temporaries) in different stack slots although each is dead before the next**: no destructor and no inner scope; declare both in
+  the function's body, build each by an inlined constructor and free each by hand (0x1401D8B30).
+- **A point returned in one register with `and rax, 0xffffffff00000000; or rax, rcx`**: pack it by hand, `x | (y << 32)`, and return the 64-bit value seen as a point (0x1401D8830).
+- **A callee that takes the address of a local and keeps no pointer**: put its verified body in the unit (`static __declspec(noinline)`); the dead stores after the call then go (0x1401D8830).
+- **`return p ? p->x : d;` against `if (!p) return d; return p->x;`** in an inlined getter decides register swaps and block layout; try both for every getter (0x1403675E0, 0x140323250).
+- **A loop over an array by index can be a pointer loop**: `++i, ++pp` with its own pointer, set inside `if (n > 0)` when the load sits after the count test (0x1402E9950).
+- **Constant tables** (masks, ratios) belong in the unit as `const`; two tables the link folded to one address need two arrays (0x14035F3C0).
+- **`x % n` rolls**: a result variable set to 0 first, then the roll inside `if (nMax > 0)`, gives the original's store order (0x140323250).
+- **A virtual call through a loaded pointer** (`mov r9,[r8+8]; call r9`): take the slot into a local function pointer first (0x1401D7DE0).
+- **A new object cleared field by field**: memset, or assignments in an inlined constructor called on the raw memory; placement new adds a null check.
+- **A child vector scanned from `mov rcx, [this]` after a store to another member**: pass the vector, not the owner, to the inlined loop (0x1401D8B30).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
