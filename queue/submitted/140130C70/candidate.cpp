@@ -21,7 +21,9 @@ extern Binding g_00000001418FA580[0x8A];   // 0x00000001418FA580
 
 bool sub_000000014012A190(const Binding* binding, const Input* input, U16 modifiers);   // 0x000000014012A190
 bool sub_000000014012A330(const Binding* binding, const Input* input, U16 modifiers);   // 0x000000014012A330
+// iblis: differs this unit declares it on its own view of the same types
 
+static __forceinline int IsKeyDown(int nKey) { return (unsigned int)GetKeyState(nKey) >> 15 & 1; }
 inline U16 ModifierMask(U16 vk)
 {
     switch (vk)
@@ -35,14 +37,13 @@ inline U16 ModifierMask(U16 vk)
 
 inline bool Dispatch_140130C70(const Input* pInput)
 {
-    const bool bShift = (unsigned)GetKeyState(16) >> 15;
-    const bool bCtrl = (U16)GetKeyState(17) >> 15;
-    const bool bAlt = (U16)GetKeyState(18) >> 15;
-    U16 nModifiers = (U16)(bShift * ModifierMask(16));
-    if (bCtrl)
-        nModifiers |= ModifierMask(17);
-    if (bAlt)
-        nModifiers |= ModifierMask(18);
+    const bool bShift = IsKeyDown(16);
+    const bool bCtrl = IsKeyDown(17);
+    const bool bAlt = IsKeyDown(18) ? true : false;
+    U16 nModifiers = 0;
+    nModifiers = bShift ? (nModifiers | ModifierMask(16)) : nModifiers;
+    nModifiers = bCtrl ? (nModifiers | ModifierMask(17)) : nModifiers;
+    nModifiers = bAlt ? (nModifiers | ModifierMask(18)) : nModifiers;
 
     if (nModifiers)
     {
@@ -65,7 +66,7 @@ bool sub_0000000140130C70(const Input* pInput)
 {
     if (pInput->bHandled)
         return false;
-    if (pInput->key == 0x73 && (GetKeyState(18) & 0x8000))
+    if (pInput->key == 0x73 && IsKeyDown(18))
         return true;
     return Dispatch_140130C70(pInput);
 }

@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140130C70",
+ "target": "sub_0000000140130C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsKeyDown, ModifierMask, Dispatch_140130C70"
+ ],
+ "functions_verified": [
+  "0x0000000140130C70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x131",
+   "callee": "0x000000014012A330",
+   "name": "",
+   "argument": 2,
+   "removed": "mov rdx, rsi",
+   "bytes": "488bd6"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3999644501c19690faf312c8cf35ffa4135e72104c8ebf83f926afe27e7543df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:17:05",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:40:37Z",
+   "released": "2026-12-23 22:43:05Z",
+   "reason": "shape right, modifier block left: the best source has the two early returns apart and the rest as an inline helper (shrink-wrapped saves match), the two binding loops and one handler call. Left: the original reads all three GetKeyState values first (shift sign-extended, ctrl and alt zero-extended, each >> 15) and only then builds the mask with a U16 multiply by 0x1000 and two cmov ORs after `and reg,1`; MSVC here turns `(U16)x >> 15` into a compare against 0x8000 and shares that constant with the Alt+F4 test (the original uses bt eax,15). Also check whether 0x14012A330's second argument is dropped (the original's single call site doesn't set rdx).",
+   "compiles": 13,
+   "distance": 1003,
+   "last_problem": "sub_0000000140130C70: ours is 344 bytes, the original is 341",
+   "best": true
+  }
+ ]
+}
