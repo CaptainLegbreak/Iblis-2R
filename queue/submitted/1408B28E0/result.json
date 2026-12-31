@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B28E0",
+ "target": "Map_1408B28E0::Dispatch",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_00000001407D5F40::IncrefNz, Handle_1408B28E0::Handle_1408B28E0, Handle_1408B28E0::~Handle_1408B28E0, Function_1408B28E0::Get, Function_1408B28E0::operator(), Map_1408B28E0::FindLink, Map_1408B28E0::FindNode"
+ ],
+ "functions_verified": [
+  "0x00000001408B28E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c334af2e7a9b50a45e0b387f77a9a5f362fbd1fab920e266a1b57e14e51eaa09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:38:15",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:57:31Z",
+   "released": "2026-12-22 12:05:07Z",
+   "reason": "one folded null test of the callable target (test qword,-2 vs computed pointer); rest matches, see NOTES.md",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "Map_1408B28E0::Dispatch: ours is 421 bytes, the original is 392",
+   "best": true
+  }
+ ]
+}

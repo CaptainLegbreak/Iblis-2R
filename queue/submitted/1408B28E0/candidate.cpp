@@ -1,7 +1,6 @@
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier, _InterlockedExchangeAdd, _InterlockedCompareExchange)
+#pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
 
 class RefCount_00000001407D5F40
 {
@@ -16,7 +15,6 @@ public:
 
     bool IncrefNz()
     {
-        _ReadWriteBarrier();                // an atomic load
         long nCount = nUses;
         while (nCount != 0)
         {
@@ -95,7 +93,7 @@ struct Map_1408B28E0
     unsigned long long nBuckets;            // 0x00
     Node_1408B28E0** ppBuckets;             // 0x08
 
-    Node_1408B28E0** FindLink(Node_1408B28E0** ppBuckets_, unsigned int nKey)
+    Node_1408B28E0** FindLink(Node_1408B28E0** pp, unsigned int nKey)
     {
         unsigned long long nHash = nKey;
         nHash ^= nHash >> 33;
@@ -103,7 +101,7 @@ struct Map_1408B28E0
         nHash ^= nHash >> 33;
         nHash *= 0xc4ceb9fe1a85ec53ull;
         nHash ^= nHash >> 33;
-        Node_1408B28E0** ppLink = &ppBuckets_[nHash & (nBuckets - 1)];
+        Node_1408B28E0** ppLink = &pp[nHash & (nBuckets - 1)];
         for (Node_1408B28E0* pNode = *ppLink; pNode; pNode = pNode->pNext)
         {
             if (nKey == pNode->nKey)
@@ -112,15 +110,12 @@ struct Map_1408B28E0
         }
         return ppLink;
     }
-    Function_1408B28E0* Find(unsigned int nKey)
+    Node_1408B28E0* FindNode(unsigned int nKey)
     {
         Node_1408B28E0** pp = ppBuckets;
         if (!pp)
             return nullptr;
-        Node_1408B28E0* pNode = *FindLink(pp, nKey);
-        if (!pNode)
-            return nullptr;
-        return &pNode->tFunction;
+        return *FindLink(pp, nKey);
     }
 
     void Dispatch(Handle_1408B28E0 tHandle, int nValue);
@@ -130,10 +125,11 @@ struct Map_1408B28E0
 // 0x00000001408B28E0
 void Map_1408B28E0::Dispatch(Handle_1408B28E0 tHandle, int nValue)
 {
-    Function_1408B28E0* pFunction = Find(tHandle.pObject->nId);
-    if (pFunction && pFunction->Get())
+    const unsigned long long nId = tHandle.pObject->nId;
+    Node_1408B28E0* const pNode = FindNode(nId);
+    if (pNode && pNode->tFunction.Get())
     {
         Handle_1408B28E0 tCopy(tHandle);
-        (*pFunction)(tCopy, nValue);
+        pNode->tFunction(tCopy, nValue);
     }
 }
