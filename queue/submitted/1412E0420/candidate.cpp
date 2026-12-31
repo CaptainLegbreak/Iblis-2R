@@ -1,5 +1,4 @@
 #include "D2R/Allocator.h"
-#include <intrin.h>
 
 struct IAllocator_415AEB00 : IAllocator {};
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
@@ -60,7 +59,12 @@ struct SecondBase_1412E0420
     Host_1412E0420* pHost;                  // 0x10
 
     __forceinline void Unregister() { pHost->Remove(nId); }
-    virtual ~SecondBase_1412E0420() { (*(Host_1412E0420* volatile*)&pHost)->Remove(*(int volatile*)&nId); }
+    virtual ~SecondBase_1412E0420()
+    {
+        // non-original: a loop that runs once and does nothing; it keeps the two loads below behind the stores before them
+        for (int nOnce = 1; nOnce; --nOnce) {}
+        pHost->Remove(nId);
+    }
 };
 struct __declspec(novtable) ThirdBase_1412E0420
 {
@@ -69,8 +73,7 @@ struct __declspec(novtable) ThirdBase_1412E0420
 extern const char g_000000014169EBE0[];   // 0x000000014169EBE0
 struct Member30_1412E0420
 {
-    // non-original: written and read as volatile so that the next base's member loads stay below this store
-    const void* volatile pVtbl;
+    const void* pVtbl;
     void* p;
 
     __forceinline ~Member30_1412E0420() { pVtbl = g_000000014169EBE0; }
