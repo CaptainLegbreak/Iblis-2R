@@ -29,5 +29,15 @@
   "compiles": 1,
   "distance": 1009,
   "last_problem": "sub_0000000140346560: ours is 353 bytes, the original is 344"
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:26:21Z",
+  "released": "2026-12-31 11:26:44Z",
+  "reason": "One thing left: the original stores its second argument (rdx) in its home slot and has the packet there, rbx in the first one; ours has the packet in the first home. The rest is equal: the packet is filled in one local (int 0, then the bytes) and copied by 6 bytes into the local that is sent; both share a slot. If the packet is the parameter itself, the copy doesn't share its slot.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_0000000140346560: ours is 351 bytes, the original is 344"
  }
 ]
