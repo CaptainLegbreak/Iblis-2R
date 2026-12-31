@@ -128,15 +128,21 @@ void Screen_140C879D0::sub_0000000140C879D0()
         return;
     pFirst->SetOptionA(sub_00000001407B2D20((sub_00000001407B2D20_Pipe*)sub_000000014009A150()) != 0);
     pPanel->SetOptionB(sub_00000001407B2D20((sub_00000001407B2D20_Pipe*)sub_000000014009A150()) != 0);
-    Panel_140C879D0* pTarget = pPanel;
+    struct PanelRef
+    {
+        Panel_140C879D0* p;
+    };
+    PanelRef tRef;
+    tRef.p = pPanel;
+    Panel_140C879D0*& pTarget = tRef.p;
     if (!pTarget->bFollowContainer)
         return;
     Layout_140C879D0* pContainer = (Layout_140C879D0*)UI_FindDescendantByName((Widget*)this, "Container");
     if (!pContainer)
         return;
     Rect_140C879D0 tRect = GetRect_140C879D0(pContainer);
-    pTarget->rect.pos.x = tRect.pos.x;
     pTarget->rect.pos.y = tRect.pos.y;
-    pTarget->rect.size.x = tRect.size.x;
+    pTarget->rect.pos.x = tRect.pos.x;
     pTarget->rect.size.y = tRect.size.y;
+    pTarget->rect.size.x = tRect.size.x;
 }
