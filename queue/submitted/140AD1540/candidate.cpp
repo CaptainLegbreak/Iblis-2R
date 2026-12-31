@@ -82,63 +82,35 @@ struct Object_143582B10_1
 static __forceinline int sub_00000001404CC470(int a0) { return dbg_1404CC470::sub_00000001404CC470(a0); }
 static __forceinline void sub_0000000143583EA0(char** a0, char* a1) { dbg_143583EA0::sub_0000000143583EA0((char**)a0, (char*)a1); }
 static __forceinline bool sub_0000000143583F00(char** a0, char* a1, char* a2, unsigned char* a3, unsigned char* a4) { return dbg_143583F00::sub_0000000143583F00((char**)a0, (char*)a1, (char*)a2, (unsigned char*)a3, (unsigned char*)a4); }
-bool sub_0000000140AD0830(char**, char*, unsigned char*, int*);   // 0x0000000140AD0830
+// non-original: noalias, because the link had the body and saw that it changes nothing the caller reads
+__declspec(noalias) bool sub_0000000140AD0830(char**, char*, unsigned char*, int*);   // 0x0000000140AD0830
+// iblis: differs the debug build's source gives it this prototype
 void sub_0000000140B57020(const char*, int, const char*, int, const char*, ...);   // 0x0000000140B57020
 #define LogRelease(channel, level, file, line, ...) ((level) < 4 ? (void)0 : (void)sub_0000000140B57020((const char*)channel, level, "<>", 0, (const char*)__VA_ARGS__))
 extern "C" unsigned long long strlen(const char*);
 
-static __forceinline char* Skip_140AD1540(char* p, char* pEnd)
-{
-    while (p < pEnd && dbg_1405E4840::sub_00000001405E4840(*p))
-        ++p;
-    return p;
-}
-
-static __forceinline bool sub_0000000143583EFF(char** pArg1, char* pArg2, unsigned char* pArg5)
-{
-    sub_0000000143583EA0(pArg1, pArg2);
-    if (*pArg1 >= pArg2)
-        return true;
-    if (**pArg1 != 58)
-        return false;
-    ++*pArg1;
-    sub_0000000143583EA0(pArg1, pArg2);
-    if (*pArg1 < pArg2 && **pArg1 == 123)
-    {
-        *pArg5 = 1;
-        ++*pArg1;
-        sub_0000000143583EA0(pArg1, pArg2);
-        if (*pArg1 >= pArg2)
-            return false;
-    }
-    return true;
-}
-
 // 0x0000000140AD1540
-unsigned char sub_0000000140AD1540(char* szText, void* pArg2, Object_143582B10* pArg3)
+unsigned char sub_0000000140AD1540(unsigned long long nArg1, void* pArg2, Object_143582B10* pArg3)
 {
-    int nLocal1 = 1;
-    int nLocal2 = 7;
     pArg3->n00 = 1;
     if (!pArg2)
     {
-        pArg2 = (void*)(szText + strlen((const char*)szText));
+        pArg2 = (void*)(nArg1 + strlen((const char*)nArg1));
     }
-    char* pText = Skip_140AD1540(szText, (char*)pArg2);
-    if (pText >= pArg2)
-        return 3;
-    char nLocal3 = *pText;
-    ++pText;
+    char nLocal3 = 0;
+    unsigned char nLocal4 = 0;
     unsigned char nLocal5 = 0;
-    if (!sub_0000000143583EFF(&pText, (char*)pArg2, &nLocal5))
+    if (!sub_0000000143583F00((char**)(&nArg1), (char*)pArg2, &nLocal3, &nLocal4, &nLocal5))
+    {
         return 3;
+    }
     if (sub_00000001404CC470(nLocal3) != 99)
     {
         return 3;
     }
     unsigned char nLocal6 = 0;
     int nLocal7 = 0;
-    if (!sub_0000000140AD0830(&pText, (char*)pArg2, &nLocal6, &nLocal7))
+    if (!sub_0000000140AD0830((char**)(&nArg1), (char*)pArg2, &nLocal6, &nLocal7))
     {
         return 3;
     }
@@ -156,12 +128,12 @@ unsigned char sub_0000000140AD1540(char* szText, void* pArg2, Object_143582B10* 
     }
     if (nLocal5)
     {
-        if ((void*)pText >= pArg2 || ((Object_143582B10_1*)pText)->n00 != 125)
+        if ((void*)nArg1 >= pArg2 || ((Object_143582B10_1*)nArg1)->n00 != 125)
         {
             return 3;
         }
-        ++pText;
-        sub_0000000143583EA0(&pText, (char*)pArg2);
+        ++nArg1;
+        sub_0000000143583EA0((char**)(&nArg1), (char*)pArg2);
     }
-    return (void*)pText == pArg2 ? (unsigned char)0 : (unsigned char)3;
+    return (void*)nArg1 == pArg2 ? (unsigned char)0 : (unsigned char)3;
 }
