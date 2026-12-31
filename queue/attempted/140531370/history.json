@@ -9,5 +9,15 @@
   "distance": 40,
   "last_problem": "sub_0000000140531370: 44 byte(s) differ, first at +0x86: ours bb ff ff ff ff 48 8b 94 / original 48 8b 94 24 88 00 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:13:13Z",
+  "released": "2026-12-31 02:24:06Z",
+  "reason": "mov ebx,-1 stands before the first test: the original jumps past the second reference's test when the first is null (it knows the temporary's was cleared), ours tests it again",
+  "compiles": 21,
+  "distance": 40,
+  "last_problem": "sub_0000000140531370: 44 byte(s) differ, first at +0x86: ours bb ff ff ff ff 48 8b 94 / original 48 8b 94 24 88 00 00 00"
  }
 ]

@@ -60,5 +60,15 @@
   "compiles": 25,
   "distance": 2,
   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:15:48Z",
+  "released": "2026-12-31 02:24:06Z",
+  "reason": "two bytes: the copied object pointer in rax, the original has rcx. The callee 0x140512200 takes the shared reference by value (see 0x1404DECC0), and so does this function; its callee returning long long gives rcx but a 64-bit move of the result",
+  "compiles": 36,
+  "distance": 2,
+  "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
  }
 ]

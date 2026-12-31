@@ -29,5 +29,15 @@
   "distance": null,
   "last_problem": "the bytes match, but only with _ReadWriteBarrier()/_ReadBarrier() written into the source, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:13:13Z",
+  "released": "2026-12-31 02:24:06Z",
+  "reason": "only the read of the thread count is one place early (before the saved registers); nested bucket pointer and size are right now, and with a _ReadBarrier after the key it is EQUAL, which isn't allowed. std::atomic, key classes, a lock object, an empty loop anywhere and the hash first don't move it",
+  "compiles": 18,
+  "distance": 0,
+  "last_problem": "sub_0000000140B8B350: ours is 399 bytes, the original is 397"
  }
 ]
