@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014005F1C0",
+ "target": "sub_000000014005F1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LOG_SetFolder, OsPathStripFilename, OsGetExeFolder, OsRequestDxDiag"
+ ],
+ "functions_verified": [
+  "0x000000014005F1C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7e",
+   "callee": "0x000000014074F2F0",
+   "name": "sub_000000014074F2F0",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0xc1",
+   "callee": "0x0000000140B3B3D0",
+   "name": "sub_0000000140B3B3D0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7047cbbcbe43dc87315b16ee23ea218eb5e26223d6141f1d7571bc366546f2c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:17:06",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:24:24Z",
+   "released": "2026-12-27 06:17:25Z",
+   "reason": "same size (489): the original aligns the loop with nop [rax], forms lea rcx,[rax+rdi], and does not set argument 0 of 0x14074F2F0 (proved, not reviewed)",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_000000014005F1C0: ours is 494 bytes, the original is 489",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:15:45Z",
+   "released": "2026-12-30 15:17:20Z",
+   "reason": "byte-equal; waits for the entries 0x14074F2F0 argument 0 and 0x140B3B3D0 argument 0 in the dropped-argument table (request in verifier-requests.md)",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): LOG_SetFolder, OsPathStripFilename, OsGetExeFolder, OsRequestDxDiag",
+   "best": true
+  }
+ ]
+}
