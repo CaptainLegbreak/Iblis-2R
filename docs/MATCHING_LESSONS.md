@@ -6941,3 +6941,26 @@ Callers of 0x1400A00B0 (the node before) and 0x1400A60F0 (the repair after an in
 - **Jump targets one byte off, the rest equal**: one more null test before the second inlined helper (0x1403AD9A0).
 - **`xor eax,eax` before a test and a `cmovne` after it**: `switch (b) { case 0: ...; default: ... }` with a result variable (0x140367FB0). `(dw & 0xFFFF) > 0x7FFF` keeps the unsigned compare (0x140307F50).
 - **A two-dimensional `extern` table has no usable marker**: `typedef int Pair[2]; extern Pair g_x[2];   // 0x...` has (0x1403289F0).
+
+## Whole-tree passes that paid: results by reference, records cleared whole, turned conditions (2r-l34k, 2026-12-31)
+Each of these was tried by script on every open near miss; the numbers say how many came closer.
+- **A call's result bound by const reference** (about 215): `const int& x = X(u);`, `T* const& p = f();`, for locals that never change. It turns base and index of a `lea` (0x1400F5EF0, the two unit coordinates), swaps
+  registers, and moves loads (0x14039D6C0, 0x140255B30, 0x1402633A0). Try all locals at once, then one at a time; `const int&` and `const unsigned int&` differ (0x14039D6C0 needs the unsigned one for a difference with an unsigned roll).
+- **The limited roll** (44 of 151, then 40 more): seed step with the high half stored first, `const int& nMax` or `int nMax`, and the test `(unsigned int)(nMax - 1) & (unsigned int)nMax`. The casts alone gave 0x1402BD410 and 0x1400F5EF0.
+- **A record made with `new (p) T()` that the original clears whole and then writes again in part**: T has default member initialisers and at least one member without one. Value-initialisation clears the object first, and only the
+  stores for the members without a value (and for padding) are left of it: they stand first, with a zero register of their own. 0x1400657C0 (last int without a value), 0x140AC1C70 (two members and seven bytes of padding),
+  0x14034DAB0 (a damage record in a list node). A user-written constructor doesn't clear anything, so an `= {}` where the original stores field by field means the opposite: declare the record plain, with constructors on its parts (0x1403A6E60).
+- **`xorps` for the first 16 bytes and a second zero register for the next 4**: one array member, `int a[5]`, value-initialised (0x1402803D0). The same five ints as a pointer pair and an int share the other zero register.
+- **A zero in eax for an atomic member, the rest in esi**: the member is built with `new (&p->n) std::atomic<int>(0);`, before a `memset` of the fields behind it (0x140BEE2F0).
+- **Turned conditions** (about 160 of the first 1,300): the early return written the other way round, the two branches swapped, or a guarded tail. `if (!(a && !f())) {...}` is `if (a || f())` (0x1404F3600); asserting before the use
+  instead of `if (p) {...return;} assert` (0x1402D0290).
+- **`cmp eax,2; je; cmp eax,1; ja`**: `if (n == 2 || (unsigned)n > 1) return;` keeps the registers that the `switch` form loses (0x14034DAB0).
+- **`lea eax,[rsi-1]; test eax,eax` after a `lock xadd` of -1**: a helper that returns `nBefore - 1` with `nBefore` a const reference (0x1404C57F0). A plain comparison with 1 or `_InterlockedDecrement` gives other code.
+- **`std::max` in a growth function**: `Max(8u, Max(nRequired, nCapacity))` written with `a > b ? a : b` on const references (0x140C24090).
+- **A null test repeated in front of the second comparison of one pointer** (`cmp [rax],7 ... test rax,rax; je; cmp [rax],5`): a helper `IsType(p, n)` that tests the pointer itself, called twice with the member (0x1400AC000).
+- **`not ecx` after a remainder**: `~(Roll(s) % 5)`, not `-1 - n`. Look at the shift behind the multiplication: 2 is a division by 5, 3 one by 10 (0x140125F70). A seed that is a global is passed as `&g_seed`, never copied out and back.
+- **An allocator object at a known address**: call it through a pointer (`(&allocator)->Free(p)`, or a function that returns `&allocator`). Called as an object its virtual functions are bound differently (0x1402BD410).
+- **`p->next` through a row pointer moved by bytes**: `nStep = nSkip * 2ll` in a local before the loop, the pointer stepped through `char*` (0x1402633A0). The count of rows as `(unsigned)(nBottom - nTop) + 1`.
+- **An iterator class instead of a bare pointer** (`*`, `++`, `!=` only), in a range `for` or a plain one, gives the loop's registers (0x140BB2BE0, 0x141299480, 0x140F96A40).
+- **An accessor with its own null test as a call argument** (`UNITS_GetCastId(u)`) orders the argument stores (0x140191B90); one that returns `0xFFFFFFFFu` instead of -1 gives `mov r,-1` instead of a `lea` from a known register (0x14010B4C0, 0x1403A6E60).
+- **Globals as `static`** keep a seed's stores apart from the globals' own (0x1400AFFA0, 0x1400AFBE0).
