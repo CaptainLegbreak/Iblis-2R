@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:42:32Z",
+  "released": "2026-12-31 01:59:34Z",
+  "reason": "equal with the change on lane41-argument-places; waits for the merge",
+  "compiles": 10,
+  "distance": 1017,
+  "last_problem": "sub_000000014043DED0: ours is 832 bytes, the original is 815",
+  "best": true
  }
 ]
