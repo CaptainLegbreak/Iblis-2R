@@ -582,3 +582,6 @@ How it works:
   the arguments after it.
   With it, `tool` (only noted, for the owner): 0x140589C20 (366 bytes) and 0x14057F2F0 (316) in docs/handoff/lane33b/waiting/ are then equal but for what tools/stackargs.py room() doesn't write again when it makes the frame 0x10 larger:
   with a home slot at or above [rsp+80h] the compiler restores through `lea r11, [rsp+50h] ... mov rsp, r11` (0x140589C20) and saves through `mov rax, rsp` (0x14057F2F0), and our smaller copy uses rsp for both.
+- 2026-12-31 14:05, 2r-l33k, `tool` (only noted, for the owner): 0x140090600 (335 bytes, docs/handoff/lane33b/waiting/140090600.cpp) calls 0x140125EE0 with its reviewed arguments 0, 2 and 4 dropped, two of them registers before the
+  one on the stack. Every other instruction is equal. tools/stackargs.py refuses it twice: a register argument may go only when it stands right before the stack one, and one call becomes a tail call in the copy, which passes
+  four arguments (the original keeps room for five and so can't jump). Its other callers will meet the same.
