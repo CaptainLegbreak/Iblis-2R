@@ -9,6 +9,8 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-31 11:27, 2r-l42k, `tool`, nothing to review: one more function for lane41-argument-places (tools/argslots.py). 0x1402D0500 (1,064 bytes) is EQUAL there and DIFF on main, only for the setups after the dropped argument of
+  D2GAME_PACKETS_SendPacket0x3E (three calls). Source: docs/handoff/lane42/waiting/1402D0500.cpp. Not submitted.
 - 2026-12-30 21:02, 2r-l41k, `tool`: tools/argslots.py, c95175da3 on `lane41-argument-places`, not merged. It is the code for what 2r-l31k (Dec 24 07:45), 2r-l39k (Dec 24 08:50), 2r-l43k, 2r-l35k and I asked about: a call whose callee drops
   a register argument and also takes arguments on the stack. **What it accepts:** the simple setups of that call after the dropped one (`mov reg,reg`, `mov reg,constant`, `xor reg,reg`) each take the place of the one before, up to the first that can't;
   a load stays and is skipped, a `lea` or sum ends the row; the dropped setup goes last and ltcg.py removes it as always. Only with a reviewed entry, all fitting calls of the function at once, one result, compared byte for byte.
