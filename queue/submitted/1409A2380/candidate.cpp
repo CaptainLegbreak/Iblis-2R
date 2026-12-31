@@ -115,11 +115,12 @@ struct Owner_1409A2380
 {
     Context_1409A2380* context;             // 0x00
     Node_1409A2380* current;                // 0x08
-    Slice_1409A2380 Allocate(unsigned int size, unsigned int alignment);
+    Slice_1409A2380 Allocate(unsigned int size, unsigned int alignment, unsigned int nUnused);
 };
 
+// The last argument is never read; the callers still pass one.
 // 0x00000001409A2380
-Slice_1409A2380 Owner_1409A2380::Allocate(unsigned int size, unsigned int alignment)
+Slice_1409A2380 Owner_1409A2380::Allocate(unsigned int size, unsigned int alignment, unsigned int nUnused)
 {
     Node_1409A2380* node = current;
     Context_1409A2380* const pContext = context;
