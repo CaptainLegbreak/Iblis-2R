@@ -5153,6 +5153,17 @@ matched in one to five compiles. How to work with it:
 - **Locals of two inlined helpers share a stack place in ours and not in the original**: declare one of them at the start of the function, outside the helper; its scope then covers the other's (0x1402E9170).
 - **`mov rcx` in front of a `sete r9b`, behind it in ours, at a call with a dropped argument**: pass `nullptr` for the dropped one. `xor edx, edx` can't stand between the flags and the `sete` (0x1402E9170).
 
+### Lane 39k, 31 December: data tables, inventories and pet orders
+
+- **A caller of a small shared function that leaves some scratch registers alone** (0x14046DAE0): carry the callee's own verified body as `static __declspec(noinline)`. The compiler then keeps values in r11 or r10 over the call, as the game does.
+- **`mov edx, -1` before the null test of a class id** (0x14046DAE0): write the getter as `int nClassId = -1; if (pUnit) nClassId = pUnit->dwClassId; return nClassId;`. The `? :` form puts the -1 in its own block at the end.
+- **A distance helper the game inlines twice** (0x14046DAE0) needs `__forceinline` when its two position getters are force-inlined into it.
+- **Version chosen in the call itself** (0x14024B6E0): `f(!pUnit ? (unsigned char)0 : pUnit->version, nId)` inside an inline record getter. A getter that takes the id as a parameter puts `mov edx, eax` first.
+- **The game's own optional returned by value** (0x1402D4C90): raw storage, the flag member set before the value is constructed, and a tag type for "none". Its value assert isn't in Release. A position built by a force-inlined constructor is passed as a temporary.
+- **`__declspec(noalias)` on callees that get a local's address** (0x14025F8A0) takes away the stack cookie, gives the rsp frame and the tail call. Mark it as non-original.
+- **`alignas(16)` on a local array object with room inside itself** (0x14046DFA0) corrects a frame that is 0x10 short. A `push_back` by const reference wants a copy of the value: `+nState` or a `const int`.
+- **Functions with a jump table** (0x14028C4A0): the side-by-side scripts cut them short and report a big difference that isn't there. Ask `match.py`.
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
