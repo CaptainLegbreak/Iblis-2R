@@ -531,8 +531,9 @@ def equal_without_tls(va, src, img, build):
                 os.remove(x)
 
 
-def run_build(va, src, img, log, build, copy=None):
-    """The unit `src` compiled and compared. With `copy`, (an object, records) from tools/standin.py, that object is compared."""
+def run_build(va, src, img, log, build, copy=None, slots=False):
+    """The unit `src` compiled and compared. With `copy`, (an object, records) from tools/standin.py, that object is compared;
+    with `slots`, the setups of its calls may also move up one place (tools/argslots.py)."""
     va = va_key(va)
     err = dry_check(src, va)
     if err:
@@ -763,6 +764,7 @@ def run_build(va, src, img, log, build, copy=None):
     # a constant 0 passed for an argument in a register that LTCG dropped: our compiler's early `xor` moves what is around it,
     # so the unit is compiled once more with a number there that leaves no trace (reviewed table only, tools/standin.py)
     import standin
+    standins = []
     # the zeros and what they move come to a few bytes: a source further off than 64 isn't worth the three compiles
     if status == 'DIFF' and build == 'unit' and standin.ENABLED and not copy and \
             abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) <= 64:
@@ -774,6 +776,7 @@ def run_build(va, src, img, log, build, copy=None):
                 break
             if o2 is None:
                 break
+            standins.append((o2, zeros))
             res = run_build(va, src, img, False, build, (o2, zeros))
             if res['status'] in ('EQUAL', 'INCONSISTENT'):
                 if log:
@@ -819,6 +822,48 @@ def run_build(va, src, img, log, build, copy=None):
                             c.notes.append('  home slots: ' + '; '.join(moved))
                     except Mismatch as e8:
                         problems.append('compiled without %d dropped register argument(s): %s' % (len(recs), e8))
+    # a dropped register argument of a callee that also takes stack arguments: the call's other setups stand one place further up
+    # in the original (reviewed table only, tools/argslots.py); tried last, so what another rule explains keeps its explanation
+    import argslots
+    if status == 'DIFF' and build == 'unit' and argslots.ENABLED and (slots or not copy):
+        import homeslot, ltcg
+        homes = homeslot.argument_slots(src, int(va, 16))
+        for o2, moved in argslots.attempt(unit_obj, unit_sym, c.marker_for):
+            o3, recs3 = ltcg.strip(o2, o2.symbols[unit_sym['idx']], c.marker_for, ltcg.table(False))
+            if o3 is None:
+                continue
+            o4, hnotes = homeslot.normalise(o3, o3.symbols[unit_sym['idx']], img, int(va, 16), homes)
+            for o5, home in ((o3, []), (o4, hnotes)):
+                if o5 is None or status != 'DIFF':
+                    continue
+                c2 = Comparer(img, o5, defs, refs)
+                try:
+                    c2.reference(o5.symbols[unit_sym['idx']], int(va, 16), 0, 'target')
+                    obj, c, ltcg_removed, homeslot_changes = o5, c2, recs3, homeslot_changes + home
+                    for r in recs3:
+                        for m in moved:
+                            if m['callee'] == r['callee'] and m['argument'] == r['argument']:
+                                r['moved_up'] = m['moved']
+                    funcs = obj.functions()
+                    tsym = [obj.symbols[unit_sym['idx']]]
+                    status, problems = 'EQUAL', []
+                    c.notes.append('  LTCG: the setups after %d dropped register argument(s) moved up one place: %s' % (
+                        len(moved), ', '.join('%s (arg %d of %s at %s)' % ('; '.join(m['moved']), m['argument'], m['name'], m['at']) for m in moved)))
+                    c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(recs3), ', '.join(
+                        '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs3)))
+                    if home:
+                        c.notes.append('  home slots: ' + '; '.join(home))
+                except Mismatch as e9:
+                    problems.append('with the setups after %d dropped register argument(s) moved up: %s' % (len(moved), e9))
+            if status != 'DIFF':
+                break
+        # the same with the numbers that stood in for the zeros above: those objects are compiled already
+        for copied in standins if status == 'DIFF' else ():
+            res = run_build(va, src, img, False, build, copied, True)
+            if res['status'] in ('EQUAL', 'INCONSISTENT'):
+                if log:
+                    save_attempt(va, res)
+                return res
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
