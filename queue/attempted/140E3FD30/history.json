@@ -9,5 +9,15 @@
   "distance": 37,
   "last_problem": "sub_0000000140E3FD30: 37 byte(s) differ, first at +0x190: ours 42 0f 10 54 11 30 0f 28 / original 0f 28 cc 42 0f 10 54 11",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:31:43Z",
+  "released": "2026-12-31 12:34:37Z",
+  "reason": "same difference as 0x140E458F0: constant copied first in the unrolled copies; see there (2r-l34k)",
+  "compiles": 1,
+  "distance": 37,
+  "last_problem": "sub_0000000140E3FD30: 37 byte(s) differ, first at +0x190: ours 42 0f 10 54 11 30 0f 28 / original 0f 28 cc 42 0f 10 54 11"
  }
 ]
