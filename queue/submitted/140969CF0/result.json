@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140969CF0",
+ "target": "sub_0000000140969CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_14096C560::FT_Stream_Seek, callee_14096C560::FT_Stream_Read, callee_14096C560::FT_Stream_ExtractFrame, callee_14096C560::cff_index_read_offset, cff_charset_cid_to_gindex, cff_fd_select_get, AdvG, ft_mem_free, call_14096C560, FT_Stream_ReleaseFrame, cff_index_forget_element, FT_MulFix, FT_Outline_Transform, FT_Outline_Translate, FT_Outline_Get_CBox, ft_synthesize_vertical_metrics, E::?$AdvView::end"
+ ],
+ "functions_verified": [
+  "0x0000000140962BD0",
+  "0x0000000140966770",
+  "0x0000000140969C80",
+  "0x0000000140969CA0",
+  "0x0000000140969CF0",
+  "0x000000014096C560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0125e0094f3de602d4769f0226ee1e3ee48c51f1971be39b9950bb773d25df4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:16:05",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "the bytes match, but line 1482 reads charstring before anything sets it (warning C4700), the two empty loops have no label, and it holds a self-store. Put the three right and resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

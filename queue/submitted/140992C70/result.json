@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140992C70",
+ "target": "sub_0000000140992C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_140992BD0, FT_MulFix, ft_list_get_node_at, FT_List_Find, ft_mem_qalloc, ft_mem_alloc, FT_List_Add, ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x0000000140992BD0",
+  "0x0000000140992C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a18a9354b3eca28e2730bb5c7835a344b20bcc387c94996ad5ce6df22b0d4cda",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:16:04",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes match, but the empty loop at line 848 has no label. Say beside it that it is non-original and what it is for (docs/handoff/verifier.md, section 5), and resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

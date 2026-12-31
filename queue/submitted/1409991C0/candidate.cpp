@@ -238,6 +238,11 @@ static __forceinline FT_UShort FT_Stream_GetUShort(FT_Stream stream)
     return result;
 }
 
+// `__restrict` on `point_cnt` is not in FreeType's source; it says what link-time code generation knew. Proof that nothing else here
+// overlaps it: the function has four calls and its address is taken nowhere in the image. 0x140998921 and 0x140998B56, in 0x1409985F0
+// (the cvt variations), pass the addresses of that function's own locals [rsp+0F0h] and [rsp+0F8h]; 0x1409996A0 and 0x140999922, in
+// 0x1409991C0 (the glyph's deltas), pass its locals `spoint_count` ([rsp+60h]) and `point_count` ([rsp+64h]). Those addresses go to these
+// calls and to nothing else, so neither the stream, its buffer, the memory record nor the new array `points` can reach them.
 // 0x00000001409945C0
 static __declspec(noinline) FT_UShort* sub_00000001409945C0(FT_Stream stream, FT_ULong size, FT_UInt* __restrict point_cnt)
 {
@@ -387,7 +392,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
             ( (off) < (FT_ULong)( (stream)->limit - (stream)->base ) ) \
                         ? (stream)->base + (off)                       \
                         : (stream)->limit
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define FT_GET_BYTE()       FT_GET_MACRO( FT_Stream_GetChar, FT_Byte )
 #define ALL_POINTS  (FT_UShort*)~(FT_PtrDist)0
 #define GX_PT_POINTS_ARE_WORDS      0x80U

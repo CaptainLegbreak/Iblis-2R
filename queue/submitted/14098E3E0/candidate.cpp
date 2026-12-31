@@ -45,7 +45,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
 #define psh_corner_orientation  ft_corner_orientation
 #define PSH_POINT_INFLEX  4U
 #define psh_point_set_inflex( p )  (p)->flags |= PSH_POINT_INFLEX
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define FT_TRACE( level, varformat )  do { } while ( 0 )
 #define FT_TRACE0( varformat )  FT_TRACE( 0, varformat )
 #define PSH_HINT_ACTIVE  4U
@@ -754,6 +754,7 @@ Exit:
 
 // psh_glyph_init
 FT_Error sub_000000014098D670(PSH_Glyph glyph, FT_Outline* outline, PS_Hints ps_hints, PSH_Globals globals);   // 0x000000014098D670
+// iblis: differs PSH_Globals is a pointer to the same record in both units; this one names the record
 
 
 static __forceinline FT_Long FT_MulFix(FT_Long a_, FT_Long b_)

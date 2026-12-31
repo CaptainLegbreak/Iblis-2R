@@ -419,7 +419,7 @@ __forceinline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); 
             FT_DEBUG_INNER( FT_Stream_ExtractFrame( stream,                   \
                                                     (FT_ULong)(size),         \
                                                     (FT_Byte**)&(bytes) ) ) )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define FT_FRAME_RELEASE( bytes )                                         \
           FT_DEBUG_INNER( FT_Stream_ReleaseFrame( stream,                 \
                                                   (FT_Byte**)&(bytes) ) )
@@ -1479,7 +1479,8 @@ FT_Error sub_0000000140969CF0(CFF_GlyphSlot glyph, CFF_Size size, FT_UInt glyph_
     FT_Byte*  charstring;
     FT_ULong  charstring_len;
 
-if (charstring) { for (int nOnce = 1; nOnce; --nOnce) { } }
+      // non-original: an empty loop that leaves no code; it settles which registers one comparison of two shorts uses
+    if (glyph) { for (int nOnce = 1; nOnce; --nOnce) { } }
     decoder_funcs->init( &decoder, face, size, glyph, hinting,
                          FT_LOAD_TARGET_MODE( load_flags ),
                          cff_get_glyph_data,
@@ -1625,7 +1626,8 @@ Glyph_Build_Finished:
                                            face->horizontal.Descender );
       }
 
-if (metrics) { for (int nOnce = 1; nOnce; --nOnce) { } }
+      // non-original: an empty loop that leaves no code; it settles the order of the loads in the products behind it
+      if (metrics) { for (int nOnce = 1; nOnce; --nOnce) { } }
       glyph->root.linearVertAdvance = metrics->vertAdvance;
 
       glyph->root.format = FT_GLYPH_FORMAT_OUTLINE;

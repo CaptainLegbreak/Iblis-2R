@@ -339,7 +339,13 @@ Exit:
     return error;
 }
 }
-// FreeType 2.9.1 (src/cff/cffload.c): cff_index_get_name.
+// cff_index_get_name from the published source of FreeType 2.9.1 (src/cff/cffload.c, src/base/ftutil.c, src/base/ftstream.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright 2002-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright 2000-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);

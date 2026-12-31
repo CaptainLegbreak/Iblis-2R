@@ -845,7 +845,8 @@ FT_Error sub_0000000140992C70(TT_Loader loader, FT_UInt glyph_index, FT_UInt rec
 
       FT_Outline  outline;
       FT_Vector*  points   = NULL;
-if (points) { for (int nOnce = 1; nOnce; --nOnce) { } }
+      // non-original: an empty loop that leaves no code; it settles the order of base and index in one byte store
+      if (points) { for (int nOnce = 1; nOnce; --nOnce) { } }
       char*       tags     = NULL;
       short*      contours = NULL;
 

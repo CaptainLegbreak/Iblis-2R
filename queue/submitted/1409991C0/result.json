@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409991C0",
+ "target": "sub_00000001409991C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_140966AE0::sub_00000001431FCE20, callee_140966AE0::sub_00000001431FD090, callee_1409945C0::ft_mem_free, callee_1409945C0::ft_mem_qrealloc, callee_1409945C0::ft_mem_realloc, callee_1409945C0::FT_Stream_GetByte, callee_1409945C0::FT_Stream_GetUShort, ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, FT_Stream_Seek, call_140966AE0, FT_Stream_GetUShort, FT_Stream_GetChar, call_1409945C0, cplusplus_typeof, FT_MulFix, FT_DivFix, tt_delta_shift, FT_Stream_ExitFrame, cplusplus_typeof, cplusplus_typeof, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x0000000140962BD0",
+  "0x0000000140966AE0",
+  "0x00000001409945C0",
+  "0x00000001409947D0",
+  "0x0000000140996E90",
+  "0x0000000140998DF0",
+  "0x0000000140998FD0",
+  "0x00000001409991C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "284c636bf891dd8b8ece91963ac634ceed087761297c0b7e3da8a914a5a07bee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:16:04",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 9,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict on the copied-in 0x1409945C0 has no proof beside it, and it holds a self-store. The four calls are 0x140998921, 0x140998B56, 0x1409996A0 and 0x140999922. Write what each passes and (void)x; for the self-store, then resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
