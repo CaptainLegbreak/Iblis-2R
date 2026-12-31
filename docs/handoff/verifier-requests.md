@@ -284,6 +284,7 @@ How it works:
 - 2026-12-31 11:59, 2r-l42k, `argument`: `0x0000000140AA0750` arguments 3 (r9) and 5 (stack, [rsp+0x28] at the call), counted from 0. Its body stores r9b to the argument's home at 0x140AA0755 and never reads that slot
   (the only later uses, 0x140AA0984 and 0x140AA099D, write it first), and no instruction touches [rbp+0x68], argument 5's slot. It has two callers: 0x140A9FCF9 sets rcx, rdx, r8 and [rsp+0x20], +0x30, +0x38 only, and so does 0x140A9FC6C.
   With both, 0x140A9FCA0 (118 bytes) is EQUAL, unwind tables too: `docs/handoff/lane42/waiting/140A9FCA0.cpp`. It passes false and 0 to the two.
+0x00000001402EA930:0 (the deleter's unused object, passed as sub_000000014075F1C0()'s result; the same entry that 0x00000001402C1060 waits for). Site: 0x00000001402E9874; the compiler's mov rcx, rax is missing in front of it, and the body at 0x00000001402EA930 writes rcx before it reads it.
 
 ## Answered
 - **2026-12-31 12:10 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140F5F230:3 (counted from 0). 0x140F662B0, 0x140F669A0, 0x140F67050 and 0x140F676E0 still wait for lane41-argument-places, so for the owner's yes to the merge. The definition of
