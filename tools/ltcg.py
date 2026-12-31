@@ -566,7 +566,7 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
             j = k
             while j > 0 and _is_nop(insns[j - 1]):
                 j -= 1
-            if j < k:
+            if j < k and not (k - j == 1 and insns[j].size == 1 and j and insns[j - 1].mnemonic == 'call'):
                 pad[insns[j].address] = [insns[i].address for i in range(j, k)]
     # a loop head with no padding of its own: the compiler aligns a loop head when that costs few bytes, which the
     # removal can change; it is padded below only where the image has exactly that padding before it
@@ -866,7 +866,44 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
         if changed:
             sx['data'] = bytes(d)
     _move_unwind_codes(obj, o2, fsym, end, new)
+    _move_ip2state(obj, o2, fsym, end, new)
     return o2, recs
+
+
+def _fh4_read(b, p):
+    n = {0: 1, 2: 1, 4: 1, 6: 1, 8: 1, 10: 1, 12: 1, 14: 1, 1: 2, 5: 2, 9: 2, 13: 2, 3: 3, 11: 3, 7: 4, 15: 5}[b[p] & 15]
+    if n == 5:
+        return struct.unpack_from('<I', b, p + 1)[0], p + 5
+    return int.from_bytes(b[p:p + n], 'little') >> min(n, 4), p + n
+
+
+def _fh4_write(v):
+    for n in (1, 2, 3, 4):
+        if v < 1 << (7 * n):
+            return ((v << n) | ((1 << (n - 1)) - 1)).to_bytes(n, 'little')
+    return b'\x0f' + struct.pack('<I', v)
+
+
+def _move_ip2state(obj, o2, fsym, end, new):
+    """The offsets in the function's own `$ip2state$` table: they move with the code."""
+    for t in obj.symbols.values():
+        if t['name'] != '$ip2state$' + fsym['name']:
+            continue
+        sec = o2.sections[t['sec'] - 1]
+        later = [s['value'] for s in obj.symbols.values() if s['sec'] == t['sec'] and s['value'] > t['value']]
+        if later:
+            return
+        d = sec['data']
+        n, p = _fh4_read(d, t['value'])
+        out, ip, last = _fh4_write(n), 0, 0
+        for _ in range(n):
+            delta, p = _fh4_read(d, p)
+            state, p = _fh4_read(d, p)
+            ip += delta
+            now = new(fsym['value'] + ip) - fsym['value']
+            out += _fh4_write(now - last) + _fh4_write(state)
+            last = now
+        sec['data'] = d[:t['value']] + out + b'\0' * max(0, len(d) - t['value'] - len(out))
 
 
 # slots a code takes in an UNWIND_INFO, by operation (UWOP_ALLOC_LARGE, 1, takes 2 or 3 by its info)
