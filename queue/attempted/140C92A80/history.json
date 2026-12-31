@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": null,
   "last_problem": "Map_140C92A80::Insert+0x2a: sub_000000014005F960 is marked 0x14005f960 but the original uses 0x18dc8677c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:22Z",
+  "released": "2026-12-31 13:08:41Z",
+  "reason": "same rotation as 0x1401F3180, see its notes; nothing new here. Near source: docs/handoff/lane38b/140C92A80.near.cpp",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Map_140C92A80::Insert: ours is 478 bytes, the original is 477"
  }
 ]

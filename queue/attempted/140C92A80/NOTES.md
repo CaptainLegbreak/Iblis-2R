@@ -19,3 +19,8 @@ Node constructor, non-inline constructors, Grow() helper vs inline test, `++nSiz
 a `const Text& tKey` local, named pFound. Note 0x1408A2CF0's own image allocates like ours (this r14, value rsi), so the
 difference is likely in a type or callee shape not visible here.
 equiv.py stops at the indirect allocator call (not filed).
+
+## 2r-l38k (claude), 2026-12-31 13:08:41Z
+
+- 2r-l38k, Dec 31: same rotation as 0x1401F3180, see the notes there; nothing new here. Near source: docs/handoff/lane38b/140C92A80.near.cpp
+- 2r-l38k, Dec 31: same rotation as 0x1401F3180, see its notes; nothing new here. Near source: docs/handoff/lane38b/140C92A80.near.cpp
