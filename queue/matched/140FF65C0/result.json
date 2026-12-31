@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140FF65C0",
  "target": "sub_0000000140FF65C0",
  "problems": [],
@@ -36,5 +36,7 @@
    "last_problem": "Blender_140FF65C0::Lerp: ours is 673 bytes, the original is 362",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:57:02"
 }
