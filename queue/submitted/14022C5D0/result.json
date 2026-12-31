@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014022C5D0",
+ "target": "sub_000000014022C5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IntVector_14022C270::begin, IntVector_14022C270::end, IntVector_14022C270::~IntVector_14022C270, IntVector_14022C270::IntVector_14022C270, IntVector6::IntVector6, IntVector6::~IntVector6, INVENTORY_GetItemFromBodyLoc, Find, Contains"
+ ],
+ "functions_verified": [
+  "0x000000014022C5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93ccee1a62f973c9c30acae7a0791087578bb94f76077024ec75e40562e96fab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:47:43",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
