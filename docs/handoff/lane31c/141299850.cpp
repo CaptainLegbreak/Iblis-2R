@@ -6,7 +6,7 @@ struct Key_1400845E0 { const char* data; unsigned long long size; };
 struct State_141299850
 {
     char aPad00[8];
-    std::atomic<int> nUses;                 // 0x08
+    std::atomic<int> nUses;                 // 0x08  the game changes it with lock xadd at 0x140488214
 };
 struct Node_141299850
 {
