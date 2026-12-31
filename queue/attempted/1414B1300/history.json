@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:27:41Z",
+  "released": "2026-12-31 12:36:41Z",
+  "reason": "6 left: the image compares with an immediate 9 where ours uses the register that holds 9, and has a second return-zero block; same library as 0x1414B11C0",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_00000001414B1300: ours is 386 bytes, the original is 387",
+  "best": true
+ }
+]

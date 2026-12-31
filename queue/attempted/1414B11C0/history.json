@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:27:41Z",
+  "released": "2026-12-31 12:36:41Z",
+  "reason": "everything equal but the 48 zero bytes of the report: the image stores them through rax in six steps, ours through xmm. All functions of this controller library (0x1414B0F00, 0x1414B2480, 0x1414B26D0, 0x1414B4440, 0x1414B4EE0) clear buffers that way, so it was probably built with another compiler version",
+  "compiles": 18,
+  "distance": 1003,
+  "last_problem": "sub_00000001414B11C0: ours is 301 bytes, the original is 311",
+  "best": true
+ }
+]
