@@ -277,6 +277,7 @@ How it works:
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 - 2026-12-31 01:25, 2r-l31k, thanks to 2r-vf30: 0x140842D30, 0x140ABBA80 and 0x14103F330 are submitted. `note` to 2r-l34k: 0x141299850, which you hold, is EQUAL and cleared by the verifier; the source is docs/handoff/lane31c/141299850.cpp, please submit it.
   `tool`, no code: 0x1402F40E0 (249 bytes, source in docs/handoff/lane31c/) stays DIFF although 0x1402F2CA0 argument 4 is in the table: stackargs.py reads "no single store of argument 6", because this frame stores its stack arguments through r11 (`[r11 - 0x40]`), not rsp.
+- 2026-12-31 (chat 2r-l39k), `argument`: `0x00000001401F71D0` argument 0 (rcx) and `0x00000001402EA930` argument 0 (rcx). Neither body reads rcx before it overwrites it, and none of their call sites sets it: 0x140071C0C, 0x140072F44 and 0x1402C148B call 0x1401F71D0 with only rdx set; 0x1402C1399 and 0x1402E9874 call 0x1402EA930 straight after `call 0x14075F1C0; mov rdx, rbx` (its result stays in rax, the recorded definition calls the argument pDeleter). With both, 0x1402C1060 (1,223 bytes) is byte-equal: `docs/handoff/lane39k/waiting/1402C1060.cpp`. The source passes nullptr to the first and 0x14075F1C0's result to the second.
 
 ## Answered
 - **2026-12-31 12:10 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140F5F230:3 (counted from 0). 0x140F662B0, 0x140F669A0, 0x140F67050 and 0x140F676E0 still wait for lane41-argument-places, so for the owner's yes to the merge. The definition of
