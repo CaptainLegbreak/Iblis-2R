@@ -1,0 +1,86 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140236720",
+ "target": "sub_0000000140236720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_GetSuffix, UNITS_GetItemsTxtVersion, DATATBLS_GetBooksTxtRecord"
+ ],
+ "functions_verified": [
+  "0x0000000140236720"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x121",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x144",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x167",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x18a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ced9392ad06cde924b31eb7a03bf84b94e4671ac147d31783fae13aad11a8c74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:41:44",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "va": "0x0000000140236720",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "140236720 vs matched 1403DF4D0: both attempts DIFF (411 B ours vs 389 B target; 397 B after LTCG). Exact diff: target is an item-table lookup that calls 0x14022CD00 with 0x12 and 0x16, reads g_aDataTables[pUnit->tableIndex].pDataTables (+0x1690/+0x1698, stride 32) and returns dword +0xC or +0x8; ours is the client position fill that inlines GetPlayer/GetX/GetY/GetLevelCount. False neighbour. Released.",
+   "released": "2026-12-23T15:21:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140236720: ours is 411 bytes, the original is 389"
+    },
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140236720: ours is 411 bytes, the original is 389"
+    }
+   ]
+  }
+ ]
+}
