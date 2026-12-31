@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408984F0",
+ "target": "Visitor_1408984F0::sub_00000001408984F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_1408984F0::Shared_1408984F0, Vec4_1408984F0::Vec4_1408984F0, Vec4_1408984F0::operator=, $0KA::$0JL::?$String_1408984F0::?$String_1408984F0, $0KA::$0JL::?$String_1408984F0::operator=, $0EA::$0EA::?$String_1408984F0::?$String_1408984F0, $0EA::$0EA::?$String_1408984F0::operator=, Object_1408984F0::Object_1408984F0, UObject_1408984F0::?$vector::push_back, UObject_1408984F0::?$vector::operator[], UObject_1408984F0::?$vector::_Orphan_range, UObject_1408984F0::?$vector::_Getal, UObject_1408984F0::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Pool_14053A190::Emplace, Span_1408984F0::begin, Span_1408984F0::end, Table_1408984F0::End, Circular, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward"
+ ],
+ "functions_verified": [
+  "0x00000001408984F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ca92c69cab796c3fdc5dbecfd4450dbe4827a88ebaf51f8084f1fa47d84d66fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:30:03",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:20:33Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
