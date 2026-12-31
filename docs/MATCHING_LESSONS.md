@@ -5146,6 +5146,12 @@ matched in one to five compiles. How to work with it:
 - **A function that calls its own closure**: write the closure's body in the same unit; the caller's order changes when the callee's body is known (0x140261440).
 - **Clearing a vector**: `DestroyRange(begin(), end())` and a small `Delete(T* p)` helper that takes the pointer by value fix a register swap (0x1402C1060).
 - **A dropped fifth argument still reserves its stack place**, so a frame 0x10 too small can mean a dropped stack argument (0x14035C160).
+### More client code lessons from lane 39 (Dec 31)
+
+- **An assert at the head of a `for (p = pFirst; p; ...)` loop that ours leaves out** (`test rbx, rbx; je <halt>` once in front of the loop): the inlined getter copies its argument first, `D2ClientStrc* pClient = hClient; D2_ASSERT(pClient);`, as the Debug build's `mov rax, [arg]; mov [local], rax; cmp [local], 0` shows (0x1402E9170).
+- **The original doesn't put saved registers and small locals in the home space, ours does** (frame 0x20 too small): it has a dead `char szName[61]; szName[0] = 0;` that only the Debug build uses (0x1402E9170).
+- **Locals of two inlined helpers share a stack place in ours and not in the original**: declare one of them at the start of the function, outside the helper; its scope then covers the other's (0x1402E9170).
+- **`mov rcx` in front of a `sete r9b`, behind it in ours, at a call with a dropped argument**: pass `nullptr` for the dropped one. `xor edx, edx` can't stand between the flags and the `sete` (0x1402E9170).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
