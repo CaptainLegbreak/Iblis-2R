@@ -436,6 +436,8 @@ FT_Error sub_000000014098D670( PSH_Glyph    glyph,
     psh_glyph_compute_inflections( glyph );
 
     /* now deal with hints tables */
+    /* NULL for the fourth argument: the published source passes &ps_hints->dimension[n].counters, which psh_hint_table_init does */
+    /* not read (FT_UNUSED), and link-time code generation dropped it before the calls were scheduled                            */
     error = psh_hint_table_init( &glyph->hint_tables [0],
                                  &ps_hints->dimension[0].hints,
                                  &ps_hints->dimension[0].masks,

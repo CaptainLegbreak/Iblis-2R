@@ -1,0 +1,75 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140AA2F20",
+ "target": "sub_0000000140AA2F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyText"
+ ],
+ "functions_verified": [
+  "0x0000000140AA2F20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x13e",
+   "callee": "0x0000000140B58AC0",
+   "name": "sub_0000000140B58AC0",
+   "argument": 3,
+   "removed": "mov r8, 0xfffffffffffffffc",
+   "bytes": "49c7c0fcffffff"
+  },
+  {
+   "at": "+0x145",
+   "callee": "0x0000000140B58AC0",
+   "name": "sub_0000000140B58AC0",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  },
+  {
+   "at": "+0x131",
+   "callee": "0x0000000140B58AC0",
+   "name": "sub_0000000140B58AC0",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], 1",
+   "bytes": "c744242801000000"
+  },
+  {
+   "at": "+0x125",
+   "callee": "0x0000000140B58AC0",
+   "name": "sub_0000000140B58AC0",
+   "argument": 7,
+   "removed": "mov dword ptr [rsp + 0x30], 0",
+   "bytes": "c744243000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2afd2f2505cb8e316a7e849ebe2f3d6a17de05504ae48931eb66bd544b9c509d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:15:18",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 12:04:15Z",
+   "released": "2026-12-30 15:14:50Z",
+   "reason": "Equal with a dropped-argument entry for 0x140B58AC0 (2,4,5,6), asked for in docs/handoff/verifier-requests.md; source ready in docs/handoff/lane35b/waiting/140AA2F20.cpp",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): CopyText",
+   "best": true
+  }
+ ]
+}
