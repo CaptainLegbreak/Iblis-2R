@@ -221,7 +221,8 @@ struct Resource_14051CD50
     char pad00[0xC4];
     std::atomic<int> nRefs;                 // 0xC4
     unsigned char nState;                   // 0xC8
-    // An atomic load between the compiler barriers of its header.
+    // An atomic load between the compiler barriers of its header, copied from the recorded 0x14051CD50. The original reads the byte at
+    // 0x1407D4F5B here; that it is shared between threads shows in 0x1407CE7A7, which writes it (+0xC8) with a locked instruction.
     bool IsReady() const { _ReadWriteBarrier(); const unsigned char n = nState; _ReadWriteBarrier(); return n == 4; }
 };
 void Release(Resource_14051CD50* pShared);   // 0x00000001408AAD30
@@ -279,7 +280,7 @@ RefPtr Table_14051CD50::Load(void* pArg1)
         return RefPtr();
     if (!tFound.tShared.pShared->IsReady() && !tFound.bFlag)
     {
-        Owner_1408E14C0 tNone;
+        Owner_1408E14C0 tNone;              // the empty owner is a local here, where 0x14051CD50 has it as its argument
         tNone.p = nullptr;
         Texture_1408E14C0 tCopy(tFound.tShared);
         sub_00000001408E14C0(&tCopy, &tNone);
