@@ -7046,3 +7046,25 @@ From 24 functions of the particle library (0x140F61DA0 to 0x140F68230) and the n
   `if (pNode) pNode = pNode->pNext; if (pNode) return *this;` before the search for the next bucket (0x1401384E0).
 - **One shared block that returns zero** for several tests: an inline helper with early `return 0;` (0x1412B1290).
 - **`mov rax, [rax]; call [rax+8]` for an allocator call** needs `// iblis: std:c++17` (0x140C4B430).
+
+## Counted lists, entity components, upload helpers (chat 2r-l33k, 2026-12-31)
+
+- **Home slots or saved registers one step off in an inlined list copy** (rbx at `[rsp+58]`, not `[rsp+50]`): `nCapacity = n; bNotOwned = 0;` through bit fields leaves a temporary. Write the
+  whole word: `nCapacity = n & 0x7FFFFFFFFFFFFFFFull` with a plain 64-bit member (0x1408A9A10, 0x14085AB20).
+- **An EnTT visitor that looks a key up, adds a component and fills it** (0x1407C6030, 0x1407C65D0, 0x1408970A0, 0x1408973F0, 0x140897EF0; earlier 0x140898180 and 0x1407C68A0): copy one of these. The search
+  goes on from the last hit; when the table and its first entry swap registers, read the first entry through a reference (labelled in 0x1407C68A0). The callback is a functor with `nEntity` by
+  value: the copy it makes is the `mov [rsp+20h], edi` after the emplace. The Debug twins of the callbacks are at 0x142EA54C0 to 0x142EA7000.
+- **`mov dword [x], 0FFFFh` eight times, ours one `movdqa`**: the fields are `unsigned int`, not `int`. The compiler joins `int` constants, not `unsigned int` ones (0x1408970A0, 0x1408973F0).
+- **Two numbers clamped to 0..1 and packed to 16 bits, `lea rax,[hi]; lea r8,[v]; cmovbe rax,r8`**, dead stores of 1.0f and of 0 to the stack: a constructor from `std::initializer_list<float>` with a loop over the two,
+  `Clamp(t.begin()[i], fLow, 1.0f) * std::numeric_limits<unsigned short>::max()`, the low bound declared before the loop (Debug 0x1412A3C20; 0x140897EF0).
+- **A field stored before the zero of the field in front of it** (`mov [rdx+0Ch],K; xor ecx,ecx; mov [rdx],rcx; mov [rdx+8],ecx`): the vector is filled by a loop, `for (i < 3) a[i] = f` (0x140897EF0).
+- **A component's default values as joined 16-byte constants**: default member initializers and an own empty constructor, `__forceinline T() {}`. With `T() = default`, `T{}` clears the whole object first (0x140898790).
+- **A returned struct that sits below a bigger temporary in the frame**: the member copied out of it has the target's own class type, not a raw block of the same size (0x1408970A0).
+- **A placement `operator new` that keeps its null check** is the game's own, `noexcept`; the one in `<new>` drops it (0x1408BC370).
+- **`bool` flags set one by one that become `mov dword [x], 1`**: four separate `= true/false` stores; the 1 is then shared with `fetch_add(1)` (0x1408BC370).
+- **A status `{bool; int}` returned by a virtual call** goes to the frame, the handle to the home slot, with a named local in an inner block (0x1409A2380).
+- **A callee's volatile registers kept over a call** (r9 to r11 still live): a `static __declspec(noinline)` copy of the matched callee in the unit. It must be `static` (0x14059FC60, 0x140703C70, 0x1405FC3A0).
+- **`GetType(p)` whose result is tested twice in a switch**: `int n = 6; if (p) n = p->nType; return n;` (0x1400D6320, 0x1400B94B0).
+- **Release of a shared pointer, `lea eax,[rsi-1]; test eax,eax`**: `const long nLeft = _InterlockedExchangeAdd(&nWeaks, -1); if (nLeft - 1 == 0)`, with a local copy of the count's pointer (0x1404C0F70).
+- **A stack cookie in a function with no text buffer**: a struct over 8 bytes without pointers is enough; `char aStorage[n]` for a list's inline room gives the cookie, `void* aStorage[n]` doesn't (0x1407C65D0).
+- **`unsigned long long n = (unsigned long long)(long long)nSlices << nSamples`** for a sign-extended count shifted as 64 bits (0x14090D490).
