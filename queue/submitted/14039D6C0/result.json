@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039D6C0",
+ "target": "MISSMODE_SrvDo28_Volcano",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, MISSILE_GetTargetXPointer, MISSILE_GetTargetX, MISSILE_SetTargetX, MISSILE_GetRemainingFrames, UNITS_GetCastId, SUNIT_GetOwner, CLIENTS_GetUnitX, CLIENTS_GetUnitY, D2_Max, SKILLS_EvalCalc, SEED_InitLowSeed, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber"
+ ],
+ "functions_verified": [
+  "0x000000014039D6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "492860b8591916ddc0a5c90a0111652ca3a8ea1dc17bf7221b86f1ae203c7104",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:24:45",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 21,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:34:15",
+   "released": "2026-12-18 18:50:47",
+   "reason": "TruefullVolcano28; realLimited retainedlocalcall947 until sourceforceinline1057/native1060. ManyRA/seedbranchoperandphasesremain, not3byteexacthit. ActualD2Seedpackedunion/64return1038, scalarpublication/branchcalls1079, mutableprimaryrange/frequencyinert. Non-originallow32/scalarLCGviewlabelled, noalgorithmchanges/flags.",
+   "compiles": 10,
+   "distance": 1003,
+   "last_problem": "MISSMODE_SrvDo28_Volcano: ours is 1079 bytes, the original is 1060",
+   "best": true
+  },
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:27:10Z",
+   "released": "2026-12-24 08:27:22Z",
+   "reason": "Volcano: rolls as Limited(nMax - nMin + 1) + nMin; first half nearly right; left: the original does both limited rolls in each branch (3 imuls), ours joins them, and registers. Walk best 644 of 723",
+   "compiles": 24,
+   "distance": 1002,
+   "last_problem": "MISSMODE_SrvDo28_Volcano: ours is 1065 bytes, the original is 1060",
+   "best": true
+  }
+ ]
+}

@@ -1,6 +1,5 @@
 #include "D2Assert.h"
 
-
 struct StatList;
 struct D2ActiveRoomStrc;
 struct D2DynamicPathStrc
@@ -17,8 +16,12 @@ struct D2DynamicPathStrc
     char pad5C[0x14];
     struct D2UnitStrc* pTargetUnit;
 };
-struct D2StaticPathStrc { char pad00[0x10]; int nX, nY; };
-struct D2MissileDataStrc
+struct D2StaticPathStrc_14039D6C0
+{
+    char pad00[0x10];
+    int nX, nY;
+};
+struct D2MissileDataStrc_14039D6C0
 {
     char pad00[0xC];
     short nSkill, nSkillLevel;
@@ -30,17 +33,23 @@ struct D2MissileDataStrc
     char pad20[0x10];
     int nTargetX, nTargetY;
 };
-struct D2SeedStrc { unsigned int nLowSeed, nHighSeed; };
+struct D2SeedStrc
+{
+    unsigned int nLowSeed, nHighSeed;
+};
 struct D2UnitStrc
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
     int mode;
-    D2MissileDataStrc* pMissileData;
+    D2MissileDataStrc_14039D6C0* pMissileData;
     char pad18[0x10];
     D2SeedStrc pSeed;
     char pad30[8];
-    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
+    union {
+        D2DynamicPathStrc* pDynamicPath;
+        D2StaticPathStrc_14039D6C0* pStaticPath;
+    };
     char pad40[0x48];
     StatList* pStatList;
     char pad90[0x58];
@@ -105,7 +114,7 @@ struct D2MissileStrc
     int nMissile;
     int nX, nY;
     int nTargetX, nTargetY;
-    int nGFXArg;
+    int nGfxArg;
     int nVelocity;
     int nSkill, nSkillLevel;
     int nLoops;
@@ -115,15 +124,16 @@ struct D2MissileStrc
 };
 
 struct Object_1401B5340;
-extern "C" float __cdecl ceilf(float _X);   // 0x0000000141518C38
-Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);   // 0x00000001400C5F30
-int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x000000014028D240
-D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nGUID);   // 0x000000014032BC80
-int sub_0000000140399200(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140399200
-D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x00000001403AEEA0
+extern "C" float __cdecl ceilf(float _X);                                   // 0x0000000141518C38
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill); // 0x0000000140067390
+Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);    // 0x00000001400C5F30
+int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId,
+                         int nSkillLevel);                                 // 0x000000014028D240
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nGUID); // 0x000000014032BC80
+int sub_0000000140399200(D2GameStrc* pGame, D2UnitStrc* pMissile);         // 0x0000000140399200
+D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);             // 0x00000001403AEEA0
 
-inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+inline int UNITS_GetUnitType(const D2UnitStrc* const& pUnit)
 {
     if (!pUnit)
         return 6;
@@ -141,7 +151,7 @@ inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
-    D2MissileDataStrc* pData = pUnit->pMissileData;
+    D2MissileDataStrc_14039D6C0* pData = pUnit->pMissileData;
     if (!pData)
         return 0;
     return pData->nSkill;
@@ -151,7 +161,7 @@ inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 3)
         return 0;
-    D2MissileDataStrc* pData = pUnit->pMissileData;
+    D2MissileDataStrc_14039D6C0* pData = pUnit->pMissileData;
     if (!pData)
         return 0;
     return pData->nSkillLevel;
@@ -161,7 +171,7 @@ inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
 {
     if (UNITS_GetUnitType(pUnit) != 3)
         return nullptr;
-    D2MissileDataStrc* pData = pUnit->pMissileData;
+    D2MissileDataStrc_14039D6C0* pData = pUnit->pMissileData;
     if (!pData)
         return nullptr;
     return &pData->nTargetX;
@@ -169,10 +179,10 @@ inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
 
 inline int MISSILE_GetTargetX(D2UnitStrc* pUnit)
 {
-    int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
-    if (!pTargetX)
+
+    if (!(MISSILE_GetTargetXPointer(pUnit)))
         return 0;
-    return *pTargetX;
+    return *(MISSILE_GetTargetXPointer(pUnit));
 }
 
 inline void MISSILE_SetTargetX(D2UnitStrc* pUnit, int nTargetX)
@@ -253,19 +263,19 @@ inline void SEED_InitLowSeed(D2SeedStrc* pSeed, int nLowSeed)
 
 inline unsigned long long SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    const unsigned long long nValue = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = (unsigned int)nValue;
-    pSeed->nHighSeed = (unsigned int)(nValue >> 32);
-    return (unsigned long long)nValue;
+    unsigned long long nNew = pSeed->nLowSeed * 0x6AC690C5ull + pSeed->nHighSeed;
+    pSeed->nHighSeed = *(unsigned int*)((char*)&nNew + 4);
+    pSeed->nLowSeed = *(unsigned int*)&nNew;
+    return pSeed->nLowSeed;
 }
 
-__forceinline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, const int& nMax)
 {
     if (nMax <= 0)
         return 0;
     if ((nMax - 1) & nMax)
-        return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) % nMax;
-    return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) & (nMax - 1);
+        return (unsigned int)SEED_RollRandomNumber(pSeed) % (unsigned int)nMax;
+    return (unsigned int)SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 
 // 0x000000014039D6C0
@@ -275,12 +285,12 @@ int MISSMODE_SrvDo28_Volcano(D2GameStrc* pGame, D2UnitStrc* pMissile)
     if (!pMissilesTxtRecord || pMissilesTxtRecord->nSubMissile[0] < 0)
         return 2;
 
-    const int nSkillId = MISSILE_GetSkill(pMissile);
+    const int& nSkillId = MISSILE_GetSkill(pMissile);
     Record_1401B7560* pSkillsTxtRecord = sub_0000000140067390(pGame->nVersion, nSkillId);
     if (!pSkillsTxtRecord)
         return 2;
 
-    const int nLevel = MISSILE_GetLevel(pMissile);
+    const int& nLevel = MISSILE_GetLevel(pMissile);
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)
         return sub_0000000140399200(pGame, pMissile);
@@ -293,13 +303,14 @@ int MISSMODE_SrvDo28_Volcano(D2GameStrc* pGame, D2UnitStrc* pMissile)
     if (nFrames <= 0)
         nFrames = D2_Max(SKILLS_EvalCalc(pGame, pOwner, pSkillsTxtRecord->dwCalc[3], nSkillId, nLevel), 1);
 
-    const int nRemainingFrames = MISSILE_GetRemainingFrames(pMissile);
-    if (nRemainingFrames > pMissilesTxtRecord->dwParam[2] && nRemainingFrames < pMissilesTxtRecord->dwParam[3] && !(nRemainingFrames % nFrames))
+    const int& nRemainingFrames = MISSILE_GetRemainingFrames(pMissile);
+    if (nRemainingFrames > pMissilesTxtRecord->dwParam[2] && nRemainingFrames < pMissilesTxtRecord->dwParam[3] &&
+        !(nRemainingFrames % nFrames))
     {
         D2SeedStrc* pSeed = &pMissile->pSeed;
         SEED_InitLowSeed(pSeed, MISSILE_GetTargetX(pMissile));
-        const int nOffsetX = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
-        const int nOffsetY = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
+        const unsigned int& nOffsetX = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
+        const int& nOffsetY = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
         MISSILE_SetTargetX(pMissile, pMissile->pSeed.nLowSeed);
 
         D2MissileStrc missileParams = {};
@@ -309,7 +320,7 @@ int MISSMODE_SrvDo28_Volcano(D2GameStrc* pGame, D2UnitStrc* pMissile)
         missileParams.nTargetX = CLIENTS_GetUnitX(pMissile) + nOffsetX;
         missileParams.nTargetY = CLIENTS_GetUnitY(pMissile) + nOffsetY;
         missileParams.nSkill = nSkillId;
-        missileParams.nGFXArg = pMissilesTxtRecord->dwParam[4];
+        missileParams.nGfxArg = pMissilesTxtRecord->dwParam[4];
         missileParams.castId = UNITS_GetCastId(pMissile);
         missileParams.nSkillLevel = nLevel;
         missileParams.nMissile = pMissilesTxtRecord->nSubMissile[0];
