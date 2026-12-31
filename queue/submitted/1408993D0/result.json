@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408993D0",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, std::G::?$numeric_limits::max, operator new, Vec3_1408993D0::Fill, Packed_1408993D0::Packed_1408993D0, std::M::?$initializer_list::?$initializer_list, std::M::?$initializer_list::begin, Clamp, Light_1408993D0::Light_1408993D0, Component_1405383E0::Component_1405383E0, UComponent_1405383E0::?$allocator::allocate, UComponent_1405383E0::?$allocator::deallocate, UComponent_1405383E0::?$allocator::max_size, UComponent_1405383E0::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_1405383E0::?$vector::max_size, UComponent_1405383E0::?$vector::capacity, UComponent_1405383E0::?$vector::_Umove, UComponent_1405383E0::?$vector::_Umove_if_noexcept, UComponent_1405383E0::?$vector::_Destroy, UComponent_1405383E0::?$vector::_Calculate_growth, UComponent_1405383E0::?$vector::_Change_array, UComponent_1405383E0::?$vector::_Getal, UComponent_1405383E0::?$vector::_Getal, UComponent_1405383E0::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_1405383E0::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Uninitialized_copy, _Get_unwrapped, move, UComponent_1405383E0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UComponent_1405383E0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UComponent_1405383E0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Emplace_back, _Unfancy, construct, _Destroy_range, min, forward, construct, forward, construct"
+ ],
+ "functions_verified": [
+  "0x00000001408993D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8fab803f4cb9bc78dd9a9b658795fd838d391d5e4668fe95ce937362562c685d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:00:08",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:24:12Z",
+   "released": "2026-12-30 16:40:16Z",
+   "reason": "seven instructions: the element's first 12 bytes are int[3] = {} (as one zero register, which fixes all other registers); the original makes that zero in ecx right after the allocation, ours in eax later, because the copy of the new block's address into rcx comes earlier in ours",
+   "compiles": 6,
+   "distance": 72,
+   "last_problem": "_Emplace_reallocate: 72 byte(s) differ, first at +0xc6: ours 4c 8b d0 48 6b f6 38 49 / original 33 c9 4c 8b d0 48 6b f6",
+   "best": true
+  }
+ ]
+}
