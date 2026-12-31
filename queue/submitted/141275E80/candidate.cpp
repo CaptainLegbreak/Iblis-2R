@@ -630,7 +630,10 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 
 static __forceinline BOOL is_powerof2(unsigned int value)
 {
-return (value & (value - 1)) == 0;
+/* PCRE: return (value & (value - 1)) == 0; the same test, written with two returns */
+if ((value & (value - 1)) == 0)
+  return TRUE;
+return FALSE;
 }
 
 static __forceinline void set_jumps(jump_list *list, struct sljit_label *label)
@@ -1010,8 +1013,6 @@ switch(type)
   oc = char_othercase(common, c);
   read_char_range(common, c < oc ? c : oc, c > oc ? c : oc, FALSE);
   bit = c ^ oc;
-/* non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round */
-{ int zk; for (zk = 0; zk < 0; zk++) ; }
   if (is_powerof2(bit))
     {
     OP2(SLJIT_OR, TMP1, 0, TMP1, 0, SLJIT_IMM, bit);
