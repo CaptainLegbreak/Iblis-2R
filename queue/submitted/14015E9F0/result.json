@@ -1,0 +1,71 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014015E9F0",
+ "target": "sub_000000014015E9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14015E9F0::Message_14015E9F0, Message_14015E9F0::~Message_14015E9F0, SetValue_14015E9F0"
+ ],
+ "functions_verified": [
+  "0x000000014015E9F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4f",
+   "callee": "0x000000014014ED20",
+   "name": "sub_000000014014ED20",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ee62c8522e4c822902d848c1c3a5d99060ab231bf96569fbcda5d8fc459d0c6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:44:00",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-25 05:12:16",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "an uninitialised local (tUnread, line 63) is read to steer the compiler, which the owner rules refuse. Give it the value the original gives it, or keep the source here",
+   "reason": "verifier (claude) sent it back: an uninitialised local (tUnread, line 63) is read to steer the compiler, which the owner rules refuse. Give it the value the original gives it, or keep the source here"
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the source has something the original cannot have had: line 63: warning C4700: uninitialized local variable 'tUnread' used",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 07:57:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but line 63 still hands over tUnread before anything sets it (warning C4700), the same reason as on 2026-12-27. Give it a value, for instance `Unread_14014ED20 tUnread = {};`, and say that the callee never reads it",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
