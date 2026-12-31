@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BB670",
+ "target": "sub_00000001404BB670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_14007FCD0::Get, Entry_14007FCD0::Reset, EntryArray_14007FCD0::End, Remove, <lambda_0c8af2cdc4a2ad81d823c380eb8c4d4d>::operator(), <lambda_0c8af2cdc4a2ad81d823c380eb8c4d4d>::<lambda_0c8af2cdc4a2ad81d823c380eb8c4d4d>, find_if, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Seek_wrapped, forward"
+ ],
+ "functions_verified": [
+  "0x00000001404BB670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e4d5aae4a042828247e68855aac501094d011c088050f47b18ae12f305d1c13e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:13:20",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:09:06Z",
+   "released": "2026-12-24 08:17:32Z",
+   "reason": "496 of 496 bytes in length, 13 instructions off: only registers in the two inlined copies of 0x14007FCD0 (the world in rbp, not r14; the key in r8, not rdx). See NOTES.md for the forms tried.",
+   "compiles": 11,
+   "distance": 49,
+   "last_problem": "sub_00000001404BB670: 50 byte(s) differ, first at +0x72: ours 7c 24 38 4c 89 74 24 40 / original 6c 24 38 48 89 7c 24 40",
+   "best": true
+  }
+ ]
+}
