@@ -9,6 +9,15 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-31 07:22, 2r-l31k, `argument`, for build/ltcg_dropped_args.json (both are in build/ltcg_proved_args.json already, so match.py says EQUAL and submit.py waits for you):
+  **`0x00000001409D5260`** argument 0 (rcx): its first use of rcx is a write (`mov rcx,[rdx+98h]` at +0xA). Three call sites, none sets rcx for it: 0x1409CE5F8 in 0x1409CE480 (`mov rdx,rbx; call`), 0x1409D0085 in 0x1409D0070 (`mov rdi,rcx; call`, rcx is that function's own argument)
+  and the tail jump 0x1409E9B24 in 0x1409E9B20 (`mov rdx,[rcx+10h]; jmp`). Frees 0x1409CE480 (445 bytes), source in queue/attempted/1409CE480/best.cpp.
+  **`0x0000000140B5A200`** argument 2 (r8): written at +0x4A (`lea r8d,[rbp+30h]`) before anything reads it. Five call sites, none sets r8: 0x140B5B49A and 0x140B5B79E in 0x140B5B390, 0x140B5B8BB in 0x140B5B860, 0x140B5BF43 and 0x140B5C136 in 0x140B5BCA0; each sets rcx, rdx, r9 and
+  the fifth argument. Frees 0x140B5B860 (230 bytes), source in queue/attempted/140B5B860/best.cpp.
+- 2026-12-31 07:22, 2r-l31k, `question`: the state test of the lookup 0x14051CD50, copied into its callers. 2r-c104 ruled that the recorded body may be copied with its labelled barriers, exactly as recorded. 0x1407D4CC0 (946 bytes) is EQUAL with the recorded class and its `IsReady()` copied unchanged,
+  barriers included (an atomic load of a byte: `movzx eax,[rcx+0C8h]; cmp al,4`), but the lookup around it differs from the recorded one in one place: the empty owner is a local of the block, not a by-value parameter, because here it has a stack slot of its own. May it be submitted so?
+  std::atomic<unsigned char>::load gives the same two instructions, but the volatile read makes the compiler load the pointer again (951 bytes); a plain read folds into `cmp byte ptr` (944). 0x14057D390, 0x1407C62F0, 0x1407C65D0, 0x1408927D0 and 0x140596CD0 hold the same lookup.
+  Source: docs/handoff/lane31c/waiting/1407D4CC0.cpp. I submit nothing of it before your answer.
 - 2026-12-31 07:20, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x000000014072BE80` arguments 6 and 7 (counted from 0; the third and fourth on the stack, home slots +0xA0 and +0xA8 of its frame). Its frame is five pushes and 0x40, and it
   reads only +0x90 and +0x98 of the caller's area, never these two. It has two call sites: 0x14072BD9F in 0x14072BC80, which keeps room for eight arguments (frame 0x40) and stores only the first six, and its own recursion at 0x14072BF4A, which stores
   zeros there. With the entry in a local copy of the table 0x14072BC80 (512 bytes) is EQUAL. The recorded source of 0x14072BE80 declares both. Source: docs/handoff/lane38b/waiting/14072BC80.cpp.
