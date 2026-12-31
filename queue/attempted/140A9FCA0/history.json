@@ -20,5 +20,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140A9FCA0: ours is 123 bytes, the original is 118",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:57:40Z",
+  "released": "2026-12-31 12:00:06Z",
+  "reason": "equal once 0x140AA0750 arguments 3 and 5 are in the table; source in docs/handoff/lane42/waiting, asked the reviewer",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_0000000140A9FCA0: ours is 123 bytes, the original is 118"
  }
 ]

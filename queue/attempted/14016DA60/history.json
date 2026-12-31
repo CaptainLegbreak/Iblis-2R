@@ -30,5 +30,15 @@
   "distance": 24,
   "last_problem": "sub_000000014016DA60: 24 byte(s) differ, first at +0x120: ours 33 d2 48 89 74 24 28 48 / original 48 89 74 24 28 48 8d 4c",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:57:40Z",
+  "released": "2026-12-31 12:00:06Z",
+  "reason": "equal but for the dropped argument 1 of 0x14016D420 (approved): with 0 there, ours makes r9d = 9 from it (lea r9d,[rdx+9]); regargs.py doesn't try callees that return a struct",
+  "compiles": 17,
+  "distance": 24,
+  "last_problem": "sub_000000014016DA60: 24 byte(s) differ, first at +0x120: ours 33 d2 48 89 74 24 28 48 / original 48 89 74 24 28 48 8d 4c"
  }
 ]
