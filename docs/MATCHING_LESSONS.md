@@ -7020,3 +7020,21 @@ From 24 functions of the particle library (0x140F61DA0 to 0x140F68230) and the n
 - **`x == 4 | n == 1`** (one bar) for `sete; sete; or`; a float tested for infinity and NaN with `_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)))` keeps the three compares apart, a union merges the first two.
 - **`(int)f` written twice, once named and once in place**, keeps `- x + x` from cancelling (0x14060AE20). **`Move(String(text))`** with the temporary handed straight to the inline move gives it the higher stack slot (0x1407D4CC0).
 - **Bits set and cleared by a flag** (`if (bOn) a[w] |= m; else a[w] &= ~m;`, word first, then mask) give `shl; or` where `a[n >> 5] |= 1 << (n & 31)` gives `bts` (0x14085FE50).
+
+## Steering without a barrier, structs by value, volatile state enums (2r-l42k, 2026-12-31)
+
+- **A function that is equal only with `volatile` or a barrier that nothing proves**: strip the trick and put a labelled empty loop where it stood
+  (`for (int nOnce = 1; nOnce; --nOnce) {}`, "non-original: ..."). It holds loads behind the stores before it, as the volatile read did.
+  0x1412DE110, 0x1412E0420 and 0x1412F7BF0 (a base's `pHost->Remove(nId)` behind the member's vtable store) came out equal at the first try.
+- **A deleting destructor written as a plain function** and one or two instructions away: write the real classes (`// 0x<VA> thunk vdtor:<Class>`) with the
+  allocator header's `g_pAllocator` as a `static` of the unit. The compiler knows its own vtable store can't reach the global, a store through a
+  member can (0x140771C40). A derived class whose destructor the compiler makes itself (only a member to destroy) leaves out its own vtable store.
+- **A pointer parameter wrapped in a one-member struct by value** (a reference or an iterator class in the original) moves the parameter to another register
+  than ours, for unused parameters too: 0x140BEE2F0, 0x140C8D9A0, 0x1401384E0, 0x1408B5E30, 0x1408D9A30, 0x1412B1290, 0x1405FA7A0. Try each parameter alone first.
+- **`cmp cl, 4` or ecx for a state that another thread writes**: a `volatile enum class State : unsigned char` (or int) member; `std::atomic`'s load gives al
+  or eax. The comment names the locked instruction that writes the same field, without one the reviewer refuses it (0x1408B5E30, 0x1408D9A30).
+- **Two callables with one folded vtable** are two classes in the source (0x140C8D9A0).
+- **A walk over a hash map**: `const Iterator tBegin = Begin(p); Iterator it = tBegin;` keeps the entry's null test; `operator++` as
+  `if (pNode) pNode = pNode->pNext; if (pNode) return *this;` before the search for the next bucket (0x1401384E0).
+- **One shared block that returns zero** for several tests: an inline helper with early `return 0;` (0x1412B1290).
+- **`mov rax, [rax]; call [rax+8]` for an allocator call** needs `// iblis: std:c++17` (0x140C4B430).
