@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:03:17Z",
+  "released": "2026-12-31 02:10:45Z",
+  "reason": "four instructions left: where the source's address is computed (both ways into the test) and a second false; same shape in all six, see NOTES.md of 0x1408C7300",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "Owner_1408C9360::sub_00000001408C9360: ours is 380 bytes, the original is 385",
+  "best": true
+ }
+]
