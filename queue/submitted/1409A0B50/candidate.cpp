@@ -319,16 +319,21 @@ typedef struct TT_ExecContextRec_
 
 // TT_Done_Context
 void sub_000000014099A1F0(TT_ExecContext exec);   // 0x000000014099A1F0
+// iblis: differs FreeType's own type for the argument; the definition's unit has a plain struct of the same fields
+// iblis: differs the same record under this unit's own type name
 // TT_Load_Context
 FT_Error sub_000000014099A380(TT_ExecContext exec, TT_Face face, TT_Size size);   // 0x000000014099A380
 // TT_RunIns
 FT_Error sub_000000014099D630(TT_ExecContext exc);   // 0x000000014099D630
 // tt_glyphzone_done
 void sub_000000014099FBA0(TT_GlyphZone zone);   // 0x000000014099FBA0
+// iblis: differs FreeType's own type for the argument; the definition's unit has a plain struct of the same fields
 // tt_glyphzone_new
 FT_Error sub_000000014099FC40(FT_Memory memory, FT_UShort maxPoints, FT_Short maxContours, TT_GlyphZone zone);   // 0x000000014099FC40
 // tt_size_done_bytecode
 void sub_00000001409A0A60(FT_Size ftsize);   // 0x00000001409A0A60
+// iblis: differs FreeType's own type for the argument; the definition's unit has a plain struct of the same fields
+// iblis: differs the same record under this unit's own type name
 
 static __forceinline void ft_mem_free(FT_Memory memory, const void *P);
 
