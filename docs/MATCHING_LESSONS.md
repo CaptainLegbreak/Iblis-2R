@@ -6681,6 +6681,16 @@ More levers from the larger Domino functions (600 to 1,260 bytes):
 - 0x140F50E40: "the given list or a list of one constant": an inline function with a local result that is assigned in both arms, called as `T t; t = Pick(...)`, gives the struct's copy onto itself. `const T t = b ? A() : B();` for two virtual calls that return structs gives each its own temporary, with the first one's slot shared.
 - 0x140F47CF0, 0x140F47C00 (still open): `return !p || !n;` in an inline `IsEmpty()` loads the count later than `if (!p) return true; return n == 0;`; try both. A switch value's constant folded into a multiply: hand the stride over as a named local while the switch reads the field again.
 - 0x140FF60F0: a caller that relies on which registers its callee leaves alone: copy the callee's verified body into the unit as `static __declspec(noinline)`, with its marker.
+- 0x140FCED30, 0x140FDABB0, 0x140FDAA00, 0x140FCC1C0: a table row of three ints read, made positive and lowered by one. Three plain `for (int i = 0; i < 3; ++i)` loops over small arrays (read, `abs`, minus one)
+  give the original's registers and its last `lea r13d,[rax-1]`; three locals, a struct or a helper with a switch don't. The compiler unrolls the loops completely.
+- The same four: rows of a matrix copied as a struct of four floats (`(Row&)a = b`) give `movups` loads and `movaps` stores, and the stores stay behind the loads that follow. With only struct copies a saved
+  register goes to the home slot of the matrix parameter; one row copied with `_mm_store_ps(_mm_load_ps())` counts as handing the pointer to a call and keeps that slot free (functions with a stack cookie).
+- 0x140FF8750, 0x140FF7D50: two points a pass. Each load is a statement of its own (`a = _mm_load_ss(p); ... a = _mm_shuffle_ps(a, a, 0);`), and the variables are used again for the third component. The
+  second use makes the compiler finish the first sum before the next load, which no nested expression does. The rows come in through `_mm_load_ps`, but the row of the translation through `_mm_loadu_ps`.
+- 0x140FF7D50: `movzx r8d,al; test cl,cl; jne; test al,al` for a yes or no that is kept: `bool b = false; if (c) b = F(); if (a || b) { ... }`. With an early `return` in the first `if` the copy goes away.
+  Constants keep the order in which the source names them first, so the shuffled axes are named before the plain one. A matrix kept for a call has no stack cookie when it is four small structs with constructors.
+- 0x140FD1DF0: an end pointer made with a 32-bit `shl`: `(T*)((char*)p + (n << 4))`. A stride set in both arms wants `if (...) x = 4; else x = 0;`, not `?:`.
+- 0x140F505E0: the parameter's own register is lowered while a saved one keeps the end: `T* const pLast = pEnd;`, then `pEnd -= 8;`, and the tail loop runs to `pLast`.
 
 ## Lane 31c: arrays of math functions, atomics without std::atomic, and searching (2r-l31k, 2026-12-30)
 
