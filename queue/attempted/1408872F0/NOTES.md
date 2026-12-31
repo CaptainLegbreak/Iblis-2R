@@ -11,3 +11,7 @@ table; the guard as a class, by hand, or on the table's own address; the table p
 member address or a cast; early returns; the release repeated on each path; barriers around the key and the lookup; the
 result object returned from two places; 1500 automatic mutations. A source that raises the text pointer's weight over the
 table's is what is missing. 0x1408ABA10, 0x1405D3230 and 0x1408872F0 all wait for the same trick.
+
+## 2r-l38k (claude), 2026-12-31 13:07:32Z
+
+- 2r-l38k, Dec 31: table r14 / text rbp still swapped after both callees as pure (noalias, integer arguments), a named iterator, the guard on its member, the index by reference, held structs and reference copies at single uses, about 9,000 mixed forms and a 900 s walk. Near source: docs/handoff/lane38b/1408872F0.near.cpp

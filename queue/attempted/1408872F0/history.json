@@ -9,5 +9,15 @@
   "distance": 16,
   "last_problem": "sub_00000001408872F0: 16 byte(s) differ, first at +0x3f: ours 48 8d a8 58 62 01 00 48 / original 4c 8d b0 58 62 01 00 49",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:22Z",
+  "released": "2026-12-31 13:07:32Z",
+  "reason": "table r14 / text rbp still swapped after both callees as pure (noalias, integer arguments), a named iterator, the guard on its member, the index by reference, held structs and reference copies at single uses, about 9,000 mixed forms and a 900 s walk. Near source: docs/handoff/lane38b/1408872F0.near.cpp",
+  "compiles": 7,
+  "distance": 16,
+  "last_problem": "sub_00000001408872F0: ours is 431 bytes, the original is 444"
  }
 ]
