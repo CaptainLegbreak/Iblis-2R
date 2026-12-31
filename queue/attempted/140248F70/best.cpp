@@ -1,17 +1,86 @@
+// Sets a unit's own level of a skill: 0 either takes the skill away or keeps it at level 0, anything else adds the
+// skill when it's missing. The unit's skill data is refreshed afterwards.
 #include "D2Assert.h"
-struct Record {short id;};
-struct Skill {Record* record;Skill* next;char unknown10[0x28];int level;char unknown3C[8];int owner;};
-struct SkillList {Skill* first;};
-struct D2UnitStrc {char unknown0[0x100];SkillList* skills;};
-void sub_0000000140248B10(D2UnitStrc*,int); // 0x140248B10
-Skill* sub_0000000140248D50(D2UnitStrc*,int); // 0x140248D50
-void sub_0000000140248460(D2UnitStrc*,int,int); // 0x140248460
-// Full source-known ordinary Refresh role kept opaque; modern third physical zero slot retained, meaning unrecovered.
-// Literal Skills.cpp632 GetSkillByIdAndOwner, modern retail Unit assertion from the observed caller.
-inline Skill* Find(D2UnitStrc* unit,int id,int owner){if(!unit->skills)return 0;Skill* skill=unit->skills->first;if(!skill)return 0;while(skill){if(skill->record->id==id&&skill->owner==owner)break;skill=skill->next;}return skill;}
-inline Skill* Get(D2UnitStrc* unit,int id,int owner){D2_ASSERT(unit);return Find(unit,id,owner);}
-// Full primary Skills.cpp2976 AssignSkill, all four effective retail input slots retained.
-// 0x140248F70
-void sub_0000000140248F70(D2UnitStrc* unit,int id,int level,int remove){Skill* skill;if(!level){if(remove){sub_0000000140248B10(unit,id);}else{skill=Get(unit,id,-1);if(!skill){sub_0000000140248D50(unit,id);skill=Get(unit,id,-1);if(!skill)return;}skill->level=0;}}else{skill=Get(unit,id,-1);if(skill||(skill=sub_0000000140248D50(unit,id))!=0){skill->level=level;}}sub_0000000140248460(unit,id,0);}
 
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
+struct D2SkillsTxt
+{
+    short nSkillId;                         // 0x00
+};
+struct D2SkillStrc
+{
+    D2SkillsTxt* pSkillsTxt;                // 0x00
+    D2SkillStrc* pNextSkill;                // 0x08
+    char p10[0x30];
+    int nSkillLevel;                        // 0x40
+    char p44[8];
+    int nOwnerGUID;                         // 0x4C
+};
+struct D2SkillListStrc
+{
+    D2SkillStrc* pFirstSkill;               // 0x00
+};
+struct D2UnitStrc
+{
+    char p000[0x100];
+    D2SkillListStrc* pSkills;               // 0x100
+};
+void sub_0000000140248B10(D2UnitStrc* pUnit, int nSkillId, int bDecrement, const char* szFile, int nLine);   // 0x0000000140248B10
+D2SkillStrc* sub_0000000140248D50(D2UnitStrc* pUnit, int nSkillId);   // 0x0000000140248D50
+void sub_0000000140248460(D2UnitStrc* pUnit, int nSkillId, int bRemove);   // 0x0000000140248460
 
+inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
+{
+    D2_ASSERT(pUnit);
+    if (!pUnit->pSkills)
+        return nullptr;
+    D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill;
+    while (pSkill && !(pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID))
+        pSkill = pSkill->pNextSkill;
+    return pSkill;
+
+}
+
+inline void SetLevel(D2SkillStrc* pSkill, int nSkillLevel)
+{
+    if (pSkill)
+        pSkill->nSkillLevel = nSkillLevel;
+}
+
+// 0x0000000140248F70
+void sub_0000000140248F70(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove)
+{
+    if (!nSkillLevel)
+    {
+        if (bRemove)
+        {
+            sub_0000000140248B10(pUnit, nSkillId, 0, nullptr, 0);
+        }
+        else
+        {
+            D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
+            if (pSkill)
+                SetLevel(pSkill, 0);
+            else
+            {
+                sub_0000000140248D50(pUnit, nSkillId);
+                pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
+                if (!pSkill)
+                    return;
+                SetLevel(pSkill, 0);
+            }
+        }
+    }
+    else
+    {
+        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
+        if (!pSkill)
+        {
+            D2SkillStrc* pNew = sub_0000000140248D50(pUnit, nSkillId);
+            pSkill = pNew;
+        }
+        if (pSkill)
+            SetLevel(pSkill, nSkillLevel);
+    }
+    sub_0000000140248460(pUnit, nSkillId, 0);
+}

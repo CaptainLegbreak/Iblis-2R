@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:05:55Z",
+  "released": "2026-12-31 02:29:32Z",
+  "reason": "only the skill search's second test and two loop alignments differ (score 12); also needs a dropped-argument entry; see NOTES",
+  "compiles": 15,
+  "distance": 1002,
+  "last_problem": "sub_0000000140248F70: ours is 393 bytes, the original is 384",
+  "best": true
  }
 ]
