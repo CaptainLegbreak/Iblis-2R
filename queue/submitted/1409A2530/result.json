@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A2530",
+ "target": "sub_00000001409A2530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_1409A2530::Get, Function_1409A2530::operator(), Function_1409A2530::~Function_1409A2530"
+ ],
+ "functions_verified": [
+  "0x00000001409A2530"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa3",
+   "callee": "0x00000001409A2380",
+   "name": "Allocate",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a4f69f408b7e00abf908bd3681ecf2384b13ea4a38df8c9a1e1d4af5e2bd872",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 08:05:46",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
