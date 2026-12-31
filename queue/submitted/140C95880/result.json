@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C95880",
+ "target": "Filter_140C978B0::sub_0000000140C95880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_1400A60F0, RotateRight_1400A60F0, Set_140C95880::End, Set_140C95880::Find, Set_140C95880::Insert, Less, FindLink, InsertAt"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x00000001400A60F0",
+  "0x0000000140C95880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d9484f6cd7b74758b9a72d905ca7e8b387d799e1adea6410ca8b35797d11118",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:47:57",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
