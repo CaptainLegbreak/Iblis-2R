@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EC5750",
+ "target": "sub_0000000140EC5750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140EC5750, Realloc_, Bucket_140EC5B90::Bucket_140EC5B90, Bucket_140EC5B90::~Bucket_140EC5B90, Bucket_140EC5B90::operator new, ??_GBucket_140EC5B90@@QEAAPEAXI@Z, Buckets_140EC5750::SetCapacity, Buckets_140EC5750::Truncate, Buckets_140EC5750::SetCount"
+ ],
+ "functions_verified": [
+  "0x0000000140EC5750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e9fe5ccd50903f758bdf650c9a9bb0aefb9862b61b99459bc711aabb735fbd56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:21:43",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
