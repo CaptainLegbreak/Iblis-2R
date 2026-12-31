@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-31 07:11:12Z",
+  "reason": "string-keyed emplace into the global map 0x1418E5C30, node built first; same register family as 0x140C68450, not started"
+ }
+]

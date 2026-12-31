@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Map_140C92A80::Insert+0x2a: sub_000000014005F960 is marked 0x14005F960 but the original uses 0x18dd08a01. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:08:22Z",
+  "released": "2026-12-31 07:11:12Z",
+  "reason": "same family as 0x1408A2CF0 (matched): ported its source with the grow inlined, every instruction right, only three registers rotate (original: this rsi, pair rbp, key length r14; ours: pair rsi, key length rbp, this r14). The original gives this the first register, as in the 0x140C68450 family. No effect: one-pass loops around the grow, the insert and the bucket, bodies of 0x14005F960/0x140077F70/0x140077410/0x14005CDB0 in the unit, table as base class, member, pointer or reference",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "Map_140C92A80::Insert+0x2a: sub_000000014005F960 is marked 0x14005f960 but the original uses 0x18dc8677c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
  }
 ]
