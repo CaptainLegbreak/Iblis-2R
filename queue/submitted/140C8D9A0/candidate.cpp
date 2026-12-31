@@ -8,21 +8,22 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
-extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141E3F510)
+    if (!g_pAllocator)
     {
-        g_0000000141E3F448.pVtbl = g_000000014169B820;
-        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141E3F510;
+    return g_pAllocator;
 }
 
-void sub_000000014005CDB0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDB0
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pThis, const char* pData, unsigned long long nSize);   // 0x000000014005CDB0
 
 extern void* g_00000001416AB360[];   // 0x00000001416AB360
 
@@ -43,7 +44,7 @@ struct String_140C8D9A0
 
     explicit String_140C8D9A0(const StringView_140C8D9A0* pView)
     {
-        sub_000000014005CDB0(this, pView->pData, pView->nSize);
+        sub_000000014005CDB0((String_1400357E0*)this, pView->pData, pView->nSize);
     }
 };
 
@@ -73,35 +74,48 @@ struct EmptyFunctionImpl_1416AB3C8 : FunctionImplBase
 	void* GetCallable() override;   // 0x000000014005F0E0
 };
 
+// The empty callable of the second kind; the link folded its table with the first one's.
+struct EmptyFunctionImplB_1416AB3C8 : FunctionImplBase
+{
+	void* Destroy(unsigned int nFlags) override;
+	void Invoke() override;   // 0x0000000140063C80
+	void GetTypeInfo() override;   // 0x0000000140066BF0
+	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;   // 0x0000000140C69030
+	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x0000000140C69030
+	void* GetCallable() override;   // 0x000000014005F0E0
+};
+
 // non-original: the Destroy overrides need one marker each, so they are named here with their classes.
 struct DestroyMarkers
 {
 	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
 	friend void* EmptyFunctionImpl_1416AB3C8::Destroy(unsigned int nFlags);   // 0x000000014005F160
+	friend void* EmptyFunctionImplB_1416AB3C8::Destroy(unsigned int nFlags);   // 0x000000014005F160
 };
 
 extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 // iblis: differs the compiler declares _purecall as int(); it is the pure-call slot marker only
 
 // A callable's 0x28-byte storage, starting out holding the empty implementation.
+template <class Impl>
 struct Function_140C8D9A0
 {
     unsigned long long aStorage[5];
 
-    Function_140C8D9A0() { ::new (this) EmptyFunctionImpl_1416AB3C8(); }
+    Function_140C8D9A0() { ::new (this) Impl(); }
 };
 
-struct Entry_140C8D9A0
+struct Binding_140C8D790
 {
     void** pVtbl;                           // 0x00
     void* pFirst;                           // 0x08
     void* pSecond;                          // 0x10
     String_140C8D9A0 tName;                 // 0x18
-    Function_140C8D9A0 tOnFirst;            // 0x40
-    Function_140C8D9A0 tOnSecond;           // 0x68
+    Function_140C8D9A0<EmptyFunctionImpl_1416AB3C8> tOnFirst;     // 0x40
+    Function_140C8D9A0<EmptyFunctionImplB_1416AB3C8> tOnSecond;   // 0x68
     bool bDone;                             // 0x90
 
-    Entry_140C8D9A0(void* pFirstValue, void* pSecondValue, const StringView_140C8D9A0* pName)
+    Binding_140C8D790(void* pFirstValue, void* pSecondValue, const StringView_140C8D9A0* pName)
         : pVtbl(g_00000001416AB360), pFirst(pFirstValue), pSecond(pSecondValue), tName(pName), bDone(false)
     {
     }
@@ -111,13 +125,20 @@ struct Entry_140C8D9A0
     }
 };
 
-struct Owner_140C8D9A0;
-void sub_0000000140C8D790(Owner_140C8D9A0* pOwner, Entry_140C8D9A0* pEntry);   // 0x0000000140C8D790
+// The first value, handed over as one pointer by value.
+struct ValueRef_140C8D9A0
+{
+    void* p;                                // 0x00
+};
+
+struct Panel_140C8D790;
+Binding_140C8D790* sub_0000000140C8D790(Panel_140C8D790* pOwner, Binding_140C8D790* pEntry);   // 0x0000000140C8D790
 
 // Makes a 0x98-byte entry (the two values, a copy of the name, two empty callables) and hands it to the owner.
 // 0x0000000140C8D9A0
-void sub_0000000140C8D9A0(Owner_140C8D9A0* pOwner, void* pFirst, void* pSecond, const StringView_140C8D9A0* pName)
+void sub_0000000140C8D9A0(Panel_140C8D790* pOwner, ValueRef_140C8D9A0 tFirst, void* pSecond, const StringView_140C8D9A0* pName)
 {
-    Entry_140C8D9A0* pEntry = new Entry_140C8D9A0(pFirst, pSecond, pName);
+    void* const pFirst = tFirst.p;
+    Binding_140C8D790* pEntry = new Binding_140C8D790(pFirst, pSecond, pName);
     sub_0000000140C8D790(pOwner, pEntry);
 }
