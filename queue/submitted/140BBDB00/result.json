@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBDB00",
+ "target": "sub_0000000140BBDB00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Vector_14106FF30::Vector_14106FF30, Session_1410A0F20::Session_1410A0F20, Message_140BBDB00::Message_140BBDB00, String_140BBDB00::String_140BBDB00, Table_140BBDB00::Table_140BBDB00, Mutex_140BBDB00::Mutex_140BBDB00, Subscription_140BBDB00::Subscription_140BBDB00, Owned_140BBDB00::Owned_140BBDB00, Owned_140BBDB00::~Owned_140BBDB00, Make"
+ ],
+ "functions_verified": [
+  "0x0000000140BBDB00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9526bc3369971ec0c2a6ca5cb0c8b3e8dde12598b3ac5bd6bb8f30a5d74afba0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:43:53",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
