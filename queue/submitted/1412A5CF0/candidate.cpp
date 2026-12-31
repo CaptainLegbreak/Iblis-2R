@@ -9,7 +9,6 @@ struct String_0000000140B472D0
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
     wchar_t aBuffer[0x10];                  // 0x18
-
 };
 inline const unsigned long long& Min(const unsigned long long& a, const unsigned long long& b) { return a < b ? a : b; }
 // A text of wide characters.
@@ -122,7 +121,8 @@ struct Array_1400E8220
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    static void sub_0000000140121390(Array_1400E8220* pArray, unsigned long long nSize);   // 0x0000000140121390
+    // noalias (non-original): link-time code generation knew that it keeps no pointer to the array.
+    static __declspec(noalias) void sub_0000000140121390(Array_1400E8220* pArray, unsigned long long nSize);   // 0x0000000140121390
 };
 struct ServiceConfig
 {
@@ -165,7 +165,7 @@ Array_A2CEF0 sub_00000001412A5CF0()
     if (bQueried && pConfig->szBinaryPath)
     {
         Array_A2CEF0 tPath(pConfig->szBinaryPath, *pConfig->szBinaryPath ? wcslen(pConfig->szBinaryPath) : 0);
-        while (tPath.nSize != 0 && tPath.pData[0] == L'"')
+        while (tPath.nSize > 0 && tPath.pData[0] == L'"')
             tPath.Erase(0, 1);
         for (; tPath.nSize > 0; tPath.PopBack())
         {
