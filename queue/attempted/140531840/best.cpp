@@ -37,7 +37,7 @@ public:
 };
 
 struct SharedPtr_1400869B0;
-SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther);   // 0x00000001400869B0
+__declspec(noalias) SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther);   // 0x00000001400869B0
 struct SharedPtr_1400869B0
 {
     void* pObject;                          // 0x00
@@ -64,7 +64,7 @@ struct SharedPtr_1400869B0
 };
 
 struct SharedPointer_14050FB00;
-SharedPointer_14050FB00* sub_000000014050FB00(SharedPointer_14050FB00* pThis, SharedPointer_14050FB00* pOther);   // 0x000000014050FB00
+__declspec(noalias) SharedPointer_14050FB00* sub_000000014050FB00(SharedPointer_14050FB00* pThis, SharedPointer_14050FB00* pOther);   // 0x000000014050FB00
 struct SharedPointer_14050FB00
 {
     SharedObject* pShared;         // +0x00

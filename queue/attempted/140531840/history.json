@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "Table_140531840::sub_0000000140531840: ours is 349 bytes, the original is 353",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:10:31Z",
+  "released": "2026-12-31 13:13:07Z",
+  "reason": "one instruction order left (the store at +0x18 before the lea of +0x20), once the two reference moves are noalias; 216 spellings of the entry and its moves tried (2r-l34k)",
+  "compiles": 4,
+  "distance": 11,
+  "last_problem": "Table_140531840::sub_0000000140531840: 11 byte(s) differ, first at +0xa8: ours 45 89 77 10 49 8d 4f 20 / original 49 89 6f 18 49 8d 4f 20",
+  "best": true
  }
 ]
