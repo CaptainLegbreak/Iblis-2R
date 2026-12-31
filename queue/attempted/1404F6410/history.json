@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:41:19Z",
+  "released": "2026-12-31 11:58:29Z",
+  "reason": "Resume, the counterpart of 0x1404F6110 (Pause): every instruction equal, only the frame is 0x10 bytes too small (the original has 16 unused bytes at [rsp+20h]: a local that vanished, or room for a sixth argument of some call). Tried range loops, spans, lambdas, iterator pairs, shared_ptr copies by move, swap and reference (2r-l34k)",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "World_1404F6410::Resume: ours is 818 bytes, the original is 837",
+  "best": true
+ }
+]
