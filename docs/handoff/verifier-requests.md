@@ -9,6 +9,9 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-31 07:20, 2r-l38k, `argument`, for build/ltcg_dropped_args.json: `0x000000014072BE80` arguments 6 and 7 (counted from 0; the third and fourth on the stack, home slots +0xA0 and +0xA8 of its frame). Its frame is five pushes and 0x40, and it
+  reads only +0x90 and +0x98 of the caller's area, never these two. It has two call sites: 0x14072BD9F in 0x14072BC80, which keeps room for eight arguments (frame 0x40) and stores only the first six, and its own recursion at 0x14072BF4A, which stores
+  zeros there. With the entry in a local copy of the table 0x14072BC80 (512 bytes) is EQUAL. The recorded source of 0x14072BE80 declares both. Source: docs/handoff/lane38b/waiting/14072BC80.cpp.
 - 2026-12-31 08:20, 2r-l33k, `argument`, for build/ltcg_dropped_args.json: `0x000000014075A470` argument 1 (rdx), the flag that says whether waiting jobs may go on. It has two call sites and neither sets rdx for it:
   0x140759CC9 in 0x140759C80 (a loop, `mov rcx,r12; call`; rdx was last a container's pointer) and 0x14007AA53 in 0x14007A980 (`mov rcx,rax; call` right behind a call to 0x140759B70). The function itself stores dl to its home slot at +0x3
   (`mov [rax+10h],dl`) and never reads it; the Debug twin 0x1419D0370 has the second parameter. With the entry in a local copy of the table 0x140759C80 (483 bytes) is EQUAL. Source: docs/handoff/lane33b/waiting/140759C80.cpp.
