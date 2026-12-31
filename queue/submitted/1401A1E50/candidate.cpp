@@ -1,4 +1,7 @@
-// blz chained hash map from int to an owned object (0x140138920): add-if-absent.
+// The map's insert is in this file because the original deletes with a jump, which the compiler only does once it sees that the insert
+// doesn't keep the address of the value it is handed.
+// blz chained hash map from int to an owned object: emplace(key, std::move(value)). The node is built first; if the
+// key is already there, the new node and the object it took are destroyed again. Returns {iterator, inserted}.
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -99,26 +102,63 @@ struct InsertResult_140138920
 
 struct IntObjectMap_140138920 : BlzIntHashTable
 {
-    InsertResult_140138920 Emplace(const int& key, Owner_140138920& value);   // 0x0000000140138920
-};
-
-
-struct Registry_1401A1E50
-{
-    void* pVtbl;   // 0x00
-    IntObjectMap_140138920 tObjects;   // 0x08
-
-};
-
-// Adds an owned object under a key unless the key is already present (the object is then kept by the caller).
-// 0x00000001401A1E50
-void sub_00000001401A1E50(Registry_1401A1E50* pThis, Object_140138920* pObject, int nKey)
-{
-    if (pThis->tObjects.ppBuckets)
+    __forceinline bool Contains(const int& key) const
     {
-        Node_140138920** link = FindLink(&pThis->tObjects.ppBuckets[Hash(nKey) & (pThis->tObjects.nBucketCount - 1)], nKey);
-        if (*link)
-            return;
+        if (!ppBuckets)
+            return false;
+        return *FindLink(&ppBuckets[Hash(key) & (nBucketCount - 1)], key) != nullptr;
     }
-    pThis->tObjects.Emplace(nKey, Owner_140138920{ pObject });
+    InsertResult_140138920 Emplace(const int& key, Owner_140138920& value);
+};
+
+// 0x0000000140138920
+__declspec(noinline) InsertResult_140138920 IntObjectMap_140138920::Emplace(const int& key, Owner_140138920& value)
+{
+    if (!ppBuckets)
+        sub_0000000140086A40_Rehash(this, nBucketCount);
+    auto allocator = sub_0000000140B3AC60();
+    auto allocate = (*reinterpret_cast<VTable_140138920**>(allocator))->Allocate;
+    auto node = static_cast<Node_140138920*>(allocate(allocator, sizeof(Node_140138920), 16));
+    node->pNext = nullptr;
+    node->nKey = key;
+    node->tValue.p = value.Release();
+    const int& nodeKey = node->nKey;
+    auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
+    auto link = FindLink(bucket, nodeKey);
+    if (auto existing = *link)
+    {
+        node->tValue.~Owner_140138920();
+        sub_0000000140B3AC60()->Free(node);
+        return InsertResult_140138920(Iterator_140138920(existing, bucket, ppBuckets + nBucketCount), false);
+    }
+
+    node->pNext = nullptr;
+    *link = node;
+    ++nSize;
+    if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
+    {
+        sub_0000000140086A40_Rehash(this, nBucketCount * 2);
+        bucket = &ppBuckets[Hash(node->nKey) & (nBucketCount - 1)];
+    }
+    return InsertResult_140138920(Iterator_140138920(node, bucket, ppBuckets + nBucketCount), true);
+}
+
+struct Owner_1401A1E50
+{
+    const void* pVtbl;                  // 0x00
+    IntObjectMap_140138920 tMap;        // 0x08
+
+    void Add(Object_140138920* pObject, int nKey);
+};
+
+// Adds the object under the key unless the key is taken. What the map did not take is deleted.
+// 0x00000001401A1E50
+void Owner_1401A1E50::Add(Object_140138920* pObject, int nKey)
+{
+    const int tKey = nKey;
+    if (tMap.Contains(tKey))
+        return;
+    Owner_140138920 tOwned;
+    tOwned.p = pObject;
+    tMap.Emplace(tKey, tOwned);
 }
