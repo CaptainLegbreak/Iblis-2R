@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401569D0",
+ "target": "Map_1401569D0::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Pair_1401569D0::Pair_1401569D0, Pair_1401569D0::~Pair_1401569D0, Node_1401569D0::~Node_1401569D0, ??_GNode_1401569D0@@QEAAPEAXI@Z, Iterator_1401569D0::Iterator_1401569D0, Inserted_1401569D0::Inserted_1401569D0, CompareText, Least, Same, HashOf, FindLink, Map_1401569D0::BucketOf"
+ ],
+ "functions_verified": [
+  "0x00000001401569D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a784162577fe73bbf5fe675ee96d25a08dc4ff9d36fa0d332867b2b4a7b191a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:34:22",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:05:14Z",
+   "released": "2026-12-22 13:16:52Z",
+   "reason": "near miss 418/411: logic complete, key size not kept across the hash call and compare folded to cmp",
+   "compiles": 13,
+   "distance": 1007,
+   "last_problem": "sub_00000001401569D0: ours is 418 bytes, the original is 411",
+   "best": true
+  }
+ ]
+}
