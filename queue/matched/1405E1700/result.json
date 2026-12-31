@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E1700",
+ "target": "sub_00000001405E1700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Holder_1405E1700::IsTagged, Holder_1405E1700::Get, Setting_1405E1700::Apply"
+ ],
+ "functions_verified": [
+  "0x00000001405E1700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eae4aa616d845e2b75520c8ff06ae8d49bece8ed62b9f682c555fa3bade865fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:17:38",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:20:43",
+   "released": "2026-12-13 08:26:35",
+   "reason": "every instruction matches (range check, store, tagged-pointer listener with a late value copy in rdx's home slot) except block layout: the original puts the shared 'return true' block right after the equality test at the top, ours puts it after the listener null check or at the end. Tried early-return, nested, split-inline, result-variable and goto layouts (11 compiles).",
+   "compiles": 12,
+   "distance": 51,
+   "last_problem": "sub_00000001405E1700: 51 byte(s) differ, first at +0x7: ours 74 2b 3b 11 7c 4e 3b 51 / original 75 07 b0 01 48 83 c4 28",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}

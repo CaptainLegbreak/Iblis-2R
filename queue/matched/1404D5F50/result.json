@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404D5F50",
+ "target": "sub_00000001404D5F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds"
+ ],
+ "functions_verified": [
+  "0x00000001404D5F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (local +0x10 -> +0x18, rsi +0x18 -> +0x10; 6 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "27516e7efa9b0807bfee396c2d1b5986e95c9780982b7b661c6830548098b691",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:30:38",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 03:24:10Z",
+   "released": "2026-12-22 03:26:04Z",
+   "reason": "home-slot/register choice and the late-inlined timer schedule differ (220 vs 231); see NOTES.md",
+   "compiles": 3,
+   "distance": 1011,
+   "last_problem": "sub_00000001404D5F50: ours is 220 bytes, the original is 231",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}

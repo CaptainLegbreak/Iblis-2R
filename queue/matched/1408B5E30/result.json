@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B5E30",
+ "target": "sub_00000001408B5E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Filter_1408A8A20::Wait, Registry_1404CC7E0::valid, MinR, Clamp, Clamp01, W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, W4Entity::?$basic_storage::get, UComponent_1404EDD10::?$vector::operator[], as_const, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001408B5E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6fc145fbb654fa3f428b6c14b240cfd0f53d87fa642330a2220f6e5b687f4af7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:20:53",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:27:53Z",
+   "released": "2026-12-29 05:34:22Z",
+   "reason": "11 lines: the entity goes to r8d and the filter to rdx, ours edx and rcx. A third parameter that is never read gives the right home slots, Clamp(float, float, float) over const float& Min gives the cmov of addresses",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001408B5E30: ours is 279 bytes, the original is 280",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:53:32Z",
+   "released": "2026-12-30 11:03:42Z",
+   "reason": "0x14066B4D0 takes the caller own first argument (void*); then only the filter pointer in rdx and the state byte in ecx are left (5 instructions)",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001408B5E30: ours is 279 bytes, the original is 280"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}

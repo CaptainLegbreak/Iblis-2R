@@ -2,8 +2,12 @@
 #include <cstring>
 struct Slice_1409A2380{unsigned long long handle;char* data;unsigned offset,size;};
 struct Context_1409A2380;struct Node_1409A2380;
-struct Owner_1409A2380{Context_1409A2380* context;Node_1409A2380* current;Slice_1409A2380 Allocate(unsigned,unsigned); // 0x00000001409A2380
+struct Owner_1409A2380{Context_1409A2380* context;Node_1409A2380* current;
 };
+// The last argument is never read, so the link dropped it and its value is not known; the 0 stands for it.
+Slice_1409A2380* Allocate(Owner_1409A2380* pThis,Slice_1409A2380* pSlice,unsigned size,unsigned alignment,unsigned nUnused); // 0x00000001409A2380
+// iblis: differs written as a free function with the result's address, the only form in which the matcher can count the dropped argument of a member that returns a struct
+
 extern Owner_1409A2380 g_0000000141D26C48; // 0x0000000141D26C48
 extern int g_0000000141D27644; // 0x0000000141D27644
 extern int g_0000000141DEF35C; // 0x0000000141DEF35C
@@ -14,7 +18,7 @@ struct Device{DeviceVtbl* pVtbl;};struct DeviceHolder{char prefix[0x20];Device d
 Renderer* sub_00000001404B1D20(); // 0x00000001404B1D20
 inline bool CurrentEnabled(){return g_0000000141DEF35C!=0;}
 // The verified 0x1404B4470, inlined here.
-inline void SetEnabled_1404B4470(bool enabled){if(CurrentEnabled()==enabled)return;if(enabled){int mode=g_0000000141D27644;g_0000000141DEF35C=1;if(static_cast<unsigned>(mode-1)>1)g_0000000141DEF35C=0;}else g_0000000141DEF35C=0;auto slice=g_0000000141D26C48.Allocate(32,256);auto destination=slice.data;std::memcpy(destination,g_0000000141DEF340,16);std::memcpy(destination+16,g_0000000141DEF340+4,16);auto renderer=sub_00000001404B1D20();auto device=&renderer->holder->device;device->pVtbl->Upload(device,1,slice.handle,slice.offset,slice.size);}
+inline void SetEnabled_1404B4470(bool enabled){if(CurrentEnabled()==enabled)return;if(enabled){int mode=g_0000000141D27644;g_0000000141DEF35C=1;if(static_cast<unsigned>(mode-1)>1)g_0000000141DEF35C=0;}else g_0000000141DEF35C=0;Slice_1409A2380 slice;Allocate(&g_0000000141D26C48,&slice,32,256,0);auto destination=slice.data;std::memcpy(destination,g_0000000141DEF340,16);std::memcpy(destination+16,g_0000000141DEF340+4,16);auto renderer=sub_00000001404B1D20();auto device=&renderer->holder->device;device->pVtbl->Upload(device,1,slice.handle,slice.offset,slice.size);}
 
 extern float g_0000000141DEF328;   // 0x0000000141DEF328
 

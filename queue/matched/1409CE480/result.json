@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CE480",
+ "target": "Device_1409CE480::CreateSwapChain",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, NextId_1409CE480, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, Error_1409D5910::Failed, DxgiSwapChain_1409CE480::DxgiSwapChain_1409CE480, Buffer_1409CE480::Buffer_1409CE480, RenderTargetView_1409CE480::RenderTargetView_1409CE480, View_1409CE480::View_1409CE480, SwapChain_1409CE480::SwapChain_1409CE480, Device_1409CE480::DestroySwapChain, <lambda_c429cb0173c5ff57d5505b1825088f28>::operator(), <lambda_c429cb0173c5ff57d5505b1825088f28>::<lambda_c429cb0173c5ff57d5505b1825088f28>, SafeRelease, SafeRelease, SafeRelease, Check_1409CE480, <lambda_fde8a0b16ec3ba2faa5779beb572ae01>::operator(), <lambda_fde8a0b16ec3ba2faa5779beb572ae01>::<lambda_fde8a0b16ec3ba2faa5779beb572ae01>, V<lambda_fde8a0b16ec3ba2faa5779beb572ae01>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_fde8a0b16ec3ba2faa5779beb572ae01>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_fde8a0b16ec3ba2faa5779beb572ae01>::?$Guard_1409B17F0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409A5990",
+  "0x00000001409CE480",
+  "0x00000001409D5260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x178",
+   "callee": "0x00000001409D5260",
+   "name": "sub_00000001409D5260",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x184",
+   "callee": "0x00000001409A5990",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "edfa784c6a4ab74eed5c4372f3511f66f548928d6c7c803cd2883abfba4cdcf2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:29:15",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:26:37Z",
+   "released": "2026-12-27 06:54:27Z",
+   "reason": "bytes equal; submit needs arg 0 of 0x1409D5260 in the reviewed dropped-argument list (it is already in build/ltcg_proved_args.json); proposal goes to the owner",
+   "compiles": 14,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, NextId_1409CE480, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, Error_1409D5910::Failed, DxgiSwapChain_1409CE480::DxgiSwapChain_1409CE480, Buffer_1409CE480::Buffer_1409CE480, RenderTargetView_1409CE480::R",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}

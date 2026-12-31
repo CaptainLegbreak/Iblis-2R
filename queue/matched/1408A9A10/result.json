@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408A9A10",
+ "target": "sub_00000001408A9A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, Entry_1408A9A10::Entry_1408A9A10, Entry_1408A9A10::Entry_1408A9A10, CopyRange, List_1408A9A10::Allocate, List_1408A9A10::Assign, List_1408A9A10::List_1408A9A10, Item_1408A9420::Item_1408A9420"
+ ],
+ "functions_verified": [
+  "0x00000001408A9A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f74e26e1aa64c35e7678bce100afbd5b614d1890ee80a403444b89ed9e5e8446",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:16:56",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}

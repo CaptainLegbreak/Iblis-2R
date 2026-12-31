@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405FA7A0",
+ "target": "Panel_1405FA7A0::sub_00000001405FA7A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UseFirst_1405FA7A0"
+ ],
+ "functions_verified": [
+  "0x00000001405FA7A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b8fc1999f25f93a2912e0c615066d9fe9975f57c148e235cb788591cf0159fcc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:31:51",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:38:04Z",
+   "released": "2026-12-22 05:42:50Z",
+   "reason": "same instructions, register colouring and saves differ (push vs home-slot family); see NOTES",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "Panel_1405FA7A0::sub_00000001405FA7A0: ours is 259 bytes, the original is 261",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:34:59"
+}
