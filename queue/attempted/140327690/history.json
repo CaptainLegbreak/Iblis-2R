@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "OBJECTS_PopulateFn2_WaypointShrine: ours is 1047 bytes, the original is 1013",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:33:15Z",
+  "released": "2026-12-31 02:51:28Z",
+  "reason": "byte-equal, waits for a dropped-argument entry (0x140325DB0 argument 7); see NOTES",
+  "compiles": 6,
+  "distance": 1045,
+  "last_problem": "OBJECTS_PopulateFn2_WaypointShrine: ours is 1083 bytes, the original is 1013"
  }
 ]
