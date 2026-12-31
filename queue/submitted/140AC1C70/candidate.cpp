@@ -2,7 +2,7 @@
 // Appends a default entry (named "default", everything else empty or zero) to the owner's entry array, growing it
 // first when full. Always true.
 
-extern const char g_0000000141568C30[];   // 0x0000000141568C30
+extern const char g_debug[];   // 0x0000000141568C30
 
 struct IAllocator_140AC2290
 {
@@ -15,26 +15,20 @@ struct IAllocator_140AC2290
 
 struct Element_140AC1C70
 {
-    const char* pName;                      // 0x00
-    const char* pKind;                      // 0x08
-    bool b10;                               // 0x10
-    char aText[0x57];                       // 0x11
-    const char* pText68;                    // 0x68
-    unsigned long long n70;                 // 0x70
-    unsigned long long n78;                 // 0x78
-    unsigned long long n80;                 // 0x80
+    const char* pName = g_debug;                      // 0x00
+    const char* pKind = "default";                      // 0x08
+    bool b10 = false;                               // 0x10
+    char aText[0x50] = {};                       // 0x11
+    const char* pText68 = g_debug;                    // 0x68
+    unsigned long long n70 = 0;                 // 0x70
+    unsigned long long n78;                // 0x78
+    unsigned long long n80 = 0;                 // 0x80
     unsigned long long n88;                 // 0x88
-    const char* pText90;                    // 0x90
-    const char* pText98;                    // 0x98
-    const char* pTextA0;                    // 0xA0
-    const char* pTextA8;                    // 0xA8
+    const char* pText90 = g_debug;                    // 0x90
+    const char* pText98 = g_debug;                    // 0x98
+    const char* pTextA0 = g_debug;                    // 0xA0
+    const char* pTextA8 = g_debug;                    // 0xA8
 
-    Element_140AC1C70()
-        : pName(g_0000000141568C30), pKind("default"), b10(), aText(),
-          pText68(g_0000000141568C30), n70(), n78(), n80(), n88(), pText90(g_0000000141568C30),
-          pText98(g_0000000141568C30), pTextA0(g_0000000141568C30), pTextA8(g_0000000141568C30)
-    {
-    }
 };
 
 
