@@ -6820,6 +6820,13 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
 - **A buffer's pointer still in its register when the destructor frees it**, where ours reads it back from the object: the function that fills the buffer is
   `__declspec(noalias)`, labelled (0x1412A5CF0; guards and helpers that carry the pointer change the tests of the owner bit instead). Generators `noali` (each callee, all, all but one)
   and `ltcg` (all callees noalias, all globals static, both: a starting point for the other generators).
+- **Unique insert into a red-black tree** (callers of 0x1400A60F0 and 0x1400A00B0; the older sources with `goto Found` and `goto Exists` stay one register swap or more off):
+  a helper that returns the link to hang the node on (null when the key is there) and gives the parent and the found node through two separate references, set in every branch;
+  another that makes and hangs the node; the caller fills the result. Eight functions came out equal at once: 0x1412B3F50, 0x1410C3C40, 0x1410C3D90, 0x140C98990, 0x1407AFE90,
+  0x14145AD60, 0x1409ED590, 0x140C95880. `contrib/sweep/rbgen.py` writes it. The static bodies of the two callees have to be in the unit.
+- **An inlined helper whose last return is inside a block** (`if (ppLink) { ...; return pNew; } return pParent;`) keeps its result in a register of its own, where one return at the
+  end lets the compiler fold the caller's `+ 0x30` into it (0x1409ED590). An unreachable loop after the return does the same and shows where to look.
+- **A shift count with `mov ecx, r8d; and ecx, 3Fh`**: `1ull << ((unsigned int)nId & 63)` on a 64-bit index (0x1409ABE20).
 
 ## Component functions with the real EnTT headers, settings read from JSON, and the frame order (2026-12-31, chat 2r-l31k)
 

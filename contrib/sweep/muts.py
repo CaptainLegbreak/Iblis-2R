@@ -808,6 +808,8 @@ def uzero(s):
             if u!=t: yield 'uzu:%d:%s'%(s.count('\n',0,a)+1,fld), u
         t=s[:a]+pre+'(unsigned int)'+e+(' <= 0' if z else ' > 0')+s[b:]
         yield 'uzc:%d:%s'%(s.count('\n',0,a)+1,fld), t
+        t=s[:a]+pre+'(unsigned long long)'+e+(' <= 0' if z else ' > 0')+s[b:]
+        yield 'uzq:%d:%s'%(s.count('\n',0,a)+1,fld), t
 
 # the current allocator's pointer local to the unit: the link knew that no pointer reaches it (won 0x1412FF610)
 def allocst(s):
