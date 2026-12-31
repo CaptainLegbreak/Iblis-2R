@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 struct D2StatListExStrc
 {
     char unk0x00[0x1C];
-    int flags;                              // 0x1C
+    int dwFlags;                              // 0x1C
     char unk0x20[0xB10];
     unsigned int dwStateFlags[8];           // 0xB30
 };
@@ -54,7 +54,7 @@ struct D2GameStrc;
 
 struct D2DataTablesStrc
 {
-    char unk0x0[0x2D0];
+    char unk0x0[0x298];
     int nStatesTxtRecordCount;              // 0x2D0
 };
 
@@ -69,6 +69,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
 int sub_000000014032D160(D2GameStrc* game, D2UnitStrc* unit);   // 0x000000014032D160
 void sub_0000000140334610(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, int nX, int nY);   // 0x0000000140334610
+// iblis: differs the definition reads three arguments; this caller still sets r9 and the fifth argument on the stack
 void sub_00000001403346E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);   // 0x00000001403346E0
 int sub_0000000140334EC0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140334EC0
 void sub_00000001403F9810(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403F9810
@@ -80,17 +81,45 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pDataTables;
 }
 
+
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (pUnit) return pUnit->dwUnitType; return 6;
+}
+
+inline int STATLIST_CheckState(D2StatListExStrc* pStatList, int nState)
+{
+    if (!pStatList)
+        return 0;
+    if (!(pStatList->dwFlags & 0x80000000))
+        return 0;
+    return (reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0)[nState >> 5] & (1 << (nState & 31))) != 0;
+}
+
+inline bool HasStates(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return false;
+    switch (pUnit->dwUnitType)
+    {
+    case 0:
+    case 1:
+    case 3:
+        return true;
+    default:
+        return false;
+    }
+}
 inline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
-    if (pUnit && (pUnit->dwUnitType == 0 || pUnit->dwUnitType == 1 || pUnit->dwUnitType == 3)
-        && nState < DATATBLS_GetDataTables(pUnit->nVersion)->nStatesTxtRecordCount)
-    {
-        D2StatListExStrc* pStatListEx = pUnit->stats;
-        if (pStatListEx && pStatListEx->flags < 0)
-            return pStatListEx->dwStateFlags[nState >> 5] & (1 << (nState & 31));
-    }
-    return 0;
+    if (!HasStates(pUnit))
+        return 0;
+    if (nState < 0 || nState >= DATATBLS_GetDataTables(pUnit->nVersion)->nStatesTxtRecordCount)
+        return 0;
+    return STATLIST_CheckState(pUnit->stats, nState);
+
 }
+
 
 inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)
 {
@@ -101,6 +130,8 @@ inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
+    if (!pUnit)
+        return 0;
     return pUnit->pDynamicPath ? pUnit->pDynamicPath->wPosX : 0;
 }
 
@@ -116,6 +147,7 @@ inline int PATH_ComputeSquaredDistance(int nX1, int nY1, int nX2, int nY2)
     return nDiffX * nDiffX + nDiffY * nDiffY;
 }
 
+inline bool IsMode(D2UnitStrc* pUnit, int nMode) { if (!pUnit) return false; return pUnit->mode == nMode; }
 // 0x0000000140335070
 int PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nEventCustomId, int nEventCustomParam)
 {
@@ -124,7 +156,7 @@ int PLRMODE_UpdateMovement(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nEventCus
     if (STATES_CheckState(pPlayer, 13))
         sub_00000001403F9810(pGame, pPlayer);
 
-    if (pPlayer && pPlayer->mode == 3 && !sub_0000000140334EC0(pGame, pPlayer))
+    if (IsMode(pPlayer, 3) && !sub_0000000140334EC0(pGame, pPlayer))
         sub_00000001403346E0(pGame, pPlayer, 2);
 
     int nPathResult = sub_000000014032D160(pGame, pPlayer);
