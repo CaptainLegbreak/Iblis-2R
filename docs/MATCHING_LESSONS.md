@@ -7115,3 +7115,21 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
 - **When only registers differ in a function without branches, search over the order of the statements and over references to locals together, with a population.** Single steps (`fastwalk`) stopped at 29 of 69 lines;
   keeping the best 25 sources of each round, changing one to three things at a time and starting again when nothing improves, went to 0 in about 7,000 compiles (three minutes). Statements like `float x = a * b;`
   one to a line, with their dependencies, are all it needs. The result is then cut back by hand: about half of the references were not needed.
+
+## Views of two components, a dead home slot, and zeros that stay immediates (2r-l33k, 2026-12-31, second part)
+
+- **"The first object that has both components"** (0x140801D40, 0x140801220, 0x140801380, 0x1408010C0): `view.begin() != view.end() ? view.get<First>(*view.begin()).pObject : null` on
+  EnTT 3.6. `begin()` is only declared (its own function); `end()` is given again as a `__forceinline` specialization with the library's body and the
+  library's `unchecked()` as a lambda in it (labelled non-original). A forceinline helper takes `const View&` and `const View::iterator&`, and copies the view (`const View tSame = tView;`):
+  that keeps the returned iterator pointer and the pools in registers over the second `begin()`. Pass `tView.begin()` as the argument itself, not a named local.
+- **`mov [rsp+8], rcx` for a parameter that no caller sets**: the parameter is an 8-byte struct by value with an array in it (`std::array<void*, 1>`), copied once and not used.
+  The compiler then places an 8-byte local (here the array of the other pools) in that home slot by itself.
+- **Zeros as immediates (`mov qword [m], 0` twice, `xor eax, eax`, `xor ecx, ecx`) where ours puts one zero into r10 or rdx before the branch**: a null that lives across a call stops
+  the sharing. `Object* pResult = nullptr;` before the calls, set through a reference by the inlined helper, was all it took.
+- **Two temporaries in one stack slot, or in two**: `if (a != view.end()) p = get(*view.begin());` lets the two iterators share a slot;
+  `p = a != view.end() ? get(*view.begin()) : p;` is one full expression and keeps them apart (0x1408010C0).
+- **`view.each(lambda)`**: a functor struct, `namespace std { __forceinline void apply(Visit&, const tuple<const entt::entity&, Comp&>&) }`, and `template void View::each<Visit>(Visit) const;` with the address (0x140525D10, 0x14083F630).
+- **Registry calls inlined as in the original**: explicit `__forceinline` specializations of `registry::emplace<Tag>`, `registry::remove<Tag>` and the pool's `sigh_storage_mixin<...>::remove`
+  (the pool's before the registry's, or C2908); `assure<T>` and the sparse set's `emplace` declared with their addresses.
+- **A default that is copied into a component as two vectors** needs one constexpr struct (`Box tThird = kEmptyBox;`); two vector constants give the xmm registers in the other order (0x1404EDE50).
+- **A `static __declspec(noinline)` copy of a matched callee** lets the caller keep values in r11 and the like; a non-static one does not (0x140589C20).
