@@ -49,5 +49,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:26Z",
+  "released": "2026-12-31 11:41:04Z",
+  "reason": "resource registry; the seven siblings 0x1405C9C50 0x1405D5930 0x1407C6D90 0x1407D64C0 0x140883AA0 0x140890BF0 0x14090C310 follow the same source with other vtables and sizes. C++17 evaluates the call's object first; left is one register swap (2r-l34k)",
+  "compiles": 4,
+  "distance": 133,
+  "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
  }
 ]
