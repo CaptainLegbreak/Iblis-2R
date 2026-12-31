@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:37:57Z",
+  "released": "2026-12-31 07:03:21Z",
+  "reason": "PCRE 8.41's own text: every instruction equal (with the stand-in for the unused dstw) except in PT_CLIST, where our compiler joins the first pair's last call (OP_FLAGS, then other_cases += 2) with the same call in the else; the original keeps it apart with its zero in ebx. Tried without effect: about 5,000 variants (loops, __restrict, noalias, orders, gotos, is_powerof2 forms, the callees' bodies)",
+  "compiles": 32,
+  "distance": 1084,
+  "last_problem": "compile_xclass_matchingpath: ours is 9420 bytes, the original is 9336",
+  "best": true
+ }
+]
