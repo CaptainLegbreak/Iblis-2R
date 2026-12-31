@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141048020",
+ "target": "Layout_141048020::sub_0000000141048020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Layout_141048020::Data, Aligned, SizeOf, Align16"
+ ],
+ "functions_verified": [
+  "0x0000000141048020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ade0a6ee52ea07ca1f17b1e6fb08774f56b4c7e50fafb99cddc4a6648a701dd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:30:08",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:53:00",
+   "released": "2026-12-17 05:06:07",
+   "reason": "350/365 B tool-best;365 B countdown mechanism fails early relocation check, self/cursor/table-selection roles differ; six grounded probes, no verifier change",
+   "compiles": 6,
+   "distance": 1015,
+   "last_problem": "sub_0000000141048020+0x2f: g_00000001415EA990 is marked 0x1415ea990 but the original uses 0x172984297",
+   "best": true
+  }
+ ]
+}
