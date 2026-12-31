@@ -4,9 +4,9 @@ struct D2GameStrc
 {
     char unk0x00000[0x170];
     int dwGameFrame;                        // 0x00170
-    char unk0x00174[0x18F9C - 0x174];
-    int aUnitIds[3];                        // 0x18F9C
-    int aModes[3];                          // 0x18FA8
+    char unk0x00174[0x1768C - 0x174];
+    int aUnitIds[3];                        // 0x1768C
+    int aModes[3];                          // 0x17698
 };
 
 struct D2CoordStrc
@@ -49,9 +49,11 @@ D2UnitStrc* sub_00000001403154C0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
 void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit) { if (!pUnit) return 6; return pUnit->dwUnitType; }
+
 inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
 {
-    switch (pUnit->dwUnitType)
+    switch (UNITS_GetUnitType(pUnit))
     {
     case 2:
     case 4:
@@ -108,6 +110,11 @@ inline D2CoordStrc CoordsR(D2UnitStrc* pUnit)
     return t;
 }
 
+inline int UNITS_GetMode(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->mode; }
+inline int UNITS_GetId(D2UnitStrc* p) { return p ? p->dwUnitId : -1; }
+inline int GetFrame(D2GameStrc* pGame) { if (!pGame) return 0; return pGame->dwGameFrame; }
+inline int GetFrame2(D2GameStrc* pGame) { return pGame->dwGameFrame; }
+inline int UNITS_GetClassId(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->dwClassId; }
 inline int ClassOf(int n)
 {
     switch (n)
@@ -120,6 +127,17 @@ inline int ClassOf(int n)
         return 0x2EB;
     }
     return 0;
+}
+
+inline bool GetClass(int n, int* p)
+{
+    switch (n)
+    {
+    case 0x248: *p = 0x2E9; return true;
+    case 0x249: *p = 0x2EA; return true;
+    case 0x24A: *p = 0x2EB; return true;
+    }
+    return false;
 }
 
 inline D2ActiveRoomStrc* RoomAt(D2UnitStrc* pUnit, const D2CoordStrc& t)
@@ -137,10 +155,10 @@ inline D2UnitStrc* Spawn(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, const int& 
 // 0x0000000140396B10
 int sub_0000000140396B10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused, int nIndex)
 {
-    if (!pUnit || pUnit->mode == 4)
+    if (UNITS_GetMode(pUnit) == 4)
         return 0;
     int nClassId;
-    switch (pUnit->dwClassId)
+    switch (UNITS_GetClassId(pUnit))
     {
     case 0x248:
         nClassId = 0x2E9;
