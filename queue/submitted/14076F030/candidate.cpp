@@ -1,3 +1,4 @@
+// iblis: std:c++17
 class IMkvReader
 {
 public:
@@ -140,10 +141,9 @@ struct Track_14076F030
     void** ppEncodingsEnd;          // 0xB0
 
     __forceinline Track_14076F030(Segment_14076F030* pOwner, long long nStart, long long nSize)
-        : pSegment(pOwner), nElementStart(nStart),
+        : pVtbl(reinterpret_cast<const TrackVtbl_14076F030*>(g_0000000141668588)), pSegment(pOwner), nElementStart(nStart),
           nElementSize(nSize), ppEncodings(nullptr), ppEncodingsEnd(nullptr)
     {
-        pVtbl = reinterpret_cast<const TrackVtbl_14076F030*>(g_0000000141668588);
     }
     static void* operator new(unsigned long long nSize) noexcept
     {
