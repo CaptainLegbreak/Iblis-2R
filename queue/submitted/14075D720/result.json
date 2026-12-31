@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075D720",
+ "target": "sub_000000014075D720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Length, String_000000014005D040::String_000000014005D040, String_000000014005D040::~String_000000014005D040, String_000000014005D040::Assign, String_000000014005D040::Compare, String_000000014005D040::operator==, Vector_14075E060::Insert, Vector_14075E060::Reserve, Vector_14075E060::PushBack, Function_14075D720::Function_14075D720, Function_14075D720::Function_14075D720, CommandText_14075D720::CommandText_14075D720, Command_14075D720::Command_14075D720, Command_14075D720::~Command_14075D720"
+ ],
+ "functions_verified": [
+  "0x000000014075D720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "890f86efebe86acc263ede56bbe52171ac8652d45e4934b813da2db092a5b3f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:29:10",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
