@@ -41,5 +41,15 @@
   "compiles": 103,
   "distance": 13,
   "last_problem": "Map_140C68450::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:31:06Z",
+  "released": "2026-12-31 06:35:01Z",
+  "reason": "still this and the link swapped; what else was tried is in the notes",
+  "compiles": 7,
+  "distance": 13,
+  "last_problem": "Map_140C68450::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11"
  }
 ]
