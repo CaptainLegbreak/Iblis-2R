@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F63950",
+ "target": "sub_0000000140F63950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): View::View, View::View, Vec3::Vec3, Vec3::Vec3, Vec4::Vec4, Vec4::xyz, Way::Run, Fill, GetFlags, MakeAxis"
+ ],
+ "functions_verified": [
+  "0x0000000140E84450",
+  "0x0000000140E84570",
+  "0x0000000140F63950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a1c726e1b2fe769ef48f51c5ed41c17c7c33d14be87975376bc8c1f47969eab2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:57:24",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
