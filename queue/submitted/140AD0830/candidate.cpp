@@ -52,8 +52,6 @@ static __forceinline unsigned int sub_00000001437B1E20(char a0) { return dbg_143
 
 static __forceinline int sub_00000001437B09F0(unsigned char c, unsigned char* s, void** end, int base, void* negate, unsigned char* rangeError)
 {
-    if (0)
-        sub_0000000140BBFFF0(&negate);
     unsigned int result = 0;
     unsigned int accLimit = (unsigned int)-1 / base;
     unsigned int digitLimit = (unsigned int)-1 % base;
@@ -150,7 +148,7 @@ static __forceinline int sub_00000001437B8940(unsigned long long s, void* end, i
         }
     }
     unsigned char rangeError = 0;
-    unsigned char nLocal8;
+    unsigned char nLocal8 = 0;   // the inlined body never reads it
     int result = sub_00000001437B09F0((unsigned char)c, (unsigned char*)s, (void**)end, nArg3, negate, &rangeError, nLocal8);
     if (outRangeError)
     {

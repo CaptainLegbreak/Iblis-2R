@@ -1230,7 +1230,7 @@ FT_Error sub_000000014097F9A0( PS_Parser parser, const T1_Field field, void** ob
         goto Fail;
       }
     }
-    ( (pflags) = (pflags) );
+    ( (void)pflags );
     error = FT_Err_Ok;
   Exit:
     return error;

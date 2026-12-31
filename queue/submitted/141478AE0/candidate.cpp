@@ -11,10 +11,11 @@ inline long long TIME_GetNanoseconds()
     QueryPerformanceCounter(&tCounter);
     const unsigned long long nCounter = tCounter.QuadPart;
     const unsigned long long nFrequency = g_0000000141C2D860();
-    return (nCounter / nFrequency) * 1000000000 + (nCounter % nFrequency) * 1000000000 / nFrequency;
+    const unsigned long long nPart = (nCounter % nFrequency) * 1000000000 / nFrequency;
+    const unsigned long long nWhole = (nCounter / nFrequency) * 1000000000;
     // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
-    for (int nOnce = 1; nOnce; --nOnce) {}
-
+    for (int zk = 0; zk < 4; zk++) ;
+    return nWhole + nPart;
 }
 
 // Next value of a Lehmer generator (multiplier 279470273, modulus 4294967291); seeded from the clock on first use.
