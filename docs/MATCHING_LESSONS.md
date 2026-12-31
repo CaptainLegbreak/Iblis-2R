@@ -6802,7 +6802,16 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
 - **A 16-byte local with an unused half** (a reference and an int) sits in the frame where an 8-byte one takes a home slot (0x14078BA70). An argument struct that is the tail of a bigger unset local explains 16 unused bytes below it (0x1405A2750, 0x1408B5AE0).
 - **A swap written as a template helper** gives the image's order of the six moves where the written-out swap doesn't (0x14005D510).
 - **Two rewrites at once find what one doesn't**: `contrib/sweep/sweep.py pair GEN1 GEN2 MAX` applies the second set to every result of the first.
-
+- **A search loop in other registers than the image's** (end pointer in r8, not rax, and the start read before the count): the image loops over the container, `for (Item& t : tItems)` with `begin()` and `end()`. No spelling of
+  the loop with two pointers gave it (0x1405913D0). Keep `pFound = &t; break;` when the image tests the result again.
+- **The null test of a small callable kept as `mov rax,this; test rax,rax`** where ours folds it to `test [r9],-2`: one `if (pNode && pNode->tFunction.Get())` with a single way out; early returns spoil it. The key widened to 64 bits
+  before the lookup (`const unsigned long long nId = p->nId;`) puts its load before the table's null test (0x1408B28E0).
+- **make_shared of a class with only a virtual table** (0x1402C4660, twin 0x140076980): the block with the object as a real member (`Checker tObject;`), `!pMemory ? nullptr : new (pMemory) Block`, and the shared reference made from
+  `&pBlock->tObject`. The table is then stored through the block's register, not the object's.
+- **An object with two virtual tables, both stored after its members** (0x140CD2BA0): the members and an enable_shared part in a `novtable` base, a second `novtable` base for the listener, the fields behind it in the class itself.
+  The two stores kept their place only with one empty loop behind the constructor's first statement.
+- **`contrib/sweep/climb.py VA FILE`** goes on from the best rewrite with the next one, a few sources wide; `rangefor` in muts.py writes pointer loops as loops over a span or the container.
+- **bzip2's functions** come out of the published source as C (`// iblis: lang:c`), with 0 for what the link dropped (0x140B653E0).
 
 ## Component functions with the real EnTT headers, settings read from JSON, and the frame order (2026-12-31, chat 2r-l31k)
 

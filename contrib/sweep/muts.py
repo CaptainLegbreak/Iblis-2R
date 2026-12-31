@@ -725,3 +725,62 @@ def nullpair(s):
 def condnew(s):
     for m in re.finditer(r'!\s*(\w+)\s*\?\s*nullptr\s*:\s*(new \(\1\)[^;]*);',s): yield 'cn:%d'%m.start(), s[:m.start()]+'%s ? %s : nullptr;'%(m.group(1),m.group(2))+s[m.end():]
     for m in re.finditer(r'(?<![!\w])(\w+)\s*\?\s*(new \(\1\)[^;:]*):\s*nullptr;',s): yield 'cn:%d'%m.start(), s[:m.start()]+'!%s ? nullptr : %s;'%(m.group(1),m.group(2))+s[m.end():]
+
+# hand-written pointer loops as range-for over a small span or over the container itself (won 0x1405913D0)
+SPAN='''template <class T> struct Span_L42
+{
+    T* pBegin;
+    T* pLast;
+    T* begin() const { return pBegin; }
+    T* end() const { return pLast; }
+};
+template <class T, class N> struct Vec_L42
+{
+    T* pBegin;
+    N nCount;
+    T* begin() { return pBegin; }
+    T* end() { return pBegin + nCount; }
+};
+'''
+def _insert_top(s,txt):
+    m=None
+    for m in re.finditer(r'^(?:#(?:include|pragma)[^\n]*|// iblis:[^\n]*)\n',s,re.M): 
+        if m.start()>1500: break
+    k=m.end() if m and m.start()<1500 else 0
+    # after the last include near the top
+    inc=[x.end() for x in re.finditer(r'^#include[^\n]*\n',s,re.M)]
+    if inc: k=max(inc)
+    return s[:k]+txt+s[k:]
+def rangefor(s):
+    L=[]
+    p1=re.compile(r'for \(((?:const )?[\w:<>]+) ?\* ?(?:const )?(\w+) = ([^;]*?), \* ?(?:const )?(\w+) = ([^;]*); *(?:\2 != \4|\2 < \4|\4 != \2); *(?:\+\+\2|\2\+\+)\)')
+    p2=re.compile(r'for \(((?:const )?[\w:<>]+) ?\* ?(\w+) = ([^;,]*); *\2 (?:!=|<) (\w+|[^;]*?\+[^;]*?); *(?:\+\+\2|\2\+\+)\)')
+    for rx,two in((p1,1),(p2,0)):
+        for m in rx.finditer(s):
+            T,p,A=m[1],m[2],m[3].strip(); B=(m[5] if two else m[4]).strip()
+            L.append((m,T,p,A,B,two))
+    for q,(m,T,p,A,B,two) in enumerate(L):
+        i=m.end()
+        j=i
+        while j<len(s) and s[j] in ' \t\n': j+=1
+        if j>=len(s): continue
+        e=_stmt_end(s,j)
+        if not e or e<=j: continue
+        body=s[j:e]
+        if body.lstrip().startswith('{'):
+            k=body.index('{')+1; new='{ %s* const %s = &tEl_L42; %s'%(T,p,body[k:])
+            newv='{ %s* %s = &tEl_L42; %s'%(T,p,body[k:])
+        else: new='{ %s* const %s = &tEl_L42; %s }'%(T,p,body); newv=None
+        forms=[('val','Span_L42<%s>{ %s, %s }'%(T,A,B))]
+        n=None
+        x=re.match(re.escape(A)+r' ?\+ ?(.*)$',B) if A else None
+        if x: n=x[1].strip()
+        if re.match(r'^[\w>.\-\[\]()]*(?:->|\.)?\w+$',A) and not A.endswith(')') and n:
+            forms.append(('mem','(Vec_L42<%s, unsigned long long>&)%s'%(T,A)))
+            forms.append(('memi','(Vec_L42<%s, int>&)%s'%(T,A)))
+        for tag,rng in forms:
+            for bt,b in(('c',new),('v',newv)):
+                if not b: continue
+                # the name of the element must not be used after the loop
+                t=s[:m.start()]+'for (%s& tEl_L42 : %s)\n        %s'%(T,rng,b)+s[e:]
+                yield 'rf:%d:%s:%s'%(q,tag,bt), _insert_top(t,SPAN)
