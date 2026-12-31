@@ -6812,6 +6812,14 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
   The two stores kept their place only with one empty loop behind the constructor's first statement.
 - **`contrib/sweep/climb.py VA FILE`** goes on from the best rewrite with the next one, a few sources wide; `rangefor` in muts.py writes pointer loops as loops over a span or the container.
 - **bzip2's functions** come out of the published source as C (`// iblis: lang:c`), with 0 for what the link dropped (0x140B653E0).
+- **A test against zero as `<= 0` or `> 0` on an unsigned value** keeps the value in a register (`mov eax, [m]; test eax, eax` and later `cmp [m2], eax`) where `== 0` compares
+  the memory with 0 (0x140ABF1F0, 0x14145E190, 0x14145E260). With two counters in one condition, a helper `Empty(a, b)` that takes both by value and returns `a == 0 && b == 0` does the
+  same with plain comparisons. Generator `uzero`.
+- **The allocator's pointer as a static of the unit** (`struct IAllocator; static IAllocator* g_pAllocator;` before `#include "D2R/Allocator.h"`, labelled non-original): the load of
+  the pointer then moves above stores, and isn't repeated after calls (0x1412FF610, 0x14145E260). Generator `allocst`; try it on every make_shared near miss.
+- **A buffer's pointer still in its register when the destructor frees it**, where ours reads it back from the object: the function that fills the buffer is
+  `__declspec(noalias)`, labelled (0x1412A5CF0; guards and helpers that carry the pointer change the tests of the owner bit instead). Generators `noali` (each callee, all, all but one)
+  and `ltcg` (all callees noalias, all globals static, both: a starting point for the other generators).
 
 ## Component functions with the real EnTT headers, settings read from JSON, and the frame order (2026-12-31, chat 2r-l31k)
 

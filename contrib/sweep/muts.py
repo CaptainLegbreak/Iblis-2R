@@ -784,3 +784,66 @@ def rangefor(s):
                 # the name of the element must not be used after the loop
                 t=s[:m.start()]+'for (%s& tEl_L42 : %s)\n        %s'%(T,rng,b)+s[e:]
                 yield 'rf:%d:%s:%s'%(q,tag,bt), _insert_top(t,SPAN)
+
+# tests against zero on an unsigned value as <= 0 and > 0: the value then stays in a register (won 0x140ABF1F0)
+def uzero(s):
+    ty=['unsigned int','unsigned long long','unsigned short','unsigned char']
+    L=[]
+    for m in re.finditer(r'(\(|&& |\|\| |return |= |\? |: )(!?)((?:\*?\w+(?:->|\.|\[[^\[\]]*\]))*\w+(?:\(\))?) *(== 0|!= 0|== nullptr|)(?=\)| &&| \|\||;| \?)',s):
+        pre,neg,e,op=m[1],m[2],m[3],m[4]
+        if re.match(r'^(\d|true|false|nullptr|this$|void$|int$|unsigned|long|char|const)',e) or 'nullptr' in op: continue
+        if not neg and not op and pre.strip() not in('(','&&','||'): continue
+        if not op and not neg:
+            # `if (x)` and conditions only
+            k=s.rfind('\n',0,m.start())+1
+            if not re.search(r'\b(?:if|while)\b|&&|\|\|',s[k:m.start()+3]): continue
+        z=(op=='== 0')!=bool(neg) if op else bool(neg)
+        L.append((m.start(),m.end(),pre,e,z))
+    for n,(a,b,pre,e,z) in enumerate(L[:60]):
+        fld=re.findall(r'\w+',e)[-1]
+        t=s[:a]+pre+e+(' <= 0' if z else ' > 0')+s[b:]
+        yield 'uz:%d:%s'%(s.count('\n',0,a)+1,fld), t
+        for T in ('unsigned int','unsigned long long'):
+            u=re.sub(r'(?m)^(\s+)(?:volatile )?(?:int|long|unsigned int|long long|unsigned long)( %s;)'%re.escape(fld),lambda m:m[1]+T+m[2] if T=='unsigned int' else m[0],t)
+            if u!=t: yield 'uzu:%d:%s'%(s.count('\n',0,a)+1,fld), u
+        t=s[:a]+pre+'(unsigned int)'+e+(' <= 0' if z else ' > 0')+s[b:]
+        yield 'uzc:%d:%s'%(s.count('\n',0,a)+1,fld), t
+
+# the current allocator's pointer local to the unit: the link knew that no pointer reaches it (won 0x1412FF610)
+def allocst(s):
+    if '"D2R/Allocator.h"' in s and 'static IAllocator* g_pAllocator' not in s:
+        yield 'as:hdr', re.sub(r'(?m)^#include "D2R/Allocator\.h"','struct IAllocator;\nstatic IAllocator* g_pAllocator;   // 0x0000000141E3F510\n#include "D2R/Allocator.h"',s,count=1)
+    m=re.search(r'(?m)^extern (IAllocator\w*\* g_\w+;)([^\n]*141E3F510)',s)
+    if m: yield 'as:ext', s[:m.start()]+'static '+m[1]+m[2]+s[m.end():]
+
+# callees declared __declspec(noalias): link-time code generation knew that they keep no pointer (won 0x1412A5CF0)
+_DECL=re.compile(r'(?m)^([ \t]*)(static |extern "C" )?((?!virtual|return|typedef|using|friend|new |delete |else|inline|__forceinline|extern|struct|class|template|#|//|static|__declspec)[\w:<>,\*& ]*?[\w\*&>] ?\*?&?)((?:\w+::)?\w+)\(([^;{}]*)\)( const)?;([^\n]*0x[0-9A-Fa-f]{8,}[^\n]*)?$')
+def _nadecls(s):
+    L=[]
+    for m in _DECL.finditer(s):
+        if 'noalias' in m[0] or '::' in m[4]: continue
+        if not m[7] and not re.match(r'(sub|j)_[0-9A-Fa-f]{8,}',m[4]): continue
+        L.append(m)
+    return L
+def noali(s):
+    L=_nadecls(s); I='__declspec(noalias) '
+    def put(ms):
+        t=s
+        for m in reversed(ms): t=t[:m.start(3)]+I+t[m.start(3):]
+        return t
+    for m in L[:14]: yield 'na:'+m[4], put([m])
+    if len(L)>1: yield 'na:all', put(L)
+    if 2<len(L)<=8:
+        for i in range(len(L)): yield 'na:-'+L[i][4], put(L[:i]+L[i+1:])
+def ltcg(s):
+    L=_nadecls(s)
+    a=s
+    for m in reversed(L): a=a[:m.start(3)]+'__declspec(noalias) '+a[m.start(3):]
+    def st(t):
+        return re.sub(r'(?m)^extern (?!"C")(?!const char)((?:const )?[\w:]+[ \*&]+g_\w+(?:\[\w*\])*;)',lambda m:'static '+m[1] if '[]' not in m[1] else m[0],t)
+    for x in list(allocst(a))[:1]: a=x[1]
+    b=st(a)
+    if a!=s: yield 'lt:na', a
+    if b!=a: yield 'lt:nast', b
+    c=st(s)
+    if c!=s: yield 'lt:st', c
