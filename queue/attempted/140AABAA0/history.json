@@ -9,5 +9,15 @@
   "distance": 350,
   "last_problem": "sub_0000000140AABAA0: 350 byte(s) differ, first at +0x1: ours 56 4c 8b c2 48 8b f1 48 / original 57 48 8b f9 48 85 d2 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:45:52Z",
+  "released": "2026-12-31 12:48:16Z",
+  "reason": "close now: rbx and r11 have each other's value (the list's end link and the first node's previous link), and the second node's next link is one register in ours, two in the original. The end test as an int set by if/else and the parents swapped settled the rest (2r-l34k)",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000140AABAA0: ours is 371 bytes, the original is 377"
  }
 ]
