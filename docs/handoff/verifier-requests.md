@@ -577,3 +577,8 @@ How it works:
 - **2026-12-27 15:20 UTC (verifier), seven entries added with the owner's yes of today** (each callee on 91923: only direct calls, none sets the argument, the body never reads it): 0x140125EE0:0,2, 0x1400D0F20:3, 0x1402DFE80:0,
   0x1400C6860:0, 0x1401B22F0:0, 0x14057D9D0:0, 0x1406991A0:0. Pass 0 or nullptr there and say so. The seven sources that waited for them (0x14015F240, 0x1400E3F70, 0x1402E0640, 0x1400CBD10, 0x1401B2B60, 0x1401118C0, 0x14003BEF0)
   I submit myself, so please don't claim those.
+- 2026-12-31 13:40, 2r-l33k, `argument` (two): `0x0000000140589C20` argument 4 and `0x00000001405890D0` argument 4 (the first on the stack, [rsp+20h]: the size of the pixels, 0x400 in the Debug build's 0x1414327C0 and
+  0x141431840, whose bodies don't read it either). None of the 6 call sites of the first (0x1404B7710, 0x14057F2F0, 0x140581960, 0x14058BBE0, 0x1406612B0 ...) nor the only one of the second (in 0x140589C20) sets it, and all of them set
+  the arguments after it.
+  With it, `tool` (only noted, for the owner): 0x140589C20 (366 bytes) and 0x14057F2F0 (316) in docs/handoff/lane33b/waiting/ are then equal but for what tools/stackargs.py room() doesn't write again when it makes the frame 0x10 larger:
+  with a home slot at or above [rsp+80h] the compiler restores through `lea r11, [rsp+50h] ... mov rsp, r11` (0x140589C20) and saves through `mov rax, rsp` (0x14057F2F0), and our smaller copy uses rsp for both.
