@@ -1,19 +1,27 @@
 
 #include <atomic>
 #include <intrin.h>
-template <class T> struct It_ { T* p_; It_() = default; It_(T* p) : p_(p) {} T& operator*() const { return *p_; } T* operator->() const { return p_; } It_& operator++() { ++p_; return *this; } It_ operator++(int) { It_ t = *this; ++p_; return t; } It_& operator--() { --p_; return *this; } bool operator!=(const It_& x) const { return p_ != x.p_; } bool operator==(const It_& x) const { return p_ == x.p_; } bool operator<(const It_& x) const { return p_ < x.p_; } It_ operator+(long long n) const { return It_(p_ + n); } T& operator[](long long n) const { return p_[n]; } };
 struct _RTL_CRITICAL_SECTION { void* a[5]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* p);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* p);
-enum EState { eIdle };
-enum class EStateC { eIdle };
+enum class ItemState_1408D9A30 : int { Listed = 0 };
 struct Item_1408D9A30
 {
     char pad00[0x30];
-    std::atomic< int > nState;                // 0x30
-    int GetState() const { return (int)nState.load(); }
-    int GetStateA() const { return (int)nState.load(std::memory_order_acquire); }
-    bool IsIdle() const { return (int)nState.load() == 0; }
+    // Atomic: an item enters the scene's list only when `lock cmpxchg` at 0x140E8A530 turns this from 1 to 0, and leaves it
+    // when the one at 0x140E8A2EE turns 0 into 1; both then lock the scene (+0x10 of the item) and change the list below.
+    // std::atomic's load() puts the value in eax, not ecx.
+    volatile ItemState_1408D9A30 nState;     // 0x30
+};
+struct Iterator_1408D9A30
+{
+    Item_1408D9A30** pp;                    // 0x00
+
+    Iterator_1408D9A30(Item_1408D9A30** p) : pp(p) {}
+    Item_1408D9A30*& operator*() const { return *pp; }
+    Iterator_1408D9A30& operator++() { ++pp; return *this; }
+    bool operator!=(const Iterator_1408D9A30& t) const { return pp != t.pp; }
+    Iterator_1408D9A30 operator+(unsigned long long n) const { return Iterator_1408D9A30(pp + n); }
 };
 struct Scene_1408D9A30
 {
@@ -21,9 +29,11 @@ struct Scene_1408D9A30
     Item_1408D9A30** ppItems;                // 0x20
     unsigned int nCount;                    // 0x28
     _RTL_CRITICAL_SECTION tLock;            // 0x30
-    struct Range { It_<Item_1408D9A30*> a, b; It_<Item_1408D9A30*> begin() const { return a; } It_<Item_1408D9A30*> end() const { return b; } };
-    Range Items() const { return Range{ ppItems, ppItems + nCount }; }
-    template <class F> void ForEach(const F& fn) { for (It_<Item_1408D9A30*> pp = ppItems, ppEnd = pp + nCount; pp != ppEnd; ++pp) fn(*pp); }
+    template <class F> void ForEach(const F& fnCall)
+    {
+        for (Iterator_1408D9A30 it = ppItems, itEnd = it + nCount; it != itEnd; ++it)
+            fnCall(*it);
+    }
 };
 struct Medium_1408D9A30
 {
@@ -66,9 +76,10 @@ struct sub_000000014088C8E0_Owner
 {
     char pad0000[0x3320];
     long volatile nDone;                    // 0x3320
-    std::atomic<int> nWaiting;                         // 0x3324
+    std::atomic<int> nWaiting;              // 0x3324: `lock cmpxchg` at 0x14088A914, xchg at 0x140889E23
 };
-void sub_000000014088A860(sub_000000014088C8E0_Owner* pOwner);   // 0x000000014088A860
+struct Scheduler_14088A860;
+void sub_000000014088A860(Scheduler_14088A860* pScheduler);   // 0x000000014088A860
 struct Task_1408D9A30
 {
     int nBit;                               // 0x00
@@ -83,11 +94,9 @@ struct Instance_14152C930
 };
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880
 
-static __forceinline unsigned int HashText(const char* s) { return *s ? sub_0000000140279320(s + 1, (0x811C9DC5 ^ (unsigned char)*s) * 0x1000193) : 0x811C9DC5; }
-inline void UpdateAll_1408D9A30(Pair_1408D9A30 tPair)
+static __forceinline unsigned int HashText(const char* s)
 {
-    Scene_1408D9A30* pScene = tPair.pScene;
-    sub_0000000140E78F50(pScene);
+    return *s ? sub_0000000140279320(s + 1, (0x811C9DC5 ^ (unsigned char)*s) * 0x1000193) : 0x811C9DC5;
 }
 inline void Finish_1408D9A30(Instance_14152C930* pInstance, const char* szName)
 {
@@ -100,39 +109,27 @@ inline void Finish_1408D9A30(Instance_14152C930* pInstance, const char* szName)
             break;
     }
     _InterlockedOr(&pTask->pOwner->nDone, 1 << pTask->nBit);
-    if (pTask->pOwner->nWaiting.load(std::memory_order_relaxed))
-        sub_000000014088A860(pTask->pOwner);
+    if (pTask->pOwner->nWaiting.load() != 0)
+        sub_000000014088A860((Scheduler_14088A860*)pTask->pOwner);
 }
-
-inline void ForEach(Scene_1408D9A30* pScene, bool bAll, const Pair_1408D9A30& tCall)
-{
-        for (It_<Item_1408D9A30*> pp = pScene->ppItems, ppEnd = pp + pScene->nCount; pp != ppEnd; ++pp)
-        {
-            if ((*pp)->nState.load(std::memory_order_relaxed) == 0 || bAll)
-                tCall.pMedium->Update(*pp, 0);
-        }
-}
-template<class F> inline void ForEach2(Scene_1408D9A30* pScene, const F& f) { for (It_<Item_1408D9A30*> pp = pScene->ppItems, ppEnd = pp + pScene->nCount; pp != ppEnd; ++pp) f(*pp); }
-// Brings the particle scene up to date, then reports the simulation as done.
 struct Guard
 {
     _RTL_CRITICAL_SECTION* pLock;
     Guard(_RTL_CRITICAL_SECTION& t) : pLock(&t) { EnterCriticalSection(pLock); }
     ~Guard() { LeaveCriticalSection(pLock); }
 };
-inline bool IsZero(int n) { return n == 0; }
-inline bool Skip(int n, bool b) { return n != 0 && !b; }
-inline int Value(int n) { return n; }
-inline bool Equal(const int& a, int b) { return a == b; }
-struct Num { int n; Num(int v) : n(v) {} operator int() const { return n; } bool operator==(int o) const { return n == o; } };
-inline bool IsNull(Item_1408D9A30* p) { return p->nState.load() == 0; }
-inline bool IsRef(const Item_1408D9A30& p) { return p.nState.load() == 0; }
-inline bool IsPtr(Item_1408D9A30* const& p) { return p->nState.load() == 0; }
-#define WANT(x) IsZero((x)->nState.load()) || bAll
-// 0x00000001408D9A30
-bool sub_00000001408D9A30(Job_1408D9A30* pThis)
+// The job, handed over as one pointer by value.
+struct JobRef_1408D9A30
 {
-    Pair_1408D9A30 tPair(pThis->tPair);
+    Job_1408D9A30* p;                       // 0x00
+};
+
+// Brings the particle scene up to date, then reports the simulation as done.
+// 0x00000001408D9A30
+bool sub_00000001408D9A30(JobRef_1408D9A30 tJob)
+{
+    Job_1408D9A30* const pJob = tJob.p;
+    Pair_1408D9A30 tPair(pJob->tPair);
     Pair_1408D9A30 tCall(tPair);
     sub_0000000140E79090(g_00000001418BE870->pTarget, 0x10);
     Scene_1408D9A30* pScene = tPair.pScene;
@@ -142,7 +139,11 @@ bool sub_00000001408D9A30(Job_1408D9A30* pThis)
     {
         const Guard tGuard(pScene->tLock);
         const bool bAll = pMedium->bAll;
-        const auto fnUpdate = [&](Item_1408D9A30* const& pItem) { if (WANT(pItem)) tCall.pMedium->Update(pItem, 0); };
+        const auto fnUpdate = [&](Item_1408D9A30* const& pItem)
+        {
+            if (pItem->nState == ItemState_1408D9A30::Listed || bAll)
+                tCall.pMedium->Update(pItem, 0);
+        };
         pScene->ForEach(fnUpdate);
     }
     Finish_1408D9A30(sub_00000001407EA880(), "Popcorn Simulation");
