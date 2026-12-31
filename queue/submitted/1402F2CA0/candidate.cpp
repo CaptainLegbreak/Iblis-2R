@@ -40,16 +40,38 @@ struct Packet_1402F2CA0
     int aPath[50];                          // 0x0E
 };
 #pragma pack(pop)
-int sub_00000001402F2270(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, unsigned int nFirst, int nSecond);   // 0x00000001402F2270
+int sub_00000001402F2270(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, unsigned int nFirst, int nSecond, int nDistance);   // 0x00000001402F2270
+// iblis: differs the caller still sets up a fifth argument that the link dropped (reviewed table entry); the other callers are declared without it
 void sub_00000001402D4C00(D2GameStrc* pGame, int nGUID);   // 0x00000001402D4C00
+// iblis: differs the two last parameters are never set at this call; the unit declares what the call shows
 int sub_00000001402F2500(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, int nX, int nY);   // 0x00000001402F2500
+// iblis: differs declared with the types this caller passes
 void sub_00000001402EFF00(D2UnitStrc_1402F3E50* pUnit);   // 0x00000001402EFF00
+// iblis: differs declared with the types this caller passes
 void sub_000000014075F490(const char* szPrefix, const char* szFormat, ...);   // 0x000000014075F490
 
 static __forceinline int CheckSize(int nSize, int nExpected)
 {
     if (nExpected != nSize)
         return 3;
+    return 0;
+}
+static __forceinline int CheckType(unsigned int nType)
+{
+    if (nType >= 6)
+        return 2;
+    return 0;
+}
+static __forceinline int StoreTarget(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, unsigned int nType, int nGUID, int* pType, int* pGUID)
+{
+    int nResult = CheckType(nType);
+    if (nResult)
+        return nResult;
+    nResult = sub_00000001402F2270(pGame, pUnit, nType, nGUID, 50);
+    if (nResult)
+        return nResult;
+    *pType = nType;
+    *pGUID = nGUID;
     return 0;
 }
 static __forceinline int ReadTarget(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, Packet_1402F2CA0* pPacket, int nSize, int* pType, int* pGUID, unsigned short* pX, unsigned short* pY)
@@ -59,18 +81,10 @@ static __forceinline int ReadTarget(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUn
     int nResult = CheckSize(nSize, 0xD6);
     if (nResult)
         return nResult;
-    const unsigned int nType = pPacket->nType;
-    const int nGUID = pPacket->nGUID;
+    const struct { unsigned int nType; int nGUID; } tTarget = { pPacket->nType, pPacket->nGUID };
     *pX = pPacket->nX;
     *pY = pPacket->nY;
-    if (nType >= 6)
-        return 2;
-    nResult = sub_00000001402F2270(pGame, pUnit, nType, nGUID);
-    if (nResult)
-        return nResult;
-    *pType = nType;
-    *pGUID = nGUID;
-    return 0;
+    return StoreTarget(pGame, pUnit, tTarget.nType, tTarget.nGUID, pType, pGUID);
 }
 static __forceinline int ReadPath(Packet_1402F2CA0* pPacket, int nSize, ClientPath_1402F2CA0* pPath)
 {
@@ -112,7 +126,9 @@ int sub_00000001402F2CA0(D2GameStrc* pGame, D2UnitStrc_1402F3E50* pUnit, Packet_
     int nResult = ReadTarget(pGame, pUnit, pPacket, nSize, pType, pGUID, &nX, &nY);
     if (nResult)
         return nResult;
-    D2DynamicPathStrc* pPath = UNITS_GetDynamicPath(pUnit);
+    D2DynamicPathStrc* pUnitPath = UNITS_GetDynamicPath(pUnit);
+    // non-original: read through a reference, which gives the original's register choice
+    D2DynamicPathStrc*& pPath = pUnitPath;
     ReadPath(pPacket, nSize, &pPath->tClientPath);
     if (*pType == 4)
         sub_00000001402D4C00(pGame, *pGUID);
