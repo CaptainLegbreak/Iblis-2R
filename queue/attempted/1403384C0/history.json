@@ -19,5 +19,16 @@
   "compiles": 25,
   "distance": 1005,
   "last_problem": "sub_00000001403384C0: ours is 376 bytes, the original is 381"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:48:42Z",
+  "released": "2026-12-31 06:56:37Z",
+  "reason": "1 byte: the second null test of the item is 64 bit (test rbx,rbx; je). As (unsigned int)p <= 0 it stays but is 32 bit, as (long long)p <= 0 it is jle, every other form is threaded away",
+  "compiles": 11,
+  "distance": 1,
+  "last_problem": "sub_00000001403384C0: ours is 380 bytes, the original is 381",
+  "best": true
  }
 ]

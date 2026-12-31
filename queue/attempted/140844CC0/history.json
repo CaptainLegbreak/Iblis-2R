@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:48:42Z",
+  "released": "2026-12-31 06:56:37Z",
+  "reason": "6 bytes: three callees noalias settle the order of the floats; left: the strings' pointers are read before the allocator call in the original, after it in ours. A volatile read does it, __restrict and empty loops don't",
+  "compiles": 9,
+  "distance": 0,
+  "last_problem": "sub_0000000140844CC0: ours is 431 bytes, the original is 437",
+  "best": true
  }
 ]

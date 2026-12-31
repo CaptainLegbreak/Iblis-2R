@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "CameraSettings_140866D10::CameraSettings_140866D10: ours is 231 bytes, the original is 230",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:48:42Z",
+  "released": "2026-12-31 06:56:37Z",
+  "reason": "1 byte: the flag at +0x118 is stored from al in the original, as an immediate in ours; as optional, struct, memset, byte arrays behind it: no change",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "CameraSettings_140866D10::CameraSettings_140866D10: ours is 231 bytes, the original is 230"
  }
 ]

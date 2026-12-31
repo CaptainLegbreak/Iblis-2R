@@ -1,3 +1,4 @@
+#include <iso646.h>
 struct StatList;
 struct StatRecord;
 struct Unit;
@@ -72,9 +73,11 @@ inline int CheckItemFlag_1403384C0(Unit* pItem, unsigned int dwFlag)
     return pItem->pItemData->dwFlags & dwFlag;
 }
 
+struct Holder { Unit* p; Holder(Unit* q) : p(q) {} operator Unit*() const { return p; } };
 inline bool IsSpent_1403384C0(Unit* pItem)
 {
-    if (!pItem)
+     
+    if ((long long)pItem <= 0)
         return false;
     return GetStat_1403384C0(pItem, 0x48) > 0 || CheckItemFlag_1403384C0(pItem, 0x100);
 }
@@ -92,7 +95,7 @@ void sub_00000001403384C0(Game_1403384C0* pGame, Unit* pUnit)
     int bStarted = 0;
     for (Unit* pItem = pInventory->pFirstItem; pItem;)
     {
-        ItemExtra_1403384C0* pExtra = GetExtra_1403384C0(pItem);
+        for (int nOnce = 1; nOnce; --nOnce) { } ItemExtra_1403384C0* pExtra = GetExtra_1403384C0(pItem);
         if (!pExtra || pExtra->nNodePos != 3 || !sub_000000014022CD00(pItem, 0x2D) || !sub_000000014022BB30(pItem)
             || IsSpent_1403384C0(pItem))
         {
@@ -100,7 +103,7 @@ void sub_00000001403384C0(Game_1403384C0* pGame, Unit* pUnit)
             pItem = pExtra ? pExtra->pNext : nullptr;
             continue;
         }
-        if (!bStarted)
+        for (int nOnce = 1; nOnce; --nOnce) { } if (!bStarted)
         {
             sub_0000000140238380(pUnit, 1);
             bStarted = 1;

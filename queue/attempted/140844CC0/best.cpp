@@ -7,7 +7,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct String_14025D300
 {
@@ -15,8 +15,9 @@ struct String_14025D300
     unsigned long long nSize;                   // 0x08
     long long nCapacity;                        // 0x10
     char aBuffer[0xA0];                       // 0x18
+    void Free() { if (nCapacity >= 0) { char* p = pData; sub_0000000140B3AC60()->Free(p); } }
 
-    String_14025D300(String_14025D300&& other);   // 0x000000014025D300
+    __declspec(noalias) String_14025D300(String_14025D300&& other);   // 0x000000014025D300
 };
 
 struct Inner_140533B80
@@ -25,25 +26,24 @@ struct Inner_140533B80
     unsigned long long nSize;           // 0x08
     long long nCapacity;                // 0x10
     char aBuffer[0x80];                 // 0x18
+    void Free() { if (nCapacity >= 0) { char* p = pData; sub_0000000140B3AC60()->Free(p); } }
 
-    Inner_140533B80(Inner_140533B80&& tOther);   // 0x0000000140488300
+    __declspec(noalias) Inner_140533B80(Inner_140533B80&& tOther);   // 0x0000000140488300
 };
 
 struct String_14007A040
 {
-    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
+    __declspec(noalias) void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
 };
 
 struct Record_140845BD0;
-Record_140845BD0* sub_0000000140845BD0(Record_140845BD0* pThis, Record_140845BD0* pOther);   // 0x0000000140845BD0
+ Record_140845BD0* sub_0000000140845BD0(Record_140845BD0* pThis, Record_140845BD0* pOther);   // 0x0000000140845BD0
 
+inline void Release(void* p) { sub_0000000140B3AC60()->Free(p); }
+inline void ReleaseN(void* const p) { IAllocator_415AEB00* const pAllocator = sub_0000000140B3AC60(); pAllocator->Free(p); }
 template <class T> __forceinline void FreeText(T& t)
 {
-    if (t.nCapacity >= 0)
-    {
-        char* pData = t.pData;
-        sub_0000000140B3AC60()->Free(pData);
-    }
+    if (t.nCapacity >= 0) { char* volatile& pData = (char* volatile&)t.pData; char* const p = pData; sub_0000000140B3AC60()->Free(p); }
 }
 
 struct Entry_140844CC0
@@ -74,8 +74,7 @@ struct Entry_140844CC0
     }
     ~Entry_140844CC0()
     {
-        FreeText(sText);
-        FreeText(sName);
+        FreeText(sText); FreeText(sName);
     }
 };
 
