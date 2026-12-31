@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140326270",
+ "target": "sub_0000000140326270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2DrlgCoordsStrc::D2DrlgCoordsStrc, D2BoundingBoxStrc::D2BoundingBoxStrc, DUNGEON_GetRoomCoordinates, RollFirst, RollHighFirst, RollLimitedFirst, RollLimitedHighFirst, Roll, RollLimited, COLLISION_CheckMaskWithSizeXY, OBJECTS_CanPlaceObject, RollLimitedByMask"
+ ],
+ "functions_verified": [
+  "0x0000000140326270"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x74d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b71f513f3666aa5dcaaf654d4080886b8bb7660c9b863461b112b5f34f50b0ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:11:30",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:43:17",
+   "released": "2026-12-18 22:47:59",
+   "reason": "Full primaryCasket typedDeferredRoomSnapshot removes falseGS withoutflags,1706normalized/native1892;4sourceprobes incl actual64RNG+trueSeedunion inert. Full tables/Counts/Alloc10/collision/assert semantics retained, substantial lifetime/RA gap.",
+   "compiles": 4,
+   "distance": 1150,
+   "last_problem": "sub_0000000140326270: ours is 1713 bytes, the original is 1892",
+   "best": true
+  }
+ ]
+}
