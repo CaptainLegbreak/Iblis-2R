@@ -1,17 +1,12 @@
-#!/bin/bash
-# look.sh [SECONDS] : wait up to SECONDS for the next batch to end or the loop to stop, then show what changed: log, holds, unreviewed commits, table against my list
-W=${1:-0}; L=/home/claude/verify_loop.log; n=$(grep -c " matched, \|nothing to verify\|STOPPED\|rc=" $L); t=0
-while [ $t -lt $W ] && [ $(grep -c " matched, \|nothing to verify\|STOPPED\|rc=" $L) -eq $n ]; do sleep 5; t=$((t+5)); done
-date -u +%T; tail -${2:-5} $L; pgrep -f verify_loop.sh >/dev/null || echo "LOOP NOT RUNNING"
-cd /tmp/boardrepo; git fetch -q; git reset -q --hard origin/main
-git ls-tree -r HEAD tools Source/Include Source/Proto build/config.json build/toolchain.sha256 build/library_functions.json | grep -v 'Source/Include/D2R/Structs.h' | diff /home/claude/reviewed_guard.txt - | grep '^[<>]'
-python3 -I - <<'P'
-import json
-t=json.load(open('/tmp/boardrepo/build/ltcg_dropped_args.json'))['callees']; a=json.load(open('/home/claude/approved_args.json'))
-u=[k for k,v in t.items() if set(v['dropped'])-set(a.get(k,[]))]; n=[k[-9:] for k in a if set(a[k])-set((t.get(k) or {'dropped':[]})['dropped'])]
-if u: print('IN TABLE WITHOUT MY CHECK:',u)
-if n: print('passed, not in table yet:',n)
-h=json.load(open('/home/claude/held_now.json')); print('held:',len(h),dict(list(h.items())[:6]))
+# look.sh : one round's overview of what is new in the queue (counts, flags, forms that need a look)
+S=/home/claude/scripts; cd /tmp; git -C boardrepo pull -q; python3 -P -I $S/review.py /tmp/boardrepo /home/claude/judged.json 2>&1 | tail -1; python3 -P $S/groups.py
+python3 -P -I $S/vfields.py | grep -v "pn = &"; for f in emptyloop:2 restrict:7 barrier:2; do python3 -P -I $S/ctxflag.py ${f%:*} ${f#*:} | cut -c1-240; done
+python3 - <<'P'
+import json,re
+d=json.load(open('/home/claude/judged.json')); a=json.load(open('/tmp/boardrepo/docs/handoff/verifier/state/approved_args.json'))
+print('unpassed args',{(x['callee'],x['argument']-1,k) for k,v in d.items() for x in v['r'].get('ltcg') or [] if x['argument']-1 not in a.get(x['callee'],[])})
+for k,v in d.items():
+    if k!='140B580C0' and (v.get('warn') or v.get('two') or v.get('unrev') or v['r']['status']!='EQUAL' or 'selfstore' in str(v['flags'])): print('LOOK',k,v['r']['status'],v.get('warn'),v.get('two'),v.get('unrev'),[f for f in v['flags'] if f[0]=='selfstore'],v['r'].get('problems') if v['r']['status']!='EQUAL' else '')
 P
-python3 -I /home/claude/scripts/counts.py /tmp/boardrepo
-python3 -I /home/claude/scripts/regcheck.py /tmp/boardrepo HEAD
+python3 -P -I $S/oldback.py | cut -c1-300; (cd boardrepo/queue/submitted; grep -nE "non-original|trick|made up" */candidate.cpp | grep -v noalias | cut -c1-230 | head -40)
+sed -n '/^## Open/,/^## Answered/p' boardrepo/docs/handoff/verifier-requests.md | md5sum
