@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402D0290",
  "target": "D2GAME_PickupGold",
  "problems": [
@@ -47,5 +47,7 @@
    "last_problem": "D2GAME_PickupGold: ours is 597 bytes, the original is 617",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 08:01:23"
 }

@@ -30525,7 +30525,7 @@
 "0x0000000141C1DCD0": {
 "name": "g_0000000141C1DCD0",
 "proto": "void**",
-"source": "declarations in 102 unit(s)",
+"source": "declarations in 103 unit(s)",
 "text": "extern void** g_0000000141C1DCD0;"
 },
 "0x0000000141C1DCF8": {
@@ -37683,7 +37683,7 @@
 "0x0000000141C37720": {
 "name": "g_0000000141C37720",
 "proto": "Row_140E844A0[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern Row_140E844A0 g_0000000141C37720[];"
 },
 "0x0000000141C37780": {
@@ -37715,6 +37715,12 @@
 "proto": "Entry_140F7F8C0[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern Entry_140F7F8C0 g_0000000141C37838[];"
+},
+"0x0000000141C37880": {
+"name": "g_0000000141C37880",
+"proto": "Row_140E844A0[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern Row_140E844A0 g_0000000141C37880[];"
 },
 "0x0000000141C378E0": {
 "name": "g_0000000141C378E0",
@@ -38703,7 +38709,7 @@
 "0x0000000141C48F60": {
 "name": "g_0000000141C48F60",
 "proto": "int",
-"source": "declarations in 407 unit(s)",
+"source": "declarations in 409 unit(s)",
 "text": "extern int g_0000000141C48F60;"
 },
 "0x0000000141C48F70": {
@@ -70161,7 +70167,7 @@
 "0x0000000141E75CBC": {
 "name": "g_0000000141E75CBC",
 "proto": "int",
-"source": "declarations in 42 unit(s)",
+"source": "declarations in 44 unit(s)",
 "text": "extern int g_0000000141E75CBC;"
 },
 "0x0000000141E76758": {
@@ -128987,8 +128993,8 @@
 "0x00000001402D0290": {
 "name": "D2GAME_PickupGold",
 "proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*)",
-"source": "declarations in 1 unit(s)",
-"text": "void D2GAME_PickupGold(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);"
+"source": "definition in 0x00000001402D0290",
+"text": "void D2GAME_PickupGold(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pGoldPile);"
 },
 "0x00000001402D0B00": {
 "name": "ITEMMODE_AddScrollToMatchingBook",
@@ -205220,6 +205226,12 @@
 "source": "definition in 0x0000000140907C40",
 "text": "void* sub_0000000140907C40(Array_0000000140907C40* pThis, unsigned long long nRequired);"
 },
+"0x0000000140907CB0": {
+"name": "Vector_140907CB0::operator=",
+"proto": "Vector_140907CB0&(Vector_140907CB0 const&)",
+"source": "definition in 0x0000000140907CB0",
+"text": "Vector_140907CB0& Vector_140907CB0::operator=(const Vector_140907CB0& tOther);"
+},
 "0x0000000140908060": {
 "name": "Vector_140908060::operator=",
 "proto": "Vector_140908060&(Vector_140908060 const&)",
@@ -205267,6 +205279,12 @@
 "proto": "void(Array_140908F10*)",
 "source": "definition in 0x0000000140908F10",
 "text": "void sub_0000000140908F10(Array_140908F10* pArray);"
+},
+"0x0000000140908FA0": {
+"name": "operator=",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000140909440": {
 "name": "Assign_140909440",
@@ -263864,6 +263882,12 @@
 "source": "definition in 0x0000000140F61D00",
 "text": "int sub_0000000140F61D00(void* pA, void* pB, void* pC, Desc_140F61D00* pDesc);"
 },
+"0x0000000140F61DA0": {
+"name": "sub_0000000140F61DA0",
+"proto": "void(View const&,Provider*,View const&,Stream const*)",
+"source": "definition in 0x0000000140F61DA0",
+"text": "void sub_0000000140F61DA0(const View& tOut, Provider* pProvider, const View& tPositions, const Stream* pStream);"
+},
 "0x0000000140F62190": {
 "name": "sub_0000000140F62190",
 "proto": "void*(void*,void*,void*,void*,void*)",
@@ -263875,6 +263899,12 @@
 "proto": "void*(void*,void*,void*,void*)",
 "source": "definition in 0x0000000140F62580",
 "text": "void* sub_0000000140F62580(void* a1, void* a2, void* a3, void* a4);"
+},
+"0x0000000140F625A0": {
+"name": "sub_0000000140F625A0",
+"proto": "void(View const&,Provider*,View const&,Stream const*)",
+"source": "definition in 0x0000000140F625A0",
+"text": "void sub_0000000140F625A0(const View& tOut, Provider* pProvider, const View& tPositions, const Stream* pStream);"
 },
 "0x0000000140F62990": {
 "name": "sub_0000000140F62990",
@@ -264610,9 +264640,9 @@
 },
 "0x0000000140F88ED0": {
 "name": "sub_0000000140F88ED0",
-"proto": "void()",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140F88ED0();"
+"proto": "void(Stream_140F88ED0 const<unsigned int>*,Stream_140F88ED0 const<Pair_140F88ED0>*)",
+"source": "definition in 0x0000000140F88ED0",
+"text": "void sub_0000000140F88ED0(const Stream_140F88ED0<unsigned int>* pOut, const Stream_140F88ED0<const Pair_140F88ED0>* pIn);"
 },
 "0x0000000140F890B0": {
 "name": "sub_0000000140F890B0",

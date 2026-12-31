@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F625A0",
  "target": "sub_0000000140F625A0",
  "problems": [
@@ -108,5 +108,7 @@
     }
    ]
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 08:01:23"
 }
