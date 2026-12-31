@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": 1001,
   "last_problem": "sub_00000001401A1730: ours is 281 bytes, the original is 280"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:31:29Z",
+  "released": "2026-12-31 12:57:56Z",
+  "reason": "Every instruction right but one swap: the original keeps the action hash and the binding pointer in rbx and the zero/index in edi, ours the other way round (and the alignment padding that follows from it; a nullptr for the dropped second argument of 0x14012A490 goes with its body in the unit). Message as a class with a constructor and Finish() (as in 0x14012A490) plus an index loop gives everything else. Tried the bodies of 0x14005FAB0 (makes it worse), 0x1405E7EA0, 0x14012A190, 0x14012A490, 14 loop shapes, inline finders, a table class, index types, fastwalk 3,500.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001401A1730: ours is 267 bytes, the original is 280"
  }
 ]

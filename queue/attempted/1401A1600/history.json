@@ -19,5 +19,15 @@
   "compiles": 14,
   "distance": 1003,
   "last_problem": "sub_00000001401A1600: ours is 299 bytes, the original is 296"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:31:29Z",
+  "released": "2026-12-31 12:57:56Z",
+  "reason": "Twin of 0x1401A1730, same rbx/rdi swap; Message with Finish() that returns the UI pointer (as in 0x14012A490) gives the reread of g_0000000141E076A8 in rcx. See 0x1401A1730 for what was tried.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_00000001401A1600: ours is 283 bytes, the original is 296"
  }
 ]
