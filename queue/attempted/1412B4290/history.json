@@ -50,5 +50,15 @@
   "compiles": 32,
   "distance": 3,
   "last_problem": "sub_00000001412B4290: 8 byte(s) differ, first at +0x29: ours 8b 43 08 48 89 7c 24 40 / original 48 89 7c 24 40 8b 43 08"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:35:25Z",
+  "released": "2026-12-31 12:38:13Z",
+  "reason": "all equal but the order of the rdi save and the first read of the use count (the original saves first). The sibling 0x1412A54C0 got it with _ReadWriteBarrier, which isn't allowed now; memory orders, loops and count types tried (2r-l34k)",
+  "compiles": 2,
+  "distance": 8,
+  "last_problem": "sub_00000001412B4290: 8 byte(s) differ, first at +0x29: ours 8b 43 08 48 89 7c 24 40 / original 48 89 7c 24 40 8b 43 08"
  }
 ]
