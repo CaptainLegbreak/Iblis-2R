@@ -7099,3 +7099,19 @@ From 24 functions of the particle library (0x140F61DA0 to 0x140F68230) and the n
 - **The original keeps a value it read across a call:** it saw the callee's body and knew that it writes no memory. A copy of the matched callee as `static __declspec(noinline)`, with its address above it, does the same (0x14020BB00 and 0x14020B870 in 0x14035FD60, 0x14032BC10 in 0x1403D0480).
 - `std::find_if` with a lambda that captures the key by reference replaces a hand-written loop where the original's looks odd (0x1404BB670).
 
+
+## Index and step in a product, slots of temporaries, and a population search (2r-l31k, 2026-12-31, second round)
+
+From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 bytes, turns a vector by a quaternion). Both sources are in `queue/submitted`.
+
+- **`mov eax, step; imul eax, i` against `mov eax, i; imul eax, step`**: what decides is which variable is older. An index declared at the top of the function (`int k;`, then
+  `for (k = 0; ...)`) comes second in every loop below, one declared in its `for` comes first. A step that is chosen (`n ? 12 : 0`) counts as new, because it is a temporary; `unsigned int nStep = 0; if (n) nStep = 12;` is as old as its declaration.
+- **`sbb; and 0Ch` with the count beside it in `cmove`**: `unsigned int nTimes = nHere; if (nStride == 0) nTimes = 1;` puts the address computation before the choice, a conditional expression in the constructor's arguments puts it after.
+- **Frame slots of 12-byte results in program order**: they are temporaries (`(Vector3*)&Loose()`, with `Loose() {}` so that nothing is zeroed). Named locals are grouped by where they are used.
+- **`load a; mulss b` for all three components**: write one operand as a typed view (`tFrom[k]`) and the other as plain arithmetic on the array (`*(const Vector3*)((char*)aValues + nStep * k)`). With two views or two references the operands swap.
+- **A result pointer that may alias the input** (`Vector3* Rotate(const Quat*, Vector3* pOut, const Vector3*)`, returning `pOut`) keeps the input's y and z in registers; a result by value reads them from memory again.
+  The place in memory of x, y and z is never read in one go here: local copies for y and z, x where it falls.
+- **A callee whose registers the caller relies on must be in the unit, and equal**: the loop index of 0x140F60C70 lives in r9 over the call of 0x140F67F20.
+- **When only registers differ in a function without branches, search over the order of the statements and over references to locals together, with a population.** Single steps (`fastwalk`) stopped at 29 of 69 lines;
+  keeping the best 25 sources of each round, changing one to three things at a time and starting again when nothing improves, went to 0 in about 7,000 compiles (three minutes). Statements like `float x = a * b;`
+  one to a line, with their dependencies, are all it needs. The result is then cut back by hand: about half of the references were not needed.
