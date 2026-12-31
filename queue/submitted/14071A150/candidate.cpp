@@ -50,7 +50,8 @@ inline void Add(InlineIntArray_1407116A0* p, int n) { sub_00000001407116A0(p, &n
 void sub_000000014071A150(const HeightField_14071A150* pField, InlineIntArray_1407116A0* pTriangles, const Bounds_14071A150* pBounds, unsigned short nFlags)
 {
     // non-original: nothing here reads the last parameter, in the Debug build neither, yet the image stores it to its home slot.
-    nFlags = nFlags;
+    unsigned short nUnused = nFlags;
+    (void)nUnused;
     const __m128 vLower = pBounds->vLower;
     const __m128 vUpper = pBounds->vUpper;
     const int nColumn0 = (int)floorf(GetX(vLower) / pField->fCellSize);
