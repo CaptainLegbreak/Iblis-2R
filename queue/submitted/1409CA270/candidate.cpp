@@ -207,7 +207,11 @@ struct Array_1409CA270
     void* pData;
     unsigned long long nCount;
     unsigned long long nCapacity;
-    Array_1409CA270() : pData(nullptr), nCount(0), nCapacity(0) {}
+    Array_1409CA270() : pData(nullptr), nCount(0), nCapacity(0)
+    {
+        // non-original: a loop that runs once and does nothing, it only settles the order of the stores
+        for (int nOnce = 1; nOnce; --nOnce) {}
+    }
 };
 
 struct Range_1409CA270
@@ -251,7 +255,7 @@ struct GraphicsQueue_1409CA270 : CmdQueueBase_1409CA270
         nD4 = 0;
     }
 
-    Error_1409D5910 sub_00000001409D5C20(const QueueDesc_1409CA270* pDesc);   // 0x00000001409D5C20
+    Error_1409D5910 Start(const QueueDesc_1409CA270* pDesc);   // 0x00000001409D5C20
     // iblis: differs this unit's own view of the same queue
 };
 
@@ -430,7 +434,7 @@ Error_1409D5910 Device_1409CA270::CreateQueues(unsigned int nQueues, const Queue
     for (unsigned int i = 0; i < nGraphicsQueues; ++i)
     {
         GraphicsQueue_1409CA270* pQueue = new (&pGraphicsQueues[i]) GraphicsQueue_1409CA270(pBase, this);
-        Error_1409D5910 tError = pQueue->sub_00000001409D5C20(apGraphics[i]);
+        Error_1409D5910 tError = pQueue->Start(apGraphics[i]);
         if (tError.nCode)
             return tError;
     }
