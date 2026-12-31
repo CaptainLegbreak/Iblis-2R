@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-__declspec(noalias) IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // A growable array; the top bit of the capacity is set while the memory is not its own.
 struct Array_14015FBC0
@@ -35,10 +35,15 @@ struct TradeState_14015FBC0
     bool bChanged;                          // 0x02
 };
 
+// non-original: noalias on the three calls that get the address of a local. Link-time code generation knew that they don't keep it,
+// which is why the original can leave with a jump.
 __declspec(noalias) void sub_000000014015C610(Array_14015FBC0* pItems);   // 0x000000014015C610
+// iblis: differs the same record under this unit's own type name
 __declspec(noalias) bool sub_000000014015BA30(TradeState_14015FBC0* pState, Array_14015FBC0* pItems);   // 0x000000014015BA30
-__declspec(noalias) void sub_000000014015B990();   // 0x000000014015B990
+// iblis: differs the same record under this unit's own type name
+bool sub_000000014015B990();   // 0x000000014015B990
 __declspec(noalias) void sub_00000001400DCEF0(void*, unsigned long long, bool*);   // 0x00000001400DCEF0
+// iblis: differs the same record under this unit's own type name
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
 extern int g_0000000141DEBE34;   // 0x0000000141DEBE34
 
@@ -52,27 +57,45 @@ struct Unit
     unsigned char tableIndex;               // 0x1BD
 };
 
-Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int GetTotal(StatList*, int, StatRecord*); // 0x000000014020BB70
-extern int g_0000000141DD2314;   // 0x0000000141DD2314
-extern unsigned int g_0000000141DEBE3C;   // 0x0000000141DEBE3C
+extern int g_PlayerIndex;   // 0x0000000141DD2314
+extern int g_0000000141DEBE3C;   // 0x0000000141DEBE3C
+
+// The value of the unit's gold stat, or 0 without one.
+inline unsigned int GetGold(Unit* pUnit)
+{
+    StatList* const pStats = pUnit->stats;
+    if (!pStats)
+        return 0;
+    StatRecord* const pRecord = sub_00000001400DD5D0(pUnit->tableIndex, 14);
+    if (!pRecord)
+        return 0;
+    return GetTotal(pStats, 14 << 16, pRecord);
+}
+
+inline unsigned int GetGoldOrNone(Unit* pUnit)
+{
+    if (!pUnit)
+        return 0;
+    return GetGold(pUnit);
+}
+
+// The wanted amount, but no more than the unit has.
+inline unsigned int CapGold(Unit* pUnit, unsigned int nWanted)
+{
+    const unsigned int nHas = GetGoldOrNone(pUnit);
+    if (nWanted >= nHas)
+        return nHas;
+    return nWanted;
+}
 
 // 0x000000014015FBC0
 void sub_000000014015FBC0(unsigned int nGold)
 {
-    unsigned int nAmount = 0;
-    Unit* pPlayer = sub_000000014006B290(g_0000000141DD2314);
-    if (pPlayer && pPlayer->stats)
-    {
-        StatRecord* pRecord = sub_00000001400DD5D0(pPlayer->tableIndex, 14);
-        if (pRecord)
-        {
-            nAmount = GetTotal(pPlayer->stats, 14 << 16, pRecord);
-            if (nGold < nAmount)
-                nAmount = nGold;
-        }
-    }
+    const unsigned int& nWanted = nGold;
+    const unsigned int& nAmount = CapGold(sub_000000014006B290(g_PlayerIndex), nWanted);
     g_0000000141DEBE3C = nAmount;
 
     TradeState_14015FBC0 tState;
