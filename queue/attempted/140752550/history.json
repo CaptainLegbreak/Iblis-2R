@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140752550: ours is 228 bytes, the original is 221",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:35:14Z",
+  "released": "2026-12-31 11:35:19Z",
+  "reason": "every instruction equal, frame 0x10 bytes too small: the original has 16 unused bytes at [rsp+20h] under the name view. With two scoped views (block, then a second one) the frame is right but the first view lies at 0x20 instead of 0x30. Tried by-value, by-reference and copying helpers, Make(), operator= forms (2r-l34k)",
+  "compiles": 83,
+  "distance": 3,
+  "last_problem": "sub_0000000140752550: 17 byte(s) differ, first at +0x9: ours 50 01 00 00 48 8b 05 00 / original 60 01 00 00 48 8b 05 14",
+  "best": true
  }
 ]
