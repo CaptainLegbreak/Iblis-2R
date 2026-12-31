@@ -9,5 +9,15 @@
   "distance": 22,
   "last_problem": "??_GObject_140F6BA80@@UEAAPEAXI@Z: 22 byte(s) differ, first at +0x5: ours 40 48 89 6c 24 50 48 8d / original 50 48 89 6c 24 60 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:45:05Z",
+  "released": "2026-12-31 11:47:50Z",
+  "reason": "equal but for the frame: the image keeps rdi and r14 in the frame and leaves the home slots +68 and +78 empty (two temporaries of 8 bytes that vanish); entt sink shapes and references tried",
+  "compiles": 4,
+  "distance": 22,
+  "last_problem": "??_GObject_140F6BA80@@UEAAPEAXI@Z+0x63: sub_00000001402DCFB0 is marked 0x1402dcfb0 but the original uses 0x17942462f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); lo"
  }
 ]
