@@ -58,7 +58,7 @@ struct Block_14103F330
 {
     const void* pVtbl;
     void Destroy(int nFlags) { (*(void (**)(void*, int))pVtbl)(this, nFlags); }
-    volatile long nRefs;                    // the count that lock inc (0x1410BFD2A) and lock xadd (0x1410BFD99) change
+    volatile long nRefs;                    // the count; the game changes it with lock inc at 0x14103F3B6
     long nWeaks;
     unsigned char* pPayload;
     unsigned int nSize;
