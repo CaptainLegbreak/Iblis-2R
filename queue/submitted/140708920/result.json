@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140708920",
+ "target": "sub_0000000140708920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_1406EA7D0::bcDot3, dbg_141110BB0::sub_0000000141110BB0, dbg_141110BF0::sub_0000000141110BF0, dbg_141123A60::sub_0000000141123A60, dbg_1414DCC20::sub_00000001414DCC20, dbg_1406EA8B0::bcGetX, dbg_1414E7350::bcDot3, dbg_1414E7350::bcGetX, dbg_1414E7350::bcIsZeroSafe3, dbg_141804650::dmGT, dbg_141805E40::sub_0000000141805E40, bcDot3, sub_0000000141110BB0, sub_0000000141110BF0, sub_0000000141123A60, sub_00000001414DCC20, bcIsZeroSafe3, dmGT, sub_0000000141805E40"
+ ],
+ "functions_verified": [
+  "0x0000000140708920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "85be29eaf941425c0013ff2dd6f3beb489cea920de3f66824af4a60c665af66c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:46:40",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:48:43",
+   "released": "2026-12-20 22:50:34",
+   "reason": "session time cutoff: not attempted",
+   "compiles": 3,
+   "distance": 1367,
+   "last_problem": "sub_0000000140708920: ours is 3 bytes, the original is 370",
+   "best": true
+  }
+ ]
+}
