@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:05:23Z",
+  "released": "2026-12-31 07:59:17Z",
+  "reason": "the parsing loop is right, registers differ",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_000000014075C880: ours is 580 bytes, the original is 585",
+  "best": true
+ }
+]
