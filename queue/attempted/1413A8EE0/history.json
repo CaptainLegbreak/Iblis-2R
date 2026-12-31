@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:48:46Z",
+  "released": "2026-12-31 12:56:42Z",
+  "reason": "solved but waits for the owner: the image has this ICU function (ultag_parse) unoptimized, so it needs #pragma optimize(\"\", off), which AGENTS.md forbids without the owner. As C (iblis: lang:c) with it every byte is equal: docs/handoff/lane42/waiting/1413A8EE0.cpp",
+  "compiles": 2,
+  "distance": 2357,
+  "last_problem": "sub_00000001413A8EE0: ours is 1596 bytes, the original is 2953",
+  "best": true
+ }
+]
