@@ -7133,3 +7133,15 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
   (the pool's before the registry's, or C2908); `assure<T>` and the sparse set's `emplace` declared with their addresses.
 - **A default that is copied into a component as two vectors** needs one constexpr struct (`Box tThird = kEmptyBox;`); two vector constants give the xmm registers in the other order (0x1404EDE50).
 - **A `static __declspec(noinline)` copy of a matched callee** lets the caller keep values in r11 and the like; a non-static one does not (0x140589C20).
+
+## Debug-build drafts that were close but stuck (2r-l35k, 2026-12-31)
+
+- **Mark every callee of a stuck draft `__declspec(noalias)` and every global whose address nothing takes `static`, then take the marks away one by one while it stays equal.**
+  The link had the bodies and saw what each call changes; a unit compiled alone reloads everything after a call. Of 1,298 drafts under the climb's reach this brought 219 closer by
+  more than five instructions and made eleven equal at once (0x14065B8C0 from 37 off, 0x140708920 from 75, 0x14038EDB0 from 90, 0x140088610 from 40). One mark is enough in nearly all of
+  them. Label it: noalias "because the link had the body", static "nothing takes this global's address". An `extern T g[]` or a class that is only declared can't be `static`.
+- **A load placed before a store through a pointer** (`mov rax,[g]` before `mov [rbx+8],r8d`, the allocator's hook in every growing array) is the same thing: make the global `static` (0x1406F2F60).
+- **`call [rax+8]` where ours loads the pointer into r9 first**: the call has to be a virtual one, not a call through a pointer that a cast read from the table.
+- **A 16-byte struct built in a `char b_[]` buffer and passed by value** needs `alignas(16)` on the buffer: `movaps`/`movdqa` for our `movups`/`movaps` (0x14013EE60).
+- **A known body in the unit isn't always better than an extern declaration**: a draft with a hand-written `volatile` in a callee's body was equal without that body (0x1400C7980, 0x140AC46C0).
+- **An unused result or a missing return in the Debug source**: when every caller jumps to the function and ignores rax, it is `void` (0x14038EDB0).
