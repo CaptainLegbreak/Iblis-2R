@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140179520",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, Counts_140179520::Release, Visit_140179520::operator(), entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::each, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::end, UComponent_140179520::?$vector::operator[], entt::W4entity::?$basic_view::iterable_view::iterable_view, entt::W4entity::?$basic_view::iterable_view::begin, entt::W4entity::?$basic_view::iterable_view::end, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator!=, UComponent_140179520::V?$storage_iterator::?$tuple::?$tuple, UComponent_140179520::?$storage_iterator::?$storage_iterator, UComponent_140179520::?$storage_iterator::operator++, UComponent_140179520::?$storage_iterator::operator->, UComponent_140179520::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, apply, forward, forward, _Apply_impl, get, get, invoke, get, get, get, get, ?0W4entity, ?0$$V, get, forward, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0U_Exact_args_t, forward, ?0AEBW4entity, forward, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEAUComponent_140179520, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0AEAV?$storage_iterator"
+ ],
+ "functions_verified": [
+  "0x0000000140179520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2215ff168ff77e53c3b898fd17b283d69d26448c62ef59b34798c8f6322ee6fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:11:17",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:30:23Z",
+   "released": "2026-12-22 21:39:15",
+   "reason": "Twin element sweep, same callee 1405DC830: 1401793A0 uses element size 0x80 (shl 7) and slot [rdi-0x80]/[rdi-0x78]; 140179520 uses 0x110 (imul) and slot [rdi-0x110]/[rdi-0x108].",
+   "best": true,
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
