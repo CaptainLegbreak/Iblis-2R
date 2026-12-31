@@ -6984,3 +6984,17 @@ From pcre_exec (0x14125FAE0), pcre_compile2 (0x141250D50), compile_char1_matchin
 - **Padding before a loop** is only made when it takes 8 bytes or less. So an argument setup that the link removed (`mov r9d, n`) shifts it: don't chase nops before every setup is accounted for.
 - **Search**: `sa.py` (anneals over empty loops, noalias and `__restrict`), `ms.py` (over which callees are bodies, prototypes or inlined), `mn.py` (shrinks a solution), `ex2.py` (every single change, by score). Compare with registers masked first,
   then plainly: the masked score hides swapped bases.
+
+## Hash map emplace, and what the original knew about its callees (2r-l38k, 2026-12-31)
+Fourteen functions that several chats had left at "this and the link swap registers" (0x140C68450 and its five twins, 0x140142FB0, 0x1401569D0, 0x140762560, 0x140C685F0, 0x14011B300, 0x14011B4F0, 0x140085CA0, 0x1407DAC90) came
+right together. The swap was never the problem; two facts were missing that link-time code generation had:
+- **The text hash 0x14005F960 writes nothing.** Declare it `__declspec(noalias) unsigned long long sub_...(unsigned long long pKey, unsigned long long nLength);` with a differs line. With a pointer parameter noalias still allows
+  writes through it, so the key has to be an integer there. The sign in the original: members of the map read *before* a branch whose one side calls the hash (`call grow; mov rbx,[rdi]; mov rdi,[rdi+8]; test al,al`), although the
+  source reads them after it, in `ppBuckets + nBuckets`. Copies of the members in locals look the same but weigh less, and `this` lands in another register.
+- **`memcmp` stays the compiler's own function** (no `#pragma function(memcmp)`). Then the key's text pointer is a value that lives through the search loop. The compiler gives it a callee-saved register and then reads it from memory
+  after all: **a callee-saved register that is pushed and popped but never used**. If the original has one, look for a value whose memory can't change, not for an unused local.
+- **Which part of the compare counts**: the shorter length by value, `CompareText(const char*, const size&, const char*, const size&)`, `== 0` in a second helper that takes references. `cmp ebp,esi` instead of `mov eax,ebp; sub eax,esi`
+  is `(int)nLeft == (int)nRight` or a result variable that starts at 0.
+- **The pair's address as a local** (`Pair* const pPair = &pNew->tPair;`, used for the key everywhere, while the node's destructor runs on the node) fits all of them, whether the original keeps it in a register or folds it.
+- **Two register orders in one family**: write one template for all members, solved ones included, and keep only the choices that fit every solved one. That shows which choices are free and which facts are missing.
+- **A constant argument** (every caller passes the same name): copy the unused parameter into a local, or its home slot isn't free for the spilled bucket.
