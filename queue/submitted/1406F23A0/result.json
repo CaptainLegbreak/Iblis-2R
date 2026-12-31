@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406F23A0",
+ "target": "sub_00000001406F23A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cross, Rotate, GetWorld, IsFinite3, SplatX, DotScalar, Dot, Length, IsGreater, InverseRotate, Transform3, Limit, Add, ApplyImpulse, ItemAt"
+ ],
+ "functions_verified": [
+  "0x00000001406F23A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd8",
+   "callee": "0x00000001406F1C60",
+   "name": "sub_00000001406F1C60",
+   "argument": 3,
+   "removed": "mov r8b, 1",
+   "bytes": "41b001"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6fd91c9603cca10ccc4008cd551193fc31cdb88bb6d49211bb714442163a5e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:54:35",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:43:55Z",
+   "released": "2026-12-31 01:11:36Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
