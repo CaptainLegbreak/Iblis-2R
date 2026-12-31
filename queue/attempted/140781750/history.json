@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:50:44Z",
+  "released": "2026-12-31 06:47:14Z",
+  "reason": "6 off, all register names in the first search loop: the pointer to the elements is rcx here and r8 in the original (or the reverse of its neighbour). 120 forms of the loop tried. Near source: docs/handoff/lane38b/140781750.near.cpp",
+  "compiles": 8,
+  "distance": 11,
+  "last_problem": "Layout_140781750::CountSpaces: 11 byte(s) differ, first at +0x95: ours 4c 8b 47 48 eb 08 4c 8d / original 48 8b 4f 48 eb 08 48 8d",
+  "best": true
+ }
+]
