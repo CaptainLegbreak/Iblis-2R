@@ -29,21 +29,23 @@ struct BodyLocChance_1D298D8
 extern GridInfo g_GridInfo;   // 0x00000001418A6950
 extern BodyLocChance_1D298D8 g_0000000141C3A6B8[7];   // 0x0000000141C3A6B8
 
-void* Weapon(void* pUnit);   // 0x000000014023B720
+void* PLAYER_GetWeaponForSkill(void* pUnit);   // 0x000000014023B720
+// iblis: differs the same record under this unit's own type name
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 Grid* INVENTORY_GetGrid(Inventory* pInventory, size_t nIndex, const Info* pInfo);   // 0x000000014023E110
-int IsA(void* pItem, int nType);   // 0x000000014022CD00
-void sub_00000001402E4550(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem);   // 0x00000001402E4550
+int ITEMSIsA(void* pItem, int nType);   // 0x000000014022CD00
+// iblis: differs the same record under this unit's own type name
+void ITEMS_UpdateDurability(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem);   // 0x00000001402E4550
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    unsigned long long lSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nHighSeed = static_cast<unsigned int>(lSeed >> 32);
-    pSeed->nLowSeed = static_cast<unsigned int>(lSeed);
-    return static_cast<unsigned int>(lSeed);
+    unsigned long long nNew = pSeed->nLowSeed * 0x6AC690C5ull + pSeed->nHighSeed;
+    pSeed->nHighSeed = (unsigned int)(nNew >> 32);
+    pSeed->nLowSeed = (unsigned int)nNew;
+    return (unsigned int)nNew;
 }
 
-inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, const int& nMax)
 {
     if (nMax <= 0)
         return 0;
@@ -70,9 +72,9 @@ void sub_000000014034FA40(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* 
 {
     if (pAttacker && pAttacker->dwUnitType == 0)
     {
-        D2UnitStrc* pWeapon = (D2UnitStrc*)Weapon(pAttacker);
+        D2UnitStrc* pWeapon = (D2UnitStrc*)PLAYER_GetWeaponForSkill(pAttacker);
         if (pWeapon)
-            sub_00000001402E4550(pGame, pAttacker, pWeapon);
+            ITEMS_UpdateDurability(pGame, pAttacker, pWeapon);
     }
 
     if (!pDefender || pDefender->dwUnitType != 0)
@@ -86,10 +88,10 @@ void sub_000000014034FA40(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* 
     for (int i = 0; i < 7; ++i)
     {
         D2UnitStrc* pItem = INVENTORY_GetItemFromBodyLoc(pInventory, g_0000000141C3A6B8[i].nBodyLoc);
-        if (pItem && IsA(pItem, 50))
+        if (pItem && ITEMSIsA(pItem, 50))
         {
-            nTotal += g_0000000141C3A6B8[i].nChance;
             apItems[i] = pItem;
+            nTotal += g_0000000141C3A6B8[i].nChance;
         }
     }
 
@@ -104,7 +106,7 @@ void sub_000000014034FA40(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* 
             {
                 if (nRoll < g_0000000141C3A6B8[nIndex].nChance)
                 {
-                    sub_00000001402E4550(pGame, pDefender, pItem);
+                    ITEMS_UpdateDurability(pGame, pDefender, pItem);
                     break;
                 }
                 nRoll -= g_0000000141C3A6B8[nIndex].nChance;

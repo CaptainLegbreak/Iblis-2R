@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014034FA40",
+ "target": "sub_000000014034FA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, INVENTORY_GetItemFromBodyLoc"
+ ],
+ "functions_verified": [
+  "0x000000014034FA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c4fa5055e6e372290d8ab575672d84b70efba309a1869d0fe2244f8e764d301e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:59:48",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 13,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-24 01:19:46Z",
+   "released": "2026-12-24 01:30:26Z",
+   "reason": "register choice in the last loop: roll in ecx, index in r9d, item in r8 in the original; r8, ecx, r9 here",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_000000014034FA40: ours is 498 bytes, the original is 496",
+   "best": true
+  }
+ ]
+}
