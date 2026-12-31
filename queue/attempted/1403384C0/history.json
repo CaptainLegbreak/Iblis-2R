@@ -30,5 +30,15 @@
   "distance": 1,
   "last_problem": "sub_00000001403384C0: ours is 380 bytes, the original is 381",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:22:50Z",
+  "released": "2026-12-31 13:20:23Z",
+  "reason": "1 places differ; gone over in all of today's whole-tree passes (see MATCHING_LESSONS, 2r-l34k 2026-12-31) without a hit",
+  "compiles": 4,
+  "distance": 1,
+  "last_problem": "sub_00000001403384C0: 1 byte(s) differ, first at +0xb7: ours 7e 4e 48 8b bb 88 00 00 / original 74 4e 48 8b bb 88 00 00"
  }
 ]
