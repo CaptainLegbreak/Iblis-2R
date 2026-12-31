@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014071AF00",
+ "target": "sub_000000014071AF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, callee::Proxy_14071DED0::Proxy_14071DED0, callee::Proxy_14071DED0::Set, callee::CastPair_14071DED0::CastPair_14071DED0, ??__Eg_0000000141578420@callee@@YAXXZ, ??__Eg_0000000141578400@callee@@YAXXZ, callee::CastHit_14071DED0::CastHit_14071DED0, callee::Splat, callee::SplatX, callee::DotScalar, callee::Dot, callee::Cross, callee::Negate, callee::Sub, callee::Min3, callee::IsLess, callee::IsLessOrEqual, callee::Normalize, callee::TripleProduct, Pair_14071AF00::Pair_14071AF00, Pair_14071AF00::Clear, Triangle_14071DED0::Triangle_14071DED0, CastResult_14071DED0::CastResult_14071DED0, HeightField_14071AF00::GetHeight, Add, Sub, Mul, Yzx, Zxy, Cross, Abs, VectorSet, Overlaps, GetCenter, GetHalfSize, AnyGreater3, SupportAcross"
+ ],
+ "functions_verified": [
+  "0x000000014071AF00",
+  "0x000000014071DED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d2936f42c60708442286e73fa2eb1b8ef20e2f7dcea834eb7f7594009292cb39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:16:22",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
