@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:34:14Z",
+  "released": "2026-12-31 02:34:29Z",
+  "reason": "4 instructions: the same lea operand order as 0x140E40170, and the first multiply in one of five packed copies starts from m, ours from C0. Same template as 0x140E3ABD0, 0x140E45D80, 0x140E4C040, 0x140E3A7E0, 0x140E3F960 (submitted): PopcornFX log over a stream.",
+  "compiles": 1,
+  "distance": 37,
+  "last_problem": "sub_0000000140E3A470: 37 byte(s) differ, first at +0x31: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0",
+  "best": true
+ }
+]
