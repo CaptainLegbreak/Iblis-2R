@@ -11,7 +11,7 @@ sys.path.insert(0,os.path.join(ROOT_,'tools'))
 os.chdir(ROOT_)
 from common import *
 import pgo,capstone,multiprocessing as mp
-TMP=os.path.join(tempfile.gettempdir(),'iblis_sweep')
+TMP=os.path.join(tempfile.gettempdir(),'iblis_sweep','%d'%os.getpid())
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64)
 def norm(code):
     r=[]
