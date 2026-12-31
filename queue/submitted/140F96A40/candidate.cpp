@@ -5,6 +5,16 @@
 
 void sub_0000000140794DB0(void* pData, const void* pValue, unsigned int nCount, unsigned int nSize);   // 0x0000000140794DB0
 
+// The array's iterator: a pointer in a class of its own, as the original's container has it.
+template <class T>
+struct ArrayIterator
+{
+    T* p;
+    ArrayIterator(T* pItem) : p(pItem) {}
+    T& operator*() const { return *p; }
+    ArrayIterator& operator++() { ++p; return *this; }
+    bool operator!=(const ArrayIterator& tOther) const { return p != tOther.p; }
+};
 struct Attribute_140F96A40
 {
     char* pData;                            // 0x00
@@ -31,8 +41,8 @@ struct Targets_140F96A40
     Target_140F96A40* pData;                // 0x00
     unsigned int nCount;                    // 0x08
 
-    const Target_140F96A40* begin() const { return pData; }
-    const Target_140F96A40* end() const { return pData + nCount; }
+    ArrayIterator<const Target_140F96A40> begin() const { return pData; }
+    ArrayIterator<const Target_140F96A40> end() const { return pData + nCount; }
 };
 
 struct Source_140F96A40
@@ -51,7 +61,8 @@ void Source_140F96A40::sub_0000000140F96A40(const Targets_140F96A40* pTargets, u
     for (const Target_140F96A40& tTarget : *pTargets)
     {
         const Target_140F96A40* pTarget = &tTarget;
-        unsigned int nCount = pTarget->nCount;
+        const unsigned int nTotal = pTarget->nCount;
+        const unsigned int& nCount = nTotal;
         const Attribute_140F96A40& tAttr = pTarget->pStream->pAttributes[nAttribute];
         if (tAttr.pData)
         {
@@ -59,7 +70,7 @@ void Source_140F96A40::sub_0000000140F96A40(const Targets_140F96A40* pTargets, u
             char* pDest = tAttr.pData + nSize * pTarget->nFirst;
             if (!nStride)
                 sub_0000000140794DB0(pDest, pData, nCount, nSize);
-            else if (nStride == nSize)
+            else if (nSize == nStride)
                 memcpy(pDest, pData + nStride * nOffset, nSize * nCount);
             else
                 memset(pDest, 0, nSize * nCount);
