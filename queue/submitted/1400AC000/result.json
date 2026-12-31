@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400AC000",
+ "target": "sub_00000001400AC000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsType"
+ ],
+ "functions_verified": [
+  "0x00000001400AC000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "73cacd4d580416a996215af1736e264d3441c5c2266b242b04ceb57bf0c028bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:57:50",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 15,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:01:20",
+   "released": "2026-12-17 02:07:23",
+   "reason": "181 vs 186 bytes: original re-tests pSource and compares nType from memory twice (cmp [rax],7 / test rax / cmp [rax],5) and uses mov edx,-1; else-if, helper and direct-read forms all CSE them",
+   "compiles": 14,
+   "distance": 1003,
+   "last_problem": "sub_00000001400AC000: ours is 183 bytes, the original is 186",
+   "best": true
+  }
+ ]
+}
