@@ -6,6 +6,7 @@ struct Allocator_141C1DCD0
         void* (*Allocate)(Allocator_141C1DCD0* pThis, unsigned long long nSize, unsigned long long nAlign);
     }* pTable;
 };
+template <class T> struct It_ { T* p_; It_() = default; It_(T* p) : p_(p) {} T& operator*() const { return *p_; } T* operator->() const { return p_; } It_& operator++() { ++p_; return *this; } It_ operator++(int) { It_ t = *this; ++p_; return t; } It_& operator--() { --p_; return *this; } bool operator!=(const It_& x) const { return p_ != x.p_; } bool operator==(const It_& x) const { return p_ == x.p_; } bool operator<(const It_& x) const { return p_ < x.p_; } It_ operator+(long long n) const { return It_(p_ + n); } T& operator[](long long n) const { return p_[n]; } It_& operator+=(long long n) { p_ += n; return *this; } operator T*() const { return p_; } };
 extern Allocator_141C1DCD0 g_0000000141C1DCD0;   // 0x0000000141C1DCD0
 #include <new>
 
@@ -45,7 +46,7 @@ struct List_14093EF50
 
     List_14093EF50(List_14093EF50&& t) : pData(nullptr), nSize(0), nCapacity(0)
     {
-        Item_14093EF50* pFirst = t.pData;
+        It_<Item_14093EF50> pFirst = t.pData;
         if (t.nCapacity >= 0)
         {
             pData = pFirst;
@@ -61,14 +62,14 @@ struct List_14093EF50
     void Assign(Item_14093EF50* pFirst, Item_14093EF50* pLast)
     {
         
-        long long nCount = pLast - pFirst;
+        struct W_nCount_0 { long long v; }; W_nCount_0 w_nCount; w_nCount.v = pLast - pFirst;
         Item_14093EF50* pNew = nullptr;
-        if (nCount * sizeof(Item_14093EF50))
-            pNew = (Item_14093EF50*)g_0000000141C1DCD0.pTable->Allocate(&g_0000000141C1DCD0, nCount * sizeof(Item_14093EF50), 8);
+        if (w_nCount.v * sizeof(Item_14093EF50))
+            pNew = (Item_14093EF50*)g_0000000141C1DCD0.pTable->Allocate(&g_0000000141C1DCD0, w_nCount.v * sizeof(Item_14093EF50), 8);
         pData = pNew;
-        nCapacity = nCount & 0x7FFFFFFFFFFFFFFF;
+        nCapacity = w_nCount.v & 0x7FFFFFFFFFFFFFFF;
         CopyItems(pFirst, pLast, pNew);
-        nSize = nCount;
+        nSize = w_nCount.v;
     }
 };
 

@@ -19,5 +19,16 @@
   "compiles": 5,
   "distance": 1016,
   "last_problem": "Object_14077B740::NotifyPropertyChanged: ours is 198 bytes, the original is 214"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:22:34Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "the notifications bit is a bitfield read as unsigned char; left: rsi/rdi exchanged, and the count is loaded twice in the image (cmp [list+78h],0 and again at the loop's entry).",
+  "compiles": 1,
+  "distance": 46,
+  "last_problem": "Object_14077B740::NotifyPropertyChanged: 46 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 0f b6 41 / original 56 48 83 ec 20 0f b6 41",
+  "best": true
  }
 ]

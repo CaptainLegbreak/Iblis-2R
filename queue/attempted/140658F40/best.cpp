@@ -1,5 +1,15 @@
 namespace
 {
+// The array's iterator: a pointer in a class of its own, as the original's container has it.
+template <class T>
+struct ArrayIterator
+{
+    T* p;
+    ArrayIterator(T* pItem) : p(pItem) {}
+    T& operator*() const { return *p; }
+    ArrayIterator& operator++() { ++p; return *this; }
+    bool operator!=(const ArrayIterator& tOther) const { return p != tOther.p; }
+};
 struct D2UIPointStrc
 {
     int nX;                                            // +0x00
@@ -102,7 +112,7 @@ void Flow_140658F40::PlaceChildrenInColumn()
 {
     D2UIWidgetStrc* pLast = nullptr;
     D2UIWidgetStrc** const ppEnd = ppChildren + nChildren;
-    for (D2UIWidgetStrc** ppChild = ppChildren; ppChild != ppEnd; ++ppChild)
+    for (ArrayIterator<D2UIWidgetStrc*> ppChild = ppChildren; ppChild != ppEnd; ++ppChild)
     {
         D2UIWidgetStrc* pChild = *ppChild;
         if (!reinterpret_cast<const Shown_140658F40*>(pChild)->bShown)

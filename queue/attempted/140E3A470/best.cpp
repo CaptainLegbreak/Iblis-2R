@@ -7,7 +7,7 @@ struct Vec4
     __forceinline Vec4() {}
     __forceinline Vec4(__m128 v) : m_v(v) {}
     __forceinline Vec4(const Vec4& v) : m_v(v.m_v) {}
-    __forceinline Vec4& operator=(const Vec4& v) { m_v = v.m_v; return *this; }
+    __forceinline Vec4& operator=(Vec4 v) { m_v = v.m_v; return *this; }
 };
 static __forceinline Vec4 operator+(Vec4 a, Vec4 b) { return Vec4(_mm_add_ps(a.m_v, b.m_v)); }
 static __forceinline Vec4 operator*(Vec4 a, Vec4 b) { return Vec4(_mm_mul_ps(a.m_v, b.m_v)); }
@@ -18,7 +18,7 @@ static __forceinline Vec4 SubInt(const Vec4& a, const Vec4& b) { return Vec4(_mm
 static __forceinline Vec4 ToFloat(Vec4 a) { return Vec4(_mm_cvtepi32_ps(_mm_castps_si128(a.m_v))); }
 static __forceinline Vec4 Ints(int n) { return Vec4(_mm_castsi128_ps(_mm_set1_epi32(n))); }
 static __forceinline Vec4 operator-(Vec4 a, Vec4 b) { return Vec4(_mm_sub_ps(a.m_v, b.m_v)); }
-static __forceinline Vec4 ShiftRight(Vec4 a, int n) { return Vec4(_mm_castsi128_ps(_mm_srli_epi32(_mm_castps_si128(a.m_v), n))); }
+static __forceinline Vec4 ShiftRight(const Vec4& a, const int& n) { return Vec4(_mm_castsi128_ps(_mm_srli_epi32(_mm_castps_si128(a.m_v), n))); }
 static __forceinline Vec4 Floats(float f) { return Vec4(_mm_set1_ps(f)); }
 
 struct Ln

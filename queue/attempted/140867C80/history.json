@@ -20,5 +20,15 @@
   "distance": 6,
   "last_problem": "Render_140867C80::sub_0000000140867C80+0x49: g_0000000141735A60 is marked 0x141735a60 but the original uses 0x133a6a129. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one);",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:51:39Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "two floats go through the stack in ours, the image writes the vector straight to its place; Compose with arguments by value fixed the rest.",
+  "compiles": 1,
+  "distance": 1024,
+  "last_problem": "Render_140867C80::sub_0000000140867C80: ours is 183 bytes, the original is 159"
  }
 ]

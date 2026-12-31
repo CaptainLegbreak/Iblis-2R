@@ -9,5 +9,16 @@
   "distance": 30,
   "last_problem": "sub_00000001408D9A30: 30 byte(s) differ, first at +0x1b: ours 74 24 60 0f 11 44 24 20 / original 7c 24 40 0f 11 44 24 20",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:40:48Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "two instructions left: the item's atomic state is loaded into ecx in the image, eax in ours. A guard object for the lock and a visitor lambda passed to the scene's ForEach fixed the rest.",
+  "compiles": 5,
+  "distance": 2,
+  "last_problem": "sub_00000001408D9A30: 2 byte(s) differ, first at +0x87: ours 40 30 85 c0 74 05 40 84 / original 48 30 85 c9 74 05 40 84",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "Map_141313740::GetOnly: ours is 260 bytes, the original is 264",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:46:45Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "list walked with a small iterator class (a pointer in a class) gives the registers; what is left: the empty value's last eight bytes are cleared as one qword and then written again as dword and word (ours clears only the two bytes the fields leave), and the null map jumps behind the loop. Tried the last two fields as nested structs, arrays, a six-byte array, bitfields, members with and without initialisers.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "Map_141313740::GetOnly: ours is 267 bytes, the original is 264"
  }
 ]

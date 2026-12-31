@@ -7,6 +7,16 @@ int sub_000000014144F570();   // 0x000000014144F570
 
 __forceinline int Dec(std::atomic<int>& n) { const int m = n.fetch_sub(1); return m - 1; }
 __forceinline int Dec2(std::atomic<int>& n) { int m = n--; --m; return m; }
+// The array's iterator: a pointer in a class of its own, as the original's container has it.
+template <class T>
+struct ArrayIterator
+{
+    T* p;
+    ArrayIterator(T* pItem) : p(pItem) {}
+    T& operator*() const { return *p; }
+    ArrayIterator& operator++() { ++p; return *this; }
+    bool operator!=(const ArrayIterator& tOther) const { return p != tOther.p; }
+};
 struct RefCount
 {
     virtual void Slot0();
@@ -159,14 +169,14 @@ bool Queue_14146C1A0::sub_000000014146C1A0()
         {
             Trace();
             Items& t = pBatch->tItems;
-            for (IMessage** pp = t.begin(); pp != t.end(); ++pp)
+            for (ArrayIterator<IMessage*> pp = t.begin(); pp != t.end(); ++pp)
                 Trace();
         }
         else
         {
             Trace();
             Items& t = pBatch->tItems;
-            for (IMessage** pp = t.begin(); pp != t.end(); ++pp)
+            for (ArrayIterator<IMessage*> pp = t.begin(); pp != t.end(); ++pp)
                 Trace();
         }
         pBatch->Clear();

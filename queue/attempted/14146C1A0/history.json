@@ -9,5 +9,16 @@
   "distance": 41,
   "last_problem": "Queue_14146C1A0::sub_000000014146C1A0: 41 byte(s) differ, first at +0x1: ours 53 41 56 41 57 48 83 ec / original 57 41 56 41 57 48 83 ec",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:40:48Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "two instructions left: the first read of the batch (+0x47) goes to rdx in the image, rax in ours. The loops over the items written with a small iterator class fixed every other register. Tried nine ways to write the test.",
+  "compiles": 2,
+  "distance": 2,
+  "last_problem": "Queue_14146C1A0::sub_000000014146C1A0: 2 byte(s) differ, first at +0x49: ours 47 38 83 78 40 00 0f 84 / original 57 38 83 7a 40 00 0f 84",
+  "best": true
  }
 ]

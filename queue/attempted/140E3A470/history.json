@@ -9,5 +9,16 @@
   "distance": 37,
   "last_problem": "sub_0000000140E3A470: 37 byte(s) differ, first at +0x31: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:51:39Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "one byte: base and index of lea rdx,[r10+rcx] the other way round. Shift helper's arguments by const reference fixed the rest.",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_0000000140E3A470: 2 byte(s) differ, first at +0x31: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0",
+  "best": true
  }
 ]

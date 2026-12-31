@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "Set_14093EF50::Set_14093EF50: ours is 328 bytes, the original is 331",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:46:45Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "rdi and r12 exchanged (end of the block and the count) and one record offset; an iterator class for the first pointer fixed the rest.",
+  "compiles": 2,
+  "distance": 28,
+  "last_problem": "Set_14093EF50::Set_14093EF50: 28 byte(s) differ, first at +0x83: ours 4c 8d 24 19 48 8b fa 48 / original 48 8d 3c 19 4c 8b e2 49",
+  "best": true
  }
 ]

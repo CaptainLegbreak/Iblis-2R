@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014031FE00: ours is 264 bytes, the original is 250",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:46:45Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "r8 and r9 exchanged (the list and the id); QUESTS_FastRemovePlayerGUID taken as 0x1403CCED0 has it, with the index cast to unsigned at the store, fixed the rest.",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_000000014031FE00: ours is 257 bytes, the original is 250"
  }
 ]

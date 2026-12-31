@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001400D7DA0: ours is 392 bytes, the original is 390",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:51:39Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "one null test left: after the state's flag bit is read the image tests the unit again before it clears the flag; offsets are now the new build's.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_00000001400D7DA0+0xe3: memmove is marked 0x1414e2ea0 but the original uses 0xcd5a44b2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

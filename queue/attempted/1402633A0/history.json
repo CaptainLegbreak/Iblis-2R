@@ -9,5 +9,16 @@
   "distance": 1027,
   "last_problem": "sub_00000001402633A0: ours is 192 bytes, the original is 158",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:22:34Z",
+  "released": "2026-12-31 06:59:28Z",
+  "reason": "C++17 and unsigned nRight: four instructions left, nSkip as `mov eax,ebx; sub eax,edi; dec eax` where ours has lea of the known difference.",
+  "compiles": 1,
+  "distance": 66,
+  "last_problem": "sub_00000001402633A0: 66 byte(s) differ, first at +0x2e: ours 2b d7 48 63 c8 48 63 c3 / original 48 63 c8 48 63 c3 48 03",
+  "best": true
  }
 ]

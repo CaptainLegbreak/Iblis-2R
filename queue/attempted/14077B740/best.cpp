@@ -1,6 +1,15 @@
+// iblis: std:c++17
 // 0x000000014077B740  reports a change of one reflected property: unless notifications are off, runs the property's
 // two validation callbacks (stopping when one refuses) and tells every listener with event 3.
 
+template <class T> struct Ptr
+{
+    T* p;
+    Ptr() = default;
+    Ptr(T* pValue) : p(pValue) {}
+    T* operator->() const { return p; }
+    operator bool() const { return p != nullptr; }
+};
 struct Callable1_14077B740
 {
     long long nThisOffset;                              // 0x00
@@ -53,8 +62,13 @@ struct ListenerList_14077B740
     char aUnknown00[0x70];
     Listener_14077B740** ppListeners;                   // 0x70
     unsigned int nListeners;                            // 0x78
+    bool Any() const { if (nListeners) return true; return false; }
+    int AnyInt() const { return (int)nListeners; }
+    bool Empty() const { return nListeners ? false : true; }
+    const unsigned int* Ptr() const { return &nListeners; }
 };
 
+inline unsigned int Zero(const ListenerList_14077B740* p) { return 0; }
 struct Object_14077B740
 {
     virtual void Slot0();
@@ -63,9 +77,10 @@ struct Object_14077B740
     virtual void Slot3();
     virtual TypeInfo_14077B740* GetTypeInfo();
     char aUnknown08[0x0C];
-    unsigned char nFlags;                               // 0x14
-    char aUnknown15[0x40 - 0x15];
-    ListenerList_14077B740* pListeners;                 // 0x40
+    unsigned short nFlags0 : 5;                             // 0x14
+    unsigned short bSilent : 1;
+    char aUnknown18[0x40 - 0x18];
+    union { ListenerList_14077B740* pListeners; Ptr<ListenerList_14077B740> tListeners; };                 // 0x40
 
     void NotifyPropertyChanged(unsigned int nProperty);
 };
@@ -73,11 +88,10 @@ struct Object_14077B740
 // 0x000000014077B740
 void Object_14077B740::NotifyPropertyChanged(unsigned int nProperty)
 {
-    bool bSilent = (nFlags >> 5) & 1;
-    if (bSilent)
+    if (static_cast<unsigned char>(bSilent))
         return;
     Property_14077B740* pProperty = (*GetTypeInfo()->ppTable)->ppProperties[nProperty];
-    Accessor_14077B740* pAccessor = pProperty->pAccessor;
+    const Ptr<Accessor_14077B740> pAccessor(pProperty->pAccessor);
     void* pField = (char*)this + pProperty->nOffset;
     if (pAccessor->tBefore.nThisOffset || pAccessor->tBefore.pfnCall)
     {
