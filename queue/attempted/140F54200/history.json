@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:11:54Z",
+  "released": "2026-12-31 02:18:33Z",
+  "reason": "registers: the image keeps the kind in esi and the walk over the ids in memory, ours the other way round; every block is there",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000140F54200: ours is 608 bytes, the original is 614",
+  "best": true
+ }
+]
