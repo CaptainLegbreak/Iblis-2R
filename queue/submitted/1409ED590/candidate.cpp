@@ -115,10 +115,6 @@ struct Key_1409ED590
     unsigned long long nEnd;
 };
 
-inline bool Less_1409ED590(const Key_1409ED590& tLeft, const Key_1409ED590& tRight)
-{
-    return tLeft.nBegin < tRight.nBegin && tLeft.nEnd < tRight.nEnd;
-}
 
 struct Value_1409ED590
 {
@@ -146,68 +142,88 @@ struct Map_1409ED590
     unsigned long long nSize;               // 0x20
 };
 
-inline Node_1409ED590* FindOrInsert_1409ED590(Map_1409ED590* pMap, const Key_1409ED590& tKey)
+
+inline bool Less(const Key_1409ED590& a, const Key_1409ED590& b) { return a.nBegin < b.nBegin && a.nEnd < b.nEnd; }
+
+// Finds the link that a new key hangs on, and its parent. Returns null when the key is there already: pFound is its node.
+__forceinline Node_1409ED590** FindLink(Map_1409ED590* pTree, const Key_1409ED590& tKey, Node_1409ED590*& pParentOut, Node_1409ED590*& pFound)
 {
-    Node_1409ED590* pParent = (Node_1409ED590*)pMap;
-    Node_1409ED590** ppSlot;
-    Node_1409ED590* pNode = pMap->pRoot;
-    if (pNode)
+    Node_1409ED590* pParent = (Node_1409ED590*)pTree;
+    Node_1409ED590* pAt = pTree->pRoot;
+    bool bLess = true;
+    while (pAt)
     {
-        bool bLeft;
-        do
+        pParent = pAt;
+        bLess = Less(tKey, pAt->tKey);
+        pAt = bLess ? pAt->pLeft : pAt->pRight;
+    }
+    pParentOut = pParent;
+    if (bLess)
+    {
+        if (pParent == pTree->pLeftmost)
         {
-            pParent = pNode;
-            bLeft = Less_1409ED590(tKey, pParent->tKey);
-            pNode = bLeft ? pParent->pLeft : pParent->pRight;
-        } while (pNode);
-        if (!bLeft)
-        {
-            if (!Less_1409ED590(pParent->tKey, tKey))
-                return pParent;
-            ppSlot = &pParent->pRight;
-            goto Found;
+            pFound = pParent;
+            return &pParent->pLeft;
         }
+        Node_1409ED590* const pBefore = (Node_1409ED590*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
+        if (Less(pBefore->tKey, tKey))
+        {
+            pFound = pParent;
+            return &pParent->pLeft;
+        }
+        pFound = pBefore;
+        return nullptr;
     }
-    if (pParent != pMap->pLeftmost)
+    if (Less(pParent->tKey, tKey))
     {
-        Node_1409ED590* pPrev = (Node_1409ED590*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
-        if (!Less_1409ED590(pPrev->tKey, tKey))
-            return pPrev;
+        pFound = pParent;
+        return &pParent->pRight;
     }
-    ppSlot = &pParent->pLeft;
-Found:
-    if (!ppSlot)
-        return pParent;
-    Node_1409ED590* pNew = (Node_1409ED590*)sub_0000000140B3AC60()->Alloc(sizeof(Node_1409ED590), 0x10);
-    pNew->tKey = tKey;
-    pNew->tValue.a = 0;
-    pNew->tValue.b = 0;
-    pNew->tValue.c = 0;
-    ++pMap->nSize;
-    pNew->pParent = pParent;
-    pNew->pLeft = nullptr;
-    pNew->pRight = nullptr;
-    pNew->bBlack = false;
-    if (pParent == (Node_1409ED590*)pMap)
+    pFound = pParent;
+    return nullptr;
+}
+
+// Makes the new node and hangs it on its link.
+__forceinline Node_1409ED590* InsertAt(Map_1409ED590* pTree, Node_1409ED590** ppLink, Node_1409ED590* pParent, const Key_1409ED590& tKey)
+{
+    if (ppLink)
     {
-        pMap->pRoot = pNew;
-        pMap->pLeftmost = pNew;
-        pMap->pRightmost = pNew;
+        Node_1409ED590* const pNew = (Node_1409ED590*)sub_0000000140B3AC60()->Alloc(sizeof(Node_1409ED590), 0x10);
+        pNew->tKey = tKey;
+        pNew->tValue.a = 0;
+        pNew->tValue.b = 0;
+        pNew->tValue.c = 0;
+        ++pTree->nSize;
+        pNew->pParent = pParent;
+        pNew->pLeft = nullptr;
+        pNew->pRight = nullptr;
+        pNew->bBlack = false;
+        if (pParent == (Node_1409ED590*)pTree)
+        {
+            pTree->pRoot = pNew;
+            pTree->pLeftmost = pNew;
+            pTree->pRightmost = pNew;
+        }
+        else
+        {
+            *ppLink = pNew;
+            if (pParent == pTree->pLeftmost && ppLink == &pParent->pLeft)
+                pTree->pLeftmost = pNew;
+            if (pParent == pTree->pRightmost && ppLink == &pParent->pRight)
+                pTree->pRightmost = pNew;
+        }
+        sub_00000001400A60F0((RBNode_1400A60F0**)pTree, (RBNode_1400A60F0*)pNew);
+        return pNew;
     }
-    else
-    {
-        *ppSlot = pNew;
-        if (pParent == pMap->pLeftmost && ppSlot == &pParent->pLeft)
-            pMap->pLeftmost = pNew;
-        if (pParent == pMap->pRightmost && ppSlot == &pParent->pRight)
-            pMap->pRightmost = pNew;
-    }
-    sub_00000001400A60F0((RBNode_1400A60F0**)pMap, (RBNode_1400A60F0*)pNew);
-    return pNew;
+    return pParent;
 }
 
 // 0x00000001409ED590
 Value_1409ED590* sub_00000001409ED590(Map_1409ED590* pMap, const Key_1409ED590& tKey)
 {
-    return &FindOrInsert_1409ED590(pMap, tKey)->tValue;
+    Node_1409ED590* pParent;
+    Node_1409ED590* pFound;
+    Node_1409ED590** const ppLink = FindLink(pMap, tKey, pParent, pFound);
+    Node_1409ED590* const p = ppLink ? InsertAt(pMap, ppLink, pParent, tKey) : pFound;
+    return &p->tValue;
 }
