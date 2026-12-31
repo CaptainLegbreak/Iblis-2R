@@ -6379,6 +6379,35 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never uses the incoming value of argument 1 and none of the 2 call sites sets it for the call. Checked by the verifier 2r-vf30 on 91923 (2026-12-30). The value isn't known: pass 0 or nullptr and say so, or the constant that the published source has."
+  },
+  "0x0000000140B63FE0": {
+   "name": "sub_0000000140B63FE0",
+   "dropped": [
+    1,
+    2
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it. The value isn't known, unless the published source shows it."
+  },
+  "0x0000000140329BB0": {
+   "name": "sub_0000000140329BB0",
+   "dropped": [
+    1
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it. The value isn't known, unless the published source shows it."
+  },
+  "0x0000000140FDF310": {
+   "name": "sub_0000000140FDF310",
+   "dropped": [
+    1,
+    6
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it. The value isn't known, unless the published source shows it."
   }
  }
 }
