@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140326F30",
+ "target": "OBJECTS_PopulateFn3_CommonObjects",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RoomCoords, RollNumber, RollLimited, SetFlag, SetSelectable"
+ ],
+ "functions_verified": [
+  "0x0000000140326F30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x158",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x17e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1ebdef382756431ed35d08627481255d3a8c3a827de989e93e6e5b8f6d2ac823",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:34:56",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:40:34",
+   "released": "2026-12-18 22:43:27",
+   "reason": "Complete source392normalized/native398;4 source boundaries body-inert, nativeR8/latest result vs oursRAX and RNG phases; no honest further hypothesis.",
+   "compiles": 5,
+   "distance": 1008,
+   "last_problem": "OBJECTS_PopulateFn3_CommonObjects: ours is 406 bytes, the original is 398",
+   "best": true
+  },
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 10:51:18Z",
+   "released": "2026-12-28 00:46:39Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
