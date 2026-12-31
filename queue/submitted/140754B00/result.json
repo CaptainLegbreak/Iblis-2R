@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140754B00",
+ "target": "sub_0000000140754B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetContext_140748070, IsComplete, Unlock, GetSystemTimeNanoseconds, GetMinutesSince, GetNow"
+ ],
+ "functions_verified": [
+  "0x0000000140754B00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x129",
+   "callee": "0x0000000140748070",
+   "name": "sub_0000000140748070",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "de10774d5b9c99b23b0e6893374f693af69c520eb437a3a78d0197736cc6c85d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:54:06",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:07:37Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
