@@ -9,5 +9,16 @@
   "distance": 1012,
   "last_problem": "Connection_14145E260::sub_000000014145E260: ours is 422 bytes, the original is 434",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:26:57Z",
+  "released": "2026-12-31 01:48:57Z",
+  "reason": "one instruction: the image reads the queue's count into rcx before the test (probably an argument of an empty log call); needs std:c++17",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "Client_14145E260::sub_000000014145E260: ours is 445 bytes, the original is 434",
+  "best": true
  }
 ]

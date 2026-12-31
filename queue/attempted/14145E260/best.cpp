@@ -1,203 +1,213 @@
-extern "C" __declspec(dllimport) void EnterCriticalSection(void* pSection);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(void* pSection);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+// iblis: std:c++17
+#include <intrin.h>
 #include <new>
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+#include <atomic>
+#include <iso646.h>
+#include <string.h>
+#include "D2R/Allocator.h"
 
-struct IAllocator
+// A shared object's reference counts.
+struct __declspec(novtable) RefCount_14145E260
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
-extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+    RefCount_14145E260() : nUses(1), nWeaks(1) {}
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
+    virtual int GetDeleter() = 0;
+    virtual void Destroy() = 0;
+    virtual void DeleteThis() = 0;
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
+    void Release()
     {
-        g_DefaultAllocator.pVtbl = g_000000014169B820;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            const int nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+            if (nLeft - 1 == 0)
+                DeleteThis();
+        }
     }
-    return g_pAllocator;
-}
-extern const char g_0000000141645AF8[];   // 0x0000000141645AF8
-extern void* g_0000000141734440[];   // 0x0000000141734440
+
+    long volatile nUses;                    // 0x08
+    long volatile nWeaks;                   // 0x0C
+};
+
+typedef struct _RTL_CRITICAL_SECTION
+{
+    void* DebugInfo;
+    long LockCount;
+    long RecursionCount;
+    void* OwningThread;
+    void* LockSemaphore;
+    unsigned long long SpinCount;
+} CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentProcessId();
 int sub_000000014144F570();   // 0x000000014144F570
 struct Table_14146F460;
 unsigned long long sub_000000014146F460(Table_14146F460* p);   // 0x000000014146F460
 
-enum EHeap_14145E260 { kHeap };
-__forceinline void* operator new(unsigned long long nSize, EHeap_14145E260) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-__forceinline void operator delete(void*, EHeap_14145E260) {}
-
-struct Section_14145E260 { char aData[0x28]; };
-struct Lock_14145E260
-{
-    Section_14145E260* pSection;
-    __forceinline Lock_14145E260(Section_14145E260& t) : pSection(&t) { EnterCriticalSection(&t); }
-    __forceinline ~Lock_14145E260() { LeaveCriticalSection(pSection); }
-};
-
-struct InlineString141491440
+struct String_1400357E0
 {
     char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
+    unsigned long long nLength;             // 0x08
     unsigned long long nCapacity;           // 0x10
-    char pBuffer[0x10];                     // 0x18
-};
-// The notice that a connection closed: which fields are set, when and why.
-struct Notice_14145E260
-{
-    const void* pVTable;                    // 0x00
-    InlineString141491440 Name;             // 0x08
-    int nHas;                               // 0x30
-    int n34;                                // 0x34
-    unsigned int nTime;                     // 0x38
-    unsigned int nCode;                     // 0x3C
+    char aBuffer[0x10];                     // 0x18
 
-    __forceinline Notice_14145E260()
-    {
-        pVTable = (const void*)g_0000000141734440;
-        Name.pData = Name.pBuffer;
-        Name.nSize = 0;
-        Name.nCapacity = 0x800000000000000F;
-        *Name.pData = 0;
-        n34 = 0;
-        nTime = 0;
-        nCode = 0;
-        memset(&nHas, 0, sizeof(nHas));
-    }
-    __forceinline void SetTime(unsigned int n) { nHas |= 1; nTime = n; }
-    __forceinline void SetCode(unsigned int n) { nHas |= 2; nCode = n; }
+    String_1400357E0() : pData(aBuffer), nLength(0), nCapacity(0x800000000000000Full) { *pData = 0; }
 };
-struct Counted_14145E260
+extern const char g_0000000141734440[];   // 0x0000000141734440
+// The message that says a process has ended.
+struct ProcessEnd_14145E260
 {
     const void* pVtbl;                      // 0x00
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
-    Notice_14145E260 tNotice;               // 0x10
+    String_1400357E0 tUnknownFields;        // 0x08
+    unsigned int aHasBits[1];               // 0x30
+    int nCachedSize;                        // 0x34
+    unsigned int nProcess;                  // 0x38
+    int nExitCode;                          // 0x3C
 
-    __forceinline Counted_14145E260() : nUses(1), nWeaks(1) { pVtbl = g_0000000141645AF8; }
+    ProcessEnd_14145E260() : pVtbl(g_0000000141734440)
+    {
+        nCachedSize = 0;
+        nProcess = 0;
+        nExitCode = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+    }
+    void set_process(unsigned int n) { aHasBits[0] |= 1; nProcess = n; }
+    void set_exit_code(int n) { aHasBits[0] |= 2; nExitCode = n; }
 };
-struct CountedVtbl_14145E260
+struct Block_14145E260 : RefCount_14145E260   // vtable 0x0000000141645AF8
+{
+    __forceinline Block_14145E260() {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
+    int GetDeleter() override;    // 0x0000000140078600
+    void Destroy() override;      // 0x00000001400785F0
+    void DeleteThis() override;   // 0x00000001400785D0
+
+    ProcessEnd_14145E260 tMessage;                  // 0x10
+};
+struct SharedMessage_14145E260
+{
+    ProcessEnd_14145E260* pObject;                  // 0x00
+    RefCount_14145E260* pRep;                       // 0x08
+
+    SharedMessage_14145E260(ProcessEnd_14145E260* p, RefCount_14145E260* r) : pObject(p), pRep(r) {}
+    ~SharedMessage_14145E260()
+    {
+        if (pRep)
+            pRep->Release();
+    }
+    ProcessEnd_14145E260* operator->() const { return pObject; }
+    ProcessEnd_14145E260& operator*() const { return *pObject; }
+};
+__forceinline SharedMessage_14145E260 MakeMessage()
+{
+    void* const pMemory = GetAllocator()->Allocate(sizeof(Block_14145E260), 16);
+    Block_14145E260* const pBlock = pMemory ? new (pMemory) Block_14145E260() : nullptr;
+    return SharedMessage_14145E260(&pBlock->tMessage, pBlock);
+}
+inline SharedMessage_14145E260 MakeProcessEnd(int nExitCode)
+{
+    SharedMessage_14145E260 tMessage = MakeMessage();
+    tMessage->set_process(GetCurrentProcessId());
+    tMessage->set_exit_code(nExitCode);
+    return tMessage;
+}
+struct IPart_14145E260
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Destroy();
-    virtual void DeleteThis();
-};
-struct Shared_14145E260
-{
-    Counted_14145E260* p;
-
-    __forceinline explicit Shared_14145E260(Counted_14145E260* q) : p(q) {}
-    __forceinline Notice_14145E260* Get() const { return &p->tNotice; }
-    __forceinline ~Shared_14145E260()
-    {
-        if (_InterlockedExchangeAdd(&p->nUses, -1) == 1)
-        {
-            ((CountedVtbl_14145E260*)p)->Destroy();
-            const long nLeft = _InterlockedExchangeAdd(&p->nWeaks, -1);
-            if (nLeft - 1 == 0)
-                ((CountedVtbl_14145E260*)p)->DeleteThis();
-        }
-    }
-};
-static __forceinline Shared_14145E260 MakeNotice(unsigned int nCode)
-{
-    Counted_14145E260* pBlock[1];
-    pBlock[0] = new (kHeap) Counted_14145E260;
-    Notice_14145E260* const pNotice = &pBlock[0]->tNotice;
-    pNotice->SetTime(GetTickCount());
-    pNotice->SetCode(nCode);
-    return Shared_14145E260(pBlock[0]);
-}
-
-struct Part_14145E260
-{
-    virtual void Slot0();
-    virtual void Stop();                    // vtable + 0x08
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
-    virtual void Close();                   // vtable + 0x30
+    virtual void Slot6();
 };
-struct State_14145E260
+struct Queue_14145E260
 {
     char pad00[0x10];
-    unsigned long long n10;                 // 0x10
-    unsigned long long n18;                 // 0x18
+    std::atomic<unsigned long long> nWaiting;            // 0x10
+    unsigned long long nSent;               // 0x18
+    unsigned long long Size() const { return nWaiting; }
 };
-struct Flag_14145E260
+struct Flags_14145E260
 {
     char pad00[0x10];
-    bool bClosed;                           // 0x10
+    bool bStopped;                          // 0x10
 };
-struct Connection_14145E260;
-struct ConnectionVtbl_14145E260
+inline unsigned long long Waiting(Queue_14145E260* p) { const unsigned long long n = p->nWaiting; return n; }
+inline void Log(unsigned long long) {}
+inline void LogR(const unsigned long long&) {}
+inline bool Empty(const unsigned long long a, const unsigned long long b) { return a == 0 and b == 0; }
+struct Counts { unsigned long long a, b; };
+inline bool Empty1(const unsigned long long a) { return a == 0; }
+inline bool Empty2(const unsigned long long a, const Queue_14145E260& q) { return a == 0 and q.nSent == 0; }
+inline bool Empty3(const unsigned long long& a, const unsigned long long& b) { return a == 0 and b == 0; }
+inline bool Has(const unsigned long long n) { return n > 0; }
+inline bool Has2(const Queue_14145E260* p, const Queue_14145E260* q) { const unsigned long long n = p->nWaiting; if (n) return true; return q->nSent != 0; }
+struct ScopedLock_14145E260
 {
-    void* apSlots[10];                      // 0x00
-    void (*pfnSend)(Connection_14145E260* pThis, Notice_14145E260* pNotice);   // 0x50
+    CRITICAL_SECTION* pLock;
+    explicit ScopedLock_14145E260(CRITICAL_SECTION* p) : pLock(p) { EnterCriticalSection(p); }
+    ~ScopedLock_14145E260() { LeaveCriticalSection(pLock); }
 };
-struct Connection_14145E260
+struct Client_14145E260
 {
-    const ConnectionVtbl_14145E260* pVtbl;  // 0x00
-    char pad08[0x28 - 0x08];
-    Section_14145E260 tSection;             // 0x28
-    State_14145E260* p50;                   // 0x50
-    char pad58[0x60 - 0x58];
-    State_14145E260* p60;                   // 0x60
-    char pad68[0x90 - 0x68];
-    Part_14145E260* p90;                    // 0x90
-    char pad98[0xA0 - 0x98];
-    Part_14145E260* pA0;                    // 0xA0
-    char padA8[0xD0 - 0xA8];
-    Flag_14145E260* pD0;                    // 0xD0
-    char padD8[0xF0 - 0xD8];
-    Part_14145E260* pF0;                    // 0xF0
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Send(const ProcessEnd_14145E260& tMessage);   // +0x50
 
-    void sub_000000014145E260(bool bNotify, unsigned int nCode);
+    char pad08[0x20];
+    CRITICAL_SECTION tLock;                 // 0x28
+    Queue_14145E260* pQueue;                        // 0x50
+    char pad58[8];
+    Queue_14145E260* pRetries;                      // 0x60
+    char pad68[0x28];
+    IPart_14145E260* pWorker;                       // 0x90
+    char pad98[8];
+    IPart_14145E260* pTimer;                        // 0xA0
+    char padA8[0x28];
+    Flags_14145E260* pFlags;                        // 0xD0
+    char padD8[0x18];
+    IPart_14145E260* pSender;                       // 0xF0
+
+    void sub_000000014145E260(bool bNotify, int nExitCode);
 };
 
-// Closes the connection: tells the other side when and why if asked to, then stops its parts.
+// Stops the client: sends the process's last message if asked to, stops the parts and counts what was not sent.
 // 0x000000014145E260
-void Connection_14145E260::sub_000000014145E260(bool bNotify, unsigned int nCode)
+void Client_14145E260::sub_000000014145E260(bool bNotify, int nExitCode)
 {
-    Lock_14145E260 tLock(tSection);
+    ScopedLock_14145E260 tGuard(&tLock);
     if (bNotify)
     {
-        void (*const pfnSend)(Connection_14145E260*, Notice_14145E260*) = pVtbl->pfnSend;
-        pfnSend(this, MakeNotice(nCode).Get());
-        pF0->Stop();
+        Send(*MakeProcessEnd(nExitCode));
+        pSender->Slot1();
     }
-    p90->Close();
-    pA0->Stop();
-    const unsigned long long n10 = p50->n10;
-    if (n10 || p60->n18)
+    pWorker->Slot6();
+    pTimer->Slot1();
+    const unsigned long long nWaiting = pQueue->nWaiting;
+    if (not Empty(nWaiting, pRetries->nSent))
     {
-        if (n10)
+        if (nWaiting != 0)
         {
             if (sub_000000014144F570())
                 sub_000000014144F570();
         }
-        if (sub_000000014146F460((Table_14146F460*)p60))
+        if (sub_000000014146F460(reinterpret_cast<Table_14146F460*>(pRetries)))
         {
             if (sub_000000014144F570())
                 sub_000000014144F570();
         }
     }
-    pD0->bClosed = true;
+    pFlags->bStopped = true;
+    
 }
