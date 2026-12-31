@@ -92,6 +92,7 @@ typedef D2HandleStrc (D2OwnerStrc::*GetHandleFunction)() const;
 struct Page_140EFDF10
 {
     char a00[0x74];
+    // Changed with lock xadd: 0x140EC8E10, called below with this page, does it at 0x140EC9057.
     std::atomic<unsigned int> nCount;       // 0x74
 };
 struct Evaluator_140EFDF10
