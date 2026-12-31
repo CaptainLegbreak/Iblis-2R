@@ -43,11 +43,12 @@ typedef int Int32;
 typedef unsigned char Bool;
 
 __declspec(noreturn) void sub_0000000140AAD320(int errcode);   // 0x0000000140AAD320
+// iblis: differs bzip2's BZ2_bz__AssertH__fail takes the error code; the two calls here stay apart because their codes differ
 #define BZ2_bz__AssertH__fail sub_0000000140AAD320
 
 
 // 0x0000000140B6C010
-void sub_0000000140B6C010(UChar *len, Int32 *freq, Int32 alphaSize, Int32 maxLen)
+void sub_0000000140B6C010(UChar *len, Int32 *freq, Int32 alphaSize)
 {
    /*--
       Nodes and heap entries run from 1.  Entry 0
@@ -60,7 +61,7 @@ void sub_0000000140B6C010(UChar *len, Int32 *freq, Int32 alphaSize, Int32 maxLen
    Int32 weight [ BZ_MAX_ALPHA_SIZE * 2 ];
    Int32 parent [ BZ_MAX_ALPHA_SIZE * 2 ];
 
-   maxLen = 17;
+   const Int32 maxLen = 17;   /* the last parameter; link-time code generation put the only caller's constant in */
 
    for (i = 0; i < alphaSize; i++)
       weight[i+1] = (freq[i] == 0 ? 1 : freq[i]) << 8;
