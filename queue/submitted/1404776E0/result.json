@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404776E0",
+ "target": "sub_00000001404776E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140064800::~String_140064800, Function_14086FF90::Function_14086FF90, Function_14086FF90::~Function_14086FF90, RefCount_00000001407D5F40::IncrefNz, Handle_14086FF90::Handle_14086FF90, Handle_14086FF90::Handle_14086FF90, Handle_14086FF90::~Handle_14086FF90, Loaded_14074A160::~Loaded_14074A160, Loader_140749CE0::LoadNow, GetLoader, Request_14086FF90::Request_14086FF90, Request_14086FF90::~Request_14086FF90, LoadedTables::LoadedTables, LoadedTables::~LoadedTables, LoadedTables::PushBack, sub_0000000140477D10_Table::FindNode"
+ ],
+ "functions_verified": [
+  "0x00000001404776E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x35c",
+   "callee": "0x0000000140077380",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0c8523b061a5bd5eed6054d5c07c6d7a8312eab059a5b65c93bc661951bb2753",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:53:19",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
