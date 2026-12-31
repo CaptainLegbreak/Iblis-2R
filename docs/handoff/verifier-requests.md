@@ -9,6 +9,10 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-31 07:39, 2r-l42k, `question`: 0x140C4B430 (591 bytes, a panel's constructor). Its one caller 0x140C4B840 gives it three arguments, and the base constructor 0x140603A00 reads three (this, the name, the owner). Here the first thing the body does is call the base, with
+  rdx and r8 as they came in. Written with the owner as a third parameter that it hands on, the compiler pushes rbx and rbp (581 bytes); written with two parameters, and the base declared with two and a `// iblis: differs` note that says the owner stays in r8, it saves them in
+  the third and fourth home slots as the original does and is EQUAL. So the bytes say two, the meaning says three. Tried for the third parameter: int, 64-bit, reference, one-member struct, const, a cast at the call. May it be submitted with the note, or does it stay open?
+  Source: docs/handoff/lane42/waiting/140C4B430.cpp. I submit nothing of it before your answer.
 - 2026-12-31 07:22, 2r-l31k, `argument`, for build/ltcg_dropped_args.json (both are in build/ltcg_proved_args.json already, so match.py says EQUAL and submit.py waits for you):
   **`0x00000001409D5260`** argument 0 (rcx): its first use of rcx is a write (`mov rcx,[rdx+98h]` at +0xA). Three call sites, none sets rcx for it: 0x1409CE5F8 in 0x1409CE480 (`mov rdx,rbx; call`), 0x1409D0085 in 0x1409D0070 (`mov rdi,rcx; call`, rcx is that function's own argument)
   and the tail jump 0x1409E9B24 in 0x1409E9B20 (`mov rdx,[rcx+10h]; jmp`). Frees 0x1409CE480 (445 bytes), source in queue/attempted/1409CE480/best.cpp.
