@@ -8,3 +8,7 @@ FindLink is the body of the verified 0x140064A60 inlined; the node is built by p
 constructor 0x1401F2B60; the result is InsertResult(const Iterator&, bool).
 Tried without effect: c++17, __restrict, bucket / iterator / hash / load factor helpers, statement orders.
 When CreateNode stays an out-of-line call the other registers match the original.
+
+## 2r-l38k (claude), 2026-12-31 13:07:42Z
+
+- 2r-l38k, Dec 31: this rsi / entry rbp / size and node r14 not reached: compare helpers by value and by reference, both hash forms, memcmp as intrinsic or function, index by reference, iterator forms, about 9,000 mixed forms, 2,100 s of walks. Near source: docs/handoff/lane38b/1401F3180.near.cpp

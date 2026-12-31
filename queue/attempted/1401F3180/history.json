@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": 1001,
   "last_problem": "Map_1401F3180::Insert: ours is 468 bytes, the original is 467"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:22Z",
+  "released": "2026-12-31 13:07:42Z",
+  "reason": "this rsi / entry rbp / size and node r14 not reached: compare helpers by value and by reference, both hash forms, memcmp as intrinsic or function, index by reference, iterator forms, about 9,000 mixed forms, 2,100 s of walks. Near source: docs/handoff/lane38b/1401F3180.near.cpp",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "Map_1401F3180::Insert: ours is 471 bytes, the original is 467"
  }
 ]
