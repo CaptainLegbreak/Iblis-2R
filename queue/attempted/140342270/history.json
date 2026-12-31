@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1024,
   "last_problem": "ACT5Q5_SpawnAncientMonsters: ours is 629 bytes, the original is 602"
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:32:20Z",
+  "released": "2026-12-31 11:33:17Z",
+  "reason": "Equal but for r9 against r10 (8 bytes). The fourth argument of 0x140320CD0 is dropped and it takes a later one on the stack, so the tool doesn't try a compile without it. With that parameter declared float and 0.0f passed, everything is the original's but the xorps xmm3. Source: docs/handoff/lane41/waiting/140342270.cpp. Waits for a tool change.",
+  "compiles": 1,
+  "distance": 1024,
+  "last_problem": "ACT5Q5_SpawnAncientMonsters: ours is 626 bytes, the original is 602"
  }
 ]
