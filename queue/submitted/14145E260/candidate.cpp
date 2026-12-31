@@ -1,9 +1,12 @@
 // iblis: std:c++17
 #include <intrin.h>
 #include <new>
-#include <atomic>
-#include <iso646.h>
 #include <string.h>
+
+struct IAllocator;
+// non-original: internal linkage tells the compiler what link-time code generation knew, that no pointer reaches this
+// global.
+static IAllocator* g_pAllocator;   // 0x0000000141E3F510
 #include "D2R/Allocator.h"
 
 // A shared object's reference counts.
@@ -55,7 +58,7 @@ struct String_1400357E0
 
     String_1400357E0() : pData(aBuffer), nLength(0), nCapacity(0x800000000000000Full) { *pData = 0; }
 };
-extern const char g_0000000141734440[];   // 0x0000000141734440
+extern void* g_0000000141734440[];   // 0x0000000141734440
 // The message that says a process has ended.
 struct ProcessEnd_14145E260
 {
@@ -76,6 +79,7 @@ struct ProcessEnd_14145E260
     void set_process(unsigned int n) { aHasBits[0] |= 1; nProcess = n; }
     void set_exit_code(int n) { aHasBits[0] |= 2; nExitCode = n; }
 };
+
 struct Block_14145E260 : RefCount_14145E260   // vtable 0x0000000141645AF8
 {
     __forceinline Block_14145E260() {}
@@ -86,6 +90,7 @@ struct Block_14145E260 : RefCount_14145E260   // vtable 0x0000000141645AF8
 
     ProcessEnd_14145E260 tMessage;                  // 0x10
 };
+
 struct SharedMessage_14145E260
 {
     ProcessEnd_14145E260* pObject;                  // 0x00
@@ -113,6 +118,7 @@ inline SharedMessage_14145E260 MakeProcessEnd(int nExitCode)
     tMessage->set_exit_code(nExitCode);
     return tMessage;
 }
+
 struct IPart_14145E260
 {
     virtual void Slot0();
@@ -123,34 +129,29 @@ struct IPart_14145E260
     virtual void Slot5();
     virtual void Slot6();
 };
+
 struct Queue_14145E260
 {
     char pad00[0x10];
-    std::atomic<unsigned long long> nWaiting;            // 0x10
+    unsigned long long nWaiting;            // 0x10
     unsigned long long nSent;               // 0x18
-    unsigned long long Size() const { return nWaiting; }
 };
+
 struct Flags_14145E260
 {
     char pad00[0x10];
     bool bStopped;                          // 0x10
 };
-inline unsigned long long Waiting(Queue_14145E260* p) { const unsigned long long n = p->nWaiting; return n; }
-inline void Log(unsigned long long) {}
-inline void LogR(const unsigned long long&) {}
-inline bool Empty(const unsigned long long a, const unsigned long long b) { return a == 0 and b == 0; }
-struct Counts { unsigned long long a, b; };
-inline bool Empty1(const unsigned long long a) { return a == 0; }
-inline bool Empty2(const unsigned long long a, const Queue_14145E260& q) { return a == 0 and q.nSent == 0; }
-inline bool Empty3(const unsigned long long& a, const unsigned long long& b) { return a == 0 and b == 0; }
-inline bool Has(const unsigned long long n) { return n > 0; }
-inline bool Has2(const Queue_14145E260* p, const Queue_14145E260* q) { const unsigned long long n = p->nWaiting; if (n) return true; return q->nSent != 0; }
+// Whether nothing waits, neither in the queue nor among the retries.
+inline bool Empty(const unsigned long long a, const unsigned long long b) { return a == 0 && b == 0; }
+
 struct ScopedLock_14145E260
 {
     CRITICAL_SECTION* pLock;
     explicit ScopedLock_14145E260(CRITICAL_SECTION* p) : pLock(p) { EnterCriticalSection(p); }
     ~ScopedLock_14145E260() { LeaveCriticalSection(pLock); }
 };
+
 struct Client_14145E260
 {
     virtual void Slot0();
@@ -195,9 +196,9 @@ void Client_14145E260::sub_000000014145E260(bool bNotify, int nExitCode)
     pWorker->Slot6();
     pTimer->Slot1();
     const unsigned long long nWaiting = pQueue->nWaiting;
-    if (not Empty(nWaiting, pRetries->nSent))
+    if (!Empty(nWaiting, pRetries->nSent))
     {
-        if (nWaiting != 0)
+        if (nWaiting > 0)
         {
             if (sub_000000014144F570())
                 sub_000000014144F570();
@@ -209,5 +210,4 @@ void Client_14145E260::sub_000000014145E260(bool bNotify, int nExitCode)
         }
     }
     pFlags->bStopped = true;
-    
 }
