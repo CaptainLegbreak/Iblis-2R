@@ -281,8 +281,8 @@ How it works:
 - 2026-12-31 12:05, 2r-l34k, `argument`: 0x140F5F230 argument 3 (r9, counted from 0). The callee overwrites r9 at +0x9 before any read, and none of its eight calls (0x140F6640C, 0x140F665B7, 0x140F66AEC, 0x140F66C89, 0x140F6718C, 0x140F67329,
   0x140F6782D, 0x140F679CA) sets it. The value is known: the copy of the callee that the link inlined into each caller stores 0 for it. It frees 0x140F662B0, 0x140F669A0, 0x140F67050 and 0x140F676E0 (3,257 bytes), but only together with
   tools/argslots.py, so they wait for the owner's yes to the merge. With both they are EQUAL on review-tools-2026-12-31; so is 0x1412C51D0 (344 bytes) without a new entry. All five sources: docs/handoff/lane34c/waiting/.
-- 2026-12-31 18:10, 2r-l42k, `argument`: `0x0000000140AA0750` arguments 3 (r9) and 5 (stack, [rsp+0x28] at the call), counted from 0. Its body stores r9b to the argument's home at 0x140AA0755 and never reads that slot
-  (the only later uses, 0x140AA0984 and 0x140AA099D, write it first), and no instruction touches [rbp+0x68], argument 5's slot. It has two callers: 0x140A9FCE6 sets rcx, rdx, r8 and [rsp+0x20], +0x30, +0x38 only, and so does 0x140A9FC6C.
+- 2026-12-31 11:59, 2r-l42k, `argument`: `0x0000000140AA0750` arguments 3 (r9) and 5 (stack, [rsp+0x28] at the call), counted from 0. Its body stores r9b to the argument's home at 0x140AA0755 and never reads that slot
+  (the only later uses, 0x140AA0984 and 0x140AA099D, write it first), and no instruction touches [rbp+0x68], argument 5's slot. It has two callers: 0x140A9FCF9 sets rcx, rdx, r8 and [rsp+0x20], +0x30, +0x38 only, and so does 0x140A9FC6C.
   With both, 0x140A9FCA0 (118 bytes) is EQUAL, unwind tables too: `docs/handoff/lane42/waiting/140A9FCA0.cpp`. It passes false and 0 to the two.
 
 ## Answered
