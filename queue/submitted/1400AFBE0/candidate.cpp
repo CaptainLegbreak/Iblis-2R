@@ -8,11 +8,11 @@ struct D2SeedStrc
 
 struct D2ActiveRoomStrc;
 
-struct D2UnitStrc
+struct Unit
 {
     int dwUnitType;                         // 0x00
     char pad0x04[0x28 - 0x04];
-    D2SeedStrc tSeed;                       // 0x28
+    D2SeedStrc pSeed;                       // 0x28
 };
 
 struct D2DrlgLevelStrc
@@ -30,33 +30,33 @@ struct D2DrlgRoomStrc
 struct D2ActiveRoomStrc
 {
     char pad0x00[0x18];
-    D2DrlgRoomStrc* pDrlgRoom;              // 0x18
+    D2DrlgRoomStrc* data;              // 0x18
 };
 
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
+D2ActiveRoomStrc* UNITS_GetRoom(Unit* pUnit);   // 0x0000000140237CA0
+Unit* sub_000000014006B290(unsigned int nId);   // 0x000000014006B290
 
-extern int g_0000000141DD2314;   // 0x0000000141DD2314
-extern int g_0000000141DE119C;   // 0x0000000141DE119C
-extern int g_0000000141DE2FE8;   // 0x0000000141DE2FE8
-extern int g_0000000141DE2FEC;   // 0x0000000141DE2FEC
-extern int g_0000000141DE3020;   // 0x0000000141DE3020
-extern int g_0000000141DE3034;   // 0x0000000141DE3034
-extern int g_0000000141DE3038;   // 0x0000000141DE3038
-extern int g_0000000141DE3050;   // 0x0000000141DE3050
-extern int g_0000000141DE3054;   // 0x0000000141DE3054
-extern int g_0000000141DE306C;   // 0x0000000141DE306C
-extern int g_0000000141DE30A0;   // 0x0000000141DE30A0
+static int g_PlayerIndex;   // 0x0000000141DD2314
+static int g_0000000141DE119C;   // 0x0000000141DE119C
+static int g_0000000141DE2FE8;   // 0x0000000141DE2FE8
+static int g_0000000141DE2FEC;   // 0x0000000141DE2FEC
+static int g_0000000141DE3020;   // 0x0000000141DE3020
+static unsigned int g_0000000141DE3034;   // 0x0000000141DE3034
+static int g_0000000141DE3038;   // 0x0000000141DE3038
+static int g_0000000141DE3050;   // 0x0000000141DE3050
+static int g_0000000141DE3054;   // 0x0000000141DE3054
+static unsigned int g_0000000141DE306C;   // 0x0000000141DE306C
+static int g_0000000141DE30A0;   // 0x0000000141DE30A0
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    unsigned long long nSeed = pSeed->nLowSeed * 1791398085ULL + pSeed->nHighSeed;
-    pSeed->nLowSeed = static_cast<unsigned int>(nSeed);
-    pSeed->nHighSeed = static_cast<unsigned int>(nSeed >> 32);
-    return static_cast<unsigned int>(nSeed);
+    unsigned long long nNew = pSeed->nLowSeed * 0x6AC690C5ull + pSeed->nHighSeed;
+    pSeed->nHighSeed = (unsigned int)(nNew >> 32);
+    pSeed->nLowSeed = (unsigned int)nNew;
+    return (unsigned int)nNew;
 }
 
-inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+inline int SEED_RollLimitedRandomNumber(D2SeedStrc* const& pSeed, const int& nMax)
 {
     if (nMax <= 0)
         return 0;
@@ -67,12 +67,12 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 
 static inline int GetPlayerLevelId_1400AFBE0()
 {
-    D2UnitStrc* pPlayer = sub_000000014006B290(g_0000000141DD2314);
+    Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
     if (pPlayer)
     {
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
         if (pRoom)
-            return pRoom->pDrlgRoom->pLevel->nLevelId;
+            return pRoom->data->pLevel->nLevelId;
     }
     return 0;
 }
@@ -82,7 +82,7 @@ static inline int GetPlayerLevelId_1400AFBE0()
 void sub_00000001400AFBE0()
 {
     int nLevelId = GetPlayerLevelId_1400AFBE0();
-    D2UnitStrc* pPlayer = sub_000000014006B290(g_0000000141DD2314);
+    Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
     D2_ASSERT(pPlayer);
     switch (nLevelId)
     {
@@ -95,7 +95,7 @@ void sub_00000001400AFBE0()
         g_0000000141DE2FE8 = 0x2A;
         g_0000000141DE3054 = 0xAA;
         g_0000000141DE3050 = 0xAA;
-        int nValue = SEED_RollLimitedRandomNumber(&pPlayer->tSeed, 56);
+        int nValue = SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 56);
         g_0000000141DE3034 = nValue + 0x20;
         g_0000000141DE306C = nValue + 0x20;
         break;
@@ -106,7 +106,7 @@ void sub_00000001400AFBE0()
         g_0000000141DE3050 = 0x38;
         g_0000000141DE2FEC = 0x1C;
         g_0000000141DE3054 = 0x38;
-        int nValue = SEED_RollLimitedRandomNumber(&pPlayer->tSeed, 112);
+        int nValue = SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 112);
         g_0000000141DE3034 = nValue + 0x20;
         g_0000000141DE306C = nValue + 0x20;
         break;
@@ -125,8 +125,7 @@ void sub_00000001400AFBE0()
         break;
     default:
         g_0000000141DE306C = g_0000000141DE3034;
-        if (!g_0000000141DE3020)
-            g_0000000141DE119C = SEED_RollLimitedRandomNumber(&pPlayer->tSeed, 1);
+        g_0000000141DE119C = g_0000000141DE3020 ? 0 : SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 1);
         break;
     }
 }
