@@ -20,7 +20,7 @@ struct Service_14145E190
 struct Queue_14145E190
 {
     char unk0x00[0x10];
-    void* pPending;                         // 0x10
+    unsigned long long nPending;                         // 0x10
 };
 
 struct Cache_14145E190
@@ -64,6 +64,8 @@ struct System_14145E190
 
 // Shuts the system down under its lock: flushes and stops its services, logs what is still queued or cached, marks it
 // stopped, then finishes outside the lock. (The log calls' arguments were dropped by the linker.)
+// Whether nothing waits, neither in the queue nor in the cache.
+inline bool Empty(unsigned long long a, unsigned long long b) { return a == 0 && b == 0; }
 // 0x000000014145E190
 void System_14145E190::Shutdown()
 {
@@ -72,9 +74,10 @@ void System_14145E190::Shutdown()
     EnterCriticalSection((CRITICAL_SECTION*)tSection);
     pFirst->Flush();
     pSecond->Stop();
-    if (pQueue->pPending || pCache->nUsed)
+    const unsigned long long nWaiting = pQueue->nPending;
+    if (!Empty(nWaiting, pCache->nUsed))
     {
-        if (pQueue->pPending)
+        if (nWaiting > 0)
         {
             if (sub_000000014144F570())
                 sub_000000014144F570();
