@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <xmmintrin.h>
 
 struct Node_140727F40 { int index; float value; };
@@ -28,7 +29,27 @@ struct Heap_140727F40
             p[nCount] = nullptr;
     }
 };
-void sub_0000000140727FE0(Heap_140727F40*,int); // 0x0000000140727FE0
+// Sifts the node at nIndex down until neither child has a smaller key. Defined here, static, for the same reason as the one below.
+// 0x0000000140727FE0
+static __declspec(noinline) void sub_0000000140727FE0(Heap_140727F40* pHeap, int nIndex)
+{
+    int nLeft = 2 * nIndex + 1;
+    int nRight = 2 * nIndex + 2;
+    int nSmallest = nIndex;
+    if (nLeft < pHeap->nCount && pHeap->p[nIndex]->value > pHeap->p[nLeft]->value)
+        nSmallest = nLeft;
+    if (nRight < pHeap->nCount && pHeap->p[nSmallest]->value > pHeap->p[nRight]->value)
+        nSmallest = nRight;
+    if (nSmallest != nIndex)
+    {
+        Node_140727F40* pNode = pHeap->p[nIndex];
+        pHeap->p[nIndex] = pHeap->p[nSmallest];
+        pHeap->p[nSmallest] = pNode;
+        pHeap->p[nIndex]->index = nIndex;
+        pHeap->p[nSmallest]->index = nSmallest;
+        sub_0000000140727FE0(pHeap, nSmallest);
+    }
+}
 inline void Swap_140727F40(Heap_140727F40*h,int i,int j){auto p=h->p[i];h->p[i]=h->p[j];h->p[j]=p;h->p[i]->index=i;h->p[j]->index=j;}
 // Changes a node's value and restores the heap. Defined here, static, so that its registers are known, as LTCG knew them.
 // 0x0000000140727F40
@@ -82,7 +103,6 @@ static __forceinline float Dot3(__m128 v)
 void Scene_140729830::AssignPending()
 {
     Item_140729830* pItem = pPending;
-    const __m128 vSign = _mm_set_ss(-0.0f);
     while (pItem)
     {
         Item_140729830* pNext = pItem->pNext;
@@ -103,7 +123,7 @@ void Scene_140729830::AssignPending()
         }
         if (pBest)
         {
-            sub_0000000140727F40(pHeap, pItem->nHeapIndex, _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(fBest), vSign)));
+            sub_0000000140727F40(pHeap, pItem->nHeapIndex, -fBest);
             pItem->pPlane = pBest;
             pItem->pPrev = nullptr;
             pItem->pNext = pBest->pItems;
