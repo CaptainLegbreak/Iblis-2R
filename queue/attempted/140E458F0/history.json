@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:34:55Z",
+  "released": "2026-12-31 02:35:04Z",
+  "reason": "9 instructions: 3 of 5 packed copies: the original starts the first Horner multiply from C0 (movaps xmm1,C0; mulps xmm1,m) in most copies, ours from m. The order depends on the shape of the strided loop: rolled inner loops change it, every fully unrolled form gives ours. Same template as 0x140E3ABD0, 0x140E45D80, 0x140E4C040, 0x140E3A7E0, 0x140E3F960 (submitted): PopcornFX log over a stream.",
+  "compiles": 1,
+  "distance": 110,
+  "last_problem": "sub_0000000140E458F0: 110 byte(s) differ, first at +0x106: ours 42 0f 10 54 11 10 0f 28 / original 0f 28 cc 42 0f 10 54 11",
+  "best": true
+ }
+]
