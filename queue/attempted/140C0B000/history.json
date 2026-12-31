@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140C0B000: ours is 357 bytes, the original is 356",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:35:25Z",
+  "released": "2026-12-31 13:20:43Z",
+  "reason": "9 places differ; gone over in all of today's whole-tree passes (see MATCHING_LESSONS, 2r-l34k 2026-12-31) without a hit",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C0B000: ours is 357 bytes, the original is 356"
  }
 ]
