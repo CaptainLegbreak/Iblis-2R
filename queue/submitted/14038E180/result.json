@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038E180",
+ "target": "OBJECTS_OperateFunction08_Door",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Box::Box, CoordsOf, Cache, CachedX, CachedY, CheckSize, Sound, Mode, Stamp"
+ ],
+ "functions_verified": [
+  "0x000000014038E180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x386",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3ac",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3d2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "351a06bd496066224bb24f63cf3f1ccb701dce0011547edb25f967f193d78761",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:58:29",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 17,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-24 03:50:55Z",
+   "released": "2026-12-24 03:57:31Z",
+   "reason": "Full currentdoor3modes/64bitcooldown/opaqueKey2; primarycoordinate1006norm/native987, realCoordvaluecopy1040worse. Preferredfirstsource/all3asserts/fullcollision/sound calls preserved;2boundedprobes noexact.",
+   "compiles": 2,
+   "distance": 1040,
+   "last_problem": "OBJECTS_OperateFunction08_Door: ours is 1061 bytes, the original is 987",
+   "best": true
+  }
+ ]
+}
