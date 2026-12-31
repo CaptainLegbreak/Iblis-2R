@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059B0B0",
+ "target": "emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_14059B0B0::List_14059B0B0, $0JL::?$Text_14059B0B0::?$Text_14059B0B0, $0DA::?$Text_14059B0B0::?$Text_14059B0B0, Object_14059B0B0::Object_14059B0B0, Object_14059B0B0::~Object_14059B0B0, Entry_14059B0B0::~Entry_14059B0B0, First_14059B0B0::First_14059B0B0, First_14059B0B0::~First_14059B0B0, Last_14059B0B0::Last_14059B0B0, Last_14059B0B0::~Last_14059B0B0, Component_14059B0B0::~Component_14059B0B0, construct, UComponent_14059B0B0::?$vector::push_back, UComponent_14059B0B0::?$vector::back, UComponent_14059B0B0::?$vector::_Orphan_range, UComponent_14059B0B0::?$vector::_Getal, UComponent_14059B0B0::V?$allocator::?$_Compressed_pair::_Get_first, move, _Unfancy, emplace_back, forward, _Emplace_back_with_unused_capacity"
+ ],
+ "functions_verified": [
+  "0x000000014059B0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c0f175822fe3a7c0fa7fa2741542bd29e963910475f82f57c51f988b1e989b98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:50:04",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
