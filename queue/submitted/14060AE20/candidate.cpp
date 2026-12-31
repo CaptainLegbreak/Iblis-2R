@@ -24,6 +24,7 @@ struct Size_14060AE20
 };
 inline Size_14060AE20 GetScreenSize()
 {
+    for (int nOnce = 1; nOnce; --nOnce) {}   // non-original
     Size_14060AE20 tSize;
     tSize.nWidth = sub_00000001400609B0();
     tSize.nHeight = sub_0000000140060A40();
@@ -57,13 +58,16 @@ struct Box_14060AE20
 // 0x000000014060AE20
 int sub_000000014060AE20(const Settings_14060AE20* pSettings, const Box_14060AE20* pBox)
 {
-    int nMargin = (int)((float)pSettings->nMargin * GetScale());
-    int nRight = GetScreenSize().nWidth - nMargin;
-    int nWidth = pBox->nWidth > pBox->nMinWidth ? pBox->nWidth : pBox->nMinWidth;
-    int nLeft = pBox->nLeft;
+    const float fMargin = (float)pSettings->nMargin * GetScale();
+    const int nMargin = (int)fMargin;
+    const int nRight = GetScreenSize().nWidth - (int)fMargin;
+    const int& nEdge = nRight;
+    const int nLeft = pBox->nLeft;
+    const int nMin = pBox->nMinWidth;
+    const int nWidth = pBox->nWidth <= nMin ? nMin : pBox->nWidth;
     if (nLeft < nMargin)
         return nLeft - nMargin;
-    if (nWidth + nLeft >= nRight)
-        return nWidth - nRight - nMargin + nLeft + nMargin;
+    if (nWidth + nLeft >= nEdge)
+        return nWidth - nRight - (int)fMargin + nLeft + nMargin;
     return 0;
 }
