@@ -1,0 +1,94 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C68450",
+ "target": "Map_140C68450::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Pair_140C68450::Pair_140C68450, Pair_140C68450::~Pair_140C68450, Node_140C68450::~Node_140C68450, ??_GNode_140C68450@@QEAAPEAXI@Z, Iterator_140C68450::Iterator_140C68450, Inserted_140C68450::Inserted_140C68450, CompareText, Least, Same, HashOf, FindLink, Map_140C68450::BucketOf"
+ ],
+ "functions_verified": [
+  "0x0000000140C68450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "62452b0325f2a68b4f4a1e1cc6f0c7adb75bf7c2dd04d2ee4687004ecd1ae2f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:38:07",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:48:21Z",
+   "released": "2026-12-22 11:53:07Z",
+   "reason": "same size, 35 bytes differ in 9 instructions; the six (140C68450 140C687B0 140C68950 140C68AF0 140C68C90 140C68E30) differ only in the name string. Link and node held in one-field structs put the unused saved register right. Left: this is in r15 and the link in rdi (original the reverse), the allocator's function load comes after edx, and the bucket spill goes to home 3 instead of home 0",
+   "compiles": 1,
+   "distance": 35,
+   "last_problem": "Map_140C68450::Insert: 35 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
+   "best": true
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 22:45:45Z",
+   "released": "2026-12-22 22:45:55Z",
+   "reason": "registers and one home slot: this/link swapped (rdi, r15), the bucket kept at +0x60 not +0x78; see NOTES.md",
+   "compiles": 166,
+   "distance": 20,
+   "last_problem": "Map_140C68450::Insert: 20 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
+   "best": true
+  },
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-22 23:37:38Z",
+   "released": "2026-12-22 23:46:11Z",
+   "reason": "13 off from 16: `nHash &= nBucketCount - 1` used for both the first node and the link gives `and rax, rcx`, a local copy of pName frees the kept bucket's slot; left: this and the link swap rdi and r15; draft in d2r/lane12/wip",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "Map_140C68450::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:11:06Z",
+   "released": "2026-12-27 09:42:30Z",
+   "reason": "only this and the link cursor swap registers (r15/rdi), 13 bytes; six twins with one source, see NOTES",
+   "compiles": 103,
+   "distance": 13,
+   "last_problem": "Map_140C68450::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11"
+  },
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 06:31:06Z",
+   "released": "2026-12-31 06:35:01Z",
+   "reason": "still this and the link swapped; what else was tried is in the notes",
+   "compiles": 7,
+   "distance": 13,
+   "last_problem": "Map_140C68450::Insert: 13 byte(s) differ, first at +0x1f: ours 4c 8b f9 75 08 48 8b 11 / original 48 8b f9 75 08 48 8b 11"
+  },
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 11:36:20",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but line 104 sets pUnused and nothing uses it (warning C4189). Write `(void)pUnused;` behind it, as 0x140350D20 does: the bytes stay equal, I tried it. Then resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
