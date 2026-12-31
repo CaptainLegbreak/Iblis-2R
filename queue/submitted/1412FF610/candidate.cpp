@@ -1,5 +1,10 @@
+// non-original: internal linkage tells the compiler what link-time code generation knew, that no pointer reaches this global.
+struct IAllocator;
+static IAllocator* g_pAllocator;   // 0x0000000141E3F510
+#include "D2R/Allocator.h"
 #include <atomic>
 #include <new>
+#include <intrin.h>
 void sub_00000001413229F0(void* pUnused, const char* pFormat, ...);   // 0x00000001413229F0
 #define syslog(priority, ...) sub_00000001413229F0((void*)(priority), __VA_ARGS__)
 #define LOG_WARNING 0x1388
@@ -31,32 +36,6 @@ struct _DNSServiceOp_t
     DNSRecord* rec;                         // 0x58
     void* kacontext;                        // 0x60
 };
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
-extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_000000014169B820;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
-
 struct CountsVirtual
 {
     virtual void Slot0();
@@ -123,12 +102,7 @@ struct Shared_1412B9930
     bool b1C;                               // 0x1C
 
     __forceinline Shared_1412B9930() : p08(nullptr) { pVtbl = g_00000001416684A0; p10 = nullptr; nRefs = 0; b1C = false; }
-};
-struct SharedRef
-{
-    Shared_1412B9930* p;
-
-    __forceinline SharedRef() : p(nullptr) {}
+    void AddRef() { ++nRefs; }
 };
 struct Owner_1412B9930 : OwnerBase_1412B9930
 {
@@ -136,17 +110,10 @@ struct Owner_1412B9930 : OwnerBase_1412B9930
 
     __forceinline Owner_1412B9930()
     {
-        IAllocator* pAllocator = g_pAllocator;
         pShared = nullptr;
-        if (!pAllocator)
-        {
-            pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-            g_DefaultAllocator.pVtbl = g_000000014169B820;
-            g_pAllocator = pAllocator;
-        }
-        void* pMemory = pAllocator->Allocate(sizeof(Shared_1412B9930), 16);
+        void* const pMemory = GetAllocator()->Allocate(sizeof(Shared_1412B9930), 16);
         pShared = pMemory ? new (pMemory) Shared_1412B9930() : nullptr;
-        ++pShared->nRefs;
+        pShared->AddRef();
     }
 };
 struct Connection_1407AC370
@@ -195,6 +162,7 @@ struct Operation
     Operation(DNSServiceOp* pTheService);
 };
 
+// Starts to follow an answer: makes the loop it runs in and the connection over the name service's socket.
 // 0x00000001412FF610
 Operation::Operation(DNSServiceOp* pTheService)
     : pVtbl(g_0000000141715620), pService(pTheService)
