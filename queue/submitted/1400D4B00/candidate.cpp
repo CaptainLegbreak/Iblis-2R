@@ -35,10 +35,9 @@ static __forceinline unsigned int Width_1400D4B00(const Target_1400D4B00* pTarge
     case 5:
         return ((const Info_1400D4B00*)pTarget->pInfo)->nWidth;
     default:
-    {
-        const Info_1400D4B00* pInfo = (const Info_1400D4B00*)pTarget->pInfo;
-        return pInfo ? pInfo->nWidth16 : 0;
-    }
+        if (pTarget->pInfo)
+            return ((const Info_1400D4B00*)pTarget->pInfo)->nWidth16;
+        return 0;
     }
 }
 
@@ -51,16 +50,17 @@ static __forceinline unsigned int Height_1400D4B00(const Target_1400D4B00* pTarg
     case 5:
         return ((const Info_1400D4B00*)pTarget->pInfo)->nHeight;
     default:
-    {
-        const Info_1400D4B00* pInfo = (const Info_1400D4B00*)pTarget->pInfo;
-        return pInfo ? pInfo->nHeight16 : 0;
-    }
+        if (pTarget->pInfo)
+            return ((const Info_1400D4B00*)pTarget->pInfo)->nHeight16;
+        return 0;
     }
 }
 
-int sub_00000001400D4EB0(void* pOwner, Entry_1400D4A90* pEntry);   // 0x00000001400D4EB0
+int sub_00000001400D4EB0(void* pOwner, Entry_1400D4A90* pEntry, void* pTarget);   // 0x00000001400D4EB0
+// iblis: differs the declaring unit calls the second argument Unit; it is the same object as the Entry_1400D4A90 view here
 float sub_00000001400D4C10(void* pOwner, Entry_1400D4A90* pEntry, Vec2_1400D4B00* pSize, int nValue, int nId);   // 0x00000001400D4C10
 
+// The first argument of sub_00000001400D4EB0 is never read and the link removed it, so its value here is not known.
 // 0x00000001400D4B00
 float sub_00000001400D4B00(void* pOwner, Entry_1400D4A90* pEntry, void* pTarget, int nId)
 {
@@ -82,5 +82,5 @@ float sub_00000001400D4B00(void* pOwner, Entry_1400D4A90* pEntry, void* pTarget,
         }
         break;
     }
-    return sub_00000001400D4C10(pOwner, pEntry, &tSize, sub_00000001400D4EB0(pOwner, pEntry), nId);
+    return sub_00000001400D4C10(pOwner, pEntry, &tSize, sub_00000001400D4EB0(nullptr, pEntry, pTarget), nId);
 }
