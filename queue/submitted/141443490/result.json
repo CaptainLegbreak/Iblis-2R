@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141443490",
+ "target": "sub_0000000141443490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): mp_zero, mp_clamp, mp_init, mp_cmp_mag, mp_cmp, mp_mod_2d, mp_div_2d, mp_cmp_mag_ba, mp_lshd, mp_clear, mp_init_copy, mp_exch, mp_count_bits, mp_add, mp_cmp_mag_b, mp_sub_b, mp_mul_d, mp_rshd_inline, mp_copy_inline"
+ ],
+ "functions_verified": [
+  "0x0000000141443490",
+  "0x0000000141444510",
+  "0x00000001414447F0",
+  "0x0000000141444D40",
+  "0x0000000141444E70",
+  "0x0000000141446670",
+  "0x00000001414467E0",
+  "0x0000000141449010",
+  "0x00000001414490B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5f630dccd6c0905ada80bb9f6287dbc639b5bbbf9a7f76135ab8b72ea8ac583a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:25:29",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
