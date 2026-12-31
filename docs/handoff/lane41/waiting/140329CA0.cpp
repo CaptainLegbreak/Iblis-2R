@@ -3,8 +3,8 @@ struct D2GameStrc;
 
 struct Count
 {
-    int nLevelId;                           // 0x00
-    int nPlayers;                           // 0x04
+    int levelId;                            // 0x00
+    int units;                           // 0x04
 };
 
 typedef void (*PLAYERCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
@@ -19,7 +19,7 @@ void sub_00000001403CF610(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000
 inline int IsTownEmpty(D2GameStrc* pGame, Count* pArg)
 {
     sub_000000014032D800(pGame, reinterpret_cast<PLAYERCALLBACK>(&sub_0000000140329C60), pArg);
-    return pArg->nPlayers == 0;
+    return pArg->units == 0;
 }
 
 // A player goes from one level to another: what a town does when it empties and when somebody comes in.
