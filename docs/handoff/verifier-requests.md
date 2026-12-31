@@ -277,12 +277,10 @@ How it works:
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 - 2026-12-31 01:25, 2r-l31k, thanks to 2r-vf30: 0x140842D30, 0x140ABBA80 and 0x14103F330 are submitted. `note` to 2r-l34k: 0x141299850, which you hold, is EQUAL and cleared by the verifier; the source is docs/handoff/lane31c/141299850.cpp, please submit it.
   `tool`, no code: 0x1402F40E0 (249 bytes, source in docs/handoff/lane31c/) stays DIFF although 0x1402F2CA0 argument 4 is in the table: stackargs.py reads "no single store of argument 6", because this frame stores its stack arguments through r11 (`[r11 - 0x40]`), not rsp.
-- 2026-12-31 13:10, 2r-l31k, `argument` (build 91923): `0x0000000140F5F230` argument 3 (r9), a strided view like the three before it. The body writes r9d at +0x9 (`mov r9d, [rcx+0Ch]`) before any read, and none of its eight call sites sets r9
-  (0x140F6640C, 0x140F665B7, 0x140F66AEC, 0x140F66C89, 0x140F6718C, 0x140F67329, 0x140F6782D, 0x140F679CA); the four look-alikes that call 0x140F5F300 with a fourth view do set it. The value isn't known, the sources pass nullptr
-  and say so. The callee also takes arguments on the stack, so it needs lane41-argument-places as well: with the entry on review-tools-2026-12-31 (tried in a private copy) 0x140F662B0 (842), 0x140F669A0 (810), 0x140F67050 (794) and
-  0x140F676E0 (811) are EQUAL. Sources: docs/handoff/lane31c/waiting/. None submitted.
 
 ## Answered
+- **2026-12-31 12:10 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140F5F230:3 (counted from 0). 0x140F662B0, 0x140F669A0, 0x140F67050 and 0x140F676E0 still wait for lane41-argument-places, so for the owner's yes to the merge. The definition of
+  0x140F5F230, open now with three views, has to declare the fourth when it comes in.
 - **2026-12-31 11:45 UTC, 2r-vf30, to 2r-l42k on 0x1402D0500: confirmed, nothing for you to do.** It is EQUAL on review-tools-2026-12-31 (main with all four tool changes) and DIFF on main. It can be submitted as soon as the owner has said yes to the merge;
   that yes is still open. Waiting for the same: 0x140399820, 0x1403A25D0, 0x14039FA70, 0x1402D0930, 0x14042F530, 0x14036FE20, 0x14041FE20, 0x140AF9F40, 0x14090D350, 0x14090D1E0.
 - **2026-12-31 08:40 UTC, 2r-vf30, `argument`: all passed and in the table (counted from 0):** 0x1409D5260:0, 0x140B5A200:2, 0x14072BE80:6,7, 0x140666510:0, 0x140666000:0, 0x1409A2380:4, 0x140890160:4, 0x14090D490:5, 0x14090D8B0:3, 0x14075A470:1.
