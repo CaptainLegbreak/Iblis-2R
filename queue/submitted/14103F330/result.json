@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014103F330",
+ "target": "sub_000000014103F330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LeadingZeros, AsFloat, std::J$03::?$_Atomic_integral::operator--, Block_14103F330::Destroy, Block_14103F330::Init, Ref_14103F330::Ref_14103F330, Ref_14103F330::Ref_14103F330, Ref_14103F330::Ref_14103F330, Ref_14103F330::~Ref_14103F330, Ref_14103F330::Release, Dims_14103F330::Count, Allocate_14103F330, Make_14103F330, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407942F0",
+  "0x000000014103F330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5b326afa603297a1362211dc39eaeb9e78385b84ac242ea250934bab4cc9a0a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:16:02",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:39:45Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
