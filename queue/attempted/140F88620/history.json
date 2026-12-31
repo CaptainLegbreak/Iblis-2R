@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:33:20Z",
+  "released": "2026-12-31 03:01:15Z",
+  "reason": "same instructions, other registers and prologue; near source in docs/handoff/lane38b",
+  "compiles": 16,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F88620: ours is 488 bytes, the original is 493",
+  "best": true
+ }
+]
