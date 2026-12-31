@@ -20,5 +20,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001401DAE60: ours is 132 bytes, the original is 137",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:05:04Z",
+  "released": "2026-12-31 12:28:49Z",
+  "reason": "With 0x1400932B0's body in the unit and the point kept in one 64-bit value (x low, y high) 16 instructions are left: the image keeps x a second time in esi over the call and shifts r11 in place; ours keeps only the packed value. See candidate for the packed class.",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "sub_00000001401DAE60: ours is 132 bytes, the original is 137"
  }
 ]

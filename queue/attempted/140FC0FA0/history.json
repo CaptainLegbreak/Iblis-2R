@@ -9,5 +9,16 @@
   "distance": 1019,
   "last_problem": "sub_0000000140FC0FA0: ours is 228 bytes, the original is 209",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:17:57Z",
+  "released": "2026-12-31 12:28:49Z",
+  "reason": "Every instruction is right with the bodies of 0x140ED8840 and 0x140ED8890 in the unit; only three stack places are dealt round (the image has the result at +40h, the first corner at +30h, the second at +20h; ours +20h, +40h, +30h). The image's places come out when the result is a named local whose address is passed (a Vector4* out-parameter form of the two callees), but then the callees' own bodies store too early. By-value parameters of an inline helper also give the places but lose the /GS cookie. Statement order that fixes all the registers: end value, start value, from, delta, with the stores through an inline Put(Vector4&, __m128).",
+  "compiles": 24,
+  "distance": 8,
+  "last_problem": "sub_0000000140FC0FA0: 8 byte(s) differ, first at +0x1f: ours 30 4c 8b 8c 24 a0 00 00 / original 20 4c 8b 8c 24 a0 00 00",
+  "best": true
  }
 ]
