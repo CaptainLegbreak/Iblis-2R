@@ -44,7 +44,8 @@ struct Owner_1402C6250
     char pad00[0x46];
     unsigned short wClass;                  // 0x46
 };
-Owner_1402C6250* sub_000000014022C850(D2UnitStrc* pItem, int nFlags);   // 0x000000014022C850
+Owner_1402C6250* sub_000000014022C850(D2UnitStrc* pItem);   // 0x000000014022C850
+// iblis: differs the same object, seen through the types this unit names
 
 #pragma pack(push, 1)
 struct Packet87_1402C6250
@@ -60,33 +61,44 @@ struct Packet87_1402C6250
 };
 #pragma pack(pop)
 
-__forceinline void SetKind_1402C6250(D2UnitStrc* pItem, Packet87_1402C6250* pPacket)
+inline D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem)
 {
     D2_ASSERT(pItem);
     D2_ASSERT(pItem->dwUnitType == 4);
-    D2ItemDataStrc* pData = pItem->pItemData;
-    if (pData)
-    {
-        if (pData->dwQualityNo == 7)
-            pPacket->nKind = 1;
-        else if (pData->dwQualityNo == 5)
-            pPacket->nKind = 0;
-    }
+    return pItem->pItemData;
+
 }
 
-__forceinline unsigned short GetFileIndex_1402C6250(D2UnitStrc* pItem)
+inline int ITEMS_GetItemQuality(D2UnitStrc* pItem)
 {
-    D2_ASSERT(pItem->dwUnitType == 4);
-    D2_ASSERT(pItem->pItemData);
-    return pItem->pItemData->wFileIndex;
+    if (!pItem || pItem->dwUnitType != 4 || !pItem->pItemData)
+        return 2;
+    return pItem->pItemData->dwQualityNo;
 }
 
-__forceinline unsigned short GetExtra_1402C6250(D2UnitStrc* pItem)
+inline unsigned short ITEMS_GetFileIndex(D2UnitStrc* pItem)
+{
+    D2ItemDataStrc* pData = ITEMS_GetItemData(pItem);
+    D2_ASSERT(pData);
+    return pData->wFileIndex;
+
+}
+
+inline unsigned short GetExtra_1402C6250(D2UnitStrc* pItem)
 {
     if (pItem->dwUnitType != 4)
         return 0;
     Extra_1402C6250* pExtra = pItem->pItemData->pExtra;
-    return pExtra ? pExtra->wValue : 0;
+    if (!pExtra)
+        return 0;
+    return pExtra->wValue;
+
+}
+inline unsigned int GetUnitId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwUnitId;
 }
 
 // 0x00000001402C6250
@@ -101,18 +113,22 @@ void sub_00000001402C6250(D2UnitStrc* pItem, Packet87_1402C6250* pPacket)
     tStamp.LowPart = tTime.dwLowDateTime;
     long long nNanos = (long long)(tStamp.QuadPart * 100ull + 0x5e6684f4b3960000ull);
     pPacket->nMinutes = (int)(nNanos / 60000000000ll);
-    Owner_1402C6250* pOwner = sub_000000014022C850(pItem, 0);
+    Owner_1402C6250* pOwner = sub_000000014022C850(pItem);
     if (pOwner)
     {
         pPacket->nKind = 2;
         pPacket->wClass = pOwner->wClass;
-        pPacket->dwUnitId = pItem ? pItem->dwUnitId : -1;
+        pPacket->dwUnitId = GetUnitId(pItem);
         pPacket->dwExtra = 0;
     }
     else
     {
-        SetKind_1402C6250(pItem, pPacket);
-        pPacket->wClass = GetFileIndex_1402C6250(pItem);
+        const int nQuality = ITEMS_GetItemQuality(pItem);
+        if (nQuality == 7)
+            pPacket->nKind = 1;
+        else if (nQuality == 5)
+            pPacket->nKind = 0;
+        pPacket->wClass = ITEMS_GetFileIndex(pItem);
         pPacket->dwUnitId = pItem->dwUnitId;
         pPacket->dwExtra = GetExtra_1402C6250(pItem);
     }
