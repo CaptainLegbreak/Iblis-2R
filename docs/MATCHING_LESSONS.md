@@ -7085,3 +7085,17 @@ From 24 functions of the particle library (0x140F61DA0 to 0x140F68230) and the n
 - **Release of a shared pointer, `lea eax,[rsi-1]; test eax,eax`**: `const long nLeft = _InterlockedExchangeAdd(&nWeaks, -1); if (nLeft - 1 == 0)`, with a local copy of the count's pointer (0x1404C0F70).
 - **A stack cookie in a function with no text buffer**: a struct over 8 bytes without pointers is enough; `char aStorage[n]` for a list's inline room gives the cookie, `void* aStorage[n]` doesn't (0x1407C65D0).
 - **`unsigned long long n = (unsigned long long)(long long)nSlices << nSamples`** for a sign-extended count shifted as 64 bits (0x14090D490).
+
+## Old attempts of the monster, player and unit code: what brought them back (2r-l41k, 2026-12-31, second part)
+
+- **Look at the offsets first.** Attempts from before Dec 24 were written for build 95032, and several structs moved. Everything behind +0x29C of the client record is 0x30 lower (unit type 0x26C, player 0x278, game 0x2B0, flags 0x4E0, next 0x628), and
+  the data tables moved too (0xF98 to 0xF60, 0x11F0 to 0x11B8, 0x1278 to 0x1240). When most of the differences are only a displacement, fix those and compare again before trying anything else: 0x1402F3750, 0x1402E7500, 0x14035FD60 and 0x1403FB620 were equal or nearly so afterwards.
+- **`UNITS_GetCoords`, for a point that is read after it.** Copy the static path's point as a whole (`*pCoord = pUnit->pStaticPath->tGameCoords;`) and the dynamic one field by field, and let the caller hold a pointer:
+  `D2CoordStrc tCoord; D2CoordStrc* pCoord = &tCoord; UNITS_GetCoords(pUnit, pCoord); f(pCoord->nX, pCoord->nY);`. The original loads eight bytes, stores them and reads the halves back; two int copies never do that. Solved 0x1403D3160 and 0x1403D0480.
+- **Getters that test for null.** `UNITS_GetUnitType` gives 6 without a unit, `UNITS_GetClassId` and `UNITS_GetUnitId` give -1, `UNITS_GetAnimMode` 0. Written that way and used in the other getters (`if (!pUnit || UNITS_GetUnitType(pUnit) != 0) return nullptr;`), the second test leaves no
+  instruction, but it changes which register things get. It solved 0x1403A59A0 and 0x1402C4460 and was part of 0x14035FD60.
+- **What a dropped argument was.** The Debug build still passes it, and debugdis.py shows it: 0x1403130A0 gets the packet number 0x28 as its second argument, 0x14036AB50 the skill's level as its fourth. A value seen there may be written; it can change the registers around the call (0x1403FB620 needs it). Without such evidence pass 0 or nullptr and say so.
+- **A call through a virtual function whose address is loaded before the arguments are computed:** C++17's order of evaluation, `// iblis: std:c++17` (0x14035FD60).
+- **The original keeps a value it read across a call:** it saw the callee's body and knew that it writes no memory. A copy of the matched callee as `static __declspec(noinline)`, with its address above it, does the same (0x14020BB00 and 0x14020B870 in 0x14035FD60, 0x14032BC10 in 0x1403D0480).
+- `std::find_if` with a lambda that captures the key by reference replaces a hand-written loop where the original's looks odd (0x1404BB670).
+
