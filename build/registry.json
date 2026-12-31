@@ -28359,7 +28359,7 @@
 "0x0000000141915830": {
 "name": "g_0000000141915830",
 "proto": "char[]",
-"source": "declarations in 105 unit(s)",
+"source": "declarations in 107 unit(s)",
 "text": "extern char g_0000000141915830[];"
 },
 "0x0000000141935890": {
@@ -67407,7 +67407,7 @@
 "0x0000000141DEE980": {
 "name": "g_0000000141DEE980",
 "proto": "D2ClientStrc*[]",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "extern D2ClientStrc* g_0000000141DEE980[256];"
 },
 "0x0000000141DEF180": {
@@ -112904,6 +112904,12 @@
 "source": "definition in 0x0000000140142F00",
 "text": "String_1400357E0* sub_0000000140142F00(String_1400357E0* pString, const char* pText);"
 },
+"0x0000000140142FB0": {
+"name": "Map_140142FB0::Emplace",
+"proto": "Inserted_140142FB0(StringView const&,void*const&)",
+"source": "definition in 0x0000000140142FB0",
+"text": "Inserted_140142FB0 Map_140142FB0::Emplace(const StringView& tName, void* const& pNewValue);"
+},
 "0x0000000140143150": {
 "name": "sub_0000000140143150",
 "proto": "void**(void**,void**)",
@@ -113725,6 +113731,12 @@
 "proto": "Panel*()",
 "source": "definition in 0x0000000140156960",
 "text": "Panel* sub_0000000140156960();"
+},
+"0x00000001401569D0": {
+"name": "Map_1401569D0::Emplace",
+"proto": "Inserted_1401569D0(StringView const&,int const&)",
+"source": "definition in 0x00000001401569D0",
+"text": "Inserted_1401569D0 Map_1401569D0::Emplace(const StringView& tName, const int& nNewValue);"
 },
 "0x0000000140156B70": {
 "name": "IntObjectMap_140156B70::Emplace",
@@ -128624,6 +128636,12 @@
 "source": "definition in 0x00000001402BF4B0",
 "text": "Shared* sub_00000001402BF4B0(void*,Shared* result);"
 },
+"0x00000001402C0D60": {
+"name": "sub_00000001402C0D60",
+"proto": "void(D2GameStrc*,D2ClientStrc*)",
+"source": "definition in 0x00000001402C0D60",
+"text": "void sub_00000001402C0D60(D2GameStrc* pGame, D2ClientStrc* pClient);"
+},
 "0x00000001402C1530": {
 "name": "sub_00000001402C1530",
 "proto": "void(void*,Client_1402C1530*)",
@@ -128633,8 +128651,8 @@
 "0x00000001402C1710": {
 "name": "sub_00000001402C1710",
 "proto": "void(int)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001402C1710(int nUnitId);"
+"source": "definition in 0x00000001402C1710",
+"text": "void sub_00000001402C1710(int nClientId);"
 },
 "0x00000001402C19B0": {
 "name": "sub_00000001402C19B0",
@@ -129925,6 +129943,12 @@
 "proto": "void(D2ClientStrc*,D2ActiveRoomStrc*,D2ActiveRoomStrc*)",
 "source": "definition in 0x00000001402E8D30",
 "text": "void sub_00000001402E8D30(D2ClientStrc* pClient, D2ActiveRoomStrc* pNew, D2ActiveRoomStrc* pOld);"
+},
+"0x00000001402E9170": {
+"name": "sub_00000001402E9170",
+"proto": "void(D2GameStrc*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001402E9170(D2GameStrc* pGame, int nClientId);"
 },
 "0x00000001402E9950": {
 "name": "sub_00000001402E9950",
@@ -185613,10 +185637,10 @@
 "text": "int sub_00000001407623F0(NameTable_1407623F0* pThis, const char* szName, bool bReuse);"
 },
 "0x0000000140762560": {
-"name": "sub_0000000140762560",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Map_140762560::Emplace",
+"proto": "Inserted_140762560(Text_141311330&&,int const&)",
+"source": "definition in 0x0000000140762560",
+"text": "Inserted_140762560 Map_140762560::Emplace(Text_141311330&& tName, const int& nNewValue);"
 },
 "0x0000000140762700": {
 "name": "sub_0000000140762700",
@@ -240637,6 +240661,12 @@
 "proto": "void(Widget*,void*)",
 "source": "definition in 0x0000000140C683E0",
 "text": "void sub_0000000140C683E0(Widget* pPanel, void* pValue);"
+},
+"0x0000000140C685F0": {
+"name": "Map_140C685F0::Emplace",
+"proto": "Inserted_140C685F0(char const*,void*const&)",
+"source": "definition in 0x0000000140C685F0",
+"text": "Inserted_140C685F0 Map_140C685F0::Emplace(const char* pName, void* const& pNewValue);"
 },
 "0x0000000140C68FD0": {
 "name": "sub_0000000140C68FD0",
@@ -357563,7 +357593,7 @@
 "0x000000014154E448": {
 "name": "GetTickCount64",
 "proto": "unsigned long long()",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern \"C\" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();"
 },
 "0x000000014154E460": {

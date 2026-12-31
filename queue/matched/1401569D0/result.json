@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401569D0",
  "target": "Map_1401569D0::Emplace",
  "problems": [
@@ -38,5 +38,7 @@
    "last_problem": "sub_00000001401569D0: ours is 418 bytes, the original is 411",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:36:20"
 }
