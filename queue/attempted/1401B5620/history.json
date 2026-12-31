@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "SKILLDESC_MissileScatter: ours is 490 bytes, the original is 474",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:12:58Z",
+  "released": "2026-12-31 13:20:00Z",
+  "reason": "7 places differ; gone over in all of today's whole-tree passes (see MATCHING_LESSONS, 2r-l34k 2026-12-31) without a hit",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "SKILLDESC_MissileScatter: ours is 465 bytes, the original is 474"
  }
 ]
