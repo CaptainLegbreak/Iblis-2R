@@ -1578,8 +1578,8 @@ FT_Error sub_000000014097D2C0( TT_Face face, FT_ULong strike_index, FT_UInt glyp
     FT_Int recurse_depth = 0;
     FT_Error error;
     FT_Byte* p;
-    ( (map) = (map) );
-    ( (metrics_only) = (metrics_only) );
+    (void)(map);
+    (void)(metrics_only);
     strike_index = face->sbit_strike_map[strike_index];
     metrics->width = 0;
     metrics->height = 0;
