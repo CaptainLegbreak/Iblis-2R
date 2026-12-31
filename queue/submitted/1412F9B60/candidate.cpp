@@ -43,7 +43,8 @@ struct PtrNode_1412F9B60
     void* pValue;                   // 0x30
 };
 
-unsigned long long sub_000000014005F960(const char* pData, unsigned long long nSize);   // 0x000000014005F960
+unsigned long long sub_000000014005F960(const void* pData, unsigned long long nSize);   // 0x000000014005F960
+__forceinline unsigned long long HashText(const void* p, unsigned long long n) { return sub_000000014005F960(p, n); }
 struct String_140C2E2D0;
 Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
 
@@ -54,18 +55,38 @@ struct NameMap_1412F9B60
     Node_140C2E2D0** ppBuckets;         // 0x08
     unsigned long long nCount;          // 0x10
 
-    // The node under tKey, or null.
-    PtrNode_1412F9B60* Find(const String_1400357E0& tKey)
+    struct Iterator
     {
-        Node_140C2E2D0** ppNode = ppBuckets;
-        if (ppNode)
-        {
-            unsigned long long nIndex = sub_000000014005F960(tKey.pData, tKey.nSize) & (nBucketCount - 1);
-            ppNode = (Node_140C2E2D0**)*sub_0000000140064A60(nIndex, &ppNode[nIndex], reinterpret_cast<const String_140C2E2D0*>(&tKey));
-        }
-        return (PtrNode_1412F9B60*)ppNode;
+        PtrNode_1412F9B60* pNode;
+        Node_140C2E2D0** ppBucket;
+        Node_140C2E2D0** ppEnd;
+        __forceinline Iterator(PtrNode_1412F9B60* p, Node_140C2E2D0** pp, Node_140C2E2D0** ppLast) : pNode(p), ppBucket(pp), ppEnd(ppLast) {}
+        __forceinline bool operator==(const Iterator& tOther) const { return pNode == tOther.pNode; }
+        __forceinline bool operator!=(const Iterator& tOther) const { return !(*this == tOther); }
+    };
+    __forceinline Iterator End() const { return Iterator(nullptr, ppBuckets + nBucketCount, ppBuckets + nBucketCount); }
+    // The node under tKey, or null.
+    __forceinline Iterator Find(const String_1400357E0& tKey, const char* pText) const
+    {
+        Node_140C2E2D0** ppList = ppBuckets;
+        if (!ppList)
+            return End();
+        const unsigned long long nHash = HashText(pText, tKey.nSize);
+        const unsigned long long nIndex = nHash & (nBucketCount - 1);
+        Node_140C2E2D0** const ppBucket = &ppList[nIndex];
+        PtrNode_1412F9B60* const pNode = *(PtrNode_1412F9B60**)sub_0000000140064A60(nIndex, ppBucket, reinterpret_cast<const String_140C2E2D0*>(&tKey));
+        if (pNode)
+            return Iterator(pNode, ppBucket, ppList + nBucketCount);
+        return End();
     }
-    PtrNode_1412F9B60* End() { return nullptr; }
+    __forceinline Iterator FindText(const char* szName) const
+    {
+        String_1400357E0 tKey(szName);
+        char* const pText = tKey.pData;
+        const Iterator tFound = Find(tKey, pText);
+        tKey.Release(pText);
+        return tFound;
+    }
 };
 struct ILock_1412F9B60
 {
@@ -78,6 +99,13 @@ struct Registry_1412F9B60
 {
     char pad0x00[0xB0];
     NameMap_1412F9B60 tByName;          // 0xB0
+};
+
+struct Guard_1412F9B60
+{
+    ILock_1412F9B60* pLock;
+    __forceinline Guard_1412F9B60(ILock_1412F9B60* pIn) : pLock(pIn) { pLock->Lock(0); }
+    __forceinline ~Guard_1412F9B60() { pLock->Unlock(); }
 };
 
 struct Owner_1412F9B60
@@ -93,14 +121,10 @@ struct Owner_1412F9B60
 // 0x00000001412F9B60
 void* Owner_1412F9B60::sub_00000001412F9B60(const char* szName)
 {
-    ILock_1412F9B60* pLock = this->pLock;
-    pLock->Lock(0);
-    NameMap_1412F9B60* pMap = &pRegistry->tByName;
-    String_1400357E0 tKey(szName);
-    char* pText = tKey.pData;
-    PtrNode_1412F9B60* pNode = pMap->Find(tKey);
-    tKey.Release(pText);
-    void* pResult = pNode ? pNode->pValue : nullptr;
-    pLock->Unlock();
-    return pResult;
+    Guard_1412F9B60 tGuard(pLock);
+    const NameMap_1412F9B60& tMap = pRegistry->tByName;
+    const NameMap_1412F9B60::Iterator it = tMap.FindText(szName);
+    if (!it.pNode)
+        return nullptr;
+    return it.pNode->pValue;
 }
