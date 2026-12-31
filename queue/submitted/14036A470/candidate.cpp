@@ -8,16 +8,16 @@ struct D2SkillsTxt
 };
 struct D2SkillStrc
 {
-    D2SkillsTxt* txt;                       // 0x00
+    D2SkillsTxt* pSkillsTxt;                       // 0x00
     D2SkillStrc* next;                      // 0x08
     char pad10[0x4C - 0x10];
-    int owner;                              // 0x4C
+    int nOwnerGUID;                              // 0x4C
 };
 struct D2SkillListStrc
 {
     D2SkillStrc* pFirstSkill;               // 0x00
     char pad08[0x10];
-    D2SkillStrc* pCurrentSkill;             // 0x18
+    D2SkillStrc* pUsedSkill;             // 0x18
 };
 struct D2UnitStrc
 {
@@ -50,7 +50,9 @@ struct ModeChange
 void sub_000000014034D920(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014034D920
 void STATLIST_SetUnitStat(D2UnitStrc* p, int stat, int value, unsigned short layer);   // 0x000000014020E5D0
 void UNITS_ChangeAnimMode(D2UnitStrc*, int);   // 0x0000000140238380
+// iblis: differs its result isn't used here
 int sub_0000000140334450(D2GameStrc* game, D2UnitStrc* unit, int nArg3, int nArg4, int nArg5);   // 0x0000000140334450
+// iblis: differs this unit's own view of the types; same registers and sizes
 void sub_0000000140334610(D2GameStrc* game, D2UnitStrc* unit, int mode, int nArg4, int nArg5);   // 0x0000000140334610
 // iblis: differs this caller passes two more arguments (r9 and the first stack slot), which the call keeps
 void StartModeID(D2GameStrc*, D2UnitStrc*, D2SkillStrc*, int, int, int, int, int);   // 0x00000001403398C0
@@ -66,7 +68,7 @@ __forceinline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, 
         return nullptr;
     while (p)
     {
-        if (p->txt->nSkillId == nSkillId && p->owner == nOwner)
+        if (p->pSkillsTxt->nSkillId == nSkillId && p->nOwnerGUID == nOwner)
             return p;
         p = p->next;
     }
@@ -78,7 +80,7 @@ __forceinline void MarkFrame(D2GameStrc* pGame, D2UnitStrc* pUnit)
     switch (pUnit->mode)
     {
     case 13:
-        if (!pUnit->skills || !pUnit->skills->pCurrentSkill || !pUnit->skills->pCurrentSkill->txt || !(pUnit->skills->pCurrentSkill->txt->nFlags & 0x10))
+        if (!pUnit->skills || !pUnit->skills->pUsedSkill || !pUnit->skills->pUsedSkill->pSkillsTxt || !(pUnit->skills->pUsedSkill->pSkillsTxt->nFlags & 0x10))
             break;
     case 4:
     case 9:
@@ -97,7 +99,7 @@ __forceinline void SetAnimMode(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode)
 __forceinline void ClearCurrentSkill(D2UnitStrc* pUnit)
 {
     if (pUnit->skills)
-        pUnit->skills->pCurrentSkill = nullptr;
+        pUnit->skills->pUsedSkill = nullptr;
     pUnit->dwOwnerGUID = -1;
 }
 __forceinline bool PLAYER_IsDead(D2UnitStrc* pUnit)

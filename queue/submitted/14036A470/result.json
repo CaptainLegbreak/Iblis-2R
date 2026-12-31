@@ -1,0 +1,83 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014036A470",
+ "target": "sub_000000014036A470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SKILLS_GetSkillById, MarkFrame, SetAnimMode, ClearCurrentSkill, PLAYER_IsDead"
+ ],
+ "functions_verified": [
+  "0x000000014036A470"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47",
+   "callee": "0x000000014034D920",
+   "name": "sub_000000014034D920",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x1f1",
+   "callee": "0x00000001403398C0",
+   "name": "",
+   "argument": 7,
+   "removed": "mov dword ptr [rsp + 0x30], 0",
+   "bytes": "c744243000000000"
+  },
+  {
+   "at": "+0x22c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x252",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x278",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8eca80c7eff2ceda356fdd4c3de9a42bfb3656eee5760e745d1abcbf0cd5627c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:13:29",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:26:47Z",
+   "released": "2026-12-30 20:19:44Z",
+   "reason": "waits for the table entry 0x14034D920:0 (2r-l39k's line, 16:29); source also in docs/handoff/lane39k/waiting",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}
