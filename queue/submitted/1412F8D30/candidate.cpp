@@ -10,7 +10,9 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-uint64_t sub_000000014005F960(const void* key, uint64_t len);   // 0x000000014005F960
+__declspec(noalias) unsigned long long sub_000000014005F960(unsigned long long pKey, unsigned long long nKeyLength);   // 0x000000014005F960
+// iblis: differs the original was built knowing that this hash writes nothing but its own locals; noalias says the same, and only when the key isn't a pointer
+__forceinline unsigned long long HashText(const void* p, unsigned long long n) { return sub_000000014005F960((unsigned long long)p, n); }
 
 struct String_140C2E2D0
 {
@@ -18,7 +20,10 @@ struct String_140C2E2D0
     unsigned long long nSize;               // 0x08
 };
 struct Node_140C2E2D0;
-Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
+struct Node_140C2E2D0;
+struct String_140C2E2D0;
+__declspec(noalias) Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, unsigned long long pBucket, unsigned long long pKey);   // 0x0000000140064A60
+// iblis: differs the original was built knowing that this search only reads the map and the key; noalias says the same, and only when the addresses aren't pointers
 
 extern void* g_0000000141723B98[];   // 0x0000000141723B98
 
@@ -93,17 +98,30 @@ struct Object_1412F8D30
 {
     char unk0x00[0x48];
     Listener_1412F8D30 tListener;            // 0x48
-    char unk0x50[0x150 - 0x50];
-    unsigned long long nBucketCount;        // 0x150
-    Node_1412F8D30** ppBuckets;             // 0x158
+    char unk0x50[0x158 - 0x50];
+    unsigned long long nBucketCount;        // 0x158
+    Node_1412F8D30** ppBuckets;             // 0x160
 
-    __forceinline Node_1412F8D30* Find(const String_140C2E2D0* pKey)
+    struct Iterator
     {
-        Node_1412F8D30** ppTable = ppBuckets;
-        if (!ppTable)
-            return 0;
-        Node_1412F8D30** ppBucket = &ppTable[(nBucketCount - 1) & sub_000000014005F960(pKey->pData, pKey->nSize)];
-        return *reinterpret_cast<Node_1412F8D30**>(sub_0000000140064A60(0, reinterpret_cast<Node_140C2E2D0**>(ppBucket), pKey));
+        Node_1412F8D30* pNode;
+        Node_1412F8D30** ppBucket;
+        Node_1412F8D30** ppEnd;
+        __forceinline Iterator(Node_1412F8D30* p, Node_1412F8D30** pp, Node_1412F8D30** ppLast) : pNode(p), ppBucket(pp), ppEnd(ppLast) {}
+    };
+    __forceinline Iterator End() const { return Iterator(nullptr, ppBuckets + nBucketCount, ppBuckets + nBucketCount); }
+    __forceinline Iterator Find(const String_140C2E2D0& tKey) const
+    {
+        Node_1412F8D30** const ppList = ppBuckets;
+        if (!ppList)
+            return End();
+        const unsigned long long nIndex = HashText(tKey.pData, tKey.nSize) & (nBucketCount - 1);
+        Node_1412F8D30** const ppFound = &ppList[nIndex];
+        // The search never reads its first argument, and the original doesn't set it: its value there isn't known.
+        Node_1412F8D30* const pNode = *(Node_1412F8D30**)sub_0000000140064A60(0, (unsigned long long)ppFound, (unsigned long long)&tKey);
+        if (!pNode)
+            return End();
+        return Iterator(pNode, ppFound, ppBuckets + nBucketCount);
     }
 };
 
@@ -118,7 +136,8 @@ void sub_00000001412F8D30(Object_1412F8D30* pThis, Request_1412F8D30* pRequest, 
         Callable_1412F8D30* pCallable = pCallback->bHeap ? (Callable_1412F8D30*)(pCallback->nValue & ~1ull) : (Callable_1412F8D30*)pCallback;
         pCallable->Invoke(&pResult, &tSink);
     }
-    Node_1412F8D30* pNode = pThis->Find(pRequest->pKey);
+    const auto it = pThis->Find(*pRequest->pKey);
+    Node_1412F8D30* const pNode = it.pNode;
     if (!pNode)
         return;
     pThis->tListener.OnValue(pNode->pValue, *pRequest->ppArg);
