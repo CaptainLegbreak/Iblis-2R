@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408BC370",
+ "target": "Creator_1408BC370::sub_00000001408BC370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, GetAllocator, operator new, std::H$03::?$_Atomic_integral::fetch_add, AssetRef_1408BC370::AssetRef_1408BC370, AssetRef_1408BC370::AssetRef_1408BC370, AssetRef_1408BC370::~AssetRef_1408BC370, List_1408BC370::List_1408BC370, Instance_1408BC370::Instance_1408BC370, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408BC370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4eec05b494f44b56184d8d0a5bfed6344308d86edf9a0ea2f308a3f5825ff213",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:27:17",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
