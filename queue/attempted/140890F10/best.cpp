@@ -1,3 +1,53 @@
+// The body of a function this one calls: the release was linked with it known, so its registers are known too.
+namespace Known_1407E3D70
+{
+
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
+
+struct Vector3_1407E3D70
+{
+    float x;                                // 0x00
+    float y;                                // 0x04
+    float z;                                // 0x08
+};
+
+struct Vector2_1407E3D70
+{
+    float x;
+    float y;
+};
+
+inline float Abs_1407E3D70(float f)
+{
+    return (float)fabs(f);
+}
+
+inline float Sign_1407E3D70(float f)
+{
+    return f >= 0.0f ? 1.0f : -1.0f;
+}
+
+// Encodes a direction into two octahedral coordinates: projects it onto the octahedron and folds the lower half
+// over the diagonals.
+// 0x00000001407E3D70
+static __declspec(noinline) Vector2_1407E3D70 sub_00000001407E3D70(const Vector3_1407E3D70* pDirection)
+{
+    float fScale = 1.0f / (Abs_1407E3D70(pDirection->x) + Abs_1407E3D70(pDirection->y) + Abs_1407E3D70(pDirection->z));
+    float z = pDirection->z * fScale;
+    float x = pDirection->x * fScale;
+    float y = pDirection->y * fScale;
+    float fU = z >= 0.0f ? x : (1.0f - Abs_1407E3D70(y)) * Sign_1407E3D70(x);
+    float fV = z >= 0.0f ? y : (1.0f - Abs_1407E3D70(x)) * Sign_1407E3D70(y);
+    Vector2_1407E3D70 tResult = { fU, fV };
+    return tResult;
+}
+
+template<class A0> __forceinline Vector2_1407E3D70 Call(A0&& a0)
+{
+    return sub_00000001407E3D70((const Vector3_1407E3D70*)a0);
+}
+}
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
@@ -14,8 +64,9 @@ struct Vector2_1407E3D70
     float y;
 };
 
-Vector2_1407E3D70 sub_00000001407E3D70(const Vector3_1407E3D70* pDirection);   // 0x00000001407E3D70
+static __forceinline Vector2_1407E3D70 Ask_sub_00000001407E3D70(const Vector3_1407E3D70* a0) { auto r = ::Known_1407E3D70::Call(a0); return *(Vector2_1407E3D70*)&r; }
 
+static __forceinline Vector2_1407E3D70 Ask2(const Vector3_1407E3D70* a0) { const Known_1407E3D70::Vector2_1407E3D70 r = Known_1407E3D70::sub_00000001407E3D70((const Known_1407E3D70::Vector3_1407E3D70*)a0); const Vector2_1407E3D70 t = { r.x, r.y }; return t; }
 extern long g_0000000141D5CC9C;   // 0x0000000141D5CC9C
 
 struct Vertex_140890F10
@@ -59,11 +110,12 @@ Vertex_140890F10::Vertex_140890F10()
     fAlpha = 1.0f;
     nUnknown20 = -1;
     Vector3_1407E3D70 tNormal = { 0.0f, -1.0f, 0.0f };
-    Vector2_1407E3D70 tEncoded = sub_00000001407E3D70(&tNormal);
-    float fLow = -1.0f;
-    float fHigh = 1.0f;
-    nNormalU = (short)(Clamp_140890F10(tEncoded.x, fLow, fHigh) * 32767.0f);
-    nNormalV = (short)(Clamp_140890F10(tEncoded.y, fLow, fHigh) * 32767.0f);
+    const Vector2_1407E3D70 tEncoded = Ask_sub_00000001407E3D70(&tNormal);
+    const float aValue[2] = { tEncoded.x, tEncoded.y };
+    const float fLow = -1.0f;
+    const float fHigh = 1.0f;
+    for (int i = 0; i < 2; ++i)
+        (&nNormalU)[i] = (short)(Clamp_140890F10(aValue[i], fLow, fHigh) / (1.0f / 32767.0f));
     nUnknown28 = -1;
     nTangentU = -19203;
     nTangentV = -19203;

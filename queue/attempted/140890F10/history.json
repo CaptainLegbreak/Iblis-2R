@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 1001,
   "last_problem": "Vertex_140890F10::Vertex_140890F10: ours is 306 bytes, the original is 342"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:17:57Z",
+  "released": "2026-12-31 12:53:34Z",
+  "reason": "Size right, 6 bytes left: only xmm2 and xmm3 are swapped (the 1.0f of the clamp and 32767.0f). What got there: 0x1407E3D70's body in the unit (contrib/known.py), and the two coordinates packed in a two-round loop over a float[2] copy with `const float fLow = -1.0f; const float fHigh = 1.0f;` as locals and a clamp by reference; the loop is what keeps the dead store of -1.0f. A loop into `float r[2]` (scaled) with the casts after it gives the right registers but moves the first cvttss2si. About 500 shapes and three fastwalks tried.",
+  "compiles": 26,
+  "distance": 3,
+  "last_problem": "Vertex_140890F10::Vertex_140890F10: 6 byte(s) differ, first at +0x76: ours 1d 00 00 00 00 48 89 44 / original 15 b5 49 ea 00 48 89 44",
+  "best": true
  }
 ]
