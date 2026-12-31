@@ -1,0 +1,75 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BEF1A0",
+ "target": "Tree_140BEF1A0::FindHintPosition",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Position_140BEF1A0::Position_140BEF1A0, Next_140BEF1A0, Key_140BEF1A0, FindPosition_140BEF1A0"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x0000000140BEF1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1927b4157bcacbe0db4f0e7f26a11a74c2c785de4b2650c7448872a8880f786b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:58:05",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 05:00:39Z",
+   "released": "2026-12-22 05:09:32Z",
+   "reason": "first draft 492 vs 555 bytes: control flow written from the image (hint at begin/end, before/after hint, fallback unique search); return tails are merged in ours",
+   "compiles": 2,
+   "distance": 1063,
+   "last_problem": "Tree_140BEF1A0::GetInsertPos: ours is 492 bytes, the original is 555",
+   "best": true
+  },
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:45:08Z",
+   "released": "2026-12-22 07:57:39Z",
+   "reason": "530 of 555 bytes: shapes agree (static 0x1400A00B0, barriers for the reloads, see NOTES); left are PGO block layout (search loop in the middle, shared epilogue), an edx copy of the key and pHint in r8 vs r11",
+   "compiles": 23,
+   "distance": 1025,
+   "last_problem": "Tree_140BEF1A0::GetInsertPos: ours is 530 bytes, the original is 555",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:40:14Z",
+   "released": "2026-12-22 14:47:37Z",
+   "reason": "one byte of size off, the search loop's block layout and registers differ; see NOTES.md",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "Tree_140BEF1A0::GetInsertPos: ours is 554 bytes, the original is 555",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:40:53Z",
+   "released": "2026-12-22 22:33:15Z",
+   "reason": "The search as a goto target in the middle of the source gives the same code as at the end (577 bytes; the best source stays): block order is not taken from the source here. Nothing new solved.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "Tree_140BEF1A0::GetInsertPos: ours is 577 bytes, the original is 555"
+  }
+ ]
+}
