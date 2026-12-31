@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x00000001404D62D0 (sub_00000001404D62D0): the same code once relocations are masked.
 // iblis: std:c++17
 // queue the translation settings file for loading, with a callback for when it arrives
 #include <new>
