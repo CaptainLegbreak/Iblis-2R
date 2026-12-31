@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140581800",
+ "target": "sub_0000000140581800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CurrentEnabled, SetEnabled_1404B4470"
+ ],
+ "functions_verified": [
+  "0x0000000140581800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfc",
+   "callee": "0x0000000140580B80",
+   "name": "sub_0000000140580B80",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x138",
+   "callee": "0x00000001405808A0",
+   "name": "sub_00000001405808A0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "40d2aa0b84afd3d2b4e7300486499a462b9f7a06e593d6e50d8d2445154c5e2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:27:17",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 05:39:48Z",
+   "released": "2026-12-30 10:06:10Z",
+   "reason": "waits for two dropped-argument entries (verifier-requests.md, 2r-l38k 2026-12-30); EQUAL with them, source in docs/handoff/lane38b/waiting",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): CurrentEnabled, SetEnabled_1404B4470",
+   "best": true
+  }
+ ]
+}

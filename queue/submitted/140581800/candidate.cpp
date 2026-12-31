@@ -34,6 +34,7 @@ struct Loader_140580780;
 extern Loader_140580780 g_0000000141D26BC0;   // 0x0000000141D26BC0
 int sub_0000000140580B80(Loader_140580780* pLoader, Object_140C24980* pObject, int nA, int nB, void* pC, unsigned char bE, int nD);   // 0x0000000140580B80
 int sub_00000001405808A0(Loader_140580780* pLoader, Object_140C24980* pObject, int nA, int nB, void* pC, unsigned char bE, int nD);   // 0x00000001405808A0
+// The fifth argument of both callees is one that neither reads and the original does not set; its value is not known, so nullptr is passed.
 // Draws an object of the old interface, half see-through when the flag says so.
 // 0x0000000140581800
 int sub_0000000140581800(Object_140C24980* pObject, int nA, int nB, void* pC, int nD)
