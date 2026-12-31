@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027F5D0",
+ "target": "Record_14027F5D0::Record_14027F5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1402201C0::Array_1402201C0, Array_14027F5D0::Array_14027F5D0, Array_14027F5D0::Take, Copy"
+ ],
+ "functions_verified": [
+  "0x000000014027F5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c20795ddfee075e4cdb3b2bef3f879b0a40ec37869bdd9fee68830a0f27dd6f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:19:25",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
