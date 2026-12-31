@@ -46,7 +46,7 @@ import ltcg
 ENABLED = True
 
 
-def simple(ins, regs, least=4):
+def simple(ins, regs, least=1):
     """Is `ins` a setup that may move: a register or a constant into one argument register, or that register cleared?"""
     ops = ins.operands
     if len(ops) != 2 or ops[0].type != x86.X86_OP_REG or ops[0].reg not in regs or ops[0].size < least:
