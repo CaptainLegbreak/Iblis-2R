@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409726A0",
+ "target": "sub_00000001409726A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qalloc, ft_mem_alloc, sfnt_get_name_id"
+ ],
+ "functions_verified": [
+  "0x00000001409726A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x56f",
+   "callee": "0x0000000140971EC0",
+   "name": "sub_0000000140971EC0",
+   "argument": 3,
+   "removed": "mov r8d, 0x75bcd15",
+   "bytes": "41b815cd5b07"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c7280836be3bf3300380fe335f39815d636af92ab99fcc6d51b02190afb4b816",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:15:14",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-w4zu",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:52:39Z",
+   "released": "2026-12-28 00:46:39Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:31:00Z",
+   "released": "2026-12-30 20:46:44Z",
+   "reason": "byte-equal; waits for the dropped-argument entry 0x140971EC0:2 (docs/handoff/verifier-requests.md); source in docs/handoff/lane35b/waiting/1409726A0.cpp",
+   "compiles": 13,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qalloc, ft_mem_alloc, sfnt_get_name_id",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:17:04"
+}

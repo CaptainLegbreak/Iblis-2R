@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AFC130",
+ "target": "sub_0000000140AFC130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_ssl_init, Curl_win32_init"
+ ],
+ "functions_verified": [
+  "0x0000000140AFC130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11e",
+   "callee": "0x0000000140B267F0",
+   "name": "sub_0000000140B267F0",
+   "argument": 3,
+   "removed": "lea r8d, [rdx + 2]",
+   "bytes": "448d4202"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "98340b77b182cf6471211b72c1fcb4e341e8c7fd4eabd8753de08048636cfaff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:15:23",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:48:25Z",
+   "released": "2026-12-30 11:57:07Z",
+   "reason": "Equal with a dropped-argument entry for 0x140B267F0 argument 2 (r8), asked for in docs/handoff/verifier-requests.md. Source ready in docs/handoff/lane35b/waiting/140AFC130.cpp.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Curl_ssl_init, Curl_win32_init",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:17:04"
+}

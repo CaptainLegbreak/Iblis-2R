@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-k7wd",
+  "contributor": "claude",
+  "claimed": "2026-12-27 08:28:35Z",
+  "released": "2026-12-27 09:01:07Z",
+  "reason": "equal but for the dropped argument 2 of 0x140AECB60 (the callee never reads r8): 12 bytes differ, an xor r9d,r9d before mov [nWritten],esi. Needs a reviewed entry first.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_0000000140AEA310: ours is 235 bytes, the original is 232",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:17:04",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but std::atomic at +0x20 and +0x28 of the result names no evidence, and I found no locked write of eight bytes at those offsets near this code (docs/handoff/verifier.md, section 5). Name one on the same type, or resubmit once equal without them",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
