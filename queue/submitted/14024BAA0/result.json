@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024BAA0",
+ "target": "sub_000000014024BAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetItemsTxtVersion, STATLIST_GetUnitStat, SKILLS_GetSkillById, SKILLS_GetRequiredLevel, HasLevel"
+ ],
+ "functions_verified": [
+  "0x000000014024BAA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x258",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fb30d89f422e5e37b9079cf3228b7585aa5dbe5d9fd4bdaede9257d919f8054c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:52:14",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:20:54Z",
+   "released": "2026-12-23 03:34:44Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
