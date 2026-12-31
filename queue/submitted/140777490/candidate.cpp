@@ -6,15 +6,16 @@ void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlign, 
 
 struct ModuleList_1407799C0
 {
-    void** ppItems;         // 0x00
-    unsigned long long nCount;   // 0x08
-    void* p10;              // 0x10
-    void* p18;              // 0x18
-    void* p20;              // 0x20
-    void* p28;              // 0x28
-    bool bReady;            // 0x30
+    void* p00;                      // 0x00
+    void* p08;                      // 0x08
+    void** ppItems;                 // 0x10
+    unsigned int nCount;            // 0x18
+    unsigned int n1C;               // 0x1C
+    void* p20;                      // 0x20
+    void* p28;                      // 0x28
+    bool bReady;                    // 0x30
 
-    ModuleList_1407799C0() : ppItems(nullptr), nCount(0), p10(nullptr), p18(nullptr), p20(nullptr), p28(nullptr) {}
+    ModuleList_1407799C0() : p00(nullptr), p08(nullptr), ppItems(nullptr), nCount(0), n1C(0), p20(nullptr), p28(nullptr) {}
 };
 
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
