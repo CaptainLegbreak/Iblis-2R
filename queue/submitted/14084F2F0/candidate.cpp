@@ -68,7 +68,7 @@ struct Config_14092DA30
     // iblis: differs the member function this unit names as a function of its object
 };
 
-struct Stats_14088C970
+struct Stats_14084F2F0
 {
     int nCount;                             // 0x00
     int nTotal;                             // 0x04
@@ -76,7 +76,8 @@ struct Stats_14088C970
     unsigned long long nTime;               // 0x50
     char _unk0x58[0xE0 - 0x58];
 };
-extern Stats_14088C970 g_0000000141C1C518[];   // 0x0000000141C1C518
+extern Stats_14084F2F0 g_0000000141C1C518[];   // 0x0000000141C1C518
+// iblis: differs the same 0xE0-byte entries; this unit writes the time at +0x50 and uses the counters at the start
 extern unsigned int g_0000000141C1C7A0;   // 0x0000000141C1C7A0
 
 struct View_14084F2F0
