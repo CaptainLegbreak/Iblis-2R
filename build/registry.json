@@ -67422,6 +67422,12 @@
 "source": "declarations in 3 unit(s)",
 "text": "extern int g_0000000141DEF188;"
 },
+"0x0000000141DEF18C": {
+"name": "g_0000000141DEF18C",
+"proto": "bool",
+"source": "declarations in 1 unit(s)",
+"text": "extern bool g_0000000141DEF18C;"
+},
 "0x0000000141DEF18F": {
 "name": "g_0000000141DEF18F",
 "proto": "bool",
@@ -69441,13 +69447,13 @@
 "0x0000000141E3F448": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 1933 unit(s)",
+"source": "declarations in 1934 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141E3F510": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 1951 unit(s)",
+"source": "declarations in 1952 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141E3F518": {
@@ -147592,9 +147598,9 @@
 },
 "0x00000001404B1D20": {
 "name": "sub_00000001404B1D20",
-"proto": "Renderer*()",
-"source": "declarations in 4 unit(s)",
-"text": "Renderer* sub_00000001404B1D20();"
+"proto": "void*()",
+"source": "definition in 0x00000001404B1D20",
+"text": "void* sub_00000001404B1D20();"
 },
 "0x00000001404B2DD0": {
 "name": "sub_00000001404B2DD0",
@@ -243289,6 +243295,12 @@
 "proto": "Callable_140C93EE0*(Callable_140C93EE0 const*,Callable_140C93EE0*)",
 "source": "definition in 0x0000000140C93EE0",
 "text": "Callable_140C93EE0* sub_0000000140C93EE0(const Callable_140C93EE0* pThis, Callable_140C93EE0* pWhere);"
+},
+"0x0000000140C93F10": {
+"name": "sub_0000000140C93F10",
+"proto": "bool(Job_140C93F10*)",
+"source": "definition in 0x0000000140C93F10",
+"text": "bool sub_0000000140C93F10(Job_140C93F10* pJob);"
 },
 "0x0000000140C94720": {
 "name": "sub_0000000140C94720",

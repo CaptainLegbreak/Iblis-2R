@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140771C40",
  "target": "thunk:vdtor:Object_140771C40",
  "problems": [],
@@ -38,5 +38,7 @@
    "last_problem": "sub_0000000140771C40+0x4e: g_000000014162FB10 is marked 0x14162fb10 but the original uses 0x141e3f510",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:42:35"
 }
