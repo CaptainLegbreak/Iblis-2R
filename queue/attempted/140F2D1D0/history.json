@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:16:32Z",
+  "released": "2026-12-31 06:47:25Z",
+  "reason": "Curve for two floats: same instructions, float registers differ (original t xmm9, t2 xmm7, t3 xmm4, ey xmm6). Near source: docs/handoff/lane38b/140F2D1D0.near.cpp",
+  "compiles": 12,
+  "distance": 253,
+  "last_problem": "sub_0000000140F2D1D0: ours is 521 bytes, the original is 505",
+  "best": true
+ }
+]
