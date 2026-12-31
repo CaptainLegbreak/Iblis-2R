@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027B100",
+ "target": "sub_000000014027B100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Kinds::Kinds, Kinds::~Kinds, Kinds::Reserve, Kinds::PushBack, OptionalInt::OptionalInt, OptionalInt::OptionalInt, SEED_Roll, SEED_RollLimited"
+ ],
+ "functions_verified": [
+  "0x000000014027B100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a6bcedf6123019f2b903173ddf3931f950ab0729fe01d63e5aa351b77d11b1e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:01:47",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
