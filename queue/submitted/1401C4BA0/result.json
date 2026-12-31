@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C4BA0",
+ "target": "SKILLDESC_DrawCalcWeaponAndSkillDamageLine",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SKILLS_GetSkillIdFromSkill, SKILLDESC_EvaluateCalc, SKILLDESC_GetFullWeaponDamage, DATATBLS_ApplyRatio, SKILLDESC_FormatDamageRange, STRING_Assign"
+ ],
+ "functions_verified": [
+  "0x00000001401C4BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11b",
+   "callee": "0x00000001401C2990",
+   "name": "SKILLDESC_GetElementalDamage",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "191cc40790228e2ad6dc10860eb7fe46c33f5646c0c451394c23cb052aa58857",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:49:37",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
