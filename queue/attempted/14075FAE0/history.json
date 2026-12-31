@@ -29,5 +29,16 @@
   "compiles": 2,
   "distance": 1929,
   "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:38:59Z",
+  "released": "2026-12-31 02:45:02Z",
+  "reason": "right size (934 to 932), 3 spots left: the flag 0x141E0ABBC is read as movzx/test, which only std::atomic<bool> or volatile gives and no locked write proves it (writes are plain mov at 0x14074F6A9 and 0x14074FAB8); sub r8d,0x3c comes out as add; order of the last two stores into the queue slot. Read of the time and the deque push are as in 0x1402800F0 and 0x140760A90",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "LOGMANAGER_WriteLogV: ours is 934 bytes, the original is 932",
+  "best": true
  }
 ]
