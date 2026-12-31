@@ -13,7 +13,7 @@ struct D2PathPoint_140245E30
     unsigned short nY;                      // 0x02
 };
 #pragma pack(push, 1)
-struct D2DynamicPathStrc
+struct D2SteeredPath_140245E30
 {
     unsigned short nXOffset;                // 0x000
     unsigned short nXPos;                   // 0x002
@@ -22,7 +22,7 @@ struct D2DynamicPathStrc
     char unk0x008[0x20 - 0x08];
     D2ActiveRoomStrc* pRoom;                // 0x020
     char unk0x028[0x50 - 0x28];
-    int nSkillId;                        // 0x050
+    int nPathType;                        // 0x050
     char unk0x054[0x5C - 0x54];
     int nCollisionPattern;                  // 0x05C
     char unk0x060[4];
@@ -31,7 +31,7 @@ struct D2DynamicPathStrc
     D2IntPoint_140245E30 tDirection;     // 0x08E
     D2IntPoint_140245E30 tVelocity;      // 0x096
     char unk0x09E[2];
-    int bCollisionValid;                        // 0x0A0
+    int nVelocity;                        // 0x0A0
     char unk0x0A4[4];
     int nMaxVelocity;                       // 0x0A8
     int nAcceleration;                      // 0x0AC
@@ -65,7 +65,7 @@ __forceinline Vector2_140245E30 Normalize_140245E30(const Vector2_140245E30& v)
         return v * (1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(fSquared))));
     return v;
 }
-bool sub_0000000140245C10(D2DynamicPathStrc* pPath);   // 0x0000000140245C10
+bool sub_0000000140245C10(D2SteeredPath_140245E30* pPath);   // 0x0000000140245C10
 float sub_0000000140226AF0(float fValue, float fFromLow, float fFromHigh, float fToLow, float fToHigh);   // 0x0000000140226AF0
 
 __forceinline float Dot_140245E30(const Vector2_140245E30& v, float fX, float fY)
@@ -76,27 +76,27 @@ __forceinline float Dot_140245E30(const Vector2_140245E30& v, float fX, float fY
 // Moves a path's velocity on by some ticks and sets the step it takes. A steered path slows down when it walks against its
 // axis or something blocks the way.
 // 0x0000000140245E30
-void sub_0000000140245E30(D2DynamicPathStrc* pPath, float fTicks)
+void sub_0000000140245E30(D2SteeredPath_140245E30* pPath, float fTicks)
 {
-    
     if (pPath->nAcceleration != 0 && ++pPath->nAccelerationSteps >= 5)
     {
-        int nVelocity = (int)((float)pPath->nAcceleration * fTicks); nVelocity += pPath->bCollisionValid;
-        pPath->bCollisionValid = nVelocity;
+        int nVelocity = (int)((float)pPath->nAcceleration * fTicks);
+        nVelocity += pPath->nVelocity;
+        pPath->nVelocity = nVelocity;
         if (nVelocity > pPath->nMaxVelocity)
         {
             pPath->nAcceleration = 0;
-            pPath->bCollisionValid = pPath->nMaxVelocity;
+            pPath->nVelocity = pPath->nMaxVelocity;
         }
         else if (nVelocity < 0)
         {
-            pPath->bCollisionValid = 0;
+            pPath->nVelocity = 0;
         }
         pPath->nAccelerationSteps = 0;
     }
 
     float fFactor = 1.0f;
-    if (pPath->nSkillId == 17)
+    if (pPath->nPathType == 17)
     {
         float fTarget;
         float fPull;
@@ -122,8 +122,6 @@ void sub_0000000140245E30(D2DynamicPathStrc* pPath, float fTicks)
             Vector2_140245E30 tDirection = Normalize_140245E30(Vector2_140245E30((float)pPath->tDirection.nX, (float)pPath->tDirection.nY));
             fTarget = sub_0000000140226AF0(Dot_140245E30(tDirection, pPath->fAxisX, pPath->fAxisY), fFromLow, fFromHigh, fToLow, fToHigh);
         }
-        
-        
 
         // A critically damped spring that pulls the speed to its target.
         const float fRate = fPull * fPull * 500.0f;
@@ -143,7 +141,7 @@ void sub_0000000140245E30(D2DynamicPathStrc* pPath, float fTicks)
         pPath->fSpeed = fFactor;
     }
 
-    const int nVelocity = (int)((float)(pPath->bCollisionValid << 10) * fTicks * fFactor) >> 6;
+    const int nVelocity = (int)((float)(pPath->nVelocity << 10) * fTicks * fFactor) >> 6;
     pPath->tVelocity.nX = (pPath->tDirection.nX * nVelocity) >> 12;
     pPath->tVelocity.nY = (pPath->tDirection.nY * nVelocity) >> 12;
 }
