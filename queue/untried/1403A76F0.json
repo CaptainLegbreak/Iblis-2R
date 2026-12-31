@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "time": "2026-12-31 11:44:44Z",
+  "reason": "Equal with a tool change under way (branch lane41-dropped-as-float): the third argument of MISSMODE_AddDamageValue is dropped and a later one goes on the stack. The source as it stands."
+ }
+]
