@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413AA410",
+ "target": "sub_00000001413AA410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareAfterPrefix"
+ ],
+ "functions_verified": [
+  "0x00000001413AA120",
+  "0x00000001413AA410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "00ae54bb7ce406db8afcaaa6d72c3cfe9f482058330c956925040dbc4d9cba18",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:44:15",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:39:02",
+   "released": "2026-12-14 16:47:00",
+   "reason": "register allocation: only pSize's register differs (rsi vs rdi)",
+   "compiles": 10,
+   "distance": 8,
+   "last_problem": "sub_00000001413AA410: 8 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b 59 / original 56 48 83 ec 20 48 8b 59",
+   "best": true
+  }
+ ]
+}
