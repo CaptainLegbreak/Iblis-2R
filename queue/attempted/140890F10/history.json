@@ -30,5 +30,15 @@
   "distance": 3,
   "last_problem": "Vertex_140890F10::Vertex_140890F10: 6 byte(s) differ, first at +0x76: ours 1d 00 00 00 00 48 89 44 / original 15 b5 49 ea 00 48 89 44",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:20:54Z",
+  "released": "2026-12-31 13:22:42Z",
+  "reason": "only xmm2 and xmm3 (1.0f and 32767.0f) are the other way round; 150 spellings of the clamp and its loop tried (2r-l34k)",
+  "compiles": 2,
+  "distance": 6,
+  "last_problem": "Vertex_140890F10::Vertex_140890F10: 6 byte(s) differ, first at +0x76: ours 1d 00 00 00 00 48 89 44 / original 15 b5 49 ea 00 48 89 44"
  }
 ]
