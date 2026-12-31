@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "sub_00000001402F0760: ours is 287 bytes, the original is 276",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:27:21Z",
+  "released": "2026-12-31 11:31:34Z",
+  "reason": "276 bytes against 281 after the dropped arguments 1 and 2 of 0x14030E450 (one call; neither rdx nor r8 is set for it) are taken out. Reading type, id and mode through getters that test the unit for null (6, -1, 0) gave most of it (36 to 13). What is left is registers that rdx and r8 being free decides; the tool's compile without the dropped arguments isn't tried because the callee takes stack arguments too.",
+  "compiles": 1,
+  "distance": 1019,
+  "last_problem": "sub_00000001402F0760: ours is 295 bytes, the original is 276"
  }
 ]
