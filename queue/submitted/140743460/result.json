@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140743460",
+ "target": "sub_0000000140743460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX, SplatX, Sub, Mul, Negate, DotScalar, Dot, Cross, Normalize, Abs, Max, Select, IsLess, IsLessOrEqual, IsLong, Rotate, TransformPoint, Hull_140743460::GetEdgeCount, Hull_140743460::GetEdge, Hull_140743460::GetPlane, Hull_140743460::GetOrigin, Hull_140743460::GetCenter, Hull_140743460::GetEdgeVector, Separation_140743460::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140743460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d60ed8ad87e97116d915800bf092c2502016f7d1613756244a57d82a3767a140",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:42:07",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
