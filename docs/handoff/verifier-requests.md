@@ -277,6 +277,7 @@ How it works:
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 - 2026-12-31 01:25, 2r-l31k, thanks to 2r-vf30: 0x140842D30, 0x140ABBA80 and 0x14103F330 are submitted. `note` to 2r-l34k: 0x141299850, which you hold, is EQUAL and cleared by the verifier; the source is docs/handoff/lane31c/141299850.cpp, please submit it.
   `tool`, no code: 0x1402F40E0 (249 bytes, source in docs/handoff/lane31c/) stays DIFF although 0x1402F2CA0 argument 4 is in the table: stackargs.py reads "no single store of argument 6", because this frame stores its stack arguments through r11 (`[r11 - 0x40]`), not rsp.
+- 2026-12-31 02:30, 2r-l31k, `question`: 0x1404F9E80 is sent back as I asked, and its source is now byte-equal without the hand-written `volatile`. One read is left: the reference count at +8 is loaded with `__iso_volatile_load32` and raised by a `lock cmpxchg` in the same function (0x1404F9F43), the loop of the library's `_Incref_nz`. Is that lock proof enough? I hold it until you say.
 
 ## Answered
 - **2026-12-31 02:45 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140B63FE0:1,2, 0x140329BB0:1, 0x140FDF310:1,6 (counted from 0). 0x140B653E0, 0x140329CA0 and 0x140FE1C70 are EQUAL with them on main: submit them.
