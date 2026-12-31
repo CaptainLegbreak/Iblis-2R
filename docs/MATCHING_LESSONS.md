@@ -6764,3 +6764,24 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
 - **A frame 0x10 too small with otherwise equal code:** a callee's fifth or later argument was dropped by the link. Library constructors with virtual bases have a hidden "most derived" flag besides the defaults (0x1412BC250).
 - **The default constructor of a string that writes the terminator through the pointer it just set** (`pData[0] = 0`) decides the order of the stores (0x14128BC80).
 - **Tail calls survive an address-taken local** when that local lives in an inline helper (0x14019BC80).
+
+## 2026-12-31 (2r-l42k): make_shared, shared references, nested pairs
+
+- **A function that makes a shared object** (`mov dword [rax+8],1; mov dword [rax+0Ch],1; lea rax,[0x141645AF8]`) comes out from `"D2R/Allocator.h"`, a `__declspec(novtable)` count base with `long volatile` counts, a block class with real virtuals
+  and `// vtable 0x...` on it, and `pMemory ? new (pMemory) Block(...) : nullptr` (or `!pMemory ? nullptr : new ...`: the null branch moves). Models: 0x1408E9470, 0x140698EE0, 0x140C711E0, 0x1412D0910. `contrib/sweep/refs.py 141645AF8 14169B820`
+  lists the open ones, `contrib/sweep/vtb.py ADDR` shows how many slots a table has. When a field is stored after its base's vtable but before the derived one, it belongs to the base.
+- **The order in which a constructor's arguments are read:** a class argument by value is built before a plain integer is read, wherever it stands. A hash or id read before a moved reference is itself a small class with a copy constructor (0x1408E9470).
+- **`T x = None();` as a member initialiser**, an inline function that returns the default object by value, stores the field earlier than `T x;` or `T x = T();` (the `mov byte` of 0x140698EE0; 0x140F414F0). Generator `makeret`.
+- **A weak or shared member built from `{ nullptr, nullptr }`** through the constructor that takes object and counts orders its zeroes differently from the default constructor (0x1412D0910). Generator `nullpair`.
+- **An optional whose flag is stored before its value**: raw storage, the flag in the initialiser list, the value by placement new in the body (0x140C711E0).
+- **Begin and end, or data and count, as a struct of their own** read through its methods: the outer object's register is kept and the two loads get fresh ones (`mov r8,[rcx+30h]; mov rdx,[rcx+38h]`, 0x1405A2750, 0x141286450). Generator `nest`.
+- **Create on first use returns the reference by value** from a helper whose local starts empty (0x140F239F0).
+- **Shared references, which form the target has:** both fields null after a failed lock is `lock()` with a count read again in each round (do/while); only the object null is a copy that goes on with the value the exchange gave back.
+  `mov al,[38h]` is a field read through that nulled object. `lea eax,[rsi-1]; test eax,eax` is `fetch_sub(1) - 1 == 0`, `cmp eax,1` is `n-- == 1`. An address-taken reference reads its count pointer again before DeleteThis. `contrib/sweep/reflib2.py`
+  writes the classes with these choices for contrib/vary.py.
+- **Unused home slots and pushes in place of home-slot saves:** each `x--` or `x++` of a std::atomic by value leaves one unused slot, `fetch_sub(1)` and `--x` leave none (0x1408B6CE0).
+- **A guard whose constructor locks through its parameter, not its member**, keeps the lock's address in one register (generator `ctorparam`); explicit Enter and Leave where the image has several copies of the unlock (0x141307C00).
+- **A 16-byte local with an unused half** (a reference and an int) sits in the frame where an 8-byte one takes a home slot (0x14078BA70). An argument struct that is the tail of a bigger unset local explains 16 unused bytes below it (0x1405A2750, 0x1408B5AE0).
+- **A swap written as a template helper** gives the image's order of the six moves where the written-out swap doesn't (0x14005D510).
+- **Two rewrites at once find what one doesn't**: `contrib/sweep/sweep.py pair GEN1 GEN2 MAX` applies the second set to every result of the first.
+
