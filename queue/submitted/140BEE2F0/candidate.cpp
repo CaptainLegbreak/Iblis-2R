@@ -1,3 +1,5 @@
+#include <new>
+#include <cstring>
 #include <atomic>
 union _LARGE_INTEGER { long long QuadPart; };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
@@ -34,16 +36,19 @@ struct String_1407496C0
         bNotOwned = 1;
     }
 };
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+struct String_1400357E0
+{
+    String_1400357E0& assign(const char* pText, unsigned long long nLength); // 0x00000001400648B0
+};
 
 struct Message_00000001410F2100
 {
     void sub_00000001410F2100_MergeFrom(const Message_00000001410F2100& from);
 };
-void sub_00000001410F2100(void* pThis, const void* pFrom);   // 0x00000001410F2100
+void MergeFrom(void* pThis, const void* pFrom);   // 0x00000001410F2100
 // iblis: differs MergeFrom, called on this object as the message it derives from
 
-extern const char g_00000001416DE220[];   // 0x00000001416DE220
+extern void* g_00000001416DE220[];   // 0x00000001416DE220
 
 struct Entry_140BEE2F0
 {
@@ -75,7 +80,8 @@ Entry_140BEE2F0* sub_0000000140BEE2F0(Entry_140BEE2F0* pThis, const String_14074
     pThis->n18 = 0;
     pThis->n1C = 0;
     pThis->n20 = 0;
-    pThis->n10.store(0, std::memory_order_relaxed);
+new (&pThis->n10) std::atomic<int>{};
+
     pThis->tName.Init();
     pThis->n78 = 0;
     pThis->nCreated = 0;
@@ -84,13 +90,13 @@ Entry_140BEE2F0* sub_0000000140BEE2F0(Entry_140BEE2F0* pThis, const String_14074
     pThis->b7C = false;
     pThis->b90 = false;
     if (&pThis->tName != pName)
-        sub_00000001400648B0(&pThis->tName, pName->pData, pName->nSize);
+        reinterpret_cast<String_1400357E0*>(&pThis->tName)->assign(pName->pData, pName->nSize);
     if (pFrom != pThis)
     {
         ((void (*)(Entry_140BEE2F0*))(*(void* const* const*)pThis)[3])(pThis);
-        sub_00000001410F2100(pThis, pFrom);
+        MergeFrom(pThis, pFrom);
     }
-    unsigned long long nNow = TIME_GetNanoseconds();
+    const unsigned long long& nNow = TIME_GetNanoseconds();
     pThis->n78 = 0;
     pThis->nUpdated = nNow;
     pThis->nCreated = nNow;
