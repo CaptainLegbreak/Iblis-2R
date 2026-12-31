@@ -9,5 +9,16 @@
   "distance": 46,
   "last_problem": "FoundService::sub_0000000141300CB0: 46 byte(s) differ, first at +0x54: ours 48 8b f1 48 b8 0f 00 00 / original 4c 8b f1 48 b8 0f 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:22:34Z",
+  "released": "2026-12-31 13:20:31Z",
+  "reason": "21 places differ; gone over in all of today's whole-tree passes (see MATCHING_LESSONS, 2r-l34k 2026-12-31) without a hit",
+  "compiles": 7,
+  "distance": 13,
+  "last_problem": "FoundService::sub_0000000141300CB0: 45 byte(s) differ, first at +0x54: ours 48 8b f1 48 b8 0f 00 00 / original 4c 8b f1 48 b8 0f 00 00",
+  "best": true
  }
 ]

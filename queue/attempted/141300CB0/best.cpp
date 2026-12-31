@@ -309,7 +309,7 @@ static __forceinline void put_uint32(const unsigned int l, char** ptr)
     (*ptr)[3] = (char)((l      ) & 0xFF);
     *ptr += 4;
 }
-static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char** data_start, int SeparateReturnSocket, DNSServiceOp* ref)
+static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char** data_start, int SeparateReturnSocket, DNSServiceOp* const& ref)
 {
     char* msg = 0;
     ipc_msg_hdr* hdr;
