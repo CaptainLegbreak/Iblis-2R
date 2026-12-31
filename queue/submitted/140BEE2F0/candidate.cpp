@@ -36,6 +36,11 @@ struct String_1407496C0
         bNotOwned = 1;
     }
 };
+// The text an entry is made from, as one pointer by value.
+struct NameRef_140BEE2F0
+{
+    const String_1407496C0* p;                  // 0x00
+};
 struct String_1400357E0
 {
     String_1400357E0& assign(const char* pText, unsigned long long nLength); // 0x00000001400648B0
@@ -72,16 +77,16 @@ struct Entry_140BEE2F0
 // Builds an entry named after the given string, merges the given message into it (unless it is the entry itself)
 // and stamps it with the current time.
 // 0x0000000140BEE2F0
-Entry_140BEE2F0* sub_0000000140BEE2F0(Entry_140BEE2F0* pThis, const String_1407496C0* pName, const Entry_140BEE2F0* pFrom)
+Entry_140BEE2F0* sub_0000000140BEE2F0(Entry_140BEE2F0* pThis, NameRef_140BEE2F0 tName, const Entry_140BEE2F0* pFrom)
 {
+    const String_1407496C0* const pName = tName.p;
     pThis->pVtbl = g_00000001416DE220;
     pThis->p08 = nullptr;
     pThis->n14 = 0;
     pThis->n18 = 0;
     pThis->n1C = 0;
     pThis->n20 = 0;
-new (&pThis->n10) std::atomic<int>{};
-
+    new (&pThis->n10) std::atomic<int>{};
     pThis->tName.Init();
     pThis->n78 = 0;
     pThis->nCreated = 0;
