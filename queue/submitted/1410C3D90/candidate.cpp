@@ -178,69 +178,88 @@ struct Tree_1410C3D90
 
     InsertResult_1410C3D90 Insert(const Value_1410C3D90& tValue);
 };
-// Adds a value; one with the same key that is there already stays as it is.
+inline bool Less(const U64& a, const U64& b) { return a < b; }
+
+// Finds the link that a new key hangs on, and its parent. Returns null when the key is there already: pFound is its node.
+__forceinline Node_1410C3D90** FindLink(Tree_1410C3D90* pTree, const U64& tKey, Node_1410C3D90*& pParentOut, Node_1410C3D90*& pFound)
+{
+    Node_1410C3D90* pParent = (Node_1410C3D90*)pTree;
+    Node_1410C3D90* pAt = pTree->pRoot;
+    bool bLess = true;
+    while (pAt)
+    {
+        pParent = pAt;
+        bLess = Less(tKey, pAt->tValue.nKey);
+        pAt = bLess ? pAt->pLeft : pAt->pRight;
+    }
+    pParentOut = pParent;
+    if (bLess)
+    {
+        if (pParent == pTree->pLeftmost)
+        {
+            pFound = pParent;
+            return &pParent->pLeft;
+        }
+        Node_1410C3D90* const pBefore = (Node_1410C3D90*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
+        if (Less(pBefore->tValue.nKey, tKey))
+        {
+            pFound = pParent;
+            return &pParent->pLeft;
+        }
+        pFound = pBefore;
+        return nullptr;
+    }
+    if (Less(pParent->tValue.nKey, tKey))
+    {
+        pFound = pParent;
+        return &pParent->pRight;
+    }
+    pFound = pParent;
+    return nullptr;
+}
+
+// Makes the new node and hangs it on its link.
+__forceinline Node_1410C3D90* InsertAt(Tree_1410C3D90* pTree, Node_1410C3D90** ppLink, Node_1410C3D90* pParent, const Value_1410C3D90& tValue)
+{
+    Node_1410C3D90* pNew = (Node_1410C3D90*)Allocate16(sizeof(Node_1410C3D90));
+    pNew->tValue = tValue;
+    ++pTree->nCount;
+    pNew->pParent = pParent;
+    pNew->pLeft = nullptr;
+    pNew->pRight = nullptr;
+    pNew->bBlack = false;
+    if (pParent == (Node_1410C3D90*)pTree)
+    {
+        pTree->pRoot = pNew;
+        pTree->pLeftmost = pNew;
+        pTree->pRightmost = pNew;
+    }
+    else
+    {
+        *ppLink = pNew;
+        if (pParent == pTree->pLeftmost && ppLink == &pParent->pLeft)
+            pTree->pLeftmost = pNew;
+        if (pParent == pTree->pRightmost && ppLink == &pParent->pRight)
+            pTree->pRightmost = pNew;
+    }
+    sub_00000001400A60F0((RBNode_1400A60F0**)pTree, (RBNode_1400A60F0*)pNew);
+    return pNew;
+}
+
 // 0x00000001410C3D90
 InsertResult_1410C3D90 Tree_1410C3D90::Insert(const Value_1410C3D90& tValue)
 {
-    Tree_1410C3D90* const pMap = this;
-    Node_1410C3D90* pParent = (Node_1410C3D90*)pMap;
-    Node_1410C3D90** ppSlot;
-    Node_1410C3D90* pExisting;
-    Node_1410C3D90* pNode = pMap->pRoot;
-    if (pNode)
+    Node_1410C3D90* pParent;
+    Node_1410C3D90* pFound;
+    Node_1410C3D90** const ppLink = FindLink(this, tValue.nKey, pParent, pFound);
+    InsertResult_1410C3D90 r;
+    if (!ppLink)
     {
-        const U64 nKey = tValue.nKey;
-        U64 nNodeKey;
-        do
-        {
-            nNodeKey = pNode->tValue.nKey;
-            pParent = pNode;
-            pNode = nKey < nNodeKey ? pNode->pLeft : pNode->pRight;
-        } while (pNode);
-        if (nKey >= nNodeKey)
-        {
-            pExisting = pParent;
-            if (nKey <= nNodeKey)
-                goto Exists;
-            ppSlot = &pParent->pRight;
-            goto Found;
-        }
+        r.pNode = pFound;
+        r.bInserted = false;
+        return r;
     }
-    if (pParent != pMap->pLeftmost)
-    {
-        pExisting = (Node_1410C3D90*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
-        if (pExisting->tValue.nKey >= tValue.nKey)
-            goto Exists;
-    }
-    ppSlot = &pParent->pLeft;
-    pExisting = pParent;
-Found:
-    if (ppSlot)
-    {
-        Node_1410C3D90* pNew = (Node_1410C3D90*)Allocate16(sizeof(Node_1410C3D90));
-        pNew->tValue = tValue;
-        ++pMap->nCount;
-        pNew->pParent = pParent;
-        pNew->pLeft = nullptr;
-        pNew->pRight = nullptr;
-        pNew->bBlack = false;
-        if (pParent == (Node_1410C3D90*)pMap)
-        {
-            pMap->pRoot = pNew;
-            pMap->pLeftmost = pNew;
-            pMap->pRightmost = pNew;
-        }
-        else
-        {
-            *ppSlot = pNew;
-            if (pParent == pMap->pLeftmost && ppSlot == &pParent->pLeft)
-                pMap->pLeftmost = pNew;
-            if (pParent == pMap->pRightmost && ppSlot == &pParent->pRight)
-                pMap->pRightmost = pNew;
-        }
-        sub_00000001400A60F0((RBNode_1400A60F0**)pMap, (RBNode_1400A60F0*)pNew);
-        return { pNew, true };
-    }
-Exists:
-    return { pExisting, false };
+    r.pNode = InsertAt(this, ppLink, pParent, tValue);
+    r.bInserted = true;
+    return r;
 }
