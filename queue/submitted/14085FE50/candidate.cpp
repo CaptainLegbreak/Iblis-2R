@@ -10,7 +10,7 @@ struct sub_0000000140B4D810_Object;
 struct Shared_14011F490
 {
     char aUnk0000[0x4688];
-    volatile long nRefCount;   // 0x4688
+    long nRefCount;            // 0x4688
 };
 void sub_0000000140874E90(Shared_14011F490* pObject);   // 0x0000000140874E90
 void sub_0000000140B4DDE0(void* pList, char* pObject);   // 0x0000000140B4DDE0
@@ -59,19 +59,22 @@ struct Cell_14085FE50
 extern int g_0000000141E81160; // 0x0000000141E81160
 extern int g_0000000141E81164; // 0x0000000141E81164
 
+// Brings a value into the range from nMin to nMax by whole turns.
+static __forceinline int Wrap(int n, int nMin, int nMax)
+{
+    const int nCount = nMax - nMin + 1;
+    if (n < nMin)
+        n += nCount * ((nMin - n) / nCount + 1);
+    return nMin + (n - nMin) % nCount;
+}
+
 // The cell's index in the 18x18 table after scrolling by the view origin, wrapping both ways.
 // Kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
 // 0x000000014085D2E0
 static __declspec(noinline) int sub_000000014085D2E0(Cell_14085FE50 tCell)
 {
-    int nX = g_0000000141E81160 + tCell.nX;
-    if (nX < 0)
-        nX += 18 * (1 - nX / 18);
-    nX %= 18;
-    int nY = g_0000000141E81164 + tCell.nY;
-    if (nY < 0)
-        nY += 18 * (1 - nY / 18);
-    nY %= 18;
+    const int nX = Wrap(tCell.nX + g_0000000141E81160, 0, 17);
+    const int nY = Wrap(tCell.nY + g_0000000141E81164, 0, 17);
     return nX + nY * 18;
 }
 
@@ -82,9 +85,14 @@ struct Dirty_14085FE50
     char pad01[7];
     unsigned long long aBits[8];            // 0x08
 
-    void Set(unsigned long long nBit)
+    void Set(unsigned long long nBit, bool bOn)
     {
-        aBits[nBit >> 6] |= 1ull << (nBit & 63);
+        const unsigned long long nWord = nBit >> 6;
+        const unsigned long long nMask = 1ull << (nBit & 63);
+        if (bOn)
+            aBits[nWord] |= nMask;
+        else
+            aBits[nWord] &= ~nMask;
     }
 };
 extern Dirty_14085FE50* g_0000000141E81158; // 0x0000000141E81158
@@ -100,7 +108,8 @@ void sub_000000014085FE50(Ref_14085FE50 tRef)
     {
         if (g_0000000141D5CCC0[i].pObject == tRef.pObject)
         {
-            pDirty->Set(sub_000000014085D2E0(Cell_14085FE50{ i % 18, i / 18 }));
+            const int nRow = i / 18;
+            pDirty->Set(sub_000000014085D2E0(Cell_14085FE50{ i - nRow * 18, nRow }), true);
             pDirty->bDirty = true;
         }
     }
