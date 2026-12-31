@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140E40170: 2 byte(s) differ, first at +0x2b: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:31:43Z",
+  "released": "2026-12-31 12:34:53Z",
+  "reason": "one operand order, lea rdx,[r10+rcx]; 12 more spellings of the end pointers and 300 of the functor tried, none moves it (2r-l34k)",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_0000000140E40170: 2 byte(s) differ, first at +0x2b: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0"
  }
 ]
