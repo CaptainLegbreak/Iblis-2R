@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_0000000140F5BB50+0x79: g_00000001416CCA48 is marked 0x1416cca48 but the original uses 0x1468b46c9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:15:42Z",
+  "released": "2026-12-31 12:20:21Z",
+  "reason": "port of 0x140F69B30: one store left. The original writes nFirst, nSecond and then loads the derived vtable; ours moves nFirst behind the load. Same shape in 0x140F5E370 and 0x140F50150. Tried every statement order, middle class, pairs, one-member classes (2r-l34k)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F5BB50+0x79: g_00000001416CCA48 is marked 0x1416cca48 but the original uses 0x1468303f9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
