@@ -9,5 +9,15 @@
   "distance": 1036,
   "last_problem": "PLAYERPETS_RelocatePet: ours is 671 bytes, the original is 635",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:51:06Z",
+  "released": "2026-12-31 06:20:40Z",
+  "reason": "as C++17 only the home slot of the unused third parameter is open: the image stores r8 at entry and uses that slot for the path point, ours the slot of the fourth",
+  "compiles": 1,
+  "distance": 1037,
+  "last_problem": "PLAYERPETS_RelocatePet: ours is 672 bytes, the original is 635"
  }
 ]

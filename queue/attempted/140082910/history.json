@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "data ??_C@_08EEOHOBEO@Settings@ would sit at 0x1644dfb90, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:51:06Z",
+  "released": "2026-12-31 06:20:40Z",
+  "reason": "as C++17 all but one store and the place of the two locals: the image stores the flag of the temporary optional (true, at +0x18) before the call that makes the document, and the document lies below the optional. The type is an optional of 0x140085030: `result = store->Get(0, \"Settings\")` with operator= written as `optional(move(v)).Swap(*this)` gives every other instruction",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_0000000140082910+0x38: Store_140082910::sub_000000014075ABC0 is marked 0x14075abc0 but the original uses 0x10893716c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
  }
 ]

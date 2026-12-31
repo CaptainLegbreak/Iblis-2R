@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140073C40: ours is 307 bytes, the original is 300",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:51:06Z",
+  "released": "2026-12-31 06:20:40Z",
+  "reason": "as C++17 all but `x->n70 = x->nFrame` for the global x: the image loads the global into rax and the frame into ecx, ours the other way round; loading the player's index before the store of 0 settled the rest. Tried: accessors, locals, references, struct types for the frame number",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_0000000140073C40: ours is 307 bytes, the original is 300"
  }
 ]
