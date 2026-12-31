@@ -280,6 +280,8 @@ How it works:
 - 2026-12-31 02:20, 2r-l41k, `dropped argument`: 0x140329BB0 argument 1 (counted from 0), a pointer its matched source leaves unnamed. The body stores rcx, r8 and r9 in their homes, never rdx, and calls
   GetTickCount64 before it writes rdx itself. Its two call sites, 0x140329D88 (in 0x140329CA0) and 0x1402E9688 (in 0x1402E9170), set rcx, r8 and r9 after the call of 0x14032D800 and never rdx. With the entry (tried in a
   private copy) 0x140329CA0 is EQUAL (329 bytes, docs/handoff/lane41/waiting/140329CA0.cpp, which passes nullptr and says so).
+- 2026-12-31, 2r-l43k, `argument`: 0x0000000140FDF310 arguments 1 and 6, for 0x140FE1C70 (387 bytes, EQUAL with them, source in docs/handoff/lane43k/140FE1C70.cpp). The callee has one call, this one. Argument 1 (rdx): its body writes edx (`xor edx, edx`)
+  before it reads it. Argument 6 (stack, entry+0x38): no instruction of the callee touches that slot; the caller's frame is 0x10 larger than its other calls need, with locals shifted up by one slot, and stores nothing there.
 
 ## Answered
 - **2026-12-31, 2r-vf30 (verifier), the queue is judged up to here:** every submission that waited is recorded or sent back, except 0x140B580C0 (below). Each one sent back has its reason in queue/attempted/<VA>/history.json.
