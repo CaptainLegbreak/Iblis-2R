@@ -1,4 +1,3 @@
-// iblis: std:c++17
 // Opens the portal in town that Cain came through: the object that marks the place is remembered and Cain set beside it, then
 // the portal is made where Cain stands.
 #include "D2Assert.h"
@@ -74,7 +73,7 @@ struct D2UnitStrc
 };
 struct D2QuestDataStrc
 {
-    int nQuestNo;                           // 0x00
+    int id;                                 // 0x00
     int _pad04;
     D2GameStrc* pGame;                      // 0x08
     char _unk0x10[0x61];
@@ -92,27 +91,28 @@ struct D2QuestDataStrc
     char _unk0xBA[4];
     unsigned char bPortalSpawned;           // 0xBE
     char _unk0xBF[13];
-    unsigned int nPortalId;                 // 0xCC
+    unsigned int nCC;                       // 0xCC, the portal
     char _unk0xD0[0x240];
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                  // 0x310
 };
 struct D2QuestControlStrc
 {
-    D2QuestDataStrc* pLastQuest;            // 0x00
+    D2QuestDataStrc* pFirst;            // 0x00
 };
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 void ACT1Q4_SpawnCainInTown(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001403CC540
+// iblis: differs the second argument is the room here
 D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
-D2UnitStrc* SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned short nFlags, int nMode, int nUnitId, void* pContext);   // 0x000000014032B170
+void* sub_000000014032B170(int nUnitType, int nClassId, int nX, int nY, void* pGame, void* pRoom, short nFlags, int nMode, int nUnitId, void* pContext);   // 0x000000014032B170
 
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
 {
     if (!pGame->pQuestControl)
         return nullptr;
-    for (D2QuestDataStrc* pQuest = pGame->pQuestControl->pLastQuest; pQuest; pQuest = pQuest->pNext)
+    for (D2QuestDataStrc* pQuest = pGame->pQuestControl->pFirst; pQuest; pQuest = pQuest->next)
     {
-        if (pQuest->nQuestNo == nQuestId)
+        if (pQuest->id == nQuestId)
             return pQuest;
     }
     return nullptr;
@@ -168,31 +168,29 @@ inline int UNITS_GetY(D2UnitStrc* pUnit)
     }
 }
 
-__forceinline D2CoordStrc UNITS_GetCoords(D2UnitStrc* pUnit)
+__forceinline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
 {
     D2_ASSERT(pUnit);
-    D2CoordStrc tCoord;
     switch (pUnit->dwUnitType)
     {
     case 2:
     case 4:
     case 5:
-        tCoord = pUnit->pStaticPath->tGameCoords;
+        *pCoord = pUnit->pStaticPath->tGameCoords;
         break;
     default:
         if (pUnit->pDynamicPath)
         {
-            tCoord.nX = pUnit->pDynamicPath->nPosX;
-            tCoord.nY = pUnit->pDynamicPath->nPosY;
+            pCoord->nX = pUnit->pDynamicPath->nPosX;
+            pCoord->nY = pUnit->pDynamicPath->nPosY;
         }
         else
         {
-            tCoord.nX = 0;
-            tCoord.nY = 0;
+            pCoord->nX = 0;
+            pCoord->nY = 0;
         }
         break;
     }
-    return tCoord;
 }
 
 // Keeps the object that marks where Cain appears, and brings Cain when that was waiting for it.
@@ -231,16 +229,16 @@ void sub_00000001403D0480(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2UnitStrc* pCain = SUNIT_GetServerUnit(pGame, 1, pQuest->nCainId);
     if (!pCain)
         return;
-    const D2CoordStrc tCoord = UNITS_GetCoords(pCain);
-    const int& nX = tCoord.nX;
-    const int& nY = tCoord.nY;
-    pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pCain), nX, nY);
+    D2CoordStrc tCoord;
+    D2CoordStrc* pCoord = &tCoord;
+    UNITS_GetCoords(pCain, pCoord);
+    pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pCain), pCoord->nX, pCoord->nY);
     if (!pRoom)
         return;
-    D2UnitStrc* pPortal = SUNIT_AllocUnitData(2, 0xBD, nX, nY, pGame, pRoom, 1, 1, 0, nullptr);
+    D2UnitStrc* pPortal = (D2UnitStrc*)sub_000000014032B170(2, 0xBD, pCoord->nX, pCoord->nY, pGame, pRoom, 1, 1, 0, nullptr);
     if (pPortal)
     {
         pQuest->bPortalSpawned = 1;
-        pQuest->nPortalId = pPortal ? pPortal->dwUnitId : -1;
+        pQuest->nCC = pPortal ? pPortal->dwUnitId : -1;
     }
 }

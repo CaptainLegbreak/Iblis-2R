@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403D0480",
+ "target": "sub_00000001403D0480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_GetQuestData, SUNIT_GetServerUnit, UNITS_GetX, UNITS_GetY, UNITS_GetCoords, ACT1Q4_InitCainObject"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403D0480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "496b2b78b7487e6ef0934a5c4f92bb8b1c6505cda816f01d88921dca76d2f150",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 08:01:03",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:07:03",
+   "released": "2026-12-18 18:12:52",
+   "reason": "True fullprimaryCainPortal. Complete privategeneric112EQUAL. Baseline645; labelled packedcoord/MSVCunion+volatilelocalsnapshot636/native638, all remaininginstructions align solelyQWORDloadRDI/storeRDI vsnativeRDX thenMOV EDI,EDX(2B). Typedcopy692,volatileCoord643,cachedaggregate650. Fulltenformalalloc/ordinarydeps retained; no ABI change/padding. Need actual coordinate copy lifetime boundary.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "ACT1Q4_SpawnCainPortalInTown: ours is 636 bytes, the original is 638",
+   "best": true
+  },
+  {
+   "chat": "2r-w4zu",
+   "contributor": "claude",
+   "claimed": "2026-12-27 10:16:24Z",
+   "released": "2026-12-28 00:46:39Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 07:43:01Z",
+   "released": "2026-12-31 07:54:32Z",
+   "reason": "All equal but the order of three moves before the call of 0x140255D60: the original puts the room (rcx) first, ours last. The place is a struct by value from an inlined UNITS_GetCoords, read through const int& (plain ints give the right order of the three moves, but then the two other branches write the struct to memory). With 14018B0D0's one-member struct, named rooms, wrappers, other forms of the coordinate function: no change.",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "sub_00000001403D0480: 6 byte(s) differ, first at +0x203: ours 44 8b c6 8b d7 48 8b c8 / original 48 8b c8 44 8b c6 8b d7",
+   "best": true
+  }
+ ]
+}
