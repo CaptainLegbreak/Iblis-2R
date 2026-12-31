@@ -52,5 +52,15 @@
   "distance": 3,
   "last_problem": "sub_00000001408A1840: 3 byte(s) differ, first at +0xd0: ours 48 89 47 18 0f 11 47 20 / original 0f 11 47 10 0f 11 47 20",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:02:19Z",
+  "released": "2026-12-31 12:12:48Z",
+  "reason": "port of 0x140819AA0 with a 40-byte value: two instructions left. The original clears the first 32 bytes of the value with two movups before it writes the members; ours clears only the two quadwords that keep padding. Tried T(), T{}, memset, nested records, ctors, pairs (2r-l34k)",
+  "compiles": 7,
+  "distance": 3,
+  "last_problem": "sub_00000001408A1840: ours is 389 bytes, the original is 392"
  }
 ]
