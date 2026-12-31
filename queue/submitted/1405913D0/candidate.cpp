@@ -32,7 +32,6 @@ struct RefCount_1405913D0
     }
 };
 
-
 struct Item_1405913D0
 {
     char aUnk00[0x10];                      // 0x00
@@ -43,25 +42,30 @@ struct Item_1405913D0
     char aUnk20[0x28];                      // 0x20
 };
 
+struct Items_1405913D0
+{
+    Item_1405913D0* pData;                  // 0x00
+    long long nSize;                        // 0x08
+
+    Item_1405913D0* begin() { return pData; }
+    Item_1405913D0* end() { return pData + nSize; }
+};
+
 struct Target_1405913D0
 {
     char aUnk00[0x30];                      // 0x00
-    Item_1405913D0* pItems;                 // 0x30
-    long long nItems;                       // 0x38
-
+    Items_1405913D0 tItems;                 // 0x30
     __forceinline Item_1405913D0* Find(int nId)
     {
         Item_1405913D0* pFound = nullptr;
-        for (Item_1405913D0 *p = pItems, *pEnd = pItems + nItems; p != pEnd; ++p)
-            if (p->nId == nId)
+        for (Item_1405913D0& t : tItems)
+            if (t.nId == nId)
             {
-                pFound = p;
+                pFound = &t;
                 break;
             }
         return pFound;
     }
-    Item_1405913D0* begin() { return pItems; }
-    Item_1405913D0* end() { return pItems + nItems; }
     __forceinline bool IsOn(int nId)
     {
         Item_1405913D0* p = Find(nId);
@@ -98,19 +102,20 @@ struct StrongPtr_1405913D0
     }
 };
 
-struct Switch_140592CE0
+struct Owner_14058E6A0
 {
     char aUnk00[4];                         // 0x00
     int nId;                                // 0x04
     char aUnk08[0x48];                      // 0x08
+
+    bool IsAlive();   // 0x000000014058E6A0
 };
-bool sub_000000014058E6A0(Switch_140592CE0* pSwitch);   // 0x000000014058E6A0
 
 struct Rule_1405913D0
 {
     char aUnk00[8];                         // 0x00
-    Switch_140592CE0 tFirst;                // 0x08
-    Switch_140592CE0 tSecond;               // 0x58
+    Owner_14058E6A0 tFirst;                 // 0x08
+    Owner_14058E6A0 tSecond;                // 0x58
     char aUnkA8[0x10];                      // 0xA8
     int nKind;                              // 0xB8
     int nUnkBC;                             // 0xBC
@@ -126,7 +131,7 @@ struct Owner_1405913D0
     bool HasActiveRule();
 };
 
-// Whether a rule of kind 2 has all its switches on: those of its two that are alive, and at least one.
+// Whether a rule of kind 2 has all its switches on: those of its two that are alive, && at least one.
 // 0x00000001405913D0
 bool Owner_1405913D0::HasActiveRule()
 {
@@ -136,8 +141,8 @@ bool Owner_1405913D0::HasActiveRule()
     {
         if (p->nKind != 2)
             continue;
-        const bool bFirst = sub_000000014058E6A0(&p->tFirst);
-        const bool bSecond = sub_000000014058E6A0(&p->tSecond);
+        const bool bFirst = p->tFirst.IsAlive();
+        const bool bSecond = p->tSecond.IsAlive();
         if (!bFirst && !bSecond)
             continue;
         if (bFirst && !pTarget->IsOn(p->tFirst.nId))
