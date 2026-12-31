@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 07:08:03Z",
+  "released": "2026-12-31 12:06:05Z",
+  "reason": "Right size (461 B), 64 instructions off, all from one choice: the image compares with the global 0x141C48F60 from memory each time, ours loads it into r10d once, which shifts the frame and the registers.",
+  "compiles": 8,
+  "distance": 1022,
+  "last_problem": "sub_0000000140FDE7E0+0x12: g_0000000141C48F60 is marked 0x141c48f60 but the original uses 0x1b18734da. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]

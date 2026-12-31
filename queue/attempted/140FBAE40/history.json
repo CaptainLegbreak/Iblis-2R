@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140FBAE40: ours is 432 bytes, the original is 425",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 07:38:18Z",
+  "released": "2026-12-31 12:06:05Z",
+  "reason": "Integer maximum over a stream (pairs of four, then single); best 64 to 67 instructions off. The image keeps the accumulators in xmm4 to xmm6 and the mask in xmm3, and the third lane copies its mask; ours takes other registers. Same family as 0x140FB95F0 to 0x140FBBE50.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FBAE40: ours is 431 bytes, the original is 425"
  }
 ]
