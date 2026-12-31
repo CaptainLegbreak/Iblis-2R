@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014089CA60: ours is 310 bytes, the original is 314",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:00:22Z",
+  "released": "2026-12-31 13:02:14Z",
+  "reason": "every instruction equal now: noalias on the two callees that get a local's address does it. Only the frame is 16 bytes too small, a dead slot between the range that 0x14089CBA0 returns and the copied element; 30 ways to hold the range tried (2r-l34k)",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_000000014089CA60: ours is 308 bytes, the original is 314"
  }
 ]
