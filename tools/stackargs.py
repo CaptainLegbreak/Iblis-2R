@@ -116,10 +116,10 @@ def c_returns(code, name):
     return bool(found) and all(found)
 
 
-def variant(text, name, params, c=False, also=None, fill=None):
+def variant(text, name, params, c=False, also=None, fill=None, kind='int'):
     """(the unit's source with parameters `params` (counted from 0) of the callee `name` left out of its declaration and of
     every call, the number of parameters it had). `c`: the unit is compiled as C. Raises Refused where that is not a plain edit. `also`: a pattern
-    of further arguments that do nothing. With `fill` the parameters stay: each is declared an int and passed that number."""
+    of further arguments that do nothing. With `fill` the parameters stay: each is declared a `kind` (an int) and passed that number."""
     code = blank(text)
     macros = set(re.findall(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', code, re.M)) if c else None
     edits, counts, declared, called = [], set(), 0, 0
@@ -157,7 +157,7 @@ def variant(text, name, params, c=False, also=None, fill=None):
         if fill is None:
             kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)
         else:
-            kept = ','.join(text[x:y] if p not in params else ' int' if declares else ' %d' % fill for p, (x, y) in enumerate(items))
+            kept = ','.join(text[x:y] if p not in params else ' ' + kind if declares else ' %s' % fill for p, (x, y) in enumerate(items))
         # line breaks stay, so the markers after the lists keep their lines
         edits.append((a, b, kept + '\n' * (text.count('\n', a, b) - kept.count('\n'))))
     if not declared or not called or len(counts) != 1:
