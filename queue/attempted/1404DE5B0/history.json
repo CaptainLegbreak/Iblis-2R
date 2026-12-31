@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_00000001404DE5B0: ours is 452 bytes, the original is 457",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:34:09Z",
+  "released": "2026-12-31 02:49:30Z",
+  "reason": "five instructions, no steering any more: the original tests the data pointer for null a second time before it reads the packed bytes (test rax,rax; je to the next instruction), ours knows it isn't null; and movsx edx,al stands one place later",
+  "compiles": 9,
+  "distance": 1005,
+  "last_problem": "sub_00000001404DE5B0: ours is 452 bytes, the original is 457"
  }
 ]
