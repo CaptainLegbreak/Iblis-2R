@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140211440",
  "target": "sub_0000000140211440",
  "problems": [
@@ -38,5 +38,7 @@
    "last_problem": "sub_0000000140211440+0x152: memset is marked 0x1414E2C00 but the original uses 0x18826b128. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:01:19"
 }

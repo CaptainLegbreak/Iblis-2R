@@ -30015,7 +30015,7 @@
 "0x0000000141C1BEE0": {
 "name": "allocator",
 "proto": "IAllocator_415AEB00",
-"source": "declarations in 139 unit(s)",
+"source": "declarations in 140 unit(s)",
 "text": "extern IAllocator_415AEB00 allocator;"
 },
 "0x0000000141C1BEE8": {
@@ -120550,9 +120550,9 @@
 },
 "0x0000000140211440": {
 "name": "sub_0000000140211440",
-"proto": "void(void*,Level_1401F71D0*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_0000000140211440(void* pUnused, Level_1401F71D0* pLevel, int nMode);"
+"proto": "void(void*,D2DrlgLevelStrc*,int)",
+"source": "definition in 0x0000000140211440",
+"text": "void sub_0000000140211440(void* pContext, D2DrlgLevelStrc* pLevel, int bKeep);"
 },
 "0x0000000140211890": {
 "name": "sub_0000000140211890",
@@ -125447,7 +125447,7 @@
 "0x0000000140280610": {
 "name": "sub_0000000140280610",
 "proto": "void(Room*)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "void sub_0000000140280610(Room*);"
 },
 "0x00000001402808F0": {
