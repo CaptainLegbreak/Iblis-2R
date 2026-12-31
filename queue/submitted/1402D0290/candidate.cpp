@@ -9,48 +9,49 @@ struct StatList;
 
 struct D2UnitStrc
 {
-    int dwUnitType;                         // 0x00
+    int dwUnitType; // 0x00
     char _unk0x04[0x88 - 0x04];
-    StatList* pStatList;                    // 0x88
+    StatList* stats; // 0x88
     char _unk0x90[0xB2 - 0x90];
-    unsigned short nSoundId;                // 0xB2
+    unsigned short nSoundId; // 0xB2
     char _unk0xB4[0xB8 - 0xB4];
-    D2UnitStrc* pSoundSync;                 // 0xB8
+    D2UnitStrc* pSoundSync; // 0xB8
     char _unk0xC0[0xD8 - 0xC0];
-    void* pUnkD8;                           // 0xD8
+    void* pUnkD8; // 0xD8
     char _unk0xE0[0xE8 - 0xE0];
-    int dwOwnerType;                        // 0xE8
-    int dwOwnerGUID;                        // 0xEC
+    int nOwnerType; // 0xE8
+    int nOwnerId; // 0xEC
     char _unk0xF0[0x124 - 0xF0];
-    unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlagEx;                  // 0x128
+    unsigned int dwFlags;  // 0x124
+    unsigned int secondaryFlags; // 0x128
     char _unk0x12C[0x1BD - 0x12C];
-    unsigned char nVersion;                 // 0x1BD
+    unsigned char nVersion; // 0x1BD
 };
 
-int sub_000000014023CC10(D2UnitStrc* unit);   // 0x000000014023CC10
-StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
-int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
-int sub_00000001402E4E00(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nValue, char* szBuffer, void* pResult);   // 0x00000001402E4E00
-int sub_000000014020E750(D2UnitStrc* unit, int stat, unsigned short layer);   // 0x000000014020E750
-void sub_000000014020E6B0(D2UnitStrc* unit, int stat, int amount);   // 0x000000014020E6B0
-void STATLIST_SetUnitStat(D2UnitStrc* p, int stat, int value, unsigned short layer);   // 0x000000014020E5D0
-D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);   // 0x000000014032BC80
-unsigned short sub_00000001403330E0(void* pUnkD8, D2UnitStrc* pPlayer);   // 0x00000001403330E0
-int sub_0000000140332DA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nGoldValue);   // 0x0000000140332DA0
-void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
+int sub_000000014023CC10(D2UnitStrc* unit);                                   // 0x000000014023CC10
+StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);            // 0x00000001400DD5D0
+int sub_000000014020BB70(StatList* stats, int nKey, StatRecord* pRecord); // 0x000000014020BB70
+int sub_00000001402E4E00(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nValue, char* szBuffer,
+                         void* pResult);                                             // 0x00000001402E4E00
+int sub_000000014020E750(D2UnitStrc* unit, int stat, unsigned short layer);          // 0x000000014020E750
+void sub_000000014020E6B0(D2UnitStrc* unit, int stat, int amount);                   // 0x000000014020E6B0
+void STATLIST_SetUnitStat(D2UnitStrc* p, int stat, int value, unsigned short layer); // 0x000000014020E5D0
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);                // 0x000000014032BC80
+unsigned short sub_00000001403330E0(void* pUnkD8, D2UnitStrc* pPlayer);              // 0x00000001403330E0
+int PARTY_ShareGoldDrop(D2GameStrc* pGame, D2UnitStrc* pUnit, int nGoldValue);      // 0x0000000140332DA0
+void sub_0000000140262540(D2UnitStrc* pUnit);                                        // 0x0000000140262540
 
 inline int STATLIST_GetBaseStat(D2UnitStrc* pUnit, int nStat)
 {
     if (!pUnit)
         return 0;
-    StatList* pStatList = pUnit->pStatList;
-    if (!pStatList)
+    StatList* stats = pUnit->stats;
+    if (!stats)
         return 0;
     StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_000000014020BB70(pStatList, nStat << 16, pRecord);
+    return sub_000000014020BB70(stats, nStat << 16, pRecord);
 }
 
 struct DropResult_1402E4E00
@@ -72,8 +73,8 @@ inline void PLRTRADE_AddGold(D2UnitStrc* pUnit, int nStat, int nValue)
 
 inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    if (pUnit && (pUnit->dwFlagEx & 0x400))
-        return sub_000000014032BC80(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);
+    if (pUnit && (pUnit->secondaryFlags & 0x400))
+        return sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
     return nullptr;
 }
 
@@ -113,17 +114,21 @@ void D2GAME_PickupGold(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pGoldPi
     }
     else if (PARTY_GetPartyIdForUnit(pUnit) != 0xFFFF)
     {
-        nRemainingGold = sub_0000000140332DA0(pGame, pUnit, nPileGold);
+        nRemainingGold = PARTY_ShareGoldDrop(pGame, pUnit, nPileGold);
     }
     else if (pUnit)
     {
         const int nNewGold = sub_000000014020E750(pUnit, 14, 0) + nPickedGold;
         if (nNewGold < 0)
             STATLIST_SetUnitStat(pUnit, 14, 0, 0);
-        else if (pUnit->dwUnitType == 0 && nNewGold > sub_000000014023CC10(pUnit))
-            STATLIST_SetUnitStat(pUnit, 14, 0, 0);
-        else
+        else if (!(pUnit->dwUnitType == 0 && nNewGold > sub_000000014023CC10(pUnit)))
+        {
             sub_000000014020E6B0(pUnit, 14, nPickedGold);
+        }
+        else
+        {
+            STATLIST_SetUnitStat(pUnit, 14, 0, 0);
+        }
     }
 
     if (nRemainingGold > 0)
