@@ -19,5 +19,15 @@
   "compiles": 8,
   "distance": 1005,
   "last_problem": "sub_0000000140073C40: ours is 307 bytes, the original is 300"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:20:54Z",
+  "released": "2026-12-31 13:22:31Z",
+  "reason": "only the pointer and the frame number of the second statement have each other's register (rax/ecx in the original); 8 spellings of it tried (2r-l34k)",
+  "compiles": 9,
+  "distance": 1005,
+  "last_problem": "sub_0000000140073C40: ours is 307 bytes, the original is 300"
  }
 ]
