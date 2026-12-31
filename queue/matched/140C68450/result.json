@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C68450",
  "target": "Map_140C68450::Emplace",
  "problems": [
@@ -90,5 +90,7 @@
    "last_problem": "the bytes match, but line 104 sets pUnused and nothing uses it (warning C4189). Write `(void)pUnused;` behind it, as 0x140350D20 does: the bytes stay equal, I tried it. Then resubmit",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 11:39:24"
 }
