@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 03:01:32Z",
+  "released": "2026-12-31 06:47:19Z",
+  "reason": "Hermite curve for three floats: same instructions, float registers of t2 and t3 named differently, and the original saves xmm8 without using it. See 0x141007830 (matched) for the shape. Near source: docs/handoff/lane38b/1410089C0.near.cpp",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001410089C0: ours is 506 bytes, the original is 503",
+  "best": true
+ }
+]
