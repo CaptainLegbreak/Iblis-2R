@@ -1,0 +1,83 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C79C0",
+ "target": "SKILLDESC_DrawShieldDamageLine",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, UNITS_GetUnitType, DATATBLS_GetDataTables, STATLIST_CheckState, STATES_CheckState, ITEMS_GetStrengthBonus, ITEMS_GetDexBonus, ITEMS_CheckItemFlag, ITEMS_IsUsable, INVENTORY_GetItemFromBodyLoc, INVENTORY_GetEquippedShield, UNITS_GetSkills, SKILLS_GetSkillById, ExperienceTable::operator[], DATATBLS_GetMaxLevel, UNITS_GetVersion, SKILLS_GetSkillLevel, SKILLS_GetDamagePercent, STATES_CheckStateMaskDamBlueOnUnit, STATES_CheckStateMaskDamRedOnUnit, SKILLDESC_FormatDamageRange, STRING_Assign"
+ ],
+ "functions_verified": [
+  "0x00000001401C79C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5ff",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x627",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x64f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x677",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x69f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "49506f4ad8de66e5e4f83a4843951a19233917b3ba34e077c91b1ac97f1e74f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:47:46",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-24 05:05:25Z",
+   "released": "2026-12-24 05:08:55Z",
+   "reason": "Full1692 shield-damage formatter: two complete source bodies1693raw1658norm and actualunsigned ItemFlag1705raw1670norm; broad NV/helper phase, equiv11ours29native refused. All8 target inputs and source APIs/asserts retained.",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "SKILLDESC_DrawThrowDamage: ours is 1705 bytes, the original is 1692",
+   "best": true
+  }
+ ]
+}
