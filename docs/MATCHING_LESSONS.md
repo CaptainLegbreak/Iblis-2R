@@ -6846,3 +6846,19 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
 - **Two or more temporaries in one home slot** (`[rsp+78h]` used three times): the callee that got the first one's address needs `__declspec(noalias)` (0x14058F9C0).
 - **A constant of 12 or 16 bytes that goes into a constructor**: declare it as `static const T g = {values};` with its address behind it, not `extern` (0x140847660).
 - **`_Emplace_reallocate<>()` that clears the element first**: value-initialisation; specialise `construct<C>` with `memset` and `new (p) C` (0x14053EE30).
+
+## Settings read from JSON: known callees, home slots, reloads (2r-l31k, 2026-12-31)
+- **The body of a callee has to be `static`** to give its registers away. The verified bodies of FindMember (0x140066420 with 0x140066B50) and GetDouble (0x1400C4D20), as `static __declspec(noinline)` with their markers, keep r9
+  alive across the call and let the locals whose address goes to them share one stack slot. A member function written with its object as a plain parameter does (0x140590410, 0x1400D25E0). In a function with a stack cookie the same
+  bodies free the home slots for the register saves (0x14007D9F0, 0x140478840).
+- **A local of the original lies in the home slot of a parameter that ours keeps for a register save** (every slot 8 bytes on, rbx saved in `[rsp+70h]` instead of the frame): copy the parameter into a local at the
+  start, `T* const p = pParameter;`. The parameter is dead then and gives its home up; 0x140590410 went from 61 differences to 5 with that line.
+- **The same in a function with a stack cookie**: a wrapper struct around one pointer (rapidjson's GenericObject) needs its own copy constructor; as a plain struct its home slot stays reserved.
+- **The object is not read again after a float is stored, but it is after an int**: the float is made with placement new, `new (pValue) float(f);`. The compiler takes that storage for its own. It does the same as `__restrict` on the
+  object, without the proof (0x1400D25E0).
+- **A default that jumps straight to the store, past both range tests** (`je` over `test/js/cmp/jge`): the tests stand inside the `if (found)`, as two `if`s of their own; with `&&` they become one unsigned compare (0x1400D25E0).
+- **The order in which the size and the pointer of `MemberEnd()` are read** turns with small things: the end in a local of its own (`const It tEnd = MemberEnd(p); if (it != tEnd)`), a copy of the iterator, the conversion to float in a helper.
+- **`xor` and `lea` operands the other way round in a vector's growth** (`mov rax,old; xor rax,new` and `lea rax,[half+capacity]`): the original has one more loop there, mostly the destruction of the old elements. Where the elements
+  need none, an empty loop at the top of Reserve does it (labelled; 0x1404AC670).
+- **A raw `char a[N]` lies above the other locals**; wrapped in a struct it takes the place its declaration gives it (0x1404AC010).
+- **An optional whose flag is cleared by the destructor**: a plain struct `{ T tValue; bool bHasValue; }`; a union with a class member is laid out differently (0x14047E070).
