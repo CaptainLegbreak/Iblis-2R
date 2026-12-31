@@ -24729,7 +24729,7 @@
 "0x00000001418A6950": {
 "name": "g_GridInfo",
 "proto": "GridInfo",
-"source": "declarations in 40 unit(s)",
+"source": "declarations in 41 unit(s)",
 "text": "extern GridInfo g_GridInfo;"
 },
 "0x00000001418A7058": {
@@ -121541,8 +121541,8 @@
 "0x000000014022C5D0": {
 "name": "sub_000000014022C5D0",
 "proto": "bool(Unit*,Unit*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "bool sub_000000014022C5D0(Unit* pUnit, Unit* pItem, int nArg3);"
+"source": "definition in 0x000000014022C5D0",
+"text": "bool sub_000000014022C5D0(Unit* pUnit, Unit* pItem, int nBodyLoc);"
 },
 "0x000000014022C850": {
 "name": "sub_000000014022C850",
