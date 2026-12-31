@@ -24,7 +24,7 @@ typedef D2TxtRecord_0000000140254330 D2ObjectsTxt;
 struct D2ObjectDataStrc
 {
     D2ObjectsTxt* pObjectTxt;               // 0x00
-    unsigned char InteractType;             // 0x08
+    unsigned char nInteractType;             // 0x08
     char unk0x09[0x13];
     int bPermanent;                         // 0x1C
     int unk0x20;                            // 0x20
@@ -116,6 +116,7 @@ int sub_0000000140237600(D2UnitStrc* pUnit);   // 0x0000000140237600
 int sub_00000001402376B0(D2UnitStrc* pUnit);   // 0x00000001402376B0
 void sub_0000000140237B70(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140237B70
 void UNITROOM_AddUnitToRoom(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom);   // 0x0000000140262350
+// iblis: differs the same object under the type this unit uses
 struct sub_00000001400D03A0_Object;
 void UNITS_SetAnimStartFrame(sub_00000001400D03A0_Object* pUnit);   // 0x0000000140238090
 struct Registry_140244490;
@@ -181,6 +182,22 @@ struct ObjectEvent_1400CCF40
     D2UnitStrc* pUnit;
 };
 
+inline D2ObjectDataStrc* OBJECT_GetData2(D2UnitStrc* pUnit) { return pUnit->pObjectData; }
+__forceinline void UNITS_ToggleUnitFlag(D2UnitStrc* pUnit, unsigned int nFlag, int bSet)
+{
+    D2_ASSERT(pUnit);
+    if (!pUnit)
+        return;
+    if (bSet)
+        pUnit->dwFlags |= nFlag;
+    else
+        pUnit->dwFlags &= ~nFlag;
+}
+inline void UNITS_SetSelectable(D2UnitStrc* pUnit, int bSet) { UNITS_ToggleUnitFlag(pUnit, 2, bSet); }
+inline void UNITS_SetLight(D2UnitStrc* pUnit, int bSet) { UNITS_ToggleUnitFlag(pUnit, 0x20, bSet); }
+__forceinline void UNITS_SetOrder(D2UnitStrc* pUnit, int bSet) { UNITS_ToggleUnitFlag(pUnit, 0x100000, bSet); }
+__forceinline void UNITS_SetAttackable(D2UnitStrc* pUnit, int bSet) { UNITS_ToggleUnitFlag(pUnit, 4, bSet); }
+__forceinline void UNITS_Set8(D2UnitStrc* pUnit, int bSet) { UNITS_ToggleUnitFlag(pUnit, 8, bSet); }
 // 0x00000001400CCF40
 void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nObjectId, unsigned char nMode)
 {
@@ -193,20 +210,17 @@ void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, in
     pUnit->pObjectData->unk0x20 = 0;
 
     D2ObjectsTxt* pTxt = sub_0000000140254330(nVersion, nObjectId);
-    __iso_volatile_store32((volatile int*)&pUnit->dwFlags, pTxt->nSelectable[pUnit->mode] ? (pUnit->dwFlags | 2) : (pUnit->dwFlags & ~2));
+    UNITS_SetSelectable(pUnit, pTxt->nSelectable[pUnit->mode]);
 
-    ((D2ObjectDataStrc*)__iso_volatile_load64((volatile long long*)&pUnit->pObjectData))->pObjectTxt = pTxt;
+    pUnit->pObjectData->pObjectTxt = pTxt;
     UNITS_InitializeStaticPath(pUnit, pRoom, nX, nY);
     if (pTxt->aHasCollision[pUnit->mode])
         sub_0000000140237B70(pUnit, pRoom, nX, nY);
 
-    if (pTxt->nIsAttackable0)
-        pUnit->dwFlags |= 4;
-    else
-        pUnit->dwFlags &= ~4;
+    UNITS_SetAttackable(pUnit, pTxt->nIsAttackable0);
 
     UNITROOM_AddUnitToRoom(pUnit, pRoom);
-    pUnit->dwFlags &= ~8;
+    UNITS_Set8(pUnit, 0);
     UNITS_SetAnimStartFrame((sub_00000001400D03A0_Object*)pUnit);
 
     char* pRegistry = (char*)sub_0000000140244490();
@@ -214,11 +228,11 @@ void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, in
     tEvent.pUnit = pUnit;
     sub_000000014006E4A0(pRegistry + 0x148, &tEvent);
 
-    const unsigned int nAnimMode = pUnit->mode;
-    __iso_volatile_store32((volatile int*)&pUnit->dwFlags, !pTxt->nBlocksLight[nAnimMode] ? (pUnit->dwFlags | 0x20) : (pUnit->dwFlags & ~0x20));
+    const int nAnimMode = pUnit->mode;
+    UNITS_SetLight(pUnit, pTxt->nBlocksLight[pUnit->mode] ? 0 : 1);
 
-    if (pTxt->nOrderFlag[nAnimMode] == 1)
-        pUnit->dwFlags |= 0x100000;
+    if (pTxt->nOrderFlag[pUnit->mode] == 1)
+        UNITS_SetOrder(pUnit, 1);
 
     switch (pUnit->dwClassId)
     {
@@ -227,16 +241,16 @@ void sub_00000001400CCF40(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, in
         const unsigned char nAct = DATATBLS_GetActFromLevel(nVersion, DUNGEON_GetLevelIdFromRoom(pRoom));
         const int eLevelId = DUNGEON_GetTownLevelIdFromActNo(nVersion, nAct);
         D2_ASSERT(eLevelId <= 0xFF);
-        OBJECT_GetObjectData(pUnit)->InteractType = eLevelId;
+        OBJECT_GetObjectData(pUnit)->nInteractType = eLevelId;
         break;
     }
     case 0x3C:
     {
         const int nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
         if (nLevelId == 0x26)
-            OBJECT_GetObjectData(pUnit)->InteractType = 4;
+            OBJECT_GetObjectData(pUnit)->nInteractType = 4;
         else if (nLevelId == 4)
-            OBJECT_GetObjectData(pUnit)->InteractType = 0x26;
+            OBJECT_GetObjectData(pUnit)->nInteractType = 0x26;
         break;
     }
     }
