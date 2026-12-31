@@ -14,27 +14,26 @@ struct Manager_1404B1D20
 };
 
 char* sub_00000001407EA880();   // 0x00000001407EA880
+// iblis: differs the same object, seen through the types this unit names
 void sub_000000014088AA60(Manager_1404B1D20* pManager, Slot_1404B1D20* pSlot, bool bLoad);   // 0x000000014088AA60
+// iblis: differs the same object, seen through the types this unit names
 extern bool g_0000000141DEF18C;   // 0x0000000141DEF18C
 
 // Returns the resource of the active slot (the second one while the flag is set), loading it first if needed.
 // 0x00000001404B1D20
 void* sub_00000001404B1D20()
 {
-    int nSlot = g_0000000141DEF18C != 0;
-    Manager_1404B1D20* pManager = (Manager_1404B1D20*)(sub_00000001407EA880() + 0x2DD8);
+    int nSlot = (g_0000000141DEF18C != 0);
+    Manager_1404B1D20* const& pManager = (Manager_1404B1D20*)(sub_00000001407EA880() + 0x2DC0);
     Slot_1404B1D20* pSlot = nullptr;
-    switch (nSlot)
-    {
-    case 0: pSlot = &pManager->aSlots[0]; break;
-    case 1: pSlot = &pManager->aSlots[1]; break;
-    }
-    void* pResource = pSlot->pResource;
-    if (!pResource)
+    if (nSlot == 0)
+        pSlot = &pManager->aSlots[0];
+    else if (nSlot == 1)
+        pSlot = &pManager->aSlots[1];
+    if (!pSlot->pResource)
     {
         pSlot->nState = 9;
         sub_000000014088AA60(pManager, pSlot, true);
-        pResource = pSlot->pResource;
     }
-    return pResource;
+    return pSlot->pResource;
 }
