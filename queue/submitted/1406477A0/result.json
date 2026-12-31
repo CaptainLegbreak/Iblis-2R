@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406477A0",
+ "target": "sub_00000001406477A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ChatTarget_1406477A0::ChatTarget_1406477A0, GetPanel_1406477A0, IsInFrontEnd_1406477A0"
+ ],
+ "functions_verified": [
+  "0x00000001406477A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c6584bb7449d0460435e4328669f73598f6d428af3587baceafb69d6fc11e69c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:22:39",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
