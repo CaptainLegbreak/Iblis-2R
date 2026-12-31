@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "time": "2026-12-31 13:26:39Z",
+  "reason": "no barrier: this in rsi, the original keeps it in the table's register (4 instructions left). Tried on 0x140F25A90: map class with begin/end/operator!=, 9 loop forms, tick as int/struct/long long/reference, context class, lambdas, iterator on a map pointer, two fastwalks; known callee bodies change "
+ }
+]
