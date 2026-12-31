@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-31 07:03:38Z",
+  "reason": "Hand-written assembly: libm's argument reduction by pi/2 (mul/adc, bsr, btr, movhlps). Not something a C++ source gives."
+ }
+]
