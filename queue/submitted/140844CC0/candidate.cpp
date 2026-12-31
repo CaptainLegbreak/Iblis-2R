@@ -17,6 +17,7 @@ struct String_14025D300
     char aBuffer[0xA0];                       // 0x18
     void Free() { if (nCapacity >= 0) { char* p = pData; sub_0000000140B3AC60()->Free(p); } }
 
+// non-original: noalias, link-time code generation knew which memory the callees marked with it leave alone, the caller's locals among it.
     __declspec(noalias) String_14025D300(String_14025D300&& other);   // 0x000000014025D300
 };
 
