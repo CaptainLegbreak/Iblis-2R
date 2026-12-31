@@ -8,42 +8,43 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
 // iblis: differs slot 1 is the allocator's aligned allocate
 
-extern char g_000000014165D1D0[];   // 0x000000014165D1D0
+extern char g_000000014165D1D0[]; // 0x000000014165D1D0
 
 struct Table_140066050
 {
-    const void* pVtbl = g_000000014165D1D0;    // 0x00
-    unsigned long long n08 = 0;                     // 0x08
-    unsigned long long n10 = 0;                     // 0x10
-    unsigned long long n18 = 0;                     // 0x18
-    unsigned long long n20 = 0;                     // 0x20
-    unsigned long long n28 = 0;                     // 0x28
-    unsigned long long n30 = 0;                     // 0x30
-    unsigned long long n38 = 0;                     // 0x38
-    unsigned long long n40 = 0;                     // 0x40
-    unsigned long long n48 = 0;                     // 0x48
-    unsigned long long n50 = 0;                     // 0x50
-    unsigned long long n58 = 0;                     // 0x58
-    unsigned long long n60 = 0;                     // 0x60
-    unsigned long long n68 = 0;                     // 0x68
-    unsigned long long n70 = 0;                     // 0x70
-    unsigned long long n78 = 0;                     // 0x78
-    unsigned long long n80 = 0;                     // 0x80
-    int n88 = 0;                               // 0x88
+    const void* pVtbl = g_000000014165D1D0; // 0x00
+    unsigned long long n08 = 0;             // 0x08
+    unsigned long long n10 = 0;             // 0x10
+    unsigned long long n18 = 0;             // 0x18
+    unsigned long long n20 = 0;             // 0x20
+    unsigned long long n28 = 0;             // 0x28
+    unsigned long long n30 = 0;             // 0x30
+    unsigned long long n38 = 0;             // 0x38
+    unsigned long long n40 = 0;             // 0x40
+    unsigned long long n48 = 0;             // 0x48
+    unsigned long long n50 = 0;             // 0x50
+    unsigned long long n58 = 0;             // 0x58
+    unsigned long long n60 = 0;             // 0x60
+    unsigned long long n68 = 0;             // 0x68
+    unsigned long long n70 = 0;             // 0x70
+    unsigned long long n78 = 0;             // 0x78
+    unsigned long long n80 = 0;             // 0x80
+    int n88;                                // 0x88
 };
 
-Table_140066050* sub_0000000140066050(Table_140066050* pTo, const Table_140066050* pFrom);   // 0x0000000140066050
-void sub_00000001406AB010(Table_140066050* pMessage);   // 0x00000001406AB010
+Table_140066050* sub_0000000140066050(Table_140066050* pTo, const Table_140066050* pFrom); // 0x0000000140066050
+// iblis: differs the same record under this unit's own type name
+void sub_00000001406AB010(Table_140066050* pMessage);                                      // 0x00000001406AB010
 // iblis: differs the destructor takes the message as this unit's table type
 
 struct TableArray_1400657C0
 {
-    Table_140066050* pData;                        // 0x00
-    unsigned long long nCount;                     // 0x08
-    unsigned long long nCapacity : 63;             // 0x10
+    Table_140066050* pData;            // 0x00
+    unsigned long long nCount;         // 0x08
+    unsigned long long nCapacity : 63; // 0x10
     unsigned long long bFlag : 1;
 };
 
@@ -54,7 +55,8 @@ inline void* Allocate_1400657C0(TableArray_1400657C0* pArray, unsigned long long
         nCapacity = nMinimum;
     pArray->nCapacity = nCapacity;
     IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
-    void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*(void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator)[1];
+    void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
+        (*(void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator)[1];
     return pfnAllocate(pAllocator, nCapacity * sizeof(Table_140066050), 16);
 }
 
@@ -106,8 +108,8 @@ void sub_00000001400657C0(TableArray_1400657C0* pArray, unsigned long long nCoun
 {
     if (nCount < pArray->nCount)
     {
+        Table_140066050* const& pLast = pArray->pData + pArray->nCount;
         Table_140066050* pFirst = pArray->pData + nCount;
-        Table_140066050* pLast = pArray->pData + pArray->nCount;
         if (pFirst != pLast)
         {
             Destroy_1400657C0(pFirst, pLast);
