@@ -14,13 +14,20 @@ namespace google {
 namespace protobuf {
 namespace io {
 
+// The unnamed namespace of the original gives its functions a name made from the file's path. A unit that needs the same names from a copy of
+// itself (match.py compiles one to leave out arguments the link dropped) defines IBLIS_NAMED_VARINT: static, in io itself.
+#ifdef IBLIS_NAMED_VARINT
+#define IBLIS_VARINT_LINKAGE static
+#else
+#define IBLIS_VARINT_LINKAGE
 namespace {
+#endif
 
 static const int kMaxVarintBytes = 10;
 static const int kMaxVarint32Bytes = 5;
 
 // 0x00000001409F12E0
-__declspec(noinline) const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value)
+IBLIS_VARINT_LINKAGE __declspec(noinline) const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value)
 {
   // Fast path:  We have enough bytes left in the buffer to guarantee that
   // this read won't cross the end, so we can skip the checks.
@@ -54,7 +61,9 @@ __declspec(noinline) const uint8* ReadVarint32FromArray(const uint8* buffer, uin
   return ptr;
 }
 
+#ifndef IBLIS_NAMED_VARINT
 }  // namespace
+#endif
 
 inline bool CodedInputStream::ReadVarint32Slow(uint32* value) {
   uint64 result;
