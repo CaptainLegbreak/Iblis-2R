@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "the bytes match, but 0x141D205DA is declared std::atomic, and the image writes it with plain moves only (docs/handoff/verifier.md, section 5). Resubmit once equal with an ordinary bool",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:53:17Z",
+  "released": "2026-12-31 01:54:41Z",
+  "reason": "385 bytes, equal only with 0x141D205DA as std::atomic<bool>, which the review refuses. With a plain bool ours has cmp byte [g],0 and xor al,al where the image has movzx eax,[g]; test al,al and returns the loaded value; early return of a local, a reference, a struct member, helpers and one nested exit make no difference. Source: queue history, commit b1caebd9b1",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_00000001413218B0+0x18: g_0000000141D205DA is marked 0x141d205da but the original uses 0xe11f25d2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
  }
 ]
