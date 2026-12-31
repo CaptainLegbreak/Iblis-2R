@@ -21,7 +21,7 @@
                                                     (FT_Byte**)&(bytes) ) ) )
 #define FT_TRACE( level, varformat )  do { } while ( 0 )
 #define FT_TRACE1( varformat )  FT_TRACE( 1, varformat )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define FT_TRACE3( varformat )  FT_TRACE( 3, varformat )
 #define FT_UINT16( x )  ( (FT_UInt16)(x) )
 #define FT_BYTE_( p, i )  ( ((const FT_Byte*)(p))[(i)] )

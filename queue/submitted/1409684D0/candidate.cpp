@@ -29,7 +29,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
           (FT_Long)( (FT_ULong)(a) + (FT_ULong)(b) )
 #define FT_PIX_CEIL_LONG( x )      FT_PIX_FLOOR( ADD_LONG( (x), 63 ) )
 #define FT_PIX_ROUND_LONG( x )     FT_PIX_FLOOR( ADD_LONG( (x), 32 ) )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define SUB_LONG( a, b )                             \
           (FT_Long)( (FT_ULong)(a) - (FT_ULong)(b) )
 #define FT_PAD_FLOOR( x, n )  ( (x) & ~FT_TYPEOF( x )( (n) - 1 ) )

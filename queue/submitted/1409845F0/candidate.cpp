@@ -301,7 +301,15 @@ static __declspec(noinline) void sub_00000001409843E0(CF2_HintMap hintmap, CF2_H
   return;
 }
 }
-// FreeType 2.9.1 (src/psaux/pshints.c): cf2_hintmap_build.
+// cf2_hintmap_build from the published source of FreeType 2.9.1 (src/psaux/pshints.c, src/base/ftcalc.c, src/psaux/psintrp.c, src/psaux/pserror.c, src/psaux/psarrst.c, src/base/ftutil.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2007-2014 Adobe Systems Incorporated.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright 2006-2013 Adobe Systems Incorporated.
+// Copyright 2007-2013 Adobe Systems Incorporated.
+// Copyright 2002-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 enum
 {
@@ -341,7 +349,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
           ( (CF2_Fixed)( ( (FT_UInt32)(x) + 0x8000U ) & 0xFFFF0000UL ) )
 #define FT_MAX( a, b )  ( (a) > (b) ? (a) : (b) )
 #define FT_TRACE6( varformat )  FT_TRACE( 6, varformat )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define cf2_fixedFloor( x )                                              \
           ( (CF2_Fixed)( (FT_UInt32)(x) & 0xFFFF0000UL ) )
 #define cf2_fixedFraction( x )                                           \

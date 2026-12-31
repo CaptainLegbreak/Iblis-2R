@@ -1,4 +1,4 @@
-// cf2_glyphpath_lineTo from the published source of FreeType 2.9.1 (src/psaux/pshints.c, src/psaux/psintrp.c, src/base/ftcalc.c, src/psaux/pserror.c, src/psaux/psarrst.c, src/base/ftutil.c),
+// cf2_glyphpath_curveTo from the published source of FreeType 2.9.1 (src/psaux/pshints.c, src/base/ftcalc.c, src/psaux/psintrp.c, src/psaux/pserror.c, src/psaux/psarrst.c, src/base/ftutil.c),
 // with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
 // Copyright 2007-2014 Adobe Systems Incorporated.
 // Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
@@ -70,7 +70,7 @@ inline T* cplusplus_typeof( T*, void* v ) { return static_cast<T*>( v ); }
           ( (CF2_Fixed)( ( (FT_UInt32)(x) + 0x8000U ) & 0xFFFF0000UL ) )
 #define FT_MAX( a, b )  ( (a) > (b) ? (a) : (b) )
 #define FT_TRACE6( varformat )  FT_TRACE( 6, varformat )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define cf2_fixedFloor( x )                                              \
           ( (CF2_Fixed)( (FT_UInt32)(x) & 0xFFFF0000UL ) )
 #define cf2_fixedFraction( x )                                           \
@@ -322,16 +322,10 @@ typedef struct CF2_HintMoveRec_
   unsigned char  unk0x00C[0x4]; /* 0x00C */
 } CF2_HintMoveRec, *CF2_HintMove;
 
-void sub_0000000140985700(CF2_GlyphPath glyphpath, CF2_F16Dot16 x, CF2_F16Dot16 y);   // 0x0000000140985700
 // memset
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);   // 0x00000001414E2C00
 // memcpy
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);   // 0x00000001414E2EA0
-
-static __forceinline FT_Bool cf2_hintmask_isNew(const CF2_HintMask hintmask)
-{
-  return hintmask->isNew;
-}
 
 static __forceinline CF2_Int cf2_getWindingMomentum(CF2_Fixed x1, CF2_Fixed y1, CF2_Fixed x2, CF2_Fixed y2)
 {
@@ -353,6 +347,8 @@ static __forceinline FT_Long FT_MulFix(FT_Long a_, FT_Long b_)
 }
 
 // cf2_glyphpath_computeOffset
+void sub_0000000140985330(CF2_GlyphPath glyphpath, FT_Vector start);
+
 // `__restrict` on `x` is not in FreeType's source; it says what link-time code generation knew. Proof that nothing else here overlaps it:
 // the function has three calls and its address is taken nowhere in the image. 0x140985787 in 0x140985700 (cf2_glyphpath_lineTo) passes
 // x at [rsp+88h] and y at [rsp+80h]; 0x1409858F1 in 0x1409858B0 (cf2_glyphpath_curveTo) passes x at [rsp+0A8h] and y at [rsp+0B0h];
@@ -494,6 +490,11 @@ static __declspec(noinline) void sub_0000000140985470(CF2_GlyphPath glyphpath, C
 static __forceinline FT_Bool cf2_hintmap_isValid(const CF2_HintMap hintmap)
 {
   return hintmap->isValid;
+}
+
+static __forceinline FT_Bool cf2_hintmask_isNew(const CF2_HintMask hintmask)
+{
+  return hintmask->isNew;
 }
 
 static __forceinline FT_Long FT_DivFix(FT_Long a_, FT_Long b_)
@@ -836,10 +837,6 @@ static __declspec(noinline) void sub_00000001409850E0(CF2_GlyphPath glyphpath, C
     *nextP0 = intersection;
   }
 }
-
-// cf2_glyphpath_closeOpenPath
-void sub_0000000140985AC0(CF2_GlyphPath glyphpath);   // 0x0000000140985AC0
-// iblis: differs FreeType prototype; this unit spells the record types its own way
 
 static __forceinline void cf2_hintmask_init(CF2_HintMask hintmask, FT_Error* error)
 {
@@ -1216,6 +1213,14 @@ static __forceinline void cf2_hintmask_setNew(CF2_HintMask hintmask, FT_Bool val
 void sub_00000001409845F0(CF2_HintMap hintmap, CF2_ArrStack hStemHintArray, CF2_ArrStack vStemHintArray, CF2_HintMask hintMask, CF2_Fixed hintOrigin, FT_Bool initialMap);   // 0x00000001409845F0
 // iblis: differs FreeType prototype; this unit spells the record types its own way
 
+// cf2_glyphpath_lineTo
+void sub_0000000140985700(CF2_GlyphPath glyphpath, CF2_Fixed x, CF2_Fixed y);   // 0x0000000140985700
+// iblis: differs FreeType prototype; this unit spells the record types its own way
+
+// cf2_glyphpath_closeOpenPath
+void sub_0000000140985AC0(CF2_GlyphPath glyphpath);   // 0x0000000140985AC0
+// iblis: differs FreeType prototype; this unit spells the record types its own way
+
 static __forceinline void cf2_glyphpath_moveTo(CF2_GlyphPath glyphpath, CF2_Fixed x, CF2_Fixed y)
 {
   sub_0000000140985AC0( glyphpath );
@@ -1246,73 +1251,50 @@ static __forceinline void cf2_glyphpath_moveTo(CF2_GlyphPath glyphpath, CF2_Fixe
 void sub_0000000140985330(CF2_GlyphPath glyphpath, FT_Vector start);   // 0x0000000140985330
 // iblis: differs FreeType prototype; this unit spells the record types its own way
 
-// 0x0000000140985700
-void sub_0000000140985700(CF2_GlyphPath glyphpath, CF2_Fixed x, CF2_Fixed y)
+// 0x00000001409858B0
+void sub_00000001409858B0(CF2_GlyphPath glyphpath, CF2_Fixed x1, CF2_Fixed y1, CF2_Fixed x2, CF2_Fixed y2, CF2_Fixed x3, CF2_Fixed y3)
 {
-  CF2_Fixed  xOffset, yOffset;
-  FT_Vector  P0, P1;
-  FT_Bool    newHintMap;
+  CF2_Fixed  xOffset1, yOffset1, xOffset3, yOffset3;
+  FT_Vector  P0, P1, P2, P3;
 
-  /*
-   * New hints will be applied after sub_00000001409850E0 has run.
-   * In case this is a synthesized closing line, any new hints should be
-   * delayed until this path is closed (`cf2_hintmask_isNew' will be
-   * called again before the next line or curve).
-   */
-
-  /* true if new hint map not on close */
-  newHintMap = cf2_hintmask_isNew( glyphpath->hintMask ) &&
-               !glyphpath->pathIsClosing;
-
-  /*
-   * Zero-length lines may occur in the charstring.  Because we cannot
-   * compute darkening offsets or intersections from zero-length lines,
-   * it is best to remove them and avoid artifacts.  However, zero-length
-   * lines in CS at the start of a new hint map can generate non-zero
-   * lines in DS due to hint substitution.  We detect a change in hint
-   * map here and pass those zero-length lines along.
-   */
-
-  /*
-   * Note: Find explicitly closed paths here with a conditional
-   *       breakpoint using
-   *
-   *         !gp->pathIsClosing && gp->start.x == x && gp->start.y == y
-   *
-   */
-
-  if ( glyphpath->currentCS.x == x &&
-       glyphpath->currentCS.y == y &&
-       !newHintMap                 )
-    /*
-     * Ignore zero-length lines in CS where the hint map is the same
-     * because the line in DS will also be zero length.
-     *
-     * Ignore zero-length lines when we synthesize a closing line because
-     * the close will be handled in cf2_glyphPath_pushPrevElem.
-     */
-    return;
-
+  /* TODO: ignore zero length portions of curve?? */
   sub_0000000140985470( glyphpath,
                                glyphpath->currentCS.x,
                                glyphpath->currentCS.y,
-                               x,
-                               y,
-                               &xOffset,
-                               &yOffset );
+                               x1,
+                               y1,
+                               &xOffset1,
+                               &yOffset1 );
+  sub_0000000140985470( glyphpath,
+                               x2,
+                               y2,
+                               x3,
+                               y3,
+                               &xOffset3,
+                               &yOffset3 );
+
+  /* add momentum from the middle segment */
+  glyphpath->callbacks->windingMomentum =
+    ADD_INT32( glyphpath->callbacks->windingMomentum,
+               cf2_getWindingMomentum( x1, y1, x2, y2 ) );
 
   /* construct offset points */
-  P0.x = ADD_INT32( glyphpath->currentCS.x, xOffset );
-  P0.y = ADD_INT32( glyphpath->currentCS.y, yOffset );
-  P1.x = ADD_INT32( x, xOffset );
-  P1.y = ADD_INT32( y, yOffset );
+  P0.x = ADD_INT32( glyphpath->currentCS.x, xOffset1 );
+  P0.y = ADD_INT32( glyphpath->currentCS.y, yOffset1 );
+  P1.x = ADD_INT32( x1, xOffset1 );
+  P1.y = ADD_INT32( y1, yOffset1 );
+  /* note: preserve angle of final segment by using offset3 at both ends */
+  P2.x = ADD_INT32( x2, xOffset3 );
+  P2.y = ADD_INT32( y2, yOffset3 );
+  P3.x = ADD_INT32( x3, xOffset3 );
+  P3.y = ADD_INT32( y3, yOffset3 );
 
   if ( glyphpath->moveIsPending )
   {
     /* emit offset 1st point as MoveTo */
     sub_0000000140985330( glyphpath, P0 );
 
-    glyphpath->moveIsPending = FALSE;  /* adjust state machine */
+    glyphpath->moveIsPending = FALSE;
     glyphpath->pathIsOpen    = TRUE;
 
     glyphpath->offsetStart1 = P1;              /* record second point */
@@ -1332,12 +1314,14 @@ void sub_0000000140985700(CF2_GlyphPath glyphpath, CF2_Fixed x, CF2_Fixed y)
 
   /* queue the current element with offset points */
   glyphpath->elemIsQueued = TRUE;
-  glyphpath->prevElemOp   = CF2_PathOpLineTo;
+  glyphpath->prevElemOp   = CF2_PathOpCubeTo;
   glyphpath->prevElemP0   = P0;
   glyphpath->prevElemP1   = P1;
+  glyphpath->prevElemP2   = P2;
+  glyphpath->prevElemP3   = P3;
 
   /* update current map */
-  if ( newHintMap )
+  if ( cf2_hintmask_isNew( glyphpath->hintMask ) )
     sub_00000001409845F0( &glyphpath->hintMap,
                        glyphpath->hStemHintArray,
                        glyphpath->vStemHintArray,
@@ -1345,6 +1329,6 @@ void sub_0000000140985700(CF2_GlyphPath glyphpath, CF2_Fixed x, CF2_Fixed y)
                        glyphpath->hintOriginY,
                        FALSE );
 
-  glyphpath->currentCS.x = x;     /* pre-offset current point */
-  glyphpath->currentCS.y = y;
+  glyphpath->currentCS.x = x3;       /* pre-offset current point */
+  glyphpath->currentCS.y = y3;
 }

@@ -688,7 +688,7 @@ namespace callee_14099C200 {
                               SUB_LONG( (v1)->y, (v2)->y ) )
 #define FAST_DUALPROJ( v )                          \
           exc->func_dualproj( exc, (v)->x, (v)->y )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define ADD_LONG( a, b )                             \
           (FT_Long)( (FT_ULong)(a) + (FT_ULong)(b) )
 #define NEG_LONG( a )                                \
@@ -971,7 +971,7 @@ extern "C" void* memmove(void* pDest, const void* pSource, unsigned long long nS
   FT_END_STMNT
 #define NEG_LONG( a )                                \
           (FT_Long)( (FT_ULong)0 - (FT_ULong)(a) )
-#define FT_UNUSED( arg )  ( (arg) = (arg) )
+#define FT_UNUSED( arg )  (void)(arg)
 #define ADD_LONG( a, b )                             \
           (FT_Long)( (FT_ULong)(a) + (FT_ULong)(b) )
 #define TT_INTERPRETER_VERSION_35  35
