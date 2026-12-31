@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402D0500: ours is 1073 bytes, the original is 1064",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:25:47Z",
+  "released": "2026-12-31 11:27:24Z",
+  "reason": "equal with tools/argslots.py of the branch lane41-argument-places; source in docs/handoff/lane42/waiting, waits for that merge",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001402D0500: ours is 1063 bytes, the original is 1064"
  }
 ]
