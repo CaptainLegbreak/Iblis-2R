@@ -6,7 +6,9 @@ struct Handle_140AEA310
 {
     unsigned long long nValue;              // 0x00
 };
-unsigned int sub_0000000140AE7770(void* pTable, Handle_140AEA310 hWrite, int* pValue, bool* pbDone);   // 0x0000000140AE7770
+// noalias: the link had this function's body and knew what it can touch
+__declspec(noalias) unsigned int sub_0000000140AE7770(void* pTable, Handle_140AEA310 hWrite, int* pValue, bool* pbDone);   // 0x0000000140AE7770
+// iblis: differs the same object under the type this unit uses
 struct Files_140AECB60;
 struct Key_140AD3F10
 {
@@ -85,6 +87,7 @@ void sub_0000000140AEA310(Reallocation_140AEA310* pThis, void* pUnused, Handle_1
     else if (nError == 0)
     {
         Files_140AECB60* pFiles = (Files_140AECB60*)pThis->pStorage->tFiles;
+        // the third argument is never read and the link removed it, so its value here is not known
         nError = sub_0000000140AECB60(pFiles, &pThis->tKey, 0, &pThis->pResult->tSpan, true);
         pThis->pResult->nWritten = pThis->pResult->tSpan.nSize;
     }
