@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140866B60",
+ "target": "Job_140866B60::Do",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextLength, String_140064800::String_140064800, String_140064800::~String_140064800, Place, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::~TextureRef_1407D48E0, TextureRef_1407D48E0::operator=, TextureRef_1407D48E0::Set, TextureRef_1407D48E0::operator=, SharedLock::SharedLock, SharedLock::~SharedLock, ExclusiveLock::ExclusiveLock, ExclusiveLock::~ExclusiveLock, PlainLock_1407E18A0::PlainLock_1407E18A0, PlainLock_1407E18A0::~PlainLock_1407E18A0, Path_140866B60::Path_140866B60, Path_140866B60::~Path_140866B60, Entry_140866B60::At, Load_140866B60::Run, Load_140866B60::~Load_140866B60, Load_140866B60::Load_140866B60"
+ ],
+ "functions_verified": [
+  "0x00000001407E18A0",
+  "0x0000000140866B60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x234",
+   "callee": "0x00000001407E07F0",
+   "name": "sub_00000001407E07F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x00000001407E18A0"
+  },
+  {
+   "at": "+0x2e8",
+   "callee": "0x00000001407E07F0",
+   "name": "sub_00000001407E07F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x00000001407E18A0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a49a3474fced55d0185ed55dff4c4d3ee9b972b33974b9360ba04317c52d8f92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:28:11",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:22:03Z",
+   "released": "2026-12-30 15:32:57Z",
+   "reason": "EQUAL; waits for the dropped-argument entry 0x1407E07F0:0 (docs/handoff/lane38b/waiting)",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): TextLength, String_140064800::String_140064800, String_140064800::~String_140064800, Place, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D",
+   "best": true
+  }
+ ]
+}
