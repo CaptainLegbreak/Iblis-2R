@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A8900",
+ "target": "sub_00000001413A8900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate, Free, AddExtension, AddAttribute, IsLetter, IsAlphaNumeric, IsAlphaNumericString, IsKey, ToLowerAscii, ToLowerCase, RunOnce, Find, LookUpLegacyKey, IsWellFormedKey, ToLegacyKey, IsWellFormedType, ToLegacyType, Min, TerminateChars, GetVariantsSize, GetExtensionsSize, GetExtensionKey, GetExtensionValue"
+ ],
+ "functions_verified": [
+  "0x00000001413A7E90",
+  "0x00000001413A8900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cbec4d6695a92ebf700e8b27e2e54491ae2abc1a5585c562ae0b58d61d534e91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:54:11",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
