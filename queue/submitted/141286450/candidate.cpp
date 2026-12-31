@@ -106,10 +106,18 @@ struct Sink_141286450
 
     bool IsOverride() const { return (nFlags >> 4) & 1; }
 };
+// A category's name.
+struct Name_141286450
+{
+    const char* pText;                      // 0x00
+    unsigned long long nLength;             // 0x08
+
+    const char* data() const { return pText; }
+    unsigned long long size() const { return nLength; }
+};
 struct Category_141286450
 {
-    const char* pName;                      // 0x00
-    unsigned long long nNameLength;         // 0x08
+    Name_141286450 tName;                   // 0x00
     char pad10[0x18];
     Sink_141286450* pSink;                 // 0x28
 };
@@ -140,7 +148,7 @@ struct LogMessage_141286450
     bool bRegistered;                       // 0xF0
 
     __forceinline LogMessage_141286450(Category_141286450*& pCategory, int nTheLevel, const char* szFile, int nTheLine)
-        : ppCategory(&pCategory), nLevel(nTheLevel), tCategory(pCategory->pName, pCategory->nNameLength), tFile(szFile, strlen(szFile)), nLine(nTheLine), bRegistered(true) {}
+        : ppCategory(&pCategory), nLevel(nTheLevel), tCategory(pCategory->tName.data(), pCategory->tName.size()), tFile(szFile, strlen(szFile)), nLine(nTheLine), bRegistered(true) {}
     ~LogMessage_141286450();   // 0x00000001412A4F20
     __forceinline sub_00000001402DD770_Stream* Stream() { return (sub_00000001402DD770_Stream*)&tWriter; }
 };

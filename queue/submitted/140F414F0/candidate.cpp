@@ -39,10 +39,17 @@ struct Block_140F414F0
         }
     }
 };
+// An empty block, returned by value.
+inline Block_140F414F0 EmptyBlock_140F414F0()
+{
+    Block_140F414F0 t;
+    return t;
+}
+
 struct Small_140F414F0
 {
     void* p00;                              // 0x00
-    Block_140F414F0 tBlock;                 // 0x08
+    Block_140F414F0 tBlock = EmptyBlock_140F414F0();   // 0x08
     char pad10[0x10];
     struct Inner { char a[0x18]; ~Inner() { sub_0000000140E89B70((Array_140E89B70*)this); } } tInner;   // 0x20
 };

@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F414F0",
+ "target": "Object_140F414F0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140F414F0, Block_140F414F0::~Block_140F414F0, Small_140F414F0::Inner::~Inner, Small_140F414F0::~Small_140F414F0, ??_GSmall_140F414F0@@QEAAPEAXI@Z, Large_140F414F0::Inner::~Inner, Large_140F414F0::~Large_140F414F0, ??_GLarge_140F414F0@@QEAAPEAXI@Z, USmall_140F414F0::?$Array_140F414F0::Clear, ULarge_140F414F0::?$Array_140F414F0::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000140F414F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d8e43a0b57a06535b8c47e8be20ef178be77c98cd270a8be8298098af8b2bcd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:54:20",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:34:50Z",
+   "released": "2026-12-22 18:49:54Z",
+   "reason": "one byte left: the second array's entry address is lea rax,[rcx+rdi] here and [rdi+rcx] in the original; changing the loop index type flips the first loop's order but never the second's",
+   "compiles": 47,
+   "distance": 1,
+   "last_problem": "Object_140F414F0::Clear: 1 byte(s) differ, first at +0xcb: ours 39 48 6b c8 78 49 8d 58 / original 0f 48 6b c8 78 49 8d 58",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:06:25Z",
+   "released": "2026-12-25 02:19:39Z",
+   "reason": "without the refused __restrict one byte differs: lea rax,[rcx+rdi] against [rdi+rcx], the same sum with its two registers swapped in the encoding (second array's loop). Tried 480 forms of the loop, the element's address and the first call.",
+   "compiles": 2,
+   "distance": 1,
+   "last_problem": "Object_140F414F0::Clear: 1 byte(s) differ, first at +0xcb: ours 39 48 6b c8 78 49 8d 58 / original 0f 48 6b c8 78 49 8d 58"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the prototype of 0x140FF6AD0 has __restrict and no proof. It has two calls, 0x140F41507 and 0x140FF6E96: write what each passes, or take the keyword out if the bytes stay equal (docs/handoff/verifier.md, section 5)",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
