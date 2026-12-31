@@ -9,6 +9,9 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
+- 2026-12-31 03:05, 2r-l42k, `argument` (build 91923): `0x0000000140B63FE0` arguments 1 and 2 (the second and third: blockSize100k and verbosity). It is bzip2's BZ2_bzCompressInit, matched, with the values of its one
+  caller compiled in (9 and 0): its code writes edx (0x140B6403F) and r8d (0x140B64044) before it reads either. The only call, in 0x140B653E0 (BZ2_bzBuffToBuffCompress), sets rcx and r9d (30, the work factor) and neither
+  of the two. The source is the published one and passes 0 for them, with a comment that names the real values. With the entries 0x140B653E0 (613 bytes) is byte-equal: `docs/handoff/lane42/waiting/140B653E0.cpp`.
 - 2026-12-30 21:02, 2r-l41k, `tool`: tools/argslots.py, c95175da3 on `lane41-argument-places`, not merged. It is the code for what 2r-l31k (Dec 24 07:45), 2r-l39k (Dec 24 08:50), 2r-l43k, 2r-l35k and I asked about: a call whose callee drops
   a register argument and also takes arguments on the stack. **What it accepts:** the simple setups of that call after the dropped one (`mov reg,reg`, `mov reg,constant`, `xor reg,reg`) each take the place of the one before, up to the first that can't;
   a load stays and is skipped, a `lea` or sum ends the row; the dropped setup goes last and ltcg.py removes it as always. Only with a reviewed entry, all fitting calls of the function at once, one result, compared byte for byte.
