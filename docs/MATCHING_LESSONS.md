@@ -5131,6 +5131,14 @@ matched in one to five compiles. How to work with it:
 - **An outgoing argument area larger than the visible arguments** means dropped trailing stack arguments (0x1401CACE0).
 - **Skill description code, Release 0x1401C0000–0x1401CB400, is in the same order as Debug 0x14084D000–0x140859800**: pair the functions by position.
 
+### Lane 39b, Dec 31, second part
+
+- **"without the dropped register arguments: not tried, argument N of F is "X()": more than a constant or a name"**: give the value a name (`const D2FileTimeStrc tTime = {};`) or pass 0/nullptr and match.py makes its extra copy.
+  Without the dropped `xor ecx,ecx` a jump became short and the loop's alignment vanished (0x140CC3F70: 371 bytes before, 355 after). Read the line "compiled without N dropped register argument(s)" too: it can be the closest form.
+- **A store before a loop that the original does after the empty-range test**: put `if (p != pEnd) { Finder t = { &tName }; for (; p != pEnd; ++p) … }` (0x140CC3F70).
+- **Table look-ups by name** (0x1402A4E40): the Debug twin's plain source was equal at once where a condensed one was four lines off: an `int` hash from its own helper, `int nHash` as index, and the
+  compare helper called with the text first and the record second.
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
