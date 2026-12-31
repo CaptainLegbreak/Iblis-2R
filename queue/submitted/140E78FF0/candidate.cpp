@@ -15,7 +15,8 @@ public:
     long volatile nRefCount;        // 0x08
 };
 
-extern RefObject_000000014152BCA0* g_0000000141D3BC28;   // 0x0000000141D3BC28
+// non-original: internal linkage tells the compiler what link-time code generation knew about this global.
+static RefObject_000000014152BCA0* g_0000000141D3BC28;   // 0x0000000141D3BC28
 
 // A counted reference: copying takes a reference, destroying drops it and frees the object on the last one.
 struct Ref_140E78FF0
@@ -29,6 +30,8 @@ struct Ref_140E78FF0
     }
     Ref_140E78FF0(const Ref_140E78FF0& tOther) : pObject(tOther.pObject)
     {
+        // non-original: this empty loop only steers the compiler, which otherwise joins this test with the one before.
+        for (int nOnce = 1; nOnce; --nOnce) {}
         if (pObject)
             _InterlockedIncrement(&pObject->nRefCount);
     }
@@ -57,6 +60,7 @@ struct Owner_140E78FF0
 // 0x0000000140E78FF0
 bool sub_0000000140E78FF0(Owner_140E78FF0* pOwner)
 {
+    void* const pTarget = pOwner->aTarget;
     Ref_140E78FF0 tRef(g_0000000141D3BC28);
-    return sub_0000000140ECCE00(pOwner->aTarget, 0, tRef);
+    return sub_0000000140ECCE00(pTarget, 0, tRef);
 }
