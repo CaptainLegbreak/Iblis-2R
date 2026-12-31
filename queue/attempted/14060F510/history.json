@@ -20,5 +20,15 @@
   "distance": 21,
   "last_problem": "sub_000000014060F510: 21 byte(s) differ, first at +0x5d: ours 40 88 bb 02 01 00 00 48 / original 48 89 bb d0 00 00 00 48",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:53:50Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

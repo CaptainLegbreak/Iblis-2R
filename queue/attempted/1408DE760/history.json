@@ -39,5 +39,15 @@
   "compiles": 3,
   "distance": 1002,
   "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:47:41Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

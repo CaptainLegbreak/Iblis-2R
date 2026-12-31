@@ -31,5 +31,15 @@
   "distance": 3,
   "last_problem": "Container_140641BC0::IsClipped: 3 byte(s) differ, first at +0x103: ours 08 48 c1 e9 20 3b e9 0f / original 00 48 c1 e8 20 3b e8 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:53:50Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

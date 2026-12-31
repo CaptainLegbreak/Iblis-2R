@@ -20,5 +20,15 @@
   "distance": 6,
   "last_problem": "Device_1409CA270::CreateQueues: 6 byte(s) differ, first at +0x16a: ours ff c0 4d 89 61 58 41 89 / original 4d 89 61 58 ff c0 41 89",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:53:50Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

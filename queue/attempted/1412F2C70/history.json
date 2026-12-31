@@ -29,5 +29,15 @@
   "distance": 13,
   "last_problem": "GameMaster::sub_00000001412F2C70: 13 byte(s) differ, first at +0xe2: ours 49 89 0c 24 4c 89 6e 18 / original 48 89 4e 10 4c 89 6e 18",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:49:09Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

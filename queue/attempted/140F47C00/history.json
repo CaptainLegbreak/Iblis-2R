@@ -8,5 +8,15 @@
   "compiles": 7,
   "distance": null,
   "last_problem": "sub_0000000140F47C00: ours ends after 259 bytes, but the original continues (next byte d0)"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 02:19:01Z",
+  "released": "2026-12-31 11:11:19Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
