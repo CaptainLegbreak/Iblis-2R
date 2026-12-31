@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E3DEB0",
+ "target": "sub_0000000140E3DEB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4::Vec4, Vec4::XXXX, Vec4::YYYY, Vec4::ZZZZ, Vec4::WWWW, operator+, operator*, operator&, operator|, operator-, AndNot, SquareRoot, Minimum, SignMask, Floats, ArcCosine::ArcCosine, ArcCosine::Apply, FastSqrt, ArcCosineSs::Apply, Stream"
+ ],
+ "functions_verified": [
+  "0x00000001400AFBD0",
+  "0x0000000140E3DEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8b758b4ce0163a740b1628943b5bb03decad07790624f523c8669e660e6a8d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:20:42",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
