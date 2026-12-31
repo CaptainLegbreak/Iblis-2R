@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401384E0",
+ "target": "sub_00000001401384E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1401384E0::operator++, Begin"
+ ],
+ "functions_verified": [
+  "0x00000001401384E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "29dbd96fdb9abbe5e280b8bee2df6f1c122c83fad5682a9212b8cbe7fcf07a14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:19:23",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:03:39Z",
+   "released": "2026-12-21 04:08:14Z",
+   "reason": "1 byte: register roles and the begin() scan exit; iterator shape right",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001401384E0: ours is 188 bytes, the original is 187",
+   "best": true
+  }
+ ]
+}

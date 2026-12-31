@@ -22,11 +22,9 @@ struct Iterator_1401384E0
     Iterator_1401384E0& operator++()
     {
         if (pNode)
-        {
             pNode = pNode->pNext;
-            if (pNode)
-                return *this;
-        }
+        if (pNode)
+            return *this;
         for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
             pNode = *ppBucket;
@@ -35,6 +33,12 @@ struct Iterator_1401384E0
         }
         return *this;
     }
+};
+
+// The event, handed over as one pointer by value.
+struct EventRef_1401384E0
+{
+    void* p;                                // 0x00
 };
 
 struct Dispatcher_1401384E0
@@ -47,23 +51,29 @@ struct Dispatcher_1401384E0
     bool bMuted;                            // 0x28
 };
 
+// The first listener's place, or the end.
+inline Iterator_1401384E0 Begin(Dispatcher_1401384E0* p)
+{
+    Iterator_1401384E0 it;
+    it.ppBucket = p->ppBuckets;
+    it.ppEnd = p->ppBuckets + p->nBuckets;
+    it.pNode = *it.ppBucket;
+    if (!it.pNode)
+        ++it;
+    return it;
+}
+
 // Passes the event to every listener in the map unless the dispatcher is muted.
 // 0x00000001401384E0
-void sub_00000001401384E0(Dispatcher_1401384E0* pThis, void* pEvent)
+void sub_00000001401384E0(Dispatcher_1401384E0* pThis, EventRef_1401384E0 tEvent)
 {
+    void* const pEvent = tEvent.p;
     if (pThis->bMuted)
         return;
     if (!pThis->ppBuckets)
         return;
-    Iterator_1401384E0 it;
-    it.ppBucket = pThis->ppBuckets;
-    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
-    it.pNode = *it.ppBucket;
-    if (!it.pNode)
-        ++it;
-    while (it.pNode)
-    {
+    const Iterator_1401384E0 tBegin = Begin(pThis);
+    Iterator_1401384E0 it = tBegin;
+    for (; it.pNode; ++it)
         it.pNode->pListener->Notify(pEvent);
-        ++it;
-    }
 }
