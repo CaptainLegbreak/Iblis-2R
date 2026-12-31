@@ -9,5 +9,16 @@
   "distance": 1080,
   "last_problem": "setter: ours is 483 bytes, the original is 563",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:26:05Z",
+  "released": "2026-12-31 13:32:45Z",
+  "reason": "the type's sequence number is inlined once and called once (0x140562010); what is left is the call before it: the original has lea ecx,[rax+8] and calls through [rdi], ours loads the pointer first (2r-l34k)",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x6d; moved the static guard's initialiser inline at +0x85 (57 bytes)): setter: ours is 568 bytes, the original is 563",
+  "best": true
  }
 ]
