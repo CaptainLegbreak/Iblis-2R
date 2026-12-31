@@ -193,7 +193,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     int dwUnitId;                           // 0x008
-    int dwAnimMode;                         // 0x00C
+    int mode;                         // 0x00C
     D2MonsterDataStrc* pMonsterData;        // 0x010
     char unk0x18[0x10];
     D2SeedStrc pSeed;                       // 0x028
@@ -207,7 +207,7 @@ struct D2UnitStrc
     int nFrame;                             // 0x04C
     int nLastFrame;                         // 0x050
     char unk0x54[0x8];
-    int nSequenceFrame;                     // 0x05C
+    int nCurrentFramePrecise;                     // 0x05C
     char unk0x60[0x4];
     int nFrameSpeed;                        // 0x064
     char unk0x68[0x20];
@@ -225,10 +225,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;                // 0x2D0
-    char unk0x2D4[0xCC4];
-    int nMonStatsTxtRecordCount;              // 0xF98
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;                // 0x298
+    char unk0x29C[0xCC4];
+    int nMonStatsTxtRecordCount;              // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
@@ -252,11 +252,11 @@ inline bool SUNIT_IsAlive(D2UnitStrc* pUnit)
     switch (pUnit->dwUnitType)
     {
     case 0:
-        if (pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 17)
+        if (pUnit->mode == 0 || pUnit->mode == 17)
             return false;
         return true;
     case 1:
-        if (pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 12)
+        if (pUnit->mode == 0 || pUnit->mode == 12)
             return false;
         return true;
     default:
@@ -276,7 +276,7 @@ inline int SKILLS_Calc(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSki
 
 struct UnitEvent
 {
-    unsigned char nType;                    // 0x00
+    unsigned char type;                    // 0x00
     char unk0x01[0x3];
     int nExpireFrame;                       // 0x04
     char unk0x08[0x30];
@@ -299,11 +299,14 @@ struct Record_1401B7560
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 void sub_000000014032DCA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);   // 0x000000014032DCA0
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+// iblis: differs the types this unit names for the same objects
 struct Unit;
 int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x000000014024BD10
 unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x00000001403507F0
+// iblis: differs the types this unit names for the same objects
 void SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x0000000140350A70
+// iblis: differs the types this unit names for the same objects
 bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x000000014034FC30
 struct Damage_140369EF0;
 int sub_0000000140369EF0(Unit* pUnit, Damage_140369EF0* pDamage, int nSkillId, int nSkillLevel);   // 0x0000000140369EF0
@@ -320,9 +323,9 @@ struct D2SequenceTxt
 };
 struct Info_1402387A0
 {
-    D2SequenceTxt* pSequence;               // 0x00
+    D2SequenceTxt* pData;               // 0x00
     char unk0x08[0x4];
-    int nFrames;                            // 0x0C
+    int nHeight;                            // 0x0C
 };
 struct Object_1402387A0;
 Info_1402387A0* sub_000000014028B420(Object_1402387A0* pObject);   // 0x000000014028B420
@@ -344,7 +347,7 @@ __forceinline D2SkillStrc* SKILLS_GetUsedSkill(D2UnitStrc* pUnit)
 __forceinline D2SequenceTxt* UNITS_GetSequence(D2UnitStrc* pUnit)
 {
     Info_1402387A0* pInfo = sub_000000014028B420(reinterpret_cast<Object_1402387A0*>(pUnit));
-    return pInfo ? pInfo->pSequence : nullptr;
+    return pInfo ? pInfo->pData : nullptr;
 }
 
 __forceinline int UNITS_GetSequenceFrames(D2UnitStrc* pUnit)
@@ -352,7 +355,7 @@ __forceinline int UNITS_GetSequenceFrames(D2UnitStrc* pUnit)
     Info_1402387A0* pInfo = sub_000000014028B420(reinterpret_cast<Object_1402387A0*>(pUnit));
     if (!pInfo)
         return 0;
-    return pInfo->nFrames;
+    return pInfo->nHeight;
 }
 
 // The frame before the sequence's first one with no hit, 7 without a sequence.
@@ -401,7 +404,7 @@ __forceinline int EVENT_GetEventFrame(D2UnitStrc* pUnit, int nType)
     for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
     {
         pNext = pEvent->pNextUnitEvent;
-        if (pEvent->nType == nType && pEvent->nExpireFrame > 0 && (pEvent->nExpireFrame < nFrame || nFrame == 0))
+        if (pEvent->type == nType && pEvent->nExpireFrame > 0 && (pEvent->nExpireFrame < nFrame || nFrame == 0))
             nFrame = pEvent->nExpireFrame;
     }
     return nFrame;
@@ -413,7 +416,7 @@ __forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
     {
         pNext = pEvent->pNextUnitEvent;
-        if (pEvent->nType == nType)
+        if (pEvent->type == nType)
             sub_00000001402EB5B0(pGame, pEvent);
     }
 }
@@ -421,7 +424,7 @@ __forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
 __forceinline void EVENT_EndAttackNextFrame(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     EVENT_DeleteEvent(pGame, pUnit, 1);
-    Event(pGame, pUnit, 1, pGame->dwGameFrame + 1, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pUnit, 1, pGame->dwGameFrame + 1, nullptr, 0, 0, 0);
 }
 
 __forceinline const int& D2_Max(const int& a, const int& b)
@@ -430,6 +433,30 @@ __forceinline const int& D2_Max(const int& a, const int& b)
 }
 
 // Fury: strikes the target, then goes on to the next one near by, one hit after the other.
+inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwUnitId;
+}
+inline int SKILLS_GetFlags(D2SkillStrc* pSkill)
+{
+    if (!pSkill)
+        return 0;
+    return pSkill->nFlags;
+}
+inline void SKILLS_SetFlags(D2SkillStrc* pSkill, int nFlags)
+{
+    if (pSkill)
+        pSkill->nFlags = nFlags;
+}
+
 // 0x0000000140434AE0
 int sub_0000000140434AE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
@@ -442,13 +469,13 @@ int sub_0000000140434AE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     int nFrames = 15;
     if (UNITS_GetSequence(pUnit))
         nFrames = UNITS_GetSequenceFrames(pUnit);
+    const int& nTargetType = pSkill->nTargetType;
     const int nHitFrame = UNITS_GetSequenceHitFrame(pUnit);
-    const int nTargetType = pSkill->nTargetType;
     const int nTargetGUID = pSkill->nTargetGUID;
     D2UnitStrc* pTarget = nullptr;
     if (nTargetType != 6)
         pTarget = sub_000000014032BC80(pGame, nTargetType, nTargetGUID);
-    const int nFlags = pSkill->nFlags;
+    const int nFlags = SKILLS_GetFlags(pSkill);
     if (nFlags & 1)
     {
         int nRange = 0;
@@ -456,20 +483,20 @@ int sub_0000000140434AE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
             nRange = 3;
         if (pTarget && sub_000000014023C6E0(pUnit, pTarget, nRange, nullptr))
         {
-            memset(&pSkill->nFlags, 0, sizeof(pSkill->nFlags));
+            SKILLS_SetFlags(pSkill, 0);
             sub_000000014032DCA0(pGame, pUnit, nHitFrame + 1);
             sub_000000014036F100(pUnit, nSkillId);
             return 1;
         }
         if (nFlags & 2)
         {
-            pSkill->nFlags = 0;
+            SKILLS_SetFlags(pSkill, 0);
             sub_000000014036F100(pUnit, nSkillId);
             pTarget = sub_0000000140434A20(pGame, pUnit, nTargetGUID);
             if (pTarget && sub_000000014023C6E0(pUnit, pTarget, 0, nullptr))
             {
-                pSkill->nTargetType = pTarget->dwUnitType;
-                pSkill->nTargetGUID = pTarget->dwUnitId;
+                pSkill->nTargetType = UNITS_GetUnitType(pTarget);
+                pSkill->nTargetGUID = UNITS_GetUnitId(pTarget);
                 sub_000000014032DCA0(pGame, pUnit, nHitFrame + 1);
                 return 1;
             }
@@ -477,17 +504,17 @@ int sub_0000000140434AE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
                 EVENT_EndAttackNextFrame(pGame, pUnit);
             return 0;
         }
-        if (pUnit->dwUnitType == 0 || (pUnit->nSequenceFrame >> 8) >= nHitFrame)
+        if (pUnit->dwUnitType == 0 || (pUnit->nCurrentFramePrecise >> 8) >= nHitFrame)
         {
             sub_000000014032DCA0(pGame, pUnit, 0);
-            pSkill->nFlags = 0x1001;
+            SKILLS_SetFlags(pSkill, 0x1001);
         }
         EVENT_DeleteEvent(pGame, pUnit, 0);
-        Event(pGame, pUnit, 0, pGame->dwGameFrame + 1, nullptr, 1, 0, 0);
+        EVENT_ScheduleTimer(pGame, pUnit, 0, pGame->dwGameFrame + 1, nullptr, 1, 0, 0);
         pUnit->dwFlagEx &= ~0x40;
         return 1;
     }
-    pSkill->nFlags = 0;
+    SKILLS_SetFlags(pSkill, 0);
     pSkill->nTargetType = 6;
     pSkill->nTargetGUID = 0;
     sub_000000014036F100(pUnit, nSkillId);
