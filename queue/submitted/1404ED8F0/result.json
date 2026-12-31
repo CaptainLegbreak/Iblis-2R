@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404ED8F0",
+ "target": "Storage_1404ED8F0::Replace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Range_1408874B0::Range_1408874B0, Ranges_1404EDAF0::~Ranges_1404EDAF0, Ranges_1404EDAF0::Ranges_1404EDAF0, UResource_1408DDF30::?$Ref_1408874B0::?$Ref_1408874B0, UResource_1408DDF30::?$Ref_1408874B0::~?$Ref_1408874B0, UResource_1408869A0::?$Ref_1408874B0::?$Ref_1408874B0, UResource_1408869A0::?$Ref_1408874B0::~?$Ref_1408874B0, Material_1408874B0::Material_1408874B0, Material_1408874B0::operator=, Material_1408874B0::~Material_1408874B0, Materials_1404EDAF0::Materials_1404EDAF0, Materials_1404EDAF0::operator=, Materials_1404EDAF0::~Materials_1404EDAF0, Materials_1404EDAF0::Release, Component_1404EDAF0::~Component_1404EDAF0, Component_1404EDAF0::operator=, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001404ED8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf016c2a546923e6ab37d43490a29649c4e03972edb9fb1be22451d30f1f26fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:46:55",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
