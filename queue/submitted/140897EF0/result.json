@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140897EF0",
+ "target": "Visitor_140897EF0::sub_0000000140897EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::G::?$numeric_limits::max, operator new, Vec3_140897EF0::Fill, operator*, Packed_140897EF0::Packed_140897EF0, std::M::?$initializer_list::?$initializer_list, std::M::?$initializer_list::begin, Clamp, Light_140897EF0::Light_140897EF0, Component_1405383E0::Component_1405383E0, Vector_1405383E0::EmplaceBack, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Pool_140538270::Emplace, Span_140897EF0::begin, Span_140897EF0::end, Table_140897EF0::End, Circular, Apply_140897EF0::operator(), as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], forward, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140897EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c8a7445997713d93d9aa6f12db46e5da754654cfa87e9b265d53510498987bb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:37:23",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:20:33Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
