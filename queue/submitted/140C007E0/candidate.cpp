@@ -13,7 +13,7 @@ struct String_1400357E0
 };
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
 void* sub_0000000140084AD0(void* pThis, const char* szFormat, ...);   // 0x0000000140084AD0
-extern const char g_0000000141568C30[];   // 0x0000000141568C30
+extern const char g_debug[];   // 0x0000000141568C30
 
 // A string built from text; its heap block goes back to the allocator unless it is the local buffer.
 struct LocalString_140C007E0 : String_1400357E0
@@ -67,7 +67,7 @@ bool sub_0000000140C005F0(Request_140C007E0* pRequest, String_1400357E0* pConten
 // 0x0000000140C007E0
 bool sub_0000000140C007E0(Request_140C007E0* pRequest, const String_1400357E0* pExpected, Error_140C007E0* pError)
 {
-    bool bOk = true; LocalString_140C007E0 tType(g_0000000141568C30, 0);
+    bool bOk = true; LocalString_140C007E0 tType(g_debug, 0);
     if (!sub_0000000140C005F0(pRequest, &tType) || !(TextView(tType.pData, tType.nSize) == TextView(pExpected->pData, pExpected->nSize)))
     {
         bOk = false;
