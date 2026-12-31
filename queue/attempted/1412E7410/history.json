@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:22Z",
+  "released": "2026-12-31 11:50:25Z",
+  "reason": "4 bytes, only the two partial sums (xmm1/xmm2) are swapped, as in 0x1412F2100. Also tried here without effect: std::accumulate and std::reduce copies, ivdep, copied iterators, wrapped iterators, do/while, 700 mixed forms, a 95 s walk. Near source: docs/handoff/lane38b/1412E7410.near.cpp",
+  "compiles": 2,
+  "distance": 5,
+  "last_problem": "Pinger::Finish: ours is 276 bytes, the original is 405"
  }
 ]
