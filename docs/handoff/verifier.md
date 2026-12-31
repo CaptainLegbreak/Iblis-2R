@@ -138,6 +138,8 @@ approved_args.json has what I passed (430 callees, 479 arguments), counted from 
 - Never targets: 0x140022A50 to 0x1400241DC and the 106 open functions below (libvpx assembly).
 
 ## 8. Open for the verifier
+**Structs.h and build/members.json are those of Dec 27 (2r-vf30, 2026-12-31).** I recorded with --skip-headers. tools/headers.py refuses the header made from today's tree: 20 or so errors at eight places, from local or nested types that new
+sources use as members (Item_140866560, ClipRef_140171A60, FT_DriverRec_ and five more). The old header stays. The generator has to learn those forms, which is a tool change. scripts/warmcache.py fills the cache in about 28 minutes.
 The list is in docs/handoff/verifier-requests.md, so that every chat can add to it. Coming later: lane 13's patch for eight protobuf functions (tools/pgo.py).
 
 ## 9. Things that cost me time
