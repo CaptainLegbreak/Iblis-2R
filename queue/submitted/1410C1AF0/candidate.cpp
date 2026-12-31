@@ -33,7 +33,8 @@ struct String_1400357E0
 struct Base_1410C1A30;
 String_1400357E0 sub_00000001410E2640();   // 0x00000001410E2640
 String_1400357E0 sub_00000001410AFCD0(Base_1410C1A30* pBase, const String_1400357E0& sName);   // 0x00000001410AFCD0
-bool sub_00000001410AF0E0(const char* szPath, String_1400357E0* pText);   // 0x00000001410AF0E0
+// non-original: noalias, link-time code generation knew that this function doesn't keep the address of the string it fills.
+__declspec(noalias) bool sub_00000001410AF0E0(const char* szPath, String_1400357E0* pText);   // 0x00000001410AF0E0
 struct sub_00000001402DD770_Stream;
 sub_00000001402DD770_Stream* sub_00000001402DD770(sub_00000001402DD770_Stream* pThis, const char* pData, long long nCount);   // 0x00000001402DD770
 
@@ -42,7 +43,6 @@ inline String_1400357E0 MakePath_1410C1AF0(Base_1410C1A30* pBase)
     String_1400357E0 sName = sub_00000001410E2640();
     return sub_00000001410AFCD0(pBase, sName);
 }
-
 inline bool ReadText_1410C1AF0(const char* szPath, sub_00000001402DD770_Stream* pOut)
 {
     String_1400357E0 sText;
@@ -55,6 +55,6 @@ inline bool ReadText_1410C1AF0(const char* szPath, sub_00000001402DD770_Stream* 
 // 0x00000001410C1AF0
 bool sub_00000001410C1AF0(Base_1410C1A30* pBase, sub_00000001402DD770_Stream* pOut)
 {
-    bool bResult = ReadText_1410C1AF0(MakePath_1410C1AF0(pBase).pData, pOut);
-    return bResult;
+    const String_1400357E0& sPath = MakePath_1410C1AF0(pBase);
+    return ReadText_1410C1AF0(sPath.pData, pOut);
 }
