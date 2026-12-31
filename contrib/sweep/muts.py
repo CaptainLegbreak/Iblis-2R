@@ -849,3 +849,41 @@ def ltcg(s):
     if b!=a: yield 'lt:nast', b
     c=st(s)
     if c!=s: yield 'lt:st', c
+def _splitargs(t):
+    out=[];d=0;cur=''
+    for ch in t:
+        if ch in '(<[{': d+=1
+        if ch in ')>]}': d-=1
+        if ch==',' and d==0: out.append(cur); cur=''
+        else: cur+=ch
+    out.append(cur); return out
+def iterp(s):
+    """a pointer parameter of the target passed as a one-member struct by value (an iterator or handle): 0x140C4C880"""
+    ms=list(re.finditer(r'^//[ \t]*0x0*1[0-9A-Fa-f]{8}[^\n]*\n(?P<sig>[^\n;{]*?\b(?P<fn>[A-Za-z_][\w:]*)\((?P<par>[^;{]*?)\))\s*(?:const\s*)?(?:noexcept\s*)?(?::[^{]*)?\{',s,re.M))
+    if not ms: return
+    m=ms[-1]; par=_splitargs(m.group('par')); short=m.group('fn').split('::')[-1]
+    decls=[d for d in re.finditer(r'\b'+re.escape(short)+r'\((?P<par>[^;{}]*?)\)\s*(?:const\s*)?(?:noexcept\s*)?;',s) if d.start()<m.start() and len(_splitargs(d.group('par')))==len(par)]
+    def one(idx,cst):
+        t=s; ins=''
+        p2=list(par)
+        for i in idx:
+            q=re.match(r'\s*(?P<ty>.*\*)\s*(?P<c>const\s+)?(?P<n>\w+)\s*$',par[i])
+            p2[i]=' PtrArg<%s> tArg%d'%(re.sub(r'\*$','',q.group('ty')).strip(),i)
+            ins+='\n    %s%s%s = tArg%d.p;'%(q.group('ty'),' const ' if cst else ' ',q.group('n'),i)
+        a,b=m.span('par'); body=m.end()
+        t=s[:a]+','.join(p2).strip()+s[b:body]+ins+s[body:]
+        for d in reversed(decls):
+            dp=_splitargs(d.group('par'))
+            for i in idx: dp[i]=p2[i]
+            t=t[:d.start('par')]+','.join(dp).strip()+t[d.end('par'):]
+        h='template <class T> struct PtrArg { T* p; };\n'
+        k=0
+        for l in re.finditer(r'^(//[^\n]*|#[^\n]*|)\n',t,re.M):
+            if l.start()!=k: break
+            k=l.end()
+        return t[:k]+h+t[k:]
+    c=[i for i,p in enumerate(par) if re.match(r'\s*[\w:<>, ]*?[\w>]\s*(\*\s*)+(const\s+)?\w+\s*$',p) and '(' not in p]
+    for i in c:
+        yield 'itp:%d'%i,one([i],True)
+        yield 'itpv:%d'%i,one([i],False)
+    if len(c)>1: yield 'itp:all',one(c,True)

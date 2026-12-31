@@ -6862,6 +6862,23 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
   end lets the compiler fold the caller's `+ 0x30` into it (0x1409ED590). An unreachable loop after the return does the same and shows where to look.
 - **A shift count with `mov ecx, r8d; and ecx, 3Fh`**: `1ull << ((unsigned int)nId & 63)` on a 64-bit index (0x1409ABE20).
 
+## Red-black tree searches and inserts, all from one shape (2r-l42k, 2026-12-31)
+
+Callers of 0x1400A00B0 (the node before) and 0x1400A60F0 (the repair after an insert). Keep both bodies in the unit as `static __declspec(noinline)`: they say which registers live on.
+
+- **Insert position with a hint** (0x140C4C880, 0x140BEF1A0, 0x140C05E30, 0x14086B4C0, copy one of them and change the key type and the tree's address): the hint is an **iterator, a one-member struct by value**.
+  With a plain node pointer as the parameter the compiler keeps the hint in rbx, a field it should read again in a register, and everything after it moves (58 differences; with the struct 0).
+- **Insert position without a hint** (0x140AA1960): write everything in the function itself and return `{node, link}` with braces in each place. A helper that returns the place, or fills it through references, costs 30 to 50 instructions.
+  A comparison that has more than one step returns -1, 1 or 0 and the search asks `< 0`.
+- **operator[] of a map** (0x140B46830): a helper that returns the link and gives the parent and the node found in two outputs, `pFound = pParent; if (Less(pParent->key, key)) return &pParent->pRight; return nullptr;` at its end,
+  then `if (ppLink) pFound = InsertAt(...); return &pFound->tValue;`. The fix-up of the global map at 0x141C2D538 drops its `this`: nullptr there.
+- **An intrusive set's insert** (0x1407AF7E0): the comparison takes its keys as `const Place tKey = PlaceOf(pNew)` or by reference; `IsBefore` is one `if` for both, one for each and one for none; the node before is a small loop in the unit, not the call.
+- A helper that isn't inlined shows as a function of 36 bytes: use `__forceinline` for the search, `inline` gives up at about the size of two comparisons.
+- `const int* const p = &nOffset; return (const char*)p + *p;` gives `movsxd rdx,[..]; lea rax; add rdx,rax` (0x1409ECF40).
+- A new map node: `Pair(const K& k) : first(k) { new (&second) V(); }` has a zero register of its own for the value; a parent taken as `const&` and copied after the allocation is read again after the call.
+- noalias on the function that gets a temporary's address lets the temporary's stack slot be shared with a spill.
+- A string of one character built by a loop over pointers, assigned through a wrapper `Assign(const String&)` (0x140C4C540). A null test after the copy of a counted reference: a labelled empty loop in front, and the target pointer as the first local (0x140E78FF0).
+
 ## Component functions with the real EnTT headers, settings read from JSON, and the frame order (2026-12-31, chat 2r-l31k)
 
 - **`emplace`, `emplace_or_replace` and `get_or_emplace` of a component** come out exact from the real headers (`entt/entt.hpp`, `_HAS_EXCEPTIONS 0`,
