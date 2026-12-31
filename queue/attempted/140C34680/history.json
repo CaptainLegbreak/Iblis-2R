@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 10:29:25Z",
+  "released": "2026-12-30 15:33:10Z",
+  "reason": "near miss: register order; source saved",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140C34680: ours is 425 bytes, the original is 424",
+  "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 13:30:38",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "the bytes match, but the empty loop isn't needed: without it the bytes stay equal, I tried it. Take it out and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

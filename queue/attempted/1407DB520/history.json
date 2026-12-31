@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 13:30:38",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the definition of 0x1407DB3C0 was submitted with an unused parameter, recorded today, while this source declares it without one. That is right for a caller, since none sets it: put `// iblis: differs its definition declares a parameter that only has a home there; no caller sets ",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
