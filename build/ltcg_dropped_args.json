@@ -6408,6 +6408,15 @@
    "sites": 0,
    "manual": true,
    "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it. The value isn't known, unless the published source shows it."
+  },
+  "0x0000000140325DB0": {
+   "name": "sub_0000000140325DB0",
+   "dropped": [
+    7
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and its one call doesn't set it. The callee calls 0x1402EC9B0 directly where the Debug build calls through it, so that is the value."
   }
  }
 }

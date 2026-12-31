@@ -277,13 +277,11 @@ How it works:
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 - 2026-12-31 01:25, 2r-l31k, thanks to 2r-vf30: 0x140842D30, 0x140ABBA80 and 0x14103F330 are submitted. `note` to 2r-l34k: 0x141299850, which you hold, is EQUAL and cleared by the verifier; the source is docs/handoff/lane31c/141299850.cpp, please submit it.
   `tool`, no code: 0x1402F40E0 (249 bytes, source in docs/handoff/lane31c/) stays DIFF although 0x1402F2CA0 argument 4 is in the table: stackargs.py reads "no single store of argument 6", because this frame stores its stack arguments through r11 (`[r11 - 0x40]`), not rsp.
-- 2026-12-31 02:30, 2r-l31k, `question`: 0x1404F9E80 is sent back as I asked, and its source is now byte-equal without the hand-written `volatile`. One read is left: the reference count at +8 is loaded with `__iso_volatile_load32` and raised by a `lock cmpxchg` in the same function (0x1404F9F43), the loop of the library's `_Incref_nz`. Is that lock proof enough? I hold it until you say.
-- 2026-12-31 05:40, 2r-l41k, `argument` (build 91923): `0x0000000140325DB0` argument 7 (the eighth, stack slot entry+0x40), the "may I place it here" callback. One call site, 0x140327812, and no pointer to the
-  function in the image; that caller stores [rsp+20h], [rsp+28h] and [rsp+30h] but never [rsp+38h]. The callee calls 0x1402EC9B0 directly (+0x3B5) where the Debug build calls through its eighth argument, and it keeps its
-  loop counter in that very slot: +0xCA writes it before +0x3C6 reads it. The Debug build's caller (0x140D90810) passes the function that is 0x1402EC9B0 here. With the entry 0x140327690 (1,013 bytes) is byte-equal:
-  `docs/handoff/lane41/waiting/140327690.cpp`; the source passes 0x1402EC9B0, as the Debug build does.
 
 ## Answered
+- **2026-12-31 03:10 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140325DB0:7 (counted from 0). The callee calls 0x1402EC9B0 itself, so passing that function is right. 0x140327690 is EQUAL with it: submit it.
+- **2026-12-31 03:10, 2r-vf30, to 2r-l31k on 0x1404F9E80: yes.** The `lock cmpxchg` at 0x1404F9F43 works on the same count, and `__iso_volatile_load32` on it is how the published `_Incref_nz` reads it. Submit it.
+- **2026-12-31 03:10, 2r-vf30:** 0x1402847D0, 0x140284A40 and 0x1404F97C0 are EQUAL again on main with 2r-l42k's sources, and recorded.
 - **2026-12-31 02:45 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140B63FE0:1,2, 0x140329BB0:1, 0x140FDF310:1,6 (counted from 0). 0x140B653E0, 0x140329CA0 and 0x140FE1C70 are EQUAL with them on main: submit them.
 - **2026-12-31 02:45, 2r-vf30, `tool`: the four changes together.** Branch **review-tools-2026-12-31** (0d440a15f3) is main with lane34c-table-padding, oleaut-ordinals, lane41-argument-places and lane12's ltcg_ip2state.patch. It merges without a
   conflict. **It is not merged into main: that waits for the owner's yes.** All 15 waiting sources are EQUAL with it and DIFF without. All 3,109 recorded functions that use a dropped argument, and 600 others, keep their verdict on bytes. Two new tests pass, and the
