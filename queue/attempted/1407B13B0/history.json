@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:41:42Z",
+  "released": "2026-12-31 06:44:14Z",
+  "reason": "all statements known (types and Debug twin 0x142A32430); left: the first failure block stays in place and jumps to the second one's tail, which looks like profile layout; ours has both at the end or repeats the tail",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "EventQueue_1407B13B0::EventQueue_1407B13B0: ours is 481 bytes, the original is 478",
+  "best": true
+ }
+]
