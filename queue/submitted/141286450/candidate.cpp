@@ -97,12 +97,15 @@ struct StringView
     unsigned long long nSize;               // 0x08
 };
 
+// The state behind a setting that holds one byte, here the least level that is logged: its flags at 0xA8 and the value at
+// 0x179. It is the type that 0x1412A2C50 changes (it reads the new value from text and writes it with a locked exchange,
+// 0x1412A2C65): 0x1412A0A60, which writes such a setting out, reads the same flags and byte from one object (0x1412A0AE9, 0x1412A0AFC).
 struct Sink_141286450
 {
     char pad000[0xA8];
     unsigned int nFlags;                    // 0xA8
     char pad0AC[0x179 - 0xAC];
-    std::atomic<unsigned char> nMinLevel;       // 0x179 (the original reads it on its own: an atomic)
+    std::atomic<unsigned char> nMinLevel;       // 0x179  atomic: written by the locked xchg at 0x1412A2C65
 
     bool IsOverride() const { return (nFlags >> 4) & 1; }
 };
@@ -123,7 +126,7 @@ struct Category_141286450
 };
 extern char g_0000000141DCE1A0[];   // 0x0000000141DCE1A0
 extern std::atomic<long long> g_0000000141DCE268;   // 0x0000000141DCE268
-// iblis: differs read on its own, as an atomic; the other units read it as a plain number
+// iblis: differs an atomic: 0x141287C97 writes it with a locked xchg; other units read it as a plain number
 bool sub_00000001412A3530();   // 0x00000001412A3530
 bool sub_00000001412A3480(int nLevel);   // 0x00000001412A3480
 
