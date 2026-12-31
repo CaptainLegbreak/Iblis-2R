@@ -80,12 +80,13 @@ def independent(a, b):
     return not (wa & (rb | wb) or wb & ra)
 
 
-def _layout(insns, k, p, starts):
+def _layout(insns, k, p, starts, j=None):
     """[(index, index of the instruction that stands there afterwards)] for the call insns[k] and its dropped argument p, or
-    None when nothing moves."""
-    j = ltcg.setups_before(insns, k, p, starts)
-    if j is None or not simple(insns[j], ltcg.ARG_REGS[p], 1):
-        return None
+    None when nothing moves. `j`: the argument's setup, when tools/regargs.py has made it a float."""
+    if j is None:
+        j = ltcg.setups_before(insns, k, p, starts)
+        if j is None or not simple(insns[j], ltcg.ARG_REGS[p], 1):
+            return None
     chain = [j]
     for i in range(j + 1, k):
         q = next((q for q, regs in enumerate(ltcg.ARG_REGS) if q != p and ltcg.setups_before(insns, k, q, starts) == i), None)

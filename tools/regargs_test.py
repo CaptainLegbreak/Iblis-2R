@@ -11,12 +11,16 @@
 5. renamed() gives the bytes the compiler writes for the other register, and refuses what it doesn't know.
 6. Refused: a callee that returns a struct, is static or drops its `this`, a later argument on the stack, a call among the arguments, two
    functions of one name, a callee with a body in the unit.
+7. A callee with a stack argument keeps the parameter as a float. 0x1403A76F0 (r8 of five dropped) is EQUAL that way, 0x140AF9F40 (rdx and
+   r9 of five) with the setups after the float moved up. Must fail: small mistakes in the same sources, and a table without the entry.
+8. without_floats() on made-up code. Accepted: the one xorps, wherever it stands in the call's block. Refused: none, another register's, one
+   whose register something else names before the call, one before a label or in another block.
 """
 import os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import *
-import ltcg, match, regargs, standin
+import argslots, ltcg, match, regargs, standin
 
 VA, CALLEE = '0x1401F7C30', 0x14074FB60
 BASE = open(os.path.join(HERE, 'regargs_tests', 'left_1401F7C30.cpp')).read()
@@ -24,10 +28,10 @@ tmp, fails, img = tempfile.mkdtemp(prefix='iblis-regargs-test-'), [], Image(sett
 CALL = '6, nullptr, FOG_GetReturnAddress(), 0'
 
 
-def run(text):
+def run(text, va=VA):
     p = os.path.join(tmp, 'candidate.cpp')
     open(p, 'w').write(text)
-    return match.run_build(VA, p, img, False, 'unit')
+    return match.run_build(va, p, img, False, 'unit')
 
 
 def edit(new):
@@ -120,6 +124,50 @@ try:
         res = run(BASE.replace(old, new, 1))
         if res['status'] in ('EQUAL', 'INCONSISTENT') or left_as_it_is not in str(res['problems']):
             fails.append('6: %s: %s %s' % (what, res['status'], str(res['problems'])[:400]))
+
+    real = ltcg.reviewed
+    for va, call, count, how, wrong in (
+            ('0x1403A76F0', 'MISSMODE_AddDamageValue(pGame, pMissile, nullptr, pDamage, nBonus);', 1, 'kept in their registers: ', {
+                'the first two swapped': 'MISSMODE_AddDamageValue((D2GameStrc*)pMissile, (D2UnitStrc*)pGame, nullptr, pDamage, nBonus);',
+                'another stack argument': 'MISSMODE_AddDamageValue(pGame, pMissile, nullptr, pDamage, nBonus + 1);',
+                'another fourth argument': 'MISSMODE_AddDamageValue(pGame, pMissile, nullptr, (D2DamageStrc*)pMissile, nBonus);'}),
+            ('0x140AF9F40', 'sub_0000000140AEF300(pMetrics, nullptr, szName, nullptr, 1.0f);', 2, 'the setups after the float one place further up: ', {
+                'another first argument': 'sub_0000000140AEF300(nullptr, nullptr, szName, nullptr, 1.0f);',
+                'the first in the place of the third': 'sub_0000000140AEF300(pMetrics, nullptr, (const char*)pMetrics, nullptr, 1.0f);',
+                'another stack argument': 'sub_0000000140AEF300(pMetrics, nullptr, szName, nullptr, 2.0f);'})):
+        text = open(os.path.join(HERE, 'regargs_tests', 'float_%s.cpp' % va[2:])).read()
+        assert text.count(call) == 1
+        argslots.ENABLED = False                             # the simpler rule explains 0x140AF9F40 too, and is tried first
+        res = run(text, va)
+        argslots.ENABLED = True
+        if res['status'] not in ('EQUAL', 'INCONSISTENT') or how not in ' '.join(res['compared']) or 'compiled without %d dropped' % count not in ' '.join(res['compared']):
+            fails.append('7: %s: %s: %s %s' % (va, res['status'], ' '.join(res['compared'])[-600:], str(res['problems'])[:600]))
+        for what, new in wrong.items():
+            res = run(text.replace(call, new), va)
+            if res['status'] in ('EQUAL', 'INCONSISTENT'):
+                fails.append('7: %s: %s: %s' % (va, what, res['status']))
+        regargs.ltcg.reviewed = lambda: {}
+        res = run(text, va)
+        regargs.ltcg.reviewed = real
+        if res['status'] in ('EQUAL', 'INCONSISTENT'):
+            fails.append('7: %s: with no entry: %s' % (va, res['status']))
+
+    class Made:                                              # an object with one function, which calls one callee
+        def __init__(self, text):
+            self.sections = [dict(name='.text', data=text, relocs=[(len(text) - 4, 1, 'REL32')])]
+            self.symbols = {0: dict(idx=0, name='f', value=0, sec=1, type=0x20, cls=2), 1: dict(idx=1, name='g', value=0, sec=0, type=0x20, cls=2)}
+            self.lines = {}
+    FLOAT, FLOAT1, USE2, STORE2, JUMP = '0f57d2', '0f57c9', '0f28da', '0f28d3', '7500'
+    for what, parts, want in (
+            ('right before the call', (MOV_ECX_6, FLOAT), MOV_ECX_6), ('first of the setups', (FLOAT, MOV_ECX_6, MOV_EDX_5), MOV_ECX_6 + MOV_EDX_5),
+            ('one in an earlier block', (FLOAT, JUMP, NOP), None), ('none', (MOV_ECX_6,), None), ("another register's", (FLOAT1, MOV_ECX_6), None),
+            ('the register is read before the call', (FLOAT, USE2, MOV_ECX_6), None), ('the register is set before the call', (FLOAT, STORE2), None),
+            ('a label between it and the call', ('eb00', FLOAT.replace(FLOAT, NOP), FLOAT, 'ebfc'), None)):
+        made = Made(bytes.fromhex(''.join(parts) + CALLS))
+        why, got = refusal(regargs.without_floats, made, made.symbols[0], lambda s: 5, 5, [2])
+        got = got and got[0].sections[0]['data'].hex()
+        if got != (want and want + CALLS):
+            fails.append('8: %s: %s %s' % (what, why, got))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:

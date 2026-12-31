@@ -788,16 +788,26 @@ def run_build(va, src, img, log, build, copy=None, slots=False):
     # a dropped register argument whose setup moved the code around it: the unit is compiled once more without that
     # parameter, the later arguments keep their registers (reviewed table only, tools/regargs.py)
     import regargs
-    if status == 'DIFF' and build == 'unit' and regargs.ENABLED and not copy and \
-            abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) <= 64:
+
+    def without_arguments(floats):
+        """Compares copies of the unit compiled without the dropped register arguments; with `floats`, those of callees that take
+        stack arguments too, which tools/regargs.py passes as floats."""
+        nonlocal obj, c, ltcg_removed, homeslot_changes, funcs, tsym, status, problems
+        if status != 'DIFF' or build != 'unit' or not regargs.ENABLED or copy or \
+                abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) > 64:
+            return
         import homeslot, ltcg
+        up = []
         try:
-            o2, s2, recs, no = regargs.attempt(src, unit_obj, unit_sym, c.marker_for)
+            o2, s2, recs, no = regargs.attempt(src, unit_obj, unit_sym, c.marker_for, up, floats)
         except regargs.Refused as e:
             o2, no = None, [str(e)]
-        if no:
-            problems.append('without the dropped register arguments: not tried, %s' % '; '.join(no))
-        if o2 is not None:
+        said = 'without the dropped register arguments%s: not tried, %s' % (', one of them a float' if floats and o2 else '', '; '.join(no))
+        if no and said not in problems:
+            problems.append(said)
+        for o2, s2, recs, higher in ([(o2, s2, recs, '')] if o2 else []) + [u + (', the setups after the float one place further up',) for u in up]:
+            if status != 'DIFF':
+                break
             o3, recs3 = ltcg.strip(o2, s2, Comparer(img, o2, defs, refs).marker_for, ltcg.table(False))
             for o4, more in ((o2, []), (o3, recs3)):
                 if o4 is None or status != 'DIFF':
@@ -813,15 +823,16 @@ def run_build(va, src, img, log, build, copy=None, slots=False):
                         funcs = obj.functions()
                         tsym = [obj.symbols[s2['idx']]]
                         status, problems = 'EQUAL', []
-                        c.notes.append('  LTCG: compiled without %d dropped register argument(s), the later ones kept in their registers: %s' % (
-                            len(recs), ', '.join('arg %d of %s at %s' % (r['argument'], r['name'], r['at']) for r in recs)))
+                        c.notes.append('  LTCG: compiled without %d dropped register argument(s), the later ones kept in their registers%s: %s' % (
+                            len(recs), higher, ', '.join('arg %d of %s at %s' % (r['argument'], r['name'], r['at']) for r in recs)))
                         if more:
                             c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(more), ', '.join(
                                 '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in more)))
                         if moved:
                             c.notes.append('  home slots: ' + '; '.join(moved))
                     except Mismatch as e8:
-                        problems.append('compiled without %d dropped register argument(s): %s' % (len(recs), e8))
+                        problems.append('compiled without %d dropped register argument(s)%s: %s' % (len(recs), higher, e8))
+    without_arguments(False)
     # a dropped register argument of a callee that also takes stack arguments: the call's other setups stand one place further up
     # in the original (reviewed table only, tools/argslots.py); tried last, so what another rule explains keeps its explanation
     import argslots
@@ -864,6 +875,7 @@ def run_build(va, src, img, log, build, copy=None, slots=False):
                 if log:
                     save_attempt(va, res)
                 return res
+    without_arguments(True)                                 # what a simpler rule explains keeps its explanation
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:

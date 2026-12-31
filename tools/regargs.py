@@ -21,7 +21,9 @@ Narrow on purpose. The pass refuses a callee unless all of this holds:
   instead: the copy declares it a float and passes 0.0f. A float goes in the xmm register of its place, so no general register
   is set or taken for it, and every other argument stays where the original has it. What the copy has too much is one
   `xorps xmmN, xmmN` before each call, and exactly that instruction is taken out. It is refused unless it stands in the
-  call's own block and nothing between it and the call names that xmm register;
+  call's own block and nothing between it and the call names that xmm register. The place the float takes in the row of
+  setups is the first, as the dropped argument's is, so the result is also compared with the simple setups after it moved up
+  one place, by the rule and with the checks of tools/argslots.py;
 - before every call of the callee in the function, each later argument is one instruction in the call's own block that sets
   its register and nothing else;
 - from such a setup to the call, only other setups of the same call may read the register it leaves (`lea ecx, [r8+6]`,
@@ -37,7 +39,7 @@ import capstone
 from capstone import x86
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-import ltcg, stackargs, standin
+import argslots, ltcg, stackargs, standin
 from stackargs import Refused
 
 # match.py runs this pass while this is True.
@@ -248,9 +250,10 @@ def shift(obj, fsym, marker_for, callee, params, count):
     return (stackargs._rewrite(obj, fsym, insns, repl) if repl else obj), calls
 
 
-def without_floats(obj, fsym, marker_for, callee, params):
+def without_floats(obj, fsym, marker_for, callee, params, up=False):
     """(a copy of `obj` in which the setups of the float arguments `params` of `callee` are taken out of `fsym`, where its calls
-    are). Each has to be one `xorps xmmN, xmmN` in the call's own block with nothing behind it that names the register."""
+    are). Each has to be one `xorps xmmN, xmmN` in the call's own block with nothing behind it that names the register. With `up`,
+    the simple setups after it first move up one place, by the rule of tools/argslots.py and with its checks."""
     sec, (start, end) = obj.sections[fsym['sec'] - 1], stackargs._span(obj, fsym)
     end = min([obj.symbols[idx]['value'] for off, idx, kind in sec['relocs'] if kind == 'ADDR32NB' and obj.symbols[idx]['sec'] == fsym['sec']
                and start <= off < obj.symbols[idx]['value'] < end] + [end])
@@ -258,7 +261,7 @@ def without_floats(obj, fsym, marker_for, callee, params):
     insns = list(ltcg._md().disasm(bytes(sec['data'][start:end]), start))
     starts = {i.operands[0].imm for i in insns if i.group(capstone.CS_GRP_JUMP) and i.operands and i.operands[0].type == x86.X86_OP_IMM
               and not any(o in rel for o in range(i.address, i.address + i.size))}
-    repl, calls = {}, []
+    repl, calls, layouts, pointed = {}, [], [], argslots._pointed_at(obj, fsym) if up else ()
     for k, ins in enumerate(insns):
         idx = rel.get(ins.address + 1) if ins.size == 5 else None
         if idx is None or marker_for(obj.symbols[idx]) != callee:
@@ -275,16 +278,33 @@ def without_floats(obj, fsym, marker_for, callee, params):
                     raise Refused('the float of the call at %s is not one xorps of its own' % where)
                 j -= 1
             repl[insns[j].address] = b''
+            layout = argslots._layout(insns, k, p, starts, j) if up else None
+            if layout and not any(insns[layout[0][0]].address < o < insns[layout[-1][0]].address + insns[layout[-1][0]].size for o in pointed) \
+                    and not any(l[0][0] <= layout[-1][0] and layout[0][0] <= l[-1][0] for l in layouts):
+                layouts.append(layout)
         calls.append(where)
     if not calls:
         raise Refused('no call of the callee in the function')
-    return stackargs._rewrite(obj, fsym, insns, repl), calls
+    if up:
+        if not layouts:
+            return None, calls
+        for layout in layouts:                              # the float's place moves with it
+            at, places = insns[layout[0][0]].address, {}
+            for _, i in layout:
+                places[insns[i].address] = at
+                at += insns[i].size
+            repl = {places.get(a, a): b for a, b in repl.items()}
+        obj = argslots._moved(obj, fsym, insns, layouts)
+        insns = list(ltcg._md().disasm(bytes(obj.sections[fsym['sec'] - 1]['data'][start:end]), start))
+    return stackargs._rewrite(obj, obj.symbols[fsym['idx']], insns, repl), calls
 
 
-def attempt(src, obj, fsym, marker_for):
+def attempt(src, obj, fsym, marker_for, up=None, floats=False):
     """(the object of the unit compiled without the dropped register parameters of the callees `fsym` calls, their later
     arguments in the original's registers, its symbol of the function, one record per callee and parameter for the result, [why a
-    callee is left as it is]); (None, None, [], [...]) when there is nothing to do."""
+    callee is left as it is]); (None, None, [], [...]) when there is nothing to do. With `floats`, a callee with arguments on the stack
+    keeps the parameter as a float, and there is nothing to do without one. `up`: a list that gets the same once more, with the setups
+    after a float moved up one place, where there are any."""
     todo, no = wanted(obj, fsym, marker_for)
     if not todo:
         return None, None, [], no
@@ -304,7 +324,7 @@ def attempt(src, obj, fsym, marker_for):
             raise Refused('the function has another name in the copy')
         return made, fs[0]
     try:
-        unit, counts, done, floats = standin.preprocessed(src, tmp), {}, {}, set()
+        unit, counts, done, kept = standin.preprocessed(src, tmp), {}, {}, set()
         unit = re.sub(r'^[ \t]*#line\b[^\n]*', '', unit, flags=re.M)
         text = unit
         for callee, (name, params, hidden) in todo.items():
@@ -313,12 +333,14 @@ def attempt(src, obj, fsym, marker_for):
                     raise Refused('two functions are called %s' % name)
                 edited, n = stackargs.variant(text, name, params, also=STRING)
                 if n + hidden > 4:                          # the later arguments on the stack must stay there
+                    if not floats:
+                        raise Refused('%s takes a later argument on the stack' % name)
                     edited, n = stackargs.variant(text, name, params, also=STRING, fill='0.0f', kind='float')
-                    floats.add(callee)
+                    kept.add(callee)
                 text, counts[callee], done[callee] = edited, n + hidden, (name, [p + hidden for p in params])
             except Refused as e:
                 no.append(str(e))
-        if not done:
+        if not done or floats and not kept:
             return None, None, [], no
         same, s0 = build(unit)
         if standin._body(same, s0) != standin._body(obj, obj.symbols[fsym['idx']]):
@@ -326,17 +348,31 @@ def attempt(src, obj, fsym, marker_for):
         new, sym = build(text)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    recs = []
-    for callee, (name, params) in done.items():
+    def finish(new, higher):
+        recs, any_up = [], False
+        for callee, (name, params) in done.items():
+            try:
+                if callee in kept:
+                    made, calls = without_floats(new, new.symbols[sym['idx']], marker_for, callee, params, True) if higher else (None, [])
+                    any_up = any_up or made is not None
+                    if made is None:
+                        made, calls = without_floats(new, new.symbols[sym['idx']], marker_for, callee, params)
+                    new = made
+                else:
+                    new, calls = shift(new, new.symbols[sym['idx']], marker_for, callee, params, counts[callee])
+            except Refused as e:
+                raise Refused('%s: %s' % (name, e))
+            recs += [dict(at=', '.join(calls), callee=va_key(callee), name=name, argument=p + 1, left_out=True,
+                          removed='xorps xmm%d, xmm%d: the call was compiled with a float in this place' % (p, p) if callee in kept else
+                          'nothing: the call was compiled without this argument, the later ones set in their own registers',
+                          bytes='0f57%02x' % (0xC0 | p * 9) if callee in kept else '') for p in params]
+        return (new, new.symbols[sym['idx']], recs) if any_up or not higher else None
+    first = finish(new, False)
+    if up is not None and kept:
         try:
-            if callee in floats:
-                new, calls = without_floats(new, new.symbols[sym['idx']], marker_for, callee, params)
-            else:
-                new, calls = shift(new, new.symbols[sym['idx']], marker_for, callee, params, counts[callee])
+            up.append(finish(new, True))
         except Refused as e:
-            raise Refused('%s: %s' % (name, e))
-        recs += [dict(at=', '.join(calls), callee=va_key(callee), name=name, argument=p + 1, left_out=True,
-                      removed='xorps xmm%d, xmm%d: the call was compiled with a float in this place' % (p, p) if callee in floats else
-                      'nothing: the call was compiled without this argument, the later ones set in their own registers',
-                      bytes='0f57%02x' % (0xC0 | p * 9) if callee in floats else '') for p in params]
-    return new, new.symbols[sym['idx']], recs, no
+            no.append(str(e))
+    if up:
+        up[:] = [u for u in up if u]
+    return first + (no,)

@@ -14,7 +14,9 @@ import os, random, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import *
-import argslots, ltcg, match
+import argslots, ltcg, match, regargs
+
+regargs.ENABLED = False                                     # it explains some of the same calls; tools/regargs_test.py runs both
 
 tmp, fails, img = tempfile.mkdtemp(prefix='iblis-argslots-test-'), [], Image(settings()['image'])
 SOURCES = {va: open(os.path.join(HERE, 'argslots_tests', 'up_%s.cpp' % va)).read() for va in ('140399820', '1403A25D0', '140AF9F40')}
