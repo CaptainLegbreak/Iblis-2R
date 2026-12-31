@@ -8,5 +8,16 @@
   "compiles": 2,
   "distance": null,
   "last_problem": "sub_00000001409ED6E0+0xdb: sub_00000001400A00B0 is marked 0x1400a00b0 but the original uses 0x1895c14fe"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:31:10Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "not worked on in this pass; I am doing the ICU and LibTomMath functions instead",
+  "compiles": 6,
+  "distance": 8,
+  "last_problem": "KeyMap::sub_00000001409ED6E0: 8 byte(s) differ, first at +0x49: ours 45 8b c2 48 8b cb 49 8b / original 48 8b cb 45 8b c2 49 8b",
+  "best": true
  }
 ]

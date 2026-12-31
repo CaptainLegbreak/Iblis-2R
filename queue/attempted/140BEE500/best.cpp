@@ -122,7 +122,7 @@ struct TreeNode_1400A00B0
     TreeNode_1400A00B0* pParent;
     TreeNode_1400A00B0* pLeft;
     TreeNode_1400A00B0* pRight;
-    char bIsNil;
+    int bIsNil;
 };
 // 0x00000001400A00B0
 static __declspec(noinline) TreeNode_1400A00B0* sub_00000001400A00B0(TreeNode_1400A00B0* pNode)

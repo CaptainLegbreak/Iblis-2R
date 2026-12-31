@@ -20,5 +20,15 @@
   "distance": 9,
   "last_problem": "each: 9 byte(s) differ, first at +0x17a: ours 4c 24 20 0f 29 44 24 40 / original 44 24 30 0f 29 44 24 40",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:21:47Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "family with 0x1405AEC10 and 0x1405AEE40: the lea of the third argument stands last in the image; 450 forms of the composed call gave no change",
+  "compiles": 9,
+  "distance": 9,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1405AD0F0\\candidate.cpp(24): error C2039: 'v': is not a member of '__m128'"
  }
 ]

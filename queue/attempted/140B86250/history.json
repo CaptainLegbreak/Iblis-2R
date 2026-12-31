@@ -29,5 +29,15 @@
   "compiles": 4,
   "distance": 7,
   "last_problem": "sub_0000000140B86250: 7 byte(s) differ, first at +0x28: ours d8 48 8b 80 f8 b1 50 00 / original d0 48 8b 80 f8 b1 50 00"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:15:13Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "not worked on in this pass; I am doing the ICU and LibTomMath functions instead",
+  "compiles": 5,
+  "distance": 7,
+  "last_problem": "sub_0000000140B86250: ours is 219 bytes, the original is 221"
  }
 ]

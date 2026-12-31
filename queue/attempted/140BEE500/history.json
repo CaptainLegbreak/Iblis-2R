@@ -19,5 +19,16 @@
   "compiles": 3,
   "distance": 23,
   "last_problem": "Map_140BEE500::operator[]: 23 byte(s) differ, first at +0x11d: ours 83 88 00 00 00 49 89 53 / original 53 60 49 89 53 68 49 89"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:42:03Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "not worked on in this pass; I am doing the ICU and LibTomMath functions instead",
+  "compiles": 20,
+  "distance": 1,
+  "last_problem": "Map_140BEE500::Get: 23 byte(s) differ, first at +0x11d: ours 83 88 00 00 00 49 89 53 / original 53 60 49 89 53 68 49 89",
+  "best": true
  }
 ]

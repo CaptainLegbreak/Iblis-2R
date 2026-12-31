@@ -19,5 +19,15 @@
   "compiles": 9,
   "distance": 25,
   "last_problem": "Factory_1412BA8D0::Make: ours is 324 bytes, the original is 328"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:22:37Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "not worked on in this pass; I am doing the ICU and LibTomMath functions instead",
+  "compiles": 11,
+  "distance": 25,
+  "last_problem": "Factory_1412BA8D0::Make: ours is 324 bytes, the original is 328"
  }
 ]

@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:57:40Z",
+  "released": "2026-12-31 13:02:50Z",
+  "reason": "not worked on in this pass; I am doing the ICU and LibTomMath functions instead",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_0000000140CBB2C0: ours is 361 bytes, the original is 371"
  }
 ]
