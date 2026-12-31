@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140391F80",
+ "target": "OBJMODE_CalculateShrineStatBonus",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value, ExcludesSecondary, AttackSkill, SkillRecordOf, ToHit, ShrineStatBonus"
+ ],
+ "functions_verified": [
+  "0x0000000140391F80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2af",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2dd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "526ac86ae1e1ab2ecc078cc7d10b34bf9585f21212a7b4cf50e2ff77f4e052d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:20:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:06:48",
+   "released": "2026-12-18 23:11:34",
+   "reason": "Full corrected fiveformal source909/native929; automatic913 source rejected as wrong branch and replaced withcorrect909; all3correct sourceboundaries inert.",
+   "compiles": 5,
+   "distance": 1016,
+   "last_problem": "OBJMODE_CalculateShrineStatBonus: ours is 909 bytes, the original is 929",
+   "best": true
+  }
+ ]
+}
