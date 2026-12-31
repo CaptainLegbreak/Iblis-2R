@@ -6964,3 +6964,23 @@ Each of these was tried by script on every open near miss; the numbers say how m
 - **An iterator class instead of a bare pointer** (`*`, `++`, `!=` only), in a range `for` or a plain one, gives the loop's registers (0x140BB2BE0, 0x141299480, 0x140F96A40).
 - **An accessor with its own null test as a call argument** (`UNITS_GetCastId(u)`) orders the argument stores (0x140191B90); one that returns `0xFFFFFFFFu` instead of -1 gives `mov r,-1` instead of a `lea` from a known register (0x14010B4C0, 0x1403A6E60).
 - **Globals as `static`** keep a seed's stores apart from the globals' own (0x1400AFFA0, 0x1400AFBE0).
+
+## Big functions of published source: PCRE and FreeType (2r-l35k, 2026-12-31)
+
+From pcre_exec (0x14125FAE0), pcre_compile2 (0x141250D50), compile_char1_matchingpath (0x141275E80), cf2_doFlex and the other FreeType functions; still open: _pcre_jit_compile (0x141283C10).
+
+- **First compare the calls, in order, with the image** (`docs/handoff/lane35b/pcre/calls.py`). It shows at once which helpers are inlined, which are kept, and which are inlined at one call and kept at the next.
+  For the last kind write the text twice: `x_inlined` (forceinline) at the one call, and the recorded function at the others.
+- **A volatile register (r8 to r11) that lives across a call** means the link knew what the callee leaves alone: the callee's recorded body has to stand in the unit, `static __declspec(noinline)`. It must be the
+  recorded one with its proven `__restrict`; a body that differs gives other registers, and the judge refuses it.
+- **A library's own statics must be `static` in the unit too**, with their address comments (sljit's `sse2_data`, `compiler_initialized`): only then does the compiler know that a store through a pointer doesn't change them.
+- **A pointer read back after a call that can't change it** (`c->buf = malloc(..); c->abuf = malloc(..); if (!c->buf)`): the image keeps the first result in a register. Keep it in a local of your own and say so.
+- **`__restrict` belongs on the pointer to a fresh block, in its own scope** (`T * __restrict fn = malloc(..); ..; functions = fn;`), not on the variable that can also hold an older pointer: the stores behind it move otherwise.
+- **An argument that every caller passes as the same constant**: rename the parameter `passed_x` and define `const T x = 0;`. The callers' setups are gone from the image; the callee needs a reviewed entry.
+- **The same test written twice in a function**: `BOOL so = (flags & X) != 0;` and `!so` the second time made pcre_exec equal.
+- **Base and index the wrong way round** in one address (`[rbx+r12+2]` for `[r12+rbx+2]`): what the pointer is counted from decides it. `codestart = (pcre_uchar *)re + ((nametable - (pcre_uchar *)re) + n)` for `nametable + n` turned it.
+- **A helper written with two returns** (`if (c) return TRUE; return FALSE;` for `return c;`) turned `or rbx, r12` into `or r12, rbx` in its caller: try it before a third empty loop (two are the limit).
+- **Two registers swapped in one inlined helper**: 3,500 loops, noalias and `__restrict` settings did nothing, small changes of the helper's own loop did (`i != n`, a cast on `i`): vary the helper's text first.
+- **Padding before a loop** is only made when it takes 8 bytes or less. So an argument setup that the link removed (`mov r9d, n`) shifts it: don't chase nops before every setup is accounted for.
+- **Search**: `sa.py` (anneals over empty loops, noalias and `__restrict`), `ms.py` (over which callees are bodies, prototypes or inlined), `mn.py` (shrinks a solution), `ex2.py` (every single change, by score). Compare with registers masked first,
+  then plainly: the masked score hides swapped bases.
