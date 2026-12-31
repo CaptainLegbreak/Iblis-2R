@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "no \"// 0x000000014083E0F0\" line directly above the definition of the function"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:12:36Z",
+  "released": "2026-12-31 12:16:25Z",
+  "reason": "Same template as 0x14083DF40 with 0x88-byte elements and 0x1407C8930's body in the unit; the same 6 instructions are left for the same reason, see its notes.",
+  "compiles": 2,
+  "distance": 20,
+  "last_problem": "sub_000000014083E0F0: 20 byte(s) differ, first at +0x75: ours 41 b8 08 00 00 00 48 8b / original ba 00 20 02 00 41 b8 08",
+  "best": true
  }
 ]

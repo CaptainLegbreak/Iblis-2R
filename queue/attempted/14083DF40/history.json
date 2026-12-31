@@ -8,5 +8,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "no \"// 0x000000014083DF40\" line directly above the definition of the function"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:12:36Z",
+  "released": "2026-12-31 12:16:25Z",
+  "reason": "6 instructions left, all one thing: the image sets edx to the size before it reads the allocator's table (so the table goes through rcx), ours reads the table through rdx first. The copy helper 0x14084E560's body is in the unit, which settles the frame and r10. A fourth argument of the constant 4 (the alignment) to the copy helper gives the image's order plus one extra `mov r9d,4`; 0 or the vector does not. So the original very likely passed a fourth argument that the link dropped, as 0x14083D590 does with its first one. Needs a reviewed entry for that argument; the value is not known.",
+  "compiles": 7,
+  "distance": 19,
+  "last_problem": "sub_000000014083DF40: 19 byte(s) differ, first at +0x73: ours 41 b8 04 00 00 00 48 8b / original ba 00 6c 00 00 41 b8 04",
+  "best": true
  }
 ]
