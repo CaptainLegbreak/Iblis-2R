@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400FDC40",
+ "target": "MISSILE_SpawnMissileInRadius",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSeed, Roll, Limited, Version, Skill, Level, CastId, X, Y, GetMotion, SetA, SetB, COLLISION_CheckMask"
+ ],
+ "functions_verified": [
+  "0x00000001400FDC40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3b8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3de",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bdc63f322332ecd26986bda53fd99714a47ed194d126deb329d4bfae9a964399",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:14:52",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 33,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-24 03:40:07Z",
+   "released": "2026-12-24 03:44:34Z",
+   "reason": "Three complete primary missile-radius ports967/988/988raw vs1006; literal Common getters restore exactE8frame/allNVlayout, actualTU highfirstUINT32 seed inert. Remaining skill/CastId null blocks, RNGhighword/divisor roles, ushort return-test phase. All4inputs/152descriptor/2asserts retained; noEQUAL or furthergrammar.",
+   "compiles": 3,
+   "distance": 1018,
+   "last_problem": "MISSILE_SpawnMissileInRadius: ours is 988 bytes, the original is 1006",
+   "best": true
+  }
+ ]
+}
