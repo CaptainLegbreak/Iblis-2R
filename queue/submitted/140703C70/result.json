@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140703C70",
+ "target": "sub_0000000140703C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, SplatX, SplatY, SplatZ, SplatW, Add, Sub, Mul, DotScalar, Dot, IsLess, Abs, Select, Reciprocal, Conjugate, Cross, MultiplyRotation, Dot4, Normalize4, RotateBy, Scales_140703C70::Get, Attachment_140703C70::Check, Raw, GetKind, GetPosition, GetRotation, UBody_1406F1EE0::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001406F1EE0",
+  "0x00000001406F22C0",
+  "0x00000001406F2330",
+  "0x0000000140703C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "71c9fd3255e6c1b38845d31971ae7b8e651e5087a8a8e2be040b2d9a456b2d89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:20:53",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
