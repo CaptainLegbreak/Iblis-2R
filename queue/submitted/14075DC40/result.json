@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075DC40",
+ "target": "sub_000000014075DC40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp, Assign, Parse, Free, SetNumber"
+ ],
+ "functions_verified": [
+  "0x000000014075DC40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0587c7cb3927cefcfd2b21b131a86be6d3268a4587662d3e2bbcc334ce2e759b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:49:06",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
