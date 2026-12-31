@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "the bytes match, but std::atomic at +0x20 and +0x28 of the result names no evidence, and I found no locked write of eight bytes at those offsets near this code (docs/handoff/verifier.md, section 5). Name one on the same type, or resubmit once equal without them",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 06:26:42Z",
+  "released": "2026-12-31 11:23:26Z",
+  "reason": "equal only with std::atomic for the two callback members (+0x20, +0x28); no locked instruction on them found in the storage code, and plain reads give 227 bytes (the result pointer isn't read again)",
+  "compiles": 13,
+  "distance": 0,
+  "last_problem": "sub_0000000140AEA310: ours is 227 bytes, the original is 232",
+  "best": true
  }
 ]
