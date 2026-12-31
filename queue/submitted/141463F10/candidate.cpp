@@ -44,12 +44,13 @@ struct Message_141464170
     virtual bool IsInitialized() const;
 };
 // What a message is counted under.
+struct Message_1414639E0;
 struct Names_1414639E0
 {
     String_1400357E0 tFirst;                    // 0x00
     String_1400357E0 tSecond;                   // 0x28
 };
-Names_1414639E0 sub_00000001414639E0(const Message_141464170& tMessage);   // 0x00000001414639E0
+Names_1414639E0 sub_00000001414639E0(const Message_1414639E0& tMessage);   // 0x00000001414639E0
 
 struct Value_141478F90
 {
@@ -116,7 +117,7 @@ struct Enqueuer_141464170
 // 0x0000000141463F10
 bool Enqueuer_141464170::sub_0000000141463F10(const Message_141464170& tMessage, void* pContext)
 {
-    const Names_1414639E0 tNames(sub_00000001414639E0(tMessage));
+    const Names_1414639E0 tNames(sub_00000001414639E0(reinterpret_cast<const Message_1414639E0&>(tMessage)));
     if (sub_000000014144F570())
         sub_000000014144F570();
     if (pState->IsOpen())
