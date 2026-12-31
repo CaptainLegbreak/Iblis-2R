@@ -134,6 +134,7 @@ void D2GAME_PickupGold(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem
 void sub_00000001402E4020(D2GameStrc* pGame, D2UnitStrc* pItem);   // 0x00000001402E4020
 bool ITEMMODE_AddScrollToMatchingBook(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x00000001402D0B00
 OptionalPosition* sub_00000001402D0D30(OptionalPosition* pResult, D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x00000001402D0D30
+// iblis: differs the result goes to an optional of this unit's own; same registers and sizes
 void D2GAME_DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001402E7500
 // noalias: the link knew that it keeps no pointer to the position.
 __declspec(noalias) bool sub_00000001402D13C0(D2UnitStrc* pUnit, ItemPosition* pPosition, int* pItemIds, int nItems, bool bArg5);   // 0x00000001402D13C0

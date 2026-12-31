@@ -1,0 +1,75 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D0EA0",
+ "target": "sub_00000001402D0EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ItemPosition::ItemPosition, ItemPosition::ItemPosition, OptionalPosition::OptionalPosition, OptionalPosition::~OptionalPosition, OptionalPosition::HasValue, OptionalPosition::Value, UNITS_GetType, UNITS_GetUnitId, UNITS_GetMode, DUNGEON_GetAdjacentRooms, DUNGEON_GetFirstUnit, ITEMS_IsOnGround, INVENTORY_GetCursorItem, UNITS_GetGame, SUNIT_AttachSound, SUNIT_AttachSoundFirst, UNITS_RefreshInventory, MakePoint"
+ ],
+ "functions_verified": [
+  "0x00000001402D0EA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x216",
+   "callee": "0x00000001402D0B00",
+   "name": "sub_00000001402D0B00",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x4cd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4f3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x519",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8b935d816b626d5657e2ca3488166f7f3f203e002165ec91565d2d770061c00c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:13:16",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:39:55Z",
+   "released": "2026-12-30 11:54:05Z",
+   "reason": "complete; waits for the dropped argument of 0x1402D0B00",
+   "compiles": 61,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ItemPosition::ItemPosition, ItemPosition::ItemPosition, OptionalPosition::OptionalPosition, OptionalPosition::~OptionalPosition, OptionalPosition::HasValue, OptionalPosition::Value, UNITS_GetType, UNITS_GetUnitId, UNITS_GetMode, DUNGEON_Get",
+   "best": true
+  }
+ ]
+}
