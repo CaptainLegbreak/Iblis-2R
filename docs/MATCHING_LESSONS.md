@@ -6903,3 +6903,24 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
   need none, an empty loop at the top of Reserve does it (labelled; 0x1404AC670).
 - **A raw `char a[N]` lies above the other locals**; wrapped in a struct it takes the place its declaration gives it (0x1404AC010).
 - **An optional whose flag is cleared by the destructor**: a plain struct `{ T tValue; bool bHasValue; }`; a union with a class member is laid out differently (0x14047E070).
+
+## Object placement, maze rooms, monsters: register priorities by the way a local is held (2r-l41k, 2026-12-31)
+- **One register pair is the other way round, or a loop's locals sit in other registers, and no order of statements helps**: change how one local is *held*, not what it does. Three forms, all plain C++:
+  `struct { int n; } t;` instead of `int`, `T* const& p = f();` (a reference to the result), and `const int& n = p->nX + 0;` (a reference to a copied value). Barrels, crates and the shrine test
+  (0x140327A90, 0x1403280D0, 0x140325DB0) and rows of objects along a wall (0x1403289F0, four sizes and places read into references before the branch) came right with nothing else.
+- **A node pointer tested and stepped in one register, its members read through a reference to it**: `Room* pNode = first; Room*& p = pNode; for (; pNode; pNode = p->pNext)` with `p->` in the body. The bounding box
+  loop in 0x1402A7B70 needs it, together with the source room in a one-member struct and `const Coord* const&` for both rectangles of the first distance test.
+- **`contrib/permute/fastwalk.py` finds these in a minute or two when the source is within about 60 instructions**. It stops at local minima: take its best, `fastwalk_reduce.py`, rewrite the rest in plain words, start it again
+  (0x1402A7B70: 65, 56, 20, 16). Its score doesn't count asserts, so 0 to 2 can be equal: ask the judge.
+- **A volatile register still used after a call to a function next door** (rcx not set again for the clean-up call in 0x1402A82C0): the callee's verified body as `static __declspec(noinline)`; without `static` it has no effect.
+- **The game's roll with both halves named**: `const ull n = K * low + high; const unsigned nLow = (unsigned)n; const unsigned nHigh = (unsigned)(n >> 32);`, stored low first or high first as the original does, `return nLow;`.
+  A one-member struct around the 64-bit value decides the registers (0x1403289F0). `Roll(s) % 3` written directly, not through the limited roll, lets the later rolls take the seed from registers.
+- **`Roll() & 7` as an index**: `const int` gives `[rcx+rdx*4]`, `unsigned` gives `lea` first (0x140325DB0).
+- **The limited roll with its mask worked out by the caller**: `RollByMask(s, nMax, nMax - 1)` with `const int& nBits = nMask & nMax;` before the test for `nMax <= 0` (0x140326270).
+- **A point copied by fields, not as a struct**, keeps two 32-bit moves (0x140325DB0). The other way round, `mov rdx,[p]; mov [slot],rdx; mov edi,edx; mov esi,[slot+4]` is a struct copied whole into a local and read through
+  `const int&`; the function that returns the place gives it by value (0x14038E180; 0x1403D0480 is 6 bytes short with it).
+- **A value from a call that the caller must see as first argument**: `this` in rcx and the result buffer in rdx is a member function that returns a struct (0x1404AE600).
+- **A stack cookie that ours adds or lacks**: put the verified callee's body in the unit (0x14023E300, 0x14044B090).
+- **Jump targets one byte off, the rest equal**: one more null test before the second inlined helper (0x1403AD9A0).
+- **`xor eax,eax` before a test and a `cmovne` after it**: `switch (b) { case 0: ...; default: ... }` with a result variable (0x140367FB0). `(dw & 0xFFFF) > 0x7FFF` keeps the unsigned compare (0x140307F50).
+- **A two-dimensional `extern` table has no usable marker**: `typedef int Pair[2]; extern Pair g_x[2];   // 0x...` has (0x1403289F0).
