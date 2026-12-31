@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140909BD0",
+ "target": "sub_0000000140909BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains"
+ ],
+ "functions_verified": [
+  "0x0000000140909BD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd7",
+   "callee": "0x000000014092CF60",
+   "name": "sub_000000014092CF60",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "906113c430a70f027667f3434c1ccd5c6786b8a48903618b1d972aca174f74ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:15:15",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:01:26Z",
+   "released": "2026-12-30 16:12:12Z",
+   "reason": "EQUAL; waits for the dropped-argument entry 0x14092CF60:0",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Contains",
+   "best": true
+  }
+ ]
+}
