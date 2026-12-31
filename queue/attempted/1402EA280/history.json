@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_00000001402EA280: ours is 197 bytes, the original is 190",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:33:52Z",
+  "released": "2026-12-31 11:35:25Z",
+  "reason": "One register left: the mask of the capacity's top bit is in rcx in the original, in rax here. Bit field, &=, |, static member for the mask, fastwalk 60 s: no change. Offsets are this build's now.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001402EA280: ours is 197 bytes, the original is 190"
  }
 ]
