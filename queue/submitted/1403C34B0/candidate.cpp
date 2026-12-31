@@ -294,7 +294,6 @@ struct BodyPosition : ItemPosition
 {
     __forceinline BodyPosition(int nItemLoc) : ItemPosition(nullptr, 0)
     {
-        for (int nOnce = 1; nOnce; --nOnce) {}
         nMode = 1;
         nPage = 0xFF;
         tPoint.X = (unsigned short)nItemLoc;
@@ -307,7 +306,6 @@ struct BeltPosition : ItemPosition
 {
     __forceinline BeltPosition(unsigned short nSlot) : ItemPosition(nullptr, 0)
     {
-        for (int nOnce = 1; nOnce; --nOnce) {}
         nMode = 2;
         nPage = 0xFF;
         tPoint.X = nSlot;
