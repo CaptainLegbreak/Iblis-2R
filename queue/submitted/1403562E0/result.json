@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403562E0",
+ "target": "sub_00000001403562E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPath, PATH_GetY2, UNITS_GetXPosition, UNITS_GetYPosition, SetX, SetY, WriteItems"
+ ],
+ "functions_verified": [
+  "0x00000001403562E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5b6c036353b435f146a97046c43131c2a54e0d93b951b2b75cd45f7429ed0b71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:44:32",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:37:23Z",
+   "released": "2026-12-23 03:48:24Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
