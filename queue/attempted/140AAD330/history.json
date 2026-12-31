@@ -19,5 +19,15 @@
   "compiles": 10,
   "distance": 1003,
   "last_problem": "sub_0000000140AAD330: ours is 155 bytes, the original is 152"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:28:51Z",
+  "released": "2026-12-31 11:31:06Z",
+  "reason": "everything equal but one swap in the error call: the image sets ecx before rdx, ours after it (the dropped arguments' values are the Debug build's, 0x14350F20A)",
+  "compiles": 18,
+  "distance": 1003,
+  "last_problem": "sub_0000000140AAD330: ours is 179 bytes, the original is 152"
  }
 ]
