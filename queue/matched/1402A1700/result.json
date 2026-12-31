@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402A1700",
  "target": "DRLGPRESET_SpawnMapRivers",
  "problems": [
@@ -82,5 +82,7 @@
    "last_problem": "bodies not compared (no marker and not used by the target): DRLGGRID_AssignCellsOffsetsAndFlags, DRLGPRESET_SpawnRiver",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:18:17"
 }
