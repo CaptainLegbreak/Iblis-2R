@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "Tuple140::Tuple140: ours is 1870 bytes, the original is 2076",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:02:19Z",
+  "released": "2026-12-31 12:21:28Z",
+  "reason": "another 60 forms of the tag (by reference, rvalue, bit-field, copy constructor): with the store of dl ours always takes an rbp frame at 140 references (2r-l34k)",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "Tuple140::Tuple140: ours is 2072 bytes, the original is 2076"
  }
 ]
