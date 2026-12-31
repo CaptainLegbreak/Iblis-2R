@@ -50,7 +50,10 @@ __forceinline void Array_1402755C0::ResizeTo(unsigned long long nNewSize)
 {
     if (nNewSize < nSize)
     {
-        Erase(Begin() + nNewSize, End());
+        {
+            Entry_140209970* const& pEnd = End();
+            Erase(Begin() + nNewSize, pEnd);
+        }
         return;
     }
     if (nNewSize <= nSize)
