@@ -9,5 +9,16 @@
   "distance": 15,
   "last_problem": "sub_0000000140C3F350: 15 byte(s) differ, first at +0x5: ours 57 48 83 ec 60 48 8b da / original 56 48 83 ec 60 48 8b da",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 13:07:15Z",
+  "released": "2026-12-31 13:18:20Z",
+  "reason": "Size right. With 0x14005FAB0's body in the unit only a permutation of three registers is left: the original has the UI in rcx, the event data in rax and the key in edx. A plain UI pointer gives data rax, UI rdx, key ecx (10 bytes); a one-member class around the UI pointer gives UI rax, data rcx, key edx (7); a cast of the key to unsigned int gives data and key rax, UI rcx (5). About 900 shapes and two fastwalks tried.",
+  "compiles": 6,
+  "distance": 5,
+  "last_problem": "sub_0000000140C3F350: 7 byte(s) differ, first at +0x51: ours 05 00 00 00 00 48 85 c0 / original 0d 02 83 1c 01 48 85 c9",
+  "best": true
  }
 ]
