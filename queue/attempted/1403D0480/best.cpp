@@ -1,13 +1,17 @@
+// iblis: std:c++17
+// Opens the portal in town that Cain came through: the object that marks the place is remembered and Cain set beside it, then
+// the portal is made where Cain stands.
 #include "D2Assert.h"
-extern "C" void* memcpy(void*,const void*,unsigned long long);
-union CoordValue{unsigned long long raw;struct{int x,y;}words;};
-// Complete verified generic hash helper, private noinline exposes actual preserved R8, independently compared at ownVA.
+
 // Returns the head of the unit hash bucket for a unit type and GUID (128 buckets per type), or null for an unknown
 // type. The game keeps the lists in the order players, monsters, objects, items, missiles.
 struct D2UnitStrc;
+struct D2QuestControlStrc;
 struct D2GameStrc
 {
-    char _unk0x00[0x21D8];struct Control*control;char pad21E0[0x50];
+    char _unk0x00[0x21D8];
+    D2QuestControlStrc* pQuestControl;  // 0x21D8
+    char _unk0x21E0[0x50];
     D2UnitStrc* pPlayerList[128];       // 0x2230
     D2UnitStrc* pMonsterList[128];      // 0x2630
     D2UnitStrc* pObjectList[128];       // 0x2A30
@@ -15,9 +19,9 @@ struct D2GameStrc
     D2UnitStrc* pMissileList[128];      // 0x3230
 };
 
-__declspec(noinline)
+// Its body is here because the original knew which registers it leaves alone.
 // 0x000000014032BC10
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -35,25 +39,208 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
     return nullptr;
 }
 
+struct D2ActiveRoomStrc;
+struct D2CoordStrc
+{
+    int nX;                                 // 0x00
+    int nY;                                 // 0x04
+};
+struct D2DynamicPathStrc
+{
+    unsigned short nOffsetX;                // 0x00
+    unsigned short nPosX;                   // 0x02
+    unsigned short nOffsetY;                // 0x04
+    unsigned short nPosY;                   // 0x06
+};
+struct D2StaticPathStrc
+{
+    char _unk0x00[0x10];
+    D2CoordStrc tGameCoords;                // 0x10
+};
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    int dwClassId;                          // 0x04
+    unsigned int dwUnitId;                  // 0x08
+    int dwAnimMode;                         // 0x0C
+    char _unk0x10[0x28];
+    union
+    {
+        D2DynamicPathStrc* pDynamicPath;    // 0x38
+        D2StaticPathStrc* pStaticPath;      // 0x38
+    };
+    char _unk0x40[0x118];
+    D2UnitStrc* pListNext;                  // 0x158
+};
+struct D2QuestDataStrc
+{
+    int nQuestNo;                           // 0x00
+    int _pad04;
+    D2GameStrc* pGame;                      // 0x08
+    char _unk0x10[0x61];
+    unsigned char bCainSpawned;             // 0x71
+    unsigned char bSpawnPending;            // 0x72
+    char _unk0x73[0x19];
+    unsigned int nCainId;                   // 0x8C
+    unsigned int nObjectId;                 // 0x90
+    unsigned char bObjectKnown;             // 0x94
+    char _unk0x95[0x17];
+    int nObjectX;                           // 0xAC
+    int nObjectY;                           // 0xB0
+    char _unk0xB4[5];
+    unsigned char bPortalAsked;             // 0xB9
+    char _unk0xBA[4];
+    unsigned char bPortalSpawned;           // 0xBE
+    char _unk0xBF[13];
+    unsigned int nPortalId;                 // 0xCC
+    char _unk0xD0[0x240];
+    D2QuestDataStrc* pNext;                 // 0x310
+};
+struct D2QuestControlStrc
+{
+    D2QuestDataStrc* pLastQuest;            // 0x00
+};
 
-struct Room;struct Coord{int x,y;};struct DynamicPath{unsigned short pad0,x,pad4,y;};struct StaticPath{char pad[0x10];Coord coord;};
-struct D2UnitStrc{int type,classId;unsigned id;int mode;char pad10[0x28];union{DynamicPath*dynamic;StaticPath*fixed;};char pad40[0x118];D2UnitStrc*next;};
-struct Quest{int id,pad4;D2GameStrc*game;char pad10[0x61];unsigned char cainSpawned,pending;char pad73[0x19];unsigned cainId,objectId;unsigned char initialized;char pad95[0x17];int x,y;char padB4[5];unsigned char special;char padBA[4];unsigned char portalSpawned;char padBF[13];unsigned portalId;char padD0[0x240];Quest*next;};
-struct Control{Quest*first;};
-Room* UNITS_GetRoom(D2UnitStrc*); // 0x0000000140237CA0
-// iblis: differs equivalent known gameplay unit/room prefix, full oneformal accessor.
-void SpawnCain(D2GameStrc*,Room*,int,int); // 0x00000001403CC540
-Room* sub_0000000140255D60(Room*,int,int); // 0x0000000140255D60
-// iblis: differs equivalent known actual room coordinate-membership type.
-D2UnitStrc* AllocUnit(int,int,int,int,D2GameStrc*,Room*,unsigned short,int,int,void*); // 0x000000014032B170
-// Complete tenformal SUNIT_AllocUnitData gameplay API: current caller retains actual room,ushortflags1,mode1,GUID0,contextnullptr.
-inline Quest* GetQuest(D2GameStrc*g,int id){if(!g->control)return nullptr;for(auto*q=g->control->first;q;q=q->next)if(q->id==id)return q;return nullptr;}
-inline D2UnitStrc* Server(D2GameStrc*g,int type,unsigned id){D2_ASSERT(g);auto head=sub_000000014032BC10(type,g,id);if(!head)return nullptr;for(auto*u=*head;u;u=u->next)if(u->id==id)return u;return nullptr;}
-inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord.x;default:if(u->dynamic){D2_ASSERT(u->dynamic);return u->dynamic->x;}return 0;}}
-inline int Y(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord.y;default:if(u->dynamic){D2_ASSERT(u->dynamic);return u->dynamic->y;}return 0;}}
-// Non-original explicit packed coordinate value (MSVC union view) plus volatile local snapshot models the observed packedcopy and upper-word local reload; dynamic coordinate semantics unchanged.
-inline void Coords(D2UnitStrc*u,Coord*c){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:unsigned long long value;memcpy(&value,&u->fixed->coord,8);volatile CoordValue snapshot;snapshot.raw=value;c->x=(int)value;c->y=snapshot.words.y;break;default:if(u->dynamic){c->x=u->dynamic->x;c->y=u->dynamic->y;}else{c->x=0;c->y=0;}break;}}
-inline void InitCain(D2GameStrc*g,D2UnitStrc*u,Room*r,int x,int y){auto q=GetQuest(g,4);if(!q)return;q->objectId=u?u->id:-1;q->initialized=1;q->x=x;q->y=y;if(q->pending==1&&!q->cainSpawned)SpawnCain(g,r,x,y);}
-// Actual fullsource Codex a1q4 CainPortal+Init54 andsupportedunpaired5DBC80, currentquestfieldsinline. Complete generic hash helper above independently compared, source-known ordinary lookup retained.
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void ACT1Q4_SpawnCainInTown(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x00000001403CC540
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+D2UnitStrc* SUNIT_AllocUnitData(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned short nFlags, int nMode, int nUnitId, void* pContext);   // 0x000000014032B170
+
+inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
+{
+    if (!pGame->pQuestControl)
+        return nullptr;
+    for (D2QuestDataStrc* pQuest = pGame->pQuestControl->pLastQuest; pQuest; pQuest = pQuest->pNext)
+    {
+        if (pQuest->nQuestNo == nQuestId)
+            return pQuest;
+    }
+    return nullptr;
+}
+
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
+{
+    D2_ASSERT(pGame);
+    D2UnitStrc** ppHead = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    if (!ppHead)
+        return nullptr;
+    for (D2UnitStrc* pUnit = *ppHead; pUnit; pUnit = pUnit->pListNext)
+    {
+        if (pUnit->dwUnitId == nUnitId)
+            return pUnit;
+    }
+    return nullptr;
+}
+
+inline int UNITS_GetX(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->tGameCoords.nX;
+    default:
+        if (pUnit->pDynamicPath)
+        {
+            D2_ASSERT(pUnit->pDynamicPath);
+            return pUnit->pDynamicPath->nPosX;
+        }
+        return 0;
+    }
+}
+
+inline int UNITS_GetY(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->tGameCoords.nY;
+    default:
+        if (pUnit->pDynamicPath)
+        {
+            D2_ASSERT(pUnit->pDynamicPath);
+            return pUnit->pDynamicPath->nPosY;
+        }
+        return 0;
+    }
+}
+
+__forceinline D2CoordStrc UNITS_GetCoords(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit);
+    D2CoordStrc tCoord;
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        tCoord = pUnit->pStaticPath->tGameCoords;
+        break;
+    default:
+        if (pUnit->pDynamicPath)
+        {
+            tCoord.nX = pUnit->pDynamicPath->nPosX;
+            tCoord.nY = pUnit->pDynamicPath->nPosY;
+        }
+        else
+        {
+            tCoord.nX = 0;
+            tCoord.nY = 0;
+        }
+        break;
+    }
+    return tCoord;
+}
+
+// Keeps the object that marks where Cain appears, and brings Cain when that was waiting for it.
+inline void ACT1Q4_InitCainObject(D2GameStrc* pGame, D2UnitStrc* pObject, D2ActiveRoomStrc* pRoom, int nX, int nY)
+{
+    D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pGame, 4);
+    if (!pQuest)
+        return;
+    pQuest->nObjectId = pObject ? pObject->dwUnitId : -1;
+    pQuest->bObjectKnown = 1;
+    pQuest->nObjectX = nX;
+    pQuest->nObjectY = nY;
+    if (pQuest->bSpawnPending == 1 && !pQuest->bCainSpawned)
+        ACT1Q4_SpawnCainInTown(pGame, pRoom, nX, nY);
+}
+
 // 0x00000001403D0480
-void ACT1Q4_SpawnCainPortalInTown(D2GameStrc*g,D2UnitStrc*unit){auto q=GetQuest(g,4);if(!q)return;q->special=1;q->pending=1;if(q->initialized!=1)return;auto object=Server(g,2,q->objectId);if(!object)return;auto room=UNITS_GetRoom(object);int x=X(object);int y=Y(object);InitCain(g,object,room,x,y);if(q->cainSpawned!=1)return;auto cain=Server(g,1,q->cainId);if(!cain)return;Coord coord;Coords(cain,&coord);room=sub_0000000140255D60(UNITS_GetRoom(cain),coord.x,coord.y);if(!room)return;auto portal=AllocUnit(2,0xBD,coord.x,coord.y,g,room,1,1,0,nullptr);if(portal){q->portalSpawned=1;q->portalId=portal?portal->id:-1;}}
+void sub_00000001403D0480(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pGame, 4);
+    if (!pQuest)
+        return;
+    pQuest->bPortalAsked = 1;
+    pQuest->bSpawnPending = 1;
+    if (pQuest->bObjectKnown != 1)
+        return;
+    D2UnitStrc* pObject = SUNIT_GetServerUnit(pGame, 2, pQuest->nObjectId);
+    if (!pObject)
+        return;
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
+    const int nObjectX = UNITS_GetX(pObject);
+    const int nObjectY = UNITS_GetY(pObject);
+    ACT1Q4_InitCainObject(pGame, pObject, pRoom, nObjectX, nObjectY);
+    if (pQuest->bCainSpawned != 1)
+        return;
+    D2UnitStrc* pCain = SUNIT_GetServerUnit(pGame, 1, pQuest->nCainId);
+    if (!pCain)
+        return;
+    const D2CoordStrc tCoord = UNITS_GetCoords(pCain);
+    const int& nX = tCoord.nX;
+    const int& nY = tCoord.nY;
+    pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pCain), nX, nY);
+    if (!pRoom)
+        return;
+    D2UnitStrc* pPortal = SUNIT_AllocUnitData(2, 0xBD, nX, nY, pGame, pRoom, 1, 1, 0, nullptr);
+    if (pPortal)
+    {
+        pQuest->bPortalSpawned = 1;
+        pQuest->nPortalId = pPortal ? pPortal->dwUnitId : -1;
+    }
+}
