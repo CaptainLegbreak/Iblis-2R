@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FF65C0",
+ "target": "sub_0000000140FF65C0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FF65C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d8d5726fba9f0c9874d15b1276067e905103cc199db83a3c5ad74f4c2900460",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:48:32",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:55:19",
+   "released": "2026-12-19 23:10:02",
+   "reason": "Logic right but 673 vs 362 bytes: MSVC vectorizes and unrolls the scalar tail loop the original leaves plain, and the folded-load vector loops differ; notes describe tries",
+   "compiles": 13,
+   "distance": 1167,
+   "last_problem": "Blender_140FF65C0::Lerp: ours is 673 bytes, the original is 362",
+   "best": true
+  }
+ ]
+}
