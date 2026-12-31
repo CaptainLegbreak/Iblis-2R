@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "time": "2026-12-31 13:24:12Z",
+  "reason": "std::atomic<unsigned long long> for the thread id global (it is written by xchg at 0x141287C80) gives the load without any barrier; only mov rax,[g] / mov rbx,rcx stay swapped (2 instructions), 25 forms of the check and the call tried"
+ }
+]
