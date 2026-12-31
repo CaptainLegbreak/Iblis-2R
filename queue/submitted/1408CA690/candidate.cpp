@@ -124,7 +124,6 @@ struct Batch_1408CA690
 // 0x00000001408CA690
 bool Batch_1408CA690::InsertIfCompatible(void* pContext, const Request_1408CA690& tRequest, const Ref_1408CA690& tNewStage, int nForView)
 {
-    Request_1408CA690* const pCurrent = &tCurrent;
     if (nForView != nView)
         return false;
     if (!(bInitialized ? SameClass(tRequest, tCurrent) : true))
