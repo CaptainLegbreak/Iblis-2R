@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C2380",
+ "target": "sub_00000001402C2380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Platform_1402C2380::Platform_1402C2380, EventsPtr_1402C2380::operator->, CLIENTS_GetPlayer, AsTarget, GetNetwork, SendHeader, SendPacket, SendClientEvent, SendPacket, SendState, SendPacket, SendByte, DropConnection, GAME_SendToClients, DATATBLS_GetPetTypeCount, UNITS_GetPlayerData, GAME_GetMonster, PLAYERPETS_GetList, PLAYERPETS_GetFirstPetByType, UNITS_IsDead, UNITS_GetBaseStat, operator==, PLATFORM_CanTalk, GAME_GetVoiceName, GAME_GetVoicePlatform, SendVoiceName, CopyText, SendPacket, GAME_CallPlayers"
+ ],
+ "functions_verified": [
+  "0x00000001402C2380",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x958",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x97e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9a4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9ca",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a974ab97169c3d1abc9686051e74bb104d3f818de378f3ea67f15cd22df7fdb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:53:27",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
