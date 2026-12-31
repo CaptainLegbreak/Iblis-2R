@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014058EFF0",
+ "target": "sub_000000014058EFF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140064800::~String_140064800, String_000000014005D040::~String_000000014005D040, $0JL::?$Text_14058EFF0::?$Text_14058EFF0, Item_14058EFF0::Item_14058EFF0, Items_14058EFF0::Items_14058EFF0, Items_14058EFF0::Reserve, Items_14058EFF0::Add, Component_14058EFF0::Component_14058EFF0, UComponent_14058EFF0::?$vector::operator[], UComponent_14058EFF0::?$vector::back, UComponent_14058EFF0::?$vector::_Orphan_range, UComponent_14058EFF0::?$vector::_Getal, UComponent_14058EFF0::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonValue_140675930::MemberEnd, JsonValue_140675930::IsString, JsonValue_140675930::GetString, JsonValue_140675930::begin, JsonValue_140675930::end, JsonIterator_14058EFF0::JsonIterator_14058EFF0, JsonIterator_14058EFF0::operator->, JsonIterator_14058EFF0::operator!=, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::MemberEnd, Find, End2, GetText, Assign, ReadInt, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], emplace_back, _Emplace_back_with_unused_capacity, construct"
+ ],
+ "functions_verified": [
+  "0x000000014058EFF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5d8644ef4dea5fea4d3817f62961beb1ea0f867328454fecdca0d21b9222ffdb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:58:25",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
