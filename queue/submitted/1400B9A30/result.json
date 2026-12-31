@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400B9A30",
+ "target": "sub_00000001400B9A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_140B18B40::Call_sub_000000014028B420, dbg_140B18B40::DATATBLS_GetMonSeqTxtRecordFromUnit, dbg_140B18B80::Call_sub_000000014028B420, dbg_140B18B80::DATATBLS_GetSeqFramePointsCount, dbg_140B18C50::sub_0000000140B18C50, DATATBLS_GetMonSeqTxtRecordFromUnit, DATATBLS_GetSeqFramePointsCount, sub_0000000140B18C50"
+ ],
+ "functions_verified": [
+  "0x00000001400B9A30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x76",
+   "callee": "0x00000001400CB3B0",
+   "name": "sub_00000001400CB3B0",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  },
+  {
+   "at": "+0xa5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f11e67eb99c0812ae7ec3ebf2ab7ab2f28cd47416b593a233997601d0a6cabf5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:36:35",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 02:15:25",
+   "released": "2026-12-20 02:25:35",
+   "reason": "1 byte: 24-bit index sign extension folded into a 64-bit sar; rest exact",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_00000001400B9A30: ours is 182 bytes, the original is 181",
+   "best": true
+  }
+ ]
+}
