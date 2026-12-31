@@ -7145,3 +7145,30 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
 - **A 16-byte struct built in a `char b_[]` buffer and passed by value** needs `alignas(16)` on the buffer: `movaps`/`movdqa` for our `movups`/`movaps` (0x14013EE60).
 - **A known body in the unit isn't always better than an extern declaration**: a draft with a hand-written `volatile` in a callee's body was equal without that body (0x1400C7980, 0x140AC46C0).
 - **An unused result or a missing return in the Debug source**: when every caller jumps to the function and ignores rax, it is `void` (0x14038EDB0).
+
+## Calls the link step knew all about, and results with a name (2r-l34k, 2026-12-31, second part)
+
+- **The original leaves with a jump (`add rsp,28h; jmp`), ours with a call and `ret`**, though a local's address went to an earlier call.
+  The link step knew that the earlier callee doesn't keep the address. Two ways to say so: put the callee's verified body in the file
+  (0x140138670, 0x1401A1E50), or `__declspec(noalias)` on its declaration, labelled non-original (0x14015FBC0). Sometimes it is the last call
+  itself that needs it (0x14010E730). Start with it on every callee, then drop each one that changes nothing.
+- The same `noalias` lets values stay in registers over a call and gives a local its place back: 0x1410C1AF0. It hurts on the allocator getter,
+  whose callers read the pointer before the call and free it after.
+- **Give a call's result a name before you pass it on** when `lea` of another argument comes too early or a stack argument is copied twice:
+  `const int nBias = Bias(); F(nNow, nBias)` (0x140C34680), `Entry* const& pEnd = End(); Erase(Begin() + n, pEnd)` (0x140274BF0).
+- A volatile register that keeps its value over a call to a function of the same program (`r10`, `r11`) needs that callee's body in the file as
+  `static __declspec(noinline)`; without `static` the compiler doesn't use what it knows (0x1401F5700).
+- **Storm's list end** (`mov ecx,1; test ecx,ecx; cmove`): `int bEnd; if ((static_cast<long long>(n) & 1) || !n) bEnd = 1; else bEnd = 0;
+  return bEnd;` and `if (IsEnd()) return nullptr; return next;`. The cast to a signed number and the if/else both matter (0x1401F5160,
+  0x1401F48F0, 0x140AAB560).
+- **Capping with a branch instead of `cmov`**: `if (nWanted >= nHas) return nHas; return nWanted;` in a helper that takes the unit, with the
+  "no unit" and "no stats" tests in two helpers of their own (0x14015FBC0).
+- `const T& r = f().g` or a helper that returns by value: a dead stack slot of the size of T comes or goes with it (0x1410C1AF0, 0x1404D5F50).
+- `if (p) A(); else B();` and `if (!p || !A()) B();` multiply in another order (0x140F67050 and its three siblings).
+- An `unsigned` index keeps a -1 argument from sharing a register with a count-down's -1 (0x140E78F50).
+- A result checked through a reference taken by rvalue: `Check(Error&& t, Error* pOut) { Error& tOut = *pOut; tOut = static_cast<Error&&>(t);
+  return tOut.Failed(); }` replaced an empty loop (0x1409CE480).
+- **Protobuf units that match.py "didn't try" without the dropped arguments** ("the preprocessed unit gives other code"): the unnamed namespace
+  around ReadVarint32FromArray gets a name from the file's path. `#define IBLIS_NAMED_VARINT` before coded_stream_ltcg.h settles it
+  (0x1412103B0, 0x141331FE0).
+- After solving something, port it onto the near misses that look alike, not only onto untried functions: 45 of 184 got much closer at once.
