@@ -39,5 +39,15 @@
   "compiles": 27,
   "distance": 1002,
   "last_problem": "Owner_1404EB430::sub_00000001404F0210: ours is 375 bytes, the original is 363"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:51:06Z",
+  "released": "2026-12-31 02:55:26Z",
+  "reason": "complete but for the way it ends: tools/stackargs.py keeps the small frame's add rsp where the compiler restores through r11 for the bigger one; source in docs/handoff/lane34c/waiting",
+  "compiles": 9,
+  "distance": 1012,
+  "last_problem": "sub_00000001404F0210: ours is 375 bytes, the original is 363"
  }
 ]
