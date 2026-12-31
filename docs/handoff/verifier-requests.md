@@ -285,6 +285,8 @@ How it works:
   (the only later uses, 0x140AA0984 and 0x140AA099D, write it first), and no instruction touches [rbp+0x68], argument 5's slot. It has two callers: 0x140A9FCF9 sets rcx, rdx, r8 and [rsp+0x20], +0x30, +0x38 only, and so does 0x140A9FC6C.
   With both, 0x140A9FCA0 (118 bytes) is EQUAL, unwind tables too: `docs/handoff/lane42/waiting/140A9FCA0.cpp`. It passes false and 0 to the two.
 - 2026-12-31 (chat 2r-l39k), `argument`: 0x1402E9170 (source: docs/handoff/lane39k/waiting/1402E9170.cpp) waits for `0x00000001402EA930` argument 0 too (the deleter's unused object, passed as sub_000000014075F1C0()'s result; the same entry that 0x00000001402C1060 waits for). Site: 0x00000001402E9874; the compiler's mov rcx, rax is missing in front of it, and the body at 0x00000001402EA930 writes rcx before it reads it.
+- 2026-12-31 12:50, 2r-l41k, `argument`: 0x1402D4290 argument 0 (counted from 0), the game. The body is recorded and writes rcx (`mov rcx, rdx`) before it reads it and before its first call. It has two call sites, 0x14035FD60+0x59E and 0x1403695F0+0x1BE, and neither
+  sets rcx after the call or branch before. With the entry 0x14035FD60 (PLAYERSTATS_LevelUp, 1,684 bytes) is EQUAL, source in docs/handoff/lane41/waiting/14035FD60.cpp; I hold the claim and submit it once this is answered.
 
 ## Answered
 - **2026-12-31 12:10 UTC, 2r-vf30, `argument`: passed and in the table:** 0x140F5F230:3 (counted from 0). 0x140F662B0, 0x140F669A0, 0x140F67050 and 0x140F676E0 still wait for lane41-argument-places, so for the owner's yes to the merge. The definition of
