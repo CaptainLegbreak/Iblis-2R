@@ -6,7 +6,7 @@ struct D2SeedStrc
     unsigned int nHighSeed;     // 0x04
 };
 
-struct D2UnitStrc
+struct Unit
 {
     char _unk0x00[0x28];
     D2SeedStrc pSeed;           // 0x28
@@ -14,13 +14,13 @@ struct D2UnitStrc
 
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    unsigned long long nSeed = pSeed->nLowSeed * 1791398085ULL + pSeed->nHighSeed;
-    pSeed->nLowSeed = static_cast<unsigned int>(nSeed);
-    pSeed->nHighSeed = static_cast<unsigned int>(nSeed >> 32);
-    return static_cast<unsigned int>(nSeed);
+    unsigned long long nNew = pSeed->nLowSeed * 0x6AC690C5ull + pSeed->nHighSeed;
+    pSeed->nLowSeed = (unsigned int)nNew;
+    pSeed->nHighSeed = (unsigned int)(nNew >> 32);
+    return (unsigned int)nNew;
 }
 
-inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+inline int SEED_RollLimitedRandomNumber(D2SeedStrc* const& pSeed, const int& nMax)
 {
     if (nMax <= 0)
         return 0;
@@ -29,26 +29,26 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
     return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 
-D2UnitStrc* sub_000000014006B290(int);   // 0x000000014006B290
-extern int g_PlayerIndex;   // 0x0000000141DD2314
-extern int g_0000000141DE3038;   // 0x0000000141DE3038
-extern int g_0000000141DE303C;   // 0x0000000141DE303C
-extern int g_0000000141DE30A0;   // 0x0000000141DE30A0
-extern int g_0000000141DE30A4;   // 0x0000000141DE30A4
+Unit* sub_000000014006B290(unsigned int);   // 0x000000014006B290
+static int g_PlayerIndex;   // 0x0000000141DD2314
+static int g_0000000141DE3038;   // 0x0000000141DE3038
+static int g_0000000141DE303C;   // 0x0000000141DE303C
+static int g_0000000141DE30A0;   // 0x0000000141DE30A0
+static int g_0000000141DE30A4;   // 0x0000000141DE30A4
 
 // 0x00000001400AFFA0
 void sub_00000001400AFFA0()
 {
-    D2UnitStrc* pPlayer = sub_000000014006B290(g_PlayerIndex);
+    Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
     if (pPlayer)
     {
         int nA = SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 375);
         int nB = SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 1500);
         int nC = SEED_RollLimitedRandomNumber(&pPlayer->pSeed, 71);
-        g_0000000141DE30A4 = nB + 500;
+        g_0000000141DE303C = nA + 125;
         g_0000000141DE3038 = nC + 92;
         g_0000000141DE30A0 = g_0000000141DE3038;
-        g_0000000141DE303C = nA + 125;
+        g_0000000141DE30A4 = nB + 500;
     }
     else
     {
