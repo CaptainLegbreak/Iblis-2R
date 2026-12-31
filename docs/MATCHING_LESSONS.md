@@ -5115,6 +5115,22 @@ matched in one to five compiles. How to work with it:
 - **A dropped argument whose setup sits between two others that the original has in the other order**: an empty struct passed by value stands for it (`struct Unused {};`). Its load is scheduled late and match.py removes it like the others
   (reviewed table entry needed). 0x14032ACD0; it made 0x14039FA70 worse.
 
+### Lane 39b, Dec 31 (skill descriptions, state checks, rescue portal)
+
+- **`// iblis: std:c++17` changes evaluation order**: `x += f()` evaluates the right side first. When a sum's load sits on the wrong side of a call, try it before anything else (0x1401C4BA0).
+- **`T* const&` parameters of small inline helpers** (`GetSkillLevel(Unit*, Skill* const& pSkill, int)`, `TableOf(Context* const& p) { return p->pSource->pTable; }`) fix `rax`/`rcx` choices for a pointer that is
+  loaded twice, and register swaps of an argument (0x1401C79C0, 0x1401C9BB0, 0x14088E960). `const int& nId = nStat;` in a stat getter loads the id before the null test.
+- **A decrement through a reference helper** (`inline void PopBack(unsigned int*& pEnd) { --pEnd; }`) puts the `add [mem],-4` before the loads of the call that follows (0x14088E960).
+- **What stands for a dropped argument matters**: with the game pointer passed for an argument the link dropped, a neighbouring store moved; with `nullptr`/0 the bytes were equal (0x14033D380, 0x1400D4B00). Try 0, -1 and the live values.
+- **A null-checked getter in three spellings gives three results**: `p = x->pInfo; return p ? p->n : 0;`, `if (!p) return 0; return p->n;` and the one without a local, `if (x->pInfo) return ((T*)x->pInfo)->n; return 0;`.
+  The last keeps an extra `mov rcx,zero` (0x1400D4B00).
+- **State check on a unit whose null path is a copy of its own at the function's end**: put the null test and the type switch in one helper
+  (`HasStates(p)`: `if (!p) return false; switch (p->dwUnitType) { case 0: case 1: case 3: return true; default: return false; }`) and the mode test in another (`IsMode(p, 3)`) (0x140335070).
+- **Dereferencing a pointer drops later null tests**; a null-checked class id getter keeps them (0x1401C79C0).
+- **Nested `{ }` scopes let locals share stack slots**; const copies of address-taken values after an `if` give the "zero register or reload" pattern (0x1401C8060).
+- **An outgoing argument area larger than the visible arguments** means dropped trailing stack arguments (0x1401CACE0).
+- **Skill description code, Release 0x1401C0000–0x1401CB400, is in the same order as Debug 0x14084D000–0x140859800**: pair the functions by position.
+
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
 Ten more functions of the quicksort family matched by these. The shapes are in `0x1409A98C0` (heap sort with the step inlined), `0x140BDD4E0`
