@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140409EC0",
+ "target": "sub_0000000140409EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPetTypeCount, GetPetCount"
+ ],
+ "functions_verified": [
+  "0x0000000140409EC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x15a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x180",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4d1f7e14fe06e104082c29fed40505b940c6fb2ec832b6f90f5d9b20f15a69b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:18:51",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:38:22",
+   "released": "2026-12-20 02:45:22",
+   "reason": "only the empty starter compiled. Calls PLAYERPETS_IteratePets (0x140319DF0): declare its 5th bool arg; LTCG dropped its setup and match.py now removes it (build/ltcg_dropped_args.json). See 0x14046C960/0x1404663C0 for the search-context shapes",
+   "compiles": 1,
+   "distance": 1397,
+   "last_problem": "sub_0000000140409EC0: ours is 3 bytes, the original is 400",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

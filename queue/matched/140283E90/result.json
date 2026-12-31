@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140283E90",
+ "target": "sub_0000000140283E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ItemRecordFromCode, GetUnitBaseStat"
+ ],
+ "functions_verified": [
+  "0x0000000140283E90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "39a96307c9bd90f09841be5a4ed895249a4458f7f980959c2aa21493c1c0c248",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:21:51",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:45:22",
+   "released": "2026-12-18 16:47:30",
+   "reason": "Actual full primary SetItemBaseStats source624B: raw628; stock7B assert-setup normalization621. Apparent switch-table alignment3B gate: native INT3+22c,NOP3,table230; ours rawINT3+233,table234 becomes22d. Prefix/armor visually exact; full parity unproven. No padding/macro/tool bypass. Full source/notes retained.",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_0000000140283E90: ours is 628 bytes, the original is 624",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

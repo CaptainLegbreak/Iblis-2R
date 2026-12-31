@@ -1,0 +1,34 @@
+[
+ {
+  "chat": "2r-c1a7",
+  "contributor": "claude-cloud-c1",
+  "claimed": "2026-12-15 18:27:24",
+  "released": "2026-12-15 18:34:57",
+  "reason": "Call to 0x141464340 passes a 5th argument whose stack store the original omits (looks like LTCG dead-argument elimination); everything else matches, see NOTES",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_0000000141464020: ours is 147 bytes, the original is 145",
+  "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-30 11:10:30Z",
+  "released": "2026-12-30 11:10:40Z",
+  "reason": "Complete: equal and consistent once the dropped arguments asked for on 2026-12-30 (0x141464340 argument 4, 0x141464170 argument 2) are in the table; submit the source as it stands.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "Enqueuer_141464170::sub_0000000141464020: ours is 147 bytes, the original is 145",
+  "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-31 01:44:05",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match, but the stop flag at +0x10 is read with __iso_volatile_load8, and no byte at that offset has a locked write in the image. A load followed by test is not enough for the rules (docs/handoff/verifier.md, section 5). Name a locked write on the same type, or resubmit once equal without i",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

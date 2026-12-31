@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E9470",
+ "target": "sub_00000001408E9470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount_1408E9470::RefCount_1408E9470, RefCount_1408E9470::AddRefIfUsedOnce, RefCount_1408E9470::Release, Shared_1408E9470::Shared_1408E9470, Shared_1408E9470::Shared_1408E9470, Shared_1408E9470::~Shared_1408E9470, Hash_1408E9470::Hash_1408E9470, Hash_1408E9470::Hash_1408E9470, Array_1408E9470::Array_1408E9470, Component_1408E9470::Component_1408E9470, Reference_1408E9470::Reference_1408E9470, Reference_1408E9470::~Reference_1408E9470, Block_1408E9470::Block_1408E9470, SharedReference_1408E9470::SharedReference_1408E9470"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001408E9470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c9657614f6bb7a126bcff700599770b104557c5f35ccee0bc17b61ce1da244d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:26:11",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:08:44Z",
+   "released": "2026-12-22 04:13:14Z",
+   "reason": "make_shared-style: control block (vtbl g_141645AF8, uses/weaks=1) + node (base vtbl g_14165B6A8: id, 3 nulls, Vec3 copied from g_141577C60 (12-byte zero const, not a 0.0 literal); derived vtbl g_14165B988: target ptr/rep locked with Incref_nz loop, mask 0xFFFFF), then the moved-in Shared param is decref'd. Candidate is close (348 vs 346): the original keeps the dead base-vtable store; ours drops it. Probably needs real C++ classes for node base/derived (base slots 14066C940 vdtor, 14066C920, 140676750; derived slot0 14069B0B0). 14069B4C0 is the same function family minus the mask store",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_00000001408E9470: ours is 348 bytes, the original is 346",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402F3250",
+ "target": "sub_00000001402F3250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): INVENTORY_GetCursorItem, SUNIT_GetClientFromPlayer, SKILLLIST_GetSkill, SKILLS_GetSkillsTxt, SKILLS_IsRestrictedState, UNITS_CanUseSkill, PLAYER_IsReady, UNITS_GetXPosition, UNITS_GetYPosition, D2GAME_PACKETS_SendPacket, SendNotReady"
+ ],
+ "functions_verified": [
+  "0x00000001402F21E0",
+  "0x00000001402F3250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a72b20e1ff772eeca04196bc00c06bf2106721a710e5fae3c6e6753a2abfd84f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:26:58",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

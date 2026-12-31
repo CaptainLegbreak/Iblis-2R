@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404F5350",
+ "target": "Owner_1404EB430::sub_00000001404F5350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1404F5350::Release, Handle_14089E520::~Handle_14089E520, Vector3_1404F5350::Vector3_1404F5350, ??BVector3_1404F5350@@QEBAAEBUPoint3_1404F5350@@XZ, FromAxisAngle, std::_N$00::?$_Atomic_storage::store, std::_N::?$atomic::operator=, Guard_1404F5350::Guard_1404F5350, Guard_1404F5350::~Guard_1404F5350, TransformF_1404F5350::TransformF_1404F5350, View_1404F5350::View_1404F5350, View_1404F5350::candidate, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, ?0PEAU?$sigh_storage_mixin, get, get, min, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::?$initializer_list, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::begin, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::end, UObject_1404F5350::?$SharedRef_1404F5350::?$SharedRef_1404F5350, UObject_1404F5350::?$SharedRef_1404F5350::~?$SharedRef_1404F5350, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UPhysics_1404F5350::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UMesh_1404F5350::?$vector::operator[], TryGet, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, URoot_1404F5350::?$vector::operator[], TryGet, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, _Atomic_address_as, _Atomic_reinterpret_as, forward, forward, ?0U_Exact_args_t, _Pass_fn, _Min_element_unchecked, ?8W4entity, as_const, as_const, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?RV?$basic_sparse_set, ?BW4entity, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin"
+ ],
+ "functions_verified": [
+  "0x00000001404F5350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6ad733501c15391087cb4a1104d2e059235ae88a090198435c1ee6c77f781110",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:40:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 11,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

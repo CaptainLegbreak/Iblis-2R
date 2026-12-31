@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6C010",
+ "target": "sub_0000000140B6C010",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6C010"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x572",
+   "callee": "0x0000000140AAD320",
+   "name": "sub_0000000140AAD320",
+   "argument": 1,
+   "removed": "mov ecx, 0x7d1",
+   "bytes": "b9d1070000"
+  },
+  {
+   "at": "+0x57d",
+   "callee": "0x0000000140AAD320",
+   "name": "sub_0000000140AAD320",
+   "argument": 1,
+   "removed": "mov ecx, 0x7d2",
+   "bytes": "b9d2070000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67e44e45be1cbf660fb36276f314f5e3a33babf9b985f0a197d8d6c97a0c8b6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:18:27",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 09:33:20Z",
+   "released": "2026-12-27 09:41:47Z",
+   "reason": "bzip2 1.0.6 BZ2_hbMakeCodeLengths, published source; bytes equal (1406) once arg 0 of 140AAD320 (assert code) is an allowed dropped argument: a new entry, needs the owner's OK; best.cpp is that source",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:48:35Z",
+   "released": "2026-12-30 15:48:47Z",
+   "reason": "complete: equal and consistent once argument 0 of 0x140AAD320 is in build/ltcg_dropped_args.json (asked for on 2026-12-30); submit best.cpp as it stands then",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_0000000140B6C010: ours is 1416 bytes, the original is 1406"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

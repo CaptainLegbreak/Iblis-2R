@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403D54A0",
+ "target": "sub_00000001403D54A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_Roll, SEED_RollLimited"
+ ],
+ "functions_verified": [
+  "0x00000001403D54A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x177",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f73e2a5a5823b17bfc4c10b859ff9ac9b4c7f301db45646a34cfffa19f48b31a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:21:17",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:34:17Z",
+   "released": "2026-12-23 03:34:44Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}

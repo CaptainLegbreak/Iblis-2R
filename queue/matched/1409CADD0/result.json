@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CADD0",
+ "target": "Device_1409CADD0::CreateBufferView",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, BufferView_1409CADD0::~BufferView_1409CADD0, BufferView_1409CADD0::BufferView_1409CADD0, ??_GBufferView_1409CADD0@@QEAAPEAXI@Z, <lambda_b26825ca720465c4bbc9ca180c471d4d>::operator(), <lambda_b26825ca720465c4bbc9ca180c471d4d>::<lambda_b26825ca720465c4bbc9ca180c471d4d>, V<lambda_b26825ca720465c4bbc9ca180c471d4d>::?$Guard_1409B17F0::?$Guard_1409B17F0, V<lambda_b26825ca720465c4bbc9ca180c471d4d>::?$Guard_1409B17F0::~?$Guard_1409B17F0, V<lambda_b26825ca720465c4bbc9ca180c471d4d>::?$Guard_1409B17F0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409CADD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23e",
+   "callee": "0x00000001409D6550",
+   "name": "sub_00000001409D6550",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bee280c54fc210acaf256ea86a5b2fa03ccd4ae6704bd77245ae3c961dc86279",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:20:16",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l40k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:29:00Z",
+   "released": "2026-12-24 08:36:50Z",
+   "reason": "frame 0x10 smaller than the original, everything else equal; NOTES.md and best.cpp",
+   "compiles": 18,
+   "distance": 27,
+   "last_problem": "Device_1409CADD0::CreateBufferView: 27 byte(s) differ, first at +0x15: ours 50 4d 8b 30 48 8b e9 48 / original 60 4d 8b 30 48 8b e9 48",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:17:52Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:44:05"
+}
