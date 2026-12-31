@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:17:27Z",
+  "released": "2026-12-31 12:24:56Z",
+  "reason": "best: docs/handoff/lane33b/waiting/140589C20.cpp; waits for the entry 1405890D0 argument 4 and for room() in tools/stackargs.py (lea r11 epilogue)",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_0000000140589C20: ours is 379 bytes, the original is 366",
+  "best": true
+ }
+]
