@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014080C370",
+ "target": "entt::registry::emplace_or_replace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ControlBlock_14080C370::ReleaseWeak, Weak_14080C370::Weak_14080C370, Weak_14080C370::~Weak_14080C370, OptionalBool_14080C370::OptionalBool_14080C370, OptionalBool_14080C370::~OptionalBool_14080C370, $0EA::?$Text_14080C370::?$Text_14080C370, $0EA::?$Text_14080C370::~?$Text_14080C370, Component_14080C370::operator=, Component_14080C370::~Component_14080C370, construct, UComponent_14080C370::?$vector::push_back, UComponent_14080C370::?$vector::operator[], UComponent_14080C370::?$vector::back, UComponent_14080C370::?$vector::_Orphan_range, UComponent_14080C370::?$vector::_Getal, UComponent_14080C370::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, patch, forward, patch, ?RUComponent_14080C370, emplace, emplace, emplace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, forward, _Unfancy, ?8W4entity, emplace_back, forward, _Emplace_back_with_unused_capacity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x000000014080C370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ac3b4d9221cc54971375317a6751475e2fedfb40394e2d5c4c7621ae8a7f5066",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:41:42",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
