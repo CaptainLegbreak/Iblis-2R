@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BBDA0",
+ "target": "sub_00000001412BBDA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, RefCount_00000001407D5F40::Lock, RefCount_00000001407D5F40::ReleaseWeak, RefCount_00000001407D5F40::Release, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412BBDA0::Get, InStream_1412BBDA0::~InStream_1412BBDA0, FileBuffer_1412BBDA0::~FileBuffer_1412BBDA0, FileInStream_1412BBDA0::~FileInStream_1412BBDA0, ??_GFileInStream_1412BBDA0@@QEAAPEAXI@Z, FileStream_1412BBDA0::FileStream_1412BBDA0, FileStream_1412BBDA0::~FileStream_1412BBDA0, FileStream_1412BBDA0::GetBuffer, View_1412BBDA0::View_1412BBDA0, Shared_1412BBDA0::Shared_1412BBDA0, Shared_1412BBDA0::~Shared_1412BBDA0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412BBDA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x39",
+   "callee": "0x00000001412BC250",
+   "name": "sub_00000001412BC250",
+   "argument": 3,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x39",
+   "callee": "0x00000001412BC250",
+   "name": "sub_00000001412BC250",
+   "argument": 4,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x39",
+   "callee": "0x00000001412BC250",
+   "name": "sub_00000001412BC250",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3f0c91132e27a5d1882f153910872f899fd13a02e673d26ad17558cf2f2944f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:20:37",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "2026-12-24 00:33:29Z",
+   "released": "2026-12-24 00:47:31Z",
+   "reason": "Only the frame: everything is shifted by 0x10, an extra dead 16-byte local is missing at the lowest slot. Tried real stream class with virtual base, wrapper constructor, permuter 300 s. Best source: d2r/lane25/near-misses/1412BBDA0.cpp (project files).",
+   "compiles": 2,
+   "distance": 34,
+   "last_problem": "sub_00000001412BBDA0: 34 byte(s) differ, first at +0x7: ours 60 01 00 00 48 8b 05 00 / original 70 01 00 00 48 8b 05 26",
+   "best": true
+  }
+ ]
+}

@@ -147,13 +147,16 @@ struct FileInStream_1412BBDA0 : InStream_1412BBDA0   // vtable 0x000000014170C2D
 
     FileBuffer_1412BBDA0 tBuffer;          // 0x10
 };
-// The stream as a local. The constructor is a wrapper's, because the link dropped the hidden "most derived"
-// argument of the stream's own.
+struct FileInStream_1412BBDA0;
+// The library's file stream constructor: the path, the open mode, the sharing mode, and the flag the compiler adds that
+// says the virtual base is built here. The link found that it reads none of the last three.
+FileInStream_1412BBDA0* sub_00000001412BC250(FileInStream_1412BBDA0* pStream, const String_1400357E0* pPath, int nMode, int nShare, int bWhole);   // 0x00000001412BC250
 struct FileStream_1412BBDA0
 {
-    FileInStream_1412BBDA0 tStream;
+    union { FileInStream_1412BBDA0 tStream; };
 
-    FileStream_1412BBDA0(const String_1400357E0& tPath);   // 0x00000001412BC250
+    FileStream_1412BBDA0(const String_1400357E0& tPath) { sub_00000001412BC250(&tStream, &tPath, 1, 0x40, 1); }
+    ~FileStream_1412BBDA0() { tStream.~FileInStream_1412BBDA0(); }
     void* GetBuffer() const { return tStream.pBuffer; }
 };
 struct View_1412BBDA0
