@@ -87,7 +87,8 @@ struct Key_00000001409D6550
     unsigned int nPacked;                   // 0x0C
 };
 
-void sub_00000001409D6550(Key_00000001409D6550* pThis, IObject_00000001409D6550* pObject, int nX, int nWidth, int nY, int nHeight);   // 0x00000001409D6550
+void sub_00000001409D6550(Key_00000001409D6550* pThis, IObject_00000001409D6550* pObject, int nX, int nWidth, int nY, int nHeight, int nUnread);   // 0x00000001409D6550
+// iblis: differs it takes a seventh argument that it never reads: all three callers keep a slot for one and set none
 
 struct IUnknown_1409CADD0
 {
@@ -249,7 +250,8 @@ Error_1409D5910 Device_1409CADD0::CreateBufferView(const BufferViewDesc_1409CADD
             return sub_00000001409A2A10(2, "pm_dx11::Device::CreateBufferView", MakeError_1409D5910(hResult), "CreateShaderResourceView Failed");
         }
     }
-    sub_00000001409D6550(&pView->tKey, pSrv, 0, 1, 0, 1);
+    // the seventh argument is never read and never set in the image: its value isn't known
+    sub_00000001409D6550(&pView->tKey, pSrv, 0, 1, 0, 1, 0);
     *ppView = pView;
     tGuard.Dismiss();
     return Error_1409D5910(0);
