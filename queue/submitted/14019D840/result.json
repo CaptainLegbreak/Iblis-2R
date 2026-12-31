@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019D840",
+ "target": "sub_000000014019D840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1400932B0::Map_1400932B0::Hash, Known_1400932B0::Map_1400932B0::Find, Ask_sub_00000001400932B0, Call, Message_14019D840::Message_14019D840, Message_14019D840::~Message_14019D840, IsGamepadMode, OnPanelMessage"
+ ],
+ "functions_verified": [
+  "0x00000001400932B0",
+  "0x000000014019D840"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x135",
+   "callee": "0x000000014019EF40",
+   "name": "sub_000000014019EF40",
+   "argument": 2,
+   "removed": "movabs rdx, 0x918fed1164de6c2d",
+   "bytes": "48ba2d6cde6411ed8f91"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "055c672efa5a206d95e58f96074d8b59f1e9878fad489e10a1dd0905b8ded38d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:54:54",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:07:37Z",
+   "released": "2026-12-30 20:12:02Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
