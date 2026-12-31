@@ -78,15 +78,17 @@ struct Setting_0000000140093760;
 Setting_0000000140093760* sub_0000000140099430();   // 0x0000000140099430
 struct sub_00000001407B2D20_Pipe;
 int sub_00000001407B2D20(sub_00000001407B2D20_Pipe* pPipe);   // 0x00000001407B2D20
-struct StringView
+// iblis: differs the result that its tail call leaves in eax is tested here; the verified definition returns nothing
+struct StringView_0000000140077380
 {
     const char* pText;                      // 0x00
     unsigned long long nSize;               // 0x08
 
-    StringView(const char* szText, unsigned long long nLength) : pText(szText), nSize(nLength) {}
-    StringView(const char* szText) : pText(szText), nSize(*szText ? strlen(szText) : 0) {}
+    StringView_0000000140077380(const char* szText, unsigned long long nLength) : pText(szText), nSize(nLength) {}
+    StringView_0000000140077380(const char* szText) : pText(szText), nSize(*szText ? strlen(szText) : 0) {}
 };
-const char* sub_0000000140477D70(const StringView* pName);   // 0x0000000140477D70
+// non-original: noalias, link-time code generation knew which memory the callee marked with it leaves alone, the caller's locals among it.
+__declspec(noalias) const char* StrGetStringByKey(const StringView_0000000140077380& tName);   // 0x0000000140477D70
 void sub_0000000140B4E450(char* szBuffer, unsigned long long nBufferSize, const char* szFormat, const D2LogDateStrc* pDate);   // 0x0000000140B4E450
 struct String_1400357E0
 {
@@ -95,7 +97,7 @@ struct String_1400357E0
 
     void reserve(unsigned long long nRequired);   // 0x000000014005CEA0
     String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
-    void append(const StringView& tText) { append(tText.pText, tText.nSize); }
+    void append(const StringView_0000000140077380& tText) { append(tText.pText, tText.nSize); }
     void push_back(char c)
     {
         const unsigned long long n = nSize + 1;
@@ -110,9 +112,7 @@ struct Clock_140C34680
     char pad000[0x198];
     String_1400357E0 tText;                 // 0x198
 };
-inline const char* GetString(StringView tName) { return sub_0000000140477D70(&tName); }
 
-template <int n> inline void Format(char (&szBuffer)[n], const char* szFormat, const D2LogDateStrc& tDate) { sub_0000000140B4E450(szBuffer, n, szFormat, &tDate); }
 // Adds a line with the time of day to the text, when the player wants the clock.
 // 0x0000000140C34680
 void sub_0000000140C34680(Clock_140C34680* pWidget)
@@ -121,10 +121,12 @@ void sub_0000000140C34680(Clock_140C34680* pWidget)
         return;
     char szTime[0x100];
     const uint64_t nNow = LOGMANAGER_GetTime();
-    const D2LogDateStrc tDate = sub_0000000140B4E020(nNow, LOGMANAGER_GetTimeZoneBias());
-    const StringView tName("HUDWarningsShowClockFormat", 26);
-    sub_0000000140B4E450(szTime, sizeof(szTime), sub_0000000140477D70(&tName), &tDate);
+    const int nBias = LOGMANAGER_GetTimeZoneBias();
+    const D2LogDateStrc tDate = sub_0000000140B4E020(nNow, nBias);
+    const StringView_0000000140077380 tName("HUDWarningsShowClockFormat", 26);
+    const char* const szFormat = StrGetStringByKey(tName);
+    sub_0000000140B4E450(szTime, sizeof(szTime), szFormat, &tDate);
     String_1400357E0& tText = pWidget->tText;
-    tText.append(StringView(szTime));
+    tText.append(StringView_0000000140077380(szTime));
     pWidget->tText.push_back('\n');
 }
