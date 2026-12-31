@@ -1,11 +1,9 @@
-// Gives the object at pThis a new shared callback table (make_shared from the default allocator, zeroed), drops
-// the old one, and fills the table's eight entries.
-
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// iblis: std:c++17
 #include <intrin.h>
+#include <atomic>
+#include <new>
 
-struct IAllocator
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -16,88 +14,132 @@ struct DefaultAllocator
 };
 extern const char g_000000014169B820[];   // 0x000000014169B820
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
-extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+extern IAllocator_415AEB00* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
+inline IAllocator_415AEB00* GetAllocator()
 {
     if (!g_pAllocator)
     {
         g_DefaultAllocator.pVtbl = g_000000014169B820;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        g_pAllocator = reinterpret_cast<IAllocator_415AEB00*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
 }
 
-extern void* g_0000000141631598[];   // 0x0000000141631598
+extern const char g_000000014162C020[];   // 0x000000014162C020
+extern const char g_0000000141645138[];   // 0x0000000141645138
 
-int sub_0000000140078600();   // 0x0000000140078600
-int ReturnZero_1402C4660();   // 0x0000000140078600
-void sub_0000000141318150(void* p1, void* p2, void* p3);   // 0x0000000141318150
-void sub_0000000141318160();   // 0x0000000141318160
-void sub_00000001413181D0();   // 0x00000001413181D0
-struct sub_0000000141318290_Object;
-int sub_0000000141318290(sub_0000000141318290_Object* pObject);   // 0x0000000141318290
-void sub_00000001413182C0();   // 0x00000001413182C0
-struct sub_0000000141318340Strc;
-int sub_0000000141318340(sub_0000000141318340Strc* p);   // 0x0000000141318340
+inline long Drop(volatile long* pn) { return _InterlockedExchangeAdd(pn, -1) - 1; }
 
-struct RefCountBase_1402C4660
+struct RefCount;
+inline long nLeftWeak(RefCount* p);
+
+struct RefCount
 {
     const void* pVtbl;                      // 0x00
-    int nUses;                              // 0x08
-    int nWeaks;                             // 0x0C
-    RefCountBase_1402C4660() : nUses(1), nWeaks(1) {}
+    volatile long nUses;                    // 0x08
+    volatile long nWeaks;                   // 0x0C
 
-    void AddRef()
+    RefCount() : nUses(1), nWeaks(1) {}
+
+    bool TryAddRef()
     {
-        int n;
-        do { n = nUses; } while (_InterlockedCompareExchange((long*)&nUses, n + 1, n) != n);
+        long n = nUses;
+        while (n != 0)
+        {
+            const long nSeen = _InterlockedCompareExchange(&nUses, n + 1, n);
+            if (nSeen == n)
+                return true;
+            n = nSeen;
+        }
+        return false;
     }
     void Release()
     {
-        if (_InterlockedExchangeAdd((long*)&nUses, -1) == 1)
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
         {
-            (*reinterpret_cast<void (***)(RefCountBase_1402C4660*)>(this))[2](this);
-            if (_InterlockedExchangeAdd((long*)&nWeaks, -1) - 1 == 0)
-                (*reinterpret_cast<void (***)(RefCountBase_1402C4660*)>(this))[3](this);
+            (*reinterpret_cast<void (***)(RefCount*)>(this))[2](this);
+            if (nLeftWeak(this) == 0)
+                (*reinterpret_cast<void (***)(RefCount*)>(this))[3](this);
         }
     }
 };
-
-extern char g_000000014162C020[];   // 0x000000014162C020
-extern char g_0000000141645138[];   // 0x0000000141645138
-struct RefCountObj_1402C4660 : RefCountBase_1402C4660
+struct Value
 {
-    void* pCallback;                        // 0x10
-    RefCountObj_1402C4660()
+    const void* pVtbl;
+    Value() : pVtbl(g_0000000141645138) {} 
+};
+inline long nLeftWeak(RefCount* p) { long n = _InterlockedExchangeAdd(&p->nWeaks, -1); --n; return n; }
+
+struct RefCountValueBase : RefCount
+{
+    RefCountValueBase() { pVtbl = g_000000014162C020; }
+};
+struct RefCountValue : RefCountValueBase
+{
+    union { Value tValue; };                // 0x10
+
+    RefCountValue() { new (&tValue) Value; }
+    ~RefCountValue() {}
+};
+
+struct Shared
+{
+    Value* pObject;                         // 0x00
+    RefCount* pCounts;                      // 0x08
+
+    Shared() : pObject(nullptr), pCounts(nullptr) {}
+    Shared(Value* pNewObject, RefCount* pNewCounts) : pObject(pNewObject), pCounts(pNewCounts) {}
+    explicit Shared(RefCount* pNewCounts) : pObject(&static_cast<RefCountValue*>(pNewCounts)->tValue), pCounts(pNewCounts) {}
+    Shared(const Shared& t) : pObject(t.pObject), pCounts(t.pCounts)
     {
-        pVtbl = g_000000014162C020;
-        pCallback = g_0000000141645138;
+        if (pCounts && !pCounts->TryAddRef())
+            pObject = nullptr;
+    }
+    Shared(Shared&& t) : pObject(t.pObject), pCounts(t.pCounts)
+    {
+        t.pObject = nullptr;
+        t.pCounts = nullptr;
+    }
+    ~Shared()
+    {
+        RefCount* const p = pCounts;
+        if (p)
+            p->Release();
+    }
+    void Swap(Shared& t)
+    {
+        Value* const pOldObject = pObject;
+        pObject = t.pObject;
+        t.pObject = pOldObject;
+        RefCount* const pOldCounts = pCounts;
+        pCounts = t.pCounts;
+        t.pCounts = pOldCounts;
+    }
+    Shared& operator=(const Shared& t)
+    {
+        Shared(t).Swap(*this);
+        return *this;
     }
 };
 
-extern void* g_0000000141D26198;   // 0x0000000141D26198
-extern RefCountBase_1402C4660* g_0000000141D261A0;   // 0x0000000141D261A0
+extern Shared g_0000000141D26198;   // 0x0000000141D26198
+
+inline Shared MakeShared()
+{
+    void* const pMemory = GetAllocator()->Allocate(sizeof(RefCountValue), 16);
+    RefCountValue* pNew = static_cast<RefCountValue*>(pMemory);
+    if (pMemory)
+        new (pMemory) RefCountValue;
+    return Shared(&pNew->tValue, pNew);
+
+}
 
 // 0x00000001402C4660
 void sub_00000001402C4660()
 {
-    void* pMemory = GetAllocator()->Allocate(0x18, 0x10);
-    RefCountObj_1402C4660* pNew = pMemory ? new (pMemory) RefCountObj_1402C4660() : 0;
-    if (pNew)
-    {
-        pNew->AddRef();
-        pNew->AddRef();
-    }
-    RefCountBase_1402C4660* pOld = g_0000000141D261A0;
-    g_0000000141D26198 = &pNew->pCallback;
-    g_0000000141D261A0 = pNew;
-    if (pOld)
-        pOld->Release();
-    if (pNew)
-    {
-        pNew->Release();
-        pNew->Release();
-    }
+    const Shared tNew = MakeShared();
+    g_0000000141D26198 = Shared(tNew);
+
 }
