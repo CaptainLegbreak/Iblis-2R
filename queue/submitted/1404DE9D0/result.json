@@ -1,0 +1,103 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404DE9D0",
+ "target": "sub_00000001404DE9D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetFlags, UTarget::?$SharedRef::?$SharedRef, UTarget::?$SharedRef::~?$SharedRef, UTarget::?$SharedRef::AddUse"
+ ],
+ "functions_verified": [
+  "0x00000001404DE9D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b799cb4f2a7836dd3938f5c96dcd22502f0586f452c144efac27a6272642388",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:30:21",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:55:52Z",
+   "released": "2026-12-22 08:02:05Z",
+   "reason": "weak-count release test folds differently (2 bytes); notes in NOTES.md",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "sub_00000001404DE9D0: ours is 262 bytes, the original is 264",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:09:59Z",
+   "released": "2026-12-22 08:10:30Z",
+   "reason": "2 bytes: one scratch register (rcx vs rax) in the owner copy; notes in NOTES.md",
+   "compiles": 15,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:42:12Z",
+   "released": "2026-12-22 08:45:05Z",
+   "reason": "2 bytes, rcx against rax for the owner's first word: 60 variants (copy constructor, helper by reference, one-member structs, static global, either load order) all give rax",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:34:48Z",
+   "released": "2026-12-25 05:00:30Z",
+   "reason": "one register: the original copies the object pointer through rcx, ours through rax (2 instructions). Tried six forms of the copy (member-wise, aggregate, inline helper), the mask at the call, an empty loop at 87 places.",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 10:40:54Z",
+   "released": "2026-12-30 10:44:33Z",
+   "reason": "one register: the copied pointer goes through rcx, ours rax; a 64-bit return of 0x1404DE8D0 gives rcx but then mov rbx,rax",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 38 byte(s) differ, first at +0x36: ours 39 48 8b c8 e8 00 00 00 / original 38 48 8b c8 e8 a1 11 d6"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 21:38:48Z",
+   "released": "2026-12-30 21:45:19Z",
+   "reason": "one register left (the object pointer goes through rcx in the image, rax in ours): the owner is a by-value argument destroyed here, the copy a by-value argument of 0x140512200",
+   "compiles": 25,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 02:15:48Z",
+   "released": "2026-12-31 02:24:06Z",
+   "reason": "two bytes: the copied object pointer in rax, the original has rcx. The callee 0x140512200 takes the shared reference by value (see 0x1404DECC0), and so does this function; its callee returning long long gives rcx but a 64-bit move of the result",
+   "compiles": 36,
+   "distance": 2,
+   "last_problem": "sub_00000001404DE9D0: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
+  }
+ ]
+}
