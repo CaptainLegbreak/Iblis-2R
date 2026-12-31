@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140261710",
+ "target": "CheckTick_140261440::sub_0000000140261710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2PathPointStrc::operator==, PATH_GetXPosition, PATH_GetYPosition, RestorePath"
+ ],
+ "functions_verified": [
+  "0x0000000140261710"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x282",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "70d5cbbbe826349afc69bee7722619a2b8b872e6363bd0ef2e13a395ad1d8653",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:20:52",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
