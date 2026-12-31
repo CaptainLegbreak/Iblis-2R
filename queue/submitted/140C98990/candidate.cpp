@@ -166,77 +166,88 @@ struct Set_140C98990
     InsertResult_140C98990 Insert(const unsigned char& nKey);
 };
 
-inline void InsertImpl_140C98990(Set_140C98990* pSet, InsertResult_140C98990* pResult, const unsigned char& nKey)
+inline bool Less(const unsigned char& a, const unsigned char& b) { return a < b; }
+
+// Finds the link that a new key hangs on, and its parent. Returns null when the key is there already: pFound is its node.
+__forceinline SetNode_140C98990** FindLink(Set_140C98990* pTree, const unsigned char& tKey, SetNode_140C98990*& pParentOut, SetNode_140C98990*& pFound)
 {
-    SetNode_140C98990* pParent = (SetNode_140C98990*)pSet;
-    SetNode_140C98990* pFound;
-    SetNode_140C98990** ppSlot;
-    SetNode_140C98990* pNode = pSet->pRoot;
-    if (pNode)
+    SetNode_140C98990* pParent = (SetNode_140C98990*)pTree;
+    SetNode_140C98990* pAt = pTree->pRoot;
+    bool bLess = true;
+    while (pAt)
     {
-        unsigned char nNodeKey;
-        do
-        {
-            nNodeKey = pNode->nKey;
-            pParent = pNode;
-            pNode = nKey < nNodeKey ? pNode->pLeft : pNode->pRight;
-        } while (pNode);
-        if (nKey >= nNodeKey)
+        pParent = pAt;
+        bLess = Less(tKey, pAt->nKey);
+        pAt = bLess ? pAt->pLeft : pAt->pRight;
+    }
+    pParentOut = pParent;
+    if (bLess)
+    {
+        if (pParent == pTree->pLeftmost)
         {
             pFound = pParent;
-            if (nKey <= nNodeKey)
-                goto Exists;
-            ppSlot = &pParent->pRight;
-            goto Found;
+            return &pParent->pLeft;
         }
+        SetNode_140C98990* const pBefore = (SetNode_140C98990*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
+        if (Less(pBefore->nKey, tKey))
+        {
+            pFound = pParent;
+            return &pParent->pLeft;
+        }
+        pFound = pBefore;
+        return nullptr;
     }
-    if (pParent != pSet->pLeftmost)
+    if (Less(pParent->nKey, tKey))
     {
-        pFound = (SetNode_140C98990*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
-        if (pFound->nKey >= nKey)
-            goto Exists;
+        pFound = pParent;
+        return &pParent->pRight;
     }
-    ppSlot = &pParent->pLeft;
     pFound = pParent;
-Found:
-    if (ppSlot)
+    return nullptr;
+}
+
+// Makes the new node and hangs it on its link.
+__forceinline SetNode_140C98990* InsertAt(Set_140C98990* pTree, SetNode_140C98990** ppLink, SetNode_140C98990* pParent, const unsigned char& nKey)
+{
+    SetNode_140C98990* pNew = (SetNode_140C98990*)sub_0000000140B3AC60()->Allocate(sizeof(SetNode_140C98990), 0x10);
+    pNew->nKey = nKey;
+    ++pTree->nCount;
+    pNew->pParent = pParent;
+    pNew->pLeft = nullptr;
+    pNew->pRight = nullptr;
+    pNew->bBlack = false;
+    if (pParent == (SetNode_140C98990*)pTree)
     {
-        SetNode_140C98990* pNew = (SetNode_140C98990*)sub_0000000140B3AC60()->Allocate(sizeof(SetNode_140C98990), 0x10);
-        pNew->nKey = nKey;
-        ++pSet->nCount;
-        pNew->pParent = pParent;
-        pNew->pLeft = nullptr;
-        pNew->pRight = nullptr;
-        pNew->bBlack = false;
-        if (pParent == (SetNode_140C98990*)pSet)
-        {
-            pSet->pRoot = pNew;
-            pSet->pLeftmost = pNew;
-            pSet->pRightmost = pNew;
-        }
-        else
-        {
-            *ppSlot = pNew;
-            if (pParent == pSet->pLeftmost && ppSlot == &pParent->pLeft)
-                pSet->pLeftmost = pNew;
-            if (pParent == pSet->pRightmost && ppSlot == &pParent->pRight)
-                pSet->pRightmost = pNew;
-        }
-        sub_00000001400A60F0((RBNode_1400A60F0**)pSet, (RBNode_1400A60F0*)pNew);
-        pResult->pNode = pNew;
-        pResult->bInserted = true;
-        return;
+        pTree->pRoot = pNew;
+        pTree->pLeftmost = pNew;
+        pTree->pRightmost = pNew;
     }
-Exists:
-    pResult->pNode = pFound;
-    pResult->bInserted = false;
-    return;
+    else
+    {
+        *ppLink = pNew;
+        if (pParent == pTree->pLeftmost && ppLink == &pParent->pLeft)
+            pTree->pLeftmost = pNew;
+        if (pParent == pTree->pRightmost && ppLink == &pParent->pRight)
+            pTree->pRightmost = pNew;
+    }
+    sub_00000001400A60F0((RBNode_1400A60F0**)pTree, (RBNode_1400A60F0*)pNew);
+    return pNew;
 }
 
 // 0x0000000140C98990
 InsertResult_140C98990 Set_140C98990::Insert(const unsigned char& nKey)
 {
-    InsertResult_140C98990 tResult;
-    InsertImpl_140C98990(this, &tResult, nKey);
-    return tResult;
+    SetNode_140C98990* pParent;
+    SetNode_140C98990* pFound;
+    SetNode_140C98990** const ppLink = FindLink(this, nKey, pParent, pFound);
+    InsertResult_140C98990 r;
+    if (!ppLink)
+    {
+        r.pNode = pFound;
+        r.bInserted = false;
+        return r;
+    }
+    r.pNode = InsertAt(this, ppLink, pParent, nKey);
+    r.bInserted = true;
+    return r;
 }
