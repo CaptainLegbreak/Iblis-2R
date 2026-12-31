@@ -40,17 +40,20 @@ struct Point_140324E80
     int y;                                  // 0x04
 };
 
-extern int g_00000001419018E0[2][2];   // 0x00000001419018E0
+typedef int ObjectPair_1419018E0[2];
+extern ObjectPair_1419018E0 g_00000001419018E0[2];   // 0x00000001419018E0
 D2TxtRecord_0000000140254330* sub_0000000140254330(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140254330
 int sub_0000000140324E80(D2ActiveRoomStrc* room, Bounds_140324E80* bounds, Point_140324E80* point, int sx, int sy);   // 0x0000000140324E80
 void* sub_000000014032B170(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x000000014032B170
 
+// The game's random numbers.
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
-    const unsigned long long lSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nLowSeed = static_cast<unsigned int>(lSeed);
-    pSeed->nHighSeed = static_cast<unsigned int>(lSeed >> 32);
-    return static_cast<unsigned int>(lSeed);
+    struct SeedValue { unsigned long long lSeed; } next;
+    next.lSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
+    pSeed->nLowSeed = static_cast<unsigned int>(next.lSeed);
+    pSeed->nHighSeed = static_cast<unsigned int>(next.lSeed >> 32);
+    return static_cast<unsigned int>(next.lSeed);
 }
 
 inline void OBJECTS_Spawn(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nObjectId, int nX, int nY)
@@ -70,12 +73,17 @@ void sub_00000001403289F0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, Bounds_140
     const int* pObjectId = &g_00000001419018E0[nKind][nSide];
     D2TxtRecord_0000000140254330* pRecord = sub_0000000140254330(pGame->nItemsTxtVersion, *pObjectId);
     Point_140324E80 tPoint;
-    const unsigned int nEndY = pBounds->height - pRecord->nSizeY + pBounds->y;
+    const int& nTop = pBounds->y;
+    const int& nWide = pRecord->nSizeX;
+    const unsigned int& nLeft = pBounds->x;
+    const int& nHigh = pRecord->nSizeY;
+    const unsigned int nEndY = pBounds->height - nHigh + nTop;
     if (nSide == 0)
     {
-        const unsigned int nEndX = pBounds->x + (pBounds->width - pRecord->nSizeX);
-        const int nY = pBounds->y + 1;
-        for (unsigned int nX = pRecord->nSizeX + pBounds->x; nX < nEndX; nX += 2 * pRecord->nSizeX)
+        unsigned int nX = nLeft + nWide;
+        const unsigned int nEndX = pBounds->width - nWide + nLeft;
+        const int nY = nTop + 1;
+        for (; nX < nEndX; nX += 2 * pRecord->nSizeX)
         {
             const int nSizeX = pRecord->nSizeX;
             const int nSizeY = pRecord->nSizeY;
@@ -87,8 +95,9 @@ void sub_00000001403289F0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, Bounds_140
     }
     else
     {
-        const int nX = pBounds->x + 1;
-        for (unsigned int nY = pRecord->nSizeY + pBounds->y; nY < nEndY; nY += 2 * pRecord->nSizeY)
+        const int nX = nLeft + 1;
+        unsigned int nY = nTop + nHigh;
+        for (; nY < nEndY; nY += 2 * pRecord->nSizeY)
         {
             const int nSizeX = pRecord->nSizeX;
             const int nSizeY = pRecord->nSizeY;
