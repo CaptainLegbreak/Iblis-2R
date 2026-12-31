@@ -36,7 +36,7 @@ struct D2UnitStrc
 struct D2LevelStrc { char pad00[0x1F8]; int nLevelId; };
 struct D2RoomExStrc { char pad00[0x90]; D2LevelStrc* pLevel; };
 struct D2ActiveRoomStrc { char pad00[0x18]; D2RoomExStrc* pRoomEx; };
-struct Record14029FB60 { char pad00[0x14]; unsigned char nTeleportMode; };
+struct Record14029FB60 { char pad00[0xE]; unsigned char nTeleportMode; };
 struct Record_1401B7560;
 
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
@@ -44,7 +44,7 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 int sub_000000014023BDE0(D2UnitStrc* unit, int a, int b, int c);   // 0x000000014023BDE0
 Record14029FB60* sub_0000000140257E10(unsigned char nSlot, int nId);   // 0x0000000140257E10
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nGUID);   // 0x000000014032BC80
-void Teleport(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
+void SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
 int sub_000000014039FEB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014039FEB0
 
 static __forceinline D2UnitStrc* UNITS_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
@@ -54,13 +54,20 @@ static __forceinline D2UnitStrc* UNITS_GetOwner(D2GameStrc* pGame, D2UnitStrc* p
     return !(pUnit->secondaryFlags & 0x400) ? nullptr : sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
+static __forceinline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+
 static __forceinline int UNITS_IsDead(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return 1;
     if (pUnit->dwFlagEx & 0x10000)
         return 1;
-    switch (pUnit->dwUnitType)
+    switch (UNITS_GetUnitType(pUnit))
     {
     case 0:
         if (pUnit->mode == 0 || pUnit->mode == 17)
@@ -113,7 +120,7 @@ static __forceinline int MISSILE_GetSkill(D2UnitStrc* pUnit)
 static __forceinline int DATATBLS_GetSkillsTxtCount(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return *(const int*)((const char*)g_aDataTables[nVersion].pDataTables + 0x11F0);
+    return *(const int*)((const char*)g_aDataTables[nVersion].pDataTables + 0x11B8);
 }
 
 static __forceinline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
@@ -126,9 +133,8 @@ static __forceinline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 // 0x00000001403A59A0
 int sub_00000001403A59A0(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pTarget)
 {
-    int bValidSkill = 0;
     D2UnitStrc* pOwner = UNITS_GetOwner(pGame, pMissile);
-    if (!pOwner || UNITS_IsDead(pOwner))
+    if (UNITS_IsDead(pOwner))
         return 1;
 
     D2CoordStrc tCoord;
@@ -143,9 +149,10 @@ int sub_00000001403A59A0(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pT
                 return 1;
 
             int nSkill = MISSILE_GetSkill(pMissile);
+            int bValidSkill = 0;
             if (nSkill >= 0 && nSkill < DATATBLS_GetSkillsTxtCount(pGame->nVersion) && sub_0000000140067390(pGame->nVersion, nSkill))
                 bValidSkill = 1;
-            Teleport(pGame, pOwner, nullptr, tCoord.nX, tCoord.nY, 0, bValidSkill);
+            SUNIT_TeleportUnit(pGame, pOwner, nullptr, tCoord.nX, tCoord.nY, 0, bValidSkill);
         }
     }
     return sub_000000014039FEB0(pGame, pMissile, pTarget);
