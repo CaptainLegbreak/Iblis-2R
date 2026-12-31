@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409845F0",
+ "target": "sub_00000001409845F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_1409843E0::cf2_hint_isValid, callee_1409843E0::cf2_hint_isPairTop, callee_1409843E0::cf2_hintmap_isValid, callee_1409843E0::cf2_hint_isLocked, callee_1409843E0::FT_MulFix, cf2_hintmap_isValid, cf2_hintmask_init, cf2_hintmask_isValid, cf2_setError, cf2_hintmask_setCounts, cf2_hintmask_setAll, cf2_arrstack_size, cf2_hintmask_getMaskPtr, cf2_hint_initZero, cf2_hint_isValid, cf2_hint_isLocked, FT_MulFix, call_1409843E0, cf2_arrstack_getPointer, cf2_hint_isTop, cf2_hint_lock, cf2_hint_init, cf2_hint_isBottom, cf2_hintmap_dump, cf2_arrstack_clear, cf2_hint_isPair, ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, cplusplus_typeof, cf2_arrstack_push, FT_DivFix, cf2_hint_isSynthetic, cf2_hintmask_setNew"
+ ],
+ "functions_verified": [
+  "0x0000000140982380",
+  "0x0000000140982AF0",
+  "0x0000000140983F80",
+  "0x0000000140984080",
+  "0x00000001409843E0",
+  "0x00000001409845F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb9c03bc6123745701f7cc801b0f93f438449188c84f924e38f04291143b3450",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:15:05",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "the bytes match, but it holds a self-store, `(x) = (x)`, which the rules refuse even though it is FreeType's own FT_UNUSED() (docs/handoff/verifier.md, section 5). Write (void)x; there, as the lane 12 FreeType sources do, and resubmit. Take the copyright notice of docs/handoff/lane34c/notice/1409845",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

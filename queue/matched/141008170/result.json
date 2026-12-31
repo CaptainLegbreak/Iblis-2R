@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141008170",
+ "target": "sub_0000000141008170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_141008170::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000141008170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "053f43aefbdecfc858e5e800b63bf8e91cdc1f5863e1ac54f07d808b2f90d9eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:52:06",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

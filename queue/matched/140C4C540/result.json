@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C4C540",
+ "target": "Panel_140C4C540::sub_0000000140C4C540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_1400A60F0, RotateRight_1400A60F0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::Assign, String_1400357E0::Replace, String_1400357E0::Compare, Map_140C4C540::operator[], TextBox_140C4C540::GetText, Less, FindLink, InsertAt, Format"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x00000001400A60F0",
+  "0x0000000140C4C540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ef2ab52d16bea9ad59ad7796bf6e5de42e1c5fd2c66c331d8abfbe085a2a44af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:06:02",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A5CF0",
+ "target": "sub_00000001412A5CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_A2CEF0::Array_A2CEF0, Array_A2CEF0::Array_A2CEF0, Array_A2CEF0::Array_A2CEF0, Array_A2CEF0::Erase, Array_A2CEF0::PopBack, Array_A2CEF0::~Array_A2CEF0, Array_1400E8220::Array_1400E8220, Array_1400E8220::~Array_1400E8220"
+ ],
+ "functions_verified": [
+  "0x00000001412A5CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "774e794d7f4bed8c757e5ff31868ce73eb54ff1d787af09e62fd189c0521c0b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:36:11",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:41:32Z",
+   "released": "2026-12-24 00:09:05Z",
+   "reason": "737 of 733 bytes, one difference: the buffer's address is freed from r13, where it already is, ours loads it again from [rbp-21h] because the buffer's own address went to 0x140121390. Keeping the pointer in a guard gives r13, but then the three tests of the top capacity bit become bt / jl instead of test with a constant in r14. Both loops need > 0, not != 0. An empty loop at every statement and a 300 s walk: nothing",
+   "compiles": 11,
+   "distance": 1003,
+   "last_problem": "sub_00000001412A5CF0: ours is 737 bytes, the original is 733",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

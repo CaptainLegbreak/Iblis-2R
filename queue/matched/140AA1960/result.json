@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AA1960",
+ "target": "Map_140AA1960::sub_0000000140AA1960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Compare, Less"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x0000000140AA1960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "808a783de290ab31f3100e313585cd33b427595f9cc9dabcd7303f78cc461eab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:51:54",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:57:16",
+   "released": "2026-12-20 13:06:26",
+   "reason": "tree insert-position finder: logic right, register allocation / tail sharing differ (orig keeps key in rbp, majors in esi/ebx, y in r11 across loop; shared {..,0} tail). See NOTES for shapes tried.",
+   "compiles": 10,
+   "distance": 1006,
+   "last_problem": "Tree_140AA1960::FindInsertPos: ours is 302 bytes, the original is 294",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

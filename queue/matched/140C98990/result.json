@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C98990",
+ "target": "Set_140C98990::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_1400A60F0, RotateRight_1400A60F0, Less, FindLink, InsertAt"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x00000001400A60F0",
+  "0x0000000140C98990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6703bc2ad19eb27985243055a3a118e614ef1c482298a3ed9d40e641d50228a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:40:18",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:25:11",
+   "released": "2026-12-20 13:31:00",
+   "reason": "one register swap left (result ptr rsi vs slot r14). Needs static noinline 1400A00B0+1400A60F0 (IPRA keeps r8/r11) and c++17. See NOTES.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "Set_140C98990::Insert: ours is 308 bytes, the original is 310",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:14:35Z",
+   "released": "2026-12-21 05:18:11Z",
+   "reason": "handed back after one compile: the best source already has the verified callees in the unit for their registers, so the route I was testing is done; what is left is ordinary register choice inside the function, as the earlier notes describe",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Set_140C98990::Insert: ours is 311 bytes, the original is 310"
+  },
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-25 05:25:45Z",
+   "released": "2026-12-25 05:38:59Z",
+   "reason": "Only a register pair is left (12 places): the original keeps the result's address (rdx) in r14 and the slot in rsi, ours the other way round. The source is the verified sibling 0x1412C5FA0's body with a pair for the result, and has the original's blocks and instructions. Tried: pair classes with every kind of constructor, a result written through a pointer, wrappers, the search and the linking as inline helpers, an empty loop at 104 places, 40 s of fastwalk.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "Tree_140C98990::Insert: ours is 308 bytes, the original is 310"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 07:57:18",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but pInto is set and never used (warning C4189). Without that line the bytes stay equal: I tried it. Take it out and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,112 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140327690",
+ "target": "OBJECTS_PopulateFn2_WaypointShrine",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RollNumber, RollLimited, ExLevelId2, LevelId, GetX, GetY, SetSelectable, GetRegion, GetTables, GetShrineRecord, SetInteractType, SetShrineRecord, SetSubclass, MustSpawnShrine, CannotSpawnShrine, AddHealing, AddShrine"
+ ],
+ "functions_verified": [
+  "0x0000000140327690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x182",
+   "callee": "0x0000000140325DB0",
+   "name": "sub_0000000140325DB0",
+   "argument": 8,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x343",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x369",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x38f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3db",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x401",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5b5c63e121f3ce7dd9e3bfda97da2ee9dda2f9a9c735735b857710f5fa251c7c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:14:21",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:53:41",
+   "released": "2026-12-18 22:55:43",
+   "reason": "Correct complete primary1005/native1013 after four probes; broader row/id/room/level,RNG remainder hoist,force/coordinate phases. Fixed7-slot spawn ABI validated, no argument omissions. First970 draft has mechanical side/cap errors; do not use.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "OBJECTS_PopulateFn2_WaypointShrine: ours is 1047 bytes, the original is 1013",
+   "best": true
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 02:33:15Z",
+   "released": "2026-12-31 02:51:28Z",
+   "reason": "byte-equal, waits for a dropped-argument entry (0x140325DB0 argument 7); see NOTES",
+   "compiles": 6,
+   "distance": 1045,
+   "last_problem": "OBJECTS_PopulateFn2_WaypointShrine: ours is 1083 bytes, the original is 1013"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090D6A0",
+ "target": "sub_000000014090D6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Color_14090D6A0::Color_14090D6A0, TextureDesc_14090D6A0::TextureDesc_14090D6A0, ViewDesc_14090DCC0::ViewDesc_14090DCC0, LevelSize, Max"
+ ],
+ "functions_verified": [
+  "0x000000014090D6A0",
+  "0x000000014090DCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4f70a320d4e5dea5d06eef8ae653b966095d8cdd504ab138efca54af8891b504",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:14:15",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 06:21:24Z",
+   "released": "2026-12-22 06:30:57Z",
+   "reason": "16-bit immediate stores and no zero register across the call (looks size-optimised/cold PGO; opt:s not allowed); layout and order right; see NOTES.md",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014090D6A0: ours is 225 bytes, the original is 227",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

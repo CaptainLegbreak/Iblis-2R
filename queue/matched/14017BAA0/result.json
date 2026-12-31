@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014017BAA0",
+ "target": "sub_000000014017BAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Evaluate, X, Y, Count, Highest, Random, Limited"
+ ],
+ "functions_verified": [
+  "0x000000014017BAA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x334",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x35a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "14a30900a5fed53b95257423e3cadc8cd40f58207531360f01f0525ed6615734",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:19:11",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 19,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:08:27",
+   "released": "2026-12-19 17:13:39",
+   "reason": "Complete Scatter primary; forcedinline real Limited719\u2192864/native874. Literal full64 masked API890, defined whole-state memcpy864, eager coordinate snapshots858. Broad seed/coordinate/GPR phases, all10 actual request slots and source checks retained.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_000000014017BAA0: ours is 878 bytes, the original is 874",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413B2200",
+ "target": "sub_00000001413B2200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeArgument, GetName, Format, MakeArgument, MakeArgument"
+ ],
+ "functions_verified": [
+  "0x00000001413B2200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6254b2e421c420f716894e51e8aca5be84d5a1d4078976e091577690b297455",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:09:53",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

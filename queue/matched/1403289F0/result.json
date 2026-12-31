@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403289F0",
+ "target": "sub_00000001403289F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, OBJECTS_Spawn"
+ ],
+ "functions_verified": [
+  "0x00000001403289F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x244",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x26a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a44af5051311308f5fd7a83e8df50e2cf5f324dc4ac697e1a6457bcb6839fe3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:22:26",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 07:47:12Z",
+   "released": "2026-12-24 08:05:11Z",
+   "reason": "same size, one register pair swapped at the top (bounds x in eax and size y in edx in the image, the other way round in ours) and what follows from it; see NOTES.md",
+   "compiles": 9,
+   "distance": 1006,
+   "last_problem": "sub_00000001403289F0: ours is 653 bytes, the original is 634",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

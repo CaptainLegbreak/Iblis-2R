@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402A4E40",
+ "target": "sub_00000001402A4E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHash_1402A4E40, HashKey_1402A4E40, Equal_1402A4E40"
+ ],
+ "functions_verified": [
+  "0x00000001402A4E40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xed, +0x10c, +0x12b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8e7052cde2d92001d956524e3ec67363ffeea284697567e7ece621dd68cfd44b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:46:04",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:53:43",
+   "released": "2026-12-17 12:03:32",
+   "reason": "Six grounded key/container variants:346 raw325 normalized/native315. BucketRCX+ADD4 vsnativeRAX/LEARCX, hashindexEAX vsECX and strlen alignment/longbranches. Fixed8-byte key/strlen asserts retained; helper return/Begin/arg order inert.",
+   "compiles": 6,
+   "distance": 1031,
+   "last_problem": "sub_00000001402A4E40: ours is 346 bytes, the original is 315",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

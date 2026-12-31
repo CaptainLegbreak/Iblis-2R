@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140749EC0",
+ "target": "sub_0000000140749EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, std::H::?$atomic::compare_exchange_weak, RefCount_140749EC0::AddUse, RefCount_140749EC0::Release, Job_140749EC0::IsRunning, Shared_140749EC0::Shared_140749EC0, Shared_140749EC0::~Shared_140749EC0, IteratorBase_140749EC0::NextBucket, IteratorBase_140749EC0::operator++, Iterator_140749EC0::Iterator_140749EC0, Map_140749EC0::begin, Guard_140749EC0::Guard_140749EC0, Guard_140749EC0::~Guard_140749EC0, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140749EC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23",
+   "callee": "0x0000000140750DD0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "530144b9e555291e03ad91e6e499b79c8fb759613128b6402eeeac919efe0091",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:37:47",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

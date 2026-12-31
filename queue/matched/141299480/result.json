@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141299480",
+ "target": "sub_0000000141299480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::operator=, String_1400357E0::operator+=, String_1400357E0::~String_1400357E0, Assign, UString_1400357E0::?$ArrayIterator::?$ArrayIterator, UString_1400357E0::?$ArrayIterator::operator*, UString_1400357E0::?$ArrayIterator::operator++, UString_1400357E0::?$ArrayIterator::operator!="
+ ],
+ "functions_verified": [
+  "0x0000000141299480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (rbp +0x10 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "60ebaa124fb68cb874b69221273a47303a4cf7a2e3acc77b09e7d3fb312307d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:42:22",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:54:56Z",
+   "released": "2026-12-22 19:02:25Z",
+   "reason": "same length, 75 bytes: rbx/rdi swap and two stack slots swapped; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 75,
+   "last_problem": "sub_0000000141299480: 75 byte(s) differ, first at +0x29: ours bb 0f 00 00 00 00 00 00 / original 8b f1 49 89 7b e0 4d 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

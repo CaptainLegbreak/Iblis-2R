@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140592DA0",
+ "target": "Shown_140592DA0::Collect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ids_140592DA0::PushBack, Name"
+ ],
+ "functions_verified": [
+  "0x0000000140592DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "01ff5b7b058b912fdb39309a149aac32c05a1c4400860355e0cd2738058c80b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:15:33",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

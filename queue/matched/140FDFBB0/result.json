@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FDFBB0",
+ "target": "sub_0000000140FDFBB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Layout_141048020::Data, Stream_140FDFBB0::Stream_140FDFBB0, Stream_140FDFBB0::Stream_140FDFBB0, Kind, Size"
+ ],
+ "functions_verified": [
+  "0x0000000140FDFBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4917a0c062bd16e52ca4cde42c833d3c6b174528bcae2a48a99d63cf90942847",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:27:58",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:54:08",
+   "released": "2026-12-16 23:06:55",
+   "reason": "Bounded source campaign: strongest faithful source and precise opcode/field/register mechanism in NOTES; no compiler flags or verifier changes.",
+   "compiles": 17,
+   "distance": 9,
+   "last_problem": "sub_0000000140FDFBB0: 9 byte(s) differ, first at +0x54: ours 48 8b 0f 8b 54 24 38 48 / original 8b 44 24 38 48 8b 0f 48",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:00:58Z",
+   "released": "2026-12-25 05:02:18Z",
+   "reason": "one instruction: the and of the masked base comes before the owner's store in the original, after it in ours (2). Tried 17 orders and helper forms and eight ways to write the sum; fastwalk got the same 2 with an alias of the output pointer.",
+   "compiles": 2,
+   "distance": 7,
+   "last_problem": "sub_0000000140FDFBB0: 9 byte(s) differ, first at +0x58: ours 89 73 08 48 8b 0f 48 83 / original 48 8b 0f 48 83 e1 f0 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

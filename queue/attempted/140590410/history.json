@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 07:57:18",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the __restrict proof names four wrong addresses. It holds, I checked it, but the calls in 0x140590160 are at 0x14059030F, 0x140590359, 0x1405903A3 and 0x1405903ED (yours are 0x160 lower each: the function's offset was added to the wrong base). Put them right and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

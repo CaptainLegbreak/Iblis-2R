@@ -1,0 +1,99 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140985700",
+ "target": "sub_0000000140985700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cf2_hintmask_isNew, cf2_getWindingMomentum, FT_MulFix, FT_DivFix"
+ ],
+ "functions_verified": [
+  "0x0000000140983F80",
+  "0x0000000140984D30",
+  "0x0000000140984E40",
+  "0x00000001409850E0",
+  "0x0000000140985470",
+  "0x0000000140985700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "35988603aece65bc9d74d51804ab39f58a99470239ada2090ae5b573960841de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:15:05",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 02:56:22",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict still has no evidence that the original had it (a proof from the call sites isn't enough). That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict still has no evidence that the original had it (a proof from the call sites isn't enough). That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:27:24Z",
+   "released": "2026-12-24 03:30:22Z",
+   "reason": "back from the verifier; without __restrict it differs, and __declspec(noalias) on every callee does not replace it. The PCRE ones differ in how get_iterator_parameters and its kind cache *cc",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "sub_0000000140985470: ours is 516 bytes, the original is 648",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 02:06:25Z",
+   "released": "2026-12-25 04:33:42Z",
+   "reason": "equal itself, but it carries 0x140985470 and 0x140984E40, which only match with a refused __restrict. Waits for them.",
+   "compiles": 2,
+   "distance": 1132,
+   "last_problem": "sub_0000000140985470: ours is 516 bytes, the original is 648"
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but only with __restrict without evidence that the original had it, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but it holds a self-store, `(x) = (x)`, which the rules refuse even though it is FreeType's own FT_UNUSED() (docs/handoff/verifier.md, section 5). Write (void)x; there, as the lane 12 FreeType sources do, and resubmit. The __restrict proof holds",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

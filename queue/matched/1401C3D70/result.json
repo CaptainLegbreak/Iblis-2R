@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C3D70",
+ "target": "SKILLDESC_SwitchToFirstWeapon",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_CheckItemFlag, ITEMS_IsUsable, ITEMS_GetBodyLocation, INVENTORY_GetItemFromBodyLoc"
+ ],
+ "functions_verified": [
+  "0x00000001401C3D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c5ece18cb13ea3a846a1591b4d4f9ff9da3394acde927218a7d76e7a19c96453",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:52:02",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-24 01:19:46Z",
+   "released": "2026-12-24 01:30:26Z",
+   "reason": "the weapon check after a failed IsA(other, 45): the original has that block first and repeats the flag tests with the type kept in edx",
+   "compiles": 16,
+   "distance": 1026,
+   "last_problem": "sub_00000001401C3D70: ours is 401 bytes, the original is 474",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

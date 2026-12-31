@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B653E0",
+ "target": "sub_0000000140B653E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): isempty_RL, BZ2_bzCompress, BZ2_bzCompressEnd"
+ ],
+ "functions_verified": [
+  "0x0000000140B653E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4f",
+   "callee": "0x0000000140B63FE0",
+   "name": "sub_0000000140B63FE0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x48",
+   "callee": "0x0000000140B63FE0",
+   "name": "sub_0000000140B63FE0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a8f5042a6e54cfc882e38836da63609a4a3ca1ebcbb275bd9732f759837bbdc4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:14:26",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:09:55Z",
+   "released": "2026-12-27 08:44:00Z",
+   "reason": "equal but for the setup of arguments 2 and 3 of 0x140B63FE0 (BZ2_bzCompressInit), which the link dropped: needs a dropped-argument entry [1],[2] for that callee; filed as equivalent",
+   "compiles": 6,
+   "distance": 1013,
+   "last_problem": "sub_0000000140B653E0: ours is 626 bytes, the original is 613",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

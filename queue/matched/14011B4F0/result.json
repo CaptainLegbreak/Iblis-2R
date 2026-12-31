@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014011B4F0",
+ "target": "Map_14011B4F0::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Text_141311330::begin, Text_141311330::end, UpperText_14011B4F0::UpperText_14011B4F0, UpperText_14011B4F0::~UpperText_14011B4F0, Records_14011B4F0::Records_14011B4F0, Value_14011B4F0::Value_14011B4F0, Value_14011B4F0::~Value_14011B4F0, Pair_14011B4F0::Pair_14011B4F0, Pair_14011B4F0::~Pair_14011B4F0, ??_GPair_14011B4F0@@QEAAPEAXI@Z, Iterator_14011B4F0::Iterator_14011B4F0, Inserted_14011B4F0::Inserted_14011B4F0, Same, Least, HashOf, FindLink, Map_14011B4F0::BucketOf"
+ ],
+ "functions_verified": [
+  "0x000000014011B4F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c6257b7f4b2926e2b25d508e5607dc4c18b22dbe4df7a1329dbe9ecbeed11f60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:46:06",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}

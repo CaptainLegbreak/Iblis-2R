@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090D8B0",
+ "target": "sub_000000014090D8B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Color_14090D6A0::Color_14090D6A0, TextureDesc_14090D6A0::TextureDesc_14090D6A0, ViewDesc_14090DCC0::ViewDesc_14090DCC0, View_14090DCC0::View_14090DCC0, LevelSize, Max, MakeSliceView, Min"
+ ],
+ "functions_verified": [
+  "0x000000014090D8B0",
+  "0x000000014090DCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "725f1715cc9ab4b18266e26830ba1595a465397b5f2fa9a77a087ced2da9fce4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:14:54",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:19:09Z",
+   "released": "2026-12-22 08:36:34Z",
+   "reason": "Near miss in work/14090D8B0/candidate.cpp (300 vs 299 bytes): prologue, format query (pack 4, byte fields 0x1F/0 and 9/0x88 give the immediate word stores), level clamp, frame layout and registers (with a View ctor) all match. Left: the loop's store schedule. The original zeroes View+0x10 with r13 first and View's first 16 bytes with movdqu sharing the desc's xorps zero; ours uses xor eax for +0x10 and movups. _mm_storeu_si128 in the View ctor gives the original's store order and movdqu but LICM hoists the zero into xmm6; a __m128i member gives separate zero regs and swaps rsi/rdi. Callees 14090DCC0/14090DE90 still open.",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_000000014090D8B0: ours is 300 bytes, the original is 299",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 07:57:18"
+}
