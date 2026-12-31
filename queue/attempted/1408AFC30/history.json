@@ -9,5 +9,15 @@
   "distance": 1058,
   "last_problem": "Vector_1408AFC30::InsertGap: ours is 617 bytes, the original is 733",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:53:48Z",
+  "released": "2026-12-31 07:58:17Z",
+  "reason": "the c++17 form with an unused count parameter (as in 0x1404AF7A0 and 0x1404C67F0, both matched) does not settle this one: 653 bytes with a weight class copied through _mm_load_ss, still 115 off; the loops walk a second pointer at +8",
+  "compiles": 1,
+  "distance": 1064,
+  "last_problem": "Vector_1408AFC30::sub_00000001408AFC30: ours is 669 bytes, the original is 733"
  }
 ]
