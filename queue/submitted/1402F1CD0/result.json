@@ -1,0 +1,75 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F1CD0",
+ "target": "sub_00000001402F1CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ItemPosition::ItemPosition, TakeOut, PutIn, <lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>::operator(), <lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>::<lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>, V<lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>::?$ScopeGuard::?$ScopeGuard, V<lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>::?$ScopeGuard::~?$ScopeGuard, V<lambda_5c9cfe40b0624ccb75eb1e2b7dfb4783>::?$ScopeGuard::Dismiss, <lambda_10eaf429d31199a3651d17b8995ee70b>::operator(), <lambda_10eaf429d31199a3651d17b8995ee70b>::<lambda_10eaf429d31199a3651d17b8995ee70b>, V<lambda_10eaf429d31199a3651d17b8995ee70b>::?$ScopeGuard::?$ScopeGuard, V<lambda_10eaf429d31199a3651d17b8995ee70b>::?$ScopeGuard::~?$ScopeGuard, V<lambda_10eaf429d31199a3651d17b8995ee70b>::?$ScopeGuard::Dismiss, <lambda_ff42cc2849c79bf130dd7eaeafa332d6>::operator(), <lambda_ff42cc2849c79bf130dd7eaeafa332d6>::<lambda_ff42cc2849c79bf130dd7eaeafa332d6>, V<lambda_ff42cc2849c79bf130dd7eaeafa332d6>::?$ScopeGuard::?$ScopeGuard, V<lambda_ff42cc2849c79bf130dd7eaeafa332d6>::?$ScopeGuard::~?$ScopeGuard, V<lambda_ff42cc2849c79bf130dd7eaeafa332d6>::?$ScopeGuard::Dismiss, <lambda_05faaa5b36b049c05d867c1883dcd7ed>::operator(), <lambda_05faaa5b36b049c05d867c1883dcd7ed>::<lambda_05faaa5b36b049c05d867c1883dcd7ed>, V<lambda_05faaa5b36b049c05d867c1883dcd7ed>::?$ScopeGuard::?$ScopeGuard, V<lambda_05faaa5b36b049c05d867c1883dcd7ed>::?$ScopeGuard::~?$ScopeGuard, V<lambda_05faaa5b36b049c05d867c1883dcd7ed>::?$ScopeGuard::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001402F1CD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x243",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x269",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x28f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b8fa734b631cba78a181093472fcc31e06919c6b29bde9d69393088ab5aac86d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:30:18",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-24 02:09:03Z",
+   "released": "2026-12-24 02:47:38Z",
+   "reason": "All instructions right; saved registers and the store order of the setup block differ. Original: zero r12, pTaken r13, pGiven r15. Same shape as 0x1402F1F70 (gotos, nResult, undo labels that fall through). noalias on the three callees changes nothing.",
+   "compiles": 21,
+   "distance": 1027,
+   "last_problem": "sub_00000001402F1CD0: ours is 684 bytes, the original is 657",
+   "best": true
+  }
+ ]
+}
