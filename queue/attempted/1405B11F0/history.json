@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Storage_1405B11F0::Emplace: ours is 414 bytes, the original is 413",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:10:34Z",
+  "released": "2026-12-31 12:17:14Z",
+  "reason": "best: tInstances.emplace_back(Record{}) with the default member initialisers: 13 places off, all from one choice: the original loads the vector's end into rcx before the record is built and keeps -1 in eax, ours loads it late into rax. Tried 150 forms (explicit pWhere before the record, member types, noalias, callee body).",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Storage_1405B11F0::Emplace: ours is 426 bytes, the original is 413"
  }
 ]
