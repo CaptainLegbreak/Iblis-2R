@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5B860",
+ "target": "sub_0000000140B5B860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileName"
+ ],
+ "functions_verified": [
+  "0x0000000140B5B860"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x56",
+   "callee": "0x0000000140B5A200",
+   "name": "sub_0000000140B5A200",
+   "argument": 3,
+   "removed": "mov r8d, 0x104",
+   "bytes": "41b804010000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "062ccaae468bbaf3b623a4f63bdd4f5c1f28e9a48666d7cefcfce006c0e349d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:28:53",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:50:09Z",
+   "released": "2026-12-22 09:58:32Z",
+   "reason": "Stack walk to the first kernel32.dll frame. candidate.cpp has the logic and nearly every instruction. Left: (1) 0x140B5A200 never reads its nModuleSize argument (r8) and the original does not set it; it is not in build/ltcg_dropped_args.json, so our mov r8d,0x104 stays (owner entry needed: arg index 2). (2) our build pads the inner basename loop with a 4-byte nop; the original aligns only the outer loop.",
+   "compiles": 3,
+   "distance": 1015,
+   "last_problem": "sub_0000000140B5B860: ours is 247 bytes, the original is 230",
+   "best": true
+  },
+  {
+   "chat": "2r-w4zu",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:42:59Z",
+   "released": "2026-12-27 07:41:14Z",
+   "reason": "best.cpp compares EQUAL, but only by dropping argument 2 of 0x140B5A200, which is not in build/ltcg_dropped_args.json; submit it once the verifier has added that entry",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): dbg_143704250::sub_0000000143704250, dbg_1437042F0::sub_0000000143704250, dbg_1437042F0::sub_00000001437042F0, Call_sub_00000001414E6E40, sub_00000001437042F0, Call_sub_0000000140B5A200, Call_sub_0000000140B5B2D0",
+   "best": true
+  }
+ ]
+}
