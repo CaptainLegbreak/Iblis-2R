@@ -30,5 +30,15 @@
   "distance": 0,
   "last_problem": "sub_0000000140844CC0: ours is 431 bytes, the original is 437",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:13:31Z",
+  "released": "2026-12-31 11:14:27Z",
+  "reason": "as before: the two pointers are read before the allocator call in the image; only a volatile read does it",
+  "compiles": 12,
+  "distance": 0,
+  "last_problem": "sub_0000000140844CC0: ours is 431 bytes, the original is 437"
  }
 ]
