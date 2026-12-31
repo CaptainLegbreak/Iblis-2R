@@ -1,14 +1,14 @@
 {
- "status": "EQUAL",
- "va": "0x0000000140F65760",
- "target": "sub_0000000140F65760",
+ "status": "MATCHED",
+ "va": "0x0000000140F65EE0",
+ "target": "sub_0000000140F65EE0",
  "problems": [
   "bodies not compared (no marker and not used by the target): View::View, View::View, Vec3::Vec3, Vec3::Vec3, Vec4::Vec4, Vec4::xyz, Way::Run, Fill, GetFlags, MakeAxis"
  ],
  "functions_verified": [
   "0x0000000140E84450",
   "0x0000000140E84570",
-  "0x0000000140F65760"
+  "0x0000000140F65EE0"
  ],
  "restored": [],
  "ltcg": [],
@@ -17,16 +17,18 @@
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "7d1b50a4a3144b74615a20d0270cc54a3ad2651d5e6b9e03baafa8a0a5a9c8f8",
+ "source_sha256": "64a0af7572cfd9004ac45229e42b20fa765054d6e05923d6d922ae4158dea1b6",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
  "tls": null,
  "tls_unneeded": null,
- "time": "2026-12-31 07:59:12",
+ "time": "2026-12-31 07:59:45",
  "contributor": "claude",
  "chat": "2r-l31k",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 08:00:27"
 }
