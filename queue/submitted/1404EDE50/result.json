@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404EDE50",
+ "target": "Registry_14051F3D0::EmplaceOrReplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, UComponent_1407C81D0::?$allocator::allocate, UComponent_1407C81D0::?$allocator::max_size, UComponent_1407C81D0::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_1407C81D0::?$vector::push_back, UComponent_1407C81D0::?$vector::max_size, UComponent_1407C81D0::?$vector::capacity, UComponent_1407C81D0::?$vector::operator[], UComponent_1407C81D0::?$vector::_Umove, UComponent_1407C81D0::?$vector::_Umove_if_noexcept, UComponent_1407C81D0::?$vector::_Calculate_growth, UComponent_1407C81D0::?$vector::_Change_array, UComponent_1407C81D0::?$vector::_Orphan_range, UComponent_1407C81D0::?$vector::_Getal, UComponent_1407C81D0::?$vector::_Getal, UComponent_1407C81D0::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_1407C81D0::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Uninitialized_copy, forward, construct, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Pool_14051F3D0::Get, Pool_14051F3D0::Emplace, Pool_14051F3D0::Replace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, min, move, emplace_back, _Emplace_back_with_unused_capacity, _Unfancy, forward, forward, _Get_unwrapped, UComponent_1407C81D0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UComponent_1407C81D0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UComponent_1407C81D0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Emplace_back, ?8W4entity, _Destroy_range, forward, construct, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x00000001404EDE50",
+  "0x0000000140548110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "37ba0d47a9df4b8238d100538bbf406be57714fba1cdfb02f8e43a31a413ef73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:09:25",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:40:23Z",
+   "released": "2026-12-23 04:50:35Z",
+   "reason": "EnTT emplace_or_replace with two 32-byte values and an empty box; ours spills the vectors to the temporary first (frame 0xA0 for 0x90)",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "emplace_or_replace: ours is 535 bytes, the original is 519",
+   "best": true
+  }
+ ]
+}
