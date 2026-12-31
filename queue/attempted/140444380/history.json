@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:29:33Z",
+  "released": "2026-12-31 01:38:13Z",
+  "reason": "two loads on the wrong side of the loop's last test; see NOTES.md",
+  "compiles": 12,
+  "distance": 1005,
+  "last_problem": "sub_0000000140444380: ours is 339 bytes, the original is 330",
+  "best": true
  }
 ]
