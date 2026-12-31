@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140762560",
+ "target": "Map_140762560::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Pair_140762560::Pair_140762560, Pair_140762560::~Pair_140762560, Node_140762560::~Node_140762560, ??_GNode_140762560@@QEAAPEAXI@Z, Iterator_140762560::Iterator_140762560, Inserted_140762560::Inserted_140762560, CompareText, Least, Same, HashOf, FindLink, Map_140762560::BucketOf"
+ ],
+ "functions_verified": [
+  "0x0000000140762560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dfef835764ec528a5f01665c80eaee975d732152a9ecea85be00269ad69ead0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:35:13",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:05:14Z",
+   "released": "2026-12-22 13:21:12Z",
+   "reason": "near miss 419/411: twin of 1401569D0, plus a placement-new null test",
+   "compiles": 5,
+   "distance": 1008,
+   "last_problem": "sub_0000000140762560: ours is 425 bytes, the original is 411",
+   "best": true
+  }
+ ]
+}
