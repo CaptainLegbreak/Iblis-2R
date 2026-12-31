@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402633A0",
+ "target": "sub_00000001402633A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402633A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dc17fae421098981d91cc642648fe52d4cf8029ccd1cd9731d3368abd3a05097",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:36:35",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 8,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 18:52:41",
+   "released": "2026-12-16 19:03:25",
+   "reason": "Collisionrectangle ORmask: normal/D2MOO loops363/314 B vectorized;64-bit countdownguards scalar185 vs158 original. Trueboxfieldorder fixed; no pragma/volatile/flag workaround.",
+   "compiles": 4,
+   "distance": 1027,
+   "last_problem": "sub_00000001402633A0: ours is 192 bytes, the original is 158",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 06:22:34Z",
+   "released": "2026-12-31 06:59:28Z",
+   "reason": "C++17 and unsigned nRight: four instructions left, nSkip as `mov eax,ebx; sub eax,edi; dec eax` where ours has lea of the known difference.",
+   "compiles": 1,
+   "distance": 66,
+   "last_problem": "sub_00000001402633A0: 66 byte(s) differ, first at +0x2e: ours 2b d7 48 63 c8 48 63 c3 / original 48 63 c8 48 63 c3 48 03",
+   "best": true
+  }
+ ]
+}
