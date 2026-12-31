@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E47930",
+ "target": "sub_0000000140E47930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4::Vec4, Vec4::Vec4, operator+, operator*, operator&, ToFloat, operator-, operator^, ToInt, QuickSine::Apply, V1::V1, V1::operator+=, V1::operator-=, V1::operator*=, V1::operator&=, V1::operator^=, operator+, operator-, operator*, operator&, operator^, Whole, Magnitude, Bow, QuickSineLane::Apply, Stream"
+ ],
+ "functions_verified": [
+  "0x0000000140E47930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "167d49dea8e487ed74065f39afefbd8e813fbcb97c1b1e5f00717ce32eeeaa02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:19:42",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
