@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140211440",
+ "target": "sub_0000000140211440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new[], Storage_14006E5A0::Storage_14006E5A0, Listener_14006E4A0::Listener_14006E4A0, Listener_14006E4A0::~Listener_14006E4A0, Listener_14006E4A0::Get, Listener_14006E4A0::operator(), GetAllocator, D2_FREE, D2_DELETE, Grid::Clear, H::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x0000000140211440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2c1222cf67b3242e2c0f80ec5fd07d3e1c6a9dffc37af4949fc0be7aa88cf0d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:59:16",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l37k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 03:45:51Z",
+   "released": "2026-12-24 03:55:22Z",
+   "reason": "one register left: allocator vtable in r9 instead of rax at the room-flags allocation; see NOTES.md",
+   "compiles": 47,
+   "distance": 1001,
+   "last_problem": "sub_0000000140211440+0x152: memset is marked 0x1414E2C00 but the original uses 0x18826b128. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  }
+ ]
+}

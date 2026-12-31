@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Frees a level's build data: tells the listeners, keeps (or drops) each room's flag in a saved array, frees the rooms,
 // the level's room data nodes, its maze, preset or outdoor info by type, and clears the rest; bKeep keeps what a
 // rebuild needs.
@@ -122,6 +123,7 @@ struct Room;
 void sub_0000000140280610(Room*); // 0x140280610
 struct Tail;
 void sub_00000001402B9580(Tail*); // 0x00000001402B9580
+// iblis: differs the same record under this unit's own type name
 struct Owner_1402A0FC0;
 void sub_00000001402A0FC0(Owner_1402A0FC0* owner);   // 0x00000001402A0FC0
 struct PresetUnit
@@ -157,12 +159,14 @@ struct LinkNode_140211440
     char unk0x00[0x10];
     LinkNode_140211440* pNext;              // 0x10
 };
+#pragma pack(push, 4)
 struct Tail_140211440
 {
     unsigned long long aZero[8];            // 0x00
     unsigned long long n40;                 // 0x40
     int n48;                                // 0x48
 };
+#pragma pack(pop)
 struct D2DrlgLevelStrc
 {
     int nDrlgType;                          // 0x000
@@ -183,6 +187,7 @@ struct D2DrlgLevelStrc
     int n200;                               // 0x200
     char unk0x204[4];
     Tail_140211440 tTail;                   // 0x208
+    char unk0x254[0x258 - 0x254];
     int* pRoomFlags;                        // 0x258
 };
 void DRLGOUTDOORS_FreeOutdoorInfo(D2DrlgLevelStrc* pLevel, int bKeepRoomData);   // 0x00000001402AD610
@@ -297,9 +302,7 @@ void sub_0000000140211440(void* pContext, D2DrlgLevelStrc* pLevel, int bKeep)
 
     memset(pLevel->aData, 0, sizeof(pLevel->aData));
     pLevel->n200 = 0;
-    memset(pLevel->tTail.aZero, 0, sizeof(pLevel->tTail.aZero));
-    pLevel->tTail.n40 = 0;
-    pLevel->tTail.n48 = 0;
+    memset(&pLevel->tTail, 0, sizeof(pLevel->tTail));
     if (!tKeep.v && pLevel->p1D8)
     {
         D2_DELETE(pLevel->p1D8);
