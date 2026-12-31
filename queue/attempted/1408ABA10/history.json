@@ -9,5 +9,15 @@
   "distance": 16,
   "last_problem": "sub_00000001408ABA10: 17 byte(s) differ, first at +0x3e: ours 48 8d a8 28 63 01 00 48 / original 4c 8d b0 28 63 01 00 49",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:40:22Z",
+  "released": "2026-12-31 13:08:20Z",
+  "reason": "same swap as 0x1408872F0, see its notes; nothing new here. Near source: docs/handoff/lane38b/1408ABA10.near.cpp",
+  "compiles": 1,
+  "distance": 17,
+  "last_problem": "sub_00000001408ABA10: 17 byte(s) differ, first at +0x3e: ours 48 8d a8 28 63 01 00 48 / original 4c 8d b0 18 63 01 00 49"
  }
 ]
