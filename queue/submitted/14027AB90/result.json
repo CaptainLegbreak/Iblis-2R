@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027AB90",
+ "target": "sub_000000014027AB90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14027B5C0::Release, Array_14027B5C0::Array_14027B5C0, Array_14027B5C0::size, Zones_14027AB90::Zones_14027AB90, Zones_14027AB90::~Zones_14027AB90, TakenZones_14027AB90::TakenZones_14027AB90, TakenZones_14027AB90::~TakenZones_14027AB90, <lambda_a1581cf1e833b47c5fe85042f90d3d9c>::operator(), <lambda_a1581cf1e833b47c5fe85042f90d3d9c>::<lambda_a1581cf1e833b47c5fe85042f90d3d9c>, FindIf"
+ ],
+ "functions_verified": [
+  "0x000000014027AB90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3a9f66e604f5a9bc1b45ae1a788f20dc761b17e526776f954985896a91112d0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:20:17",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": []
+}
