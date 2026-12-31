@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001401B06B0: ours is 174 bytes, the original is 176",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:20:54Z",
+  "released": "2026-12-31 13:23:40Z",
+  "reason": "one thing left: the original clears eax anew for the test of the switch and stores the third zero of the array from it; ours uses edx for all. An array with a bit-field capacity, constructors, memset tried (2r-l34k)",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001401B06B0: ours is 174 bytes, the original is 176"
  }
 ]
