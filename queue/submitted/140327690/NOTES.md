@@ -1,0 +1,1 @@
+2r-l41k, Dec 31: byte-equal once 0x140325DB0's eighth argument (index 7) is in the dropped-arguments table; request of 05:40 in docs/handoff/verifier-requests.md, source in docs/handoff/lane41/waiting/140327690.cpp. Submit that file when the entry is approved.
