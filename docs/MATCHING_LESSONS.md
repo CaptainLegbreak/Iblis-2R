@@ -6998,3 +6998,25 @@ right together. The swap was never the problem; two facts were missing that link
 - **The pair's address as a local** (`Pair* const pPair = &pNew->tPair;`, used for the key everywhere, while the node's destructor runs on the node) fits all of them, whether the original keeps it in a register or folds it.
 - **Two register orders in one family**: write one template for all members, solved ones included, and keep only the choices that fit every solved one. That shows which choices are free and which facts are missing.
 - **A constant argument** (every caller passes the same name): copy the unused parameter into a local, or its home slot isn't free for the spilled bucket.
+
+## Particle samplers and a curve sampler: what a known callee tells, and how to write it (2r-l31k, 2026-12-31)
+
+From 24 functions of the particle library (0x140F61DA0 to 0x140F68230) and the near misses on the way.
+
+- **A callee's body tells more than registers.** With the body of 0x140F609C0 in the unit (`static __declspec(noinline)`, equal to the recorded one) the compiler also knew which locals of the caller that call can't change, and kept two of
+  them in registers across it: 0x140F68230 went from 134 lines off to 48 with no other change. Look for it when the image uses a value after a call that ours reads back from the frame, though its address has been handed out.
+- **How that body is written matters, even when its bytes are the same.** `const Span& tOut = *pOut;` and `tOut.pData` in the body of 0x140F60B80, where I had `pOut->pData`, makes the compiler expect a write to the argument, so the caller
+  reads the fields back after the call as the image does (27 lines off, then 8). If our code forwards a value that the image reads again, vary the callee's text (reference local or pointer), not the caller.
+- **`int i` against an unsigned count** in the particle loops (`for (int i = 1; i < nCount; ++i)`) decided registers and operand order in ten functions where every other form left 5 to 40 lines.
+- **A context pointer read through a reference** (`void* pHeld = p->pContext; void*& pContext = pHeld;`), and **one small struct for the arguments that every call shares** (`struct Way { unsigned nFlags; const View& tOut; const Vec4& tAxis; bool Run(...) const; }`)
+  settled 0x140F63950 and its five twins (22 lines off, then 0).
+- **`alignas(8)` on a small constant whose address is handed out** (`alignas(8) const int nZero = 0;`) where the image gives it eight bytes of the frame (0x140F635A0 and five twins).
+- **The order in which the values are read at the start of an inlined helper** decides whether the compiler reads the common fields once before the branch. The image of 0x140F60530 reads them in each branch: the helper there reads its constant first
+  (`const __m128 v = g; const unsigned nBytes = n * 16; char* p = t.pData + ...`), 165 lines off before, 58 after.
+- **Six products, one order**: a determinant (0x140E88330) was 71 lines off by the order of its six named products alone. All 720 orders take a minute with vary.py, and one was exact.
+- **`if (!t.Empty())` with a member that tests both fields**, after both were read into locals, puts the second read before the first test (0x140F609C0).
+- **An empty array `void* a[3] = { };`** gives `movups` plus one store; the zero of the next local then comes from the same register if that local is declared right after it.
+- **Old near misses marked "the link keeps X in a volatile register"** are worth a new look: put the callee's recorded body in the unit with contrib/known.py, then mend what is left. Eight came out equal that way (0x140F7F0E0, 0x140FB4760, 0x140FD30A0, 0x14065FD50 and others).
+- **`x == 4 | n == 1`** (one bar) for `sete; sete; or`; a float tested for infinity and NaN with `_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)))` keeps the three compares apart, a union merges the first two.
+- **`(int)f` written twice, once named and once in place**, keeps `- x + x` from cancelling (0x14060AE20). **`Move(String(text))`** with the temporary handed straight to the inline move gives it the higher stack slot (0x1407D4CC0).
+- **Bits set and cleared by a flag** (`if (bOn) a[w] |= m; else a[w] &= ~m;`, word first, then mask) give `shl; or` where `a[n >> 5] |= 1 << (n & 31)` gives `bts` (0x14085FE50).
