@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "Registry::Forget: ours is 216 bytes, the original is 217",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 20:58:33Z",
+  "released": "2026-12-31 01:30:17Z",
+  "reason": "matched by lane 31c, source in docs/handoff/lane31c; the verifier said yes, theirs to submit",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "Registry::Forget: 2 byte(s) differ, first at +0x17: ours 28 4c 8b 49 30 49 ff c8 / original 30 4c 8b 49 28 49 ff c8"
  }
 ]
