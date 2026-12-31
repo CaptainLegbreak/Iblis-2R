@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD1DF0",
+ "target": "Sphere_140FD1DF0::Sample",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Matrix_140FD1DF0::Matrix_140FD1DF0, Colors_140FD1DF0::Colors_140FD1DF0, ColorList_140FD1DF0::IsEmpty, Job_140FD1DF0::Job_140FD1DF0"
+ ],
+ "functions_verified": [
+  "0x0000000140FD1DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "63419b38188fc2472ae65a39b16a25c9b9fc5538bb8f9b6e388a14b75a1ba0f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:54:41",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
