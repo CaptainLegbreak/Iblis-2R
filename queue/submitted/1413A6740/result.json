@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A6740",
+ "target": "sub_00000001413A6740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToLowerAscii"
+ ],
+ "functions_verified": [
+  "0x00000001413A6740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3d37e02adb63275561f2b21f6bae32ee62589dca51d99f473b0bf1ab33387cd4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:41:44",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:33:14",
+   "released": "2026-12-14 13:40:18",
+   "reason": "loop induction merge and tail block layout from the original optimizer; shape otherwise matches",
+   "compiles": 10,
+   "distance": 103,
+   "last_problem": "sub_00000001413A6740: 103 byte(s) differ, first at +0x2: ours d1 48 85 c9 75 05 48 85 / original d9 48 85 c9 75 05 48 85",
+   "best": true
+  }
+ ]
+}
