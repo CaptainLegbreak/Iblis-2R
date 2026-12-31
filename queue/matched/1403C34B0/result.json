@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C34B0",
+ "target": "sub_00000001403C34B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ItemPosition::ItemPosition, ItemPosition::ItemPosition, PositionArray::back, PositionArray::push_back, ItemIdArray::reserve, ItemIdArray::push_back, UD2TradeItemStrc::?$TradeArray::begin, UD2TradeItemStrc::?$TradeArray::end, UD2TradeWantedStrc::?$TradeArray::begin, UD2TradeWantedStrc::?$TradeArray::end, UD2TradePlaceStrc::?$TradeArray::begin, UD2TradePlaceStrc::?$TradeArray::end, SUNIT_GetServerUnit, ITEMS_GetInvPage, ITEMS_GetBodyLoc, UNITS_GetXPosition, UNITS_GetYPosition, GridPosition::GridPosition, BodyPosition::BodyPosition, BeltPosition::BeltPosition"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403C34B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x80f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x835",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "da03fbc2a8291b0d5f939da7cef49955a9bf2684c89b6bd137105228978fdc0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:00:29",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 01:15:23",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but only the empty loop in GridPosition is needed: without the ones in BodyPosition and BeltPosition the bytes stay equal. Take those two out and resubmit",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

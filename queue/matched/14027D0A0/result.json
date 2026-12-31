@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027D0A0",
+ "target": "ReadZone::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, JsonValue::End, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, GetObject, HashText, Text_140279A90::~Text_140279A90, ReadModes, ZoneIds::begin, ZoneIds::end, ZoneIds::PushBack, FindId"
+ ],
+ "functions_verified": [
+  "0x000000014027D0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d49b0eb3ad400c48239bd5cbaec6aca56e3cf0ee1ea10323824a8487e156305",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:07:28",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

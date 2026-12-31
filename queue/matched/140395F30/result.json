@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140395F30",
+ "target": "sub_0000000140395F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_GetUnitStat, SetStat"
+ ],
+ "functions_verified": [
+  "0x0000000140395F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "720b5307363a8a4e5626e34f2a541c2bf813a5949d590e77c2d42602dbe6cccf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:04:03",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:38:22",
+   "released": "2026-12-20 02:44:57",
+   "reason": "only the empty starter compiled. Calls PLAYERPETS_IteratePets (0x140319DF0): declare its 5th bool arg; LTCG dropped its setup and match.py now removes it (build/ltcg_dropped_args.json). See 0x14046C960/0x1404663C0 for the search-context shapes",
+   "compiles": 1,
+   "distance": 1599,
+   "last_problem": "sub_0000000140395F30: ours is 3 bytes, the original is 602",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

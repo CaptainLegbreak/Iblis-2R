@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046C440",
+ "target": "sub_000000014046C440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AiPetEntryVector::AiPetEntryVector, AiPetEntryVector::~AiPetEntryVector, AiPetParams::AiPetParams, AiPetParams::~AiPetParams, MONSTERS_GetData, MONSTERS_ClearLastTarget, Square, Clamp"
+ ],
+ "functions_verified": [
+  "0x000000014046C440"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30b",
+   "callee": "0x0000000140319DF0",
+   "name": "PLAYERPETS_IteratePets",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dd182e806590c26b33bc4f33bc483fb8fb7cb2a71b96f476478cc0d127d70406",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:06:51",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:38:22",
+   "released": "2026-12-20 02:45:13",
+   "reason": "only the empty starter compiled. Calls PLAYERPETS_IteratePets (0x140319DF0): declare its 5th bool arg; LTCG dropped its setup and match.py now removes it (build/ltcg_dropped_args.json). See 0x14046C960/0x1404663C0 for the search-context shapes",
+   "compiles": 1,
+   "distance": 1815,
+   "last_problem": "sub_000000014046C440: ours is 3 bytes, the original is 818",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

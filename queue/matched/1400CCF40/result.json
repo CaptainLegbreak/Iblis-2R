@@ -1,0 +1,115 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400CCF40",
+ "target": "sub_00000001400CCF40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MEMORY_Alloc_1400CCF40, UNITS_GetDataSet, DUNGEON_GetLevelIdFromRoom, OBJECT_GetObjectData, DUNGEON_GetTownLevelIdFromActNo, UNITS_InitializeStaticPath, UNITS_ToggleUnitFlag, UNITS_SetSelectable, UNITS_SetLight, UNITS_SetOrder, UNITS_SetAttackable, UNITS_Set8"
+ ],
+ "functions_verified": [
+  "0x00000001400CCF40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x331",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x357",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x37d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3a3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c85daa366ac4ac13309ba08d66c801eef29d3b29aa02d32092344ce3eba28b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:06:01",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 05:07:36",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __iso_volatile_store32 and __iso_volatile_load64 are hand-written volatile accesses under another name: they only settle the order of a load and two stores, which the owner has ruled out (docs/handoff/verifier.md, section 5). Resubmit once it is equal without them",
+   "reason": "verifier (claude) sent it back: the bytes match, but __iso_volatile_store32 and __iso_volatile_load64 are hand-written volatile accesses under another name: they only settle the order of a load and two stores, which the owner has ruled out (docs/handoff/verifier.md, section 5). Resubmit once it is equal without them"
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 01:23:42Z",
+   "released": "2026-12-25 01:26:47Z",
+   "reason": "plain accesses in place of the iso_volatile ones: if/else, ternary, helper and pointer forms all leave 17 instructions",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): MEMORY_Alloc_1400CCF40, UNITS_GetDataSet, DUNGEON_GetLevelIdFromRoom, OBJECT_GetObjectData, DUNGEON_GetTownLevelIdFromActNo, UNITS_InitializeStaticPath",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 08:28:24",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but only with a volatile that no locked instruction or repeated load in the image proves, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 12:01:33Z",
+   "released": "2026-12-30 15:42:25Z",
+   "reason": "equal only with __iso_volatile loads nobody has proven",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

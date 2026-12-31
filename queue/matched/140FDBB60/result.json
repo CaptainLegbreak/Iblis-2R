@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FDBB60",
+ "target": "sub_0000000140FDBB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Floats_140FF6480::Floats_140FF6480, FirstOf, SinCosTurns"
+ ],
+ "functions_verified": [
+  "0x0000000140FDBB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50a915b03dc72eafa30744bf0518859cf043b135c6ded0e55a952b50b357aed0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:17:49",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}

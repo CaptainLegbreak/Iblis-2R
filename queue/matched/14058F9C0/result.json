@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014058F9C0",
+ "target": "sub_000000014058F9C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue_140675930::MemberEnd, JsonValue_140675930::Members, JsonValue_140675930::begin, JsonValue_140675930::end, JsonIterator_14058F9C0::JsonIterator_14058F9C0, JsonIterator_14058F9C0::operator->, JsonIterator_14058F9C0::operator!=, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::MemberEnd, Find, End, IntHashSet_140138740::Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014058F9C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "84e4e5ec9c975e9d7e1bfb0825f689126ec180f3bd15d87a78be5040e671fc5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:00:19",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 02:19:19"
+}
