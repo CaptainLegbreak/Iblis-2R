@@ -1,9 +1,9 @@
-struct Settings_1405FA7A0
+struct UI
 {
     char pad00[0xB9];
-    bool bOption;                       // 0xB9
+    bool bEnabled;                       // 0xB9
 };
-extern Settings_1405FA7A0* g_0000000141E076A8;   // 0x0000000141E076A8
+extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
 extern float g_0000000141DEF328;   // 0x0000000141DEF328
 
 struct Widget_1405FA7A0
@@ -39,22 +39,30 @@ struct Panel_1405FA7A0
     char padE48[0x40];
     bool abActive[8];                   // 0xE88
 
-    Slot_1405FA7A0 sub_00000001405FA7A0(void* pInput);
+// The input, handed over as one pointer by value.
+struct InputRef_1405FA7A0
+{
+    void* p;                             // 0x00
+};
+
+    Slot_1405FA7A0 sub_00000001405FA7A0(InputRef_1405FA7A0 tInput);
 };
 
 __forceinline bool UseFirst_1405FA7A0()
 {
-    Settings_1405FA7A0* pSettings = g_0000000141E076A8;
-    return pSettings ? pSettings->bOption : g_0000000141DEF328 > 0.0f;
+    UI* pSettings = g_0000000141E076A8;
+    if (pSettings)
+        return pSettings->bEnabled;
+    return g_0000000141DEF328 > 0.0f;
 }
 
 // Offers the input to each active slot (its widget, or the alternate when the widget lacks the current
 // layout's part) and returns the first slot that takes it.
 // 0x00000001405FA7A0
-Slot_1405FA7A0 Panel_1405FA7A0::sub_00000001405FA7A0(void* pInput)
+Slot_1405FA7A0 Panel_1405FA7A0::sub_00000001405FA7A0(InputRef_1405FA7A0 tInput)
 {
-    Slot_1405FA7A0 tResult;
-    *(long long*)&tResult = -1;
+    void* const pInput = tInput.p;
+    Slot_1405FA7A0 tResult = {-1, -1};
     for (int i = 0; i < nCount; ++i)
     {
         if (!abActive[i])
