@@ -240686,6 +240686,36 @@
 "source": "definition in 0x0000000140C685F0",
 "text": "Inserted_140C685F0 Map_140C685F0::Emplace(const char* pName, void* const& pNewValue);"
 },
+"0x0000000140C687B0": {
+"name": "Map_140C687B0::Emplace",
+"proto": "Inserted_140C687B0(char const*,void*const&)",
+"source": "definition in 0x0000000140C687B0",
+"text": "Inserted_140C687B0 Map_140C687B0::Emplace(const char* pName, void* const& pNewValue);"
+},
+"0x0000000140C68950": {
+"name": "Map_140C68950::Emplace",
+"proto": "Inserted_140C68950(char const*,void*const&)",
+"source": "definition in 0x0000000140C68950",
+"text": "Inserted_140C68950 Map_140C68950::Emplace(const char* pName, void* const& pNewValue);"
+},
+"0x0000000140C68AF0": {
+"name": "Map_140C68AF0::Emplace",
+"proto": "Inserted_140C68AF0(char const*,void*const&)",
+"source": "definition in 0x0000000140C68AF0",
+"text": "Inserted_140C68AF0 Map_140C68AF0::Emplace(const char* pName, void* const& pNewValue);"
+},
+"0x0000000140C68C90": {
+"name": "Map_140C68C90::Emplace",
+"proto": "Inserted_140C68C90(char const*,void*const&)",
+"source": "definition in 0x0000000140C68C90",
+"text": "Inserted_140C68C90 Map_140C68C90::Emplace(const char* pName, void* const& pNewValue);"
+},
+"0x0000000140C68E30": {
+"name": "Map_140C68E30::Emplace",
+"proto": "Inserted_140C68E30(char const*,void*const&)",
+"source": "definition in 0x0000000140C68E30",
+"text": "Inserted_140C68E30 Map_140C68E30::Emplace(const char* pName, void* const& pNewValue);"
+},
 "0x0000000140C68FD0": {
 "name": "sub_0000000140C68FD0",
 "proto": "void**(void*,void**)",
