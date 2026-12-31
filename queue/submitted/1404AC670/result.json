@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404AC670",
+ "target": "Names_1404AC670::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Function_1404D62D0::Function_1404D62D0, Function_1404D62D0::~Function_1404D62D0, Request_1404D62D0::Request_1404D62D0, Request_1404D62D0::~Request_1404D62D0, Object_0000000140755B80::~Object_0000000140755B80, JsonValue::IsString, JsonValue::GetString, It::It, It::It, It::operator!=, It::operator->, MemberEnd, Vector_1404AFA40::Reserve, Vector_1404AFA40::EmplaceBack, String_1404ABB60::String_1404ABB60, String_1404ABB60::~String_1404ABB60, GetMissileName, Copy, Value, Value"
+ ],
+ "functions_verified": [
+  "0x00000001404AC670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f5ea06c986a38499ed468c5aa555f43a31947c04425c5f2d4c2f2276cf0243f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:25:10",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}
