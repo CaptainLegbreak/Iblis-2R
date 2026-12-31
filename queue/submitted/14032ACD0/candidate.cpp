@@ -96,16 +96,25 @@ struct D2CoordStrc
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 // noalias (non-original): the link knew that neither keeps the addresses it gets
 __declspec(noalias) D2ActiveRoomStrc* sub_000000014029DD30(unsigned char nVersion, D2DrlgRoomStrc* pRoom, int nClassId, int* pTileId, D2LvlWarpTxt** ppWarp);   // 0x000000014029DD30
+// iblis: differs the same object under the type this unit uses
+// noalias: the link had this function's body and knew what it can touch
 __declspec(noalias) D2ActiveRoomStrc* COLLISION_GetFreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, D2CoordStrc* pField, int nSize, unsigned int nMask, unsigned int nFieldMask, int nArg7, int nMaxDistance, int nArg9);   // 0x0000000140265040
+// iblis: differs the same object under the type this unit uses
 int sub_0000000140237600(D2UnitStrc* pUnit);   // 0x0000000140237600
 int sub_00000001402376B0(D2UnitStrc* pUnit);   // 0x00000001402376B0
 int sub_0000000140320B50(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nSourceLevel, int nTargetLevel);   // 0x0000000140320B50
 int SUNIT_TeleportUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
+// iblis: differs the same object under the type this unit uses
 int sub_0000000140334450(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, void* pArg4, int nArg5);   // 0x0000000140334450
+// iblis: differs the same object under the type this unit uses
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 void sub_0000000140334AA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, int nX, int nY);   // 0x0000000140334AA0
+// iblis: differs the same object under the type this unit uses
 int sub_000000014023A4B0(D2UnitStrc* pUnit);   // 0x000000014023A4B0
-void sub_000000014030E370(D2ClientStrc* pClient, int pUnused, unsigned char nUnitType, int nUnitId, unsigned char n6, unsigned short nX, unsigned short nY, unsigned char nB, unsigned char nLife);   // 0x000000014030E370
+// The packet number (0x0D in the Debug build) is never read and the link dropped it; an empty object stands for it.
+struct Unused {};
+void sub_000000014030E370(D2ClientStrc* pClient, Unused tUnused, unsigned char nUnitType, int nUnitId, unsigned char n6, unsigned short nX, unsigned short nY, unsigned char nB, unsigned char nLife);   // 0x000000014030E370
+// iblis: differs the same object under the type this unit uses
 
 __forceinline int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
@@ -119,11 +128,10 @@ __forceinline int UNITS_GetXPosition(D2UnitStrc* pUnit)
     case 4:
     case 5:
         return pUnit->pStaticPath->nXPos;
-    default:
-        if (pUnit->pPath)
-            return pUnit->pPath->nXPos;
-        return 0;
     }
+    if (pUnit->pPath)
+        return pUnit->pPath->nXPos;
+    return 0;
 }
 __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 {
@@ -133,11 +141,10 @@ __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     case 4:
     case 5:
         return pUnit->pStaticPath->nYPos;
-    default:
-        if (pUnit->pPath)
-            return pUnit->pPath->nYPos;
-        return 0;
     }
+    if (pUnit->pPath)
+        return pUnit->pPath->nYPos;
+    return 0;
 }
 __forceinline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
 {
@@ -150,9 +157,13 @@ __forceinline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
     }
     return pUnit->width;
 }
-__forceinline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
+inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
-    return pRoom->data->pLevel->nLevelId;
+    int nLevelId = 0;
+    if (pRoom)
+        nLevelId = pRoom->data->pLevel->nLevelId;
+    return nLevelId;
+
 }
 __forceinline D2ClientStrc* SUNIT_GetClientFromPlayer(D2UnitStrc* pPlayer)
 {
@@ -196,6 +207,20 @@ __forceinline void PLRMODE_ChangeMode(D2GameStrc* pGame, D2UnitStrc* pUnit, int 
 }
 
 __forceinline const int& LevelRef(D2ActiveRoomStrc* pRoom) { return pRoom->data->pLevel->nLevelId; }
+__forceinline int UNITS_GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+
+}
+__forceinline int SUNIT_GetUnitId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwUnitId;
+
+}
 // Takes a player through a warp: finds the tile at its other end, asks the quests when it leads to one of their levels, puts
 // the player beside it and has them walk out of it.
 // 0x000000014032ACD0
@@ -217,7 +242,7 @@ void sub_000000014032ACD0(D2GameStrc* ptGame, D2UnitStrc* hTarget, D2UnitStrc* p
     D2ActiveRoomStrc* pFreeRoom = COLLISION_GetFreeCoordinatesImpl(pTargetRoom, &tCoord, nullptr, UNITS_GetUnitSizeX(hTarget), 0x1C09, 0x1C09, 1, 50, 1);
     if (!pFreeRoom)
         return;
-    const int& nSourceLevel = LevelRef(pRoom); const int& nTargetLevel = LevelRef(pFreeRoom);
+    const int nSourceLevel = DUNGEON_GetLevelIdFromRoom(pRoom); const int nTargetLevel = DUNGEON_GetLevelIdFromRoom(pFreeRoom);
     if (nTargetLevel == 0x49 || nTargetLevel == 0x80 || nTargetLevel == 0x84 || nTargetLevel == 0x76 || nTargetLevel == 0x64)
     {
         if (sub_0000000140320B50(ptGame, hTarget, nSourceLevel, nTargetLevel))
@@ -232,5 +257,8 @@ void sub_000000014032ACD0(D2GameStrc* ptGame, D2UnitStrc* hTarget, D2UnitStrc* p
     nY += pWarp->nExitWalkY;
     PLRMODE_ChangeMode(ptGame, hTarget, 2, nX, nY);
     
-    sub_000000014030E370(pClient, 0, (unsigned char)hTarget->dwUnitType, hTarget->dwUnitId, 1, (unsigned short)nX, (unsigned short)nY, 0, (unsigned char)sub_000000014023A4B0(hTarget));
+    const unsigned char nLife = (unsigned char)sub_000000014023A4B0(hTarget);
+    const int nUnitId = SUNIT_GetUnitId(hTarget);
+    const unsigned char nUnitType = (unsigned char)UNITS_GetUnitType(hTarget);
+    sub_000000014030E370(pClient, Unused(), nUnitType, nUnitId, 1, (unsigned short)nX, (unsigned short)nY, 0, nLife);
 }

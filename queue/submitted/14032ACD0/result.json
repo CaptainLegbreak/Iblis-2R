@@ -1,0 +1,101 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014032ACD0",
+ "target": "sub_000000014032ACD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetClassId, UNITS_GetXPosition, UNITS_GetYPosition, UNITS_GetUnitSizeX, DUNGEON_GetLevelIdFromRoom, SUNIT_GetClientFromPlayer, DUNGEON_GetWarpDestination, SUNIT_IsUsingSkill, PLRMODE_ChangeMode, UNITS_GetUnitType, SUNIT_GetUnitId"
+ ],
+ "functions_verified": [
+  "0x000000014032ACD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x31c",
+   "callee": "0x000000014030E370",
+   "name": "sub_000000014030E370",
+   "argument": 2,
+   "removed": "movzx edx, byte ptr [rsp + 0x80]",
+   "bytes": "0fb6942480000000"
+  },
+  {
+   "at": "+0x36c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x392",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3de",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x404",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "45f21b45daae1314a53f7c4725f080414f4c58ae60967a0a54a7125432137f46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:22:54",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:28:15Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:28:39Z",
+   "released": "2026-12-28 05:32:44Z",
+   "reason": "one instruction left: the dropped rdx of 0x14030E370, a callee with stack arguments, which regargs.py refuses",
+   "compiles": 9,
+   "distance": 1018,
+   "last_problem": "sub_000000014032ACD0: ours is 1052 bytes, the original is 1015",
+   "best": true
+  }
+ ]
+}
