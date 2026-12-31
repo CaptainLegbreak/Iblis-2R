@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:05:55Z",
+  "released": "2026-12-31 02:31:36Z",
+  "reason": "two register moves before the call of 0x140320CD0 are the other way round; see NOTES",
+  "compiles": 20,
+  "distance": 1031,
+  "last_problem": "sub_00000001403E8980: ours is 559 bytes, the original is 528"
  }
 ]
