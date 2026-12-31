@@ -88,6 +88,9 @@ __forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
 
 __forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
 {
+    D2_ASSERT(pUnit);
+    if (!pUnit)
+        return 0;
     switch (pUnit->dwUnitType)
     {
     case 2:
@@ -101,18 +104,21 @@ __forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
 
 
 
-void* GetSkill(unsigned char,int); // 0x0000000140067390
+struct Record_1401B7560;
+Record_1401B7560* GetSkill(unsigned char,int); // 0x0000000140067390
 void Validate(D2GameStrc*,D2UnitStrc*); // 0x000000014032D070
 // iblis: differs actual SUnit718/754 uses both ordinary game and unit inputs.
 D2UnitStrc* Create(D2GameStrc*,D2MissileStrc*); // 0x00000001403AEEA0
-struct Tables{char gap[0x1160];int count;};struct Slot{Tables*t;void*unused;};
+struct Tables{char gap[0x1128];int count;};struct Slot{Tables*t;void*unused;};
 extern Slot g_aDataTables[4]; // 0x0000000141D259C0
 // iblis: differs actual DWORD missilecount1160 within canonical sixteen-byte slots.
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->count;}
 inline D2UnitStrc* Target(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;auto word=(unsigned long long)p->target;return (D2UnitStrc*)(word!=(unsigned long long)u?word:0);}
 // Non-original Win64 identity view preserves ordinary target pointer equality, no tags/extra accesses.
-__forceinline int Abs(int x){return x<0?-x:x;}
+extern "C" int __cdecl abs(int);
+#define Abs abs
+
 // Full primary SkillMonst1098 GargoyleTrap; supported ordinary CLIENTS getters and actual target-validation wrapper.
 // 0x000000014042C5F0
-int SKILLS_SrvDo093_GargoyleTrap(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto row=(const D2SkillsTxt*)GetSkill(g->nItemsTxtVersion,skill);if(!row)return 0;const int missile=row->wSrvMissileA;if(missile<0||missile>=Count(g->nItemsTxtVersion))return 0;if(u)u->flags|=0x40;auto target=Target(g,u);if(!target)return 0;const int tx=CLIENTS_GetUnitX(target),ty=CLIENTS_GetUnitY(target),ux=CLIENTS_GetUnitX(u),uy=CLIENTS_GetUnitY(u);int y=ty,x=tx,i=4;if(Abs(tx-ux)<Abs(ty-uy)){x=ux;do{if(x>tx)--x;else if(x<tx)++x;}while(--i>0);}else{y=uy;do{if(y>ty)--y;else if(y<ty)++y;}while(--i>0);}D2MissileStrc m={};m.pOwner=u;const int dx=x-ux,dy=y-uy;m.nX=ux+dx/6-1;m.nY=uy+dy/6-1;m.nSkill=skill;m.dwFlags=3;m.nTargetX=dx;m.nTargetY=dy;m.nSkillLevel=level;m.nMissile=missile;Create(g,&m);return 1;}
+int SKILLS_SrvDo093_GargoyleTrap(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto row=(const D2SkillsTxt*)GetSkill(g->nItemsTxtVersion,skill);if(!row)return 0;const int missile=row->wSrvMissileA;if(missile<0||missile>=Count(g->nItemsTxtVersion))return 0;if(u)u->flags|=0x40;auto target=Target(g,u);if(!target)return 0;const int tx=CLIENTS_GetUnitX(target),ty=CLIENTS_GetUnitY(target),ux=CLIENTS_GetUnitX(u),uy=CLIENTS_GetUnitY(u);int x=tx,y=ty,i=4;if(Abs(tx-ux)<Abs(ty-uy)){x=ux;do{if(x>tx)--x;else if(x<tx)++x;}while(--i>0);}else{y=uy;do{if(y>ty)--y;else if(y<ty)++y;}while(--i>0);}D2MissileStrc m={};const int dx=x-ux,dy=y-uy;m.dwFlags=3;m.pOwner=u;m.nX=ux+dx/6-1;m.nY=uy+dy/6-1;m.nTargetX=dx;m.nTargetY=dy;m.nSkill=skill;m.nSkillLevel=level;m.nMissile=missile;Create(g,&m);return 1;}
 
