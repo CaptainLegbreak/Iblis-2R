@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F2A7F0",
+ "target": "Control_140F2A6F0::sub_0000000140F2A7F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, Handle_0000000140F2B910::~Handle_0000000140F2B910, LoadFlags::LoadFlags, Control_140F2A6F0::GetHandler, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F2A7F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x96",
+   "callee": "0x0000000140F2B910",
+   "name": "sub_0000000140F2B910",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "330fba0e4c44a661680cadafde5063c18169c6a54e0d28f0e8691dcace9e5fd3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:36:51",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-30 05:37:16Z",
+   "released": "2026-12-30 05:40:49Z",
+   "reason": "Equal but for our xor r9d,r9d: waits for the dropped-argument entry 0x140F2B910:3, asked for in verifier-requests.md on Dec 30. Submit as it stands once the entry is there.",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Control_140F2A6F0::sub_0000000140F2A7F0: ours is 345 bytes, the original is 342",
+   "best": true
+  }
+ ]
+}

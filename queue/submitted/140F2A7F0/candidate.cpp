@@ -10,7 +10,7 @@ void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
 // A bound call: an object and the function to call with it.
 struct Delegate_1408D2B50
 {
-    void* pObject;                          // 0x00
+    void* pOwner;                           // 0x00
     void (*pfnCall)(void*);                 // 0x08
 };
 struct Event_1408D2B50
@@ -22,12 +22,13 @@ struct Event_1408D2B50
     int nRemoved;                           // 0x14
 };
 Event_1408D2B50* sub_00000001408D2B50(Event_1408D2B50* pThis, const Delegate_1408D2B50* pHandler);   // 0x00000001408D2B50
-Event_1408D2B50* sub_00000001408D2A70(Event_1408D2B50* pThis, const Delegate_1408D2B50* pHandler);   // 0x00000001408D2A70
+struct Delegate_140F319A0;
+void sub_00000001408D2A70(void* pThis, Delegate_140F319A0* pHandler);   // 0x00000001408D2A70
 
 struct Shared_0000000140F2B910
 {
     virtual void Destroy(int nFlags);
-    std::atomic<int> nRefs;                  // 0x08
+    std::atomic<int> nRefs;                  // 0x08 (the release below is a lock xadd)
     char a0c[0x28 - 0x0c];
     Event_1408D2B50 tChanged;               // 0x28
     char a40[0x58 - 0x40];
@@ -72,6 +73,7 @@ struct Control_140F2A6F0;
 void sub_0000000140F2AFB0(Control_140F2A6F0* pControl, bool bLoaded);   // 0x0000000140F2AFB0
 // iblis: differs the second argument is one byte: this caller sets only its low byte
 void sub_0000000140F2A950(void* pObject);   // 0x0000000140F2A950
+// iblis: differs called through a listener, which passes the object it was bound with
 
 struct LoadFlags
 {
@@ -93,7 +95,7 @@ struct Control_140F2A6F0
     {
         Delegate_1408D2B50 tHandler;
         tHandler.pfnCall = sub_0000000140F2A950;
-        tHandler.pObject = sub_00000001402DCFB0(this);
+        tHandler.pOwner = sub_00000001402DCFB0(this);
         return tHandler;
     }
     bool sub_0000000140F2A7F0();
@@ -105,11 +107,11 @@ bool Control_140F2A6F0::sub_0000000140F2A7F0()
 {
     if (Shared_0000000140F2B910* const pOld = tAsset.pObject)
     {
-        sub_00000001408D2A70(&pOld->tChanged, &GetHandler());
-        sub_00000001408D2A70(&tAsset.pObject->tReloaded, &GetHandler());
+        sub_00000001408D2A70(&pOld->tChanged, reinterpret_cast<Delegate_140F319A0*>(&GetHandler()));
+        sub_00000001408D2A70(&tAsset.pObject->tReloaded, reinterpret_cast<Delegate_140F319A0*>(&GetHandler()));
     }
-        // The original doesn't set the second argument, which the callee overwrites; what its source passes isn't known.
-        sub_0000000140F2B650(reinterpret_cast<Value_140F2B650*>(&tAsset),
+    // The original doesn't set the bFlag argument, which the callee never reads; what its source passes isn't known.
+    sub_0000000140F2B650(reinterpret_cast<Value_140F2B650*>(&tAsset),
                              reinterpret_cast<const Value_140F2B650*>(&static_cast<const Handle_0000000140F2B910&>(
                                  pContext->GetRegistry()->sub_0000000140F2B910(
                                      tSource, false, const_cast<LoadFlags*>(&static_cast<const LoadFlags&>(LoadFlags{ false, true }))))));
