@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C685F0",
+ "target": "Map_140C685F0::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Pair_140C685F0::Pair_140C685F0, Pair_140C685F0::~Pair_140C685F0, Node_140C685F0::~Node_140C685F0, ??_GNode_140C685F0@@QEAAPEAXI@Z, Iterator_140C685F0::Iterator_140C685F0, Inserted_140C685F0::Inserted_140C685F0, CompareText, Least, Same, HashOf, FindLink, Map_140C685F0::BucketOf"
+ ],
+ "functions_verified": [
+  "0x0000000140C685F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50c6db24818e6748044cd805661335dbfbdfbdce82d6cb30334c42b2b38ec2ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:34:43",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-22 22:01:59Z",
+   "released": "2026-12-22 22:21:01Z",
+   "reason": "same shape and block order; registers differ (this is in rdi and the value in rsi in the original, ours r15 and rdi) and the allocator call loads rcx first; tried 60 spellings of the bucket, link walk, compare and result. 0x140C33B80 is the matched int-key sibling.",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Map_140C685F0::sub_0000000140C685F0: ours is 445 bytes, the original is 448",
+   "best": true
+  }
+ ]
+}
