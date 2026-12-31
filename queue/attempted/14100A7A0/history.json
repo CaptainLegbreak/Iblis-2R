@@ -9,5 +9,16 @@
   "distance": 1251,
   "last_problem": "sub_000000014100A7A0: ours is 3 bytes, the original is 254",
   "best": true
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:31:29Z",
+  "released": "2026-12-31 12:42:31Z",
+  "reason": "Text lookup with probing. With 0x140774530's body in the unit (contrib/known.py) and a labelled self-store `const_cast<...>(pA)->nFlags = pA->nFlags;` at the top of its first branch (the body stays equal at its own address), 16 instructions are left: the original keeps the two \"return invalid\" blocks apart (ours merges them) and has `dec ebp` after the load of the slots with `mov r10d,ebp; and r10d,eax`. Tried about 250 shapes (inline finders, one result, two results, index class with copy constructor, bool finder with out index).",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "Table_14100A7A0::sub_000000014100A7A0: ours is 238 bytes, the original is 254",
+  "best": true
  }
 ]
