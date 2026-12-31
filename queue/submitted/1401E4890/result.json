@@ -1,0 +1,88 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E4890",
+ "target": "sub_00000001401E4890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPanel"
+ ],
+ "functions_verified": [
+  "0x00000001401E4890"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x52",
+   "callee": "0x00000001401E4920",
+   "name": "sub_00000001401E4920",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x65",
+   "callee": "0x00000001401E4920",
+   "name": "sub_00000001401E4920",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x73",
+   "callee": "0x00000001401E4920",
+   "name": "sub_00000001401E4920",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c5bf31408445c71f29d89f898424e3e522cdbb759f69f86a15c27e17f52c7b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:16:10",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:29:45",
+   "released": "2026-12-14 18:34:04",
+   "reason": "ltcg_dropped_args (first arg of sub_1401E4920 dropped) and register allocation",
+   "compiles": 4,
+   "distance": 1008,
+   "last_problem": "sub_00000001401E4890: ours is 152 bytes, the original is 144",
+   "best": true
+  },
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:08:44Z",
+   "released": "2026-12-27 08:28:16Z",
+   "reason": "finished source: byte-equal once argument 0 of 1401E4920, already in the proved list, is reviewed (needs the owner's OK)",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetPanel",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 11:35:59Z",
+   "released": "2026-12-30 11:36:58Z",
+   "reason": "byte-equal; waits for the entry 0x1401E4920 argument 0 in the dropped-argument table (request in verifier-requests.md)",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetPanel"
+  }
+ ]
+}
