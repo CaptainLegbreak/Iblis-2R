@@ -70,7 +70,7 @@ struct Uploader_140890310
     unsigned char a00[0x5C];
     unsigned int nCapacity;                 // 0x5C
 };
-Slice_1409A2380* Allocate(Uploader_140890310* pThis, Slice_1409A2380* pSlice, unsigned int nSize, unsigned int nAlignment, bool bClear);   // 0x0000000140890160
+Slice_1409A2380* Allocate(Uploader_140890310* pThis, Slice_1409A2380* pSlice, unsigned int nSize, unsigned int nAlignment, unsigned int nLeast);   // 0x0000000140890160
 // iblis: differs the allocator is passed as a plain argument, so that the argument the original dropped can be counted
 
 // Fills a buffer with a number of elements, one upload slice at a time; the callback writes the elements of each.
@@ -86,7 +86,7 @@ void sub_0000000140890310(Uploader_140890310* pOwner, ICommandList_140890310* pL
         if (nPart > nMax)
             nPart = nMax;
         Slice_1409A2380 tSlice;
-        Allocate(pOwner, &tSlice, nPart * nElementSize, 16, false);
+        Allocate(pOwner, &tSlice, nPart * nElementSize, 16, 0);
         tFill(&tSlice, nFirst, nPart);
         Region_140890310 tRegion;
         tRegion.nSource = tSlice.offset;

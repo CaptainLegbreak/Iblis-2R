@@ -75,7 +75,7 @@ struct Owner_1409A2380
     Context_1409A2380* context;             // 0x00
     void* current;                          // 0x08
 };
-Slice_1409A2380* Allocate(Owner_1409A2380* pThis, Slice_1409A2380* pSlice, unsigned size, unsigned alignment, bool bClear);   // 0x00000001409A2380
+Slice_1409A2380* Allocate(Owner_1409A2380* pThis, Slice_1409A2380* pSlice, unsigned size, unsigned alignment, unsigned int nLeast);   // 0x00000001409A2380
 // iblis: differs the allocator is passed as a plain argument, so that the argument the original dropped can be counted
 
 // Fills a buffer with a number of elements, one upload slice at a time; the callback writes the elements of each.
@@ -91,7 +91,7 @@ void sub_00000001409A2530(Owner_1409A2380* pOwner, ICommandList_1409A2530* pList
         if (nPart > nMax)
             nPart = nMax;
         Slice_1409A2380 tSlice;
-        Allocate(pOwner, &tSlice, nPart * nElementSize, 16, false);
+        Allocate(pOwner, &tSlice, nPart * nElementSize, 16, 0);
         tFill(&tSlice, nFirst, nPart);
         Region_1409A2530 tRegion;
         tRegion.nSource = tSlice.offset;
