@@ -5105,6 +5105,15 @@ matched in one to five compiles. How to work with it:
   (`int nNew = nState; if (...) nNew = f(); nState = nNew;`), and write the `!= 0` case first.
 - **The skill level limit asserted twice** (0x140466510): `MIN(MAX(nLevel, 0), GetMaxLevel(...))` as macros around a `__forceinline` table getter; braces that end a local array's scope let its slot be used again.
 - **Seed rolls**: with the union form, `tSeed.nLowSeed = pSeed->nLowSeed; tSeed.nHighSeed = pSeed->nHighSeed;` first and then the product of the union's own halves reloads both halves at the next roll (0x1404677A0, still open).
+- **A flag change in the Debug build is a call to a setter that asserts the unit and then tests it** (`if (!pUnit) return; if (bSet) flags |= n; else flags &= ~n;`): that test, though the compiler removes it, ends a block.
+  Written that way a load stays in front of the flags and a second flag change is a separate `or dword ptr [..], n` (0x1400CCF40: it stood at "equal only with __iso_volatile"). The same for the level-id getter
+  `if (!pRoom) return 0; return pRoom->...->nLevelId;` (0x14032ACD0: the room's level is loaded before the test of the other one) and the class getters that return -1. Put the null tests of the Debug build into every inline helper first.
+- **One or two bytes off, both in the offset of a conditional jump**: `contrib/vary.py` ranks such variants 0, so run `match.py` on all variants that rank 0. In 0x14010C8C0 nine forms of two getters gave three jump targets,
+  and `if (!p) return nullptr; if (type != 3) return nullptr; if (!data) return nullptr; return &data->n;` for one with the plain `&&` for the other was equal.
+- **Right instructions, wrong order around a filled struct** (0x14042C5F0, 0x14018DA90): permute the field assignments as a whole (flags and owner first, positions, targets, then skill and level), not only neighbours. A coordinate struct is filled
+  directly (`c.x = GetX(p); c.y = GetY(p);`) and the callees that take its address are `__declspec(noalias)`; without that the store hides the path pointer from the second getter.
+- **A dropped argument whose setup sits between two others that the original has in the other order**: an empty struct passed by value stands for it (`struct Unused {};`). Its load is scheduled late and match.py removes it like the others
+  (reviewed table entry needed). 0x14032ACD0; it made 0x14039FA70 worse.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
