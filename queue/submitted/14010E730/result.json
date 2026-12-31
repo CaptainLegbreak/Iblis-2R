@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010E730",
+ "target": "sub_000000014010E730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new, dbg_1409F3CD0::UnitGetType, dbg_1404200A0::bcAbs, dbg_140AF0670::sub_00000001404200A0, dbg_140AF0670::UnitGetType, dbg_140AF0670::MISSILE_GetFramesLeft, dbg_140AF0A60::UnitGetType, dbg_140AF0A60::MISSILE_GetFramesLeft, dbg_140AF0A60::sub_0000000140AF0A60, dbg_140AF0840::UnitGetType, dbg_140AF0840::sub_0000000140AF0840, dbg_140AF0910::sub_0000000140AF0A60, dbg_140AF0910::sub_0000000140AF0840, dbg_140AF0910::sub_0000000140AF0910, dbg_1406315F0::Call_MISSILE_CltDoCommon, dbg_1406315F0::Call_sub_000000014010E380, dbg_1406315F0::Call_sub_0000000140246AF0, dbg_1406315F0::sub_0000000140AF0910, dbg_1406315F0::sub_00000001406315F0, dbg_140631CB0::sub_0000000140631CB0, dbg_140638740::sub_0000000140638740, dbg_140335550::sub_0000000140335550, dbg_140638090::sub_0000000140638740, dbg_140638090::sub_0000000140638090, dbg_140638C80::sub_0000000140638C80, dbg_140638BE0::sub_0000000140638BE0_Base::sub_0000000140638BE0_Base, dbg_140638BE0::sub_0000000140638BE0_Object::sub_0000000140638BE0_Object, dbg_140638020::sub_0000000140638090, dbg_140638020::sub_0000000140638740, dbg_140638020::sub_0000000140638BE0, dbg_140638020::sub_0000000140638020, dbg_1406381E0::sub_0000000140335550, dbg_1406381E0::sub_0000000140638020, dbg_1406381E0::sub_0000000140638740, dbg_1406381E0::sub_00000001406381E0, dbg_140638540::sub_0000000140638540, dbg_140638730::sub_0000000140638730, dbg_1406387E0::sub_00000001406387E0, dbg_140638D20::sub_00000001406387E0, dbg_140638D20::sub_0000000140638D20, dbg_140638760::sub_0000000140638730, dbg_140638760::sub_0000000140638D20, dbg_140638760::sub_0000000140638760, dbg_140638A90::sub_0000000140638A90, dbg_14063A0A0::sub_000000014063A0A0, dbg_140639ED0::sub_000000014063A0A0, dbg_140639ED0::sub_0000000140639ED0, dbg_14063A240::sub_000000014063A240, dbg_1403453F0::sub_00000001403453F0, dbg_1436E8A00::sub_00000001436E8A00_Base::sub_00000001436E8A00_Base, dbg_1436E8A00::sub_00000001436E8A00_Object::sub_00000001436E8A00_Object, dbg_1436E8960::Allocator_1436E8960::Allocator_1436E8960, dbg_1436E8960::DefaultAllocator_1436E8960::DefaultAllocator_1436E8960, dbg_1436E8960::bc::AllocatorInstance, dbg_140639DB0::sub_0000000140639ED0, dbg_140639DB0::sub_000000014063A0A0, dbg_140639DB0::sub_000000014063A240, dbg_140639DB0::bc::AllocatorInstance, dbg_140639DB0::sub_0000000140639DB0, dbg_140639320::sub_0000000140639DB0, dbg_140639320::sub_0000000140639320, dbg_140639020::sub_0000000140639320, dbg_140639020::sub_0000000140639020, dbg_1406399A0::sub_000000014063A240, dbg_1406399A0::bc::AllocatorInstance, dbg_1406399A0::sub_00000001406399A0, dbg_140639CF0::sub_0000000140639CF0, dbg_140639F50::sub_0000000140639ED0, dbg_140639F50::sub_0000000140639F50, dbg_14063A1B0::sub_000000014063A1B0, dbg_140638240::sub_0000000140638740, dbg_140638240::sub_00000001406381E0, dbg_140638240::sub_0000000140638540, dbg_140638240::sub_0000000140638760, dbg_140638240::sub_0000000140638A90, dbg_140638240::sub_0000000140639020, dbg_140638240::sub_00000001406399A0, dbg_140638240::sub_0000000140639CF0, dbg_140638240::sub_000000014063A1B0, dbg_140638240::sub_0000000140638240, dbg_140639CB0::sub_0000000140639CB0, dbg_140639B80::sub_0000000140639CB0, dbg_140639B80::sub_0000000140639DB0, dbg_140639B80::sub_0000000140639F50, dbg_140639B80::sub_0000000140639B80, dbg_140638190::sub_0000000140638240, dbg_140638190::sub_0000000140638740, dbg_140638190::sub_0000000140639B80, dbg_140638190::sub_0000000140638190, dbg_140638A20::sub_0000000140638A20, dbg_140638C50::TaggedPointer_1403394C0::TaggedPointer_1403394C0, dbg_140638C50::TaggedPointer_1403394C0::Set, dbg_140638CF0::sub_0000000140638C50, dbg_140638CF0::sub_0000000140638CF0, dbg_1406380D0::sub_0000000140631CB0, dbg_1406380D0::sub_0000000140638190, dbg_1406380D0::sub_0000000140638A20, dbg_1406380D0::sub_0000000140638CF0, dbg_1406380D0::sub_00000001406380D0, dbg_140638AC0::sub_0000000140638AC0, dbg_1409F3EF0::UnitGetMode, Call_sub_0000000140067500, sub_00000001406315F0, sub_00000001406380D0, sub_0000000140638AC0, UnitGetMode"
+ ],
+ "functions_verified": [
+  "0x000000014010E730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3ca811e180c198a9478a910982a1663a8b13659935bb6f5146cd6fa15a7f2190",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:04:44",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:47:07Z",
+   "released": "2026-12-25 05:12:54Z",
+   "reason": "7 off, registers: the original puts the owner in r9 right after the call and the mode index in rax, ours keeps the owner in rax; tried the callback from a capture struct, inline getters, mask first",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014010E730+0x2c: g_0000000141630518 is marked 0x141630518 but the original uses 0xf52674a8. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  },
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:08:44Z",
+   "released": "2026-12-27 08:28:16Z",
+   "reason": "finished source, score 7 to 9: only the order around the function object's stores and the mode table's lea differs. With the owner read back from the capture struct the order is right but r9 is loaded late",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "sub_000000014010E730+0x2c: g_0000000141630518 is marked 0x141630518 but the original uses 0xf52674a8. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  }
+ ]
+}

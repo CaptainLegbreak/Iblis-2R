@@ -3,6 +3,7 @@
 // iblis: std:c++17
 #include <string.h>
 #include <new>
+extern "C" float __cdecl ceilf(float);   // 0x0000000141518C38
 struct Rel_Place {};
 __forceinline void* operator new(unsigned long long, Rel_Place, void* p) { return p; }
 __forceinline void operator delete(void*, Rel_Place, void*) {}
@@ -97,8 +98,9 @@ static __forceinline int sub_0000000140AF0A60(UNIT* hMissile)
     BC_ASSERT(ptMissileData);
     if (!ptMissileData)
         return 0;
-    int nLocal2 = ptMissileData->n10;
-    return nLocal2 - MISSILE_GetFramesLeft((UNIT const*)hMissile);
+    int nLeft = MISSILE_GetFramesLeft((UNIT const*)hMissile);
+    return ptMissileData->n10 - nLeft;
+
 }
 #undef BC_ASSERT
 }
@@ -151,10 +153,12 @@ namespace dbg_1406315F0 {
 struct UNIT;
 
 struct Object140107760;
-void MISSILE_CltDoCommon(Object140107760*, float);   // 0x000000014010EBA0
+// non-original: noalias, link-time code generation knew that the callee doesn't keep the address of a local that it is given.
+__declspec(noalias) void MISSILE_CltDoCommon(Object140107760*, float);   // 0x000000014010EBA0
 static __forceinline void Call_MISSILE_CltDoCommon(void* a0, float a1) { MISSILE_CltDoCommon((Object140107760*)a0, a1); }
 struct Unit;
 Unit* sub_000000014010E380(Unit*);   // 0x000000014010E380
+// iblis: differs the same record under this unit's own type name
 static __forceinline void* Call_sub_000000014010E380(void* a0) { return (void*)sub_000000014010E380((Unit*)a0); }
 struct Unit;
 void sub_0000000140246AF0(Unit*, Unit*);   // 0x0000000140246AF0
@@ -247,7 +251,7 @@ struct Object_140337970
     unsigned char n08;                  // 0x08
 };
 
-extern char g_0000000145C59F50[];
+extern void* g_0000000141630518[];   // 0x0000000141630518
 static __forceinline void sub_0000000140638090(void* a0, void* a1) { dbg_140638090::sub_0000000140638090((dbg_140638090::Object_14034C9D0*)a0, (void*)a1); }
 static __forceinline void* sub_0000000140638740(void* a0) { return (void*)dbg_140638740::sub_0000000140638740((void*)a0); }
 static __forceinline void sub_0000000140638BE0(void* a0) { new (Rel_Place(), (void*)a0) dbg_140638BE0::sub_0000000140638BE0_Object(); }
@@ -257,7 +261,7 @@ static __forceinline void* sub_0000000140638020(Object_140337970* pArg1, void* p
     sub_0000000140638BE0(pArg1);
     void* pLocal1 = &pArg1->n08;
     sub_0000000140638090(pLocal1, sub_0000000140638740(pArg2));
-    pArg1->p00 = g_0000000145C59F50;
+    pArg1->p00 = g_0000000141630518;
     return pArg1;
 }
 
@@ -785,7 +789,7 @@ struct Object_1406317F0_1
     void* _unk0x00[6];
 };
 
-extern Object_14061C070 g_0000000149970990[];
+extern Object_14061C070 g_00000001418F7820[];   // 0x00000001418F7820
 struct Unit;
 struct Unit_140067500;
 Unit* sub_0000000140067500(Unit_140067500*);   // 0x0000000140067500
@@ -804,7 +808,7 @@ void sub_000000014010E730(void* pArg1, float fArg2)
     void* pLocal2;
     sub_0000000140638AC0(&pLocal2, &pLocal1);
     int nLocal3 = UnitGetMode((UNIT const*)pArg1);
-    int nLocal4 = ((Object_1406317F0*)g_0000000149970990)[nLocal3].n08;
+    int nLocal4 = ((Object_1406317F0*)g_00000001418F7820)[nLocal3].n08;
     void* pLocal5 = pLocal1;
     Object_1406317F0_1 tLocal7;
     void* pLocal6 = &tLocal7;
