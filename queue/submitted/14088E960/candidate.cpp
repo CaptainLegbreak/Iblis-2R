@@ -2,16 +2,16 @@
 // removes the entity from its component pool: tells the pool's remove listeners, swaps the entity's dense slot
 // with the last one, frees its sparse slot and notifies the pool.
 
-struct Registry_14088E960;
+struct Registry_14053BCF0;
 
-typedef void (*Callback_14088E960)(void* pContext, Registry_14088E960* pRegistry, unsigned int nEntity);
+typedef void (*Callback_14088E960)(void* pContext, Registry_14053BCF0* pRegistry, unsigned int nEntity);
 struct Delegate_14088E960
 {
     Callback_14088E960 pfnCall;             // 0x00
     void* pContext;                         // 0x08
 };
 
-struct Storage_14088E960
+struct Pool_14053BCF0
 {
     virtual void Slot0();
     virtual void Notify();
@@ -24,7 +24,10 @@ struct Storage_14088E960
     Delegate_14088E960* pListenersEnd;      // 0x58
 };
 
-Storage_14088E960* sub_000000014053BCF0(Registry_14088E960* pRegistry);   // 0x000000014053BCF0
+struct Registry_14053BCF0
+{
+    Pool_14053BCF0& Assure();   // 0x000000014053BCF0
+};
 
 struct NameTable_14088E960;
 bool sub_0000000140DA5890(NameTable_14088E960* pTable, const char* pName, int* pId);   // 0x0000000140DA5890
@@ -63,7 +66,7 @@ struct NameContext_14088E960
 
 struct World_14088E960
 {
-    Registry_14088E960* pRegistry;          // 0x00
+    Registry_14053BCF0* pRegistry;          // 0x00
 };
 
 struct System_14088E960
@@ -71,12 +74,15 @@ struct System_14088E960
     World_14088E960* pWorld;                // 0x00
 };
 
-inline void Resolve_14088E960(int& nOut, const char* pName, NameContext_14088E960* pContext)
+inline NameTable_14088E960* TableOf_14088E960(NameContext_14088E960* const& pContext) { return pContext->pSource->pTable; }
+inline void PopBack_14088E960(unsigned int*& pEnd) { --pEnd; }
+
+inline void Resolve_14088E960(int& nOut, const char* const& pName, NameContext_14088E960* pContext)
 {
     int nId = -1;
     if (pName && *pName)
     {
-        if (!sub_0000000140DA5890(pContext->pSource->pTable, pName, &nId))
+        if (!sub_0000000140DA5890(TableOf_14088E960(pContext), pName, &nId))
             nId = -1;
     }
     nOut = nId;
@@ -98,8 +104,8 @@ void sub_000000014088E960(System_14088E960* pSystem, unsigned int nEntity, Entry
         Resolve_14088E960(pEntry->nId2, pEntry->pName2, pContext);
     }
 
-    Registry_14088E960* pRegistry = pSystem->pWorld->pRegistry;
-    Storage_14088E960* pStorage = sub_000000014053BCF0(pRegistry);
+    Registry_14053BCF0* pRegistry = pSystem->pWorld->pRegistry;
+    Pool_14053BCF0* pStorage = &pRegistry->Assure();
     for (Delegate_14088E960* pIt = pStorage->pListenersBegin, *pItEnd = pStorage->pListenersEnd; pIt != pItEnd; ++pIt)
         pIt->pfnCall(pIt->pContext, pRegistry, nEntity);
 
@@ -109,6 +115,6 @@ void sub_000000014088E960(System_14088E960* pSystem, unsigned int nEntity, Entry
     *SparseSlot_14088E960(pStorage->ppPages, nLast) = nIndex;
     pStorage->pDenseBegin[nIndex] = nLast;
     *pSlot = 0xFFFFF;
-    --pStorage->pDenseEnd;
+    PopBack_14088E960(pStorage->pDenseEnd);
     pStorage->Notify();
 }
