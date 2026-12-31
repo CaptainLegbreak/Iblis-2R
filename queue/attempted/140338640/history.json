@@ -20,5 +20,15 @@
   "distance": 1007,
   "last_problem": "sub_0000000140338640: ours is 292 bytes, the original is 285",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:28:40Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "one register: the skills pointer is loaded into rax before rbp is saved, ours loads it into rbp; the argument 1 of 0x14035... stays dropped",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "sub_0000000140338640: ours is 292 bytes, the original is 285"
  }
 ]

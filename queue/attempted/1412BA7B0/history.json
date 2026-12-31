@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "??_GObject_1412BA7B0@@UEAAPEAXI@Z: ours is 269 bytes, the original is 278",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:45:05Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "14 left: saves are all in front in the image, rbx late in ours",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "??_GObject_1412BA7B0@@UEAAPEAXI@Z: ours is 273 bytes, the original is 278"
  }
 ]

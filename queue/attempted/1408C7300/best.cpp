@@ -1,3 +1,4 @@
+#include <iso646.h>
 #include <intrin.h>
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedIncrement)
 
@@ -11,6 +12,7 @@ struct TypeId_1408C7300
     int n;
     TypeId_1408C7300() {}
 };
+__forceinline bool operator==(const TypeId_1408C7300& a, const TypeId_1408C7300& b) { return a.n == b.n; }
 extern TypeId_1408C7300 g_0000000141DCC0C4;   // 0x0000000141DCC0C4
 // iblis: differs the same record under this unit's own type name
 
@@ -45,7 +47,7 @@ struct Ref_1408C7300
             pOld = pShared;
         }
         pShared = p;
-        if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+        if (pOld  and  _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
         {
             pOld->Destroy(0);
             if (g_0000000141CF8068)
@@ -108,7 +110,7 @@ struct Owner_1408C7300
     {
         if (tValue.pShared == tNew.pShared)
             return true;
-        return Matches(pFor, tMine, tFrom) && tValue.pShared->IsEqual(tNew.pShared);
+        return Matches(pFor, tMine, tFrom)  and  tValue.pShared->IsEqual(tNew.pShared);
     }
     void Bind(Source_1408C7300* pMine, const Source_1408C7300& tFrom, const Ref_1408C7300& tNew)
     {
@@ -131,6 +133,9 @@ struct Owner_1408C7300
         }
         return Check(pFor, *pMine, tFrom, tNew);
     }
+    __forceinline bool Rest(Source_1408C7300* pMine, Class0_1408C7300* pFor, const Source_1408C7300& tFrom, const Ref_1408C7300& tNew) { const bool b = Take(pMine, pFor, tFrom, tNew); return b ? Apply(tFrom, tNew) : b; }
+    __forceinline Source_1408C7300* Pick(const Source_1408C7300& tFrom) { const TypeId_1408C7300 tA = tFrom.pClass->GetType(); const TypeId_1408C7300 tB = tSource.pClass->GetType(); Source_1408C7300* p = &tSource; if (tB.n != tA.n) p = nullptr; return p; }
+    __forceinline bool Same3(const Source_1408C7300& tFrom, Source_1408C7300*& pMine) { if (bBound) { const TypeId_1408C7300 tA = tFrom.pClass->GetType(); const TypeId_1408C7300 tB = tSource.pClass->GetType(); pMine = &tSource; return tB.n == tA.n; } pMine = &tSource; return true; }
     bool Fits2(const Source_1408C7300& tFrom) const
     {
         const TypeId_1408C7300 tA = tFrom.pClass->GetType();
@@ -176,6 +181,15 @@ inline Source_1408C7300* BoundB(Owner_1408C7300* p, const Source_1408C7300& tFro
         const TypeId_1408C7300 tB = p->tSource.pClass->GetType();
         return tB.n != tA.n ? nullptr : &p->tSource;
 }
+inline Source_1408C7300* BoundB2(Owner_1408C7300* p, const Source_1408C7300& tFrom)
+{
+    if (!p->bBound) return &p->tSource;
+        const TypeId_1408C7300 tA = tFrom.pClass->GetType();
+        const TypeId_1408C7300 tB = p->tSource.pClass->GetType();
+        if (tB.n == tA.n) return &p->tSource;
+        return nullptr;
+}
+inline bool Same2(Owner_1408C7300* p, const Source_1408C7300& tFrom, Source_1408C7300*& pMine) { if (!p->bBound) { pMine = &p->tSource; return true; } const TypeId_1408C7300 tA = tFrom.pClass->GetType(); const TypeId_1408C7300 tB = p->tSource.pClass->GetType(); pMine = &p->tSource; return tB.n == tA.n; }
 inline bool Same(Owner_1408C7300* p, const Source_1408C7300& tFrom, Source_1408C7300*& pMine)
 {
     bool b = true;
@@ -193,16 +207,9 @@ inline bool Same(Owner_1408C7300* p, const Source_1408C7300& tFrom, Source_1408C
 // 0x00000001408C7300
 bool Owner_1408C7300::sub_00000001408C7300(Class0_1408C7300* pFor, const Source_1408C7300& tFrom, const Ref_1408C7300& tNew, int nFor)
 {
-    if (nFor != nId)
-        return false;
-    if (bBound)
-    {
-        const TypeId_1408C7300 tA = tFrom.pClass->GetType();
-        const TypeId_1408C7300 tB = tSource.pClass->GetType();
-        if (tB.n != tA.n)
-            return false;
-    }
-    const bool bTaken = Take(&tSource, pFor, tFrom, tNew);
-    return bTaken ? Apply(tFrom, tNew) : bTaken;
-
+    if (nFor != nId) return false;
+    Source_1408C7300* pMine;
+    if (bBound) { const TypeId_1408C7300 tA = tFrom.pClass->GetType(); const TypeId_1408C7300 tB = tSource.pClass->GetType(); pMine = &tSource; for (int n = 1; n; --n) {} if (tB.n != tA.n) return false; for (int n = 1; n; --n) {} }
+    else { for (int n = 1; n; --n) pMine = &tSource; }
+    const bool b = Take(pMine, pFor, tFrom, tNew); for (int n = 1; n; --n) {} return b ? Apply(tFrom, tNew) : b;
 }

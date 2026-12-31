@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "Owner_1408C7300::sub_00000001408C7300: ours is 380 bytes, the original is 385",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:00:55Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "the address of the source is computed in both arms of the bound test (rbx+298h, rcx+298h) and one shared false; 450 shapes. Same in 0x1408C78E0, 8310, 8A60, 9360, 9AB0",
+  "compiles": 9,
+  "distance": 1003,
+  "last_problem": "Owner_1408C7300::sub_00000001408C7300: ours is 388 bytes, the original is 385",
+  "best": true
  }
 ]

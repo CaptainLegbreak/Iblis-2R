@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_0000000141321540+0x14: g_0000000141D21388 is marked 0x141d21388 but the original uses 0xd647a2a0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:38:01Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "one swap left: the store of the source stands before xor r8d,r8d in the image, after it here. Static globals of the unit give the vtable load its place",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_0000000141321540+0x21: g_0000000141D21388 is marked 0x141d21388 but the original uses 0x101655a65. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

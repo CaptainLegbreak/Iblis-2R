@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140E3A470: 2 byte(s) differ, first at +0x31: ours 4a 8d 14 11 48 8d 42 f0 / original 49 8d 14 0a 48 8d 42 f0",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:14:34Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "one lea with base and index swapped, as in 0x140E40170; 700 forms of the stream loop",
+  "compiles": 6,
+  "distance": 2,
+  "last_problem": "data __xmm@3f8000003f8000003f8000003f800000 would sit at 0xce2fa56e, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
  }
 ]

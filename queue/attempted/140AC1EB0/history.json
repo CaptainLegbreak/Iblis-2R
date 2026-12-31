@@ -9,5 +9,16 @@
   "distance": 1015,
   "last_problem": "??_GObject_140AC1EB0@@UEAAPEAXI@Z: ours is 248 bytes, the original is 233",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:45:05Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "code equal with the source of 0x140AC1610 (vtable 0x14168ADF0); only the ip2state table differs, like there: a base destructor from an /EHsc file inlined into a unit without",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "data $ip2state$?sub_0000000140AC1EB0@@YAPEAUObject_140AC1EB0@@PEAU1@I@Z: 2 byte(s) differ, first at +0x1: ours 94 00 48 02 4c 00 / original 00 00 dc 02 4c 00",
+  "best": true
  }
 ]

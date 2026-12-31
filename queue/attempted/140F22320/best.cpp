@@ -55,7 +55,7 @@ bool sub_0000000140F22320(Owner_140F22CD0* pOwner)
     const float fX = sub_00000001400AFBD0(pScale->a[0]);
     const float fY = sub_00000001400AFBD0(pOwner->vScale.a[1]);
     const float fZ = sub_00000001400AFBD0(pOwner->vScale.a[2]);
-    Vec3_140F22320 vAbs(fX, fY, fZ);
+    Vec3_140F22320 vAbs(fX, fY, fZ); for (int nOnce9 = 1; nOnce9; --nOnce9) {} 
     *pScale = vAbs;
     Target_140F22CD0* pTarget = pOwner->pTarget;
     if (pTarget && pTarget->nType == 0)

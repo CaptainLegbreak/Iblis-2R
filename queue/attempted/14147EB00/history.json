@@ -9,5 +9,16 @@
   "distance": 1021,
   "last_problem": "Tree_14147EB00::FindInsertPos: ours is 370 bytes, the original is 391",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:46:38Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "wide text compare leaves an untreaded test eax,eax that ours folds; 61 left",
+  "compiles": 7,
+  "distance": 1011,
+  "last_problem": "Map_14147EB00::sub_000000014147EB00: ours is 380 bytes, the original is 391",
+  "best": true
  }
 ]

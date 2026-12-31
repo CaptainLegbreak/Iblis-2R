@@ -41,5 +41,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140F31A40: 2 byte(s) differ, first at +0x27: ours 31 48 8b 05 00 00 00 00 / original 34 48 8b 05 f1 65 dc 00",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:04:11Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "one move: rcx from rbx (the new reference) where ours takes rax (its copy); 250 forms of Hold and GetNode",
+  "compiles": 26,
+  "distance": 2,
+  "last_problem": "sub_0000000140F31A40: 2 byte(s) differ, first at +0x27: ours 31 48 8b 05 00 00 00 00 / original 34 48 8b 05 f1 65 dc 00"
  }
 ]

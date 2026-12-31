@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 07:59:11Z",
+  "released": "2026-12-31 12:27:15Z",
+  "reason": "33 left in this form: hint compared by value, key by reference; the image keeps (int)size in r15 and doesn't merge the first return",
+  "compiles": 15,
+  "distance": 1005,
+  "last_problem": "Tree_140CC5B70::FindHintPosition: ours is 639 bytes, the original is 645",
+  "best": true
+ }
+]
