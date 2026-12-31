@@ -5138,6 +5138,14 @@ matched in one to five compiles. How to work with it:
 - **A store before a loop that the original does after the empty-range test**: put `if (p != pEnd) { Finder t = { &tName }; for (; p != pEnd; ++p) … }` (0x140CC3F70).
 - **Table look-ups by name** (0x1402A4E40): the Debug twin's plain source was equal at once where a condensed one was four lines off: an `int` hash from its own helper, `int nHash` as index, and the
   compare helper called with the text first and the record second.
+### Client code lessons from lane 39 (Dec 31)
+
+- **A four-character code that is stored and read back** (`mov [rsp+64h], 'PS4'` then `mov eax, [rsp+64h]`): the type is a union of an `unsigned int` and a `char[4]`, its constructor writes the four bytes one by one and the comparison reads the integer. The byte stores are merged late, so the read isn't forwarded (0x1402C2380).
+- **All arguments and the method pointer loaded before the call of a nested helper**: compile with `// iblis: std:c++17` and reach the object through an inlined `operator->` (a smart pointer member). C++17 evaluates the object first (0x1402C2380).
+- **A register that is off by a swap in a small loop**: try `continue`/early `return`, a named `const` copy of the index, or a conditional expression for the clamped length; they change only the allocation order (0x1402C2380).
+- **A function that calls its own closure**: write the closure's body in the same unit; the caller's order changes when the callee's body is known (0x140261440).
+- **Clearing a vector**: `DestroyRange(begin(), end())` and a small `Delete(T* p)` helper that takes the pointer by value fix a register swap (0x1402C1060).
+- **A dropped fifth argument still reserves its stack place**, so a frame 0x10 too small can mean a dropped stack argument (0x14035C160).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
