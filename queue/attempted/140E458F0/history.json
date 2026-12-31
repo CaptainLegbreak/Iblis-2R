@@ -9,5 +9,15 @@
   "distance": 110,
   "last_problem": "sub_0000000140E458F0: 110 byte(s) differ, first at +0x106: ours 42 0f 10 54 11 10 0f 28 / original 0f 28 cc 42 0f 10 54 11",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:31:43Z",
+  "released": "2026-12-31 12:34:29Z",
+  "reason": "0x140E3A7E0's template with N = 3: all equal but the three unrolled copies, where the original copies the first constant and multiplies by m, ours the other way round (N = 1 gives the original's form from the same text). 600 spellings of the functor and the loop tried (2r-l34k)",
+  "compiles": 1,
+  "distance": 110,
+  "last_problem": "sub_0000000140E458F0: 110 byte(s) differ, first at +0x106: ours 42 0f 10 54 11 10 0f 28 / original 0f 28 cc 42 0f 10 54 11"
  }
 ]
