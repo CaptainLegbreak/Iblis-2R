@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140478840",
+ "target": "sub_0000000140478840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, JsonValue::IsString, JsonValue::GetString, It::It, It::It, It::It, It::operator==, It::operator->, MemberEnd, String_140066B50::IsInline, String_140066B50::GetLength, String_140066B50::GetData, MemberIterator_140066420::MemberIterator_140066420, MemberIterator_140066420::operator++, MemberIterator_140066420::operator!=, MemberIterator_140066420::operator->, ConstMemberIterator_140066420::ConstMemberIterator_140066420, GetMembers, FindMemberByName, Text_140478840::Text_140478840, Text_140478840::~Text_140478840, ShortText_140478840::ShortText_140478840, ShortText_140478840::~ShortText_140478840, GetText, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140066420",
+  "0x0000000140066B50",
+  "0x0000000140478840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9cd87fc1267edd82a6ff64bd3fff28f1c2f64795f973ce53cd1a3935b8f210a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:32:47",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
