@@ -6720,3 +6720,22 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
   that today; `docs/handoff/lane38b/140B8BF70.near.cpp` keeps the source. 0x140AC1EB0, 0x140C08960 and 0x1412A57C0 are of the same kind.
 - **Leave the permuter running longer on a source that is one instruction off.** 0x1401233F0 stood at 11 bytes after 90 seconds and came out after 450, with two processes, while other functions were worked on. Then take the changes back one group of
   lines at a time as long as the bytes stay equal; of 40 changes two were needed.
+
+## 2026-12-31 (2r-l34k): ports of siblings, views, noalias
+
+- **Near misses whose source was carried over from build 95032 often have the right code and old offsets.** A score that hides operands doesn't show it. Compare the displacements too, then correct the pads.
+- **An untried function is often a sibling of a solved one.** Take the solved source whose instructions are most alike (0.6 and up), move its addresses, and edit what is left. Ten came out this way in one evening
+  (0x1409BB800, 0x140094A10, 0x140BC8320, 0x141083A40).
+- **`__declspec(noalias)` on the call that comes right after a local was built** (labelled non-original) keeps the local's fields in registers across it, although its address goes to a later call:
+  EnterCriticalSection in 0x140BC8320, the two `each` calls in 0x1404B98E0. The sign is `or ebx,1; mov [rbp+20h],ebx` where ours has `or dword ptr [rbp+20h],1`, or a loop over registers where ours loads the fields again.
+- **EnTT `candidate()` of a big view** is a chain of `mov rax,[rcx+n]; mov [rsp+m],rax` and one loop: std::min over an initializer list of `std::get<Pool<I>*>(pools)...`; numbered pool types do for the components (0x140532900, 140 pools).
+- **Which of the two sizes that search loads first** isn't in the order of the source. Three things moved it: `size()` through a member struct (`packed.size()`), the pools handed to the view's constructor by reference, and one more argument to that
+  constructor (0x1404B98E0, two views in one function that load in different orders).
+- **A copy loop that counts one pointer and a difference** (`sub rdx,rbx; mov [rdx+rbx],eax`): a second pointer for each element (`T* pAt = pOut; *pAt = *p; ++pOut;`) in an inline template, with one empty loop before it (0x140698C60).
+- **`mov rcx,[local]` before the base's vtable is stored, where ours loads it after:** hand the implementation's constructor the members one by one, not the callable (0x141083A40).
+- **A search that writes its hit in the loop:** a range `for` over the entries with the setter's value read into a local first gives the pointer in rax and the load before the flag (0x140BC8320).
+- **Early returns inside an inlined helper each get their own copy of the destructors;** early returns in the function itself share one (0x140E68EE0).
+- **An argument whose value the link folded but that the image still homes** (`mov [rsp+20h],r9d`): pass it as a struct of one member by value and copy it to a local (0x140E6AFB0, 0x140B3B1D0).
+- **A frame 0x10 too small with otherwise equal code:** a callee's fifth or later argument was dropped by the link. Library constructors with virtual bases have a hidden "most derived" flag besides the defaults (0x1412BC250).
+- **The default constructor of a string that writes the terminator through the pointer it just set** (`pData[0] = 0`) decides the order of the stores (0x14128BC80).
+- **Tail calls survive an address-taken local** when that local lives in an inline helper (0x14019BC80).
