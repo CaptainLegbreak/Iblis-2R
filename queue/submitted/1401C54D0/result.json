@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C54D0",
+ "target": "SKILLDESC_ThrowDamageCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, UNITS_GetUnitType, DATATBLS_GetDataTables, STATLIST_CheckState, STATES_CheckState, ITEMS_GetStrengthBonus, ITEMS_GetDexBonus, DATATBLS_ApplyRatio, ITEMS_GetMissileType, MISSILE_GetElemTypeFromMissileId, MISSILE_GetElementalLength"
+ ],
+ "functions_verified": [
+  "0x00000001401C54D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6c3",
+   "callee": "0x00000001401C2990",
+   "name": "SKILLDESC_GetElementalDamage",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x6f0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "99dc372ffaa7040fef4ac10ae416530d627b5631fdb8cd2e3227300ce62ce123",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:20:14",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
