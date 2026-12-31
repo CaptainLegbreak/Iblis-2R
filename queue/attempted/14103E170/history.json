@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:15:20Z",
+  "released": "2026-12-31 12:20:40Z",
+  "reason": "port of 0x14103C7D0 with 16 bytes per element: the count and the byte size have each other's register (esi/edi), all else equal once arguments 1 and 3 of 0x140FF9100 are dropped (2r-l34k)",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_000000014103E170: ours is 197 bytes, the original is 191"
  }
 ]
