@@ -1,4 +1,3 @@
-#include <atomic>
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 struct OpId_140ABF1F0
@@ -67,7 +66,7 @@ struct Op_140ABFB10
     char pad_00A1[0x2F];
     char* pBuffer;                          // 0xD0
     char pad_00D8[0xE0];
-    std::atomic<int> nWaiting;              // 0x1B8
+    unsigned int nWaiting;                  // 0x1B8
     char pad_01BC[0x24];
     Array_140AB7FF0 tMissing;               // 0x1E0
 
@@ -133,9 +132,9 @@ void sub_0000000140ABF1F0(Block_140ABF1F0* pBlock, bool bMissing)
     if (bMissing)
         pOp->tMissing.Add(*(Element_140AB7FF0*)&pBlock->p0008);
     sub_0000000140ABFCF0(pOp, (Stream_140ABFB10*)pBlock);
-    if (pOp->nWaiting.load() == 0)
+    if (pOp->nWaiting <= 0)
     {
-        if (pOp->tMissing.nSize == 0)
+        if (pOp->tMissing.nSize == pOp->nWaiting)   // no lookup waits: none of the blocks is missing either
         {
             if (pOp->pBuffer != pOp->pDest)
                 pOp->Continue(0xF);
