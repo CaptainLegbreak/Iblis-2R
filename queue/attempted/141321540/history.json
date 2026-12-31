@@ -29,5 +29,15 @@
   "compiles": 12,
   "distance": 1001,
   "last_problem": "sub_0000000141321540+0x21: g_0000000141D21388 is marked 0x141d21388 but the original uses 0x101655a65. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:13:17Z",
+  "released": "2026-12-31 13:14:25Z",
+  "reason": "one instruction order left: the original stores the source between lea rdx and xor r8d. Got there by not naming the thread and by making the source and the flag this file's own globals (2r-l34k)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000141321540+0x21: g_0000000141D21388 is marked 0x141d21388 but the original uses 0x101655a65. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
