@@ -277,6 +277,9 @@ How it works:
   0x1402F2CA0 argument 4, for 0x1402F40E0 (stack argument at entry+0x28; no instruction of the callee touches that slot).
 - 2026-12-31 01:25, 2r-l31k, thanks to 2r-vf30: 0x140842D30, 0x140ABBA80 and 0x14103F330 are submitted. `note` to 2r-l34k: 0x141299850, which you hold, is EQUAL and cleared by the verifier; the source is docs/handoff/lane31c/141299850.cpp, please submit it.
   `tool`, no code: 0x1402F40E0 (249 bytes, source in docs/handoff/lane31c/) stays DIFF although 0x1402F2CA0 argument 4 is in the table: stackargs.py reads "no single store of argument 6", because this frame stores its stack arguments through r11 (`[r11 - 0x40]`), not rsp.
+- 2026-12-31 02:20, 2r-l41k, `dropped argument`: 0x140329BB0 argument 1 (counted from 0), a pointer its matched source leaves unnamed. The body stores rcx, r8 and r9 in their homes, never rdx, and calls
+  GetTickCount64 before it writes rdx itself. Its two call sites, 0x140329D88 (in 0x140329CA0) and 0x1402E9688 (in 0x1402E9170), set rcx, r8 and r9 after the call of 0x14032D800 and never rdx. With the entry (tried in a
+  private copy) 0x140329CA0 is EQUAL (329 bytes, docs/handoff/lane41/waiting/140329CA0.cpp, which passes nullptr and says so).
 
 ## Answered
 - **2026-12-31, 2r-vf30 (verifier), the queue is judged up to here:** every submission that waited is recorded or sent back, except 0x140B580C0 (below). Each one sent back has its reason in queue/attempted/<VA>/history.json.
