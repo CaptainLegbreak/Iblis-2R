@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:05:55Z",
+  "released": "2026-12-31 02:21:44Z",
+  "reason": "registers only: the original leaves rbx unused and reads the second list's count again; see NOTES",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "ACT1Q6_UnitIterate_SetPrimaryGoalDone: ours is 435 bytes, the original is 429"
  }
 ]
