@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:17:27Z",
+  "released": "2026-12-31 12:27:45Z",
+  "reason": "best: docs/handoff/lane33b/waiting/140090600.cpp, equal but for the dropped arguments 0, 2, 4 of 140125EE0, which tools/stackargs.py can't take out together (a tail call)",
+  "compiles": 18,
+  "distance": 1011,
+  "last_problem": "sub_0000000140090600: ours is 365 bytes, the original is 335",
+  "best": true
+ }
+]
