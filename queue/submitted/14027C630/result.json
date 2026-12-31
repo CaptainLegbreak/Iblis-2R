@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014027C630",
+ "target": "Reader_14027C630::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, ReadInt, Clamp, ArrayBegin, ArrayEnd, HasElements, ModReader_14027C630::operator(), MinionReader_14027C630::operator(), ForEach, ForEach"
+ ],
+ "functions_verified": [
+  "0x000000014027C630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5128151406ae58dce0baae84a56d565c473959bb9e5109c5288e8b1434a78a7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:18:21",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
