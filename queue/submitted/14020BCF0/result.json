@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014020BCF0",
+ "target": "sub_000000014020BCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Values::Values, Values::~Values, Values::Release, Values::Assign, Values::Erase, EmptyValues::EmptyValues, EmptyValues::~EmptyValues, LocalValues::LocalValues, LocalValues::LocalValues, LocalValues::Init, LocalValues::operator=, LocalValues::~LocalValues, UnitValues::~UnitValues, UnitValues::UnitValues, MoveRange, UnitTable::begin, UnitTable::end, UnitTable::Find, UnitTable::Append, UnitTable::Add, UnitTable::Erase"
+ ],
+ "functions_verified": [
+  "0x000000014020BCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "54d7b97a959efc193cbac243a914786c7df5bf3901ae348841bc6c7b6017a403",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:11:40",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
