@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402847D0",
+ "target": "ITEMMODS_AssignAllResist",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402847D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9f, +0xd1, +0x103, +0x135",
+   "callee": "0x0000000140284430",
+   "name": "sub_0000000140284430",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x18a, +0x1bd, +0x1f0, +0x223",
+   "callee": "0x0000000140284210",
+   "name": "sub_0000000140284210",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x255",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "89f9efa14fb81d21493b836e15de267caf3f1af3f5ee18fd2debd6069abf2886",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:24:43",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
