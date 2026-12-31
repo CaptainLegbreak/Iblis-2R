@@ -29,5 +29,15 @@
   "compiles": 3,
   "distance": 1004,
   "last_problem": "Registry_141288E20::sub_0000000141288E20+0x16: __security_cookie is marked 0x14189c178 but the original uses 0x1a25bcb3f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:49:09Z",
+  "released": "2026-12-31 02:05:50Z",
+  "reason": "the zero and the parameter still swap rdi and r14: real virtual holder, Allocator.h, delegating null constructors, by-value holder references and eight release forms (900 more) don't move it",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Registry_141288E20::sub_0000000141288E20+0x16: __security_cookie is marked 0x14189c178 but the original uses 0x1a25bcb3f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
  }
 ]

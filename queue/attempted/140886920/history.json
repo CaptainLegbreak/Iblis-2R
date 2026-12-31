@@ -31,5 +31,15 @@
   "distance": 26,
   "last_problem": "sub_0000000140886920: 26 byte(s) differ, first at +0x14: ours 41 80 e0 01 74 09 48 f7 / original f6 c2 01 74 09 48 8b c2",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:53:50Z",
+  "released": "2026-12-31 02:05:50Z",
+  "reason": "two instructions: the image keeps the tag's low byte unmasked in r8b and tests it again; ours keeps the masked bit",
+  "compiles": 24,
+  "distance": 26,
+  "last_problem": "sub_0000000140886920: 26 byte(s) differ, first at +0x14: ours 41 83 e0 01 74 09 48 8b / original f6 c2 01 74 09 48 8b c2"
  }
 ]
