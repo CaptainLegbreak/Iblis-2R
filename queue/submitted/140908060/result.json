@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140908060",
+ "target": "Vector_140908060::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140908060::Entry_140908060, Entry_140908060::operator=, Vector_140908060::CopyRange, Vector_140908060::ConstructRange, Vector_140908060::DestroyRange, Vector_140908060::Allocate, Vector_140908060::FreeData"
+ ],
+ "functions_verified": [
+  "0x0000000140908060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d26007c6e398e278b44388d1bc1cec002bb6ad8f8a56c629691f1d6d1dc7ec7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:58:51",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
