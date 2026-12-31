@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-31 02:21:28Z",
+  "reason": "hand-written assembly of the C runtime's math library (pi/2 reduction with FMA3: mul, bts, adc, bsr); no C source gives it"
+ }
+]
