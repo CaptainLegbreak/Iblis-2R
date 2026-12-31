@@ -102,7 +102,7 @@ A match counts when the plain unit build equals the image byte for byte, after t
 **Recorded with a known fault, they stay:** 0x14006EFD0, 0x14013BFC0, 0x1405E66A0, 0x1405E6730 (one static at two addresses, so match.py calls them DIFF today),
 0x140143DA0 and 0x140320700 (self-store), and about 1,370 with a barrier or a volatile access from before the ruling.
 
-**Proven locked writes:** +0x50819C (0x140C38AA5, 0x140C37D25, 0x140C387FF). +0x08 of the shared text (0x14061D0F3, 0x14061D107). +0xC8 of the job
+**Proven locked writes:** (build 91923, 2r-vf30) +0xC8 of the resource (0x1407CE7A7, with +0xC4 at 0x1407CE796). +0x74 of the evaluator's page (0x140EC9057). +0x179 of the log sink (0x1412A2C65), the global 0x141DCE268 (0x141287C97). +0x04 of the graphics resource (0x1407DB7DE). The rest are 95032's: +0x50819C (0x140C38AA5, 0x140C37D25, 0x140C387FF). +0x08 of the shared text (0x14061D0F3, 0x14061D107). +0xC8 of the job
 (0x14090DB3A, 0x14090DBB8). The last one covers 0x140894C60 (recorded 00:04 UTC) and 0x140894BC0: 0x1408A8280 clears the same scene and, at 0x140919996,
 hands its +0x20 to 0x14089C0D0, the release that 0x14089C500 uses on its job. So it's the same type.
 +0x2A of the thread pool's job (0x1407C173E, xchg in 0x140750DD0). It covers 0x140CC15A0, whose source has to name the address.
@@ -119,7 +119,7 @@ approved_args.json has what I passed (430 callees, 479 arguments), counted from 
 - **Passed today and in the table:** 0x140E7EB50 argument 2, 0x140795C00 arguments 4 and 5, 0x14009C180 argument 0, 0x140894810 argument 0, 0x140BB0430 argument 0.
 - **Passed, for lane 26 to add:** 0x140402F00 argument 3 (three call sites: 0x1403A9D87, 0x14044ED40, 0x14045CFA8).
 - **Passed after another chat used it:** 0x140C32DE0 argument 0 (one call site, 0x140CAEC12). Not in the reviewed table when this was written.
-- **Failed, in the table all the same:** 0x140350D20 argument 0 and 0x1403C69D0 argument 4. Matches on them are held (0x1403C4970).
+- **Failed, in the table all the same:** 0x1403C69D0 argument 4. Matches on it are held (0x1403C4970). 0x140350D20 argument 0 stood here too; 2r-vf30 passed it on 2026-12-31 (the slot read at +3A8 is a local's).
 - **Failed:** 0x140F96030 a4, 0x1402E3B40 a6, 0x140140CC0 a0, 0x140551CD0 a0, 0x1406637F0 a3, 0x140401410 a7, and those in refused_args.json.
 - **Exceptions that stay:** 0x140319DF0 index 4, 0x1409F2B60 index 1.
 - **Without a recorded definition:** 141 callees, in nodef.json. When one is submitted, check that it declares the argument.
