@@ -5092,6 +5092,19 @@ matched in one to five compiles. How to work with it:
 - **A flags getter by record's id**: `MONSTERS_CheckMonStats2Flag(nVersion, nMonsterId, nFlag)` returning `(pRecord->aFlags[nFlag >> 3] & (1 << (nFlag & 7))) != 0` gives `movzx; and` and the home slot gap (0x1404236F0, 0x14038BC40).
 - **`template MAX(const T&, const T&)` and one result variable used again** keeps signed arithmetic in one register (0x140338B40). An array's destructor test `!(nCapacity & 0x8000000000000000ull)` gives `movabs; test` in place of `cmp; jl` (0x140389D50). A bounding box's sizes are unsigned (`/ 2`), and so are COLLISION_CheckMaskWithSizeXY's (0x14036A8C0).
 - A byte sum that must stay in `al` (`sub al,8; and al,3Fh; movzx eax,al`): pass the masked value to an inline setter whose parameter is `unsigned char` (0x140184240).
+- **A portal's or room's place found in several calls** (0x1402D2E50, 0x1402F21E0): a position getter with the unit-type `switch` has the dynamic path's test after the switch (`if (pPath) return ...; return 0;`), and a test
+  of two distances is returned as one expression (`return abs(x) > 50 || abs(y) > 50;`), which avoids a shared zero register.
+- **A local whose address went to a call, then is used from a register and never written back** (0x1402D2E50): declare the callees that take addresses `__declspec(noalias)`, as 0x1401F75B0 has it. The compiler then keeps
+  the one variable of the Debug build in a register after the call, and two locals whose lives don't overlap share a slot. Without it a second variable was needed and each local had its own slot.
+- **Which home slots the locals get** (0x1402D2E50): the first local can take the home slot of the first argument; the original left both arguments' slots to the saved registers. A reference to the argument
+  (`D2GameStrc* const& pGame = pGameArg;`) gives that. `/FA` prints the slots (`tCoord$ = 144`), which is quicker than reading them off the difference.
+- **Order of stack arguments around the 5th** (0x1402D2E50): `mov r9d, 3` and the `[rsp+28h]` store before the first argument means the call sits in an inline wrapper with fewer parameters.
+- **`if (!p) return false;` after the block that sets `p`, not inside it**, puts the shared `xor al, al` at the end of the function; inside the block it lands in the middle. `const` on a byte passed twice to an inlined
+  table look-up can decide which register holds the table index.
+- **`mov [rsp+18h], rbx` where ours pushes, in a function with a stack cookie** (0x1402F3250): define the verified callee in the unit as `static __declspec(noinline)`, keep the new state in a variable of its own
+  (`int nNew = nState; if (...) nNew = f(); nState = nNew;`), and write the `!= 0` case first.
+- **The skill level limit asserted twice** (0x140466510): `MIN(MAX(nLevel, 0), GetMaxLevel(...))` as macros around a `__forceinline` table getter; braces that end a local array's scope let its slot be used again.
+- **Seed rolls**: with the union form, `tSeed.nLowSeed = pSeed->nLowSeed; tSeed.nHighSeed = pSeed->nHighSeed;` first and then the product of the union's own halves reloads both halves at the next roll (0x1404677A0, still open).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
