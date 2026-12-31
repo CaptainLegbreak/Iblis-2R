@@ -1,4 +1,3 @@
-template<class T> __forceinline T Hold2(const T& v) { T r = v; const T& q = r; return q; }
 struct Handle_1406F1E40
 {
     union { unsigned long long nValue; struct { int nIndex; unsigned short nSerial; unsigned short nTable; }; };
@@ -36,18 +35,17 @@ extern Item** g_00000001418A7498;   // 0x00000001418A7498
 extern const Handle_1406F1E40 g_0000000141577DC8;   // 0x0000000141577DC8
 
 // Resolves a slot handle to the handle of the record it points at, or the invalid handle.
-template <class T> struct ArrayView { T* pData; __forceinline T& operator[](unsigned long long nIndex) const { return pData[nIndex]; } };
-template <class T, class I> __forceinline T& At(T* pData, I nIndex) { ArrayView<T> tView; tView.pData = pData; const ArrayView<T>& rView = tView; return rView[(long long)nIndex]; }
 // 0x00000001406F1E40
 Handle_1406F1E40 sub_00000001406F1E40(Handle_1406F1E40 tHandle)
 {
     if (0x800 > tHandle.nTable)
     {
         Item* pItem = g_00000001418A7498[tHandle.nTable];
-        if (pItem && (unsigned int)tHandle.nValue != 0xFFFFFFFF)
+        Item* const& rItem = pItem;   // read through a reference in the checks: decides the base register of one compare
+        if (rItem && (unsigned int)tHandle.nValue != 0xFFFFFFFF)
         {
             int nIndex = (int)tHandle.nValue;
-            if (nIndex >= 0 && nIndex < pItem->nSlots && pItem->pSlots[nIndex].nIndex == nIndex && tHandle.nSerial == pItem->pSlots[nIndex].nSerial)
+            if (nIndex >= 0 && nIndex < rItem->nSlots && rItem->pSlots[nIndex].nIndex == nIndex && tHandle.nSerial == pItem->pSlots[nIndex].nSerial)
             {
                 int nRecord = pItem->pSlots[nIndex].nRecord;
                 if (nRecord != -1)
