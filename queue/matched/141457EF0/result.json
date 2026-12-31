@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141457EF0",
+ "target": "Object_141457EF0::Object_141457EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::TryAddRef, IRefCount::ReleaseWeak, IRefCount::Release, Shared::Shared, Shared::Shared, Shared::Shared, Shared::operator=, Shared::~Shared, Exchange, Exchange, Weak::Weak, Weak::Weak, Weak::operator=, Weak::~Weak, Started_1414582A0::~Started_1414582A0, Log_141457EF0, Object_141457EF0::Take"
+ ],
+ "functions_verified": [
+  "0x0000000141457EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2a8e35dc87ba532ffc4a9928b160ce2b5b4ec417e16ce38636e549ef294f1df6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:23:19",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414512D0",
+ "target": "sub_00000001414512D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String::String, Message_0000000141489AA0::Message_0000000141489AA0, operator new, Counts::Counts, MessageBlock::MessageBlock, UMessage_0000000141489AA0::?$Shared::?$Shared"
+ ],
+ "functions_verified": [
+  "0x00000001414512D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1a44d3b7e9d6fb25fe4a8067aed6f7c3fc95ffe9a5532c3cc7345b4efe3a5ad2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:18:23",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:16Z",
+   "released": "2026-12-22 04:18:41Z",
+   "reason": "make_shared copy of the telemetry message: logic and stores right; ours keeps the object pointer in a saved register, the original recomputes block+0x10 for each call and saves rbx lazily",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_00000001414512D0: ours is 225 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

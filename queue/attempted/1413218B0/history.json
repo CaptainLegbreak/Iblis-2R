@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but 0x141D205DA is declared std::atomic, and the image writes it with plain moves only (docs/handoff/verifier.md, section 5). Resubmit once equal with an ordinary bool",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CD5180",
+ "target": "sub_0000000140CD5180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_140CFD040::NextSystem_140CFD040, callee_140CFD040::FindEntry_140CFD040, callee_140CFBE70::NextSystem_140CFBE70, callee_140CFBE70::FindEntry_140CFBE70, callee_140CFD440::NextSystem_140CFD440, callee_140CFD440::FindEntry_140CFD440, callee_140CFC1C0::NextSystem_140CFC1C0, callee_140CFC1C0::FindEntry_140CFC1C0, callee_140CFC3B0::NextSystem_140CFC3B0, callee_140CFC3B0::FindEntry_140CFC3B0, callee_140CFC9C0::NextSystem_140CFB240, callee_140CFC9C0::FindEntry_140CFB240, callee_140CFC9C0::SetKeys_140CFC9C0, callee_140CFBB60::NextSystem_140CFBB60, callee_140CFBB60::FindEntry_140CFBB60, callee_140CFBA20::NextSystem_140CFBA20, callee_140CFBA20::FindEntry_140CFBA20, SettingBits::Test, SoundFile::IsReady, SoundFile::GetDefaults, call_140CFD040, call_140CFBE70, call_140CFD440, call_140CFC1C0, call_140CFC3B0, call_140CFC9C0, call_140CFBB60, call_140CFBA20"
+ ],
+ "functions_verified": [
+  "0x0000000140CD5180",
+  "0x0000000140CFBA20",
+  "0x0000000140CFBB60",
+  "0x0000000140CFBE70",
+  "0x0000000140CFC1C0",
+  "0x0000000140CFC3B0",
+  "0x0000000140CFC9C0",
+  "0x0000000140CFD040",
+  "0x0000000140CFD440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb33d9d2596b5b22a748e9406e320d829ccb0ff11d60747b76add68fb532c182",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:30:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 20:24:28Z",
+   "released": "2026-12-23 21:11:45Z",
+   "reason": "9 bytes in case 10: the handle is loaded before the spread in the original, after it in ours",
+   "compiles": 59,
+   "distance": 9,
+   "last_problem": "data $LN36: 9 byte(s) differ, first at +0x7b: ours f3 0f 10 4c 24 78 48 8b / original 48 8b 0f f3 0f 10 4c 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

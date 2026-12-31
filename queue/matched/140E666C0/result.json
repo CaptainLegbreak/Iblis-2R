@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E666C0",
+ "target": "Owner_140E666C0::sub_0000000140E666C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, RefPtr_140E666C0::RefPtr_140E666C0, RefPtr_140E666C0::RefPtr_140E666C0, RefPtr_140E666C0::RefPtr_140E666C0, RefPtr_140E666C0::Same, RefPtr_140E666C0::~RefPtr_140E666C0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140E666C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x58",
+   "callee": "0x0000000140E686A0",
+   "name": "sub_0000000140E686A0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "885d875e1a7fcb0ebd4bd4078d3be99b3cc9d590c809fc3cbb8e10d321e3e88b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:49:07",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:40:35",
+   "released": "2026-12-19 22:54:42",
+   "reason": "needs a dropped-argument entry for 0x140E686A0 argument 3 (one call site, r8 never set); then rbx/rdi swap and temp slot differ, see NOTES.md",
+   "compiles": 14,
+   "distance": 1003,
+   "last_problem": "sub_0000000140E666C0: ours is 156 bytes, the original is 153",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

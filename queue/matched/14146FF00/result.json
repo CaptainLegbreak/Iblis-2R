@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146FF00",
+ "target": "Packet_14146FF00::GetSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_14146FF00::IsRaw, Subtract_14146FF00, Ref_14146FF00::~Ref_14146FF00, VarintSize, Delimited"
+ ],
+ "functions_verified": [
+  "0x000000014146FF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1bacb8a0c2ed7f1cfabd8123f1669b93c52c3af357a78a62aeefcb39d3474c20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 05:36:11",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-28 05:35:08Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:27:53Z",
+   "released": "2026-12-29 05:34:22Z",
+   "reason": "equal but for the order of two adds in each of the four branches: original adds the body size, then the length's own size; ours always the other way",
+   "compiles": 2,
+   "distance": 8,
+   "last_problem": "Packet_14146FF00::GetSize: 8 byte(s) differ, first at +0x92: ours c3 03 c7 48 98 48 8b 5c / original c7 03 c3 48 98 48 8b 5c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

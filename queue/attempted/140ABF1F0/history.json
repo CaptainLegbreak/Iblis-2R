@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but std::atomic<int> at +0x1B8 names no evidence and I found no locked write at that offset in the image (docs/handoff/verifier.md, section 5). Name one on the same type, or resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

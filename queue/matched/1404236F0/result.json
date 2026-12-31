@@ -1,0 +1,80 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404236F0",
+ "target": "SKILLS_SrvSt33_FindPotion_GrimWard",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Target, Count, UNITS_GetUnitType, STATLIST_CheckState, Check, MONSTERS_CheckMonStats2Flag, UNITS_GetClassId, UNITS_GetVersion, MONSTERS_IsSelectable, Selectable"
+ ],
+ "functions_verified": [
+  "0x00000001404236F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x110",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x136",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x15c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "acf99d6fe5c12d09599e6ec51cf3ecd4b7836ebb1c7d48d1787c0da54347f362",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:24:16",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:20:43",
+   "released": "2026-12-18 21:23:04",
+   "reason": "Fullprimary intresult/rawbitmask state boundaries;357normalized/native357 but relocationphase+B1 mismatch.3boundedprobes boolstate356 vsrawtarget342; faithful357source restored, noEQUAL/tinyhit.",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "SKILLS_SrvSt33_FindPotion_GrimWard: ours is 363 bytes, the original is 357",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:28:29",
+   "released": "2026-12-18 21:36:05",
+   "reason": "10bounded source probes actualgenericState/nullableTarget/SoftMonster chain; final358normalized notisolated1B: target/resultroles+mask-test phase. Symbolic+B1 error wasearlier instruction phase, notchecker. Fullsourceprivate retained.",
+   "compiles": 12,
+   "distance": 1004,
+   "last_problem": "SKILLS_SrvSt33_FindPotion_GrimWard: ours is 379 bytes, the original is 357",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

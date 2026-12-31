@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match, but the atomic count at +0x74 names no evidence. It is there: 0x140EC8E10, which this function calls with the same page, changes it with lock xadd at 0x140EC9057 (r14 is its second argument). Write that address beside the member and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014145B170",
+ "target": "sub_000000014145B170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IRefCount::TryAddRef, IRefCount::ReleaseWeak, IRefCount::Release, String_000000014005D040::~String_000000014005D040, Shared::Shared, Shared::Shared, Shared::~Shared, Next, Iterator_14145AD60::Iterator_14145AD60, Iterator_14145AD60::operator!=, Iterator_14145AD60::operator++, Iterator_14145AD60::operator*, Set_14145AD60::begin, Set_14145AD60::end, Element_14145B3E0::Element_14145B3E0, Element_14145B3E0::Element_14145B3E0, Element_14145B3E0::~Element_14145B3E0, Array_14145B3E0::Array_14145B3E0, Array_14145B3E0::push_back"
+ ],
+ "functions_verified": [
+  "0x000000014145B170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dde8a8f178d60ed0f8ffa250c80fdfff67a3237598ce781a5567f7732e57f0a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:16:35",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

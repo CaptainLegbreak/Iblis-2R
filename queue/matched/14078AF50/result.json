@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014078AF50",
+ "target": "Node_14078AF50::Unlink",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_1405AD780, NodeRef_14078AF50::NodeRef_14078AF50, NodeRef_14078AF50::NodeRef_14078AF50, NodeRef_14078AF50::~NodeRef_14078AF50, NodeRef_14078AF50::Assign, NodeRef_14078AF50::operator->, ??BNodeRef_14078AF50@@QEBA_NXZ"
+ ],
+ "functions_verified": [
+  "0x00000001405AD780",
+  "0x000000014078AF50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (local +0x8 -> +0x10, rbx +0x10 -> +0x18, rdi +0x18 -> +0x20; 15 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "45d249b73264d90b1e840fc8c9131c27e5c007d8fbbcfe9b75f858709acde3e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:12:34",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:57:31Z",
+   "released": "2026-12-22 12:06:17Z",
+   "reason": "register allocation only (the release's -1 hoisted into edi); structure matches, see NOTES.md",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "Node_14078AF50::Unlink: ours is 389 bytes, the original is 391",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

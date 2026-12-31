@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 08:28:24",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but 0x141D205D9 and 0x141D205DB are declared std::atomic without a locked write to prove it: the image only stores 0 and 1 with a plain mov (0x141322235, 0x1413226D5). The rules ask for a locked instruction (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match, but 0x141D205D9 and 0x141D205DB are still declared std::atomic, and the image writes them with plain moves only (0x141322235, 0x1413226D5). Same reason as on 2026-12-27 (docs/handoff/verifier.md, section 5)",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

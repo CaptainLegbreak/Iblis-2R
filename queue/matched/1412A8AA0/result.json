@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A8AA0",
+ "target": "Text_1412A8AA0::append",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, stdext::exception::exception, stdext::exception::~exception, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::~bad_array_new_length, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, std::_J::?$numeric_limits::max, std::_Container_base0::_Orphan_all, std::_WG::?$_Char_traits::copy, std::_WG::?$_Char_traits::move, std::_W::?$_WChar_traits::assign, std::_W::?$allocator::deallocate, std::_W::?$allocator::allocate, std::_W::V?$allocator::?$_Default_allocator_traits::max_size, std::_W::U?$_Simple_types::?$_String_val::_Myptr, std::_W::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, std::_W::V?$allocator::?$_Compressed_pair::_Get_first, _WUWideTraits_1412A8AA0::?$basic_string::max_size, _WUWideTraits_1412A8AA0::?$basic_string::_Calculate_growth, _WUWideTraits_1412A8AA0::?$basic_string::_Calculate_growth, _WUWideTraits_1412A8AA0::?$basic_string::_Getal, _WUWideTraits_1412A8AA0::?$basic_string::_Getal, <lambda_35a4ce026644c12e3361523d70afd4a2>::operator(), _Reallocate_grow_by, _Unfancy, max, _Construct_in_place, min, _Get_size_of_n, addressof, _Voidify_iter, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x00000001405DB460",
+  "0x0000000140751440",
+  "0x0000000140751460",
+  "0x00000001407514A0",
+  "0x0000000140751510",
+  "0x0000000140751530",
+  "0x0000000140751550",
+  "0x0000000140751570",
+  "0x00000001412A8AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "56c119e96d690fd68899b3309039759339794c08e8eefda6943840b57ebb3678",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:44:58",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:48:43",
+   "released": "2026-12-20 22:51:11",
+   "reason": "session time cutoff: not attempted",
+   "compiles": 3,
+   "distance": 1367,
+   "last_problem": "sub_00000001412A8AA0: ours is 3 bytes, the original is 370",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

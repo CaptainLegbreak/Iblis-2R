@@ -1,0 +1,78 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014042EDC0",
+ "target": "SKILLS_SrvSt54_DiabRun",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENTS_GetUnitX, CLIENTS_GetUnitY, UsedSkill, UnitPath, Target, SetTarget, SetPoint"
+ ],
+ "functions_verified": [
+  "0x000000014042EDC0",
+  "0x000000014074FF70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x125",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x171",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x195",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "43e4c8e2ff1ba8290ade9ae37d02a75c092d8f36ddc1c0835728ff5fd90747d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:35:53",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:26:03",
+   "released": "2026-12-18 21:29:27",
+   "reason": "Fullprimary+modern57DC60 pathclear/coordinates;422normalized/native405 bothidentity andactualnullablesnapshot targetsource.2boundedprobes, all4asserts preserved, no helperparityclaim.",
+   "compiles": 2,
+   "distance": 1045,
+   "last_problem": "SKILLS_SrvSt54_DiabRun: ours is 450 bytes, the original is 405",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

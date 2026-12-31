@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403AD9A0",
+ "target": "sub_00000001403AD9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnitGetMonsterData, MonsterTestSummonerFlag, MonsterUniqueTestFlag, GetName, GetBoss, GetTitle, NameRange_1403AD9A0::NameRange_1403AD9A0, NameRange_1403AD9A0::NameRange_1403AD9A0, SendName, W"
+ ],
+ "functions_verified": [
+  "0x00000001403AD9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b048de277a26e07031550d80be84fdb8372efaba394940a102ec4962a89ae20a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:46:52",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:34:44Z",
+   "released": "2026-12-29 05:41:28Z",
+   "reason": "names packet 0x57; first shape only",
+   "compiles": 2,
+   "distance": 1045,
+   "last_problem": "sub_00000001403AD9A0: ours is 339 bytes, the original is 384",
+   "best": true
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:44:01Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 05:31:23Z",
+   "released": "2026-12-30 11:46:31Z",
+   "reason": "near: one byte, a jump target at +0x3b goes to the shared exit",
+   "compiles": 11,
+   "distance": 1,
+   "last_problem": "sub_00000001403AD9A0: 1 byte(s) differ, first at +0x3b: ours 4e 4c 8b 51 10 4d 85 d2 / original 57 4c 8b 51 10 4d 85 d2",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

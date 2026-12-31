@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E0B70",
+ "target": "sub_00000001408E0B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1408E0B70::Name_1408E0B70, Name_1408E0B70::~Name_1408E0B70, Entry_1408E0B70::Entry_1408E0B70, Entry_1408E0B70::~Entry_1408E0B70, Effect_1408E0B70::IsClosed, Settings_1408E0B70::IsOpen, SetNow_1408E0B70"
+ ],
+ "functions_verified": [
+  "0x00000001408E0B70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x67",
+   "callee": "0x0000000140E81680",
+   "name": "sub_0000000140E81680",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a51670cc5b8f8f180f9b13f200091df6f59859fb9d2449ed1fee38b15737f3a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:49:08",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:54:12Z",
+   "released": "2026-12-25 05:12:54Z",
+   "reason": "same as 0x1408E0E50, see there",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_00000001408E0B70: ours is 249 bytes, the original is 255",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

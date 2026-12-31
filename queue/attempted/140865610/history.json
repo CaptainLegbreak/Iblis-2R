@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "the bytes match, but the atomic byte at +0x04 names no evidence. The locked write is there: 0x1407DB7DE, reached through 0x1407DBB70. Check that it is the same type, write the address beside the member and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140898BE0",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, RefCount::ReleaseWeak, WeakRef::WeakRef, WeakRef::WeakRef, WeakRef::~WeakRef, Record_140898BE0::~Record_140898BE0, Record_140898BE0::Record_140898BE0, Record_140898BE0::Record_140898BE0, ??_GRecord_140898BE0@@QEAAPEAXI@Z, URecord_140898BE0::?$allocator::allocate, URecord_140898BE0::?$allocator::max_size, URecord_140898BE0::V?$allocator::?$_Normal_allocator_traits::max_size, URecord_140898BE0::?$vector::max_size, URecord_140898BE0::?$vector::capacity, URecord_140898BE0::?$vector::_Umove, URecord_140898BE0::?$vector::_Umove_if_noexcept, URecord_140898BE0::?$vector::_Destroy, URecord_140898BE0::?$vector::_Calculate_growth, URecord_140898BE0::?$vector::_Change_array, URecord_140898BE0::?$vector::_Getal, URecord_140898BE0::?$vector::_Getal, URecord_140898BE0::V?$allocator::?$_Compressed_pair::_Get_first, URecord_140898BE0::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, URecord_140898BE0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, URecord_140898BE0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, URecord_140898BE0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, forward, construct, _Destroy_range, min, _Get_unwrapped, move, _Emplace_back, _Unfancy, forward, construct, destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140898BE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "11b4f8d20cfc21c1064f296612562aaaca9349456a77c9ecf5ed15714ca2cd7a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:25:19",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "va": "0x0000000140898BE0",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "140898BE0 vs matched 14068EB40: both attempts DIFF. 602 vs 604 target (165 vs 174 ins). Exact diff: target uses element size 0xc0 (lea rcx,[rsi+rsi*2]; lea r13,[rcx*8]) and copies each entry as qwords plus a byte at +0x10; ours uses Component size 0x60 (96 bytes, four Entries of 0x18) with dword/qword Entry copies. False vector type. Released.",
+   "released": "2026-12-23T15:28:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "emplace: ours is 602 bytes, the original is 604"
+    },
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "emplace: ours is 602 bytes, the original is 604"
+    }
+   ]
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

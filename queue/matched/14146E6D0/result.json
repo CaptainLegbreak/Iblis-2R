@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146E6D0",
+ "target": "Exporter_14146E6D0::sub_000000014146E6D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::TryAddUse, IRefCount::Release, String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, Object_14148CB20::has_time, Object_14148CB20::clear_time, Tags_14146E6D0::Tags_14146E6D0, Tags_14146E6D0::~Tags_14146E6D0, Next, Iterator_14146E6D0::operator!=, Iterator_14146E6D0::operator->, Iterator_14146E6D0::operator++, Values_14146E6D0::begin, Values_14146E6D0::end, Values_14146E6D0::upper_bound, Milliseconds, Exporter_14146E6D0::Time, UObject_14148CB20::?$Unique::?$Unique, UObject_14148CB20::?$Unique::release, UObject_14148CB20::?$Unique::~?$Unique"
+ ],
+ "functions_verified": [
+  "0x000000014146E6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "241e8853b2453a5e99bc904330948fd685ba12e0f4fa97d55d698360dd6a69c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:53:44",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

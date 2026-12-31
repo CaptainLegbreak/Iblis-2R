@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F27F0",
+ "target": "GameMaster::sub_00000001412F27F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, IRefCount::ReleaseWeak, IRefCount::Release, String_1412F27F0::String_1412F27F0, Address_1412BF6B0::Address_1412BF6B0, Address_1412BF6B0::Any, Address_1412BF6B0::~Address_1412BF6B0, Observer::Observer, Counts::Counts, UObserver::?$Shared::?$Shared, UObserver::?$Shared::~?$Shared, UObserver::?$Shared::Set, UIConnection::?$Shared::?$Shared, UIConnection::?$Shared::~?$Shared, UIConnection::?$Shared::operator=, Host::Host, Host::~Host, Guard::Guard, Guard::~Guard, UHost::?$Shared::Set, UHost::?$Block::?$Block, UHost::?$Block::operator new, UObserver::?$Block::operator new, ?0PEAUGameMaster, UObserver::?$Weak::?$Weak"
+ ],
+ "functions_verified": [
+  "0x00000001412F27F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7a8669523f9775611b2cf5f61f1eae8af83b559f6fdef2884356a23fb5aeff1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-28 05:41:23",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407EE260",
+ "target": "Panel_1407EE260::~Panel_1407EE260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1407EE260::Release, SharedPtr_1407EE260::~SharedPtr_1407EE260, Pair_1407EE260::~Pair_1407EE260, Holder_1407EE260::~Holder_1407EE260, Ref_1407EE260::~Ref_1407EE260, Widget_1407EE260::~Widget_1407EE260, Last_1407EE260::~Last_1407EE260, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407EE260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d265375a9d5d6c33c5977623e6f2b616119534030b1f61acd60733f78bcfa1d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:48:15",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

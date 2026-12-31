@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C71380",
+ "target": "sub_0000000140C71380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SelectionPtr::Take, SelectionPtr::Reset, StringView_140C714D0::StringView_140C714D0, SharedPtr_140C71380::~SharedPtr_140C71380"
+ ],
+ "functions_verified": [
+  "0x0000000140C71380"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x68",
+   "callee": "0x0000000140C721E0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6a68459727b0e2ac77863c8ffee99bdcec9556041c52eee005ee3f56876481f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:58:13",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:22:47Z",
+   "released": "2026-12-25 05:46:01Z",
+   "reason": "Decompiled (the panel takes a loaded item set); the instructions agree but for the place where rsi is saved: the original saves it at [rsp+48h] after `mov rbx, rcx` and restores it before the shared pointer's release, ours at entry and exit. 0x140C721E0 gets nullptr for its dropped first argument.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C71380: ours is 330 bytes, the original is 328",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

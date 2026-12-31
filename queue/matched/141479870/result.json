@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141479870",
+ "target": "Transfer_141479870::sub_0000000141479870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Trace, IRefCount::WeakAddRef, IRefCount::WeakRelease, WeakPtr::WeakPtr, WeakPtr::~WeakPtr, WeakPtr::operator=, Exchange, Exchange, Transfer_141479870::Check"
+ ],
+ "functions_verified": [
+  "0x0000000141479870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5e7e6dff6f81fa0a96fe9f4a171de0bbce3d0aac60286f25c9b6be697071e1f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:40:32",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

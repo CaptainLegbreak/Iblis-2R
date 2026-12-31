@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141309C80",
+ "target": "Map::_Try_emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::$$V::?$tuple::?$tuple, std::_J::?$numeric_limits::max, std::_K::?$numeric_limits::max, GetAllocator, Text_141309C80::c_str, Text_141309C80::Compare, Text_141309C80::Compare, LessText::operator(), $$CBUText_141309C80::U?$pair::U?$_Tree_node::?$Alloc::allocate, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Normal_allocator_traits::max_size, UText_141309C80::V?$_Tmap_traits::?$_Tree::max_size, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Check_grow_by_1, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Getcomp, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Getal, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Getal, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Get_scary, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Compressed_pair::_Get_first, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Compressed_pair::_Get_first, ULessText::?$_Compressed_pair::_Get_first, _Find_lower_bound, _Lower_bound_duplicate, ?0AEBQEAU?$_Tree_node, forward, forward_as_tuple, AEBUText_141309C80::?$tuple::?$tuple, forward_as_tuple, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Alloc_construct_ptr::?$_Alloc_construct_ptr, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Alloc_construct_ptr::_Release, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Alloc_construct_ptr::_Allocate, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Alloc_construct_ptr::~?$_Alloc_construct_ptr, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Tree_temp_node_alloc::?$_Tree_temp_node_alloc, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Tree_temp_node_alloc::~?$_Tree_temp_node_alloc, $$CBUText_141309C80::U?$pair::U?$_Tree_node::U?$Alloc::?$_Tree_temp_node::~?$_Tree_temp_node, ?0AEBUpiecewise_construct_t, ?0PEAU?$_Tree_node, $$CBUText_141309C80::?$pair::~?$pair, ??_G?$pair@$$CBUText_141309C80@@H@std@@QEAAPEAXI@Z, _Destroy_in_place, addressof, destroy, exchange, addressof, min, _Kfn, forward, forward, ?0AEBUText_141309C80, forward, forward, forward, construct, _Construct_in_place, forward, addressof, ?0U_Exact_args_t, ?0AEBUText_141309C80, addressof, _Voidify_iter, forward, ?0U_Exact_args_t, ?0AEBUText_141309C80, ?0V?$tuple, move, _Tuple_get"
+ ],
+ "functions_verified": [
+  "0x0000000141307F90",
+  "0x0000000141309C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0c8eddea600cb606168c4ae1ca1c1f93730bed5ba08a79bd1e0881df9dee87f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:23:45",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "2026-12-24 00:48:02Z",
+   "released": "2026-12-24 01:08:36Z",
+   "reason": "Only the new node's register (rdi in the original, rbx in ours) and with it the order of five stores. Best source: d2r/lane25/set10/141309C80.cpp.",
+   "compiles": 1,
+   "distance": 37,
+   "last_problem": "Map_141309C80::TryEmplace: 37 byte(s) differ, first at +0x20: ours f8 4c 8b fa c7 44 24 28 / original f0 4c 8b fa c7 44 24 28",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

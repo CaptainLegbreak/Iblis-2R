@@ -1,0 +1,123 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B8CD0",
+ "target": "ACT2Q6_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_SetState, SUNIT_GetPartyId, QUESTS_TriggerFX, SUNIT_GetServerUnit"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403B8CD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x223",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x249",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0ad34f4d4045c1b2606ff11c69e0f81ef45f5d132fca367d8d8c42e8a97ea57a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:11:47",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 17:54:35",
+   "released": "2026-12-11 17:59:24",
+   "reason": "LTCG inter-procedural register allocation: original keeps the door GUID in r8d across the call to 0x14032BC10 (callee known not to clobber r8); a plain compile needs a callee-saved reg, shifting the frame; see NOTES.md",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 568 bytes, the original is 543",
+   "best": true
+  },
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:26:10",
+   "released": "2026-12-12 06:33:22",
+   "reason": "agree with 2r-cl1: LTCG inter-procedural register allocation keeps the door GUID in r8d across the call to 0x14032BC10; a per-unit compile needs a callee-saved register (546 vs 543 B after LTCG arg removal). Needs a /GL build mode",
+   "compiles": 2,
+   "distance": 1017,
+   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:27:06",
+   "released": "2026-12-14 08:27:19",
+   "reason": "not a has-bits case; LTCG r8d across call as noted before",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 560 bytes, the original is 543"
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:32:55",
+   "released": "2026-12-18 16:36:30",
+   "reason": "TrueDurielsource+actualgeneric112B fixesR8; actualbithelpersrecover543normalized. Remainingroom-store/game-load/callbackLEA phase causesrefcheck+FC.6boundedprobes, fullsource/evidence preserved; no EQUAL",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 557 bytes, the original is 543",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:26:14Z",
+   "released": "2026-12-21 04:30:37Z",
+   "reason": "not ground further here: the candidate already has the static noinline 0x14032BC10; remaining differences are elsewhere in the 543-byte body (see the earlier notes)",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "ACT2Q6_Callback08_MonsterKilled: ours is 545 bytes, the original is 543"
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 23:40:04Z",
+   "released": "2026-12-26 18:04:31Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-27 15:13:32",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

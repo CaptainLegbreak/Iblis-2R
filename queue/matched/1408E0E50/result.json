@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E0E50",
+ "target": "sub_00000001408E0E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1408E0E50::Name_1408E0E50, Name_1408E0E50::~Name_1408E0E50, Entry_1408E0E50::Entry_1408E0E50, Entry_1408E0E50::~Entry_1408E0E50, Effect_1408E0E50::IsClosed, Settings_1408E0E50::IsOpen, SetNow_1408E0E50"
+ ],
+ "functions_verified": [
+  "0x00000001408E0E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x66",
+   "callee": "0x0000000140E81680",
+   "name": "sub_0000000140E81680",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "69fe3176ecf8a5446fc496ec42811f5828a72077369721dab7612a9d0f562dc0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:49:08",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 04:52:42Z",
+   "released": "2026-12-25 05:12:54Z",
+   "reason": "frame 16 bytes smaller than the original and xor al,1 comes out as not; tried locals of several alignments, the entry by value, bitfield state. 0x1408E0B70 and 0x1408E0C70 are the same function for a flag and a float",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_00000001408E0E50: ours is 247 bytes, the original is 253",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

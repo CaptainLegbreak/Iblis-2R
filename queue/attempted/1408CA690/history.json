@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but line 127 declares pCurrent, which nothing uses (warning C4189). Take it out and resubmit if it is still equal",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

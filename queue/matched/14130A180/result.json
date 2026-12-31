@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014130A180",
+ "target": "_Insert_range",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, stdext::exception::exception, stdext::exception::~exception, stdext::bad_alloc::~bad_alloc, stdext::bad_alloc::bad_alloc, ??_Gbad_alloc@stdext@@UEAAPEAXI@Z, stdext::bad_array_new_length::~bad_array_new_length, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, std::_J::?$numeric_limits::max, _Convert_size, std::_Container_base0::_Orphan_all, std::D::DU?$char_traits::PEAV?$basic_string::?$allocator::deallocate, std::D::DU?$char_traits::PEAV?$basic_string::?$allocator::allocate, std::D::DU?$char_traits::PEAV?$basic_string::V?$allocator::?$_Default_allocator_traits::max_size, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::max_size, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::capacity, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Umove, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Umove_if_noexcept1, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Umove_if_noexcept, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Destroy, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Calculate_growth, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Change_array, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Orphan_range, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::PEAV?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::PEAV?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, std::D::DU?$char_traits::PEAV?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, distance, _Ucopy, _Move_backward_unchecked, _Move_unchecked, _Destroy_range, _Uninitialized_move, min, _Get_size_of_n, _Uninitialized_copy, _Copy_backward_memmove, move, _Copy_memmove, _Get_unwrapped, _Unfancy, _Get_unwrapped, _Copy_memmove"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x00000001405DB460",
+  "0x0000000140751440",
+  "0x0000000140751460",
+  "0x00000001407514A0",
+  "0x0000000140751510",
+  "0x0000000140751530",
+  "0x0000000140751550",
+  "0x000000014130A180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3bd32053a753fd0bbfd9c5b64c9671b903d594852cc694ea96bb0be07e5eeb58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:35:02",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

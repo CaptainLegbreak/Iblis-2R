@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-t5vn",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-27 10:42:40",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but std::atomic<int> at +0x88 of the pool (this+0x130) has no locked write to support it, and the original's 0x140B4DDE0 changes that same field with a plain dec at 0x140B4DDF7. Read it as an ordinary int and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but std::atomic<int> at +0x88 still has no locked write behind it: 0x140B4DDE0 changes that field with a plain dec at 0x140B4DDF7. Same reason as on 2026-12-27 (docs/handoff/verifier.md, section 5)",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

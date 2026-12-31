@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141473450",
+ "target": "Samplers::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, String_1400357E0::String_1400357E0, SamplerPtr::SamplerPtr, GetAllocator, Key::Key, RotateLeft_1400A60F0, RotateRight_1400A60F0, Samplers::End, Samplers::Less, Samplers::FindPlace, Samplers::Link, Samplers::FindOrAdd"
+ ],
+ "functions_verified": [
+  "0x00000001400A60F0",
+  "0x0000000141473450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2a",
+   "callee": "0x0000000141473790",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x53",
+   "callee": "0x0000000141473790",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x7d",
+   "callee": "0x0000000141473790",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0577fd41cd96c35032c3aaf701059023b68e1d3fd712e0d84d3f715d5286b154",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 16:16:25",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:35:13Z",
+   "released": "2026-12-22 18:40:11Z",
+   "reason": "blz::map<{string,string}, {ptr,ptr}>::operator[] (0x80-byte nodes, key strings built with 0x14005CDB0, comparator 0x141473790 whose arg 0 is a recorded dropped arg, predecessor 0x1400A00B0, rebalance 0x1400A60F0), written after the set insert in 0x1407B15B0. Same calls and stores; ours keeps the key in r14 and the found node in rbx with home-slot saves, the image keeps the key in rbp/the parent in rdi with pushes and lays the !less branch inline after the loop; 351 vs 366 after the tolerance.",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "Map_141473450::operator[]: ours is 357 bytes, the original is 366",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

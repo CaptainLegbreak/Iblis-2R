@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141464EB0",
+ "target": "Object_141464E50::~Object_141464E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, IRefCount::TryAddUse, IRefCount::Release, Shared_141464EB0::Shared_141464EB0, Shared_141464EB0::~Shared_141464EB0, Node_141464EB0::~Node_141464EB0, ??_GNode_141464EB0@@QEAAPEAXI@Z, GetAllocator, Iterator_141464EB0::Iterator_141464EB0, Iterator_141464EB0::Skip, Iterator_141464EB0::Next, Requests_141464EB0::~Requests_141464EB0, Requests_141464EB0::begin, Requests_141464EB0::clear, Check"
+ ],
+ "functions_verified": [
+  "0x0000000141464EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c8ab692c1f1251e29d7642b59900396dc6c4f0359a9e18526ae43e5c814e183d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:27:25",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

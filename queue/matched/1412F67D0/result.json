@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F67D0",
+ "target": "OnBind::sub_00000001412F67D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IRefCount::ReleaseWeak, IRefCount::Release, String_1412F27F0::String_1412F27F0, Address_1412BF6B0::Address_1412BF6B0, Address_1412BF6B0::Any, Address_1412BF6B0::~Address_1412BF6B0, UIConnection::?$Shared::~?$Shared, UIConnection::?$Shared::operator=, UObserver::?$Weak::?$Weak"
+ ],
+ "functions_verified": [
+  "0x00000001412F67D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ff2c006fca8b1f045d2cc98f16092c6c6eb602142e6ae8c406933b8674f0a9d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-29 05:27:16",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:41:32Z",
+   "released": "2026-12-24 00:09:01Z",
+   "reason": "285 of 282 bytes, one stack slot: the new socket pair sits above the options (rsp+78h; options at rsp+40h), ours has it below them (rsp+40h, options at rsp+50h). Options go by value (the callee frees their text), so there is no cookie. The text's constructor stores the size first. Tried: a named, bound or temporary result, an assignment operator, helpers returning the pair, C++14 and 17",
+   "compiles": 9,
+   "distance": 1003,
+   "last_problem": "OnBindFailed::Invoke: ours is 285 bytes, the original is 282",
+   "best": true
+  },
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-28 05:41:15Z",
+   "released": "2026-12-29 05:26:35Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

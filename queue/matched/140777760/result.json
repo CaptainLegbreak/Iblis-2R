@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140777760",
+ "target": "sub_0000000140777760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140777760, Release_140777760"
+ ],
+ "functions_verified": [
+  "0x0000000140777760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18, rdi home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9a12eed060d652ccc752a4e4721be42b8c6c5a864395b1a3184cd288e8b96a1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 15:28:31",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-17 01:30:06",
+   "released": "2026-12-17 01:45:25",
+   "reason": "175 vs 176 bytes: body matches; original pushes r14 and saves rsi/rdi in the prologue (no shrink-wrap); ours shrink-wraps the loop's saves. Tried index forms, pointer loop, helpers.",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_0000000140777760: ours is 175 bytes, the original is 176",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:27:47Z",
+   "released": "2026-12-21 03:35:27Z",
+   "reason": "agree: 1 byte, prologue only. The original saves rsi/rdi in the prologue and pushes r14 (only rbx shrink-wrapped); ours pushes rsi and shrink-wraps rdi/r14. Also tried an int loop index and a RefPtr element with an inline dtor called through pEnd[i]: unchanged",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_0000000140777760: ours is 175 bytes, the original is 176"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

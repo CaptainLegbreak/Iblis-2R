@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-28 05:33:10Z",
+  "released": "2026-12-29 05:26:35Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but you asked for the cleaner source: submit docs/handoff/lane41/waiting/140245E30.cpp in its place",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

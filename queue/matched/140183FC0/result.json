@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140183FC0",
+ "target": "sub_0000000140183FC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_GetUnit, Cast, CLIENT_GetNextSkillUseId, UNITS_GetCurrentSkill, SKILLLIST_GetSkill, UNITS_GetAttackSkill, UNITS_SetCurrentSkill"
+ ],
+ "functions_verified": [
+  "0x0000000140183FC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x269",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e39e8a33ab3162ae7c9b31b91fd8782d2c8802491ed9a9e155508c91df9131be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:48:41",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:34:52Z",
+   "released": "2026-12-23 23:04:10Z",
+   "reason": "the attack skill search loop is not rotated in the original (jmp to the test); registers follow from it",
+   "compiles": 29,
+   "distance": 1003,
+   "last_problem": "sub_0000000140183FC0: ours is 621 bytes, the original is 618",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

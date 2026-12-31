@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C1D00",
+ "target": "sub_00000001408C1D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Flags_1408C1D00::Flags_1408C1D00, Mode_1408C1D00::Reset"
+ ],
+ "functions_verified": [
+  "0x00000001408C1D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7af7f924da213b4921abd6171bd724bae0515b57014d28c7c828d9b5da1e085e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:29:44",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 21:34:11",
+   "released": "2026-12-19 21:39:59",
+   "reason": "not reworked; same prologue-slot issue as 1408C1C10 (see NOTES.md)",
+   "compiles": 1,
+   "distance": 1232,
+   "last_problem": "sub_00000001408C1D00: ours is 3 bytes, the original is 235",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

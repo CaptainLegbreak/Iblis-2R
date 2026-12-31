@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F6160",
+ "target": "sub_00000001406F6160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Field_1406F6160::Field_1406F6160, CountOf"
+ ],
+ "functions_verified": [
+  "0x00000001406F6160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x4",
+  "gave the guard read at +0x13 the registers of the original"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "41106e5c8b2b733cfb255c8baedc39eb774e699fbee42e7b3347ab0ed0305d5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:12:09",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "the bytes match, but the change count at +0x14 is volatile with nothing locked behind it, and without it the function is not equal (docs/handoff/verifier.md, section 5). Name a locked write on the same type, or resubmit once equal without it",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match, but the empty loop at line 848 has no label. Say beside it that it is non-original and what it is for (docs/handoff/verifier.md, section 5), and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

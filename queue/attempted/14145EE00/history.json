@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the stop flag at +0x10 is read with __iso_volatile_load8, and no byte at that offset has a locked write in the image. A load by itself followed by test is not enough for the rules (docs/handoff/verifier.md, section 5). Name a locked write on the same type, or resubmit once equal",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

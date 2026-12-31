@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 01:15:23",
+  "compiles": 9,
+  "distance": null,
+  "last_problem": "the bytes match, but __restrict on the copied-in 0x1409945C0 has no proof beside it, and it holds a self-store. The four calls are 0x140998921, 0x140998B56, 0x1409996A0 and 0x140999922. Write what each passes and (void)x; for the self-store, then resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

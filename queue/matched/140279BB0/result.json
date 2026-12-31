@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140279BB0",
+ "target": "sub_0000000140279BB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140064800::~String_140064800, Function_1404D62D0::Function_1404D62D0, Function_1404D62D0::~Function_1404D62D0, Request_1404D62D0::Request_1404D62D0, Request_1404D62D0::~Request_1404D62D0, JsonDocValue::IsObject, Object_0000000140755B80::~Object_0000000140755B80, JsonValue::Begin, JsonValue::End, It::It, It::It, It::It, It::operator==, Find, MemberEnd, GetAllocator, Down, RefCount::RefCount, RefCount::IncrefNz, RefCount::Release, Zones::Zones, SharedZones::SharedZones, MakeZones, ZonesRef::ZonesRef, ZonesRef::ZonesRef, ZonesRef::~ZonesRef, ZonesRef::Swap, ZonesRef::operator=, ForEach"
+ ],
+ "functions_verified": [
+  "0x0000000140279BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "54346d328aecfa939adc6333d261355b127df9c0d5b159d368b9d066d5ccb88f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:14:15",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

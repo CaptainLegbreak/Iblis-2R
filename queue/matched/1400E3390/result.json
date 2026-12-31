@@ -1,0 +1,83 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E3390",
+ "target": "sub_00000001400E3390",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400E3390"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6e",
+   "callee": "0x00000001400D0950",
+   "name": "sub_00000001400D0950",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "457608c9c87ee77fb5ed450deec1a0456fad1a4fe7e8208d06ed6a4f7dfffe77",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:49:08",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:04:47",
+   "released": "2026-12-13 08:06:27",
+   "reason": "argument 7 (stack slot rsp+0x30, the word at packet+0x51) is never set in the original: LTCG dropped an unused parameter of 0x1400D0950, which has this single call site, so ltcg_dropped_args.json does not list it. With that setup removed ours is the same instructions (strlen intrinsic, packed struct); register names may follow",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "sub_00000001400E3390: ours is 130 bytes, the original is 120",
+   "best": true
+  },
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:08:44Z",
+   "released": "2026-12-27 08:28:16Z",
+   "reason": "finished source: byte-equal once stack argument 6 of 1400D0950 is allowed as dropped (needs the owner's OK); without that entry it differs only there",
+   "compiles": 21,
+   "distance": 0,
+   "last_problem": "sub_00000001400E3390: ours is 130 bytes, the original is 120",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-29 05:33:04Z",
+   "released": "2026-12-30 05:28:12Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 05:31:41Z",
+   "released": "2026-12-30 15:14:11Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

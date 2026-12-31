@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014146FD20",
+ "target": "Service_14146FD20::sub_000000014146FD20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, IRefCount::ReleaseWeak, IRefCount::Release, LiteString_1412D59C0::LiteString_1412D59C0, LiteString_1412D59C0::~LiteString_1412D59C0, Sampling_14149E2C0::Sampling_14149E2C0, Sampling_14149E2C0::Sampling_14149E2C0, Sampling_14149E2C0::~Sampling_14149E2C0, Sampling_14149E2C0::SharedCtor, Sampling_14149E2C0::MergeFrom, Sampling_14149E2C0::Clear, Sampling_14149E2C0::CopyFrom, Sampling_14149E2C0::set_kind, Sampling_14149E2C0::set_rate, Counts::Counts, SamplingBlock::SamplingBlock, Shared_14146FD20::Reset, KindOf"
+ ],
+ "functions_verified": [
+  "0x000000014146FD20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e09398c12e4797e5db9cc0f8c4d1caf7909deca30d0b947cdced005b9322495b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:52:35",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

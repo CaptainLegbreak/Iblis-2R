@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140389D50",
+ "target": "MONSTERMODE_ApplyDeathAreaDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stat, StateCount, StateFlags, UNITS_GetUnitType, Ver, STATLIST_CheckState, State, First, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Reset, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, NextContext, CastId, SetCastId"
+ ],
+ "functions_verified": [
+  "0x0000000140389D50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x316",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x33c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b15bfeabb66bb3621060e90e2ee0055d12b63c2b3668ee00552e75816a0fc402",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:19:51",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 00:45:30",
+   "released": "2026-12-19 00:49:17",
+   "reason": "Fullprimary/unpairedDeathAreaDamage8bounded probes. Final valid nestedState847/native844 restoresframe1E0 but rawmask materialization vs directmemoryTEST; obsolete fixed-tail-array earlyprobes invalid, use finalfull-state847 not numericbest.",
+   "compiles": 8,
+   "distance": 1005,
+   "last_problem": "MONSTERMODE_ApplyDeathAreaDamage: ours is 849 bytes, the original is 844",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

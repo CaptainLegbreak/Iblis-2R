@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140786530",
+ "target": "sub_0000000140786530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, Release_140786530, Ref_140786530::operator==, List_140786530::List_140786530, List_140786530::~List_140786530, List_140786530::operator==, Type_140786530::IsList, PEAUField_140786530::?$Array_140786530::Size, PEAUField_140786530::?$Array_140786530::operator[], PEAUFields_140786530::?$Array_140786530::operator[], IsOther, Clear_140786530, At, Clear_140786530, _Atomic_address_as, At, At, At"
+ ],
+ "functions_verified": [
+  "0x0000000140786530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ba6b7ab6035acc677cb1dd6ab4136f39c2a35251fc94ddcd24d2f00e872dc15b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 10:37:00",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141463B90",
+ "target": "sub_0000000141463B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, IRefCount::ReleaseWeak, IRefCount::Release, Message_0000000141489AA0::CopyFrom, Message_0000000141489AA0::clear_a0, Envelope_14149E460::mutable_context, Envelope_14149E460::set_40, Envelope_14149E460::set_48, Counts::Counts, EnvelopeBlock::EnvelopeBlock, MakeEnvelope, UEnvelope_14149E460::?$Shared::?$Shared, UEnvelope_14149E460::?$Shared::~?$Shared, OptionalMessage_141463B90::OptionalMessage_141463B90, OptionalMessage_141463B90::Get, OptionalMessage_141463B90::~OptionalMessage_141463B90, Wrap_141463B90, Framed"
+ ],
+ "functions_verified": [
+  "0x0000000141463B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3b564e6f68bece2db6c2a7366e43f20cbb51bdfdb6dd7633c875f58fd32b6fae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:22:16",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

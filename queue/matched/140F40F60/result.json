@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F40F60",
+ "target": "sub_0000000140F40F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_140F40F60::Ref_140F40F60, Ref_140F40F60::Ref_140F40F60, Ref_140F40F60::~Ref_140F40F60, Ref_140F40F60::Drop, Shape_140F40F60::GetLock, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F40F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "saved registers and local(s) moved together to the original's home slots (rbx +0x10 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf55bf168b207c70dcd1af8d13cd2c372e08697e876007f1620a38646c5d341d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 20:59:05",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:48:51Z",
+   "released": "2026-12-22 09:06:21Z",
+   "reason": "prologue only: rdx's and r9's home slots are taken in the original, ours saves rsi and rdi there, see NOTES.md",
+   "compiles": 1,
+   "distance": 1014,
+   "last_problem": "sub_0000000140F40F60: ours is 340 bytes, the original is 326",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

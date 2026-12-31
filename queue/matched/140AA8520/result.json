@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AA8520",
+ "target": "sub_0000000140AA8520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScopeObject::~ScopeObject, TextView::TextView, TextView::Compare, String_140AA8520::String_140AA8520, PEBUStringView_140AA8520::?$ParamHold::?$ParamHold, ?0??sub_0000000140AA8520::dtor$0"
+ ],
+ "functions_verified": [
+  "0x000000014005FB00",
+  "0x0000000140AA8520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "130c8082b40a4e9545b998795c9fcab0250e44b758260eb4f24cd1814da52264",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:16:28",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:11:40Z",
+   "released": "2026-12-22 13:21:33Z",
+   "reason": "Prefix alias lookup (member, /EHsc, 347 vs 364), logic in candidate: build a local 0x9A-buffer string from the name view (size read first, reserve 0x14005CEA0, memcpy, terminate); if it starts with this->from (+0x90/+0x98: n = min(from.size, str.size), memcmp of min(from.size, n), then (int)n == (int)from.size), replace [0, from.size) with this->to (+0xB8/+0xC0) via 0x14009FF10 and return this->target(+0x88)->slot1(&view{data,size}); destroy the string; else return null. Left: the original re-reads from.size for the second min (looks like basic_string::compare(0, n, ptr, count) inlined with the count read separately) and keeps self in rbp, zero in esi; ours CSEs the read, picks r14/ebp and pushes differently.",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "Alias_140AA8520::Resolve: ours is 347 bytes, the original is 364",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141309950",
+ "target": "Map::_Mybase::count",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141309C80::c_str, Text_141309C80::Compare, Text_141309C80::Compare, LessText::operator(), UText_141309C80::V?$_Tmap_traits::?$_Tree::_Getcomp, UText_141309C80::V?$_Tmap_traits::?$_Tree::_Get_scary, ULessText::?$_Compressed_pair::_Get_first, _Find_lower_bound, _Lower_bound_duplicate, _Kfn, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000141309950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "566c691710189cfe9bf73300bb5ba87721e2fba60f364bc7840e77d153eb23f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:25:10",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:54:38Z",
+   "released": "2026-12-21 03:58:45Z",
+   "reason": "std::map<string> find (MSVC STL tree + memcmp); looked at only",
+   "compiles": 1,
+   "distance": 1229,
+   "last_problem": "sub_0000000141309950: ours is 3 bytes, the original is 232",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

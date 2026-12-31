@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014044D9A0",
+ "target": "sub_000000014044D9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_Roll, SEED_RollLimited, UNITS_GetSeed, AITACTICS_ChangeModeAndTargetUnit, MONSTERS_GetPathInfo, PATHINFO_Set, AITACTICS_SetVelocity, AITACTICS_WalkToTargetWithRandomPathType, AITACTICS_WalkToTargetUnit"
+ ],
+ "functions_verified": [
+  "0x000000014044D9A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2dd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2855fab5cc8fecf56dda9c45f9553f1f0379deb69ddcb4e05c5a2102d809fd6e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 21:29:02",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ai7z",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:08:21Z",
+   "released": "2026-12-23 22:00:06Z",
+   "reason": "equal but for the start: the original hoists the product of the seed above the test of bCombat, ours only its two loads (NOTES.md)",
+   "compiles": 7,
+   "distance": 1010,
+   "last_problem": "sub_000000014044D9A0: ours is 766 bytes, the original is 756",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}

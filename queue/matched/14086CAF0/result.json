@@ -1,0 +1,75 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014086CAF0",
+ "target": "sub_000000014086CAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, callee_14086C840::JsonValue::Begin, callee_14086C840::It::It, callee_14086C840::It::It, callee_14086C840::It::It, callee_14086C840::It::operator!=, callee_14086C840::It::operator->, callee_14086C840::Find, callee_14086C840::MemberEnd, callee_14086C840::MemoryStream::MemoryStream, callee_14086C840::MemoryStream::Peek, callee_14086C840::MemoryStream::Take, callee_14086C840::EncodedInputStream::EncodedInputStream, callee_14086C840::Document_140758270::~Document_140758270, callee_14086C840::Document_140758270::HasParseError, callee_14086C840::Hash, callee_14086C840::NameRef::NameRef, callee_14086C840::FindInline, callee_14086C840::GetText, String_140064800::~String_140064800, Function_14086CAF0::Function_14086CAF0, Function_14086CAF0::~Function_14086CAF0, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_00000001407D5F40::IncrefNz, Handle_14086CAF0::Handle_14086CAF0, Handle_14086CAF0::~Handle_14086CAF0, Loaded_14074A160::~Loaded_14074A160, Loader_140749CE0::LoadNow, GetLoader, Request_14086CAF0::Request_14086CAF0, Request_14086CAF0::~Request_14086CAF0, call_14086C840, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014086C840",
+  "0x000000014086CAF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x243",
+   "callee": "0x00000001408766F0",
+   "name": "sub_00000001408766F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x000000014086C840"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b515eee21303c2269469f8dd7fda757275e7d5d396ca2d565f0dbec6ef54a288",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-30 11:09:28",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014086CAF0: ours is 421 bytes, the original is 422 bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Fu",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014086CAF0: ours is 421 bytes, the original is 422 bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Fu"
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 00:14:06Z",
+   "released": "2026-12-25 00:41:15Z",
+   "reason": "one byte off: the original keeps pRef in rbx and pushes rsi in the prologue; ours swaps them. Tried order of locals, structs of one member, the copy as a function",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_000000014086CAF0: ours is 421 bytes, the original is 422",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:33:37Z",
+   "released": "2026-12-27 07:12:31Z",
+   "reason": "matches only with _ReadWriteBarrier before the use count is read (refused form)",
+   "compiles": 25,
+   "distance": 1001,
+   "last_problem": "sub_000000014086CAF0: ours is 421 bytes, the original is 422"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 01:15:23"
+}
