@@ -40,5 +40,15 @@
   "compiles": 4,
   "distance": 1001,
   "last_problem": "sub_00000001409BCF30: ours is 137 bytes, the original is 138"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:05:04Z",
+  "released": "2026-12-31 12:30:05Z",
+  "reason": "Same two differences as before (up-count loop, the array in r8's home slot). Also tried without change: a member function, index structs by value and by reference, the count through a const reference, a struct and a template parameter, range-for, for (;;) with a break.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "CmdList_1409BCF30::SetShadingRate: ours is 137 bytes, the original is 138"
  }
 ]
