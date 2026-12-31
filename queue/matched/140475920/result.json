@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140475920",
+ "target": "sub_0000000140475920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_GetNumStates, UNITS_GetVersion, UNITS_GetX, UNITS_GetY, UNITS_SetFlagEx, UNITS_SetSecondaryFlag, STATLIST_ToggleState, STATES_ToggleState, SEED_Roll64, D2GAME_SpawnMonster"
+ ],
+ "functions_verified": [
+  "0x0000000140475920"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x254",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ef413e59d6510e940b6ba6e707ace8f528316f3c9ad876d4cf88016f9be92686",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:03:48",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

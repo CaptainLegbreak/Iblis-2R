@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A6860",
+ "target": "sub_00000001413A6860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate"
+ ],
+ "functions_verified": [
+  "0x00000001413A6860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e0ddd462eb28c3d9bfd96746f6b15e0c05173d029d9655703c1a3e8920b5007c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:45:52",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-f10o",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:08:56",
+   "released": "2026-12-16 14:15:54",
+   "reason": "147-byte goto form has identical layout; diff only in prologue regalloc: original loads *pp into rcx and copies sext(nSize) to rax (mov rax,rbx), add ebx,8 before realloc call; ours loads into rax, mov rcx,rax, add after call. Tried locals, ||-form, nCapacity local, cast/order variants (see NOTES)",
+   "compiles": 20,
+   "distance": 1001,
+   "last_problem": "sub_00000001413A6860+0x24: sub_00000001413A52D0 is marked 0x1413A52D0 but the original uses 0x1872b5f7b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

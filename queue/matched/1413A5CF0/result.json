@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A5CF0",
+ "target": "sub_00000001413A5CF0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413A5CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2f469bb1f568d1d81c4ff4b12befcea31ce59b7f431c262b16a5fe2d5ba2c9b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:41:07",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-14 18:19:36",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-15 08:29:59",
+   "released": "2026-12-15 08:30:02",
+   "reason": "register assignment only: original context rdi, entry r14, type ebp, value rsi; ours context rsi, entry rdi, type r14d, value rbp. Instructions and order equal; variants tried in NOTES",
+   "compiles": 8,
+   "distance": 21,
+   "last_problem": "sub_00000001413A5CF0: ours is 140 bytes, the original is 139",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

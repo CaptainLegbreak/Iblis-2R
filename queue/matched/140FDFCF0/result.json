@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FDFCF0",
+ "target": "sub_0000000140FDFCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Layout_141048020::Data, Stream_140FDFCF0::Stream_140FDFCF0, Stream_140FDFCF0::Stream_140FDFCF0, Kind, Size"
+ ],
+ "functions_verified": [
+  "0x0000000140FDFCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3fb64e0e87cc74df0140ce0fab0f529aeeb65e74d6f4f4620b4ee1e0554d1c78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:02:32",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:54:08",
+   "released": "2026-12-16 23:07:03",
+   "reason": "Bounded source campaign: strongest faithful source and precise opcode/field/register mechanism in NOTES; no compiler flags or verifier changes.",
+   "compiles": 17,
+   "distance": 9,
+   "last_problem": "sub_0000000140FDFCF0: 9 byte(s) differ, first at +0x54: ours 48 8b 0f 8b 54 24 38 48 / original 8b 44 24 38 48 8b 0f 48",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:00:58Z",
+   "released": "2026-12-25 05:02:18Z",
+   "reason": "the same one instruction as 0x140FDFBB0, see the note there.",
+   "compiles": 1,
+   "distance": 7,
+   "last_problem": "sub_0000000140FDFCF0: 7 byte(s) differ, first at +0x5b: ours 89 73 08 48 83 e1 f0 48 / original 48 83 e1 f0 89 73 08 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

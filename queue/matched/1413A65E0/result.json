@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A65E0",
+ "target": "sub_00000001413A65E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToLowerAscii"
+ ],
+ "functions_verified": [
+  "0x00000001413A65E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5629e975e38c0065c9214514966e1056fbb7510d3ed722f9ff5d91a474517a91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:41:31",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 16:39:02",
+   "released": "2026-12-14 16:45:42",
+   "reason": "register allocation: logic equal, pointer/offset registers swapped",
+   "compiles": 14,
+   "distance": 1002,
+   "last_problem": "sub_00000001413A65E0: ours is 135 bytes, the original is 137",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:50:25Z",
+   "released": "2026-12-22 19:34:01Z",
+   "reason": "register choice: the image keeps the left pointer in rcx and moves only the right one to r11, this unit moves both; 135 vs 137 bytes, 4,500 variants, reshape and asmclimb brought nothing",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001413A65E0: ours is 135 bytes, the original is 137"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

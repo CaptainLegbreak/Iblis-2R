@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014030E510",
+ "target": "sub_000000014030E510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENTS_GetGame, SUNIT_GetServerUnit, UNITS_GetDynamicPath, UNITS_GetXPosition, UNITS_GetYPosition, STATLIST_GetUnitStat, ClampToShort_14030E510, CopyPoints_14030E510, D2GAME_PACKETS_Send"
+ ],
+ "functions_verified": [
+  "0x000000014030E510",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x28a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2b0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2d6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2fc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bd094398fbeac706de543ebff71daa837607a6fb05f5e7d70dc4960b07186e74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:45:51",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

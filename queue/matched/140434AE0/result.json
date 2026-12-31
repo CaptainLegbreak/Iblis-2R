@@ -1,0 +1,97 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140434AE0",
+ "target": "sub_0000000140434AE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, DATATBLS_GetDataTables, SUNIT_IsAlive, SKILLS_Calc, SKILLS_GetUsedSkill, UNITS_GetSequence, UNITS_GetSequenceFrames, UNITS_GetSequenceHitFrame, MONSTERS_ValidateMonsterId, MONSTERS_GetBaseId, SKILLS_GetResultFlags, EVENT_GetEventFrame, EVENT_DeleteEvent, EVENT_EndAttackNextFrame, D2_Max, UNITS_GetUnitType, UNITS_GetUnitId, SKILLS_GetFlags, SKILLS_SetFlags"
+ ],
+ "functions_verified": [
+  "0x0000000140434AE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x744",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x76a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x790",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7b6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a5579e96d1700eab7860100f622bd911488e141e40260c86090a93cdeb031bae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:46:15",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l22d",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:56:15Z",
+   "released": "2026-12-24 00:19:23Z",
+   "reason": "only r14 and r15 are swapped, see NOTES.md",
+   "compiles": 6,
+   "distance": 1028,
+   "last_problem": "sub_0000000140434AE0: ours is 2004 bytes, the original is 1976",
+   "best": true
+  },
+  {
+   "chat": "2r-l22d",
+   "contributor": "claude",
+   "claimed": "2026-12-24 00:19:33Z",
+   "released": "2026-12-24 00:46:01Z",
+   "reason": "two registers swapped, see NOTES.md",
+   "compiles": 11,
+   "distance": 1028,
+   "last_problem": "sub_0000000140434AE0: ours is 2004 bytes, the original is 1976"
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:09:00Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

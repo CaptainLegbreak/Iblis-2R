@@ -1,0 +1,111 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140801380",
+ "target": "sub_0000000140801380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::end, ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@USecond_140801380@?A0x347f10d8@@UFirst_140801380@5@@entt@@QEBA_NXZ, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEAU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEAU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::valid, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator!=, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator->, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator*, entt::W4entity::PEBV?$basic_sparse_set::?$array::begin, entt::W4entity::PEBV?$basic_sparse_set::?$array::end, entt::W4entity::PEBV?$basic_sparse_set::?$array::cbegin, entt::W4entity::PEBV?$basic_sparse_set::?$array::cend, entt::W4entity::PEBV?$basic_sparse_set::?$array::operator[], entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, <lambda_efb3c88bd3a5d6469b270d9975344dba>::operator(), <lambda_efb3c88bd3a5d6469b270d9975344dba>::<lambda_efb3c88bd3a5d6469b270d9975344dba>, get, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, ?A0x347f10d8::UFirst_140801380::?$vector::operator[], SetFirst_140801380, get, get, as_const, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::?$_Array_const_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::_Unwrapped, <lambda_ba60504523d8b6be7ae22b148bce58a9>::operator(), <lambda_ba60504523d8b6be7ae22b148bce58a9>::<lambda_ba60504523d8b6be7ae22b148bce58a9>, all_of, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, _Adl_verify_range, _Get_unwrapped, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140801380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a70ab299e5d602cf3593088055995d5ad4d86e779fb859b967f630704be25869",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:06:12",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x0000000140801380",
+   "chat": "2r-dup",
+   "contributor": "buffy",
+   "reason": "140801380 (duplicate group g0716, 339 B; seed 140801220): 3 compile attempts, all DIFF. Best diff: sub_0000000140801380: ours is 3 bytes, the original is 339. Port: ported seed 140801220; 1 refs mapped. Attempts 2 and 3 retried the same ported source with no source change. | Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 3 vs 339 B (size diff -336 B), first diff +0x0 (opcode/mnemonic (mov -> ret)). A1: added comment (no codegen) -> first diff +0x0 [reverted]. A2: trailing space in first struct (no codegen) -> NOCHANGE [reverted]. A3: added comment (no codegen) -> first diff +0x0 [reverted]. A4: trailing space in first struct (no codegen) -> NOCHANGE [reverted]. A5: added comment (no codegen) -> first diff +0x0 [reverted].",
+   "released": "2026-12-23T16:10:17Z",
+   "attempts": 8,
+   "tries": [
+    {
+     "time": "2026-12-23 08:10:16",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140801380: ours is 3 bytes, the original is 339"
+    },
+    {
+     "time": "2026-12-23 08:10:16",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140801380: ours is 3 bytes, the original is 339"
+    },
+    {
+     "time": "2026-12-23 08:10:17",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140801380: ours is 3 bytes, the original is 339"
+    },
+    {
+     "time": "2026-12-23 08:34:57",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "first diff +0x0",
+     "round": 9,
+     "change": "added comment (no codegen)",
+     "first_offset": "+0x0",
+     "kept": false
+    },
+    {
+     "time": "2026-12-23 08:34:57",
+     "status": "NOCHANGE",
+     "distance": null,
+     "first_problem": "NOCHANGE",
+     "round": 9,
+     "change": "trailing space in first struct (no codegen)",
+     "first_offset": null,
+     "kept": false
+    },
+    {
+     "time": "2026-12-23 08:34:57",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "first diff +0x0",
+     "round": 9,
+     "change": "added comment (no codegen)",
+     "first_offset": "+0x0",
+     "kept": false
+    },
+    {
+     "time": "2026-12-23 08:34:57",
+     "status": "NOCHANGE",
+     "distance": null,
+     "first_problem": "NOCHANGE",
+     "round": 9,
+     "change": "trailing space in first struct (no codegen)",
+     "first_offset": null,
+     "kept": false
+    },
+    {
+     "time": "2026-12-23 08:34:57",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "first diff +0x0",
+     "round": 9,
+     "change": "added comment (no codegen)",
+     "first_offset": "+0x0",
+     "kept": false
+    }
+   ]
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

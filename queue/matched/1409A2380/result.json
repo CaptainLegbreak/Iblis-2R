@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409A2380",
+ "target": "Owner_1409A2380::Allocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, BufferDesc_140890160::BufferDesc_140890160, Link_00000001409A2310::Link_00000001409A2310, Link_00000001409A2310::Reset, Node_1409A2380::Node_1409A2380, Context_1409A2380::Take"
+ ],
+ "functions_verified": [
+  "0x00000001409A2380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2456ed357017df3d84111b1c05b65ea506ef4684f52d6a8fcd9643e5dbbfc7a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:08:11",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:23:39",
+   "released": "2026-12-16 22:37:06",
+   "reason": "Typed8B virtual result fixes hiddenRDX/frame50; source398 vs417. Native offsetR10/persistent zeroR15 vsours EDI, conditional size and ctor ordering remain. Weak16B status415 misleading; keep actual8B view in NOTES.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_00000001409A2380: ours is 398 bytes, the original is 417",
+   "best": true
+  },
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-31 07:57:18",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the definition leaves out the fifth argument that 2r-l33k asked to drop (index 4, unused). Add it, `unsigned int nUnused` at the end of Allocate: the bytes stay equal, I tried it. The callers need the definition to declare it",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

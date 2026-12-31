@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409CA270",
+ "target": "Device_1409CA270::CreateQueues",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910, CD3D11_QUERY_DESC_1409CA270::CD3D11_QUERY_DESC_1409CA270, CmdQueueBase_1409CA270::CmdQueueBase_1409CA270, Array_1409CA270::Array_1409CA270, Range_1409CA270::Range_1409CA270, Pair_1409CA270::Pair_1409CA270, GraphicsQueue_1409CA270::GraphicsQueue_1409CA270, std::H$03::?$_Atomic_integral::operator++, ComputeQueue_1409CA270::ComputeQueue_1409CA270, ComputeQueue_1409CA270::Init, ComputeQueue_1409CA270::Start, CopyQueue_1409CA270::CopyQueue_1409CA270, CopyQueue_1409CA270::Init, CopyQueue_1409CA270::Start, Device_1409CA270::GetReason, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001409CA270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "afc0cd24ddf4d534b436936afbdf8ca1eba44ab37f8def9a28157b6ec1a719fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:53:46",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-k7wd",
+   "contributor": "claude",
+   "claimed": "2026-12-27 05:26:37Z",
+   "released": "2026-12-27 06:54:27Z",
+   "reason": "3 instructions scheduled differently (inc eax / mov rcx,r9 around the id store in the graphics queue's constructor); same size, everything else equal; 2400 random rewrites and automut found nothing",
+   "compiles": 4,
+   "distance": 13,
+   "last_problem": "Device_1409CA270::CreateQueues: 13 byte(s) differ, first at +0x16a: ours ff c0 4d 89 61 58 49 8b / original 4d 89 61 58 ff c0 41 89",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 20:37:27Z",
+   "released": "2026-12-30 20:43:39Z",
+   "reason": "two instructions of the first queue swap places (the store at +0x58 and the increment of the new number); all else is equal once the number comes from std::atomic<int> ++",
+   "compiles": 22,
+   "distance": 6,
+   "last_problem": "Device_1409CA270::CreateQueues: 6 byte(s) differ, first at +0x16a: ours ff c0 4d 89 61 58 41 89 / original 4d 89 61 58 ff c0 41 89",
+   "best": true
+  },
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 01:53:50Z",
+   "released": "2026-12-31 11:11:19Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140801220",
+ "target": "sub_0000000140801220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::end, ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@USecond_140801220@?A0xe9017960@@UFirst_140801220@5@@entt@@QEBA_NXZ, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEAU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::V?$basic_storage::U?$storage_adapter_mixin::PEAU?$sigh_storage_mixin::?$tuple::?$tuple, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::valid, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator!=, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator->, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::operator*, entt::W4entity::PEBV?$basic_sparse_set::?$array::begin, entt::W4entity::PEBV?$basic_sparse_set::?$array::end, entt::W4entity::PEBV?$basic_sparse_set::?$array::cbegin, entt::W4entity::PEBV?$basic_sparse_set::?$array::cend, entt::W4entity::PEBV?$basic_sparse_set::?$array::operator[], entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, <lambda_0c7f04ad56e4b93e54b6a00e3fd34da2>::operator(), <lambda_0c7f04ad56e4b93e54b6a00e3fd34da2>::<lambda_0c7f04ad56e4b93e54b6a00e3fd34da2>, get, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, ?A0xe9017960::UFirst_140801220::?$vector::operator[], SetFirst_140801220, get, get, as_const, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::?$_Array_const_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::_Unwrapped, <lambda_50b2763f6f54582f61bc0390536da3db>::operator(), <lambda_50b2763f6f54582f61bc0390536da3db>::<lambda_50b2763f6f54582f61bc0390536da3db>, all_of, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, _Adl_verify_range, _Get_unwrapped, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140801220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "276935ccfdf07102b3cbe123eb19629a31f0a5cf524ea10b7f25c0dc68c178fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:05:57",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:30:10Z",
+   "released": "2026-12-22 04:40:17Z",
+   "reason": "ECS-style view query: builds a view (14083F2A0 on registry+0x68), takes begin/end iterators (140844780) with packed {pool, index, entity} copies done through xmm and psrldq; all three callees open, so the iterator layout is guesswork. Not attempted",
+   "compiles": 1,
+   "distance": 1336,
+   "last_problem": "sub_0000000140801220: ours is 3 bytes, the original is 339",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:55:28Z",
+   "released": "2026-12-22 05:05:19Z",
+   "reason": "view query over three open callees; layout guesswork, better after 14083F2A0/140844780",
+   "compiles": 1,
+   "distance": 1336,
+   "last_problem": "sub_0000000140801220: ours is 3 bytes, the original is 339"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

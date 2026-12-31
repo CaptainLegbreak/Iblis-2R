@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B89120",
+ "target": "sub_0000000140B89120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashText, Table_140B89090::Iterator::Iterator, Table_140B89090::End, Table_140B89090::Find, Table_140B89090::Insert, Table_140B89090::FindText, Length_140B89120"
+ ],
+ "functions_verified": [
+  "0x0000000140B89120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1491c10279036333b922412f811f98a45f23133fe555a7f78a3bf3a4d3c4f1ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:36:23",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:41:47Z",
+   "released": "2026-12-22 07:49:28Z",
+   "reason": "Cached setting lookup of 'ShareGameDataOptIn' (the literal is g_141633418[19]; length via the 'N-1 or 0' template): table 140B89090, temp key String (14005CDB0), hash 14005F960, bucket find 140064A60 (as in 1405F5EB0), free key, return entry+0x30; on a miss ask Manager+0x5087B8 vtbl+0x30 and insert {name,value} with 140B89330, returning the new entry's +0x30. Logic matches; the frame does not: original sub rsp,0x60 with the insert's out pointer in the same slot as the key string (rsp+0x30) and the pair at rsp+0x20; ours keeps them apart (0x70). Tried scoped blocks, a temporary key passed to an inline Find, and a by-value insert result.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140B89120: ours is 280 bytes, the original is 278",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-27 08:01:45Z",
+   "released": "2026-12-28 00:46:39Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

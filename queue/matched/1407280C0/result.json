@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407280C0",
+ "target": "sub_00000001407280C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_141110BB0::sub_0000000141110BB0, dbg_141110BF0::sub_0000000141110BF0, dbg_141123A60::sub_0000000141123A60, dbg_1413D5490::sub_00000001413D5490, dbg_1414DCC20::sub_00000001414DCC20, dbg_1414DD240::bcCross, dbg_1406EA7D0::bcDot3, dbg_1406EA8B0::bcGetX, dbg_1414E7350::bcDot3, dbg_1414E7350::bcGetX, dbg_1414E7350::bcIsZeroSafe3, dbg_1414E73F0::bcNormalize3, dbg_141801700::sub_0000000141801700, sub_0000000141110BB0, sub_0000000141110BF0, sub_0000000141123A60, sub_00000001413D5490, sub_00000001414DCC20, bcCross, bcIsZeroSafe3, bcNormalize3, sub_0000000141801700"
+ ],
+ "functions_verified": [
+  "0x00000001407280C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "06935ab447a72a9c3a641bc21bbe4a9379e26a0a5a69b0d9c35b90c6bd31b120",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 12:45:27",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-19 22:04:55",
+   "released": "2026-12-19 22:20:07",
+   "reason": "same size, xmm6/xmm7 swapped and comiss placed after the area store; loop, reloads and math all match. See NOTES.md",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "Face_1407280C0::Update+0x18: g_0000000141578640 is marked 0x141578640 but the original uses 0x14fb9eefd",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}

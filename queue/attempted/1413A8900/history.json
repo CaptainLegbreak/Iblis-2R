@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 13:27:53",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the volatile nState of the setup record names no evidence. It is there: 0x1413A7E90 changes the same global 0x141E371C0 with lock cmpxchg at 0x1413A8399. Write that address beside the member and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

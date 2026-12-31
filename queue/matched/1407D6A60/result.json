@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D6A60",
+ "target": "sub_00000001407D6A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1407CE1E0::IncrementIfNonZero_1407CE1E0, Known_1407CE1E0::Shared_1407CE1E0::Shared_1407CE1E0, RefCount_00000001407D5F40::IncrefNz, Handle_1405DB680::Handle_1405DB680, Handle_1405DB680::~Handle_1405DB680, Request_1407D6A60::~Request_1407D6A60, Ask_sub_00000001407CE1E0, Call"
+ ],
+ "functions_verified": [
+  "0x00000001407CE1E0",
+  "0x00000001407D6A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4e04d2fa1bd8e6c1cdbb38bb8f1f5328ab1fde6b46d3fc90bacddf80c0d00d17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:12:35",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:18:32Z",
+   "released": "2026-12-22 09:24:22Z",
+   "reason": "1 byte off (paired exact with 93847 0x140D85730). Request {id, locked Handle_1405DB680 copy of the holder's weak ref at +0x10} passed to open 0x1407CE1E0 as (&request, &request.handle), then the handle is released. The image keeps the control-block pointer in rbx across that call and tests the register afterwards, as if LTCG knew 0x1407CE1E0 leaves the handle alone; ours re-reads it from the stack. Needs 0x1407CE1E0 matched first.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001407D6A60: ours is 184 bytes, the original is 183",
+   "best": true
+  },
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:01:45Z",
+   "released": "2026-12-31 01:11:36Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 13:27:53"
+}
