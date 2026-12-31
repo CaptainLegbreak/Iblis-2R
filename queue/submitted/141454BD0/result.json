@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141454BD0",
+ "target": "Map_141454BD0::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Value_141454BD0::Value_141454BD0, Pair_141454BD0::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000141454BD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x36",
+   "callee": "0x0000000141455110",
+   "name": "sub_0000000141455110",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "048d3b0ff92ff4a8ed4bcc302bba2185cf3ecb72cb621b06d0303a6235665392",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:34:59",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-30 10:14:12Z",
+   "released": "2026-12-30 10:24:13Z",
+   "reason": "Equal (328 B) once build/ltcg_dropped_args.json has 0x141455110 argument 0, asked for in verifier-requests.md on Dec 30. Submit as it stands then.",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, Value_141454BD0::Value_141454BD0, Pair_141454BD0::CopyFrom",
+   "best": true
+  }
+ ]
+}
