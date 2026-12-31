@@ -117932,6 +117932,12 @@
 "source": "definition in 0x00000001401C07A0",
 "text": "void sub_00000001401C07A0(unsigned char nVersion, Unit* pUnit, SkillDesc* pSkill, int nLevel, int* pMin, int* pMax, int* pColor);"
 },
+"0x00000001401C08E0": {
+"name": "sub_00000001401C08E0",
+"proto": "void(unsigned char,D2UnitStrc*,int,int,int,int,int*,int*,int*)",
+"source": "declarations in 1 unit(s)",
+"text": "__declspec(noalias) void sub_00000001401C08E0(unsigned char nVersion, D2UnitStrc* pUnit, int nMissileId, int nSkillLevel, int nCalc1, int nCalc2, int* pMin, int* pMax, int* pColor);"
+},
 "0x00000001401C0B90": {
 "name": "sub_00000001401C0B90",
 "proto": "void(char*,int,int)",
@@ -118249,6 +118255,12 @@
 "proto": "void(unsigned char,void*,Skill_1401C9E80*,SkillsRecord_1401C9E80*,int,int*,int*,int*,int*)",
 "source": "definition in 0x00000001401C9E80",
 "text": "void sub_00000001401C9E80(unsigned char version,void* unit,Skill_1401C9E80* skill,SkillsRecord_1401C9E80* record,int level,int* a,int* b,int* c,int* d);"
+},
+"0x00000001401C9F30": {
+"name": "SKILLDESC_DrawElemAndMissileDamageLine",
+"proto": "void(unsigned char,D2UnitStrc*,D2SkillStrc*,SkillsTxt_1401C9F30*,int,String_1400357E0*,String_1400357E0*,int*,int*)",
+"source": "definition in 0x00000001401C9F30",
+"text": "void SKILLDESC_DrawElemAndMissileDamageLine(unsigned char nVersion, D2UnitStrc* pUnit, D2SkillStrc* pSkill, SkillsTxt_1401C9F30* pSkillsTxtRecord, int nSkillLevel, String_1400357E0* pText, String_1400357E0* pText2, int* pColor, int* pColor2);"
 },
 "0x00000001401CA5A0": {
 "name": "sub_00000001401CA5A0",
