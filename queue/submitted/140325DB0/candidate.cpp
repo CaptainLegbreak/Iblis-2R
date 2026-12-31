@@ -25,21 +25,22 @@ struct D2BoundingBoxStrc
         nTop = nBottom + sy - 1;
     }
 };
-struct Room
+struct D2ActiveRoomStrc
 {
     char p00[0x80];
     D2DrlgCoordsStrc coords;                // 0x80
-    D2SeedStrc seed;                        // 0xA0
+    D2SeedStrc tSeed;                       // 0xA0
 };
 struct Game;
 struct Unit;
-unsigned short sub_0000000140263330(Room* r, int x, int y, unsigned int nMask);   // 0x0000000140263330
-unsigned short sub_0000000140263540(Room* r, D2BoundingBoxStrc* pBox, unsigned int nMask);   // 0x0000000140263540
+unsigned short sub_0000000140263330(D2ActiveRoomStrc* r, int x, int y, int nMask);   // 0x0000000140263330
+unsigned short sub_0000000140263540(D2ActiveRoomStrc* r, D2BoundingBoxStrc* pBox, unsigned int nMask);   // 0x0000000140263540
 bool sub_00000001402EC9B0(Game* g, int level, int x, int y);   // 0x00000001402EC9B0
+// iblis: differs the same object, seen through the types this unit names
 void* AllocUnit(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x000000014032B170
 
-inline D2SeedStrc* DUNGEON_GetSeedFromRoom(Room* r) { return r ? &r->seed : nullptr; }
-inline void DUNGEON_GetRoomCoordinates(Room* r, D2DrlgCoordsStrc* c)
+inline D2SeedStrc* DUNGEON_GetSeedFromRoom(D2ActiveRoomStrc* r) { return r ? &r->tSeed : nullptr; }
+inline void DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* r, D2DrlgCoordsStrc* c)
 {
     D2_ASSERT(c);
     if (!r)
@@ -49,7 +50,7 @@ inline void DUNGEON_GetRoomCoordinates(Room* r, D2DrlgCoordsStrc* c)
     }
     memcpy(c, &r->coords, sizeof(*c));
 }
-inline unsigned short COLLISION_CheckMaskWithSizeXY(Room* r, int x, int y, const unsigned& sx, unsigned sy, unsigned short mask)
+inline unsigned short COLLISION_CheckMaskWithSizeXY(D2ActiveRoomStrc* r, int x, int y, const unsigned& sx, unsigned sy, unsigned short mask)
 {
     if ((int)sx <= 1 && (int)sy <= 1)
         return sub_0000000140263330(r, x, y, mask);
@@ -59,9 +60,11 @@ inline unsigned short COLLISION_CheckMaskWithSizeXY(Room* r, int x, int y, const
 static inline unsigned int RollRandom(D2SeedStrc* pSeed)
 {
     const unsigned long long nSeed = (unsigned long long)pSeed->nLowSeed * 0x6AC690C5 + pSeed->nHighSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
-    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
-    return (unsigned int)nSeed;
+    const unsigned int nLow = (unsigned int)nSeed;
+    const unsigned int nHigh = (unsigned int)(nSeed >> 32);
+    pSeed->nHighSeed = nHigh;
+    pSeed->nLowSeed = nLow;
+    return nLow;
 }
 static inline unsigned int RollLimited(D2SeedStrc* pSeed, int nMax)
 {
@@ -77,35 +80,37 @@ static inline int RollRange(D2SeedStrc* pSeed, int nMin, int nMax)
 }
 
 // 0x0000000140325DB0
-Unit* sub_0000000140325DB0(Game* g, int classId, int sx, int sy, Room* r, int side, int level, int i)
+Unit* sub_0000000140325DB0(Game* g, int classId, int sx, int sy, D2ActiveRoomStrc* r, int side, int level, bool (*pfnCanPlace)(Game* g, int level, int x, int y))
 {
+    // non-original: the link had seen that the only caller passes this function
+    if (pfnCanPlace != sub_00000001402EC9B0)
+        __assume(false);
     D2_ASSERT(g);
     D2DrlgCoordsStrc c;
     DUNGEON_GetRoomCoordinates(r, &c);
-    const int width = c.nSubtileWidth;
-    const int height = c.nSubtileHeight;
-    if (width < sx + 2 || height < sy + 2)
+    if (c.nSubtileWidth < sx + 2 || c.nSubtileHeight < sy + 2)
         return nullptr;
-    D2SeedStrc* seed = DUNGEON_GetSeedFromRoom(r);
-    int x, y;
+    D2SeedStrc* const& seed = DUNGEON_GetSeedFromRoom(r);
+    int x, y, i;
     for (i = 0; i < 5; ++i)
     {
         switch (side)
         {
         case 1:
-            x = c.nSubtileX + width / 4 + RollLimited(seed, width / 2);
+            x = c.nSubtileX + c.nSubtileWidth / 4 + RollLimited(seed, c.nSubtileWidth / 2);
             y = c.nSubtileY + RollRange(seed, 1, 2);
             break;
         case 2:
             x = c.nSubtileX + RollRange(seed, 1, 2);
-            y = c.nSubtileY + height / 4 + RollLimited(seed, height / 2);
+            y = c.nSubtileY + c.nSubtileHeight / 4 + RollLimited(seed, c.nSubtileHeight / 2);
             break;
         default:
-            x = RollLimited(seed, width - sx - 1) + c.nSubtileX;
-            y = RollLimited(seed, height - sy - 1) + c.nSubtileY;
+            x = RollLimited(seed, c.nSubtileWidth - sx - 1) + c.nSubtileX;
+            y = RollLimited(seed, c.nSubtileHeight - sy - 1) + c.nSubtileY;
             break;
         }
-        if (x && y && (unsigned short)x >= c.nSubtileX + 1 && (unsigned short)y >= c.nSubtileY + 1 && (unsigned short)x < c.nSubtileX + width - 1 && (unsigned short)y < c.nSubtileY + height - 1 && !COLLISION_CheckMaskWithSizeXY(r, x, y, sx + 6, sy + 6, 0x3F11) && sub_00000001402EC9B0(g, level, x, y))
+        if (x && y && (unsigned short)x >= c.nSubtileX + 1 && (unsigned short)y >= c.nSubtileY + 1 && (unsigned short)x < c.nSubtileX + c.nSubtileWidth - 1 && (unsigned short)y < c.nSubtileY + c.nSubtileHeight - 1 && !COLLISION_CheckMaskWithSizeXY(r, x, y, sx + 6, sy + 6, 0x3F11)
+            && sub_00000001402EC9B0(g, level, x, y))
             break;
     }
     if (i >= 5)
