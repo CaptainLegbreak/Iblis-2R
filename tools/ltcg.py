@@ -665,6 +665,11 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
             for a in pad[ins.address]:
                 old_slot[a] = len(layout) - 1
             continue
+        if tstart is not None and not tpad and ins.address == tstart:
+            # the table lay on a multiple of 4 by itself, so the compiler wrote no nops before it; the removals moved it
+            layout.append((None, None, ('pad', 4, 0)))
+            at += _pad_bytes(at, 4, 0)
+            old_slot[ins.address] = len(layout)
         if ins.address in bare and want is not None:
             # whether it is padded is decided in the layout below, once the branches before it have their final length
             at += _bare_pad(at, want[at - fsym['value']:])
