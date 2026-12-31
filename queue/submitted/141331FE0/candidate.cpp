@@ -3,6 +3,7 @@ struct IAllocator;
 static IAllocator* g_pAllocator;   // 0x0000000141E3F510
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (written from the tags, readers
 // and accessors the original uses).
+#define IBLIS_NAMED_VARINT
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
