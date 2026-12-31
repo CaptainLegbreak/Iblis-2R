@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1001,
   "last_problem": "sub_00000001412C7330: ours is 102 bytes, the original is 103"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:02:19Z",
+  "released": "2026-12-31 12:08:22Z",
+  "reason": "every instruction equal with eh:sc, real classes and a noexcept Free (thunk vdtor). Left: the ip-to-state map. The original's terminate region starts at the vtable store (+0xF) and ends after the nop; ours starts at the call. 0x1412C7330 has three nested noexcept states, 0x1412A57C0 one (2r-l34k)",
+  "compiles": 24,
+  "distance": 1,
+  "last_problem": "data $stateUnwindMap$??_GError_1412C7330@@UEAAPEAXI@Z: 1 byte(s) differ, first at +0x0: ours 02 0e 00 00 00 00 / original 06 0e 90 2a 4e 01",
+  "best": true
  }
 ]
