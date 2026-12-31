@@ -96,7 +96,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual int GetDeleter();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -128,7 +128,7 @@ public:
 };
 
 struct SharedPtr_1400869B0;
-SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther);   // 0x00000001400869B0
+__declspec(noalias) SharedPtr_1400869B0* sub_00000001400869B0(SharedPtr_1400869B0* pThis, SharedPtr_1400869B0* pOther);   // 0x00000001400869B0
 // A shared reference: the object and its control block.
 template <class T> struct SharedRef
 {
@@ -181,27 +181,13 @@ struct String_1400357E0
     }
 };
 extern const char g_0000000141709928[];   // 0x0000000141709928
-namespace
-{
 struct ServiceBase_14128C2F0
 {
     const void* pVtbl;                      // 0x000  stands in for the compiler's vtable stores
     char a008[0x2F0];
 
-    __declspec(noinline) ServiceBase_14128C2F0(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, const String_1400357E0& tProgram);
+    __declspec(noalias) ServiceBase_14128C2F0(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, const String_1400357E0& tProgram);   // 0x00000001412CEBD0
 };
-}
-// 0x00000001412CEBD0
-ServiceBase_14128C2F0::ServiceBase_14128C2F0(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6, const String_1400357E0& tProgram)
-{
-    *(void**)&a008[0] = p1;
-    *(void**)&a008[8] = p2;
-    *(void**)&a008[16] = p3;
-    *(void**)&a008[24] = p4;
-    *(void**)&a008[32] = p5;
-    *(void**)&a008[40] = p6;
-    sub_000000014005CDB0((String_1400357E0*)&a008[0x80], tProgram.pData, tProgram.nSize);
-}
 struct Service_14128C2F0 : ServiceBase_14128C2F0
 {
     __forceinline Service_14128C2F0(void* p1, void* p2, void* p3, void* p4, void* p5, void* p6)
@@ -216,7 +202,7 @@ struct ServiceCount_14128C2F0 : RefCount_14128D6C0
     union { Service_14128C2F0 tObject; };         // 0x10
 
     __forceinline ServiceCount_14128C2F0(void*& p1, void*& p2, void*& p3, void*& p4, void*& p5, void*& p6) : tObject(p1, p2, p3, p4, p5, p6) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -227,7 +213,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     

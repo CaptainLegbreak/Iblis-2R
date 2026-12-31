@@ -9,5 +9,16 @@
   "distance": 1045,
   "last_problem": "Registry_14128C2F0::sub_000000014128C2F0: ours is 766 bytes, the original is 721",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:10:31Z",
+  "released": "2026-12-31 13:12:30Z",
+  "reason": "with a small stand-in body for 0x1412CEBD0 in the file (not allowed, so it isn't in this source) every instruction is equal and only the locals sit 8 bytes higher; without it ours copies the stack arguments early. So this waits for 0x1412CEBD0's own source, or for what the compiler knew of it (2r-l34k)",
+  "compiles": 2,
+  "distance": 1038,
+  "last_problem": "Registry_14128C2F0::sub_000000014128C2F0: ours is 759 bytes, the original is 721",
+  "best": true
  }
 ]
