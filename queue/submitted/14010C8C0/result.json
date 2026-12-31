@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010C8C0",
+ "target": "sub_000000014010C8C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMinimum, GetMaximum, GetValue, GetFrameCount"
+ ],
+ "functions_verified": [
+  "0x000000014010C8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f33d4780ef04f04b8f9ef911bcf333a2ab5b6f4a2a7476fb30a5c62951ed16ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:10:52",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:17:35",
+   "released": "2026-12-14 13:20:00",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:30:33",
+   "released": "2026-12-16 17:36:47",
+   "reason": "125 B body,8 differing bytes: early invalid-object branches original+0x45 ours+0x25; max bound r8d/r9d and animation pointer swapped. Ternary frame getter fixed size; explicit scalar helpers worse.",
+   "compiles": 6,
+   "distance": 8,
+   "last_problem": "sub_000000014010C8C0: 8 byte(s) differ, first at +0xb: ours 19 48 8b 51 10 48 85 d2 / original 39 48 8b 51 10 48 85 d2",
+   "best": true
+  }
+ ]
+}
