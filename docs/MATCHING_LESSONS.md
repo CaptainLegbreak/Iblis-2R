@@ -5163,6 +5163,19 @@ matched in one to five compiles. How to work with it:
 - **`__declspec(noalias)` on callees that get a local's address** (0x14025F8A0) takes away the stack cookie, gives the rsp frame and the tail call. Mark it as non-original.
 - **`alignas(16)` on a local array object with room inside itself** (0x14046DFA0) corrects a frame that is 0x10 short. A `push_back` by const reference wants a copy of the value: `+nState` or a `const int`.
 - **Functions with a jump table** (0x14028C4A0): the side-by-side scripts cut them short and report a big difference that isn't there. Ask `match.py`.
+## Arguments, packets, switches and small arrays (2026-12-31, lane 39k)
+
+- **Values loaded into registers before the first store of a packet or a call's stack arguments** (`movzx edx,[..12h]; movzx r8d,[..10h]; ... mov [rsp+30h],dx`) mean that every argument came from an inlined getter:
+  `Send(pTarget, UNITS_GetId(pUnit), GetEvent(nRow), PATH_GetTargetX(pPath), ...)`. With the field read written in the call (`pUnit->dwUnitId`) the compiler folds each load into its store. A getter with only `return p->n;` folds too;
+  one with a null check or a named value (`unsigned short n = p->n; return n;`) doesn't. Took 0x1402F03A0 from 38 lines to 0 and 0x1402F0760 from 24 to 0.
+- An aggregate built in place, `Append(UnitValues{ nId, Values() })`, stores its members in order and keeps the temporary argument alive to the end of the statement; a constructor call makes the temporary first (0x14020BCF0).
+- A `switch` whose last cases stay in place instead of moving behind the `ret`: write the conditions as `if (x > 1) break;` and `if (y == 0xFFFF) break;` one by one, not joined with `&&` (0x14020CD70).
+- Two equal small `char` arrays in one case: the one declared in an outer scope gets the higher slot when a string view's temporary shares the lower one (0x1401D2AE0).
+- The key view of a string-table lookup built in its own scope shares its stack with loop spills; a string's own-storage flag as a 63/1 bit field gives `test [..],reg` instead of `cmp ..,0; jl` (0x1404776E0).
+- Seed roll with writes per branch: `const unsigned long long lSeed = K * low + high; low = (unsigned)lSeed; high = (unsigned)(lSeed >> 32); return (unsigned)lSeed;`. An optional whose value is made with placement new into raw storage after the
+  flag is set gives "flag first, then load, then store" (0x14027B100). A roll that returns the 64-bit seed keeps `& 1` in 64 bits (0x140475920).
+- `__declspec(noalias)` on the maker of an optional together with C++17 settled a reader of saved stats (0x1403582D0). Mark noalias as non-original.
+- An `alignas(16)` struct derived from the search struct, cleared with the base's size, gives the original stack layout (0x14046F580).
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
