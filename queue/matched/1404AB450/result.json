@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404AB450",
+ "target": "Ring_1404AB450::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ring_1404AB450::Iterator::Iterator, Ring_1404AB450::Iterator::GetOffset, Ring_1404AB450::Distance, Ring_1404AB450::Begin, Ring_1404AB450::End, Ring_1404AB450::Reset, Ring_1404AB450::PosOf, Ring_1404AB450::Next, Ring_1404AB450::Prev, Ring_1404AB450::CloseFront, Ring_1404AB450::CloseBack"
+ ],
+ "functions_verified": [
+  "0x00000001404AB450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f4f13407247461251254acb75cc271441cd7b75598b1b9d19c13338dcdf5bc68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:30:51",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

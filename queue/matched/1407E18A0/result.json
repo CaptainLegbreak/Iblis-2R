@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E18A0",
+ "target": "sub_00000001407E18A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextLength, String_140064800::String_140064800, String_140064800::~String_140064800, Place, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::~TextureRef_1407D48E0, TextureRef_1407D48E0::operator=, TextureRef_1407D48E0::operator=, SharedLock::SharedLock, SharedLock::~SharedLock, ExclusiveLock::ExclusiveLock, ExclusiveLock::~ExclusiveLock, PlainLock_1407E18A0::PlainLock_1407E18A0, PlainLock_1407E18A0::~PlainLock_1407E18A0"
+ ],
+ "functions_verified": [
+  "0x00000001407E18A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x234",
+   "callee": "0x00000001407E07F0",
+   "name": "sub_00000001407E07F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x2e8",
+   "callee": "0x00000001407E07F0",
+   "name": "sub_00000001407E07F0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "07e9e24189b4e9b7169cf982caac5fa9dde349e03fb332ca3e31e57c9bb9ec37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:27:35",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 15:30:28Z",
+   "released": "2026-12-30 15:32:50Z",
+   "reason": "EQUAL; waits for the dropped-argument entry 0x1407E07F0:0 (docs/handoff/lane38b/waiting)",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): TextLength, String_140064800::String_140064800, String_140064800::~String_140064800, Place, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D48E0::TextureRef_1407D48E0, TextureRef_1407D",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

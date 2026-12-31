@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107B8E0",
+ "target": "Reader_14107BAC0::sub_000000014107B8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14107BAC0::String_14107BAC0, String_14107BAC0::String_14107BAC0, String_14107BAC0::~String_14107BAC0, String_0000000140B47220::~String_0000000140B47220, Result_140156D70::Result_140156D70, Text_140156D70::~Text_140156D70, Convert"
+ ],
+ "functions_verified": [
+  "0x000000014107B8E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x191",
+   "callee": "0x000000014107CC60",
+   "name": "sub_000000014107CC60",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6657901a7014a8b17f9a0e46084560e40b154cb2df537fe49b5558e881470029",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:28:38",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 20:40:46Z",
+   "released": "2026-12-30 21:14:40Z",
+   "reason": "solved, waits for the dropped-argument entry of 0x14107CC60:0; source in docs/handoff/lane38b/waiting",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): String_14107BAC0::String_14107BAC0, String_14107BAC0::String_14107BAC0, String_14107BAC0::~String_14107BAC0, String_0000000140B47220::~String_0000000140B47220, Result_140156D70::Result_140156D70, Text_140156D70::~Text_140156D70, Convert",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

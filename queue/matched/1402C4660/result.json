@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C4660",
+ "target": "sub_00000001402C4660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount_1402C4660::RefCount_1402C4660, RefCount_1402C4660::TryAddRef, RefCount_1402C4660::Release, RefCount_1402C4660::ReleaseWeak, Checker_140278F70::Checker_140278F70, Checker_1402C4660::Checker_1402C4660, Block_1402C4660::Block_1402C4660, SharedChecker_1402C4660::SharedChecker_1402C4660, SharedChecker_1402C4660::SharedChecker_1402C4660, SharedChecker_1402C4660::~SharedChecker_1402C4660, SharedChecker_1402C4660::Swap, SharedChecker_1402C4660::operator=, MakeChecker"
+ ],
+ "functions_verified": [
+  "0x00000001402C4660",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d7cb42040ad73a509f22120daf6b3e2c38553d35685e8558bd470121727997c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:26:30",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x00000001402C4660",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "1402C4660 vs 141317C30: attempt1 342 B vs 354 B (92 vs 101 ins; refcount AddRef compiles to prefetchw vs target cmpxchg loop, Allocate arg setup order); attempt2 305 B vs 354 B (_InterlockedIncrement). Not EQUAL.",
+   "released": "2026-12-23T14:49:34Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 06:49:34",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_00000001402C4660: ours is 305 bytes, the original is 354"
+    },
+    {
+     "time": "2026-12-23 06:49:34",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_00000001402C4660: ours is 305 bytes, the original is 354"
+    }
+   ]
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 01:42:32Z",
+   "released": "2026-12-31 01:53:31Z",
+   "reason": "one store through another register; see NOTES.md",
+   "compiles": 9,
+   "distance": 11,
+   "last_problem": "sub_00000001402C4660: 11 byte(s) differ, first at +0x75: ours 07 8b 43 08 85 c0 74 11 / original 43 10 8b 43 08 85 c0 74",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

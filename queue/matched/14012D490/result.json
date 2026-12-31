@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012D490",
+ "target": "sub_000000014012D490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Send_14012D490, IteratorMessage_14012D490::IteratorMessage_14012D490, ConstIteratorMessage_14012D490::ConstIteratorMessage_14012D490, QueueMessage_14012D490::Begin, QueueMessage_14012D490::End, QueueMessage_14012D490::Clear, IteratorNotice_14012D490::IteratorNotice_14012D490, ConstIteratorNotice_14012D490::ConstIteratorNotice_14012D490, QueueNotice_14012D490::Begin, QueueNotice_14012D490::End, QueueNotice_14012D490::Clear, TellChatList_14012D490"
+ ],
+ "functions_verified": [
+  "0x000000014012D490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b03af80e13bdffb15fc0e1f0890c6b9ebce7bd8b02d5fa4749f33c5cdb17b735",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:52:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 17,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:44:59Z",
+   "released": "2026-12-22 12:47:20Z",
+   "reason": "near miss 350 vs 348: Erase(ConstIter,ConstIter) template version; frame 0x70 vs 0x60, one extra 16-byte iterator temp; original copies iterators with movaps/movdqa",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_000000014012D490: ours is 350 bytes, the original is 348",
+   "best": true
+  },
+  {
+   "chat": "2r-t5vn",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:57:22Z",
+   "released": "2026-12-27 07:09:19Z",
+   "reason": "2 bytes long: iterator temporaries share one slot, image keeps two (frame 0x60); Erase(Begin(), End()) is the right order; 30 forms tried",
+   "compiles": 50,
+   "distance": 1002,
+   "last_problem": "sub_000000014012D490: ours is 350 bytes, the original is 348"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

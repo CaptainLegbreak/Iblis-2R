@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007D9F0",
+ "target": "Reader::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, JsonValue::IsString, JsonValue::GetString, It::It, It::It, It::operator!=, It::operator->, MemberEnd, String_140066B50::IsInline, String_140066B50::GetLength, String_140066B50::GetData, MemberIterator_140066420::MemberIterator_140066420, MemberIterator_140066420::operator++, MemberIterator_140066420::operator!=, MemberIterator_140066420::operator->, ConstMemberIterator_140066420::ConstMemberIterator_140066420, GetMembers, FindMemberByName, LongText::LongText, LongText::~LongText, String_000000014005D040::~String_000000014005D040, OptionalString_14007E540::Value, OptionalString_14007E540::OptionalString_14007E540, OptionalString_14007E540::~OptionalString_14007E540, OptionalString_14007E540::Reset, GetText, Assign, ReadText"
+ ],
+ "functions_verified": [
+  "0x0000000140066420",
+  "0x0000000140066B50",
+  "0x000000014007D9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "459329b9fe162b415c20a0ed58b0bb76678e311dc1a296373060bc924285ff9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:27:33",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

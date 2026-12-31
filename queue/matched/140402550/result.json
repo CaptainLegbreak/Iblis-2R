@@ -1,0 +1,89 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140402550",
+ "target": "SKILLS_SrvDo047_CloakOfShadows",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SKILLS_EvaluateSkillFormula, STATES_IsValidState, SKILLS_IterateTargetsAt"
+ ],
+ "functions_verified": [
+  "0x0000000140402550"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x36d",
+   "callee": "0x00000001403612D0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x36d",
+   "callee": "0x00000001403612D0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x3a7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3cd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c260140d86c4c65d803b58b2f6ddcda07a000b5c19b0d66131354f6c08cd5d12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:28:07",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l40k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:10:01Z",
+   "released": "2026-12-23 22:29:44Z",
+   "reason": "full body; differs only in r12/r15 for nSkillId and the 2 dropped stack args of 0x1403612D0, whose recompile pass can't redo loop padding (988 vs 989 B); see NOTES.md",
+   "compiles": 26,
+   "distance": 1002,
+   "last_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 1011 bytes, the original is 989",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-27 06:10:10Z",
+   "released": "2026-12-27 15:12:46Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

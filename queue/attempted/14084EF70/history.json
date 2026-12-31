@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 15:40:00Z",
+  "released": "2026-12-30 15:48:07Z",
+  "reason": "EQUAL; waits for the dropped-argument entry 0x140935DD0:1",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Value_14084EF70::Value_14084EF70, SettingList_14084EF70::LowerBound, SettingList_14084EF70::Find, std::I$03::?$_Atomic_storage::load, std::I$03::?$_Atomic_integral::fetch_or, ??B?$atomic@I@std@@QEBAIXZ, Signal_1408",
+  "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-31 03:00:05",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match, and nHave at +0x3320 is proven by its own `lock or`, but nReady at +0x3324 names no evidence. It is there: a locked xchg at 0x140889E23 and a lock cmpxchg at 0x14088A914. Check that it is the same type, write one of them beside the member and resubmit",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

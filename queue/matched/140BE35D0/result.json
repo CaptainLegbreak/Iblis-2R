@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE35D0",
+ "target": "sub_0000000140BE35D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_140BF05C0::Text_140BF05C0, Now_140BF05C0::Now_140BF05C0, EventKey_140BF05C0::EventKey_140BF05C0, _K::?$Optional_140BF05C0::?$Optional_140BF05C0, UText_140BF05C0::?$Optional_140BF05C0::?$Optional_140BF05C0, Event_140BF05C0::Event_140BF05C0, Event_140BF05C0::~Event_140BF05C0, Client_140BF05C0::Raise, Identity::account, Identity::game_account"
+ ],
+ "functions_verified": [
+  "0x0000000140BE35D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14f",
+   "callee": "0x0000000140B9B2D0",
+   "name": "sub_0000000140B9B2D0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x14f",
+   "callee": "0x0000000140B9B2D0",
+   "name": "sub_0000000140B9B2D0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d5a3e6d992f2f0a89463b53d08d9d389bcaff621c860aa32a4d5233a06e7df8a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:29:45",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-30 16:01:26Z",
+   "released": "2026-12-30 16:16:03Z",
+   "reason": "EQUAL; waits for the dropped-argument entry 0x140B9B2D0:4,5",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "sub_0000000140BE35D0: ours is 376 bytes, the original is 367",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}

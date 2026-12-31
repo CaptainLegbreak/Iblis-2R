@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014075A470",
+ "target": "Manager_14075A470::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_140759450::AddUse, RefCount_140759450::Release, Shared_140759450::Shared_140759450, Shared_140759450::~Shared_140759450, Shared_7CA1F0::~Shared_7CA1F0, Request_1407591F0::Request_1407591F0, Request_1407591F0::Request_1407591F0, Request_1407591F0::~Request_1407591F0, PEAUEntry_14075A470::?$Array_14075A470::begin, PEAUEntry_14075A470::?$Array_14075A470::end, Owner_1407591F0::IsWaiting, Function_14075A470::Get, Function_14075A470::operator(), PEAUOwner_1407591F0::?$Array_14075A470::begin, PEAUOwner_1407591F0::?$Array_14075A470::end, PEAUOwner_1407591F0::?$Array_14075A470::Erase, Manager_14075A470::HasJobs, Manager_14075A470::DeleteIdle, <lambda_8cda8e63dc82a93987859f2c635c9fba>::operator(), WithLock, <lambda_1196ba059eb01d2b9f2519d2be23e722>::operator(), WithLock, Resume_14075A470::Resume_14075A470, Resume_14075A470::operator(), Resume_14075A470::~Resume_14075A470, WithLock, <lambda_d6d6d96976fed31f8ecfbf6b61cefbf1>::operator(), WithLock, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014075A470"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x81",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x159",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x361",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x3ad",
+   "callee": "0x000000014075B1E0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x450",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c7d662bacb0a594f2a5022cdf66a745802f0c6434cc30f36033801cb4b75f44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 02:47:38",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-31 03:00:05"
+}
