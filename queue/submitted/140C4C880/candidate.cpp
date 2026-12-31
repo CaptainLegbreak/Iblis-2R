@@ -20,12 +20,17 @@ struct Position_140C4C880
     Position_140C4C880(TreeNode_1400A00B0* pParent_, TreeNode_1400A00B0** ppLink_) : pParent(pParent_), ppLink(ppLink_) {}
 };
 
+struct Iterator_140C4C880
+{
+    TreeNode_1400A00B0* pNode;              // 0x00
+};
+
 struct Tree_140C4C880
 {
     TreeNode_1400A00B0 tHeader;             // 0x00  parent: the root, left: the first node, right: the last node
     unsigned long long nSize;               // 0x20
 
-    Position_140C4C880 FindHintPosition(TreeNode_1400A00B0* pHint, const int& tKey);
+    Position_140C4C880 FindHintPosition(Iterator_140C4C880 tHint, const int& tKey);
 };
 
 // 0x00000001400A00B0
@@ -103,8 +108,9 @@ inline Position_140C4C880 FindPosition_140C4C880(Tree_140C4C880* pTree, const in
 }
 
 // 0x0000000140C4C880
-Position_140C4C880 Tree_140C4C880::FindHintPosition(TreeNode_1400A00B0* pHint, const int& nKey)
+Position_140C4C880 Tree_140C4C880::FindHintPosition(Iterator_140C4C880 tHint, const int& nKey)
 {
+    TreeNode_1400A00B0* const pHint = tHint.pNode;
     if (nSize == 0)
         return Position_140C4C880(&tHeader, &tHeader.pLeft);
     if (pHint == tHeader.pLeft)
