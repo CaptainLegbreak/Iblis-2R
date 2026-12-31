@@ -106,8 +106,8 @@ struct Owner_140F31A40
 // Returns the owner's shared object, creating it on first use and initialising it each time.
 // 0x0000000140F31A40
 Object_140F55740* sub_0000000140F31A40(Owner_140F31A40* pOwner)
-{
-    NodeRef_140F31A40 tNode = pOwner->GetNode();
-    pOwner->tNode.Set(tNode.p);
+{ Owner_140F31A40*& l_pOwner = pOwner;
+    NodeRef_140F31A40 tNode = l_pOwner->GetNode();
+    l_pOwner->tNode.Set(tNode.p);
     return tNode.p;
 }
