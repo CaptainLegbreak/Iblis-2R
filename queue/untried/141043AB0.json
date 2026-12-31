@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-31 07:03:44Z",
+  "reason": "Same shape as 0x1410444F0 (near source in docs/handoff/lane38b/1410444F0.near.cpp) with another texel format; the clamp's bounds as two swapped stack temporaries are the open point there."
+ }
+]
