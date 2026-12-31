@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140661150",
+ "target": "sub_0000000140661150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, __empty_global_delete, __empty_global_delete, SpriteMode_1405FC1C0, FirstBitOrdinal_1405F4570, Size_1405F4570::Size_1405F4570, Size_1405F4570::Size_1405F4570, GetAllocator, Sprite::operator new, Sprite::operator delete, Sprite::Sprite, Sprite::~Sprite, ??_GSprite@@QEAAPEAXI@Z, SpriteOwner::SpriteOwner, SpriteOwner::~SpriteOwner, Delete, Hash, FindLink, Iterator_140666000::Iterator_140666000, InsertResult_140666000::InsertResult_140666000, ToFixed, WidthOf, HeightOf, AddSprite, String16::String16, String16::~String16, ControllerType"
+ ],
+ "functions_verified": [
+  "0x00000001405F4570",
+  "0x0000000140660F80",
+  "0x0000000140661150",
+  "0x0000000140666000",
+  "0x0000000140666510"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x32",
+   "callee": "0x0000000140666510",
+   "name": "sub_0000000140666510",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x0000000140666000"
+  },
+  {
+   "at": "+0x1a0",
+   "callee": "0x0000000140666510",
+   "name": "sub_0000000140666510",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x0000000140666000"
+  },
+  {
+   "at": "+0xa3",
+   "callee": "0x0000000140666000",
+   "name": "sub_0000000140666000",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce",
+   "function": "0x0000000140660F80"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2816c9d30fd9257a6e70508429ac553a1b5db3fd7a6970e0ae612fb0654fc265",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 08:04:32",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
