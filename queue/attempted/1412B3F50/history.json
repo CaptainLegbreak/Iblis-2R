@@ -30,5 +30,15 @@
   "distance": 1,
   "last_problem": "Tree_1412B3F50::Insert+0xbc: sub_00000001400A00B0 is marked 0x1400a00b0 but the original uses 0xdf140b9b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:03:46Z",
+  "released": "2026-12-31 01:11:36Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

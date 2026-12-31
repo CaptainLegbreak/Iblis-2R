@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "Pinger::Finish: 4 byte(s) differ, first at +0x7e: ours d2 0f 57 c9 f3 0f 6f 01 / original c9 0f 57 d2 f3 0f 6f 01",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-30 16:03:46Z",
+  "released": "2026-12-31 01:11:36Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
