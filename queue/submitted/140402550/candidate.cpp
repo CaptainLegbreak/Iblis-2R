@@ -5,6 +5,7 @@
 
 struct D2ActiveRoomStrc;
 struct D2AuraCallbackStrc;
+struct D2StatListStrc;
 struct StatList;
 
 struct D2GameStrc
@@ -23,14 +24,14 @@ struct D2SkillsTxt
     int dwAuraLenCalc;                      // 0x80
     int dwAuraRangeCalc;                    // 0x84
     int dwAuraStatCalc[6];                  // 0x88
-    short nAuraState;                       // 0xA0
+    short wAuraState;                       // 0xA0
     short wAuraTargetState;                 // 0xA2
     char unk0xA4[0xBA - 0xA4];
     short nPassiveStat[14];                 // 0xBA
     int dwPassiveCalc[14];                  // 0xD8
 };
 
-struct D2RoomPositionStrc
+struct D2AuraPositionStrc
 {
     D2ActiveRoomStrc* pRoom;                // 0x00
     int nX;                                 // 0x08
@@ -38,7 +39,7 @@ struct D2RoomPositionStrc
 };
 
 // what the skill hands to its area callback
-struct AuraStats
+struct CloakAuraArgs
 {
     int nSkillId;                           // 0x00
     int nSkillLevel;                        // 0x04
@@ -48,22 +49,22 @@ struct AuraStats
     int aValue[6];                          // 0x28
 };
 
-struct Curse
+struct D2CurseStrc
 {
-    D2UnitStrc* caster;                     // 0x00
-    D2UnitStrc* target;                     // 0x08
-    int nSkillId;                           // 0x10
+    D2UnitStrc* pUnit;                      // 0x00
+    D2UnitStrc* pTarget;                    // 0x08
+    int nSkill;                             // 0x10
     int nSkillLevel;                        // 0x14
-    int nLength;                            // 0x18
+    int nDuration;                          // 0x18
     int nStat;                              // 0x1C
-    int nValue;                             // 0x20
-    int state;                              // 0x24
-    void* remove;                           // 0x28
+    int nStatValue;                         // 0x20
+    int nState;                             // 0x24
+    void (*pStateRemoveCallback)(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x28
 };
 
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
+    char unk0x000[0x298];
     int nStatesTxtRecordCount;              // 0x2D0
 };
 
@@ -87,18 +88,10 @@ int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nC
 struct Game;
 struct Skill;
 bool sub_0000000140361200(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140361200
-void sub_00000001403612D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, int(*pfCallback)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403612D0
-unsigned char SKILLS_RemoveStateAndRefreshPassives(unsigned char nType, void* pFirst, int nValue, void* pSecond);   // 0x0000000140363150
-struct Event_140392720;
-void ApplyState(Event_140392720* pEvent);   // 0x0000000140363230
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, int(*pfCallback)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags, const char* szFile, int nLine);   // 0x00000001403612D0
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
+__declspec(noalias) D2StatListStrc* sub_0000000140363230(D2CurseStrc* pCurse);   // 0x0000000140363230
 int sub_00000001404023C0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* target);   // 0x00000001404023C0
-
-// The tree declares ApplyState as void; this caller uses the state list it returns.
-inline StatList* SKILLS_ApplyState(Curse* pCurse)
-{
-    typedef StatList* (*Function)(Event_140392720*);
-    return reinterpret_cast<Function>(ApplyState)(reinterpret_cast<Event_140392720*>(pCurse));
-}
 
 inline int SKILLS_EvaluateSkillFormula(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
 {
@@ -113,39 +106,38 @@ __forceinline int STATES_IsValidState(unsigned char nVersion, short nState)
     return nState < g_aDataTables[nVersion].pDataTables->nStatesTxtRecordCount;
 }
 
-inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, int(*pCallback)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags)
+__forceinline void SKILLS_IterateTargetsAt(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, unsigned int nTargetFilter, int(*pCallback)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags)
 {
     if (!pUnit)
         return;
-    D2RoomPositionStrc tPosition;
-    tPosition.pRoom = UNITS_GetRoom(pUnit);
-    tPosition.nX = nX;
-    tPosition.nY = nY;
-    sub_00000001403612D0(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pArgs, nFlags, 0, 0);
+    D2AuraPositionStrc tPosition = { UNITS_GetRoom(pUnit), nX, nY };
+    // the image stores neither of the last two arguments (the callee writes both slots before it reads them)
+    SKILLS_IterateAuraTargets(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pArgs, nFlags, nullptr, 0);
 }
 
 // 0x0000000140402550
-int SKILLS_SrvDo047_CloakOfShadows(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo047_CloakOfShadows(D2GameStrc* pGameArg, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
+    D2GameStrc* const& pGame = pGameArg;
     D2SkillsTxt* pSkillsTxtRecord = reinterpret_cast<D2SkillsTxt*>(sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId));
-    if (!pSkillsTxtRecord || !STATES_IsValidState(pGame->nItemsTxtVersion, pSkillsTxtRecord->nAuraState) || sub_0000000140255660(pUnit, pSkillsTxtRecord->nAuraState))
+    if (!pSkillsTxtRecord || !STATES_IsValidState(pGame->nItemsTxtVersion, pSkillsTxtRecord->wAuraState) || sub_0000000140255660(pUnit, pSkillsTxtRecord->wAuraState))
         return 0;
 
     const int nLengthCalc = pSkillsTxtRecord->dwAuraLenCalc;
-    Curse tCurse;
-    tCurse.caster = pUnit;
-    tCurse.target = pUnit;
-    tCurse.nSkillId = nSkillId;
+    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pUnit;
+    tCurse.nSkill = nSkillId;
     tCurse.nSkillLevel = nSkillLevel;
     const int nLength = SKILLS_EvaluateSkillFormula(pGame, pUnit, nLengthCalc, nSkillId, nSkillLevel);
     const int nValueCalc = pSkillsTxtRecord->dwPassiveCalc[0];
-    tCurse.nLength = nLength;
+    tCurse.nDuration = nLength;
     tCurse.nStat = pSkillsTxtRecord->nPassiveStat[0];
-    tCurse.nValue = SKILLS_EvaluateSkillFormula(pGame, pUnit, nValueCalc, nSkillId, nSkillLevel);
-    tCurse.state = pSkillsTxtRecord->nAuraState;
-    tCurse.remove = reinterpret_cast<void*>(SKILLS_RemoveStateAndRefreshPassives);
+    tCurse.nStatValue = SKILLS_EvaluateSkillFormula(pGame, pUnit, nValueCalc, nSkillId, nSkillLevel);
+    tCurse.nState = pSkillsTxtRecord->wAuraState;
+    tCurse.pStateRemoveCallback = SKILLS_RemoveStateAndRefreshPassives;
 
-    StatList* pStatList = SKILLS_ApplyState(&tCurse);
+    D2StatListStrc* pStatList = sub_0000000140363230(&tCurse);
     if (!pStatList)
         return 0;
 
@@ -155,21 +147,21 @@ int SKILLS_SrvDo047_CloakOfShadows(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSk
         {
             const int nValue = SKILLS_EvaluateSkillFormula(pGame, pUnit, pSkillsTxtRecord->dwPassiveCalc[i], nSkillId, nSkillLevel);
             if (nValue)
-                STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
+                STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), pSkillsTxtRecord->nPassiveStat[i], nValue, 0);
         }
     }
 
-    STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 350, nSkillId, 0);
-    STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 351, nSkillLevel, 0);
-    sub_0000000140255720(reinterpret_cast<Unit14020F2F0*>(pUnit), pSkillsTxtRecord->nAuraState);
+    STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 350, nSkillId, 0);
+    STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 351, nSkillLevel, 0);
+    sub_0000000140255720(reinterpret_cast<Unit14020F2F0*>(pUnit), pSkillsTxtRecord->wAuraState);
 
     if (!STATES_IsValidState(pGame->nItemsTxtVersion, pSkillsTxtRecord->wAuraTargetState))
         return 0;
 
-    AuraStats tArgs;
+    CloakAuraArgs tArgs;
     tArgs.nSkillId = nSkillId;
     tArgs.nSkillLevel = nSkillLevel;
-    tArgs.nLength = tCurse.nLength;
+    tArgs.nLength = tCurse.nDuration;
     tArgs.state = pSkillsTxtRecord->wAuraTargetState;
     for (int i = 0; i < 6; ++i)
     {
@@ -182,7 +174,7 @@ int SKILLS_SrvDo047_CloakOfShadows(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSk
     if (!sub_0000000140361200(reinterpret_cast<Game*>(pGame), reinterpret_cast<Object_1401B5340*>(pUnit), reinterpret_cast<Skill*>(pSkillsTxtRecord), nSkillId, nSkillLevel))
     {
         const int nAuraRange = SKILLS_EvaluateSkillFormula(pGame, pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
-        SKILLS_IterateAuraTargets(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxtRecord->dwAuraFilter, sub_00000001404023C0, &tArgs, 1);
+        SKILLS_IterateTargetsAt(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxtRecord->dwAuraFilter, sub_00000001404023C0, &tArgs, 1);
     }
     return 1;
 }
