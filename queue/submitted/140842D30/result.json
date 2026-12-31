@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140842D30",
+ "target": "Registry_140842D30::sub_0000000140842D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UComponent0_140842D30::?$type_seq::value, UComponent1_140842D30::?$type_seq::value, UComponent2_140842D30::?$type_seq::value, UComponent3_140842D30::?$type_seq::value, UExcluded0_140842D30::?$type_seq::value, UExcluded1_140842D30::?$type_seq::value, UExcluded2_140842D30::?$type_seq::value, UExcluded3_140842D30::?$type_seq::value, UExcluded4_140842D30::?$type_seq::value, UExcluded5_140842D30::?$type_seq::value, UExcluded6_140842D30::?$type_seq::value, assure, assure, assure, assure, assure, assure, assure, assure, assure, assure, assure"
+ ],
+ "functions_verified": [
+  "0x0000000140842D30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x33d",
+   "callee": "0x0000000140843130",
+   "name": "sub_0000000140843130",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1bc",
+  "added the TLS slot to the epoch's offset at +0x1c2",
+  "moved the static guard's initialiser inline at +0x1d6 (57 bytes)",
+  "moved the static guard's initialiser inline at +0x21f (57 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e8ffc61676c60e4353532a3a7ffd0ee05d45e843b6842aa627f3d8bc9335571b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 01:13:14",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:07:39Z",
+   "released": "2026-12-22 18:09:05Z",
+   "reason": "complete: 2 bytes over, the xor ecx,ecx of the dropped argument 0 of 0x140843130; match.py does not combine the PGO layout with dropped arguments (docs/notes/claude.md)",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1bc; added the TLS slot to the epoch's offset at +0x1c2; moved the static guard's initialiser inline at +0x1d6 (57 bytes); moved the static guard's initialiser inline at +0x21f (57 bytes)): Registry_140842D30::sub_0000000140842D30: ours is 1017 bytes",
+   "best": true
+  }
+ ]
+}

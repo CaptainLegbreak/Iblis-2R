@@ -3,6 +3,7 @@
 #define ENTT_PAGE_SIZE 1024
 #include "entt/entt.hpp"
 
+extern int g_0000000141E7D6F4;   // 0x0000000141E7D6F4
 int sub_00000001401768B0();   // 0x00000001401768B0
 int sub_0000000140178130();   // 0x0000000140178130
 int sub_0000000140178190();   // 0x0000000140178190
@@ -12,19 +13,18 @@ int sub_00000001404CEBA0();   // 0x00000001404CEBA0
 int sub_00000001404CED20();   // 0x00000001404CED20
 int sub_000000014052D270();   // 0x000000014052D270
 int sub_000000014054BB80();   // 0x000000014054BB80
-extern int g_0000000141E7D6F4;   // 0x0000000141E7D6F4
 
 struct Component0_140842D30 { int nValue; };
 struct Component1_140842D30 { int nValue; };
 struct Component2_140842D30 { int nValue; };
 struct Component3_140842D30 { int nValue; };
-struct Component4_140842D30 { int nValue; };
-struct Component5_140842D30 { int nValue; };
 struct Excluded0_140842D30 { int nValue; };
 struct Excluded1_140842D30 { int nValue; };
 struct Excluded2_140842D30 { int nValue; };
 struct Excluded3_140842D30 { int nValue; };
 struct Excluded4_140842D30 { int nValue; };
+struct Excluded5_140842D30 { int nValue; };
+struct Excluded6_140842D30 { int nValue; };
 
 namespace entt
 {
@@ -36,28 +36,28 @@ template<> struct type_seq<Component3_140842D30>
 {
     static id_type value()
     {
-        static const id_type nIndex = g_0000000141E7D6F4++;   // 0x0000000141E7E844
-        return nIndex;
+        static int s_nId = g_0000000141E7D6F4++;   // the number at 0x0000000141E7E844, its guard at 0x0000000141E7F874
+        return s_nId;
     }
 };
-template<> struct type_seq<Component4_140842D30>
+template<> struct type_seq<Excluded0_140842D30>
 {
     static id_type value()
     {
-        static const id_type nIndex = g_0000000141E7D6F4++;   // 0x0000000141E7F1E0
-        return nIndex;
+        static int s_nId = g_0000000141E7D6F4++;   // the number at 0x0000000141E7F1E0, its guard at 0x0000000141E7EFF4
+        return s_nId;
     }
 };
-template<> struct type_seq<Component5_140842D30> { static id_type value() { return sub_00000001404CA680(); } };
-template<> struct type_seq<Excluded0_140842D30> { static id_type value() { return sub_0000000140178190(); } };
-template<> struct type_seq<Excluded1_140842D30> { static id_type value() { return sub_0000000140178130(); } };
-template<> struct type_seq<Excluded2_140842D30> { static id_type value() { return sub_00000001404CEBA0(); } };
-template<> struct type_seq<Excluded3_140842D30> { static id_type value() { return sub_00000001404CA380(); } };
-template<> struct type_seq<Excluded4_140842D30> { static id_type value() { return sub_000000014054BB80(); } };
+template<> struct type_seq<Excluded1_140842D30> { static id_type value() { return sub_00000001404CA680(); } };
+template<> struct type_seq<Excluded2_140842D30> { static id_type value() { return sub_0000000140178190(); } };
+template<> struct type_seq<Excluded3_140842D30> { static id_type value() { return sub_0000000140178130(); } };
+template<> struct type_seq<Excluded4_140842D30> { static id_type value() { return sub_00000001404CEBA0(); } };
+template<> struct type_seq<Excluded5_140842D30> { static id_type value() { return sub_00000001404CA380(); } };
+template<> struct type_seq<Excluded6_140842D30> { static id_type value() { return sub_000000014054BB80(); } };
 }
 
 template <class T> using Storage = entt::constness_as_t<typename entt::storage_traits<entt::entity, std::remove_const_t<T>>::storage_type, T>;
-using View_140842D30 = entt::basic_view<entt::entity, entt::exclude_t<Excluded0_140842D30, Excluded1_140842D30, Excluded2_140842D30, Excluded3_140842D30, Excluded4_140842D30>, const Component0_140842D30, const Component1_140842D30, const Component2_140842D30, const Component3_140842D30, const Component4_140842D30, const Component5_140842D30>;
+using View_140842D30 = entt::basic_view<entt::entity, entt::exclude_t<Excluded0_140842D30, Excluded1_140842D30, Excluded2_140842D30, Excluded3_140842D30, Excluded4_140842D30, Excluded5_140842D30, Excluded6_140842D30>, const Component0_140842D30, const Component1_140842D30, const Component2_140842D30, const Component3_140842D30>;
 
 struct MakeView_140843130
 {
@@ -65,13 +65,13 @@ struct MakeView_140843130
         Storage<const Component1_140842D30>* pComponent1,
         Storage<const Component2_140842D30>* pComponent2,
         Storage<const Component3_140842D30>* pComponent3,
-        Storage<const Component4_140842D30>* pComponent4,
-        Storage<const Component5_140842D30>* pComponent5,
         Storage<const Excluded0_140842D30>* pExcluded0,
         Storage<const Excluded1_140842D30>* pExcluded1,
         Storage<const Excluded2_140842D30>* pExcluded2,
         Storage<const Excluded3_140842D30>* pExcluded3,
-        Storage<const Excluded4_140842D30>* pExcluded4) const;   // 0x0000000140843130
+        Storage<const Excluded4_140842D30>* pExcluded4,
+        Storage<const Excluded5_140842D30>* pExcluded5,
+        Storage<const Excluded6_140842D30>* pExcluded6) const;   // 0x0000000140843130
 };
 
 struct PoolData_140842D30
@@ -96,6 +96,7 @@ struct Registry_140842D30
 // 0x0000000140842D30
 View_140842D30 Registry_140842D30::sub_0000000140842D30(void* pExclude) const
 {
-    MakeView_140843130 tMake;
-    return tMake(assure<Component0_140842D30>(), assure<Component1_140842D30>(), assure<Component2_140842D30>(), assure<Component3_140842D30>(), assure<Component4_140842D30>(), assure<Component5_140842D30>(), assure<Excluded0_140842D30>(), assure<Excluded1_140842D30>(), assure<Excluded2_140842D30>(), assure<Excluded3_140842D30>(), assure<Excluded4_140842D30>());
+    // non-original: the function object is empty and its address, never read, was dropped at link time
+    const MakeView_140843130* pMake = nullptr;
+    return (*pMake)(assure<Component0_140842D30>(), assure<Component1_140842D30>(), assure<Component2_140842D30>(), assure<Component3_140842D30>(), assure<Excluded0_140842D30>(), assure<Excluded1_140842D30>(), assure<Excluded2_140842D30>(), assure<Excluded3_140842D30>(), assure<Excluded4_140842D30>(), assure<Excluded5_140842D30>(), assure<Excluded6_140842D30>());
 }
