@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FB13C0",
+ "target": "sub_0000000140FB13C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRows, Pick"
+ ],
+ "functions_verified": [
+  "0x0000000140FB13C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9fde709ab25158d44626f28461da007a5df0710cdf7682c970f5a14918be46b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:25:02",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
