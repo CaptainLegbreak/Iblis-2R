@@ -136,7 +136,8 @@ struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 
 struct Notifications_140B9B4C0;
-void sub_0000000140B9B2D0(Notifications_140B9B4C0* pNotifications, const Key_140BF05C0& tKey, unsigned long long nAccount, unsigned long long nGameAccount, void* pUnused5, void* pUnused6, const Text_View& tText);   // 0x0000000140B9B2D0
+void sub_0000000140B9B2D0(Notifications_140B9B4C0* pNotifications, const Key_140BF05C0& tKey, unsigned long long nAccount, unsigned long long nGameAccount, unsigned long long nUnused5, unsigned long long nUnused6, const Text_View& tText);   // 0x0000000140B9B2D0
+// iblis: differs the key and the text are the same objects under the types this unit uses
 
 struct AccountId_140BE35D0
 {
@@ -181,7 +182,7 @@ void sub_0000000140BE35D0(Handler_140BE35D0* pThis, int nError, const Key_140BF0
         const Identity& tIdentity = pThis->pSession->tIdentity;
         const unsigned long long nAccount = tIdentity.account().nId;
         const unsigned long long nGameAccount = tIdentity.game_account().nId;
-        // The two unused arguments: the callee never reads them, and what the original passes is not known.
-        sub_0000000140B9B2D0(pNotifications, tKey, nGameAccount, nAccount, nullptr, nullptr, tText);
+        // The two zeros: the original leaves these arguments out, and the callee has 0 in their place.
+        sub_0000000140B9B2D0(pNotifications, tKey, nGameAccount, nAccount, 0, 0, tText);
     }
 }
