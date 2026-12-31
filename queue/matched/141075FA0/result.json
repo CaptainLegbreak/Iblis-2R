@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141075FA0",
+ "target": "sub_0000000141075FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_141075FA0::Get, Time_141075FA0::Time_141075FA0, Time_141075FA0::Count, Now, Compare"
+ ],
+ "functions_verified": [
+  "0x0000000141075FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9433530046f244bef502220fe9406d52a8076c382e047bfec4d89c346e152927",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:33:23",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:07:42Z",
+   "released": "2026-12-22 10:17:08Z",
+   "reason": "3 bytes: first time value in rax, original rcx",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_0000000141075FA0: 3 byte(s) differ, first at +0x69: ours 44 24 38 64 48 03 c6 48 / original 4c 24 38 64 48 03 ce 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 10:51:15"
+}

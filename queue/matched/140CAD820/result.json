@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CAD820",
+ "target": "sub_0000000140CAD820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): dbg_143CB7840::sub_0000000143CB7840, dbg_143CAB8F0::sub_0000000143CB7840, dbg_143CAB8F0::sub_0000000143CAB8F0, dbg_143CAD270::sub_0000000143CAB8F0, dbg_143CAD270::sub_0000000143CAD270, dbg_143CD5640::sub_0000000143CD5640, dbg_143CD5E70::sub_0000000143CD5640, dbg_143CD5E70::sub_0000000143CD5E70, sub_0000000143CAD270, sub_0000000143CD5E70, Ask_sub_0000000140CAD8A0, Call_sub_0000000140CAD8A0, Call_sub_0000000140CAEEE0"
+ ],
+ "functions_verified": [
+  "0x0000000140CAD820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c936ffbd32c65c703850463ee495caee9e0a0966af7dd78d3f029a2c265462d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 13:37:30",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:06:29",
+   "released": "2026-12-14 00:08:18",
+   "reason": "5 bytes: zero stores through eax vs immediates",
+   "compiles": 5,
+   "distance": 1005,
+   "last_problem": "sub_0000000140CAD820: ours is 110 bytes, the original is 115",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-31 10:51:15"
+}
