@@ -70,5 +70,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 13:07:15Z",
+  "released": "2026-12-31 13:10:28Z",
+  "reason": "Without the refused barrier still 2 instructions (mov rax,rbx one or two stores too early at the end). Also tried here: the known body of 0x14005CDB0, the last three fields as member classes with constructors in 11 forms, a 60 s fastwalk.",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "Object_140C3DB40::Object_140C3DB40: 9 byte(s) differ, first at +0x118: ours 48 8b c3 89 bb c8 02 00 / original 89 bb c8 02 00 00 48 8b"
  }
 ]
