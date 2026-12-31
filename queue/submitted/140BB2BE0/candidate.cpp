@@ -1,13 +1,23 @@
 #include <string.h>
+// The array's iterator: a pointer in a class of its own, as the original's container has it.
+template <class T>
+struct ArrayIterator
+{
+    T* p;
+    ArrayIterator(T* pItem) : p(pItem) {}
+    T& operator*() const { return *p; }
+    ArrayIterator& operator++() { ++p; return *this; }
+    bool operator!=(const ArrayIterator& tOther) const { return p != tOther.p; }
+};
 struct String_1400357E0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10  top bit: pData is the local buffer
     char aBuffer[16];                       // 0x18
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 };
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
-void sub_00000001400648B0(void* pString, const char* pText, unsigned long long nLength);   // 0x00000001400648B0
 
 struct IAllocator_415AEB00
 {
@@ -58,8 +68,8 @@ struct Array_140BB2BE0
 {
     T** pData;                              // 0x00
     int nCount;                             // 0x08
-    T** begin() const { return pData; }
-    T** end() const { return pData + nCount; }
+    ArrayIterator<T*> begin() const { return pData; }
+    ArrayIterator<T*> end() const { return pData + nCount; }
 };
 
 struct Option_140BB2BE0
@@ -107,7 +117,7 @@ void Reader_140BB2BE0::sub_0000000140BB2BE0(const int* pStatus, const Document_1
             if (Compare_140BB2BE0(*pOption->pName, tOption) == 0)
             {
                 String_140C2E2D0* pValue = pOption->pValue;
-                sub_00000001400648B0(sub_00000001400844F0((Map_1400844F0*)pStore->tMap, (const String_140C2E2D0*)&tSection), pValue->pData, pValue->nSize);
+                ((String_1400357E0*)sub_00000001400844F0((Map_1400844F0*)pStore->tMap, (const String_140C2E2D0*)&tSection))->assign(pValue->pData, pValue->nSize);
             }
         }
     }
