@@ -11,15 +11,15 @@ int sub_0000000140180A70(Unit*,int*,int*); // 0x140180A70
 int sub_000000014028D240(unsigned char,Object_1401B5340*,int,int,int); // 0x14028D240
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;unsigned unused48,unused4C;int frame,activate,attack,range,light;char gap64[4];int castId;char gap6C[4];int initializer,initArg;char payload78[0x20];};
 static_assert(sizeof(D2MissileStrc)==0x98,"actual standard spawn descriptor");
-void*sub_0000000140110210(D2MissileStrc*,int); // 0x140110210
+void*MISSILE_CreateClientMissile(D2MissileStrc*,int); // 0x140110210
 // Known modern local CreateClientMissile API, observed second zero input preserved.
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
 inline int Evaluate(unsigned char v,Unit*u,int calc,int id,int level){return sub_000000014028D240(v,reinterpret_cast<Object_1401B5340*>(u),calc,id,level);}
 __forceinline int PathX(Path*p){D2_ASSERT(p);return p->x;}
 __forceinline int PathY(Path*p){D2_ASSERT(p);return p->y;}
-__forceinline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return PathX(u->path);return 0;}}
-__forceinline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return PathY(u->path);return 0;}}
-struct Tables{char gap[0x1160];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
+__forceinline int X(Unit*u){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return PathX(u->path);return 0;} }
+__forceinline int Y(Unit*u){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;} }
+struct Tables{char gap[0x1128];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
 // iblis: differs actual16B slots/missileCount1160.
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->missiles;}
 struct Unit_14006C8A0;struct Room_14006C8A0;
@@ -37,11 +37,12 @@ Linked_140067150*sub_0000000140067150(unsigned char,int); // 0x140067150
 struct Coord{int x,y;};struct Room;
 Room*UNITS_GetRoom(Unit*); // 0x140237CA0
 // iblis: differs same actual Unit/Room pointer identities.
-Room*sub_0000000140255D60(Room*,int,int); // 0x140255D60
-Room*COLLISION_GetFreeCoordinatesImpl(Room*,Coord*,Coord*,int,unsigned,unsigned,int,int,int); // 0x140265040
+Room*COLLISION_GetRoomBySubTileCoordinates(Room*,int,int); // 0x140255D60
+// noalias: the link had this function's body and knew what it can touch
+__declspec(noalias) Room*COLLISION_GetFreeCoordinatesImpl(Room*,Coord*,Coord*,int,unsigned,unsigned,int,int,int); // 0x140265040
 // Full source Collision free-coordinate core/current9args role, masks1000/bothfields and neighbor/max50/increment1 retained; API opaque.
 __forceinline int Soft(Unit*u){if(!u||u->type!=1)return 0;auto r=sub_0000000140067150(u->version,u->cls);if(!r)return 0;return r->flags[1]&0x10;}
 // Complete primary Skills.cpp2577, validatedDo41, actual current known9-slot collision API.
 // 0x14018DA90
-int sub_000000014018DA90(Unit*u,int id,int level){auto version=Version(u);auto row=sub_0000000140067390(version,id);if(!row)return 0;auto target=reinterpret_cast<Unit*>(sub_000000014006C8A0(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target||!Soft(target))return 0;if(u)u->flags|=0x40;int x=X(target);int y=Y(target);Coord c{x,y};auto room=UNITS_GetRoom(target);if(!room)return 0;room=sub_0000000140255D60(room,x,y);if(!room)return 0;if(!COLLISION_GetFreeCoordinatesImpl(room,&c,nullptr,2,0x1000,0x1000,1,50,1))return 0;if(target->type!=1)return 0;int missile=row->missileA;auto record=sub_0000000140067150(version,target->cls);if(!record)return 0;if(record->flags[1]&8)missile=row->missileC;else if(record->flags[1]&4)missile=row->missileB;if(missile<0||missile>=Count(version))return 0;D2MissileStrc p={};p.level=level;p.x=c.x;p.y=c.y;p.flags=0x2001;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.skill=id;p.missile=missile;sub_0000000140110210(&p,0);p.missile=0x73;sub_0000000140110210(&p,0);return 1;}
+int sub_000000014018DA90(Unit*u,int id,int level){auto version=Version(u);auto row=sub_0000000140067390(version,id);if(!row)return 0;auto target=reinterpret_cast<Unit*>(sub_000000014006C8A0(reinterpret_cast<Unit_14006C8A0*>(u)));if(!target||!Soft(target))return 0;if(u)u->flags|=0x40;Coord c={X(target),Y(target)};const int x=c.x,y=c.y;auto room=UNITS_GetRoom(target);if(!room)return 0;room=COLLISION_GetRoomBySubTileCoordinates(room,x,y);if(!room)return 0;if(!COLLISION_GetFreeCoordinatesImpl(room,&c,nullptr,2,0x1000,0x1000,1,50,1))return 0;if(target->type!=1)return 0;int missile=row->missileA;auto record=sub_0000000140067150(version,target->cls);if(!record)return 0;if(record->flags[1]&8)missile=row->missileC;else if(record->flags[1]&4)missile=row->missileB;if(missile<0||missile>=Count(version))return 0;D2MissileStrc p={};p.flags=0x2001;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.skill=id;p.missile=missile;p.level=level;p.x=c.x;p.y=c.y;MISSILE_CreateClientMissile(&p,0);p.missile=0x73;MISSILE_CreateClientMissile(&p,0);return 1;}
 
