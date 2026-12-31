@@ -1,54 +1,62 @@
+// iblis: eh:sc
+// Scalar deleting destructor: an exception object of the C++ runtime.
 struct IAllocator
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Free(void* pMemory);
+    virtual void Free(void* pMemory) noexcept;
 };
 struct DefaultAllocator
 {
     const void* pVtbl;
 };
 extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
-extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141E3F510)
+    if (!g_pAllocator)
     {
-        g_0000000141E3F448.pVtbl = g_000000014169B820;
-        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141E3F510;
+    return g_pAllocator;
 }
 
+extern void* g_0000000141557A80[];   // 0x0000000141557A80
 struct __std_exception_data
 {
-    const char* _What;
-    bool _DoFree;
+    const char* pWhat;                      // 0x00
+    bool bFree;                             // 0x08
 };
-extern "C" void __cdecl __std_exception_destroy(__std_exception_data* pData);
-extern const char g_0000000141557A80[];   // 0x0000000141557A80
+void __std_exception_destroy(__std_exception_data* pData);   // 0x00000001414E2914
+inline void operator delete(void* pMemory) noexcept { GetAllocator()->Free(pMemory); }
+inline void operator delete(void* pMemory, unsigned long long) noexcept { GetAllocator()->Free(pMemory); }
 
-struct Exception_1412A57C0
+namespace std
 {
-    const void* pVtbl;                      // 0x00
-    __std_exception_data tData;             // 0x08
-};
-
-// Scalar deleting destructor of an exception class (compiler-made in the original): resets the vtable, releases
-// the message, then frees the object when asked to.
-// 0x00000001412A57C0
-Exception_1412A57C0* sub_00000001412A57C0(Exception_1412A57C0* pObject, unsigned int nFlags) noexcept
-{
-    pObject->pVtbl = g_0000000141557A80;
-    __std_exception_destroy(&pObject->tData);
-    if (nFlags & 1)
+    class exception
     {
-        GetAllocator()->Free(pObject);
-    }
-    return pObject;
+    public:
+        virtual void* Destroy(unsigned int nFlags) noexcept;   // 0x0000000140A9F060
+        virtual const char* what() const;   // 0x0000000140A9F040
+        ~exception() noexcept { __std_exception_destroy(&tData); }
+
+    private:
+        __std_exception_data tData;         // 0x08
+    };
 }
+class Error_1412A57C0 : public std::exception
+{
+public:
+    Error_1412A57C0();
+    virtual ~Error_1412A57C0() noexcept {}
+};
+
+// The compiler's own deleting destructor of an exception class.
+// 0x00000001412A57C0 thunk vdtor:Error_1412A57C0
+Error_1412A57C0::Error_1412A57C0() {}
