@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC3F70",
+ "target": "sub_0000000140CC3F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140CC3F70::Release, Shared_7CA1F0::~Shared_7CA1F0, String_140CC3F70::~String_140CC3F70, Owners_140CC3F70::begin, Owners_140CC3F70::end, AnyFile"
+ ],
+ "functions_verified": [
+  "0x0000000140CC3F70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x92",
+   "callee": "0x0000000140080280",
+   "name": "sub_0000000140080280",
+   "argument": 1,
+   "left_out": true,
+   "removed": "nothing: the call was compiled without this argument, the later ones set in their own registers",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "42683f324423608970127691cc58d1b78ca61b57b52e9027bc9d18c043627f24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 07:37:25",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 17:25:47Z",
+   "released": "2026-12-22 17:34:51Z",
+   "reason": "the lea of the folder array before the index is read, and one store after the loop test, are left (source in lane13/fix)",
+   "compiles": 111,
+   "distance": 1002,
+   "last_problem": "sub_0000000140CC3F70: ours is 357 bytes, the original is 355",
+   "best": true
+  },
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 06:51:39Z",
+   "released": "2026-12-31 06:59:28Z",
+   "reason": "two instructions: the visitor's store at [rsp+20h] comes before the loop's first test, the image has it behind; tried the visitor by value, by reference, copied inside, as a lambda, built in the loop.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140CC3F70: ours is 357 bytes, the original is 355"
+  }
+ ]
+}

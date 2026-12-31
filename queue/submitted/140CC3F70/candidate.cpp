@@ -89,7 +89,8 @@ struct Store_140CC3F70
     char pad000[0x98];
     Folder_140CC3F70 aFolders[4];           // 0x98
 };
-void* sub_0000000140759B70();   // 0x0000000140759B70
+struct State_140759B70;
+State_140759B70* sub_0000000140759B70();   // 0x0000000140759B70
 struct Finder_140CC3F70
 {
     String_140CC3F70* pName;                // 0x00
@@ -99,20 +100,24 @@ extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern int g_0000000141E08B14;   // 0x0000000141E08B14
 
 // Looks at each of a folder's files while it is locked, until the visitor says stop.
-static __forceinline bool AnyFile(Folder_140CC3F70* pFolders, unsigned int nFolder, String_140CC3F70& tName)
+static __forceinline bool AnyFile(Folder_140CC3F70* const& pFolders, unsigned int nFolder, String_140CC3F70& tName)
 {
     struct Range { Owner_7CA1F0** pFirst; Owner_7CA1F0** pLast; };
     Range tRange = { pFolders[nFolder].tOwners.begin(), pFolders[nFolder].tOwners.end() };
     Owner_7CA1F0 **p = tRange.pFirst, **pEnd = tRange.pLast;
-    Finder_140CC3F70 tVisitor = { &tName };
-    for (; p != pEnd; ++p)
+    if (p != pEnd)
     {
+        Finder_140CC3F70 tVisitor = { &tName };
+        for (; p != pEnd; ++p)
+        {
         Shared_7CA1F0 tFile(*p);
-        sub_0000000140080280(D2FileTimeStrc(), tFile);
+        const D2FileTimeStrc tTime = {};
+        sub_0000000140080280(tTime, tFile);
         const bool bFound = tVisitor.sub_0000000140CC40E0(tFile.pOwner);
         LeaveCriticalSection(tFile.pSection);
         if (bFound)
             return true;
+        }
     }
     return false;
 }
@@ -124,6 +129,6 @@ bool sub_0000000140CC3F70(void* pUnused, String_140CC3F70 tName)
 {
     if (g_0000000141E08B14 != 1)
         return true;
-    Store_140CC3F70* pStore = static_cast<Store_140CC3F70*>(sub_0000000140759B70());
+    Store_140CC3F70* pStore = reinterpret_cast<Store_140CC3F70*>(sub_0000000140759B70());
     return AnyFile(pStore->aFolders, g_PlayerIndex, tName);
 }
