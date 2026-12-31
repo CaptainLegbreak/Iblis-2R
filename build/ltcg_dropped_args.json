@@ -6517,6 +6517,76 @@
    "sites": 0,
    "manual": true,
    "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its 8 calls sets it. The value isn't known: pass nullptr and say so."
+  },
+  "0x00000001401F71D0": {
+   "name": "sub_00000001401F71D0",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140AA0750": {
+   "name": "sub_0000000140AA0750",
+   "dropped": [
+    3,
+    5
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140AAA150": {
+   "name": "sub_0000000140AAA150",
+   "dropped": [
+    2,
+    3
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001405F6F00": {
+   "name": "sub_00000001405F6F00",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001402EA930": {
+   "name": "sub_00000001402EA930",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The deleter's own object: pass the result of 0x14075F1C0."
+  },
+  "0x00000001402D4290": {
+   "name": "sub_00000001402D4290",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The definition calls it the game."
+  },
+  "0x0000000141263CD0": {
+   "name": "sub_0000000141263CD0",
+   "dropped": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and none of its calls from other functions sets it. The values are the constants of sljit_emit_enter's call in pcre's published source."
   }
  }
 }
