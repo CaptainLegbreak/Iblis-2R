@@ -6417,6 +6417,97 @@
    "sites": 0,
    "manual": true,
    "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and its one call doesn't set it. The callee calls 0x1402EC9B0 directly where the Debug build calls through it, so that is the value."
+  },
+  "0x00000001409D5260": {
+   "name": "sub_00000001409D5260",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140B5A200": {
+   "name": "sub_0000000140B5A200",
+   "dropped": [
+    2
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014072BE80": {
+   "name": "sub_000000014072BE80",
+   "dropped": [
+    6,
+    7
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140666510": {
+   "name": "sub_0000000140666510",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140666000": {
+   "name": "sub_0000000140666000",
+   "dropped": [
+    0
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x00000001409A2380": {
+   "name": "sub_00000001409A2380",
+   "dropped": [
+    4
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x0000000140890160": {
+   "name": "sub_0000000140890160",
+   "dropped": [
+    4
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014090D490": {
+   "name": "sub_000000014090D490",
+   "dropped": [
+    5
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014090D8B0": {
+   "name": "sub_000000014090D8B0",
+   "dropped": [
+    3
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
+  },
+  "0x000000014075A470": {
+   "name": "sub_000000014075A470",
+   "dropped": [
+    1
+   ],
+   "sites": 0,
+   "manual": true,
+   "evidence": "Checked in the image by 2r-vf30, 2026-12-31: the body never reads the argument (scripts/argcheck.py, every path) and no call sets it but the callee's own recursion. The value isn't known: pass 0 or nullptr and say so."
   }
  }
 }
