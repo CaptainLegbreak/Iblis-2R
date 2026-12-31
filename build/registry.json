@@ -69477,7 +69477,7 @@
 "0x0000000141E759B8": {
 "name": "g_0000000141E759B8",
 "proto": "sub_0000000140CD3FC0_Hooks*",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "extern sub_0000000140CD3FC0_Hooks* g_0000000141E759B8;"
 },
 "0x0000000141E759C0": {
@@ -244252,9 +244252,9 @@
 },
 "0x0000000140CD2BA0": {
 "name": "sub_0000000140CD2BA0",
-"proto": "Shared_140CD29C0<LibraryBody_140CD29C0>()",
-"source": "declarations in 1 unit(s)",
-"text": "Shared_140CD29C0<LibraryBody_140CD29C0> sub_0000000140CD2BA0();"
+"proto": "SharedHooks_140CD2BA0()",
+"source": "definition in 0x0000000140CD2BA0",
+"text": "SharedHooks_140CD2BA0 sub_0000000140CD2BA0();"
 },
 "0x0000000140CD3040": {
 "name": "Owner_140CD3040::~Owner_140CD3040",
