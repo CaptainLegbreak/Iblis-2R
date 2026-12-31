@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "sent back because its author asked for it (docs/handoff/verifier-requests.md)",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:28:25Z",
+  "released": "2026-12-31 02:30:23Z",
+  "reason": "byte-equal, not submitted: the reference count is read with __iso_volatile_load32 before its own lock cmpxchg in the same function (the standard library's _Incref_nz loop). Asked the reviewer in verifier-requests.md whether that lock is proof enough.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$vector::size, RefCount_1404F9E80::IncrefNz, Strong_1404F9E80::Strong_1404F9E80, min, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::?$initializer_list, entt::W4entity:",
+  "best": true
  }
 ]

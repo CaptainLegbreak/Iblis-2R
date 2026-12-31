@@ -25,10 +25,9 @@ struct RefCount_1404F9E80
 
     bool IncrefNz()
     {
-        volatile long& nVolatileUses = reinterpret_cast<volatile long&>(nUses);
-        long nCount = __iso_volatile_load32(reinterpret_cast<volatile int*>(&nVolatileUses));
+        long nCount = __iso_volatile_load32(reinterpret_cast<int*>(&nUses));
         while (nCount != 0) {
-            const long nOld = _InterlockedCompareExchange(&nVolatileUses, nCount + 1, nCount);
+            const long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
             if (nOld == nCount)
                 return true;
             nCount = nOld;
