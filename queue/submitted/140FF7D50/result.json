@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FF7D50",
+ "target": "sub_0000000140FF7D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Streams_140FF7D50::Has, Store, Point, Direction, Points, Row_140FF7D50::Row_140FF7D50, Local_140FF7D50::Local_140FF7D50, Any, Far"
+ ],
+ "functions_verified": [
+  "0x0000000140FF7D50",
+  "0x0000000140FF8750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5a33c42b0583a807fde6ed79c48368ff76096516218b1dc6c4170c6127d13e72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 06:44:38",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 1,
+ "history": []
+}
