@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "OBJECTS_PopulateFn8_Well: ours is 620 bytes, the original is 615",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 02:33:15Z",
+  "released": "2026-12-31 02:40:49Z",
+  "reason": "one instruction short (the path register isn't cleared when the unit has no path); also needs a dropped-argument entry for 0x140325470; see NOTES",
+  "compiles": 21,
+  "distance": 1005,
+  "last_problem": "OBJECTS_PopulateFn8_Well: ours is 638 bytes, the original is 615"
  }
 ]
