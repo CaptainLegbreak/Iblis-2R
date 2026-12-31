@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CDAAF0",
+ "target": "Vector_140CDAAF0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_140596970::DecWeak, WeakPtr_140CDB4E0::WeakPtr_140CDB4E0, WeakPtr_140CDB4E0::~WeakPtr_140CDB4E0, ??_GWeakPtr_140CDB4E0@@QEAAPEAXI@Z, ConstructRange, Vector_140CDAAF0::DestroyRange, Vector_140CDAAF0::FreeData, Vector_140CDAAF0::SetStorage"
+ ],
+ "functions_verified": [
+  "0x0000000140CDAAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "673c06145db99942d663b988f3c82e3856017cbd29d450bd16b906a5b6677005",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:15:12",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "va": "0x0000000140CDAAF0",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "140CDAAF0 vs matched 1402A4480: both attempts DIFF. 532 vs 526 target (152 vs 148 ins). Exact diff: target is a 16-byte-element InsertGap (shl rdx,4, pointer fields at +8) that reads the output pointer first and calls CopyRange/MoveBackward; ours is the 4-byte Item InsertGap (sar rcx,2) with inline copy loops and different prologue. False type variant. Released.",
+   "released": "2026-12-23T15:28:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Vector_140CDAAF0::InsertGap: ours is 532 bytes, the original is 526"
+    },
+    {
+     "time": "2026-12-23 07:28:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "Vector_140CDAAF0::InsertGap: ours is 532 bytes, the original is 526"
+    }
+   ]
+  }
+ ]
+}
