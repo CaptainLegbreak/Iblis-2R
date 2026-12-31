@@ -6785,3 +6785,29 @@ matched eleven functions at the first or second try (ready to copy: `docs/handof
 - **A swap written as a template helper** gives the image's order of the six moves where the written-out swap doesn't (0x14005D510).
 - **Two rewrites at once find what one doesn't**: `contrib/sweep/sweep.py pair GEN1 GEN2 MAX` applies the second set to every result of the first.
 
+
+## Component functions with the real EnTT headers, settings read from JSON, and the frame order (2026-12-31, chat 2r-l31k)
+
+- **`emplace`, `emplace_or_replace` and `get_or_emplace` of a component** come out exact from the real headers (`entt/entt.hpp`, `_HAS_EXCEPTIONS 0`,
+  `ENTT_PAGE_SIZE 1024`) with an explicit instantiation behind the address. Models: 0x14081DB40 (`sigh_storage_mixin::emplace`), 0x14059B0B0
+  (`basic_storage::emplace`, ends in `mov rax,[pool+40h]; sub rax,size`), 0x14080AAD0 and 0x14080C370 (`emplace_or_replace`), 0x1404E8F70
+  (`get_or_emplace`), 0x1404F6110 (a component without data, inlined in a loop).
+- **Keep the component an aggregate** (no constructor of its own; `C() = default; C(C&&) = default;` are allowed in C++17). EnTT then builds a temporary
+  and pushes it back, as the original does, and a temporary that is not zeroed first. A constructor of its own changes even the operand order of the
+  lookup (`[rdx+r12]` and `[r12+rdx]`, 0x14080C370). The member types need a declared move assignment or the headers refuse them.
+- **The call that moves the temporary in** is `std::_Normal_allocator_traits<std::allocator<C>>::construct<C, C>`, specialised `__forceinline` around the
+  verified move constructor. `__declspec(noalias)` on `_Emplace_reallocate` keeps the temporary's values in registers (0x1405B0E00).
+- **`patch` as a call of its own** (0x14080C890): specialise `emplace_or_replace` with `template<> template<> decltype(auto)` and EnTT's own body, and call the
+  verified function in the first branch.
+- **The empty text with a buffer of its own**: `pData = aBuffer; nSize = 0; *pData = 0; nCapacity = n; bLocal = 1;` in this order when stores of
+  several texts interleave (0x140824710, 0x14058EFF0). `nSize = 0` first, buffer last, when size and capacity must not merge into one constant (0x14080C370).
+- **Zero members**: an `int` 0 shares the zero register, a `float` 0.0f can stay an immediate; try both for each member (0x1405B0E00).
+- **RapidJSON lookups**: `FindMember` returns through a hidden pointer; `const JsonObject t(it->value); Find(t, "x") != t.MemberEnd()` keeps the member
+  pointer, `it->value.FindMember` folds `+10h` into a register (0x14058F9C0). A text read from the file is built, moved into a short string and
+  then assigned: put the first two in a function that returns the short string, so that the first one is gone before the assignment (0x14058EFF0).
+- **The frame's order under `/GS`**: locals by size, then the buffers next to the cookie. A struct of more than 8 bytes **without any pointer in it**
+  counts as a buffer. If ours puts such a struct at the top and the original does not, one of its members is a pointer there (0x14027D0A0). A hole of
+  8 bytes behind a small struct whose address is passed on is a member that nothing sets.
+- **Two or more temporaries in one home slot** (`[rsp+78h]` used three times): the callee that got the first one's address needs `__declspec(noalias)` (0x14058F9C0).
+- **A constant of 12 or 16 bytes that goes into a constructor**: declare it as `static const T g = {values};` with its address behind it, not `extern` (0x140847660).
+- **`_Emplace_reallocate<>()` that clears the element first**: value-initialisation; specialise `construct<C>` with `memset` and `new (p) C` (0x14053EE30).
