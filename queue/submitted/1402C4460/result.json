@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C4460",
+ "target": "sub_00000001402C4460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetAnimMode, UNITS_GetUnitId, UNITS_GetClassId, UNITS_GetUnitType, IsDead, IsSpentCorpse, FindUnit, GetControl"
+ ],
+ "functions_verified": [
+  "0x00000001402C4460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "293c7acc6d908b7175d23cee5cca8502d932dbf7dd4acd17b4e80e7f775ae68c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-31 11:36:48",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 06:16:32Z",
+   "released": "2026-12-31 06:47:30Z",
+   "reason": "9 off: the unit type sits in edx and not ecx, and index and id swap rax and rcx. The predicates return int, not bool, which fixed the branches. Near source: docs/handoff/lane38b/1402C4460.near.cpp",
+   "compiles": 13,
+   "distance": 28,
+   "last_problem": "sub_00000001402C4460: ours is 510 bytes, the original is 505",
+   "best": true
+  }
+ ]
+}
