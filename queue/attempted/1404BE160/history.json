@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 01:24:13Z",
+  "released": "2026-12-31 01:58:01Z",
+  "reason": "all instructions but the flag's load; stack slots of the visit copies and rbx/rdi differ; a volatile read stops slot sharing in our build (see NOTES.md)",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xe4; gave the index register to the guard read at +0xfe; moved the static guard's initialiser inline at +0x119 (48 bytes); padded the loop heads again for their new place): Owner_1404BE160::sub_00000001404BE160: ours is 1274 bytes, the original is 126",
+  "best": true
+ }
+]
