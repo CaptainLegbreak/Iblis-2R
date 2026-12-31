@@ -164,49 +164,59 @@ struct Tree_1412B3F50
     }
 };
 
-// 0x00000001412B3F50
-Result_1412B3F50 Tree_1412B3F50::Insert(Key_1412B3F50* const& pKey)
+// Finds the link that a key's new node would hang on, and its parent. Returns null when the key is there already: pFound is
+// then its node.
+__forceinline Node_1412B3F50** FindLink(Tree_1412B3F50* pTree, Key_1412B3F50* const& pKey, Node_1412B3F50*& pParentOut, Node_1412B3F50*& pFound)
 {
-    Result_1412B3F50 tResult;
-    Node_1412B3F50* pParent = End();
-    Node_1412B3F50* pAt = pRoot;
+    Node_1412B3F50* pParent = pTree->End();
+    Node_1412B3F50* pAt = pTree->pRoot;
     bool bLess = true;
     while (pAt)
     {
         pParent = pAt;
-        bLess = Less(pKey, pAt->pKey);
+        bLess = Tree_1412B3F50::Less(pKey, pAt->pKey);
         pAt = (Node_1412B3F50*)(bLess ? pAt->pLeft : pAt->pRight);
     }
-    Node_1412B3F50* pFound;
-    Node_1412B3F50** ppLink;
+    pParentOut = pParent;
     if (bLess)
     {
-        if (pParent != pFirst)
+        if (pParent == pTree->pFirst)
         {
-            pFound = (Node_1412B3F50*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
-            if (!Less(pFound->pKey, pKey))
-                goto Found;
+            pFound = pParent;
+            return (Node_1412B3F50**)&pParent->pLeft;
         }
-        ppLink = (Node_1412B3F50**)&pParent->pLeft;
-        pFound = pParent;
+        Node_1412B3F50* const pBefore = (Node_1412B3F50*)sub_00000001400A00B0((TreeNode_1400A00B0*)pParent);
+        if (Tree_1412B3F50::Less(pBefore->pKey, pKey))
+        {
+            pFound = pParent;
+            return (Node_1412B3F50**)&pParent->pLeft;
+        }
+        pFound = pBefore;
+        return nullptr;
     }
-    else
+    if (Tree_1412B3F50::Less(pParent->pKey, pKey))
     {
-        const int bGreater = Less(pParent->pKey, pKey);
-        _ReadWriteBarrier();
         pFound = pParent;
-        if (!bGreater)
-            goto Found;
-        ppLink = (Node_1412B3F50**)&pParent->pRight;
+        return (Node_1412B3F50**)&pParent->pRight;
     }
-    if (ppLink)
+    pFound = pParent;
+    return nullptr;
+}
+
+// 0x00000001412B3F50
+Result_1412B3F50 Tree_1412B3F50::Insert(Key_1412B3F50* const& pKey)
+{
+    Node_1412B3F50* pParent;
+    Node_1412B3F50* pFound;
+    Node_1412B3F50** const ppLink = FindLink(this, pKey, pParent, pFound);
+    Result_1412B3F50 tResult;
+    if (!ppLink)
     {
-        tResult.pNode = InsertAt(ppLink, pParent, pKey);
-        tResult.bInserted = true;
+        tResult.pNode = pFound;
+        tResult.bInserted = false;
         return tResult;
     }
-Found:
-    tResult.pNode = pFound;
-    tResult.bInserted = false;
+    tResult.pNode = InsertAt(ppLink, pParent, pKey);
+    tResult.bInserted = true;
     return tResult;
 }
