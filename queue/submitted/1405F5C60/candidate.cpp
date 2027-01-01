@@ -4,10 +4,10 @@
 
 struct IAllocator_415AEB00
 {
-    virtual void Slot0();
+    virtual void Virtual0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);   // 0x08
-    virtual void Slot2();
-    virtual void Slot3();
+    virtual void Virtual2();
+    virtual void Virtual3();
     virtual void Free(void* pMemory);                                          // 0x20
 };
 IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
@@ -47,12 +47,18 @@ struct TypeInfo_1405F5C60;
 struct Node_140C2E2D0;
 struct String_140C2E2D0;
 
+struct TypePair_1405F5C60
+{
+    String_000000014005D040 tKey;       // 0x00
+    TypeInfo_1405F5C60* pValue;         // 0x28
+
+    TypePair_1405F5C60(String_000000014005D040&& t) : tKey(static_cast<String_000000014005D040&&>(t)), pValue(nullptr) {}
+};
 // A node of the engine's string-keyed hash map; this map's nodes hold the described type.
 struct TypeNode_1405F5C60
 {
     TypeNode_1405F5C60* pNext;          // 0x00
-    String_000000014005D040 tKey;       // 0x08
-    TypeInfo_1405F5C60* pValue;         // 0x30
+    TypePair_1405F5C60 tPair;           // 0x08
 };
 
 unsigned long long sub_000000014005F960(const void* pData, unsigned long long nSize);   // 0x000000014005F960
@@ -69,35 +75,31 @@ struct TypeMap_1405F5C60
     unsigned long long nCount;          // 0x10
     float fMaxLoadFactor;               // 0x18
 
-    static __forceinline void Rehash1(unsigned long long nRequested)
-    {
-        union { unsigned long long n; BlzHashTable* p; } u;
-        sub_1405F6F00(u.p, nRequested);
-    }
-
-    TypeInfo_1405F5C60*& operator[](String_1400357E0&& tKey)
+    __forceinline TypeInfo_1405F5C60*& operator[](String_1400357E0&& tKey)
     {
         if (!ppBuckets)
-            sub_1405F6F00((BlzHashTable*)nBucketCount, nBucketCount);
-        TypeNode_1405F5C60** ppTable = ppBuckets;
-        unsigned long long nIndex = sub_000000014005F960(tKey.pData, tKey.nSize) & (nBucketCount - 1);
-        TypeNode_1405F5C60** ppBucket = &ppTable[nIndex];
-        TypeNode_1405F5C60* pNode = (TypeNode_1405F5C60*)*sub_0000000140064A60(nIndex, (Node_140C2E2D0**)ppBucket, (const String_140C2E2D0*)&tKey);
+            // The rebuild never reads its first argument, and the original doesn't set it: its value there isn't known.
+            sub_1405F6F00(nullptr, nBucketCount);
+        TypeNode_1405F5C60** ppFirst = ppBuckets;
+        unsigned long long nHash = sub_000000014005F960(tKey.pData, tKey.nSize);
+        nHash &= nBucketCount - 1;
+        TypeNode_1405F5C60** ppBucket = &ppFirst[nHash];
+        TypeNode_1405F5C60* pNode = *(TypeNode_1405F5C60**)sub_0000000140064A60(nHash, (Node_140C2E2D0**)ppBucket, (const String_140C2E2D0*)&tKey);
         if (!pNode)
         {
             pNode = (TypeNode_1405F5C60*)sub_0000000140B3AC60()->Alloc(sizeof(TypeNode_1405F5C60), 16);
             pNode->pNext = *ppBucket;
-            new (&pNode->tKey) String_000000014005D040(reinterpret_cast<String_000000014005D040&&>(tKey));
-            pNode->pValue = nullptr;
+            new (&pNode->tPair) TypePair_1405F5C60(reinterpret_cast<String_000000014005D040&&>(tKey));
             *ppBucket = pNode;
             ++nCount;
             if ((float)nCount / (float)nBucketCount > fMaxLoadFactor)
-                sub_1405F6F00((BlzHashTable*)nBucketCount, nBucketCount * 2);
+                sub_1405F6F00(nullptr, nBucketCount * 2);
         }
-        return pNode->pValue;
+        return pNode->tPair.pValue;
     }
 };
 extern TypeMap_1405F5C60 g_00000001419995B8;   // 0x00000001419995B8
+// iblis: differs the units that only look a name up declare the map's first member alone; this one uses the whole map
 
 struct Field_1405F5C60
 {
@@ -105,16 +107,17 @@ struct Field_1405F5C60
     char unk08[0x28];
 };
 
-int sub_0000000140078600();   // 0x0000000140078600
-
 struct TypeInfo_1405F5C60
 {
-    virtual void Slot0();   // 0x00000001405F5E50
-    virtual int Slot1();    // 0x0000000140078600
-    virtual int Slot2();    // 0x0000000140078600
-    virtual int Slot3();    // 0x0000000140078600
-    virtual void Slot4();   // 0x0000000140063C80
-    virtual void Slot5();   // 0x00000001405F6280
+    virtual void Virtual0();   // 0x00000001405F5E50
+    virtual void* void_vtable();   // 0x0000000140078600
+    // iblis: differs three different slots share this one "return null" body; the parameters only tell their declarations apart
+    virtual void* void_vtable(int);   // 0x0000000140078600
+    // iblis: differs three different slots share this one "return null" body; the parameters only tell their declarations apart
+    virtual void* void_vtable(long);   // 0x0000000140078600
+    // iblis: differs three different slots share this one "return null" body; the parameters only tell their declarations apart
+    virtual void Virtual4();   // 0x0000000140063C80
+    virtual void Virtual5();   // 0x00000001405F6280
 
     const char* szName;                 // 0x08
     void* p10;                          // 0x10
@@ -131,6 +134,5 @@ TypeInfo_1405F5C60::TypeInfo_1405F5C60(const char* szTypeName, void* p, const Fi
 {
     while (pFieldList && pFieldList[nFields].szName)
         ++nFields;
-    TypeInfo_1405F5C60*& rValue = g_00000001419995B8[szTypeName];
-    rValue = this;
+    g_00000001419995B8[szTypeName] = this;
 }
