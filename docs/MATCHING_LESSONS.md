@@ -5176,6 +5176,14 @@ matched in one to five compiles. How to work with it:
   flag is set gives "flag first, then load, then store" (0x14027B100). A roll that returns the 64-bit seed keeps `& 1` in 64 bits (0x140475920).
 - `__declspec(noalias)` on the maker of an optional together with C++17 settled a reader of saved stats (0x1403582D0). Mark noalias as non-original.
 - An `alignas(16)` struct derived from the search struct, cleared with the base's size, gives the original stack layout (0x14046F580).
+### From lane 39k, Jan 1 (build 91923, units and inventories)
+
+- **The inlined inventory getter leaves a 4-byte stack slot.** Where `UNITS_GetInventory` (0x140236970) is inlined (`lock cmpxchg` on the count of the shared pointer at unit+0xA0), the original's frame is 0x10 bigger than a plain loop over `_InterlockedCompareExchange` gives, and everything above the small locals sits 0x10 higher. The count goes by reference, like std::atomic's compare_exchange: `inline bool CompareExchange(long* p, long& nExpected, long nDesired) { const long nFound = _InterlockedCompareExchange(p, nDesired, nExpected); if (nFound == nExpected) return true; nExpected = nFound; return false; }` with `do { nCount = p->nStrong; if (!nCount) return false; } while (!CompareExchange(&p->nStrong, nCount, nCount + 1));`. The dead write leaves the slot, and it also turned two swapped registers round in 0x1402D8700. Sources: 0x1402D13C0, 0x1402D8700.
+- **Finding an unexplained slot:** put `volatile int v; v = 1;` at the start of each inlined helper in turn. Where the frame then equals the original but for that one store, the missing local is in that helper and has that size.
+- **A local array as a struct (`template <class T, size_t N> struct Array { T a[N]; }`, as std::array is) gets another place in the frame than `T a[N]`.** Arrays that come out in the wrong order are worth trying both ways.
+- **A bool argument read only after a big copy:** `const bool b = bAll;` placed after the copy keeps the argument in its home slot until then; used directly it was copied to the frame in the prologue.
+- **Lambda scope guards in the item exchange functions:** the Debug build shows lambdas that undo a step on failure and are dismissed at the end. Written as `template <class Undo> class ScopeGuard` with `[&] { ... }` under C++17, 0x1402F1CD0 matched at once.
+- **Debug helpers written one-to-one as inlines give large functions almost at once** (0x1402F14D0, 1,660 bytes; 0x1402D8700, 1,822). Where a Max by reference swaps registers, take it by value: `template <class T> inline T Max(T a, T b)`.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
