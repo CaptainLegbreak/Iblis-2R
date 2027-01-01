@@ -1,6 +1,5 @@
+// 0x000000014128CEC0  builds a listener state with its shared handler and queues a record that refers to it weakly
 // iblis: std:c++17
-// Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
-// Returns the service.
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -60,6 +59,7 @@ struct Slot_14128DA80
             aStorage[i] = 0;
     }
     explicit Slot_14128DA80(void** pVtbl) { nValue = (unsigned long long)pVtbl; }
+    template <class T> Slot_14128DA80(const T& t, int);
     Slot_14128DA80(Slot_14128DA80&& tOther) { nValue = 1; sub_000000014007FF80(&nValue, &tOther.nValue); }
     ~Slot_14128DA80()
     {
@@ -88,7 +88,6 @@ struct Slot_14128DA80
 };
 
 // Builds an empty callback and move-assigns a fresh one into it; returns it, or the default handler when it is empty.
-// (sub_000000014128DA80, inlined here)
 __forceinline Slot_14128DA80 MakeCallback()
 {
     Slot_14128DA80 tSlot;
@@ -103,12 +102,12 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
-    long nUses;             // 0x08
-    long nWeaks;            // 0x0C
+    long volatile nUses;    // 0x08
+    long volatile nWeaks;   // 0x0C
 
     bool IncrementIfNonZero()
     {
@@ -160,27 +159,67 @@ template <class T> struct SharedRef
     }
 };
 
-struct IBase { void* pVtbl; };
-struct Second { void* p00; IBase tBase; };
-extern void* g_00000001417098B8[];   // 0x00000001417098B8
-// A callback that holds one pointer.
-struct Function_14128CEC0 : Slot_14128DA80
+template <class Block, class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
 {
-    explicit Function_14128CEC0(void* p) : Slot_14128DA80(g_00000001417098B8) { *(void**)aStorage = p; }
-};
-struct Service_14128CEC0
-{
-    char aData[0xd8];
+    void* pMemory = GetAllocator()->Allocate(sizeof(Block), 0x10);
+    Block* pRep;
+    if (!pMemory)
+        pRep = nullptr;
+    else
+        pRep = new (pMemory) Block(a...);
+    SharedRef<T> tResult;
+    tResult.pObject = &pRep->tObject;
+    tResult.pRefCount = reinterpret_cast<RefCount_14128D6C0*>(pRep);
+    return tResult;
+}
 
-    Service_14128CEC0(void* p1, IBase* p2, void* p3, const Function_14128CEC0& t4);   // 0x00000001412AA400
-};
-// The service's control block; its Destroy calls the service's own.
-struct ServiceCount_14128CEC0 : RefCount_14128D6C0
-{
-    union { Service_14128CEC0 tObject; };         // 0x10
+struct Source_141314000;
+struct Context_14128CEC0 { void* p00; void* p08; };
 
-    ServiceCount_14128CEC0(void*& p1, Second& tSecond, void*& p3, void* const& p4) : tObject(p1, &tSecond.tBase, p3, Function_14128CEC0(p4)) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+struct Held_14128CEC0 { void* p; };
+struct ICallable_14128CEC0
+{
+    virtual void* Destroy(unsigned int nFlags);   // 0x000000014005F110
+    virtual void Invoke() = 0;
+    virtual void GetTypeInfo() = 0;
+    virtual void MoveTo() = 0;
+    virtual void CopyTo() const = 0;
+    virtual void* GetCallable() = 0;
+};
+// The callable's captures; still abstract, so its vtable is the interface's.
+struct Holder_14128CEC0 : ICallable_14128CEC0
+{
+    Held_14128CEC0 tHeld;
+
+    Holder_14128CEC0(Held_14128CEC0 t) : tHeld(t) {}
+};
+struct Callable_14128CEC0 : Holder_14128CEC0
+{
+    Callable_14128CEC0(Held_14128CEC0 t) : Holder_14128CEC0(t) {}
+    void Invoke() override;                 // 0x0000000141295260
+    void GetTypeInfo() override;            // 0x0000000140066F60
+    void MoveTo() override;                 // 0x0000000141295240
+    void CopyTo() const override;           // 0x0000000141295240
+    void* GetCallable() override;           // 0x000000014005F0E0
+};
+
+template <class T> __forceinline Slot_14128DA80::Slot_14128DA80(const T& t, int) { new (this) Callable_14128CEC0(t); }
+struct Handler_14128CEC0
+{
+    char aData[0xD8];             // 0x00
+
+    Handler_14128CEC0(Source_141314000* pSource, void* pOwner, void* p4, Slot_14128DA80* pCallback);   // 0x00000001412AA400
+    ~Handler_14128CEC0();
+};
+
+// The handler's control block, whose Destroy is a body of its own.
+struct HandlerBlock_14128CEC0 : RefCount_14128D6C0
+{
+    union { Handler_14128CEC0 tObject; };         // 0x10
+
+    HandlerBlock_14128CEC0(Source_141314000* const& pSource, Context_14128CEC0* const& pOwner, void* const& p4, Held_14128CEC0* const& p5) : tObject(pSource, &pOwner->p08, p4, &Slot_14128DA80(*p5, 0)) {}
+    ~HandlerBlock_14128CEC0() {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -191,32 +230,18 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
-    
 };
-template <class T, class R = RefCountObject<T>, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(R), 0x10);
-    R* pRep;
-    if (!pMemory)
-        pRep = nullptr;
-    else
-        pRep = new (pMemory) R(a...);
-    SharedRef<T> tResult;
-    tResult.pObject = &pRep->tObject;
-    tResult.pRefCount = reinterpret_cast<RefCount_14128D6C0*>(pRep);
-    return tResult;
-}
 
 extern const char g_0000000141709820[];   // 0x0000000141709820
-struct Holder_14128CEC0
+struct State_14128CEC0
 {
     const void* pVtbl;                        // 0x00
-    SharedRef<Service_14128CEC0> tService;    // 0x08
+    SharedRef<Handler_14128CEC0> tHandler;    // 0x08
 
-    Holder_14128CEC0() : pVtbl(g_0000000141709820) {}
+    State_14128CEC0() : pVtbl(g_0000000141709820) {}
 };
 
 struct Text_14128D760
@@ -233,10 +258,10 @@ Text_14128D760 sub_000000014128D760();   // 0x000000014128D760
 
 struct ObjectRef_14128CEC0
 {
-    Holder_14128CEC0* pObject;
+    State_14128CEC0* pObject;
     RefCount_14128D6C0* pRefCount;
 
-    ObjectRef_14128CEC0(const SharedRef<Holder_14128CEC0>& o)
+    ObjectRef_14128CEC0(const SharedRef<State_14128CEC0>& o)
     {
         pObject = o.pObject;
         pRefCount = o.pRefCount;
@@ -248,11 +273,11 @@ struct Owner_14128D6C0
 {
     Text_14128D760 tText;                     // 0x00
     Slot_14128DA80 tCallback;                 // 0x28
-    ObjectRef_14128CEC0 tHolder;               // 0x50
+    ObjectRef_14128CEC0 tState;               // 0x50
     int nState;                               // 0x60
 
-    __forceinline Owner_14128D6C0(const SharedRef<Holder_14128CEC0>& o)
-        : tText(sub_000000014128D760()), tCallback(MakeCallback()), tHolder(o), nState(0) {}
+    __forceinline Owner_14128D6C0(const SharedRef<State_14128CEC0>& o)
+        : tText(sub_000000014128D760()), tCallback(MakeCallback()), tState(o), nState(0) {}
     ~Owner_14128D6C0();   // 0x000000014128D6C0
 };
 
@@ -271,14 +296,25 @@ struct Registry_14128CEC0
     char pad00[0x48];
     Vector_14128D920 tList;         // 0x48
 
-    Service_14128CEC0* sub_000000014128CEC0(void* p1, Second& tSecond, void* p3, void* const& p4);
+    Handler_14128CEC0* sub_000000014128CEC0(Source_141314000* pSource, Context_14128CEC0* pContext, void* p4, Held_14128CEC0* p5);
+};
+
+// The parameter goes to its uses through a small class with a constructor, which leaves its argument slot free: a register is saved there.
+template <class T> struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
 };
 
 // 0x000000014128CEC0
-Service_14128CEC0* Registry_14128CEC0::sub_000000014128CEC0(void* p1, Second& tSecond, void* p3, void* const& p4)
+Handler_14128CEC0* Registry_14128CEC0::sub_000000014128CEC0(Source_141314000* pSource, Context_14128CEC0* pContext, void* p4, Held_14128CEC0* p5)
 {
-    SharedRef<Holder_14128CEC0> tHolder = MakeShared<Holder_14128CEC0>();
-    tHolder.pObject->tService = MakeShared<Service_14128CEC0, ServiceCount_14128CEC0>(p1, tSecond, p3, p4);
-    tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tHolder))));
-    return tHolder.pObject->tService.pObject;
+    ParamHold<void*> t_p4(p4);
+    ParamHold<Context_14128CEC0*> t_pContext(pContext);
+    SharedRef<State_14128CEC0> tState = MakeShared<RefCountObject<State_14128CEC0>, State_14128CEC0>();
+    tState.pObject->tHandler = MakeShared<HandlerBlock_14128CEC0, Handler_14128CEC0>(pSource, t_pContext.v, t_p4.v, p5);
+    tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tState))));
+    return tState.pObject->tHandler.pObject;
 }
+
