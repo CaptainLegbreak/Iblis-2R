@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014015EE90",
+ "target": "sub_000000014015EE90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetText, CopyText, AddLine, Size_1405E65F0::operator/, Rect_1405E65F0::Rect_1405E65F0, GetScaledRect, GetSafeRect, SizeOf, OpenCentred, IsHD"
+ ],
+ "functions_verified": [
+  "0x000000014015EE90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "60868e50b1e8a3dd75bb25726422c17718b546f132c92a6c7b1dd9b555f62a6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:18:12",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 13:17:49Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
