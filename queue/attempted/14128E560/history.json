@@ -30,5 +30,16 @@
   "compiles": 4,
   "distance": 21,
   "last_problem": "Registry_14128E560::sub_000000014128E560: 21 byte(s) differ, first at +0x29: ours 3d 00 00 00 00 48 89 4c / original 35 92 d2 40 00 48 89 4c"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-01 11:28:05Z",
+  "reason": "every instruction but three: they reach the handler from the control block (rbx+18h, +20h) where the original goes through the object (r15+8, +10h); without the named reference r14 and r15 trade places (2r-l34k)",
+  "compiles": 7,
+  "distance": 9,
+  "last_problem": "Registry_14128E560::sub_000000014128E560: 9 byte(s) differ, first at +0x173: ours 48 8b 7b 20 49 8d 46 10 / original 49 8b 7f 10 49 8d 46 10",
+  "best": true
  }
 ]
