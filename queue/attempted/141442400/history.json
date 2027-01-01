@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000141442400+0x4d: g_000000014162AA28 is marked 0x14162AA28 but the original uses 0x16eda52e8",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:22:52Z",
+  "released": "2027-01-01 11:31:02Z",
+  "reason": "5 off: the first index is movsxd in the original, mov eax,r9d in ours; a whole-struct by-value copy in the index helper removed the neg/sbb form",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_0000000141442400: ours is 305 bytes, the original is 306"
  }
 ]
