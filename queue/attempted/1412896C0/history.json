@@ -29,5 +29,15 @@
   "compiles": 5,
   "distance": null,
   "last_problem": "data ??_7ServiceCount_1412896C0@@6B@+0x10: ServiceCount_1412896C0::Destroy is marked 0x141293cb0 but the original uses 0x141293cc0"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:28:58Z",
+  "released": "2027-01-01 11:31:18Z",
+  "reason": "only the register of the constant zero and of the first argument trade places (as in the recorded functions that needed a barrier for it); 300 ordinary spellings and empty loops tried (2r-l34k)",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "data ??_7ServiceCount_1412896C0@@6B@+0x10: ServiceCount_1412896C0::Destroy is marked 0x141293cb0 but the original uses 0x141293cc0"
  }
 ]
