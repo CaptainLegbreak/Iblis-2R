@@ -74,7 +74,7 @@ Reviewed this morning:
 A match counts when the plain unit build equals the image byte for byte, after the accepted passes only, and the source agrees with the verified tree.
 
 **Held or sent back, in the target and in its own helpers:**
-- `_ReadWriteBarrier()` and hand-written volatile reads or writes: back, except the one read in SkillLevel.h (section 7). The author can resubmit once it's equal without them.
+- `_ReadWriteBarrier()` and hand-written volatile reads or writes: back, except the one read in SkillLevel.h (section 7) and a write that nothing reads (below). The author can resubmit once it's equal without them.
 - A volatile write that never runs: back, also in a copied-in callee.
 - `x = x;`: back.
 - `__restrict` without a written proof beside it: back. See the owner's ruling of 2026-12-30 under **Allowed**. A copied-in callee that has it needs the proof too.
@@ -88,6 +88,10 @@ A match counts when the plain unit build equals the image byte for byte, after t
   arguments and everything else in this section stand as they are. The proof is a comment beside the keyword that shows why nothing else the function reads or writes can overlap
   what the pointer reaches. It names every call site by address and what each one passes (a local of the caller, a fresh allocation, separate objects), and says that the function's
   address is never taken, or who calls it through a pointer. Check the addresses in the image. Equal bytes are not a proof, and "the link knew" without the call sites isn't one either.
+- **A volatile write that nothing reads (the owner, 2026-12-31: "Do both", on the proposal "only where the game writes a value that nothing ever reads, with that write named in the source").**
+  A local may be declared volatile only when the image keeps a write to it that nothing ever reads. The comment beside it gives the address of that write, and of the write over it or the
+  end of the function that shows no read comes between. Check both in the image, and that the plain form isn't equal. It covers that write only: a volatile read, a volatile global or field,
+  and every other use stay refused as before.
 - A labelled `_ReadWriteBarrier()` or self-store in a copied-in callee, if that callee is equal at its own address and the original really reads the
   memory again. Look at that second read in the image yourself, and the source must give its address.
 - A steering loop with nothing volatile in it, if it's labelled. Confirmed on 2026-12-23 (the owner left it to 2r-c104): only after ordinary code was tried, one or two in a function.
