@@ -30,5 +30,15 @@
   "compiles": 2,
   "distance": 1001,
   "last_problem": "Registry_141288B40::sub_0000000141288B40: ours is 733 bytes, the original is 732"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-01 11:27:49Z",
+  "reason": "only the register of the constant zero and of the first argument trade places (as in the recorded functions that needed a barrier for it); 300 ordinary spellings and empty loops tried (2r-l34k)",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "Registry_141288B40::sub_0000000141288B40: ours is 733 bytes, the original is 732"
  }
 ]
