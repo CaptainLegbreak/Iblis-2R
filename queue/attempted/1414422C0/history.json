@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001414422C0+0xac: sub_00000001414420B0 is marked 0x1414420b0 but the original uses 0x101d2099f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
   "best": true
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:22:52Z",
+  "released": "2027-01-01 11:30:53Z",
+  "reason": "6 bytes: only the order of mov rcx,r15 and mov r9,[r14+8] before the call to 0x1414420B0, whose unused second argument the link step dropped (__assume(nHash == 32) and the key size by reference settled the rest)",
+  "compiles": 24,
+  "distance": 1020,
+  "last_problem": "sub_00000001414422C0+0xac: sub_00000001414420B0 is marked 0x1414420b0 but the original uses 0x101c9236f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs"
  }
 ]
