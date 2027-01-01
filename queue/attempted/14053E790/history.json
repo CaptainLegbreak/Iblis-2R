@@ -49,5 +49,15 @@
   "distance": null,
   "last_problem": "the bytes match, but only with a volatile that no locked instruction or repeated load in the image proves, which the rules refuse (docs/handoff/verifier.md, section 5). Resubmit once equal without it",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:42:21Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

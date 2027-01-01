@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "GFX_StepWeather: ours is 645 bytes, the original is 651",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:20:54Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

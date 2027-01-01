@@ -20,5 +20,15 @@
   "distance": 1012,
   "last_problem": "MISSMODE_SrvDo16_FrozenOrbNova: ours is 572 bytes, the original is 554",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 11:11:21Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

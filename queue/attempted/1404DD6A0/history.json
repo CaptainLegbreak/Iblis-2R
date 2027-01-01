@@ -9,5 +9,15 @@
   "distance": 12,
   "last_problem": "Translation_1404DD6A0::ClearHighlight: 16 byte(s) differ, first at +0x6f: ours 45 33 f6 48 89 74 24 20 / original 48 89 74 24 20 48 89 5c",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 13:17:49Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

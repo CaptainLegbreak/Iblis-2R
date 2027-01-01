@@ -9,5 +9,15 @@
   "distance": 11,
   "last_problem": "NPCMENU_StateMissileBurst: ours is 594 bytes, the original is 595",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:38:58Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1,
   "last_problem": "Owner_140852740::sub_0000000140852740: 1 byte(s) differ, first at +0x1b3: ours 3b 48 8b d7 e8 00 00 00 / original 1f 48 8b d7 e8 54 12 9e"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:02:19Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

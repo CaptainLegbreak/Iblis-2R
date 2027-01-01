@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": 1011,
   "last_problem": "Scheduler_140BA93A0::sub_0000000140BA93A0: ours is 261 bytes, the original is 277"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 12:58:12Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

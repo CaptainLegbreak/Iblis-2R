@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "TypeInfo_1405F5C60::TypeInfo_1405F5C60: ours is 500 bytes, the original is 486",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:42:21Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

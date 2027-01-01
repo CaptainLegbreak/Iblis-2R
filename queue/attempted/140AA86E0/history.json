@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Alias_140AA86E0::sub_0000000140AA86E0: ours is 389 bytes, the original is 362",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:09:02Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

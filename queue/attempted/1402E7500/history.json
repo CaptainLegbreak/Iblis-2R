@@ -19,5 +19,15 @@
   "compiles": 26,
   "distance": 1021,
   "last_problem": "D2GAME_DropItem: ours is 901 bytes, the original is 880"
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:25:04Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x37; gave the index register to the guard read at +0x48; padded the loop heads again for their new place): sub_0000000140060D80: ours is 908 bytes, the original is 890",
   "best": true
+ },
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:42:21Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

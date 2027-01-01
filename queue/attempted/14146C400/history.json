@@ -8,5 +8,15 @@
   "compiles": 5,
   "distance": null,
   "last_problem": "Range_14146C400::GetStep: ours ends after 81 bytes, but the original continues (next byte f2)"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 11:36:21Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

@@ -8,5 +8,15 @@
   "compiles": 11,
   "distance": null,
   "last_problem": "sub_0000000140E90870+0x3: g_0000000141D1E8AC is marked 0x141d1e8ac but the original uses 0x1a4394fe8"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 11:43:56Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 6,
   "last_problem": "Panel_14049F710::sub_000000014049FBA0: 6 byte(s) differ, first at +0x286: ours 97 48 04 00 00 48 85 d2 / original 8f 48 04 00 00 48 85 c9",
   "best": true
+ },
+ {
+  "chat": "2r-l41k",
+  "contributor": "claude",
+  "claimed": "2026-12-31 12:53:03Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

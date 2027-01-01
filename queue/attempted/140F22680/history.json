@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 2,
   "last_problem": "sub_0000000140F22680: 2 byte(s) differ, first at +0x90: ours 44 24 30 8b 44 24 38 f2 / original 5c 24 30 8b 44 24 38 f2"
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2026-12-31 13:38:03Z",
+  "released": "2027-01-01 11:12:51Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
