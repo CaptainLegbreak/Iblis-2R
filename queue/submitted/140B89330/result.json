@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B89330",
+ "target": "Table_140B89090::sub_0000000140B89330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate, Free, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, StringPair_140B89330::StringPair_140B89330, StringPair_140B89330::~StringPair_140B89330, Entry_140B89120::Entry_140B89120, CompareText, Iterator_140B89330::Iterator_140B89330, Result_140B89120::Result_140B89120, Table_140B89090::FindLink, Table_140B89090::Bucket"
+ ],
+ "functions_verified": [
+  "0x0000000140B89330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6ece3c35dbccc845f962c18202e3f6585693298128eeea75629f96e0fd58180d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:17:31",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 13:08:54Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
