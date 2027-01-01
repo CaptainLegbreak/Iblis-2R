@@ -19,7 +19,7 @@ struct DefaultAllocator
 };
 extern const char g_000000014169B820[];   // 0x000000014169B820
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
-extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+static IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
@@ -105,7 +105,7 @@ class __declspec(novtable) RefCount_14128D6C0
 public:
     RefCount_14128D6C0() : nUses(1), nWeaks(1) {}
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-    virtual void* GetDeleter();   // 0x0000000140078600
+    virtual void* void_vtable();   // 0x0000000140078600
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
 
@@ -119,8 +119,8 @@ public:
         {
             long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
             if (nOld == nCount)
-                { return true; nCount = nOld; }
-            
+                return true;
+            nCount = nOld;
         }
         return false;
     }
@@ -170,7 +170,7 @@ template <class T> struct RefCountObject : RefCount_14128D6C0
     union { T tObject; };         // 0x10
 
     template <class... A> RefCountObject(A&... a) : tObject(a...) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
     
@@ -201,7 +201,7 @@ struct InnerCount_14128B600 : RefCount_14128D6C0   // vtable 0x000000014170B030
     union { Inner_14128B600 tObject; };         // 0x10
 
     __forceinline InnerCount_14128B600() : tObject() {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001412A8DA0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -219,7 +219,7 @@ struct ServiceCount_14128B600 : RefCount_14128D6C0
     union { Service_14128B600 tObject; };         // 0x10
 
     __forceinline ServiceCount_14128B600() : tObject() {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0
 };
@@ -292,7 +292,8 @@ struct Registry_14128B600
 Service_14128B600* Registry_14128B600::sub_000000014128B600()
 {
     SharedRef<Holder_14128B600> tHolder = MakeShared<Holder_14128B600>();
-    tHolder.pObject->tService = MakeShared<Service_14128B600, ServiceCount_14128B600>();
+    Holder_14128B600* pHolder = tHolder.pObject;
+    pHolder->tService = MakeShared<Service_14128B600, ServiceCount_14128B600>();
     tList.EmplaceBack(reinterpret_cast<const Entry_14128D920&>(static_cast<const Owner_14128D6C0&>(Owner_14128D6C0(tHolder))));
     return tHolder.pObject->tService.pObject;
 }
