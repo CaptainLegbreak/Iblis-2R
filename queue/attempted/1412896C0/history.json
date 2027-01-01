@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 55,
   "last_problem": "Registry_1412896C0::sub_00000001412896C0: 55 byte(s) differ, first at +0x5: ours 57 41 56 41 57 49 8d 6b / original 56 41 56 41 57 49 8d 6b"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-01 11:27:59Z",
+  "reason": "only the register of the constant zero and of the first argument trade places (as in the recorded functions that needed a barrier for it); 300 ordinary spellings and empty loops tried (2r-l34k)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "data ??_7ServiceCount_1412896C0@@6B@+0x10: ServiceCount_1412896C0::Destroy is marked 0x141293cb0 but the original uses 0x141293cc0"
  }
 ]
