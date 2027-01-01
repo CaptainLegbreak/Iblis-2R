@@ -39,5 +39,16 @@
   "distance": null,
   "last_problem": "the bytes match, but the source has a volatile member that no locked instruction proves: const void* volatile pVtbl at +0 is only a store-order aid (the target's locked instructions are lock inc on nUses +0x8 only). A volatile member that only settles store order is refused; remove it and resubmit o",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:13:28Z",
+  "released": "2027-01-01 11:15:58Z",
+  "reason": "equal only with a volatile vtable pointer, which the verifier refused; with the real classes (two vtables, slots checked) what is left is the shared pointer, which the compiler reads back right after the lock inc instead of after the count is set, and the place of the two zeroed counts (2r-l34k)",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "sub_0000000140F50150: ours is 219 bytes, the original is 200",
+  "best": true
  }
 ]
