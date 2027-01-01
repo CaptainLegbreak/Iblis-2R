@@ -7185,3 +7185,21 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
   around ReadVarint32FromArray gets a name from the file's path. `#define IBLIS_NAMED_VARINT` before coded_stream_ltcg.h settles it
   (0x1412103B0, 0x141331FE0).
 - After solving something, port it onto the near misses that look alike, not only onto untried functions: 45 of 184 got much closer at once.
+
+## Published C libraries in the game: ICU and LibTomMath, and operand order that depends on a count (2r-l42k, 2027-01-01)
+
+- **Write the library's published text, not a reading of the listing.** ICU (about versions 52 to 58: ucmndata, utf_impl, uhash, ulist, ustr, uarrsort, locmap, uloc_tag, ucase)
+  and LibTomMath 1.1.0 (28-bit digits) came out equal or one step away with their own macros, ternaries and statement order: `uprv_min(x,y)` is `x>y?y:x`, UBool is
+  `signed char`, `MP_MASK` keeps its casts, a general helper called with constants (itoa with radix 10 and least width 0) gives the shape the link step made.
+  One version matters: 1.1.0's fast_mp_invmod has no "too big" loop at its end, and the tables are indexed with `1 << (winsize - 1)`, an int.
+- **Put the bodies of the out-of-line callees in the unit, each with its marker, `noinline`.** That alone settled most of LibTomMath (0x1414457E0, 0x141444F00, 0x14144B790,
+  0x141448920, 0x14144C190, 0x14144CE00), because the callers keep values in registers that they know the callee leaves alone.
+- **The link step inlines a function in one place and calls it in the next.** Compare the calls in the image with the calls in the source, in order, and give the places that were
+  expanded an inline copy of the callee (`mp_copy_inline`): mp_copy inside mp_div's last step, s_mp_sub in Karatsuba, mp_init for `mu` and `res` but not for the table.
+- **`[rcx+r10]` against `[r10+rcx]`, or `mov eax,[a]; cmp eax,[b]` against `mov eax,[b]; cmp [a],eax`, in a loop that walks two pointers, depends on how many
+  temporaries the compiler has numbered before it**, with a period of 8. So a change in one inlined copy of the loop moves the later ones, never the earlier ones.
+  Reading one or both values into locals first (`const mp_digit db = *tmpb;`) adds one or two to the count. Choose the form per inlined copy, from the first copy to the last:
+  mp_div has six such places, mp_toom_sqr twenty-two (0x141443490, 0x141446930). Unused locals and the order of declarations don't count.
+- **`// iblis: lang:c`** for a C file with many `goto`s: C emits one jump where C++ emits two.
+- A table pointer read into a local by an inline helper, in place of the macro that reads it twice (ICU's UTRIE2, 0x1413A9xxx), and a table that the unit defines with its contents let
+  the compiler fold element 0.
