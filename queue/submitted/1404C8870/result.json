@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C8870",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::$$V::?$tuple::?$tuple, Handler_1404C8870::Handler_1404C8870, Command_1404C8870::Command_1404C8870, Command_1404C8870::~Command_1404C8870, TryGetFade, entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UFade_1404C8870::?$vector::operator[], Visit_1404C8870::operator(), entt::W4entity::?$basic_view::each, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::end, ULifetime_1404C8870::?$vector::operator[], entt::W4entity::?$basic_view::iterable_view::iterable_view, entt::W4entity::?$basic_view::iterable_view::begin, entt::W4entity::?$basic_view::iterable_view::end, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator!=, ULifetime_1404C8870::V?$storage_iterator::?$tuple::?$tuple, ULifetime_1404C8870::?$storage_iterator::?$storage_iterator, ULifetime_1404C8870::?$storage_iterator::operator++, ULifetime_1404C8870::?$storage_iterator::operator->, ULifetime_1404C8870::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, apply, forward, forward, _Apply_impl, get, get, invoke, ?8W4entity, get, get, get, get, ?0W4entity, ?0$$V, get, forward, ?BW4entity, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0U_Exact_args_t, forward, ?0AEBW4entity, forward, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEAULifetime_1404C8870, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0AEAV?$storage_iterator"
+ ],
+ "functions_verified": [
+  "0x00000001404C8870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c0a5821440339770f221d9d5a8824407733e80d3d453b3a47ed5e9fd93481f0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:21:32",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": []
+}
