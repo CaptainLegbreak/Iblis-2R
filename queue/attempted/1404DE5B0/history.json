@@ -19,5 +19,15 @@
   "compiles": 9,
   "distance": 1005,
   "last_problem": "sub_00000001404DE5B0: ours is 452 bytes, the original is 457"
+ },
+ {
+  "chat": "2r-l42k",
+  "contributor": "claude",
+  "claimed": "2027-01-02 11:23:50Z",
+  "released": "2027-01-02 11:24:20Z",
+  "reason": "second null test of the data pointer stays; 28 ways of reading it keep folding it",
+  "compiles": 14,
+  "distance": 1005,
+  "last_problem": "sub_00000001404DE5B0: ours is 452 bytes, the original is 457"
  }
 ]
