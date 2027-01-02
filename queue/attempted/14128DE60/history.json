@@ -20,5 +20,15 @@
   "distance": 1016,
   "last_problem": "Registry_14128DE60::sub_000000014128DE60+0x36: g_DefaultAllocator is marked 0x141e3f448 but the original uses 0x18d2999af. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-02 11:13:04Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

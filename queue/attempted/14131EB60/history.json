@@ -19,5 +19,15 @@
   "compiles": 13,
   "distance": 4,
   "last_problem": "data ??_7ServiceBase_14131EE50@@6B@+0x8: _purecall has no address marker; the original uses 0x1414e0e0c. Declare it with a trailing \"// 0x00000001414e0e0c\""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-02 11:13:04Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

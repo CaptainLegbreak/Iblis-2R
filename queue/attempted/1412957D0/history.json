@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "sub_00000001412957D0+0xd: g_0000000141DCE268 is marked 0x141dce268 but the original uses 0x18a2348d9",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-02 11:13:04Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

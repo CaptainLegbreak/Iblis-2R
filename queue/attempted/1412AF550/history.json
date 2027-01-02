@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "CurlModule::CurlModule: ours is 1189 bytes, the original is 1180",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-02 11:13:04Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]

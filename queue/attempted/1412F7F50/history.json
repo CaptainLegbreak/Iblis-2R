@@ -29,5 +29,15 @@
   "distance": 1012,
   "last_problem": "Session_1412F7F50::sub_00000001412F7F50: ours is 802 bytes, the original is 790",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-01 11:19:27Z",
+  "released": "2027-01-02 11:13:04Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
