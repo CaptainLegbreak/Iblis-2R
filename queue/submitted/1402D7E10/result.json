@@ -1,0 +1,120 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D7E10",
+ "target": "sub_00000001402D7E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CompareExchange, SharedCount::AddRefIfAlive, SharedCount::RemoveRef, SharedInventory::~SharedInventory, SUNIT_GetServerUnit, SUNIT_GetGame, UNITS_GetUnitType, UNITS_GetVersion, DATATBLS_GetDataTables, STATES_CheckState, UNITS_GetPlayerData, UNITS_GetClient, CLIENTS_GetPlayer, UNITS_GetInventory, UNITS_GetInventoryInline, INVENTORY_GetFirstCorpse, INVENTORY_GetNextCorpse, INVENTORY_GetCorpseUnitId, INVENTORY_GetFirstItem, ITEMS_GetExtraData, INVENTORY_GetNextItem, UNITS_GetUnitId, IsOnGroundOrCarried, UpdateQuantity, TakeItems, ForEach, PutItems, ForEach, CanWearNewItems, UpdateWeapons, FindItem, PEAUD2UnitStrc::?$Array::operator[], PEAUD2UnitStrc::?$Array::data, UStorage::?$Optional::~?$Optional, UStorage::?$Optional::HasValue, UStorage::?$Optional::Value, PEAUD2UnitStrc::?$Array::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001402D7E10",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7a2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7c8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x7ee",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x814",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x83a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x860",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x886",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x8ac",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x8d2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x8f8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x91e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6dfc6e08158e94248a54b0a989c01cdf625765b34a57b91e0ed54a3e4c259690",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:23:57",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": []
+}
