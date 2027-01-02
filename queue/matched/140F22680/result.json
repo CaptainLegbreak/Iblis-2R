@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F22680",
+ "target": "sub_0000000140F22680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Axes_140E84610::Axes_140E84610, Axes_140E84610::Axes_140E84610, Axes_140E84610::operator[], C$01::?$Array_140E84610::operator[], C$01::U?$Array_140E84610::?$Array_140E84610::operator[], E$01::?$Array_140E84610::operator[], E$01::U?$Array_140E84610::?$Array_140E84610::operator[], H$02::?$Array_140E84610::operator[], H$02::U?$Array_140E84610::?$Array_140E84610::operator[], Vec3_140E84A40::Vec3_140E84A40, Vec3_140E84A40::Vec3_140E84A40, Vec3_140E84A40::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001400AFBD0",
+  "0x0000000140E84610",
+  "0x0000000140E84A40",
+  "0x0000000140F22680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ebe80eb42811714668da52402c0c9c010eec415d61dd59c8bcad8c47959e08e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:16:42",
+ "contributor": "Mars",
+ "chat": "2r-l43k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:16:36Z",
+   "released": "2026-12-22 08:18:55Z",
+   "reason": "2 bytes off (twin of 0x140F22320, whose best source has the same fix): 0x1400AFBD0 in the unit as noinline with a _ReadWriteBarrier (non-original, keeps the fabs calls x,y,z in order so the unpcklps/movsd + z-through-stack form appears), 12-byte array vector (gives the /GS frame), type 2 check returns true early. Only left: the image copies the returned vector into the target with xmm3, ours with xmm0.",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_0000000140F22680: 2 byte(s) differ, first at +0x90: ours 44 24 30 8b 44 24 38 f2 / original 5c 24 30 8b 44 24 38 f2",
+   "best": true
+  },
+  {
+   "chat": "2r-l32k",
+   "contributor": "claude",
+   "claimed": "2026-12-25 05:00:58Z",
+   "released": "2026-12-25 05:02:18Z",
+   "reason": "without the refused barrier: only the register of the 8-byte copy of the result differs, xmm3 against our xmm0 (2). The original's choice needs the used-register set of 0x140E84A40, which isn't matched yet; its verified body in the unit should settle it.",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_0000000140F22680: 2 byte(s) differ, first at +0x90: ours 44 24 30 8b 44 24 38 f2 / original 5c 24 30 8b 44 24 38 f2"
+  },
+  {
+   "chat": "2r-l43k",
+   "contributor": "Mars",
+   "claimed": "2026-12-31 13:38:03Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2027-01-01 19:16:07"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140935DD0",
+ "target": "DrawPass_140935DD0::sub_0000000140935DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pass_140935DD0::AddColor, Pass_140935DD0::SetDepth, Keep, Clear, Frame_140935DD0::GetRenderer, Meshes_140935DD0::begin, Meshes_140935DD0::end, GetOwner, Write, SetBuffer, SetPassConstants, DrawMeshes, LoadDepth"
+ ],
+ "functions_verified": [
+  "0x0000000140935DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "15e07c4465391a98aea4e057bb496a274c2db0ca7701b51290cd752aa7630b83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:30:00",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 13:17:49Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2027-01-01 19:16:07"
+}

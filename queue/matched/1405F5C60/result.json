@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F5C60",
+ "target": "TypeInfo_1405F5C60::TypeInfo_1405F5C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, TypePair_1405F5C60::TypePair_1405F5C60, TypeMap_1405F5C60::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001405F5C60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa4",
+   "callee": "0x00000001405F6F00",
+   "name": "sub_00000001405F6F00",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x196",
+   "callee": "0x00000001405F6F00",
+   "name": "sub_00000001405F6F00",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "30e9a75abc45c79aa909942e9d5c15206455f1e658868b186f8d623b69307d1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:16:23",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-21 23:59:48Z",
+   "released": "2026-12-22 00:21:13Z",
+   "reason": "needs a dropped-argument entry for 0x1405F6F00 (rcx unset at both of its call sites, both here); then bucket pointer in r14 / node in rsi, ours rsi/rbx",
+   "compiles": 63,
+   "distance": 1003,
+   "last_problem": "TypeInfo_1405F5C60::TypeInfo_1405F5C60: ours is 500 bytes, the original is 486",
+   "best": true
+  },
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 12:42:21Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2027-01-01 19:16:07"
+}

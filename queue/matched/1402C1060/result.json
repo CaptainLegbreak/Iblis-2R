@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C1060",
+ "target": "sub_00000001402C1060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MonsterRegion_1402C1060::~MonsterRegion_1402C1060, ??_GMonsterRegion_1402C1060@@QEAAPEAXI@Z, DestroyRange, Vector_1402C1060::begin, Vector_1402C1060::end, Vector_1402C1060::clear, GetPool, FOG_Free, FOG_FreeChecked, DATATBLS_GetDataTables, GAME_RemoveFromTable, MONSTERREGION_Free, MONSTERREGION_FreeAll, OBJECTCONTROL_Free, QUESTS_Free, VENDORS_Free, CLIENTS_FreeAll, PARTIES_Free, ACTS_Free"
+ ],
+ "functions_verified": [
+  "0x00000001402C1060"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x336",
+   "callee": "0x00000001402EA930",
+   "name": "sub_00000001402EA930",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  },
+  {
+   "at": "+0x42b",
+   "callee": "0x00000001401F71D0",
+   "name": "sub_00000001401F71D0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x474",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x49a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4c0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2412076f0336e9aa293c2042413266f12ed7945e0d397e5fbfeca5c5e0f54bc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:14:21",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2027-01-01 19:16:07"
+}

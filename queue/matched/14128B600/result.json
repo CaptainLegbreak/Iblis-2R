@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014128B600",
+ "target": "Registry_14128B600::sub_000000014128B600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, InnerCount_14128B600::InnerCount_14128B600, UInner_14128B600::?$SharedRef::?$SharedRef, UInner_14128B600::?$SharedRef::?$SharedRef, UInner_14128B600::?$SharedRef::~?$SharedRef, UInner_14128B600::?$SharedRef::Swap, UInner_14128B600::?$SharedRef::operator=, Service_14128B600::Service_14128B600, Service_14128B600::~Service_14128B600, MakeShared, ServiceCount_14128B600::ServiceCount_14128B600, UService_14128B600::?$SharedRef::?$SharedRef, UService_14128B600::?$SharedRef::?$SharedRef, UService_14128B600::?$SharedRef::~?$SharedRef, UService_14128B600::?$SharedRef::Swap, UService_14128B600::?$SharedRef::operator=, Holder_14128B600::Holder_14128B600, Holder_14128B600::~Holder_14128B600, Text_14128D760::~Text_14128D760, ObjectRef_14128B600::ObjectRef_14128B600, UHolder_14128B600::?$SharedRef::?$SharedRef, UHolder_14128B600::?$SharedRef::?$SharedRef, UHolder_14128B600::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x000000014128B600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cfcab75206d758c8bfc3315b4d94a7cbd5a74ac69d0a9f9693bb9a96d81f413e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-01 11:29:46",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 20,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 21:45:11Z",
+   "released": "2026-12-22 22:01:29Z",
+   "reason": "right size, one difference: the original reads the allocator pointer (0x141E3F510) for the inner object before writing the service's counts at +0xF4, ours after them at +0x11F. Plain (not volatile) counters settled all registers",
+   "compiles": 10,
+   "distance": 1008,
+   "last_problem": "data ??_7ServiceCount_14128B600@@6B@+0x0: ServiceCount_14128B600::DeletingDestructor is marked 0x1400784a0 but the original uses 0x894800420450058d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed i",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2027-01-01 19:16:07"
+}
