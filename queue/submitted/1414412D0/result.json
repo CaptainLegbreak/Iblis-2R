@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414412D0",
+ "target": "Map_1414412D0::FindHint",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Iterator_base0::_Adopt, std::DH::?$_Narrow_char_traits::compare, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::DU?$char_traits::?$basic_string::compare, Less, ?MDU?$char_traits, FindLowerBound, IsDuplicate, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Max, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::?$_Tree_val::_Min, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::operator++, std::D::DU?$char_traits::$$CBV?$basic_string::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::operator--, _Unfancy, min, _Traits_compare"
+ ],
+ "functions_verified": [
+  "0x00000001414412D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5cdfa01b5748bdb42d285ee152cf2d63938714b564f0863fa683f712750bc568",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:20:32",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
