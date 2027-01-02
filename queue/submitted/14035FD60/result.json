@@ -1,0 +1,95 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014035FD60",
+ "target": "sub_000000014035FD60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, STATLIST_LowerBound, STATLIST_FindStatIndex, UNITS_GetClassId, STATLIST_GetUnitBaseStat, STATLIST_UnitGetStatValue, GetTables, DATATBLS_GetCharStatsTxtRecord, PLAYERSTATS_AddStat, UNITS_GetClient, CLIENTS_GetPlayer, SUNIT_AttachSound, UNITS_RefreshInventory"
+ ],
+ "functions_verified": [
+  "0x000000014020B870",
+  "0x000000014020BB00",
+  "0x000000014035FD60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59e",
+   "callee": "0x00000001402D4290",
+   "name": "sub_00000001402D4290",
+   "argument": 1,
+   "removed": "mov rcx, r13",
+   "bytes": "498bcd"
+  },
+  {
+   "at": "+0x623",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x649",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x66f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x695",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "641f735d1ae771067f8964d73b857a6851429231873b22a3a08febc27448aa8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:13:31",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-24 01:03:46Z",
+   "released": "2026-12-24 01:10:21Z",
+   "reason": "Full primary+Clients hierarchy four source bodies1709/1708/1694\u21921684normalized(native1684); final38 bytes local home cycle/candidate-unit MOV phase, equiv refuses5/5. Complete verified Base/Search visibility and actual RefreshInventory helper resolved real operation differences; no EQUAL/helper-parity claim.",
+   "compiles": 4,
+   "distance": 1031,
+   "last_problem": "sub_000000014035FD60: ours is 1715 bytes, the original is 1684",
+   "best": true
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2027-01-01 19:26:04",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the source has something the original cannot have had: line 321: warning C4189: 'nNewLevel': local variable is initialized but not referenced (an unused local reference). Remove it and resubmit.",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

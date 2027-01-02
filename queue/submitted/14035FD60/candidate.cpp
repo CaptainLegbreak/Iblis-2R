@@ -318,7 +318,7 @@ void sub_000000014035FD60(D2GameStrc* pGame, D2UnitStrc* pUnit)
     const int nLevel = sub_00000001401FBEB0(rGame->nItemsTxtVersion, nClassId, STATLIST_UnitGetStatValue(pUnit, 13, 0));
     STATLIST_SetUnitStat(pUnit, 12, nLevel, 0);
     STATLIST_SetUnitStat(pUnit, 30, sub_00000001401FBE40(rGame->nItemsTxtVersion, nClassId, nLevel), 0);
-    const int nGained = nLevel - nOldLevel; const int& nNewLevel = nLevel;
+    const int nGained = nLevel - nOldLevel;
     if (nGained <= 0)
         return;
 
