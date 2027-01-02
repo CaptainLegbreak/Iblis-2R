@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C04570",
+ "target": "BGSLoginCallback_140C04570::OnCanceled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $0BA::?$Text_140C04570::~?$Text_140C04570, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, $0BAA::?$Text_140C04570::~?$Text_140C04570, String256_140C04570::String256_140C04570, String256_140C04570::~String256_140C04570, Event_140C04570::Event_140C04570, Event_140C04570::~Event_140C04570, StoredCallback_140C04570::Get, BGSInterface_140C04570::CancelLogin, std::H$03::?$_Atomic_storage::store, std::H::?$atomic::operator=, std::PEAX$07::?$_Atomic_storage::store, std::PEAX::?$atomic::operator=, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C04570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d45af8b547dc885cf944fddc1b9667e7b246a21e9c3b4730e02409a3eee3cf12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:25:28",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": []
+}
