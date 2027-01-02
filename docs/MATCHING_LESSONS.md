@@ -7235,3 +7235,24 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
 - An index passed as a one-member struct by value gives `mov r8d,r8d` (0x141048020). A 16-byte zero local set by an inlined `memset` takes alignment nops away
   (0x140FBE230). `v = p[0]; for (i = 1; i < 3; ++i) v *= p[i];` gives the order of a product (0x140E8FF90). A 4x4 matrix copied two rows per round: 0x140D861B0.
 - A struct copied and not used stays in the code when it is reached through a pointer (0x140C93F10).
+
+## Dialogs, packets in byte arrays, and globals the link keeps in a register (2r-l33k, 2027-01-02)
+
+- **Two inlined copies of a helper whose temporaries must share one stack place** (and then merge their tails): keep the small getters `inline`
+  or `__forceinline`, and assign the *global* in every branch (`if (a) g = Open(..); else if (b) g = Open(..); else g = OpenAt(320, 100, ..);`),
+  then read it back into the local (`Request* const pDialog = g;`). With a local assigned in the branches the two temporaries got two places
+  (0x14015EB10, 0x14015EE90; 0x14014D790 matched on the first try with it).
+- **A stack object that sits above a larger one, next to the cookie**: it is a real byte buffer. The client's packets are built in `unsigned char aPacket[17]`
+  with `*reinterpret_cast<int*>(&aPacket[1]) = ..`, not in a packed struct; only an array is put behind the other locals by /GS (0x140145820).
+- **A global's load above a store through a pointer, or a local "reloaded" from a global instead of from the stack**: the link kept the global in a
+  register. `static T g_X;   // 0x..` with a one-line non-static setter (marked non-original) gives the first (0x1401486E0). The second also needs the callee in
+  between not to touch it: `extern "C" __declspec(noalias) void* memcpy(..)`, and the global read by its name at every use, with no local.
+- `cond ? p->nId : 0xFFFFFFFFu` as unsigned int keeps the constant next to its use; `: -1` as int was hoisted and shared with strlen's -1.
+- **A call's result pointer that is ignored, with a `lea` of the temporary used afterwards**: the callee is a constructor (`Rect(float)`, 0x1405E65F0), wrapped in
+  a `__forceinline` function that returns the object.
+- An index instead of a pointer: `const int n = p->nLines++;` and then `p->aLines[n].x = ..` for every member gives `lea r,[n+n*8]` and base+index stores; a
+  reference to the element gives one pointer.
+- Two functions folded to one address (`lea r9` and `lea r8` of the same address, not a copy): declare the address under two names.
+- An object whose zeroed part comes from default member initialisers (`bool b0 = false;`) and not from `= {}` on the member: 9 bytes cleared in one piece (0x1408984F0).
+- `n &= nBucketCount - 1;` as its own statement lets the tool take out the dropped argument of 0x140077380.
+- A render pass: `nStore = nStore != 2 ? 1 : 3;` through an `unsigned char&` helper puts the compare after the pointer store (0x1409363D0, 0x140935DD0).
