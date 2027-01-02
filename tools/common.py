@@ -841,6 +841,14 @@ def system_includes():
     checkable = P is os.path                       # a path of this machine's own kind can be looked at
     for base in bases:
         d = P.join(base, pin['windows_sdk'])
+        if checkable and not os.path.isdir(d):
+            # the pinned SDK is not installed here: take the newest installed one instead
+            try:
+                vers = sorted((v for v in os.listdir(base) if os.path.isdir(P.join(base, v))), reverse=True)
+            except OSError:
+                vers = []
+            if vers:
+                d = P.join(base, vers[0])
         if not checkable or os.path.isdir(d):
             out += [P.join(d, sub) for sub in ('ucrt', 'shared', 'um')]
             break
