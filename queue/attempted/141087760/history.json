@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "sub_0000000141087760: ours is 152 bytes, the original is 160",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2027-01-02 11:21:59Z",
+  "released": "2027-01-02 11:26:01Z",
+  "reason": "bytes equal once 0x141087EA0 argument 0 is in the table (requested 2027-01-02); the names of the two callees are asked about there (2r-l34k)",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
