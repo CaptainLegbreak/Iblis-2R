@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405D5930",
+ "target": "Table_1405D5930::sub_00000001405D5930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, Resource_1405D3C30::UElem::?$FixedVector::?$FixedVector, Resource_1405D3C30::Resource_1405D3C30, RefPtr::RefPtr, RefPtr::RefPtr, RefPtr::RefPtr, RefPtr::operator=, RefPtr::~RefPtr, Lookup_1405D5930::Lookup_1405D5930, Lookup_1405D5930::~Lookup_1405D5930, Pair_1405D5930::Pair_1405D5930, Map_1405D5930::Find, Map_1405D5930::operator[], Lock_1405D5930::Lock_1405D5930, Lock_1405D5930::~Lock_1405D5930, Pool_1405D5930::Reserve, Pool_1405D5930::Allocate, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001405D5930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "82a1f01d2e119c05812c78e08fde9f149221d01c2fad055e4cd10b4b17de4800",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:21:25",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 2,
+ "history": []
+}
