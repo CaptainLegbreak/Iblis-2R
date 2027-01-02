@@ -1,4 +1,4 @@
-# nul.py VA FILE : pass 0 for the arguments the image drops, all and one callee at a time; compare with match.py's removal
+# zero_args.py VA FILE : pass 0 for the arguments the image drops, all and one callee at a time; compare with match.py's removal
 import sys,json,re,os,subprocess; sys.path.insert(0,'/root/ftdl'); sys.path.insert(0,'/root'); import plan
 va,p=sys.argv[1:3]; s=open(p).read()
 R={int(k,16):v for k,v in json.load(open('/home/claude/iblis-2r/build/ltcg_proved_args.json'))['callees'].items()}
