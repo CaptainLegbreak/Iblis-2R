@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141441E50",
+ "target": "sub_0000000141441E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): mp_clear, mp_init_copy, mp_zero, mp_clamp, mp_exch, mp_div_3, s_is_power_of_two, mp_div_d"
+ ],
+ "functions_verified": [
+  "0x0000000141441E50",
+  "0x0000000141444510",
+  "0x00000001414447F0",
+  "0x0000000141444E70",
+  "0x0000000141446520",
+  "0x00000001414490B0",
+  "0x000000014144DBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "44aae1ad6daf22552a42b6bd666ed4f5f6182db978af7c602fb4cf2cfa467dfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:15:56",
+ "contributor": "claude",
+ "chat": "2r-l42k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l42k",
+   "contributor": "claude",
+   "claimed": "2027-01-01 11:22:52Z",
+   "released": "2027-01-02 11:13:04Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
