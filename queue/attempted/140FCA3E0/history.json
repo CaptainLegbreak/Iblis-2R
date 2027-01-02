@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2027-01-02 11:14:39Z",
+  "released": "2027-01-02 11:27:28Z",
+  "reason": "Right size, 9 bytes: the output pointer sits in rbx and the original has it in rdi, nothing else. Needs the bodies of 0x140E84610, 0x140E84A40 (and 0x140E84BD0, equal since Jan 2) in the unit, the position copied before the rotation, and a matrix whose copy is memcpy. Tried without effect on the register: lambdas with and without a captured copy, a reference parameter, a member function of the transform, one-member struct, other matrix classes, fastwalk.",
+  "compiles": 13,
+  "distance": 9,
+  "last_problem": "sub_0000000140FCA3E0: 9 byte(s) differ, first at +0x1: ours 53 48 81 ec b0 00 00 00 / original 57 48 81 ec b0 00 00 00",
+  "best": true
  }
 ]

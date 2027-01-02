@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l43k",
+  "contributor": "Mars",
+  "claimed": "2027-01-02 11:14:39Z",
+  "released": "2027-01-02 11:27:28Z",
+  "reason": "Right size (406), 18 instructions, all in the product of the three half-angle rotations. Solved: array vectors and quaternion (the stack check), a helper Half() that calls 0x140E84A40 and halves in its own scope (the frame then fits), the normalized quaternion as a local of its own. Left: w and x are formed in another order; the original computes cz*cy*cx (copy), cz*cy*sx, sz*sy*sx (copy), sz*sy*cx, and then stores x before w. Tried: every order of the four products and of the four numbers, named parts, a one-number class, sin and cos through references, arrays and a struct, fastwalk from two sources.",
+  "compiles": 12,
+  "distance": 43,
+  "last_problem": "sub_0000000140E859A0: 43 byte(s) differ, first at +0xc1: ours d0 48 8d 54 24 40 0f 28 / original c8 48 8d 54 24 40 f3 0f",
+  "best": true
  }
 ]
