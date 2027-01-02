@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140279650",
+ "target": "sub_0000000140279650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Weights::begin, Weights::end, Weights::operator[], Picker_140279650::Value, WeightIterator::WeightIterator, WeightIterator::operator*, WeightIterator::operator++, WeightIterator::operator!=, Add, Fill, Hash"
+ ],
+ "functions_verified": [
+  "0x0000000140279650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46e46558b7187d1ae4b07e2aafbb005670089277116e6f169bcef55ee8ea681e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2027-01-02 11:26:58",
+ "contributor": "claude",
+ "chat": "2r-l41k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2026-12-31 13:29:12Z",
+   "released": "2027-01-01 11:12:51Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l41k",
+   "contributor": "claude",
+   "claimed": "2027-01-01 11:23:01Z",
+   "released": "2027-01-02 11:13:04Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
