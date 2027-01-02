@@ -7211,3 +7211,27 @@ From 0x140F60C70 (986 bytes, moves points by three curves) and 0x140F67F20 (304 
 - **`// iblis: lang:c`** for a C file with many `goto`s: C emits one jump where C++ emits two.
 - A table pointer read into a local by an inline helper, in place of the macro that reads it twice (ICU's UTRIE2, 0x1413A9xxx), and a table that the unit defines with its contents let
   the compiler fold element 0.
+
+## Registers that follow from a callee's body, index loops, and axis conversions (2r-l43k, 2027-01-02)
+
+- **A caller that keeps a volatile register over a call needs the callee's body in the unit, and the bodies below that one too**, all
+  `static __declspec(noinline)` with their markers (0x140E8FF90, 0x140F22750: the body decides the caller's xmm registers). Taking the callee's address anywhere in
+  the unit, also through a cast, loses that knowledge again. `contrib/known.py` puts the bodies in; a sweep of all open drafts with it found 0x140DB1670 equal at once.
+- `#pragma float_control(precise, off, push)` and `(pop)` around one fast-float callee keep the caller precise (0x140FBE230, 0x14079AE30).
+- A leftover `_ReadWriteBarrier` in a copied callee stops the compiler from unrolling loops. Take it out of the copy when the callee stays equal without it.
+- **An index loop over an array member brings the stack check back and keeps source order**: `for (int i = 0; i < 3; ++i) v.a[i] = F(src[i]);` against three
+  statements (0x140F22320, 0x140F22680). A class with `float a[4]` built from `v[0], v[1], v[2], w` through `operator[]` gives int copies and the check (0x140ED86E0).
+- Axis tables: a nested array class whose `operator[]` returns a const reference gives `lea r9,[base+table]` for a row (0x140E84610); arrays of the places and signs,
+  made first (`abs(n)`, `n < 0 ? -1 : 1`), come before the loads (0x140E84A40). Places made by one loop and lowered by 1 in a second loop give `dec` after all three `abs`.
+- `float w = q[3] * f` with the value loaded first and multiplied by a register: take both numbers through a small class or an inline function with by-value
+  parameters. Plain `q[3] * f` folds the load into `mulss` (seen on 0x140E84BD0, still open).
+- A range copied with small inline members `Has()` and `Set()` keeps the object's register (0x140FEDBD0).
+- An alternative that is tail-called goes first, and the rest into a `__forceinline` helper that returns early: `xor r10b,r10b; jmp` (0x140FD2E30).
+- Read a reference count plainly where the original loads it once: an acquiring or `volatile` read puts reloads on both paths (0x1407D6A60, 0x1404DE9D0).
+- A value picked by an inline function that returns on each path, and then `n &= mask` as its own statement, moves a later scratch register (0x1404DE9D0).
+- One qword constant store may be two ints, `{1, 0}`: the extra zero decides which register holds zero (0x140F8F380).
+- A time class with `Count()` and a three-way `Compare(a, b) <= 0` puts the first time in rcx (0x141075FA0).
+- Two output references that can't overlap: see the rule on `__restrict` (0x140FF5420). Reading through a reference to the pointer argument reloads it (0x140FB13C0).
+- An index passed as a one-member struct by value gives `mov r8d,r8d` (0x141048020). A 16-byte zero local set by an inlined `memset` takes alignment nops away
+  (0x140FBE230). `v = p[0]; for (i = 1; i < 3; ++i) v *= p[i];` gives the order of a product (0x140E8FF90). A 4x4 matrix copied two rows per round: 0x140D861B0.
+- A struct copied and not used stays in the code when it is reached through a pointer (0x140C93F10).
