@@ -421,12 +421,20 @@ struct HandlerBase_14128DE60 : Interface_14128DE60, ServiceImpl_14128DE60, Liste
     {
         Interface_14128DE60::pVtbl = g_0000000141711BB8;
         pOther = pOther_;
-        pLast = pLast_;
         p08 = nullptr;
         ServiceImpl_14128DE60::pVtbl = (void**)g_0000000141711C80;
         pContext = &pOwner->p08;
+        pLast = pLast_;
         Listener_14128DE60::pVtbl = g_0000000141711B60;
     }
+};
+// A queue that starts empty.
+struct Queue_14128DE60
+{
+    unsigned long long nBlock;    // 0x00
+    void* a08[4];                 // 0x08
+
+    Queue_14128DE60() { a08[0] = nullptr; a08[1] = nullptr; a08[2] = nullptr; a08[3] = nullptr; nBlock = 1; }
 };
 struct Handler_14128DE60 : HandlerBase_14128DE60
 {
@@ -434,7 +442,7 @@ struct Handler_14128DE60 : HandlerBase_14128DE60
     bool b68;                     // 0x68
     Message_14128DE60 tMessage;   // 0x70
     String_14128DE60 sName;       // 0xB8
-    Slot_14128DA80 tCallback;     // 0xE0
+    Queue_14128DE60 tQueue;       // 0xE0
 
     __forceinline Handler_14128DE60(ITransport_141325B70* pSource, Context_14128DE60* pOwner, Other_14128DE60* pOther, void* pLast)
         : HandlerBase_14128DE60(pSource, pOwner, pOther, pLast), b68(false) {}
@@ -500,14 +508,31 @@ struct Registry_14128DE60
     char pad00[0x48];
     Vector_14128D920 tList;         // 0x48
 
+    __forceinline void Add(const SharedRef<State_14128DE60>& t) { tList.EmplaceBack(Owner_14128D6C0(t)); }
     Handler_14128DE60* sub_000000014128DE60(ITransport_141325B70* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther, void* pLast);
+};
+
+// Holds one parameter, so that its argument slot stays free.
+template <class T> struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
 };
 
 // 0x000000014128DE60
 Handler_14128DE60* Registry_14128DE60::sub_000000014128DE60(ITransport_141325B70* pSource, Context_14128DE60* pContext, Other_14128DE60* pOther, void* pLast)
 {
     SharedRef<State_14128DE60> tState = MakeShared<State_14128DE60>();
-    tState.pObject->tHandler = MakeShared<Handler_14128DE60>(pSource, pContext, pOther, pLast);
+    SharedRef<Handler_14128DE60>& rH = tState.pObject->tHandler;
+    {
+        SharedRef<Handler_14128DE60> tMade(MakeShared<Handler_14128DE60>(pSource, pContext, pOther, pLast));
+        RefCount_14128D6C0* const pOld = tState.pObject->tHandler.pRefCount;
+        tState.pObject->tHandler.pRefCount = tMade.pRefCount;
+        rH.pObject = tMade.pObject;
+        tMade.pObject = nullptr;
+        tMade.pRefCount = pOld;
+    }
     tList.EmplaceBack(Owner_14128D6C0(tState));
     return tState.pObject->tHandler.pObject;
 }
